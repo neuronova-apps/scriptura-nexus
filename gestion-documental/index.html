@@ -232,6 +232,24 @@ body.authenticated #authGate{display:none}
 .document-empty{padding:18px 8px;color:var(--muted);font-size:12px;text-align:center}
 @media(max-width:680px){.auth-card{padding:25px}.session-email{display:none}.documents-panel{padding:15px}.upload-submit{width:100%}}
 
+
+.bible-panel{margin-top:25px;padding:clamp(15px,3vw,26px);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);scroll-margin-top:12px}
+.bible-panel h2,.bible-panel h3,.bible-panel h4{font-family:Georgia,serif;font-weight:500}
+.bible-panel h2{font-size:25px;margin-bottom:5px}.bible-panel h3{margin:0 0 10px}.bible-panel h4{font-size:1.1em;margin:16px 0 8px;color:var(--ink)}
+.bible-panel>p,.bible-help{font-size:12px;color:var(--muted);margin-bottom:12px}
+.bible-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;align-items:end;margin:12px 0}
+.bible-controls label{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.bible-controls input,.bible-controls select{min-width:0;width:100%;border:1px solid var(--line);border-radius:9px;padding:9px;background:var(--paper);color:var(--ink);font:inherit}
+.bible-controls button,.bible-actions button{min-height:38px;padding:8px 13px;border-radius:9px;cursor:pointer}
+.bible-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.bible-tools{padding:14px;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.bible-tools summary{cursor:pointer;font-weight:600}
+.bible-checks{display:flex;gap:10px 18px;flex-wrap:wrap;padding:12px 0;font-size:13px}
+.bible-output{font-family:Georgia,serif;font-size:18px;line-height:1.75;margin-top:18px;padding:clamp(12px,3vw,22px);background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
+.bible-output:empty{display:none}.bible-segment{margin:5px 0}.bible-heading{font-weight:600;margin-top:14px}.bible-label{font-family:system-ui,sans-serif;color:var(--muted);font-size:.65em;margin-right:8px}.bible-text{white-space:pre-wrap}
+.bible-segment details{font-family:system-ui,sans-serif;font-size:11px;color:var(--muted);line-height:1.5}.bible-segment pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.bible-result{padding:14px 0;border-top:1px solid var(--line)}.bible-result p{margin:8px 0}.bible-audit p{font-size:12px;border-bottom:1px solid var(--line);padding:8px 0;margin:0}
+.bible-panel[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -243,7 +261,7 @@ body.authenticated #authGate{display:none}
       <div><strong>Scriptura Nexus</strong><span>Entorno privado · SNP</span></div>
     </div>
     <h1 id="authTitle">Acceso privado</h1>
-    <p>Inicia sesión para acceder a la recepción documental de Scriptura Nexus Privado.</p>
+    <p>Inicia sesión para acceder a la biblioteca bíblica y la gestión documental de Scriptura Nexus Privado.</p>
     <form class="auth-form" id="loginForm">
       <label for="loginEmail">Correo electrónico
         <input id="loginEmail" type="email" autocomplete="username" required>
@@ -273,6 +291,8 @@ body.authenticated #authGate{display:none}
         <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Resumen</span>
       </a>
     </nav>
+    <div class="nav-label">Biblioteca privada</div>
+    <nav class="side-nav"><a class="nav-link" href="#bibleLibrary"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v15M3 4h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6v15h-6a3 3 0 0 0-3 2 3 3 0 0 0-3-2H3z"/></svg><span>Biblioteca bíblica</span></a></nav>
     <div class="nav-label">Gestión documental</div>
     <nav class="side-nav">
       <a class="nav-link" href="#carga"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>Cargar documentos</span></a>
@@ -306,7 +326,7 @@ body.authenticated #authGate{display:none}
           <h1>Gestión documental</h1>
           <p class="page-description">Un espacio de trabajo para recibir, procesar, revisar y organizar los documentos de investigación de SNP.</p>
         </div>
-        <span class="phase-pill">Inventario y normalización bíblica · W3.2</span>
+        <span class="phase-pill">Biblioteca bíblica privada · W3.2</span>
       </div>
 
       <section class="hero-panel" aria-labelledby="hero-title">
@@ -315,7 +335,7 @@ body.authenticated #authGate{display:none}
           <h2 id="hero-title">Cada documento, con su origen y trazabilidad.</h2>
           <p>Prepara tus archivos para un flujo controlado de recepción, procesamiento y validación. Los originales se conservarán separados de los resultados derivados.</p>
           <div class="hero-actions">
-            <a class="primary-link" href="#carga">Conocer el flujo de carga <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <a class="primary-link" href="#bibleLibrary">Abrir biblioteca bíblica <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
             <a class="secondary-link" href="../">Volver a Scriptura Nexus</a>
           </div>
         </div>
@@ -324,6 +344,22 @@ body.authenticated #authGate{display:none}
             <svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h14l8 8v29H14a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/><path d="M28 5v9h8M17 23h12M17 29h12M17 35h8"/><path d="M6 13v27a4 4 0 0 0 4 4"/></svg>
           </div>
         </div>
+      </section>
+
+      <section class="bible-panel" id="bibleLibrary" hidden aria-labelledby="bibleTitle">
+        <h2 id="bibleTitle">Biblioteca bíblica</h2>
+        <p id="bibleCount">Ediciones privadas</p>
+        <p>Consulta el texto original y sus referencias nativas. Los índices se verifican contra los archivos privados; no se corrigen las diferencias editoriales de manera automática.</p>
+        <div class="bible-controls">
+          <label>Edición<select id="bibleEdition"></select></label><label>Libro<select id="bibleBook"></select></label><label>Capítulo<select id="bibleChapter"></select></label><label>Aparición<select id="bibleOccurrence"></select></label>
+          <label>Etiqueta inicial (opcional)<input id="bibleStart" type="text" maxlength="16" placeholder="Ej. 16"></label><label>Etiqueta final (opcional)<input id="bibleEnd" type="text" maxlength="16" placeholder="Ej. 18"></label>
+        </div>
+        <p class="bible-help">Deja ambas etiquetas vacías para leer el capítulo. Indica una etiqueta para un versículo o dos para un rango dentro del capítulo.</p>
+        <div class="bible-actions"><button type="button" class="upload-submit" id="bibleRead">Consultar</button><button type="button" class="signout-button" id="biblePrev">Capítulo anterior</button><button type="button" class="signout-button" id="bibleNext">Capítulo siguiente</button><button type="button" class="signout-button" id="bibleSmaller">A−</button><button type="button" class="signout-button" id="bibleLarger">A+</button><button type="button" class="signout-button" id="bibleReload">Actualizar biblioteca</button></div>
+        <details class="bible-tools"><summary>Buscar en una edición</summary><div class="bible-controls"><label>Palabra o frase<input type="search" id="bibleTerm" maxlength="200" placeholder="Buscar texto literal"></label><button type="button" class="upload-submit" id="bibleSearch">Buscar</button></div><label class="bible-help"><input type="checkbox" id="bibleSearchBook"> Solo en el libro seleccionado</label></details>
+        <details class="bible-tools"><summary>Comparar ediciones</summary><div class="bible-checks" id="bibleCompareEditions"></div><button type="button" class="upload-submit" id="bibleCompare">Comparar referencia</button></details>
+        <p class="upload-message" id="bibleStatus" role="status" aria-live="polite"></p><div class="bible-output" id="bibleOutput"></div>
+        <details class="bible-tools"><summary>Auditar colección e índices privados</summary><p class="bible-help">Descarga y verifica cada original e índice, sus huellas SHA-256, coordenadas, apariciones y segmentos. Esta comprobación no modifica los archivos ni certifica equivalencia editorial. La sesión debe mantenerse abierta durante la operación.</p><button type="button" class="upload-submit" id="bibleAudit">Verificar colección</button><div class="bible-audit" id="bibleAuditOutput"></div></details>
       </section>
 
       <div class="section-heading">
@@ -376,7 +412,8 @@ body.authenticated #authGate{display:none}
           </div>
           <h3>Resultados y validación</h3>
           <p>Revisión de resultados, incidencias, observaciones y comprobaciones documentales antes de aprobar.</p>
-          <span class="card-state">Pendiente de implementación</span>
+          <a class="secondary-link" href="#bibleLibrary">Auditoría y consultas bíblicas</a>
+          <span class="card-state">Verificación bíblica disponible · W3.2</span>
         </article>
         <article class="feature-card" id="historial">
           <div class="feature-top">
@@ -460,6 +497,8 @@ body.authenticated #authGate{display:none}
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./bible-core.js"></script>
+<script src="./bible-library.js"></script>
 <script>
 (function(){
   const SUPABASE_URL = "https://okcfqprunrbfuficjcxz.supabase.co";
@@ -470,6 +509,7 @@ body.authenticated #authGate{display:none}
   const MAX_FILE_BYTES = 50 * 1024 * 1024;
   const allowedExtensions = new Set(["pdf","json","md","markdown","docx","doc","html","htm","xml","usfx","txt","csv","tsv","epub","sqlite","db","xlsx","zip"]);
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const bibleLibrary=window.mountSNPBible?window.mountSNPBible(client,{url:SUPABASE_URL,key:SUPABASE_PUBLISHABLE_KEY}):null;
 
   const byId = id => document.getElementById(id);
   const loginForm = byId("loginForm");
@@ -525,6 +565,7 @@ body.authenticated #authGate{display:none}
   function setAuthenticated(user){
     const previousUserId=currentUser?.id;
     currentUser=user||null;
+    bibleLibrary?.setUser(currentUser);
     inventoryButton.disabled=!user||inventoryBusy;
     normalizeBibleButton.disabled=!user||inventoryBusy;
     refreshInventoryButton.disabled=!user;
