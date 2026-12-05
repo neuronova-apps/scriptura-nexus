@@ -68,7 +68,7 @@ window.mountSNPBible = function mountBible(client,config){
     const bytes=await download(entry.doc,"snp-source-documents",16*1024*1024,e,forceNetwork);
     const decoder=new TextDecoder("utf-8",{fatal:true});const v=core.validate(JSON.parse(decoder.decode(bytes)),JSON.parse(decoder.decode(expanded)),entry.doc,entry.art);ensure(e);
     cache.set(key,v);while(cache.size>2)cache.delete(cache.keys().next().value);
-    return v;
+    if(vault?.isUnlocked())await cacheSize(e);ensure(e);return v;
   }
   function fillChapters(v,preferred="1"){const b=v.index.books[book.value];choose(chapter,Object.keys(b.chapter_lookup).map(c=>[c,c]),preferred);fillOccurrences(v)}
   function fillOccurrences(v){const b=v.index.books[book.value],p=b.chapter_lookup[chapter.value]||[];choose(occ,[["","Todas las apariciones"],...p.map((_,i)=>[String(i+1),"Aparición "+(i+1)])],"")}
@@ -86,7 +86,7 @@ window.mountSNPBible = function mountBible(client,config){
       await verifyUser(e);if(!vault)vault=window.SNPBibleVault(user.id);
       await vault.unlock(pass);ensure(e);await cacheSize(e);
       // Refresh the visible edition through the verified cache, populating it if necessary.
-      const r=ref();const v=await load(edition.value,e,true);if(!book.value)await selectEdition(e);present(v,book.value?r.code? r:ref():ref());
+      const v=await load(edition.value,e,true);if(!book.value||!v.index.books[book.value])await selectEdition(e,book.value,chapter.value);present(v,ref());
     }));
     $("bibleCacheLock").addEventListener("click",()=>run(async e=>{vault?.lock();cache.clear();output.replaceChildren();auditOutput.replaceChildren();start.value="";end.value="";term.value="";cacheStatus("Caché bloqueada; copias cifradas conservadas. Pulsa Consultar para lectura desde Supabase.");status.textContent="Memoria de lectura liberada."}));
     $("bibleCachePurge").addEventListener("click",()=>{if(!window.confirm("¿Borrar únicamente las copias cifradas y su frase local de este navegador? Los originales de Supabase se conservarán."))return;run(async e=>{await verifyUser(e);if(!vault)vault=window.SNPBibleVault(user.id);await vault.purge();ensure(e);cache.clear();output.replaceChildren();auditOutput.replaceChildren();cacheStatus("Caché local eliminada. Los originales privados permanecen en Supabase.");status.textContent="Pulsa Consultar para continuar."})});
@@ -116,7 +116,7 @@ window.mountSNPBible = function mountBible(client,config){
   $("bibleAudit").addEventListener("click",()=>run(async e=>{
     auditOutput.replaceChildren();cache.clear();let passed=0;let segments=0;
     const forceNetwork=!!$("bibleAuditCloud")?.checked;
-    if(forceNetwork&&!window.confirm("La auditoría desde Supabase releerá toda la colección ("+mb(entries.reduce((n,x)=>n+Number(x.doc.size_bytes)+Number(x.art.size_bytes),0))+"). ¿Continuar?"))return;
+    if((forceNetwork||!vault?.isUnlocked())&&!window.confirm("Esta auditoría puede transferir toda la colección desde Supabase ("+mb(entries.reduce((n,x)=>n+Number(x.doc.size_bytes)+Number(x.art.size_bytes),0))+"). ¿Continuar?"))return;
     for(const entry of entries){ensure(e);try{const v=await load(entry.doc.id,e,true,forceNetwork);const s=v.stats;segments+=s.item_count;passed++;auditOutput.append(text("p",entry.code+" · SHA-256 de original e índice comprobados · "+s.item_count.toLocaleString("es-PE")+" segmentos · "+v.repeats+" apariciones adicionales de capítulos · "+(v.report.repeated_verse_labels||[]).length+" etiquetas repetidas dentro de apariciones · "+(v.report.internal_numeric_verse_gaps||[]).length+" capítulos con discontinuidades numéricas."))}catch(error){ensure(e);auditOutput.append(text("p",entry.code+" · Revisión pendiente: "+error.message))}cache.clear()}
     status.textContent="Auditoría de lectura: "+passed+"/"+entries.length+" aprobadas; "+segments.toLocaleString("es-PE")+" segmentos comprobados. No equivale a cotejo editorial externo.";
   }));
