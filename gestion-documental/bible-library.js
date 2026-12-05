@@ -6,7 +6,10 @@ window.mountSNPBible = function mountBible(client,config){
   const controls=Array.from(root.querySelectorAll("button,input,select"));
   let user=null,epoch=0,busy=false,entries=[],cache=new Map(),font=18;
   let vault=null,transfer=0,saved=0,ramHits=0,networkReads=0;
+  let vaultInfo=null;
   const localUI=$("bibleCacheStatus"),vaultSupported=!!(window.SNPBibleVault&&window.indexedDB&&window.crypto?.subtle);
+  const newCacheUI=!!$("bibleCacheCreate");
+  const fileKey=(row,bucket)=>bucket+"|"+row.sha256+"|"+row.size_bytes;
   const cacheKey=entry=>entry.doc.id+"|"+entry.doc.sha256+"|"+entry.art.sha256;
   const mb=n=>(n/1000000).toLocaleString("es-PE",{maximumFractionDigits:2,minimumFractionDigits:2})+" MB";
   function metrics(){
@@ -14,17 +17,41 @@ window.mountSNPBible = function mountBible(client,config){
     $("bibleUsage").textContent="Sesión actual · transferencia de archivos: "+mb(transfer)+" ("+networkReads+" solicitudes) · recuperados de caché cifrada: "+mb(saved)+" · reutilizaciones en memoria: "+ramHits+".";
     $("bibleCollectionSize").textContent="Colección bíblica: "+mb(entries.reduce((n,x)=>n+Number(x.doc.size_bytes)+Number(x.art.size_bytes),0))+". No representa la cuota total del proyecto.";
   }
-  function cacheStatus(message){if(localUI)localUI.textContent=message}
+  function cacheStatus(message){
+    if(newCacheUI)$("bibleCacheMessage").textContent=message;
+    else if(localUI)localUI.textContent=message;
+  }
+  function paintVault(){
+    if(!newCacheUI)return;
+    const available=!!(vaultSupported&&vaultInfo), configured=!!vaultInfo?.configured, active=!!(configured&&vault?.isUnlocked());
+    const state=available?(active?"active":configured?"locked":"new"):"unavailable";
+    const labels={active:"ACTIVA · caché desbloqueada",locked:"BLOQUEADA · caché configurada",new:"SIN CONFIGURAR · caché desactivada",unavailable:"Caché no disponible"};
+    $("bibleCacheBadge").textContent=labels[state];$("bibleCacheBadge").dataset.state=state;
+    localUI.textContent=available?mb(vaultInfo.bytes)+" guardados · "+vaultInfo.files+" archivos cifrados.": "La lectura normal sigue disponible.";
+    $("bibleCacheSetup").hidden=!available||active;
+    $("bibleCacheConfirmRow").hidden=configured||!available||active;
+    $("bibleCacheCreate").hidden=configured||!available||active;
+    $("bibleCacheUnlock").hidden=!configured||active||!available;
+    $("bibleCacheLock").hidden=!active;
+    $("bibleCacheCheck").hidden=!active;
+    $("bibleCachePurge").hidden=!configured||!available;
+    $("bibleCacheInstruction").textContent=state==="new"?"Crea una frase local de al menos 14 caracteres y repítela para confirmar.":state==="locked"?"Escribe la misma frase que creaste y pulsa Desbloquear caché. No crees otra frase.":state==="active"?"La caché está activa. Consulta NBLA, LBLA u otra edición: sus archivos se guardarán cifrados. No vuelvas a introducir la frase mientras esté activa.":"Si el navegador permite almacenamiento local, vuelve a abrir la página.";
+    for(const id of ["bibleCachePass","bibleCacheConfirm","bibleCacheCreate","bibleCacheUnlock","bibleCacheLock","bibleCacheCheck","bibleCachePurge"]){const el=$(id);el.disabled=busy||!user||!available;}
+  }
   async function verifyUser(e){ensure(e);const {data,error}=await client.auth.getUser();ensure(e);if(error||data.user?.id!==user.id)throw Error("No se pudo verificar la sesión autorizada.")}
-  async function cacheSize(e){try{const n=await vault.size();ensure(e);cacheStatus((vault.isUnlocked()?"Caché cifrada desbloqueada":"Caché cifrada bloqueada")+" · "+mb(n)+" guardados en este navegador.")}catch{ensure(e);cacheStatus("Almacenamiento local no disponible. Continúa la lectura desde Supabase.")}}
+  async function cacheSize(e){
+    try{const info=await vault.inspect();ensure(e);vaultInfo=info;if(!newCacheUI)cacheStatus((info.unlocked?"Caché cifrada desbloqueada":info.configured?"Caché cifrada bloqueada":"Caché sin configurar")+" · "+mb(info.bytes)+" guardados en este navegador.");}
+    catch{ensure(e);vaultInfo=null;cacheStatus("Almacenamiento local no disponible. Continúa la lectura desde Supabase.");}
+    paintVault();
+  }
   const order=["NBLA","LBLA","RVR1960","RVC","RVA2015","NVI","NTV","TLA","DHH94I","DHHS94"];
   const names=Object.fromEntries(("GEN:Génesis|EXO:Éxodo|LEV:Levítico|NUM:Números|DEU:Deuteronomio|JOS:Josué|JDG:Jueces|RUT:Rut|1SA:1 Samuel|2SA:2 Samuel|1KI:1 Reyes|2KI:2 Reyes|1CH:1 Crónicas|2CH:2 Crónicas|EZR:Esdras|NEH:Nehemías|EST:Ester|JOB:Job|PSA:Salmos|PRO:Proverbios|ECC:Eclesiastés|SNG:Cantar de los Cantares|ISA:Isaías|JER:Jeremías|LAM:Lamentaciones|EZK:Ezequiel|DAN:Daniel|HOS:Oseas|JOL:Joel|AMO:Amós|OBA:Abdías|JON:Jonás|MIC:Miqueas|NAM:Nahúm|HAB:Habacuc|ZEP:Sofonías|HAG:Hageo|ZEC:Zacarías|MAL:Malaquías|MAT:Mateo|MRK:Marcos|LUK:Lucas|JHN:Juan|ACT:Hechos|ROM:Romanos|1CO:1 Corintios|2CO:2 Corintios|GAL:Gálatas|EPH:Efesios|PHP:Filipenses|COL:Colosenses|1TH:1 Tesalonicenses|2TH:2 Tesalonicenses|1TI:1 Timoteo|2TI:2 Timoteo|TIT:Tito|PHM:Filemón|HEB:Hebreos|JAS:Santiago|1PE:1 Pedro|2PE:2 Pedro|1JN:1 Juan|2JN:2 Juan|3JN:3 Juan|JUD:Judas|REV:Apocalipsis|TOB:Tobías|JDT:Judit|WIS:Sabiduría|SIR:Eclesiástico|BAR:Baruc|1MA:1 Macabeos|2MA:2 Macabeos|ESG:Ester griego|DAG:Daniel griego").split("|").map(x=>x.split(":")));
   const text=(tag,value,cls)=>{const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;return n};
   const option=(val,label)=>{const o=document.createElement("option");o.value=val;o.textContent=label;return o};
   const choose=(el,values,preferred)=>{el.replaceChildren(...values.map(x=>option(x[0],x[1])));if(values.some(x=>x[0]===preferred))el.value=preferred};
   const ensure=e=>{if(e!==epoch||!user)throw Error("Sesión finalizada.")};
-  function lock(value){busy=value;for(const el of controls)el.disabled=value||!user;for(const el of checks.querySelectorAll("input"))el.disabled=value||!user}
-  function clear(){vault?.lock();vault=null;transfer=0;saved=0;ramHits=0;networkReads=0;entries=[];cache.clear();if(localUI){$("bibleCachePass").value="";cacheStatus("");metrics();}edition.replaceChildren();book.replaceChildren();chapter.replaceChildren();occ.replaceChildren();checks.replaceChildren();output.replaceChildren();auditOutput.replaceChildren();start.value="";end.value="";term.value="";status.textContent="";root.hidden=true}
+  function lock(value){busy=value;for(const el of controls)el.disabled=value||!user;for(const el of checks.querySelectorAll("input"))el.disabled=value||!user;paintVault()}
+  function clear(){vault?.lock();vault=null;vaultInfo=null;if(newCacheUI){$("bibleCacheConfirm").value="";$("bibleCacheTestResult").textContent="";}transfer=0;saved=0;ramHits=0;networkReads=0;entries=[];cache.clear();if(localUI){$("bibleCachePass").value="";cacheStatus("");metrics();}edition.replaceChildren();book.replaceChildren();chapter.replaceChildren();occ.replaceChildren();checks.replaceChildren();output.replaceChildren();auditOutput.replaceChildren();start.value="";end.value="";term.value="";status.textContent="";root.hidden=true}
   const getEntry=id=>{const entry=entries.find(x=>x.doc.id===id);if(!entry)throw Error("Edición no disponible.");return entry};
   async function queryCatalog(e){
     ensure(e);
@@ -44,7 +71,7 @@ window.mountSNPBible = function mountBible(client,config){
     if(row.storage_bucket!==bucket||row.owner_id!==user.id||row.storage_path.split("/")[0]!==user.id||!Number.isSafeInteger(Number(row.size_bytes))||row.size_bytes<1||row.size_bytes>max||!/^[a-f0-9]{64}$/.test(row.sha256))throw Error("Registro privado no válido.");
     const {data,error}=await client.auth.getSession();ensure(e);
     if(error||!data.session||data.session.user.id!==user.id)throw Error("Sesión no disponible.");
-    const key=bucket+"|"+row.sha256+"|"+row.size_bytes;
+    const key=fileKey(row,bucket);
     if(!forceNetwork&&vault?.isUnlocked()){
       try{const local=await vault.get(key,Number(row.size_bytes));ensure(e);if(local&&local.length===Number(row.size_bytes)&&await sha(local)===row.sha256){ensure(e);saved+=local.length;metrics();return local}}catch{ensure(e);cacheStatus("No se pudo usar una copia local. Se recuperará el original privado.")}
     }
@@ -86,15 +113,58 @@ window.mountSNPBible = function mountBible(client,config){
   async function run(action){if(busy||!user)return;const e=epoch;lock(true);try{await action(e)}catch(err){if(e===epoch&&user)status.textContent=err instanceof Error?err.message:"No se pudo completar la operación."}finally{if(e===epoch)lock(false)}}
   $("bibleReload").addEventListener("click",()=>run(async e=>{output.replaceChildren();auditOutput.replaceChildren();await queryCatalog(e);const v=await selectEdition(e,book.value,chapter.value);present(v,ref())}));
   if(localUI&&vaultSupported){
-    $("bibleCacheUnlock").addEventListener("click",()=>run(async e=>{
-      const pass=$("bibleCachePass").value;$("bibleCachePass").value="";
-      await verifyUser(e);if(!vault)vault=window.SNPBibleVault(user.id);
-      await vault.unlock(pass);ensure(e);await cacheSize(e);
-      // Refresh the visible edition through the verified cache, populating it if necessary.
-      const v=await load(edition.value,e,true);if(!book.value||!v.index.books[book.value])await selectEdition(e,book.value,chapter.value);present(v,ref());
+    async function accessVault(mode){
+      return run(async e=>{
+        const pass=$("bibleCachePass").value,confirmation=newCacheUI?$("bibleCacheConfirm").value:"";
+        $("bibleCachePass").value="";if(newCacheUI)$("bibleCacheConfirm").value="";
+        cacheStatus("Comprobando frase local…");
+        try{
+          if(mode==="create"&&pass!==confirmation)throw Error("Las dos frases no coinciden. Vuelve a escribirlas.");
+          await verifyUser(e);if(!vault)vault=window.SNPBibleVault(user.id);
+          await vault.unlock(pass,mode);ensure(e);await cacheSize(e);
+          // Clear decoded RAM data so the next explicit read populates or uses the encrypted vault.
+          cache.clear();
+          if(newCacheUI)$("bibleCacheTestResult").textContent="";
+          cacheStatus(mode==="create"?"Caché creada y activada. Consulta una Biblia para guardar sus archivos.":"Frase correcta. Caché activa; consulta una Biblia para reutilizar o guardar sus archivos.");
+          if(!newCacheUI){const v=await selectEdition(e,book.value,chapter.value);present(v,ref());}
+        }catch(err){ensure(e);await cacheSize(e);cacheStatus(err instanceof Error?err.message:"No se pudo activar la caché.");}
+      });
+    }
+    $("bibleCacheUnlock").addEventListener("click",()=>accessVault(newCacheUI?"unlock":"auto"));
+    if(newCacheUI){
+      $("bibleCacheCreate").addEventListener("click",()=>accessVault("create"));
+      $("bibleCacheCheck").addEventListener("click",()=>run(async e=>{
+        const result=$("bibleCacheTestResult");result.textContent="Comprobando copias cifradas locales, sin descargar Biblias…";
+        try{
+          await verifyUser(e);
+          if(!vault?.isUnlocked())throw Error("Desbloquea la caché primero.");
+          let complete=0,bytes=0;const ok=[],missing=[];
+          for(const entry of entries){
+            ensure(e);let valid=true,total=0;
+            for(const [row,bucket] of [[entry.doc,"snp-source-documents"],[entry.art,"snp-processed-artifacts"]]){
+              const local=await vault.get(fileKey(row,bucket),Number(row.size_bytes));ensure(e);
+              if(!local||local.length!==Number(row.size_bytes)||await sha(local)!==row.sha256){valid=false;break}
+              total+=local.length;
+            }
+            if(valid){complete++;bytes+=total;ok.push(entry.code)}else missing.push(entry.code);
+          }
+          ensure(e);result.textContent=complete+" de "+entries.length+" ediciones completas verificadas localmente · "+mb(bytes)+" comprobados · 0 descargas de Biblias. "+(ok.length?"Disponibles: "+ok.join(", ")+". ":"")+(missing.length?"Aún no verificadas localmente: "+missing.join(", ")+".":"");await cacheSize(e);
+        }catch(err){ensure(e);result.textContent=err instanceof Error?err.message:"No se pudo verificar la caché."}
+      }));
+    }
+    $("bibleCacheLock").addEventListener("click",()=>run(async e=>{
+      vault?.lock();cache.clear();output.replaceChildren();auditOutput.replaceChildren();start.value="";end.value="";term.value="";
+      if(newCacheUI)$("bibleCacheTestResult").textContent="";
+      await cacheSize(e);cacheStatus("Caché bloqueada. Las copias cifradas se conservan. Desbloquea con tu frase para reutilizarlas.");
+      status.textContent="Memoria de lectura liberada.";
     }));
-    $("bibleCacheLock").addEventListener("click",()=>run(async e=>{vault?.lock();cache.clear();output.replaceChildren();auditOutput.replaceChildren();start.value="";end.value="";term.value="";cacheStatus("Caché bloqueada; copias cifradas conservadas. Pulsa Consultar para lectura desde Supabase.");status.textContent="Memoria de lectura liberada."}));
-    $("bibleCachePurge").addEventListener("click",()=>{if(!window.confirm("¿Borrar únicamente las copias cifradas y su frase local de este navegador? Los originales de Supabase se conservarán."))return;run(async e=>{await verifyUser(e);if(!vault)vault=window.SNPBibleVault(user.id);await vault.purge();ensure(e);cache.clear();output.replaceChildren();auditOutput.replaceChildren();cacheStatus("Caché local eliminada. Los originales privados permanecen en Supabase.");status.textContent="Pulsa Consultar para continuar."})});
+    $("bibleCachePurge").addEventListener("click",()=>{
+      if(!window.confirm("¿Eliminar DEFINITIVAMENTE las copias cifradas y la frase de caché de este navegador? Para usar la caché otra vez deberás crearla y recuperar las Biblias de Supabase. Los originales de Supabase se conservarán."))return;
+      run(async e=>{
+        try{await verifyUser(e);if(!vault)vault=window.SNPBibleVault(user.id);await vault.purge();ensure(e);cache.clear();output.replaceChildren();auditOutput.replaceChildren();if(newCacheUI)$("bibleCacheTestResult").textContent="";await cacheSize(e);cacheStatus("Caché eliminada. Para volver a usarla, crea una nueva frase.");status.textContent="Pulsa Consultar para continuar."}
+        catch(err){ensure(e);await cacheSize(e);cacheStatus(err instanceof Error?err.message:"No se pudo eliminar la caché.")}
+      });
+    });
   }
   edition.addEventListener("change",()=>run(async e=>{const v=await selectEdition(e,book.value,chapter.value);present(v,ref())}));
   book.addEventListener("change",()=>run(async e=>{const v=await load(edition.value,e);fillChapters(v);start.value="";end.value="";present(v,ref())}));
@@ -127,6 +197,6 @@ window.mountSNPBible = function mountBible(client,config){
   }));
   return {setUser(next){
     if(next?.id===user?.id)return;epoch++;clear();user=next||null;lock(false);if(!user)return;
-    root.hidden=false;run(async e=>{await queryCatalog(e);if(localUI){if(vaultSupported){vault=window.SNPBibleVault(user.id);await cacheSize(e)}else cacheStatus("Este navegador no admite caché cifrada. La lectura desde Supabase sigue disponible.");status.textContent="Selecciona una edición y pulsa Consultar, o desbloquea la caché local antes de abrirla.";metrics()}else{const v=await selectEdition(e);present(v,ref())}});
+    root.hidden=false;run(async e=>{await queryCatalog(e);if(localUI){if(vaultSupported){vault=window.SNPBibleVault(user.id);await cacheSize(e)}else cacheStatus("Este navegador no admite caché cifrada. La lectura desde Supabase sigue disponible.");status.textContent="Selecciona una edición y pulsa Consultar. Si deseas ahorrar transferencia entre sesiones, configura o desbloquea la caché privada.";metrics();paintVault()}else{const v=await selectEdition(e);present(v,ref())}});
   }};
 };
