@@ -24,10 +24,12 @@ window.SNPBibleVault = function makeVault(owner){
   async function decrypt(k,record,id){
     return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:record.iv,additionalData:aad(id)},k,record.cipher));
   }
-  async function unlock(pass){
+  async function unlock(pass,mode='auto'){
     if(typeof pass!=="string"||pass.length<14||pass.length>256)throw Error("Usa una frase local de 14 a 256 caracteres, distinta de tu contraseña de SNP.");
     const g=generation,d=await open();
     let p=await request(d.transaction("profile").objectStore("profile").get("v1"));
+    if(mode==="create"&&p)throw Error("Ya existe una frase local. Usa Desbloquear caché.");
+    if(mode==="unlock"&&!p)throw Error("No existe una caché configurada. Usa Crear y activar caché.");
     const salt=p?.salt||crypto.getRandomValues(new Uint8Array(16));
     const base=await crypto.subtle.importKey("raw",encoder.encode(pass),"PBKDF2",false,["deriveKey"]);
     const derived=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:600000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
@@ -74,6 +76,7 @@ window.SNPBibleVault = function makeVault(owner){
     lock();const d=await open(),tx=d.transaction(["profile","data","sizes"],"readwrite"),done=complete(tx);
     for(const s of ["profile","data","sizes"])tx.objectStore(s).clear();await done;lock();
   }
-  async function size(){const d=await open(),rows=await request(d.transaction("sizes").objectStore("sizes").getAll());return rows.reduce((n,r)=>n+r.size,0)}
-  return {unlock,lock,get,put,purge,size,isUnlocked:()=>!!key,max:MAX};
+  async function inspect(){const d=await open(),tx=d.transaction(["profile","sizes"]),p=tx.objectStore("profile").get("v1"),r=tx.objectStore("sizes").getAll();const [stored,rows]=await Promise.all([request(p),request(r)]);return {configured:!!stored,bytes:rows.reduce((n,row)=>n+row.size,0),files:rows.length,unlocked:!!key};}
+  async function size(){return (await inspect()).bytes}
+  return {unlock,lock,get,put,purge,size,inspect,isUnlocked:()=>!!key,max:MAX};
 };
