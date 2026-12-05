@@ -51,7 +51,12 @@ window.mountSNPBible = function mountBible(client,config){
     const url=config.url+"/storage/v1/object/authenticated/"+bucket+"/"+row.storage_path.split("/").map(encodeURIComponent).join("/");
     networkReads++;metrics();
     const res=await fetch(url,{headers:{apikey:config.key,Authorization:"Bearer "+data.session.access_token},cache:"no-store",credentials:"omit",redirect:"error"});
-    ensure(e);if(!res.ok)throw Error("No se pudo recuperar el archivo privado.");
+    ensure(e);
+    if(res.status===401||res.status===403)throw Error("No se autorizó el acceso al archivo privado. Verifica tu sesión y el estado de Supabase.");
+    if(res.status===429)throw Error("Supabase limitó las solicitudes. Revisa el consumo oficial antes de reintentar.");
+    if(res.status===404)throw Error("El objeto privado no está disponible; revisa el registro sin volver a procesarlo automáticamente.");
+    if(res.status>=500)throw Error("Supabase no está disponible temporalmente. No se realizarán reintentos automáticos.");
+    if(!res.ok)throw Error("No se pudo recuperar el archivo privado (HTTP "+res.status+").");
     const bytes=await boundedRead(res.body,Number(row.size_bytes),n=>{if(e===epoch&&user){transfer+=n;metrics()}});ensure(e);
     if(bytes.length!==Number(row.size_bytes)||await sha(bytes)!==row.sha256)throw Error("La huella SHA-256 o el tamaño no coincide.");
     ensure(e);if(vault?.isUnlocked()){try{await vault.put(key,bytes)}catch{ensure(e);cacheStatus("No se pudo guardar la copia cifrada; la lectura sigue disponible.")}}ensure(e);return bytes;
