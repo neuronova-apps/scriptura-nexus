@@ -306,7 +306,7 @@ body.authenticated #authGate{display:none}
           <h1>Gestión documental</h1>
           <p class="page-description">Un espacio de trabajo para recibir, procesar, revisar y organizar los documentos de investigación de SNP.</p>
         </div>
-        <span class="phase-pill">Inventario documental · W3.1</span>
+        <span class="phase-pill">Inventario y normalización bíblica · W3.2</span>
       </div>
 
       <section class="hero-panel" aria-labelledby="hero-title">
@@ -358,14 +358,16 @@ body.authenticated #authGate{display:none}
             <span class="feature-number">02</span>
           </div>
           <h3>Procesamiento</h3>
-          <p>Comprueba la integridad, identifica el formato y clasifica los documentos recibidos. La extracción bíblica completa y la validación corresponden a etapas posteriores.</p>
+          <p>Comprueba la integridad, clasifica los documentos y normaliza Biblias JSON previamente inventariadas. La validación editorial y los demás adaptadores corresponden a etapas posteriores.</p>
           <div class="upload-panel">
             <button class="upload-submit" id="inventoryButton" type="button" disabled>Inventariar siguiente documento</button>
+            <button class="upload-submit" id="normalizeBibleButton" type="button" disabled>Normalizar siguiente Biblia JSON</button>
+            <p>Normalización piloto: hasta 16 MiB por Biblia JSON compatible e inventariada. Conserva el original y genera un índice privado.</p>
             <button class="signout-button" id="refreshInventoryButton" type="button" disabled>Actualizar estados</button>
             <p>Una solicitud procesa un documento. Si el servidor está suspendido por inactividad, la primera solicitud puede tardar más.</p>
             <p class="upload-message" id="inventoryMessage" role="status" aria-live="polite">Inicia sesión para solicitar el inventario.</p>
           </div>
-          <span class="card-state">Inventario bajo demanda · W3.1</span>
+          <span class="card-state">Inventario y normalización bajo demanda · W3.2</span>
         </article>
         <article class="feature-card" id="validacion">
           <div class="feature-top">
@@ -464,6 +466,7 @@ body.authenticated #authGate{display:none}
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_3YW1TbO3o3KJGMLKETgm6Q_LLXgea0N";
   const BUCKET = "snp-source-documents";
   const INVENTORY_URL = "https://scriptura-nexus-worker.onrender.com/inventory";
+  const NORMALIZE_URL = "https://scriptura-nexus-worker.onrender.com/normalize-bible";
   const MAX_FILE_BYTES = 50 * 1024 * 1024;
   const allowedExtensions = new Set(["pdf","json","md","markdown","docx","doc","html","htm","xml","usfx","txt","csv","tsv","epub","sqlite","db","xlsx","zip"]);
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
@@ -481,6 +484,7 @@ body.authenticated #authGate{display:none}
   const uploadMessage = byId("uploadMessage");
   const documentsBody = byId("documentsBody");
   const inventoryButton = byId("inventoryButton");
+  const normalizeBibleButton = byId("normalizeBibleButton");
   const refreshInventoryButton = byId("refreshInventoryButton");
   const inventoryMessage = byId("inventoryMessage");
   let inventoryBusy = false;
@@ -522,8 +526,9 @@ body.authenticated #authGate{display:none}
     const previousUserId=currentUser?.id;
     currentUser=user||null;
     inventoryButton.disabled=!user||inventoryBusy;
+    normalizeBibleButton.disabled=!user||inventoryBusy;
     refreshInventoryButton.disabled=!user;
-    if(previousUserId!==currentUser?.id) inventoryMessage.textContent=user?"Puedes solicitar el inventario de los documentos recibidos.":"Inicia sesión para solicitar el inventario.";
+    if(previousUserId!==currentUser?.id) inventoryMessage.textContent=user?"Puedes solicitar inventario o normalización de Biblias JSON.":"Inicia sesión para solicitar el inventario.";
     document.body.classList.toggle("authenticated",!!user);
     sessionControls.hidden=!user;
     sessionEmail.textContent=user ? user.email : "";
@@ -648,15 +653,16 @@ body.authenticated #authGate{display:none}
     try{ await refreshDocuments(); }
     finally{refreshInventoryButton.disabled=!currentUser;}
   });
-  inventoryButton.addEventListener("click", async()=>{
+  async function requestProcessing(normalize){
     if(!currentUser||inventoryBusy) return;
     const userId=currentUser.id;
-    inventoryBusy=true;inventoryButton.disabled=true;
-    inventoryMessage.textContent="Solicitando inventario al motor Python. Si está suspendido, debe reactivarse.";
+    inventoryBusy=true;inventoryButton.disabled=true;normalizeBibleButton.disabled=true;
+    inventoryMessage.textContent=(normalize?"Solicitando normalización bíblica":"Solicitando inventario")+" al motor Python. Si está suspendido, debe reactivarse.";
+    const endpoint=normalize?NORMALIZE_URL:INVENTORY_URL;
     try{
       const {data,error}=await client.auth.getSession();
       if(error||!data.session||data.session.user.id!==userId||currentUser?.id!==userId) throw new Error("session");
-      const response=await fetch(INVENTORY_URL,{
+      const response=await fetch(endpoint,{
         method:"POST",headers:{Authorization:"Bearer "+data.session.access_token},
         credentials:"omit",cache:"no-store",redirect:"error"
       });
@@ -667,19 +673,21 @@ body.authenticated #authGate{display:none}
       const result=await response.json();
       if(currentUser?.id!==userId) return;
       const messages={
-        succeeded:"Inventario completado. Consulta el estado del documento en el registro.",
+        succeeded:normalize?"Normalización bíblica completada. El índice se registró en el almacenamiento privado. Consulta el estado del documento.":"Inventario completado. Consulta el estado del documento en el registro.",
         needs_review:"Inventario terminado con observaciones. El documento requiere revisión.",
         failed:"El trabajo terminó con un error registrado. Consulta el estado del documento.",
-        no_job:"No hay trabajos de inventario pendientes que cumplan los requisitos."
+        no_job:normalize?"No hay Biblias JSON pendientes de normalización que cumplan los requisitos.":"No hay trabajos de inventario pendientes que cumplan los requisitos."
       };
       inventoryMessage.textContent=messages[result.outcome]||"Respuesta no reconocida. Actualiza los estados.";
     }catch(e){
       if(currentUser?.id===userId) inventoryMessage.textContent=e.message==="session"?"Sesión no disponible. Vuelve a iniciar sesión.":"No se pudo confirmar el resultado. Actualiza los estados antes de solicitar nuevamente.";
     }finally{
-      inventoryBusy=false;inventoryButton.disabled=!currentUser;
+      inventoryBusy=false;inventoryButton.disabled=!currentUser;normalizeBibleButton.disabled=!currentUser;
       if(currentUser?.id===userId) await refreshDocuments();
     }
-  });
+  }
+  inventoryButton.addEventListener("click",()=>requestProcessing(false));
+  normalizeBibleButton.addEventListener("click",()=>requestProcessing(true));
   client.auth.getSession().then(({data,error})=>{
     if(error){loginMessage.textContent="No se pudo comprobar la sesión.";return;}
     setAuthenticated(data.session?.user||null);
