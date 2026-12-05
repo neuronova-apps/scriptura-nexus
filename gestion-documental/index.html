@@ -428,8 +428,13 @@ body.authenticated #authGate{display:none}
             <span class="feature-number">04</span>
           </div>
           <h3>Historial y exportaciones</h3>
-          <p>Consulta de trabajos anteriores, informes de procesamiento y paquetes de resultados autorizados.</p>
-          <span class="card-state">Pendiente de implementación</span>
+          <p>Consulta y respaldo del registro privado. El manifiesto contiene nombres, rutas, tamaños, identificadores y huellas SHA-256; no contiene los textos bíblicos ni sustituye el respaldo de archivos o de la base de datos.</p>
+          <div class="upload-panel">
+            <button type="button" class="signout-button" id="manifestUsage" disabled>Consultar almacenamiento registrado</button>
+            <button type="button" class="upload-submit" id="manifestExport" disabled>Exportar manifiesto de respaldo</button>
+            <p class="upload-message" id="manifestStatus">Disponible con sesión autorizada.</p>
+            <p><a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer">Cuotas oficiales de Supabase</a> · <a href="https://dashboard.render.com" target="_blank" rel="noopener noreferrer">Consumo oficial de Render</a></p>
+          </div><span class="card-state">Manifiesto y control documental · OPT-SNP</span>
         </article>
       </section>
 
@@ -539,6 +544,8 @@ body.authenticated #authGate{display:none}
   let currentUser = null;
   let queuedFiles = [];
   let uploadBusy=false;
+  let manifestBusy=false;
+  const manifestUsage=byId("manifestUsage"),manifestExport=byId("manifestExport"),manifestStatus=byId("manifestStatus");
   const statusLabels = {received:"Recibido",queued:"En cola",processing:"En procesamiento",inventoried:"Inventariado",processed:"Procesado",needs_review:"Requiere revisión",failed:"Fallido",archived:"Archivado"};
 
   function formatBytes(bytes){
@@ -578,6 +585,8 @@ body.authenticated #authGate{display:none}
     inventoryButton.disabled=!user||inventoryBusy;
     normalizeBibleButton.disabled=!user||inventoryBusy;
     refreshInventoryButton.disabled=!user;
+    manifestUsage.disabled=!user||manifestBusy;manifestExport.disabled=!user||manifestBusy;
+    if(previousUserId!==currentUser?.id)manifestStatus.textContent=user?"Consulta bajo demanda; no se descargan textos bíblicos.":"Disponible con sesión autorizada.";
     if(previousUserId!==currentUser?.id) inventoryMessage.textContent=user?"Puedes solicitar inventario o normalización de Biblias JSON.":"Inicia sesión para solicitar el inventario.";
     document.body.classList.toggle("authenticated",!!user);
     sessionControls.hidden=!user;
@@ -707,6 +716,44 @@ body.authenticated #authGate{display:none}
     }catch{if(currentUser?.id===owner)showUploadStatus("Se interrumpió la carga. Actualiza los estados antes de reintentar.");failed++;}
     finally{uploadBusy=false;if(currentUser?.id===owner){queuedFiles=[];fileInput.value="";showFiles();await refreshDocuments();showUploadStatus("Carga terminada. Recibidos: "+completed+". Duplicados omitidos: "+duplicates+". Con incidencias: "+failed+". Solicita el inventario si hay nuevos documentos.");}else showFiles();}
   });
+  async function readManifestRows(table,columns,owner){
+    const rows=[];const page=200;
+    for(let offset=0;offset<10000;offset+=page){
+      if(currentUser?.id!==owner)throw Error("Sesión finalizada.");
+      const {data,error}=await client.from(table).select(columns).eq("owner_id",owner).order("id",{ascending:true}).range(offset,offset+page-1);
+      if(error||!Array.isArray(data))throw Error("No se pudo consultar el registro privado.");
+      rows.push(...data);if(data.length<page)return rows;
+    }
+    throw Error("El registro supera el límite provisional de exportación; requiere paginación ampliada.");
+  }
+  async function manifestAction(exportFile){
+    if(manifestBusy||!currentUser)return;
+    const owner=currentUser.id;
+    manifestBusy=true;manifestUsage.disabled=true;manifestExport.disabled=true;manifestStatus.textContent="Consultando metadatos privados…";
+    try{
+      const {data,error}=await client.auth.getUser();
+      if(error||data.user?.id!==owner||currentUser?.id!==owner)throw Error("Sesión no verificada.");
+      const [documents,artifacts,jobs]=await Promise.all([
+        readManifestRows("snp_documents","id,original_name,extension,document_category,status,storage_bucket,storage_path,size_bytes,sha256,created_at",owner),
+        readManifestRows("snp_artifacts","id,document_id,job_id,artifact_type,storage_bucket,storage_path,size_bytes,sha256,created_at",owner),
+        readManifestRows("snp_processing_jobs","id,job_type,processor_key,processor_version,status,stage,progress,created_at,finished_at",owner)
+      ]);
+      if(currentUser?.id!==owner)return;
+      const bytes=rows=>rows.reduce((n,r)=>n+Number(r.size_bytes||0),0);
+      const originals=bytes(documents),derived=bytes(artifacts);
+      manifestStatus.textContent=documents.length+" originales registrados (incluye archivados): "+formatBytes(originals)+"; "+artifacts.length+" derivados: "+formatBytes(derived)+". Total registrado: "+formatBytes(originals+derived)+". No incluye objetos huérfanos ni otros proyectos; no es facturación.";
+      if(exportFile){
+        const created=new Date().toISOString();
+        const payload={schema:"snp-backup-manifest-v1",created_at:created,scope:"metadata_only_not_a_backup",totals:{documents:documents.length,artifacts:artifacts.length,jobs:jobs.length,document_bytes:originals,artifact_bytes:derived},documents,artifacts,jobs};
+        const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+        const url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="SNP-manifiesto-"+created.slice(0,10)+".json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+        manifestStatus.textContent+=" Manifiesto generado; el navegador gestiona el guardado.";
+      }
+    }catch(e){if(currentUser?.id===owner)manifestStatus.textContent=e instanceof Error?e.message:"No se pudo generar el manifiesto.";}
+    finally{manifestBusy=false;manifestUsage.disabled=!currentUser;manifestExport.disabled=!currentUser;}
+  }
+  manifestUsage.addEventListener("click",()=>manifestAction(false));
+  manifestExport.addEventListener("click",()=>manifestAction(true));
   refreshInventoryButton.addEventListener("click", async()=>{
     if(!currentUser) return;
     refreshInventoryButton.disabled=true;
@@ -729,6 +776,8 @@ body.authenticated #authGate{display:none}
       if(currentUser?.id!==userId) return;
       if(response.status===401){inventoryMessage.textContent="Acceso no autorizado. Comprueba tu sesión de SNP.";return;}
       if(response.status===409){inventoryMessage.textContent="El motor está ocupado. Actualiza los estados antes de volver a solicitar.";return;}
+      if(response.status===429){inventoryMessage.textContent="El servicio limitó las solicitudes. Revisa las cuotas y los estados antes de reintentar; no se harán reintentos automáticos.";return;}
+      if(response.status===503){inventoryMessage.textContent="Motor o almacenamiento temporalmente no disponible. Revisa Render y Supabase; las lecturas ya disponibles no necesitan Render.";return;}
       if(!response.ok) throw new Error("service");
       const result=await response.json();
       if(currentUser?.id!==userId) return;
