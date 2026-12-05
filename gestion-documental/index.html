@@ -354,12 +354,19 @@ body.authenticated #authGate{display:none}
           <label>Edición<select id="bibleEdition"></select></label><label>Libro<select id="bibleBook"></select></label><label>Capítulo<select id="bibleChapter"></select></label><label>Aparición<select id="bibleOccurrence"></select></label>
           <label>Etiqueta inicial (opcional)<input id="bibleStart" type="text" maxlength="16" placeholder="Ej. 16"></label><label>Etiqueta final (opcional)<input id="bibleEnd" type="text" maxlength="16" placeholder="Ej. 18"></label>
         </div>
-        <p class="bible-help">Deja ambas etiquetas vacías para leer el capítulo. Indica una etiqueta para un versículo o dos para un rango dentro del capítulo.</p>
+        <p class="bible-help">Selecciona una edición y pulsa Consultar para cargarla. Deja ambas etiquetas vacías para leer el capítulo. Indica una etiqueta para un versículo o dos para un rango dentro del capítulo.</p>
         <div class="bible-actions"><button type="button" class="upload-submit" id="bibleRead">Consultar</button><button type="button" class="signout-button" id="biblePrev">Capítulo anterior</button><button type="button" class="signout-button" id="bibleNext">Capítulo siguiente</button><button type="button" class="signout-button" id="bibleSmaller">A−</button><button type="button" class="signout-button" id="bibleLarger">A+</button><button type="button" class="signout-button" id="bibleReload">Actualizar biblioteca</button></div>
+        <details class="bible-tools"><summary>Caché privada y consumo (OPT-SNP)</summary>
+          <p class="bible-help">Opcional: conserva copias cifradas de los originales e índices consultados en este navegador, hasta 96 MiB. No se guardan la frase local ni la clave de descifrado. Usa una frase de 14 caracteres o más, distinta de tu contraseña de acceso, preferiblemente varias palabras aleatorias. Debes iniciar sesión y desbloquear la caché en cada nueva sesión. No actives esta opción en equipos compartidos. No permite acceso sin autenticación ni es un respaldo.</p>
+          <div class="bible-controls"><label>Frase de caché local<input id="bibleCachePass" type="password" autocomplete="off" minlength="14" maxlength="256" placeholder="Frase privada del dispositivo"></label><button type="button" class="upload-submit" id="bibleCacheUnlock">Activar / desbloquear caché</button></div>
+          <div class="bible-actions"><button type="button" class="signout-button" id="bibleCacheLock">Bloquear y liberar memoria</button><button type="button" class="signout-button" id="bibleCachePurge">Borrar caché local</button></div>
+          <p class="bible-help" id="bibleCacheStatus"></p><p class="bible-help" id="bibleUsage"></p><p class="bible-help" id="bibleCollectionSize"></p>
+          <p class="bible-help">Los contadores son bytes recibidos por este lector en esta sesión de página; no incluyen autenticación, metadatos, subidas u otros servicios. No son el consumo oficial facturado. <a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer">Consultar Supabase</a> · <a href="https://dashboard.render.com" target="_blank" rel="noopener noreferrer">Consultar Render</a>.</p>
+        </details>
         <details class="bible-tools"><summary>Buscar en una edición</summary><div class="bible-controls"><label>Palabra o frase<input type="search" id="bibleTerm" maxlength="200" placeholder="Buscar texto literal"></label><button type="button" class="upload-submit" id="bibleSearch">Buscar</button></div><label class="bible-help"><input type="checkbox" id="bibleSearchBook"> Solo en el libro seleccionado</label></details>
         <details class="bible-tools"><summary>Comparar ediciones</summary><div class="bible-checks" id="bibleCompareEditions"></div><button type="button" class="upload-submit" id="bibleCompare">Comparar referencia</button></details>
         <p class="upload-message" id="bibleStatus" role="status" aria-live="polite"></p><div class="bible-output" id="bibleOutput"></div>
-        <details class="bible-tools"><summary>Auditar colección e índices privados</summary><p class="bible-help">Descarga y verifica cada original e índice, sus huellas SHA-256, coordenadas, apariciones y segmentos. Esta comprobación no modifica los archivos ni certifica equivalencia editorial. La sesión debe mantenerse abierta durante la operación.</p><button type="button" class="upload-submit" id="bibleAudit">Verificar colección</button><div class="bible-audit" id="bibleAuditOutput"></div></details>
+        <details class="bible-tools"><summary>Auditar colección e índices privados</summary><p class="bible-help">Verifica los originales e índices y sus huellas SHA-256, coordenadas, apariciones y segmentos. Reutiliza la caché cifrada desbloqueada cuando coincide la huella; de lo contrario consulta Supabase. No modifica archivos ni certifica equivalencia editorial. Mantén la sesión abierta.</p><p class="bible-help"><label><input type="checkbox" id="bibleAuditCloud"> Releer todos los archivos directamente desde Supabase (mayor transferencia)</label></p><button type="button" class="upload-submit" id="bibleAudit">Verificar colección</button><div class="bible-audit" id="bibleAuditOutput"></div></details>
       </section>
 
       <div class="section-heading">
@@ -498,6 +505,7 @@ body.authenticated #authGate{display:none}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./bible-core.js"></script>
+<script src="./bible-vault.js"></script>
 <script src="./bible-library.js"></script>
 <script>
 (function(){
@@ -530,6 +538,7 @@ body.authenticated #authGate{display:none}
   let inventoryBusy = false;
   let currentUser = null;
   let queuedFiles = [];
+  let uploadBusy=false;
   const statusLabels = {received:"Recibido",queued:"En cola",processing:"En procesamiento",inventoried:"Inventariado",processed:"Procesado",needs_review:"Requiere revisión",failed:"Fallido",archived:"Archivado"};
 
   function formatBytes(bytes){
@@ -560,7 +569,7 @@ body.authenticated #authGate{display:none}
       row.textContent=file.name+" · "+formatBytes(file.size)+(file.size>MAX_FILE_BYTES?" · supera 50 MiB":"");
       selectedFiles.appendChild(row);
     });
-    uploadButton.disabled=!currentUser || queuedFiles.every(f=>f.size>MAX_FILE_BYTES || !allowedExtensions.has(extensionOf(f.name)));
+    uploadButton.disabled=uploadBusy || !currentUser || queuedFiles.every(f=>f.size>MAX_FILE_BYTES || !allowedExtensions.has(extensionOf(f.name)));
   }
   function setAuthenticated(user){
     const previousUserId=currentUser?.id;
@@ -577,6 +586,7 @@ body.authenticated #authGate{display:none}
       loginMessage.textContent="";
       refreshDocuments();
     }else{
+      queuedFiles=[];fileInput.value="";uploadMessage.textContent="Selecciona archivos para iniciar la recepción.";
       documentsBody.innerHTML='<tr><td class="document-empty" colspan="5">Inicia sesión para consultar tus documentos.</td></tr>';
     }
     showFiles();
@@ -639,19 +649,30 @@ body.authenticated #authGate{display:none}
     else showUploadStatus("Archivos seleccionados. La carga se realizará uno por uno.");
   });
   uploadButton.addEventListener("click",async()=>{
-    if(!currentUser || !queuedFiles.length) return;
+    if(uploadBusy || !currentUser || !queuedFiles.length) return;
+    const owner=currentUser.id;
+    uploadBusy=true;
     const batchId=crypto.randomUUID();
     const files=queuedFiles.slice();
     uploadButton.disabled=true;
-    let completed=0,failed=0;
+    let completed=0,failed=0,duplicates=0;
+    try{
     for(const file of files){
+      if(currentUser?.id!==owner)break;
       const ext=extensionOf(file.name);
       if(file.size>MAX_FILE_BYTES || !allowedExtensions.has(ext)){
         failed++;
         showUploadStatus("Omitido: "+file.name+" (formato no admitido o supera 50 MiB).");
         continue;
       }
-      const path=currentUser.id+"/"+crypto.randomUUID()+"-"+safeName(file.name);
+      let digest;
+      try{digest=await sha256(file);}catch{failed++;showUploadStatus("No se pudo calcular SHA-256; no se subió "+file.name+".");continue;}
+      if(currentUser?.id!==owner)break;
+      const prior=await client.from("snp_documents").select("id").eq("owner_id",owner).eq("sha256",digest).neq("status","archived").limit(1);
+      if(currentUser?.id!==owner)break;
+      if(prior.error){failed++;showUploadStatus("No se pudo comprobar duplicados; no se subió "+file.name+".");continue;}
+      if(prior.data?.length){duplicates++;showUploadStatus("Omitido por SHA-256 idéntico: "+file.name);continue;}
+      const path=owner+"/sha256-"+digest;
       showUploadStatus("Subiendo "+file.name+"…");
       const {error:storageError}=await client.storage.from(BUCKET).upload(path,file,{
         cacheControl:"3600",upsert:false,contentType:file.type||"application/octet-stream"
@@ -661,10 +682,9 @@ body.authenticated #authGate{display:none}
         showUploadStatus("Error al subir "+file.name+": "+storageError.message);
         continue;
       }
-      let digest;
-      try{digest=await sha256(file);}catch(e){digest=null;}
+      if(currentUser?.id!==owner)break;
       const {error:recordError}=await client.from("snp_documents").insert({
-        owner_id:currentUser.id,
+        owner_id:owner,
         original_name:file.name,
         storage_bucket:BUCKET,
         storage_path:path,
@@ -684,9 +704,8 @@ body.authenticated #authGate{display:none}
       completed++;
       showUploadStatus("Recibido: "+file.name+" ("+completed+"/"+files.length+").");
     }
-    queuedFiles=[];fileInput.value="";showFiles();
-    await refreshDocuments();
-    showUploadStatus("Carga terminada. Recibidos: "+completed+". Con incidencias: "+failed+". Solicita el inventario desde Procesamiento.");
+    }catch{if(currentUser?.id===owner)showUploadStatus("Se interrumpió la carga. Actualiza los estados antes de reintentar.");failed++;}
+    finally{uploadBusy=false;if(currentUser?.id===owner){queuedFiles=[];fileInput.value="";showFiles();await refreshDocuments();showUploadStatus("Carga terminada. Recibidos: "+completed+". Duplicados omitidos: "+duplicates+". Con incidencias: "+failed+". Solicita el inventario si hay nuevos documentos.");}else showFiles();}
   });
   refreshInventoryButton.addEventListener("click", async()=>{
     if(!currentUser) return;
