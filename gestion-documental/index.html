@@ -418,16 +418,17 @@ body.authenticated #authGate{display:none}
             <span class="feature-number">02</span>
           </div>
           <h3>Procesamiento</h3>
-          <p>Comprueba la integridad, clasifica los documentos y normaliza Biblias JSON previamente inventariadas. La validación editorial y los demás adaptadores corresponden a etapas posteriores.</p>
+          <p>Comprueba la integridad, clasifica y procesa Biblias JSON y recursos maestros Markdown previamente inventariados. La validación de referencias y el cotejo editorial corresponden a etapas posteriores.</p>
           <div class="upload-panel">
             <button class="upload-submit" id="inventoryButton" type="button" disabled>Inventariar siguiente documento</button>
             <button class="upload-submit" id="normalizeBibleButton" type="button" disabled>Normalizar siguiente Biblia JSON</button>
-            <p>Normalización piloto: hasta 16 MiB por Biblia JSON compatible e inventariada. Conserva el original y genera un índice privado.</p>
+            <button class="upload-submit" id="normalizeMarkdownButton" type="button" disabled>Procesar siguiente recurso Markdown</button>
+            <p>Biblias JSON: hasta 16 MiB. Recursos maestros MD: hasta 2 MiB por archivo. Conserva originales y genera índices privados. El estado procesado en MD indica extracción estructural, no validación de referencias.</p>
             <button class="signout-button" id="refreshInventoryButton" type="button" disabled>Actualizar estados</button>
             <p>Una solicitud procesa un documento. Si el servidor está suspendido por inactividad, la primera solicitud puede tardar más.</p>
             <p class="upload-message" id="inventoryMessage" role="status" aria-live="polite">Inicia sesión para solicitar el inventario.</p>
           </div>
-          <span class="card-state">Inventario y normalización bajo demanda · W3.2</span>
+          <span class="card-state">Inventario y adaptadores independientes · W3.3B</span>
         </article>
         <article class="feature-card" id="validacion">
           <div class="feature-top">
@@ -536,6 +537,7 @@ body.authenticated #authGate{display:none}
   const BUCKET = "snp-source-documents";
   const INVENTORY_URL = "https://scriptura-nexus-worker.onrender.com/inventory";
   const NORMALIZE_URL = "https://scriptura-nexus-worker.onrender.com/normalize-bible";
+  const MARKDOWN_URL = "https://scriptura-nexus-worker.onrender.com/normalize-markdown";
   const MAX_FILE_BYTES = 50 * 1024 * 1024;
   const allowedExtensions = new Set(["pdf","json","md","markdown","docx","doc","html","htm","xml","usfx","txt","csv","tsv","epub","sqlite","db","xlsx","zip"]);
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
@@ -555,6 +557,7 @@ body.authenticated #authGate{display:none}
   const documentsBody = byId("documentsBody");
   const inventoryButton = byId("inventoryButton");
   const normalizeBibleButton = byId("normalizeBibleButton");
+  const normalizeMarkdownButton = byId("normalizeMarkdownButton");
   const refreshInventoryButton = byId("refreshInventoryButton");
   const inventoryMessage = byId("inventoryMessage");
   let inventoryBusy = false;
@@ -601,10 +604,11 @@ body.authenticated #authGate{display:none}
     bibleLibrary?.setUser(currentUser);
     inventoryButton.disabled=!user||inventoryBusy;
     normalizeBibleButton.disabled=!user||inventoryBusy;
+    normalizeMarkdownButton.disabled=!user||inventoryBusy;
     refreshInventoryButton.disabled=!user;
     manifestUsage.disabled=!user||manifestBusy;manifestExport.disabled=!user||manifestBusy;
     if(previousUserId!==currentUser?.id)manifestStatus.textContent=user?"Consulta bajo demanda; no se descargan textos bíblicos.":"Disponible con sesión autorizada.";
-    if(previousUserId!==currentUser?.id) inventoryMessage.textContent=user?"Puedes solicitar inventario o normalización de Biblias JSON.":"Inicia sesión para solicitar el inventario.";
+    if(previousUserId!==currentUser?.id) inventoryMessage.textContent=user?"Puedes solicitar inventario, normalización bíblica o procesamiento Markdown.":"Inicia sesión para solicitar el inventario.";
     document.body.classList.toggle("authenticated",!!user);
     sessionControls.hidden=!user;
     sessionEmail.textContent=user ? user.email : "";
@@ -777,12 +781,13 @@ body.authenticated #authGate{display:none}
     try{ await refreshDocuments(); }
     finally{refreshInventoryButton.disabled=!currentUser;}
   });
-  async function requestProcessing(normalize){
+  async function requestProcessing(mode){
     if(!currentUser||inventoryBusy) return;
     const userId=currentUser.id;
-    inventoryBusy=true;inventoryButton.disabled=true;normalizeBibleButton.disabled=true;
-    inventoryMessage.textContent=(normalize?"Solicitando normalización bíblica":"Solicitando inventario")+" al motor Python. Si está suspendido, debe reactivarse.";
-    const endpoint=normalize?NORMALIZE_URL:INVENTORY_URL;
+    inventoryBusy=true;inventoryButton.disabled=true;normalizeBibleButton.disabled=true;normalizeMarkdownButton.disabled=true;
+    const modeConfig={inventory:{url:INVENTORY_URL,label:"inventario"},bible:{url:NORMALIZE_URL,label:"normalización bíblica"},markdown:{url:MARKDOWN_URL,label:"procesamiento Markdown"}}[mode];
+    inventoryMessage.textContent="Solicitando "+modeConfig.label+" al motor Python. Si está suspendido, debe reactivarse.";
+    const endpoint=modeConfig.url;
     try{
       const {data,error}=await client.auth.getSession();
       if(error||!data.session||data.session.user.id!==userId||currentUser?.id!==userId) throw new Error("session");
@@ -799,21 +804,23 @@ body.authenticated #authGate{display:none}
       const result=await response.json();
       if(currentUser?.id!==userId) return;
       const messages={
-        succeeded:normalize?"Normalización bíblica completada. El índice se registró en el almacenamiento privado. Consulta el estado del documento.":"Inventario completado. Consulta el estado del documento en el registro.",
+        succeeded:mode==="markdown"?"Procesamiento estructural Markdown completado. Índice privado registrado; validación de referencias pendiente.":mode==="bible"?"Normalización bíblica completada. El índice se registró en el almacenamiento privado. Consulta el estado del documento.":"Inventario completado. Consulta el estado del documento en el registro.",
         needs_review:"Inventario terminado con observaciones. El documento requiere revisión.",
         failed:"El trabajo terminó con un error registrado. Consulta el estado del documento.",
-        no_job:normalize?"No hay Biblias JSON pendientes de normalización que cumplan los requisitos.":"No hay trabajos de inventario pendientes que cumplan los requisitos."
+        busy:"Ya hay un trabajo activo. Actualiza los estados antes de volver a solicitar.",
+        no_job:mode==="markdown"?"No hay nuevos recursos Markdown inventariados elegibles. Revisa los estados antes de repetir.":mode==="bible"?"No hay Biblias JSON pendientes de normalización que cumplan los requisitos.":"No hay trabajos de inventario pendientes que cumplan los requisitos."
       };
       inventoryMessage.textContent=messages[result.outcome]||"Respuesta no reconocida. Actualiza los estados.";
     }catch(e){
       if(currentUser?.id===userId) inventoryMessage.textContent=e.message==="session"?"Sesión no disponible. Vuelve a iniciar sesión.":"No se pudo confirmar el resultado. Actualiza los estados antes de solicitar nuevamente.";
     }finally{
-      inventoryBusy=false;inventoryButton.disabled=!currentUser;normalizeBibleButton.disabled=!currentUser;
+      inventoryBusy=false;inventoryButton.disabled=!currentUser;normalizeBibleButton.disabled=!currentUser;normalizeMarkdownButton.disabled=!currentUser;
       if(currentUser?.id===userId) await refreshDocuments();
     }
   }
-  inventoryButton.addEventListener("click",()=>requestProcessing(false));
-  normalizeBibleButton.addEventListener("click",()=>requestProcessing(true));
+  inventoryButton.addEventListener("click",()=>requestProcessing("inventory"));
+  normalizeBibleButton.addEventListener("click",()=>requestProcessing("bible"));
+  normalizeMarkdownButton.addEventListener("click",()=>requestProcessing("markdown"));
   client.auth.getSession().then(({data,error})=>{
     if(error){loginMessage.textContent="No se pudo comprobar la sesión.";return;}
     setAuthenticated(data.session?.user||null);
