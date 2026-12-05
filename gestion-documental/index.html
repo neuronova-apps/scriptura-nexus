@@ -250,6 +250,7 @@ body.authenticated #authGate{display:none}
 .bible-segment details{font-family:system-ui,sans-serif;font-size:11px;color:var(--muted);line-height:1.5}.bible-segment pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .bible-result{padding:14px 0;border-top:1px solid var(--line)}.bible-result p{margin:8px 0}.bible-audit p{font-size:12px;border-bottom:1px solid var(--line);padding:8px 0;margin:0}
 .bible-panel[hidden]{display:none!important}
+.bible-cache-panel{margin:16px 0;padding:16px;border-color:var(--line)}.bible-cache-panel h3{margin:0 0 10px;font-size:17px}.bible-cache-panel [hidden]{display:none!important}.bible-cache-badge{display:inline-block;border:1px solid var(--line);padding:7px 12px;border-radius:8px;font-weight:700;font-size:13px;margin:0 0 10px}.bible-cache-badge[data-state="active"]{background:#e4f5e9;color:#175b35;border-color:#9fcfb0}.bible-cache-badge[data-state="locked"]{background:#fff1d5;color:#854d0e;border-color:#e0be77}.bible-cache-badge[data-state="new"]{background:#eaf0f7;color:#39495e;border-color:#b4c4d7}.bible-cache-message:not(:empty){padding:10px 12px;border-left:3px solid var(--gold);background:var(--panel);font-size:13px;line-height:1.5}.bible-cache-delete{color:#b33d3d}.bible-cache-panel details{margin-top:14px}.bible-cache-panel details summary{font-size:13px;cursor:pointer}.bible-cache-panel #bibleCacheInstruction{font-size:13px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -356,13 +357,29 @@ body.authenticated #authGate{display:none}
         </div>
         <p class="bible-help">Selecciona una edición y pulsa Consultar para cargarla. Deja ambas etiquetas vacías para leer el capítulo. Indica una etiqueta para un versículo o dos para un rango dentro del capítulo.</p>
         <div class="bible-actions"><button type="button" class="upload-submit" id="bibleRead">Consultar</button><button type="button" class="signout-button" id="biblePrev">Capítulo anterior</button><button type="button" class="signout-button" id="bibleNext">Capítulo siguiente</button><button type="button" class="signout-button" id="bibleSmaller">A−</button><button type="button" class="signout-button" id="bibleLarger">A+</button><button type="button" class="signout-button" id="bibleReload">Actualizar biblioteca</button></div>
-        <details class="bible-tools"><summary>Caché privada y consumo (OPT-SNP)</summary>
-          <p class="bible-help">Opcional: conserva copias cifradas de los originales e índices consultados en este navegador, hasta 96 MiB. No se guardan la frase local ni la clave de descifrado. Usa una frase de 14 caracteres o más, distinta de tu contraseña de acceso, preferiblemente varias palabras aleatorias. Debes iniciar sesión y desbloquear la caché en cada nueva sesión. No actives esta opción en equipos compartidos. No permite acceso sin autenticación ni es un respaldo.</p>
-          <div class="bible-controls"><label>Frase de caché local<input id="bibleCachePass" type="password" autocomplete="off" minlength="14" maxlength="256" placeholder="Frase privada del dispositivo"></label><button type="button" class="upload-submit" id="bibleCacheUnlock">Activar / desbloquear caché</button></div>
-          <div class="bible-actions"><button type="button" class="signout-button" id="bibleCacheLock">Bloquear y liberar memoria</button><button type="button" class="signout-button" id="bibleCachePurge">Borrar caché local</button></div>
-          <p class="bible-help" id="bibleCacheStatus"></p><p class="bible-help" id="bibleUsage"></p><p class="bible-help" id="bibleCollectionSize"></p>
-          <p class="bible-help">Los contadores son bytes recibidos por este lector en esta sesión de página; no incluyen autenticación, metadatos, subidas u otros servicios. No son el consumo oficial facturado. <a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer">Consultar Supabase</a> · <a href="https://dashboard.render.com" target="_blank" rel="noopener noreferrer">Consultar Render</a>.</p>
-        </details>
+        <section class="bible-tools bible-cache-panel" aria-labelledby="bibleCacheTitle">
+          <h3 id="bibleCacheTitle">Caché privada y consumo</h3>
+          <div class="bible-cache-badge" id="bibleCacheBadge" data-state="unavailable">Comprobando estado de caché…</div>
+          <p class="bible-help" id="bibleCacheStatus"></p>
+          <p id="bibleCacheInstruction"></p>
+          <div id="bibleCacheSetup" hidden>
+            <div class="bible-controls">
+              <label>Frase privada local<input id="bibleCachePass" type="password" autocomplete="off" minlength="14" maxlength="256" placeholder="Al menos 14 caracteres"></label>
+              <label id="bibleCacheConfirmRow">Repetir frase<input id="bibleCacheConfirm" type="password" autocomplete="off" minlength="14" maxlength="256" placeholder="La misma frase"></label>
+            </div>
+            <div class="bible-actions"><button type="button" class="upload-submit" id="bibleCacheCreate" hidden disabled>Crear y activar caché</button><button type="button" class="upload-submit" id="bibleCacheUnlock" hidden disabled>Desbloquear caché</button></div>
+          </div>
+          <div class="bible-actions"><button type="button" class="signout-button" id="bibleCacheCheck" hidden disabled>Comprobar copias locales</button><button type="button" class="signout-button" id="bibleCacheLock" hidden disabled>Bloquear caché (conservar archivos)</button></div>
+          <p class="bible-cache-message" id="bibleCacheMessage" role="status" aria-live="polite"></p>
+          <p class="bible-cache-message" id="bibleCacheTestResult" role="status" aria-live="polite"></p>
+          <p class="bible-help" id="bibleUsage"></p><p class="bible-help" id="bibleCollectionSize"></p>
+          <details><summary>Configuración y eliminación de caché</summary>
+            <p class="bible-help">La caché es opcional, se conserva cifrada en este navegador hasta 96 MiB y no sustituye la autenticación ni el respaldo. Utiliza una frase distinta de la contraseña de SNP. Al cerrar o recargar la página se bloquea; los archivos se conservan. Evita activarla en equipos compartidos.</p>
+            <p class="bible-help">Solo usa el siguiente botón si deseas eliminar todas las copias locales o si olvidaste la frase. Los originales de Supabase no se eliminan.</p>
+            <button type="button" class="signout-button bible-cache-delete" id="bibleCachePurge" hidden disabled>Eliminar caché y frase local</button>
+          </details>
+          <p class="bible-help">Los contadores muestran las transferencias de esta sesión, no la facturación total. Las consultas de lectura no usan Render. <a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer">Consultar Supabase</a> · <a href="https://dashboard.render.com" target="_blank" rel="noopener noreferrer">Consultar Render</a>.</p>
+        </section>
         <details class="bible-tools"><summary>Buscar en una edición</summary><div class="bible-controls"><label>Palabra o frase<input type="search" id="bibleTerm" maxlength="200" placeholder="Buscar texto literal"></label><button type="button" class="upload-submit" id="bibleSearch">Buscar</button></div><label class="bible-help"><input type="checkbox" id="bibleSearchBook"> Solo en el libro seleccionado</label></details>
         <details class="bible-tools"><summary>Comparar ediciones</summary><div class="bible-checks" id="bibleCompareEditions"></div><button type="button" class="upload-submit" id="bibleCompare">Comparar referencia</button></details>
         <p class="upload-message" id="bibleStatus" role="status" aria-live="polite"></p><div class="bible-output" id="bibleOutput"></div>
@@ -510,8 +527,8 @@ body.authenticated #authGate{display:none}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./bible-core.js"></script>
-<script src="./bible-vault.js"></script>
-<script src="./bible-library.js"></script>
+<script src="./bible-vault.js?v=opt-02"></script>
+<script src="./bible-library.js?v=opt-02"></script>
 <script>
 (function(){
   const SUPABASE_URL = "https://okcfqprunrbfuficjcxz.supabase.co";
