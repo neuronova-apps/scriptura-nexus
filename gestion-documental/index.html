@@ -251,7 +251,7 @@ body.authenticated #authGate{display:none}
 .bible-result{padding:14px 0;border-top:1px solid var(--line)}.bible-result p{margin:8px 0}.bible-audit p{font-size:12px;border-bottom:1px solid var(--line);padding:8px 0;margin:0}
 .bible-panel[hidden]{display:none!important}
 .bible-cache-panel{margin:16px 0;padding:16px;border-color:var(--line)}.bible-cache-panel h3{margin:0 0 10px;font-size:17px}.bible-cache-panel [hidden]{display:none!important}.bible-cache-badge{display:inline-block;border:1px solid var(--line);padding:7px 12px;border-radius:8px;font-weight:700;font-size:13px;margin:0 0 10px}.bible-cache-badge[data-state="active"]{background:#e4f5e9;color:#175b35;border-color:#9fcfb0}.bible-cache-badge[data-state="locked"]{background:#fff1d5;color:#854d0e;border-color:#e0be77}.bible-cache-badge[data-state="new"]{background:#eaf0f7;color:#39495e;border-color:#b4c4d7}.bible-cache-message:not(:empty){padding:10px 12px;border-left:3px solid var(--gold);background:var(--panel);font-size:13px;line-height:1.5}.bible-cache-delete{color:#b33d3d}.bible-cache-panel details{margin-top:14px}.bible-cache-panel details summary{font-size:13px;cursor:pointer}.bible-cache-panel #bibleCacheInstruction{font-size:13px;line-height:1.5}
-.snp-review-row{border-top:1px solid var(--line);padding:16px 0;overflow-wrap:anywhere}.snp-review-row h4{margin:0 0 8px;font-size:17px}.snp-review-row p{margin:7px 0;line-height:1.55;max-width:none}.snp-review-context{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:12px}.snp-review-row details{padding:10px;border:1px solid var(--line);border-radius:9px}.snp-review-row summary{cursor:pointer;font-weight:600}#markdownReview{scroll-margin-top:90px}
+.snp-review-row{border-top:1px solid var(--line);padding:16px 0;overflow-wrap:anywhere}.snp-review-row h4{margin:0 0 8px;font-size:17px}.snp-review-row p{margin:7px 0;line-height:1.55;max-width:none}.snp-review-context{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:12px}.snp-review-row details{padding:10px;border:1px solid var(--line);border-radius:9px}.snp-review-row summary{cursor:pointer;font-weight:600}.snp-review-classification{font-size:13px;font-weight:650;padding:9px 11px;border-left:3px solid var(--gold);border-radius:7px;background:var(--soft-blue)}#markdownReview{scroll-margin-top:90px}
 </style>
 </head>
 <body>
@@ -463,13 +463,13 @@ body.authenticated #authGate{display:none}
 
 
       <section class="documents-panel" id="markdownReview" aria-labelledby="reviewTitle">
-        <h2 id="reviewTitle">Revisión de incidencias Markdown · W3.3E</h2>
-        <p>Examina cada mención pendiente, ambigua o con distinto resultado entre ediciones. El informe se genera bajo demanda en este navegador a partir del original y los índices privados A, C y D. No activa Render ni modifica archivos.</p>
+        <h2 id="reviewTitle">Revisión y clasificación de resultados Markdown · W3.3E.1</h2>
+        <p>Distingue advertencias de extracción y discrepancias de cobertura de las particularidades editoriales o estructurales. Una diferencia de estado entre ediciones no es por sí misma un error. El informe se genera en este navegador a partir del original y los índices privados A, C y D; no activa Render ni modifica archivos.</p>
         <div class="bible-actions"><button class="signout-button" type="button" id="reviewCatalog" disabled>Cargar recursos comprobados</button></div>
         <div class="bible-controls"><label>Documento<select id="reviewDocument" disabled></select></label><button class="upload-submit" type="button" id="reviewLoad" disabled>Abrir informe detallado</button></div>
         <p class="upload-message" id="reviewStatus">Inicia sesión para consultar los informes privados.</p>
         <p id="reviewStats"></p>
-        <div class="bible-controls"><label>Tipo de incidencia<select id="reviewFilter" disabled><option value="all">Todas</option><option value="extraction">Advertencias de extracción</option><option value="different">Diferencias entre ediciones</option><option value="other">Otras incidencias</option></select></label><label>Buscar cita, línea, sección o causa<input type="search" id="reviewQuery" maxlength="200" disabled></label><button class="signout-button" type="button" id="reviewExport" disabled>Exportar informe JSON completo</button></div>
+        <div class="bible-controls"><label>Tipo de resultado<select id="reviewFilter" disabled><option value="review" selected>Requieren revisión</option><option value="extraction">Advertencias de extracción</option><option value="coordinates">Discrepancias de cobertura</option><option value="observations">Observaciones editoriales/estructurales</option><option value="different">Diferencias entre ediciones (informativas)</option><option value="all">Todos los resultados</option></select></label><label>Buscar cita, línea, sección o causa<input type="search" id="reviewQuery" maxlength="200" disabled></label><button class="signout-button" type="button" id="reviewExport" disabled>Exportar informe JSON completo</button></div>
         <div id="reviewRows"></div>
         <div class="bible-actions"><button class="signout-button" type="button" id="reviewPrev" disabled>Anterior</button><span id="reviewPage"></span><button class="signout-button" type="button" id="reviewNext" disabled>Siguiente</button></div>
         <p>Las propuestas indican qué revisar, no sustituyen la cita original. Las muestras de localizadores no son exhaustivas; la existencia de coordenadas no acredita el respaldo textual de una afirmación. El archivo exportado contiene datos privados.</p>
@@ -548,8 +548,8 @@ body.authenticated #authGate{display:none}
 <script src="./bible-core.js"></script>
 <script src="./bible-vault.js?v=opt-02"></script>
 <script src="./bible-library.js?v=opt-02"></script>
-<script src="./markdown-review-core.js?v=w33e1"></script>
-<script src="./markdown-review.js?v=w33e1"></script>
+<script src="./markdown-review-core.js?v=w33e1-1"></script>
+<script src="./markdown-review.js?v=w33e1-1"></script>
 <script>
 (function(){
   const SUPABASE_URL = "https://okcfqprunrbfuficjcxz.supabase.co";
