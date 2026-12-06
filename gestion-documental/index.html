@@ -251,6 +251,7 @@ body.authenticated #authGate{display:none}
 .bible-result{padding:14px 0;border-top:1px solid var(--line)}.bible-result p{margin:8px 0}.bible-audit p{font-size:12px;border-bottom:1px solid var(--line);padding:8px 0;margin:0}
 .bible-panel[hidden]{display:none!important}
 .bible-cache-panel{margin:16px 0;padding:16px;border-color:var(--line)}.bible-cache-panel h3{margin:0 0 10px;font-size:17px}.bible-cache-panel [hidden]{display:none!important}.bible-cache-badge{display:inline-block;border:1px solid var(--line);padding:7px 12px;border-radius:8px;font-weight:700;font-size:13px;margin:0 0 10px}.bible-cache-badge[data-state="active"]{background:#e4f5e9;color:#175b35;border-color:#9fcfb0}.bible-cache-badge[data-state="locked"]{background:#fff1d5;color:#854d0e;border-color:#e0be77}.bible-cache-badge[data-state="new"]{background:#eaf0f7;color:#39495e;border-color:#b4c4d7}.bible-cache-message:not(:empty){padding:10px 12px;border-left:3px solid var(--gold);background:var(--panel);font-size:13px;line-height:1.5}.bible-cache-delete{color:#b33d3d}.bible-cache-panel details{margin-top:14px}.bible-cache-panel details summary{font-size:13px;cursor:pointer}.bible-cache-panel #bibleCacheInstruction{font-size:13px;line-height:1.5}
+.snp-review-row{border-top:1px solid var(--line);padding:16px 0;overflow-wrap:anywhere}.snp-review-row h4{margin:0 0 8px;font-size:17px}.snp-review-row p{margin:7px 0;line-height:1.55;max-width:none}.snp-review-context{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:12px}.snp-review-row details{padding:10px;border:1px solid var(--line);border-radius:9px}.snp-review-row summary{cursor:pointer;font-weight:600}#markdownReview{scroll-margin-top:90px}
 </style>
 </head>
 <body>
@@ -441,7 +442,8 @@ body.authenticated #authGate{display:none}
           <p>Revisión de resultados, incidencias, observaciones y comprobaciones documentales antes de aprobar.</p>
           <a class="secondary-link" href="#bibleLibrary">Auditoría y consultas bíblicas</a>
           <div class="upload-panel"><button class="signout-button" type="button" id="referenceSummaryButton" disabled>Consultar resultados Markdown</button><p id="referenceSummary" class="upload-message">Inicia sesión para consultar resultados privados.</p><div id="referenceResults"></div><p>La extracción identifica menciones candidatas. El cotejo comprueba coordenadas nativas de las diez ediciones; LBLA 89 es la referencia operativa. No acredita equivalencia textual ni respaldo de las afirmaciones.</p></div>
-          <span class="card-state">Verificación bíblica disponible · W3.2</span>
+          <a class="secondary-link" href="#markdownReview">Abrir revisión detallada de incidencias</a>
+          <span class="card-state">Cotejo y revisión de incidencias · W3.3E</span>
         </article>
         <article class="feature-card" id="historial">
           <div class="feature-top">
@@ -459,6 +461,19 @@ body.authenticated #authGate{display:none}
         </article>
       </section>
 
+
+      <section class="documents-panel" id="markdownReview" aria-labelledby="reviewTitle">
+        <h2 id="reviewTitle">Revisión de incidencias Markdown · W3.3E</h2>
+        <p>Examina cada mención pendiente, ambigua o con distinto resultado entre ediciones. El informe se genera bajo demanda en este navegador a partir del original y los índices privados A, C y D. No activa Render ni modifica archivos.</p>
+        <div class="bible-actions"><button class="signout-button" type="button" id="reviewCatalog" disabled>Cargar recursos comprobados</button></div>
+        <div class="bible-controls"><label>Documento<select id="reviewDocument" disabled></select></label><button class="upload-submit" type="button" id="reviewLoad" disabled>Abrir informe detallado</button></div>
+        <p class="upload-message" id="reviewStatus">Inicia sesión para consultar los informes privados.</p>
+        <p id="reviewStats"></p>
+        <div class="bible-controls"><label>Tipo de incidencia<select id="reviewFilter" disabled><option value="all">Todas</option><option value="extraction">Advertencias de extracción</option><option value="different">Diferencias entre ediciones</option><option value="other">Otras incidencias</option></select></label><label>Buscar cita, línea, sección o causa<input type="search" id="reviewQuery" maxlength="200" disabled></label><button class="signout-button" type="button" id="reviewExport" disabled>Exportar informe JSON completo</button></div>
+        <div id="reviewRows"></div>
+        <div class="bible-actions"><button class="signout-button" type="button" id="reviewPrev" disabled>Anterior</button><span id="reviewPage"></span><button class="signout-button" type="button" id="reviewNext" disabled>Siguiente</button></div>
+        <p>Las propuestas indican qué revisar, no sustituyen la cita original. Las muestras de localizadores no son exhaustivas; la existencia de coordenadas no acredita el respaldo textual de una afirmación. El archivo exportado contiene datos privados.</p>
+      </section>
 
       <section class="documents-panel" aria-labelledby="documentsTitle">
         <h2 id="documentsTitle">Documentos recibidos</h2>
@@ -533,6 +548,8 @@ body.authenticated #authGate{display:none}
 <script src="./bible-core.js"></script>
 <script src="./bible-vault.js?v=opt-02"></script>
 <script src="./bible-library.js?v=opt-02"></script>
+<script src="./markdown-review-core.js?v=w33e1"></script>
+<script src="./markdown-review.js?v=w33e1"></script>
 <script>
 (function(){
   const SUPABASE_URL = "https://okcfqprunrbfuficjcxz.supabase.co";
@@ -546,7 +563,7 @@ body.authenticated #authGate{display:none}
   const MAX_FILE_BYTES = 50 * 1024 * 1024;
   const allowedExtensions = new Set(["pdf","json","md","markdown","docx","doc","html","htm","xml","usfx","txt","csv","tsv","epub","sqlite","db","xlsx","zip"]);
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  let bibleLibrary=null;
+  let bibleLibrary=null,reviewPanel=null;
 
   const byId = id => document.getElementById(id);
   const verifyCoordinatesButton=byId("verifyCoordinatesButton");
@@ -630,6 +647,7 @@ body.authenticated #authGate{display:none}
       documentsBody.innerHTML='<tr><td class="document-empty" colspan="5">Inicia sesión para consultar tus documentos.</td></tr>';
     }
     showFiles();
+    try{reviewPanel?.setUser(currentUser)}catch(error){byId("reviewStatus").textContent="No se pudo actualizar la revisión de incidencias.";}
   }
   function showUploadStatus(message){ uploadMessage.textContent=message; }
   async function refreshDocuments(){
@@ -882,6 +900,7 @@ body.authenticated #authGate{display:none}
     finally{referenceBusy=false;referenceSummaryButton.disabled=!currentUser;}
   }
   referenceSummaryButton.addEventListener("click",readReferenceSummaries);
+  try{if(window.mountSNPReview)reviewPanel=window.mountSNPReview(client,{url:SUPABASE_URL,key:SUPABASE_PUBLISHABLE_KEY});else byId("reviewStatus").textContent="No se pudo cargar el módulo de revisión.";}catch(error){byId("reviewStatus").textContent="No se pudo inicializar la revisión de incidencias.";}
   client.auth.getSession().then(({data,error})=>{
     if(error){loginMessage.textContent="No se pudo comprobar la sesión.";return;}
     setAuthenticated(data.session?.user||null);
