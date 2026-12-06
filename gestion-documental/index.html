@@ -424,12 +424,13 @@ body.authenticated #authGate{display:none}
             <button class="upload-submit" id="normalizeBibleButton" type="button" disabled>Normalizar siguiente Biblia JSON</button>
             <button class="upload-submit" id="normalizeMarkdownButton" type="button" disabled>Procesar siguiente recurso Markdown</button>
             <button class="upload-submit" id="extractReferencesButton" type="button" disabled>Extraer referencias del siguiente Markdown</button>
+            <button class="upload-submit" id="verifyCoordinatesButton" type="button" disabled>Comprobar referencias del siguiente Markdown</button>
             <p>Biblias JSON: hasta 16 MiB. Recursos maestros MD: hasta 2 MiB por archivo. Conserva originales y genera índices privados. El estado procesado en MD indica extracción estructural, no validación de referencias.</p>
             <button class="signout-button" id="refreshInventoryButton" type="button" disabled>Actualizar estados</button>
             <p>Una solicitud procesa un documento. Si el servidor está suspendido por inactividad, la primera solicitud puede tardar más.</p>
             <p class="upload-message" id="inventoryMessage" role="status" aria-live="polite">Inicia sesión para solicitar el inventario.</p>
           </div>
-          <span class="card-state">Inventario, estructura y extracción de referencias · W3.3C</span>
+          <span class="card-state">Inventario, estructura, extracción y cotejo de coordenadas · W3.3D</span>
         </article>
         <article class="feature-card" id="validacion">
           <div class="feature-top">
@@ -439,7 +440,7 @@ body.authenticated #authGate{display:none}
           <h3>Resultados y validación</h3>
           <p>Revisión de resultados, incidencias, observaciones y comprobaciones documentales antes de aprobar.</p>
           <a class="secondary-link" href="#bibleLibrary">Auditoría y consultas bíblicas</a>
-          <div class="upload-panel"><button class="signout-button" type="button" id="referenceSummaryButton" disabled>Consultar resultados Markdown</button><p id="referenceSummary" class="upload-message">Inicia sesión para consultar resultados privados.</p><div id="referenceResults"></div><p>La extracción identifica menciones candidatas, no acredita su validez bíblica ni el contenido asociado.</p></div>
+          <div class="upload-panel"><button class="signout-button" type="button" id="referenceSummaryButton" disabled>Consultar resultados Markdown</button><p id="referenceSummary" class="upload-message">Inicia sesión para consultar resultados privados.</p><div id="referenceResults"></div><p>La extracción identifica menciones candidatas. El cotejo comprueba coordenadas nativas de las diez ediciones; LBLA 89 es la referencia operativa. No acredita equivalencia textual ni respaldo de las afirmaciones.</p></div>
           <span class="card-state">Verificación bíblica disponible · W3.2</span>
         </article>
         <article class="feature-card" id="historial">
@@ -541,6 +542,8 @@ body.authenticated #authGate{display:none}
   const NORMALIZE_URL = "https://scriptura-nexus-worker.onrender.com/normalize-bible";
   const MARKDOWN_URL = "https://scriptura-nexus-worker.onrender.com/normalize-markdown";
   const REFERENCES_URL = "https://scriptura-nexus-worker.onrender.com/extract-markdown-references";
+  const COORDINATES_URL = "https://scriptura-nexus-worker.onrender.com/verify-markdown-coordinates";
+  const verifyCoordinatesButton=byId("verifyCoordinatesButton");
   const MAX_FILE_BYTES = 50 * 1024 * 1024;
   const allowedExtensions = new Set(["pdf","json","md","markdown","docx","doc","html","htm","xml","usfx","txt","csv","tsv","epub","sqlite","db","xlsx","zip"]);
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
@@ -610,7 +613,7 @@ body.authenticated #authGate{display:none}
     inventoryButton.disabled=!user||inventoryBusy;
     normalizeBibleButton.disabled=!user||inventoryBusy;
     normalizeMarkdownButton.disabled=!user||inventoryBusy;
-    extractReferencesButton.disabled=!user||inventoryBusy;referenceSummaryButton.disabled=!user||referenceBusy;
+    extractReferencesButton.disabled=!user||inventoryBusy;verifyCoordinatesButton.disabled=!user||inventoryBusy;referenceSummaryButton.disabled=!user||referenceBusy;
     if(previousUserId!==currentUser?.id){referenceResults.replaceChildren();referenceSummary.textContent=user?"Consulta los resultados del extractor sin activar Render.":"Inicia sesión para consultar resultados privados.";}
     refreshInventoryButton.disabled=!user;
     manifestUsage.disabled=!user||manifestBusy;manifestExport.disabled=!user||manifestBusy;
@@ -791,8 +794,8 @@ body.authenticated #authGate{display:none}
   async function requestProcessing(mode){
     if(!currentUser||inventoryBusy) return;
     const userId=currentUser.id;
-    inventoryBusy=true;inventoryButton.disabled=true;normalizeBibleButton.disabled=true;normalizeMarkdownButton.disabled=true;extractReferencesButton.disabled=true;
-    const modeConfig={inventory:{url:INVENTORY_URL,label:"inventario"},bible:{url:NORMALIZE_URL,label:"normalización bíblica"},markdown:{url:MARKDOWN_URL,label:"procesamiento Markdown"},references:{url:REFERENCES_URL,label:"extracción de referencias"}}[mode];
+    inventoryBusy=true;inventoryButton.disabled=true;normalizeBibleButton.disabled=true;normalizeMarkdownButton.disabled=true;extractReferencesButton.disabled=true;verifyCoordinatesButton.disabled=true;
+    const modeConfig={inventory:{url:INVENTORY_URL,label:"inventario"},bible:{url:NORMALIZE_URL,label:"normalización bíblica"},markdown:{url:MARKDOWN_URL,label:"procesamiento Markdown"},references:{url:REFERENCES_URL,label:"extracción de referencias"},coordinates:{url:COORDINATES_URL,label:"cotejo de coordenadas bíblicas"}}[mode];
     inventoryMessage.textContent="Solicitando "+modeConfig.label+" al motor Python. Si está suspendido, debe reactivarse.";
     const endpoint=modeConfig.url;
     try{
@@ -811,17 +814,17 @@ body.authenticated #authGate{display:none}
       const result=await response.json();
       if(currentUser?.id!==userId) return;
       const messages={
-        succeeded:mode==="references"?"Referencias candidatas registradas. Consulta Resultados y validación; el cotejo bíblico sigue pendiente.":mode==="markdown"?"Procesamiento estructural Markdown completado. Índice privado registrado; validación de referencias pendiente.":mode==="bible"?"Normalización bíblica completada. El índice se registró en el almacenamiento privado. Consulta el estado del documento.":"Inventario completado. Consulta el estado del documento en el registro.",
+        succeeded:mode==="coordinates"?"Cotejo de coordenadas registrado en las diez ediciones. Consulta Resultados y validación; el respaldo textual sigue pendiente.":mode==="references"?"Referencias candidatas registradas. Consulta Resultados y validación; el cotejo bíblico sigue pendiente.":mode==="markdown"?"Procesamiento estructural Markdown completado. Índice privado registrado; validación de referencias pendiente.":mode==="bible"?"Normalización bíblica completada. El índice se registró en el almacenamiento privado. Consulta el estado del documento.":"Inventario completado. Consulta el estado del documento en el registro.",
         needs_review:"Inventario terminado con observaciones. El documento requiere revisión.",
         failed:"El trabajo terminó con un error registrado. Consulta el estado del documento.",
         busy:"Ya hay un trabajo activo. Actualiza los estados antes de volver a solicitar.",
-        no_job:mode==="references"?"No hay nuevos Markdown elegibles para extraer referencias. Consulta los resultados antes de repetir.":mode==="markdown"?"No hay nuevos recursos Markdown inventariados elegibles. Revisa los estados antes de repetir.":mode==="bible"?"No hay Biblias JSON pendientes de normalización que cumplan los requisitos.":"No hay trabajos de inventario pendientes que cumplan los requisitos."
+        no_job:mode==="coordinates"?"No hay nuevos Markdown elegibles para cotejar. Consulta los resultados y revisa posibles errores antes de repetir.":mode==="references"?"No hay nuevos Markdown elegibles para extraer referencias. Consulta los resultados antes de repetir.":mode==="markdown"?"No hay nuevos recursos Markdown inventariados elegibles. Revisa los estados antes de repetir.":mode==="bible"?"No hay Biblias JSON pendientes de normalización que cumplan los requisitos.":"No hay trabajos de inventario pendientes que cumplan los requisitos."
       };
       inventoryMessage.textContent=messages[result.outcome]||"Respuesta no reconocida. Actualiza los estados.";
     }catch(e){
       if(currentUser?.id===userId) inventoryMessage.textContent=e.message==="session"?"Sesión no disponible. Vuelve a iniciar sesión.":"No se pudo confirmar el resultado. Actualiza los estados antes de solicitar nuevamente.";
     }finally{
-      inventoryBusy=false;inventoryButton.disabled=!currentUser;normalizeBibleButton.disabled=!currentUser;normalizeMarkdownButton.disabled=!currentUser;extractReferencesButton.disabled=!currentUser;
+      inventoryBusy=false;inventoryButton.disabled=!currentUser;normalizeBibleButton.disabled=!currentUser;normalizeMarkdownButton.disabled=!currentUser;extractReferencesButton.disabled=!currentUser;verifyCoordinatesButton.disabled=!currentUser;
       if(currentUser?.id===userId) await refreshDocuments();
     }
   }
@@ -829,25 +832,33 @@ body.authenticated #authGate{display:none}
   normalizeBibleButton.addEventListener("click",()=>requestProcessing("bible"));
   normalizeMarkdownButton.addEventListener("click",()=>requestProcessing("markdown"));
   extractReferencesButton.addEventListener("click",()=>requestProcessing("references"));
+  verifyCoordinatesButton.addEventListener("click",()=>requestProcessing("coordinates"));
   async function readReferenceSummaries(){
     if(!currentUser||referenceBusy)return;
     const owner=currentUser.id;referenceBusy=true;referenceSummaryButton.disabled=true;referenceSummary.textContent="Consultando metadatos privados…";referenceResults.replaceChildren();
     try{
       const rows=[];
       for(let offset=0;offset<10000;offset+=100){
-        const {data,error}=await client.from("snp_documents").select("id,original_name,status,reference_summary:metadata->w33c_references").eq("owner_id",owner).in("document_category",["contexto_libro","contexto_bloque"]).order("id",{ascending:true}).range(offset,offset+99);
+        const {data,error}=await client.from("snp_documents").select("id,original_name,status,reference_summary:metadata->w33c_references,coordinate_summary:metadata->w33d_coordinates").eq("owner_id",owner).in("document_category",["contexto_libro","contexto_bloque"]).order("id",{ascending:true}).range(offset,offset+99);
         if(currentUser?.id!==owner)return;
         if(error||!Array.isArray(data))throw Error("No se pudieron consultar los resultados privados.");
         rows.push(...data);if(data.length<100)break;if(offset===9900)throw Error("El registro supera el límite provisional.");
       }
-      let finished=0,total=0,review=0;
+      let finished=0,total=0,review=0,checked=0,checkedTotal=0;
       for(const row of rows){
         const info=row.reference_summary,c=info?.counts,p=document.createElement("p");
-        if(c&&info.scope==="reference_candidates_unverified"){finished++;total+=Number(c.candidate_count);review+=Number(c.needs_review);p.textContent=row.original_name+" · "+c.candidate_count+" menciones candidatas · "+c.needs_review+" con advertencias · cotejo pendiente."}
+        if(c&&info.scope==="reference_candidates_unverified"){finished++;total+=Number(c.candidate_count);review+=Number(c.needs_review);
+          p.textContent=row.original_name+" · "+c.candidate_count+" menciones candidatas · "+c.needs_review+" con advertencias de extracción.";
+          const v=row.coordinate_summary,counts=v?.counts,base=counts?.primary_counts;
+          if(base&&v.scope==="native_coordinate_check_not_textual_validation"&&counts.candidate_count===c.candidate_count){
+            checked++;checkedTotal+=Number(counts.candidate_count);
+            p.textContent+=" Cotejo registrado (10 ediciones). LBLA: "+base.exists+" existentes, "+base.absent+" ausentes, "+base.partial+" parciales, "+base.ambiguous+" ambiguas, "+base.pending+" pendientes. "+counts.different_status_count+" con distinto estado entre ediciones.";
+          }else p.textContent+=" Cotejo pendiente.";
+        }
         else p.textContent=row.original_name+" · extracción no registrada.";
         referenceResults.append(p);
       }
-      referenceSummary.textContent=finished+" de "+rows.length+" recursos con extracción registrada · "+total+" menciones · "+review+" con advertencias. Consulta de metadatos, sin Render.";
+      referenceSummary.textContent=finished+" de "+rows.length+" recursos con extracción registrada · "+total+" menciones · "+review+" con advertencias de extracción. Cotejo: "+checked+" de "+finished+" recursos, "+checkedTotal+" menciones registradas. Consulta de metadatos, sin Render.";
     }catch(err){if(currentUser?.id===owner)referenceSummary.textContent=err instanceof Error?err.message:"Consulta no disponible."}
     finally{referenceBusy=false;referenceSummaryButton.disabled=!currentUser;}
   }
