@@ -40,12 +40,31 @@
   manifest.version_id=await sha(new TextEncoder().encode(JSON.stringify(manifest)),cryptoImpl);
   return {schema:"snp-w33e36e3-private-result-v1",identity:"lucas",source_sha256:SHA,candidate_count:N,evaluations:N*10,real_coordinate_reprocessing:true,production_writes:0,approved:false,active:false,counts:summarize(parts),source,editions:entries,manifest};
  }
+ const CONSERVED_VERSION="2ec36be21b66e5f90fde9f99b65e44987ff03be093ce8beea90cbaa11bc65220";
+ const CONSERVED_HASH="73771cd79fe47f9e8d87bb26040f3409551fa9809ecce8f084cab100aebaa275";
+ function decodeStoredHex(value){
+  check(typeof value==="string"&&value.startsWith("\\x")&&value.length>=6&&value.length<=16777218&&value.length%2===0&&/^[0-9a-fA-F]+$/.test(value.slice(2)),"Formato binario conservado incompatible.");
+  const bytes=new Uint8Array((value.length-2)/2);
+  for(let i=0;i<bytes.length;i++)bytes[i]=parseInt(value.slice(2+i*2,4+i*2),16);
+  return bytes;
+ }
+ async function verifyConserved(row,cryptoImpl=root.crypto){
+  check(row?.version_id===CONSERVED_VERSION&&row.export_sha256===CONSERVED_HASH&&row.state==="conserved_experimental"&&row.active===false&&row.production_authorized===false,"Versión conservada incompatible.");
+  const bytes=decodeStoredHex(row.export_bytes);
+  check(bytes.length===1243257&&await sha(bytes,cryptoImpl)===CONSERVED_HASH,"Huella del archivo conservado incompatible.");
+  const stored=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
+  check(stored.schema==="snp-w33e36e3-private-result-v1"&&stored.identity==="lucas"&&stored.real_coordinate_reprocessing===true&&stored.production_writes===0&&stored.approved===false&&stored.active===false&&stored.source_sha256===SHA&&stored.candidate_count===N&&stored.evaluations===N*10&&Array.isArray(stored.editions)&&stored.editions.length===10,"Exportación conservada incompatible.");
+  const parts=Object.fromEntries(stored.editions.map(e=>[e.edition.edition,e]));
+  const checked=await assemble(stored.source,parts,cryptoImpl);
+  check(checked.manifest.version_id===CONSERVED_VERSION&&JSON.stringify(checked.manifest)===JSON.stringify(stored.manifest)&&STATES.every(k=>checked.counts[k]===stored.counts[k]),"Manifiesto o recuentos conservados incompatibles.");
+  return {stored,parts,bytes};
+ }
  function mount(client){
-  const by=id=>document.getElementById(id),run=by("pilotLucasE3Run"),save=by("pilotLucasE3Download"),status=by("pilotLucasE3Status"),rows=by("pilotLucasE3Rows");
-  let user=null,generation=0,busy=false,source=null,parts={},result=null;
-  function sync(){run.disabled=!user||busy||!!result;save.disabled=!user||busy||!result}
+  const by=id=>document.getElementById(id),run=by("pilotLucasE3Run"),save=by("pilotLucasE3Download"),load=by("pilotLucasE3Load"),status=by("pilotLucasE3Status"),rows=by("pilotLucasE3Rows");
+  let user=null,generation=0,busy=false,source=null,parts={},result=null,conservedBytes=null;
+  function sync(){run.disabled=!user||busy||!!result;save.disabled=!user||busy||!result;load.disabled=!user||busy}
   function render(){rows.replaceChildren();for(const e of EDITIONS){if(!parts[e])continue;const p=document.createElement("p");p.textContent=e+" · 4.948 evaluaciones · "+parts[e].counts.exists+" existentes · "+parts[e].counts.ambiguous+" ambiguas · "+parts[e].counts.pending+" pendientes · "+parts[e].counts.absent+" ausentes · "+parts[e].counts.partial+" parciales";rows.append(p)}}
-  function setUser(next){if(user?.id!==next?.id){generation++;busy=false;source=null;parts={};result=null;rows.replaceChildren();status.textContent=next?"Selecciona Procesar Lucas.":"Inicia sesión para ejecutar el piloto."}user=next||null;sync()}
+  function setUser(next){if(user?.id!==next?.id){generation++;busy=false;source=null;parts={};result=null;conservedBytes=null;rows.replaceChildren();status.textContent=next?"Selecciona Procesar Lucas.":"Inicia sesión para ejecutar el piloto."}user=next||null;sync()}
   async function process(){
    if(!user||busy||result)return;const id=user.id,g=++generation;busy=true;sync();
    const current=()=>g===generation&&user?.id===id;
@@ -65,10 +84,26 @@
    }catch(e){if(current())status.textContent=(e instanceof Error?e.message:"No se confirmó la ejecución.")+" · "+Object.keys(parts).length+"/10 ediciones conservadas en esta sesión."}
    finally{if(current()){busy=false;sync()}}
   }
+ async function loadConserved(){
+   if(!user||busy)return;const id=user.id,g=++generation;busy=true;sync();
+   const current=()=>g===generation&&user?.id===id;
+   status.textContent="Consultando Lucas conservado y verificando 22 productos…";
+   try{
+    const {data,error}=await client.from("snp_lucas_pilot_exports").select("version_id,export_sha256,export_bytes,state,active,production_authorized").eq("version_id",CONSERVED_VERSION).single();
+    if(!current())return;
+    check(!error&&data,"No se pudo recuperar la versión privada de Lucas.");
+    const checked=await verifyConserved(data);
+    if(!current())return;
+    result=checked.stored;source=result.source;parts=checked.parts;conservedBytes=checked.bytes;render();
+    status.textContent="Lucas E.3 conservado · 10/10 ediciones · 49.480 evaluaciones · 22/22 productos íntegros · no activa. Puedes exportar el archivo original.";
+   }catch(e){if(current())status.textContent=e instanceof Error?e.message:"No se pudo verificar la versión conservada."}
+   finally{if(current()){busy=false;sync()}}
+  }
+  load.addEventListener("click",loadConserved);
   run.addEventListener("click",process);
-  save.addEventListener("click",()=>{if(!user||busy||!result)return;const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_LUCAS_W33E36E3_resultado_privado.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+  save.addEventListener("click",()=>{if(!user||busy||!result)return;const url=URL.createObjectURL(new Blob([conservedBytes||JSON.stringify(result,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_LUCAS_W33E36E3_resultado_privado.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
   sync();return{setUser};
  }
  root.mountSNPLucasE3=mount;
- if(typeof module!=="undefined"&&module.exports)module.exports={verify,verifyProduct,assemble,summarize,PINS,EDITIONS,SHA,A,C,N};
+ if(typeof module!=="undefined"&&module.exports)module.exports={verify,verifyProduct,assemble,summarize,PINS,EDITIONS,SHA,A,C,N,decodeStoredHex,verifyConserved,CONSERVED_VERSION,CONSERVED_HASH};
 })(typeof window!=="undefined"?window:globalThis);

@@ -512,11 +512,12 @@ body.authenticated #authGate{display:none}
         <p>Cotejo de 4.948 menciones con diez índices privados. Operación experimental, de solo lectura. No activa ni sustituye versiones.</p>
         <div class="bible-actions">
           <button class="upload-submit" type="button" id="pilotLucasE3Run" disabled>Procesar Lucas (49.480 evaluaciones)</button>
+          <button class="signout-button" type="button" id="pilotLucasE3Load" disabled>Consultar Lucas conservado</button>
           <button class="signout-button" type="button" id="pilotLucasE3Download" disabled>Exportar Lucas E.3 (JSON)</button>
         </div>
         <p class="upload-message" id="pilotLucasE3Status" role="status" aria-live="polite">Inicia sesión para ejecutar el piloto.</p>
         <div id="pilotLucasE3Rows"></div>
-        <p>Si falla una edición, vuelve a pulsar el botón para continuar con las restantes sin recargar. Exporta antes de cerrar la página.</p>
+        <p>La versión E.3 conservada permite recuperar los 22 productos sin reprocesar. Si ejecutas un nuevo piloto y falla una edición, puedes continuar con las restantes sin recargar. Exporta antes de cerrar la página.</p>
       </section>
 
       <section class="documents-panel" id="pilotVersions" aria-labelledby="pilotVersionsTitle">
@@ -609,7 +610,7 @@ body.authenticated #authGate{display:none}
 <script src="./pilot-d4b.js?v=1"></script>
 <script src="./pilot-d5r.js?v=1"></script>
 <script src="./pilot-versions.js?v=1"></script>
-<script src="./pilot-lucas-e3.js?v=1"></script>
+<script src="./pilot-lucas-e3.js?v=2"></script>
 <script>
 (function(){
   const SUPABASE_URL = "https://okcfqprunrbfuficjcxz.supabase.co";
