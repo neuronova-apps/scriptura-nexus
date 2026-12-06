@@ -1,7 +1,7 @@
 name: Pentateuch private panel
 on:
   push:
-    branches: [test/w33e374-pentateuch-panel, test/w33e374b-conserved]
+    branches: [test/w33e374-pentateuch-panel, test/w33e374b-conserved, test/w33e375-private-conservation]
 permissions:
   contents: read
 jobs:

@@ -15,3 +15,12 @@ test("conserved identities excluded from processing",()=>{assert.equal(CONSERVED
 function mockConserved(identity,wrong=false){const p=CONSERVED[identity],prior="a".repeat(64);let calls=0;return {from(table){assert.equal(table,"snp_pilot_versions");return {select(){return this},eq(){return this},async single(){calls++;return calls===1?{data:{document_id:p.doc,version_id:p.version,source_sha256:wrong?"bad":p.sha,stage:"D5R",candidate_count:p.n,evaluations:p.n*10,manifest:{previous_reference_sha256:prior}}}:{data:{manifest:{products:{C:{sha256:prior}}}}}}}}}}
 test("load conserved masters",async()=>{for(const id of Object.keys(CONSERVED)){const r=await loadConserved(mockConserved(id),id,async row=>row);assert.equal(r.evaluations,CONSERVED[id].n*10)}});
 test("reject wrong conserved source",async()=>assert.rejects(loadConserved(mockConserved("GENESIS",true),"GENESIS",async row=>row)));
+
+const {REMOTE,verifyRemote,decodeStoredHex}=require("../gestion-documental/pilot-pentateuch.js");
+async function remoteFixture(){const f=fixture(),r=await assemble(f.identity,f.source,f.parts,webcrypto),b=Buffer.from(JSON.stringify(r,null,2)),hash=createHash("sha256").update(b).digest("hex"),pins={EXODO:[r.manifest.version_id,hash,b.length]},row={identity:"EXODO",version_id:r.manifest.version_id,export_sha256:hash,export_bytes:"\\x"+b.toString("hex"),candidate_count:801,evaluations:8010,active:false,production_authorized:false};return {r,b,pins,row}}
+test("four pinned saved exports",()=>assert.equal(Object.keys(REMOTE).length,4));
+test("recover exact original bytes",async()=>{const f=await remoteFixture(),x=await verifyRemote(f.row,"EXODO",webcrypto,f.pins);assert.deepEqual(Buffer.from(x.bytes),f.b);assert.equal(x.stored.evaluations,8010)});
+test("tampered saved file rejected",async()=>{const f=await remoteFixture();f.row.export_bytes=f.row.export_bytes.slice(0,-2)+"00";await assert.rejects(verifyRemote(f.row,"EXODO",webcrypto,f.pins))});
+test("wrong identity rejected",async()=>{const f=await remoteFixture();await assert.rejects(verifyRemote(f.row,"LEVITICO",webcrypto,f.pins))});
+test("active saved result rejected",async()=>{const f=await remoteFixture();f.row.active=true;await assert.rejects(verifyRemote(f.row,"EXODO",webcrypto,f.pins))});
+test("invalid bytea rejected",()=>assert.throws(()=>decodeStoredHex("\\xzz")));

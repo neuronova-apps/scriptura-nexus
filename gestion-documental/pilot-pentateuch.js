@@ -44,14 +44,39 @@
   manifest.version_id=await sha(new TextEncoder().encode(JSON.stringify(manifest)),cryptoImpl);
   return {schema:"snp-w33e37-4-private-result-v1",identity,source,editions:entries,counts,manifest,evaluations:manifest.evaluations,real_coordinate_reprocessing:true,production_writes:0,approved:false,active:false};
  }
+
+ const REMOTE=Object.freeze({"EXODO":["a06e1af6f85fab6eff5e9032a842079b7e6a42f910a01827bbf370ca51c33be8","482dc2deba68ccfcf0f581f6002b833c619cbc66180f4598dc59cdb7fdb8eab1",275506],"LEVITICO":["70530c24b18d36f66ecb687451bb2c355399b9a68ca9e3da008fa9b6e20d9953","c1ba7814b7ca1f31274fb1424e671db5a83bc02dfb55d8d0d183da8d12532b5b",258576],"NUMEROS":["7dd58e44f52e68c7456faf7c73afb5b2ed815fee1d3f7234cf5554400737aa29","22df186eb268e427187f9cc8c4ea32af58ed6e330f508189f148cfc90d7ed67a",231919],"DEUTERONOMIO":["b3bc307e8c2059fe758490de7764ace62672e11e2dc4e041d8340e8906093ec3","0489365eb6c33ec13a1f9847936b1006db33d0c20055aa05968fbb563c1c4a63",172548]});
+ function decodeStoredHex(value){
+  check(typeof value==="string"&&value.startsWith("\\x")&&value.length<=16777218&&/^(?:[0-9a-f]{2})+$/i.test(value.slice(2)),"Archivo conservado incompatible.");
+  return Uint8Array.from(value.slice(2).match(/../g),x=>parseInt(x,16));
+ }
+ async function verifyRemote(row,identity,cryptoImpl=root.crypto,pins=REMOTE){
+  const pin=pins[identity],m=MASTERS[identity];
+  check(pin&&m&&row?.identity===identity&&row.version_id===pin[0]&&row.export_sha256===pin[1]&&row.candidate_count===m.n&&row.evaluations===m.n*10&&row.active===false&&row.production_authorized===false,"Versión remota incompatible.");
+  const bytes=decodeStoredHex(row.export_bytes);
+  check(bytes.length===pin[2]&&await sha(bytes,cryptoImpl)===pin[1],"Huella del archivo conservado incompatible.");
+  const stored=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
+  check(stored.schema==="snp-w33e37-4-private-result-v1"&&stored.identity===identity&&stored.evaluations===m.n*10&&stored.approved===false&&stored.active===false&&stored.production_writes===0&&stored.real_coordinate_reprocessing===true&&Array.isArray(stored.editions)&&stored.editions.length===10,"Resultado incompatible.");
+  const parts=Object.fromEntries(stored.editions.map(x=>[x.edition.edition,x]));
+  const checked=await assemble(identity,stored.source,parts,cryptoImpl);
+  check(checked.manifest.version_id===pin[0]&&JSON.stringify(checked.manifest)===JSON.stringify(stored.manifest)&&STATES.every(k=>checked.counts[k]===stored.counts[k]),"Manifiesto o recuentos incompatibles.");
+  return {stored,bytes,parts};
+ }
+ async function loadRemote(client,identity){
+  const pin=REMOTE[identity];check(pin,"Maestro no conservado.");
+  const {data,error}=await client.from("snp_pentateuch_pilot_exports").select("identity,version_id,export_sha256,export_bytes,candidate_count,evaluations,active,production_authorized").eq("identity",identity).eq("version_id",pin[0]).single();
+  check(!error&&data,"No se pudo recuperar la versión privada. No se ha reprocesado.");
+  return verifyRemote(data,identity);
+ }
+
  function mount(client){
   const by=id=>document.getElementById(id),select=by("pentMaster"),run=by("pentRun"),save=by("pentExport"),status=by("pentStatus"),rows=by("pentRows");
   let user=null,generation=0,busy=false,cache={};
   const chosen=()=>select.value;
-  function sync(){run.textContent=CONSERVED[chosen()]?"Consultar versión conservada":"Procesar maestro";select.disabled=!user||busy;run.disabled=!user||busy||!!cache[chosen()]?.result;save.disabled=!user||busy||!cache[chosen()]?.result}
+  function sync(){run.textContent=(CONSERVED[chosen()]||REMOTE[chosen()])?"Consultar versión conservada":"Procesar maestro";select.disabled=!user||busy;run.disabled=!user||busy||!!cache[chosen()]?.result;save.disabled=!user||busy||!cache[chosen()]?.result}
   function render(){rows.replaceChildren();const s=cache[chosen()];if(CONSERVED[chosen()]&&s?.result){const p=document.createElement("p");p.textContent="D5R · "+s.result.candidate_count+" menciones · "+s.result.evaluations+" evaluaciones · 3/3 productos íntegros · no activa.";rows.append(p);return}for(const e of EDITIONS){if(!s?.parts[e])continue;const p=document.createElement("p"),c=s.parts[e].counts;p.textContent=e+" · "+c.exists+" existentes · "+c.ambiguous+" ambiguas · "+c.pending+" pendientes · "+c.absent+" ausentes · "+c.partial+" parciales";rows.append(p)}}
   function setUser(next){if(user?.id!==next?.id){generation++;busy=false;cache={};rows.replaceChildren();status.textContent=next?"Selecciona un maestro.":"Inicia sesión."}user=next||null;sync()}
-  select.addEventListener("change",()=>{render();status.textContent=cache[chosen()]?.result?"Versión verificada; exporta el resultado.":CONSERVED[chosen()]?"Consulta la versión conservada sin reprocesar.":"Selecciona Procesar maestro.";sync()});
+  select.addEventListener("change",()=>{render();status.textContent=cache[chosen()]?.result?"Versión verificada; exporta el resultado.":(CONSERVED[chosen()]||REMOTE[chosen()])?"Consulta la versión conservada sin reprocesar.":"Selecciona Procesar maestro.";sync()});
   run.addEventListener("click",async()=>{
    if(!user||busy||cache[chosen()]?.result)return;
    const id=user.id,g=++generation,identity=chosen();busy=true;sync();
@@ -65,15 +90,16 @@
    }
    try{
     if(CONSERVED[identity]){status.textContent="Verificando versión D5R conservada…";const result=await loadConserved(client,identity);if(!current())return;s.result=result;render();status.textContent="Versión conservada verificada. Puedes exportarla sin reprocesar.";return}
+    if(REMOTE[identity]){status.textContent="Recuperando archivo privado…";const recovered=await loadRemote(client,identity);if(!current())return;s.result=recovered.stored;s.parts=recovered.parts;s.bytes=recovered.bytes;render();status.textContent="Versión conservada · 10/10 ediciones · "+s.result.evaluations+" evaluaciones · 22/22 productos íntegros · no activa. Exporta el archivo original.";return}
     if(!s.source){status.textContent="Verificando fuente…";const src=await request("source");if(!current())return;s.source=src}
     for(const e of EDITIONS){if(s.parts[e])continue;status.textContent="Procesando "+e+" · "+Object.keys(s.parts).length+"/10";const p=await request(e);if(!current())return;s.parts[e]=p;render()}
     const result=await assemble(identity,s.source,s.parts);if(!current())return;s.result=result;status.textContent="10/10 ediciones · "+result.evaluations+" evaluaciones · 22/22 productos íntegros · no activo. Exporta el resultado.";
    }catch(e){if(current())status.textContent=e.message+" · "+Object.keys(s.parts).length+"/10 ediciones en esta sesión."}
    finally{if(current()){busy=false;sync()}}
   });
-  save.addEventListener("click",()=>{const r=cache[chosen()]?.result;if(!user||busy||!r)return;const url=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_"+chosen()+(CONSERVED[chosen()]?"_D5R_privado.json":"_W33E374_privado.json");document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+  save.addEventListener("click",()=>{const r=cache[chosen()]?.result;if(!user||busy||!r)return;const url=URL.createObjectURL(new Blob([cache[chosen()].bytes||JSON.stringify(r,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_"+chosen()+(CONSERVED[chosen()]?"_D5R_privado.json":"_W33E374_privado.json");document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
   sync();return{setUser};
  }
  root.mountSNPPentateuch=mount;
- if(typeof module!=="undefined"&&module.exports)module.exports={MASTERS,EDITIONS,PINS,verify,assemble,CONSERVED,loadConserved};
+ if(typeof module!=="undefined"&&module.exports)module.exports={MASTERS,EDITIONS,PINS,verify,assemble,CONSERVED,loadConserved,REMOTE,decodeStoredHex,verifyRemote,loadRemote};
 })(typeof window!=="undefined"?window:globalThis);
