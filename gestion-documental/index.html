@@ -507,6 +507,18 @@ body.authenticated #authGate{display:none}
         <p>Exporta cada resultado antes de cerrar o recargar. Conserva también los resultados D.4B. La existencia de coordenadas no acredita equivalencia textual.</p>
       </section>
 
+      <section class="documents-panel" id="pilotLucasE3" aria-labelledby="pilotLucasE3Title">
+        <h2 id="pilotLucasE3Title">Piloto Lucas · W3.3E.3.6E.3</h2>
+        <p>Cotejo de 4.948 menciones con diez índices privados. Operación experimental, de solo lectura. No activa ni sustituye versiones.</p>
+        <div class="bible-actions">
+          <button class="upload-submit" type="button" id="pilotLucasE3Run" disabled>Procesar Lucas (49.480 evaluaciones)</button>
+          <button class="signout-button" type="button" id="pilotLucasE3Download" disabled>Exportar Lucas E.3 (JSON)</button>
+        </div>
+        <p class="upload-message" id="pilotLucasE3Status" role="status" aria-live="polite">Inicia sesión para ejecutar el piloto.</p>
+        <div id="pilotLucasE3Rows"></div>
+        <p>Si falla una edición, vuelve a pulsar el botón para continuar con las restantes sin recargar. Exporta antes de cerrar la página.</p>
+      </section>
+
       <section class="documents-panel" id="pilotVersions" aria-labelledby="pilotVersionsTitle">
         <h2 id="pilotVersionsTitle">Versiones privadas conservadas · W3.3E.3.6D.5R.6</h2>
         <p>Consulta las versiones experimentales conservadas de Génesis y Pentateuco. Ninguna sustituye los índices activos. El acceso y las descargas son de solo lectura.</p>
@@ -597,6 +609,7 @@ body.authenticated #authGate{display:none}
 <script src="./pilot-d4b.js?v=1"></script>
 <script src="./pilot-d5r.js?v=1"></script>
 <script src="./pilot-versions.js?v=1"></script>
+<script src="./pilot-lucas-e3.js?v=1"></script>
 <script>
 (function(){
   const SUPABASE_URL = "https://okcfqprunrbfuficjcxz.supabase.co";
@@ -610,7 +623,7 @@ body.authenticated #authGate{display:none}
   const MAX_FILE_BYTES = 50 * 1024 * 1024;
   const allowedExtensions = new Set(["pdf","json","md","markdown","docx","doc","html","htm","xml","usfx","txt","csv","tsv","epub","sqlite","db","xlsx","zip"]);
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  let bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null;
+  let bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null;
 
   const byId = id => document.getElementById(id);
   const verifyCoordinatesButton=byId("verifyCoordinatesButton");
@@ -677,6 +690,7 @@ body.authenticated #authGate{display:none}
     pilotPanel?.setUser(currentUser);
     pilotD5RPanel?.setUser(currentUser);
     pilotVersionsPanel?.setUser(currentUser);
+    pilotLucasE3Panel?.setUser(currentUser);
     inventoryButton.disabled=!user||inventoryBusy;
     normalizeBibleButton.disabled=!user||inventoryBusy;
     normalizeMarkdownButton.disabled=!user||inventoryBusy;
@@ -954,6 +968,7 @@ body.authenticated #authGate{display:none}
   try{pilotPanel=window.mountSNPD4B(client)}catch(error){byId("pilotD4BStatus").textContent="No se pudo inicializar el piloto privado.";}
   try{pilotD5RPanel=window.mountSNPD5R(client)}catch(error){byId("pilotD5RStatus").textContent="No se pudo inicializar el piloto corregido.";}
   try{pilotVersionsPanel=window.mountSNPPilotVersions(client)}catch(error){byId("pilotVersionsStatus").textContent="No se pudo inicializar la consulta de versiones.";}
+  try{pilotLucasE3Panel=window.mountSNPLucasE3(client)}catch(error){byId("pilotLucasE3Status").textContent="No se pudo inicializar Lucas E.3.";}
   client.auth.getSession().then(({data,error})=>{
     if(error){loginMessage.textContent="No se pudo comprobar la sesión.";return;}
     setAuthenticated(data.session?.user||null);
