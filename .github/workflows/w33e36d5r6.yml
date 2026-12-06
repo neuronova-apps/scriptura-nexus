@@ -1,0 +1,15 @@
+name: D5R6 private version library
+on:
+  push:
+    branches: [test/w33e36d5r6-version-library]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check gestion-documental/pilot-versions.js
+      - run: node --test tests/pilot-versions.test.cjs tests/pilot-d5r.test.cjs tests/pilot-d4b.test.cjs tests/markdown-review-core.test.cjs
