@@ -9,3 +9,9 @@ test("wrong lineage",async()=>{const f=fixture();f.parts.NBLA.reference_sha256="
 test("tamper",async()=>{const f=fixture();f.source.products.A.content="AAAA";await assert.rejects(verify(f.source,f.identity,"source",null,webcrypto))});
 test("wrong edition",async()=>{const f=fixture();f.parts.NBLA.edition.version_id="bad";await assert.rejects(assemble(f.identity,f.source,f.parts,webcrypto))});
 test("active denied",async()=>{const f=fixture();f.source.active=true;await assert.rejects(assemble(f.identity,f.source,f.parts,webcrypto))});
+
+const {CONSERVED,loadConserved}=require("../gestion-documental/pilot-pentateuch.js");
+test("conserved identities excluded from processing",()=>{assert.equal(CONSERVED.GENESIS.n+CONSERVED.PENTATEUCO.n,1201);assert.equal(MASTERS.GENESIS,undefined);assert.equal(MASTERS.PENTATEUCO,undefined)});
+function mockConserved(identity,wrong=false){const p=CONSERVED[identity],prior="a".repeat(64);let calls=0;return {from(table){assert.equal(table,"snp_pilot_versions");return {select(){return this},eq(){return this},async single(){calls++;return calls===1?{data:{document_id:p.doc,version_id:p.version,source_sha256:wrong?"bad":p.sha,stage:"D5R",candidate_count:p.n,evaluations:p.n*10,manifest:{previous_reference_sha256:prior}}}:{data:{manifest:{products:{C:{sha256:prior}}}}}}}}}}
+test("load conserved masters",async()=>{for(const id of Object.keys(CONSERVED)){const r=await loadConserved(mockConserved(id),id,async row=>row);assert.equal(r.evaluations,CONSERVED[id].n*10)}});
+test("reject wrong conserved source",async()=>assert.rejects(loadConserved(mockConserved("GENESIS",true),"GENESIS",async row=>row)));

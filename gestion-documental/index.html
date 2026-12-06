@@ -510,7 +510,7 @@ body.authenticated #authGate{display:none}
       <section class="documents-panel" id="pilotPentateuch" aria-labelledby="pentTitle">
         <h2 id="pentTitle">Pentateuco · W3.3E.3.7.4</h2>
         <p>Procesamiento experimental privado, por maestro. Génesis y el bloque Pentateuco conservan D5R. Los resultados nuevos no se activan. Exporta cada maestro antes de cerrar la página; la conservación remota se tratará en W3.3E.3.7.5.</p>
-        <label for="pentMaster">Maestro</label><select id="pentMaster" disabled><option value="EXODO">Éxodo</option><option value="LEVITICO">Levítico</option><option value="NUMEROS">Números</option><option value="DEUTERONOMIO">Deuteronomio</option></select>
+        <label for="pentMaster">Maestro</label><select id="pentMaster" disabled><option value="GENESIS">Génesis · conservado D5R</option><option value="EXODO">Éxodo</option><option value="LEVITICO">Levítico</option><option value="NUMEROS">Números</option><option value="DEUTERONOMIO">Deuteronomio</option><option value="PENTATEUCO">Pentateuco (bloque) · conservado D5R</option></select>
         <button type="button" class="upload-submit" id="pentRun" disabled>Procesar maestro</button>
         <button type="button" class="signout-button" id="pentExport" disabled>Exportar resultado privado</button>
         <p id="pentStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="pentRows"></div>
@@ -617,9 +617,9 @@ body.authenticated #authGate{display:none}
 <script src="./markdown-review.js?v=w33e1-1"></script>
 <script src="./pilot-d4b.js?v=1"></script>
 <script src="./pilot-d5r.js?v=1"></script>
-<script src="./pilot-versions.js?v=1"></script>
+<script src="./pilot-versions.js?v=2"></script>
 <script src="./pilot-lucas-e3.js?v=2"></script>
-<script src="./pilot-pentateuch.js?v=1"></script>
+<script src="./pilot-pentateuch.js?v=2"></script>
 <script>
 (function(){
   const SUPABASE_URL = "https://okcfqprunrbfuficjcxz.supabase.co";

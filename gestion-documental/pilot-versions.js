@@ -73,5 +73,6 @@
    sync();return{setUser};
  }
  root.mountSNPPilotVersions=mount;
+ root.verifySNPConservedVersion=verify;
  if(typeof module!=="undefined"&&module.exports)module.exports={verify,bytesFromHex};
 })(typeof window!=="undefined"?window:globalThis);
