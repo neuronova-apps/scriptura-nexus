@@ -475,6 +475,22 @@ body.authenticated #authGate{display:none}
         <p>Las propuestas indican qué revisar, no sustituyen la cita original. Las muestras de localizadores no son exhaustivas; la existencia de coordenadas no acredita el respaldo textual de una afirmación. El archivo exportado contiene datos privados.</p>
       </section>
 
+      <section class="documents-panel" id="pilotD4B" aria-labelledby="pilotD4BTitle">
+        <h2 id="pilotD4BTitle">Pilotos privados · W3.3E.3.6D.4B</h2>
+        <p>Reprocesamiento experimental de Génesis v1.2.1 y Pentateuco v1.1.1 con los diez índices bíblicos privados existentes. No cambia documentos, estados ni productos anteriores. Ejecuta un piloto por vez y exporta su evidencia JSON.</p>
+        <div class="bible-actions">
+          <button class="upload-submit" type="button" id="pilotD4BGenesis" disabled>Reprocesar Génesis v1.2.1</button>
+          <button class="upload-submit" type="button" id="pilotD4BPentateuco" disabled>Reprocesar Pentateuco v1.1.1</button>
+        </div>
+        <p class="upload-message" id="pilotD4BStatus" role="status" aria-live="polite">Inicia sesión para ejecutar los pilotos.</p>
+        <div id="pilotD4BResults"></div>
+        <div class="bible-actions">
+          <button class="signout-button" type="button" id="pilotD4BExportGenesis" disabled>Exportar resultado de Génesis</button>
+          <button class="signout-button" type="button" id="pilotD4BExportPentateuco" disabled>Exportar resultado de Pentateuco</button>
+        </div>
+        <p>Los resultados son experimentales, privados y no se guardan automáticamente en Storage. Exporta cada resultado antes de cerrar o recargar esta página. El cotejo de coordenadas no acredita equivalencia textual.</p>
+      </section>
+
       <section class="documents-panel" aria-labelledby="documentsTitle">
         <h2 id="documentsTitle">Documentos recibidos</h2>
         <p>Registro de los originales incorporados a tu espacio privado.</p>
@@ -550,6 +566,7 @@ body.authenticated #authGate{display:none}
 <script src="./bible-library.js?v=opt-02"></script>
 <script src="./markdown-review-core.js?v=w33e1-1"></script>
 <script src="./markdown-review.js?v=w33e1-1"></script>
+<script src="./pilot-d4b.js?v=1"></script>
 <script>
 (function(){
   const SUPABASE_URL = "https://okcfqprunrbfuficjcxz.supabase.co";
@@ -563,7 +580,7 @@ body.authenticated #authGate{display:none}
   const MAX_FILE_BYTES = 50 * 1024 * 1024;
   const allowedExtensions = new Set(["pdf","json","md","markdown","docx","doc","html","htm","xml","usfx","txt","csv","tsv","epub","sqlite","db","xlsx","zip"]);
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  let bibleLibrary=null,reviewPanel=null;
+  let bibleLibrary=null,reviewPanel=null,pilotPanel=null;
 
   const byId = id => document.getElementById(id);
   const verifyCoordinatesButton=byId("verifyCoordinatesButton");
@@ -627,6 +644,7 @@ body.authenticated #authGate{display:none}
     const previousUserId=currentUser?.id;
     currentUser=user||null;
     bibleLibrary?.setUser(currentUser);
+    pilotPanel?.setUser(currentUser);
     inventoryButton.disabled=!user||inventoryBusy;
     normalizeBibleButton.disabled=!user||inventoryBusy;
     normalizeMarkdownButton.disabled=!user||inventoryBusy;
@@ -901,6 +919,7 @@ body.authenticated #authGate{display:none}
   }
   referenceSummaryButton.addEventListener("click",readReferenceSummaries);
   try{if(window.mountSNPReview)reviewPanel=window.mountSNPReview(client,{url:SUPABASE_URL,key:SUPABASE_PUBLISHABLE_KEY});else byId("reviewStatus").textContent="No se pudo cargar el módulo de revisión.";}catch(error){byId("reviewStatus").textContent="No se pudo inicializar la revisión de incidencias.";}
+  try{pilotPanel=window.mountSNPD4B(client)}catch(error){byId("pilotD4BStatus").textContent="No se pudo inicializar el piloto privado.";}
   client.auth.getSession().then(({data,error})=>{
     if(error){loginMessage.textContent="No se pudo comprobar la sesión.";return;}
     setAuthenticated(data.session?.user||null);
