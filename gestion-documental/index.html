@@ -546,7 +546,7 @@ body.authenticated #authGate{display:none}
   const MAX_FILE_BYTES = 50 * 1024 * 1024;
   const allowedExtensions = new Set(["pdf","json","md","markdown","docx","doc","html","htm","xml","usfx","txt","csv","tsv","epub","sqlite","db","xlsx","zip"]);
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  const bibleLibrary=window.mountSNPBible?window.mountSNPBible(client,{url:SUPABASE_URL,key:SUPABASE_PUBLISHABLE_KEY}):null;
+  let bibleLibrary=null;
 
   const byId = id => document.getElementById(id);
   const verifyCoordinatesButton=byId("verifyCoordinatesButton");
@@ -687,6 +687,13 @@ body.authenticated #authGate{display:none}
       loginButton.disabled=false;
     }
   });
+  // Keep authentication independent from optional Bible-library initialization.
+  try{
+    bibleLibrary=window.mountSNPBible?window.mountSNPBible(client,{url:SUPABASE_URL,key:SUPABASE_PUBLISHABLE_KEY}):null;
+  }catch(error){
+    console.error("SNP Bible library initialization failed",error);
+    loginMessage.textContent="El acceso está disponible; la biblioteca bíblica no pudo inicializarse. Recarga la página después de iniciar sesión.";
+  }
   signOutButton.addEventListener("click",async()=>{
     signOutButton.disabled=true;
     const {error}=await client.auth.signOut();
