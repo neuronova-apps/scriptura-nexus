@@ -543,13 +543,13 @@ body.authenticated #authGate{display:none}
   const MARKDOWN_URL = "https://scriptura-nexus-worker.onrender.com/normalize-markdown";
   const REFERENCES_URL = "https://scriptura-nexus-worker.onrender.com/extract-markdown-references";
   const COORDINATES_URL = "https://scriptura-nexus-worker.onrender.com/verify-markdown-coordinates";
-  const verifyCoordinatesButton=byId("verifyCoordinatesButton");
   const MAX_FILE_BYTES = 50 * 1024 * 1024;
   const allowedExtensions = new Set(["pdf","json","md","markdown","docx","doc","html","htm","xml","usfx","txt","csv","tsv","epub","sqlite","db","xlsx","zip"]);
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   const bibleLibrary=window.mountSNPBible?window.mountSNPBible(client,{url:SUPABASE_URL,key:SUPABASE_PUBLISHABLE_KEY}):null;
 
   const byId = id => document.getElementById(id);
+  const verifyCoordinatesButton=byId("verifyCoordinatesButton");
   const loginForm = byId("loginForm");
   const loginButton = byId("loginButton");
   const loginMessage = byId("loginMessage");
@@ -667,13 +667,25 @@ body.authenticated #authGate{display:none}
   }
   loginForm.addEventListener("submit",async event=>{
     event.preventDefault();
-    loginButton.disabled=true;loginMessage.textContent="Verificando acceso…";
-    const email=byId("loginEmail").value.trim();
-    const password=byId("loginPassword").value;
-    const {data,error}=await client.auth.signInWithPassword({email,password});
-    loginButton.disabled=false;
-    if(error){loginMessage.textContent="No se pudo iniciar sesión. Verifica tus credenciales.";return;}
-    setAuthenticated(data.user);
+    if(loginButton.disabled)return;
+    loginButton.disabled=true;
+    loginMessage.textContent="Verificando acceso…";
+    try{
+      const email=byId("loginEmail").value.trim();
+      const password=byId("loginPassword").value;
+      const {data,error}=await client.auth.signInWithPassword({email,password});
+      if(error){
+        loginMessage.textContent=error.status===400?"Correo o contraseña incorrectos.":"No se pudo validar el acceso. Inténtalo nuevamente.";
+        return;
+      }
+      if(!data?.user)throw new Error("missing_user");
+      loginMessage.textContent="Acceso confirmado.";
+      setAuthenticated(data.user);
+    }catch(error){
+      loginMessage.textContent="No se pudo completar el inicio de sesión. Comprueba tu conexión e inténtalo nuevamente.";
+    }finally{
+      loginButton.disabled=false;
+    }
   });
   signOutButton.addEventListener("click",async()=>{
     signOutButton.disabled=true;
