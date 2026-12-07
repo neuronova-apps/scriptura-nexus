@@ -1,0 +1,3 @@
+# W3.3F.2.5. Estructura literaria y capítulos en fichas privadas
+
+Cuarta consulta independiente de la ficha documental. Para libros, se muestra el apartado 9 y todos sus descendientes. Para bloques, función de cada libro, continuidad literaria y motivos transversales (apartados 2, 3 y 11). Se conservan las referencias originales y el orden de sus secciones; no se crean resúmenes ni se presupone un registro individual de cada capítulo. Se reutilizan la autorización del propietario, verificación SHA-256, control de cambios de ficha o sesión y renderizador de texto seguro. Sin consulta automática, persistencia local ni publicación de los maestros. Cobertura prevista: 26 recursos privados; la aceptación visual permanece pendiente.
