@@ -6,7 +6,8 @@ const sources=[
  {table:"snp_pentateuch_pilot_exports",group:"PENTATEUCO"},
  {table:"snp_historical_pilot_exports",group:"HISTORICOS",state:true},
  {table:"snp_w33e393_owner_exports",group:"POETICOS_SAPIENCIALES",state:true,approved:true},
- {table:"snp_lucas_pilot_exports",kind:"lucas",state:true}
+ {table:"snp_lucas_pilot_exports",kind:"lucas",state:true},
+ {table:"snp_w33f35_owner_exports",group:"PROFETAS_MAYORES",state:true,approved:true}
 ];
 const legacy={"86f3b9e5b6e1a7174fdaafc1e10f5e55f3d63535934f769d873084124a75415e":"GENESIS","6b9f6d3752af8468ed037cbeded1f226d2ef96053322ebb159221c12e7e6717":"PENTATEUCO"};
 const lucas="2ec36be21b66e5f90fde9f99b65e44987ff03be093ce8beea90cbaa11bc65220";
@@ -68,7 +69,7 @@ function mount(client,openBook){
         case "coverage":return root.SNPPrivateOverview.attach(doc,area,client,r.identity,owner,current,"coverage");
       }
     },current);
-  }else detail.append(el("p","Maestro pendiente de recuperación, conciliación y conservación para consulta privada. El acceso al lector bíblico es independiente."));
+  }else detail.append(el("p",m?"Resultado experimental conservado; consulta temática del maestro pendiente de integración. El lector bíblico es independiente.":"Maestro pendiente de recuperación, conciliación y conservación para consulta privada. El acceso al lector bíblico es independiente."));
   if(r.kind==="book"){const button=el("button","Leer en la Biblia","upload-submit");button.type="button";button.addEventListener("click",async()=>{if(!user)return;const e=epoch;button.disabled=true;try{const ok=await openBook(r.readerCode);if(e===epoch&&user){if(ok){$("bibleLibrary").scrollIntoView({block:"start"})}else status.textContent="No se pudo abrir el libro. Revisa la edición o el estado del lector bíblico."}}catch{if(e===epoch&&user)status.textContent="No se pudo abrir el lector."}finally{if(e===epoch)button.disabled=false}});detail.append(button)}
   const close=el("button","Cerrar ficha","signout-button");close.type="button";close.addEventListener("click",()=>{selected=null;showDetail()});detail.append(close);
  }
