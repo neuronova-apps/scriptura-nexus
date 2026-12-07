@@ -543,6 +543,14 @@ body.authenticated #authGate{display:none}
         </div>
       </details>
 
+      <section class="documents-panel" id="pilotMajorProphets" aria-labelledby="majorTitle">
+        <h2 id="majorTitle">Profetas mayores · W3.3F.3.4.2 · Lote A</h2>
+        <p>Verificación experimental de Isaías y Jeremías en diez ediciones privadas. No activa ni modifica datos de producción. Procesa cada maestro y exporta su JSON privado; la conservación y conciliación se realizan después.</p>
+        <label for="majorMaster">Maestro</label><select id="majorMaster" disabled><option value="ISAIAS">Isaías (3.903 referencias)</option><option value="JEREMIAS">Jeremías (2.041 referencias)</option></select>
+        <button type="button" class="upload-submit" id="majorRun" disabled>Procesar maestro</button>
+        <button type="button" class="signout-button" id="majorExport" disabled>Exportar resultado privado</button>
+        <p id="majorStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="majorRows"></div>
+      </section>
       <details class="workspace-fold" id="completedProcesses">
         <summary><span>Procesos anteriores y resultados conservados</span><small>Consultar historial, incidencias y exportaciones</small></summary>
         <div class="workspace-fold-body">
@@ -720,6 +728,7 @@ body.authenticated #authGate{display:none}
 <script src="./pilot-pentateuch.js?v=3"></script>
  <script src="./pilot-historical.js?v=3"></script>
  <script src="./pilot-poetic.js?v=2"></script>
+ <script src="./pilot-major-prophets.js?v=1"></script>
 <script src="./historical-exports.js?v=w3385-1"></script>
 <script>
 (function(){
@@ -734,7 +743,7 @@ body.authenticated #authGate{display:none}
   const MAX_FILE_BYTES = 50 * 1024 * 1024;
   const allowedExtensions = new Set(["pdf","json","md","markdown","docx","doc","html","htm","xml","usfx","txt","csv","tsv","epub","sqlite","db","xlsx","zip"]);
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  let visualLibrary=null,bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null,pentPanel=null,histPanel=null,histExportsPanel=null,poetPanel=null;
+  let visualLibrary=null,bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null,pentPanel=null,histPanel=null,histExportsPanel=null,poetPanel=null,majorPanel=null;
 
   const byId = id => document.getElementById(id);
   const verifyCoordinatesButton=byId("verifyCoordinatesButton");
@@ -806,6 +815,7 @@ body.authenticated #authGate{display:none}
     pentPanel?.setUser(currentUser);
      histPanel?.setUser(currentUser);
      poetPanel?.setUser(currentUser);
+     majorPanel?.setUser(currentUser);
     histExportsPanel?.setUser(currentUser);
     inventoryButton.disabled=!user||inventoryBusy;
     normalizeBibleButton.disabled=!user||inventoryBusy;
@@ -1089,6 +1099,7 @@ body.authenticated #authGate{display:none}
   try{pilotVersionsPanel=window.mountSNPPilotVersions(client)}catch(error){byId("pilotVersionsStatus").textContent="No se pudo inicializar la consulta de versiones.";}
   try{pentPanel=window.mountSNPPentateuch(client)}catch(error){byId("pentStatus").textContent="No se pudo inicializar Pentateuco."}
   try{poetPanel=window.mountSNPPoetic(client)}catch(error){byId("poetStatus").textContent="No se pudo inicializar poéticos."}
+  try{majorPanel=window.mountSNPMajorProphets(client)}catch(error){byId("majorStatus").textContent="No se pudo inicializar profetas mayores."}
   try{histPanel=window.mountSNPHistorical(client)}catch(error){byId("histStatus").textContent="No se pudo inicializar históricos."}
   try{histExportsPanel=window.mountSNPHistoricalExports(client)}catch(error){byId("historicalExportsStatus").textContent="No se pudo inicializar la consulta de exportaciones."}
   try{pilotLucasE3Panel=window.mountSNPLucasE3(client)}catch(error){byId("pilotLucasE3Status").textContent="No se pudo inicializar Lucas E.3.";}
