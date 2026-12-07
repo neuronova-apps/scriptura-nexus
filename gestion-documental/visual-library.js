@@ -76,9 +76,9 @@ function mount(client,openBook){
  function render(){
   cards.replaceChildren();const list=filterCatalog(group.value,search.value);
   const enabled=data.records.filter(available).length;
-  summary.textContent="66 libros · 10 recursos transversales · "+enabled+" maestros con consulta documental preparada · "+(data.records.length-enabled)+" pendientes"+(meta?" · "+meta.byId.size+" registros experimentales conservados en tu sesión":"");
+  summary.textContent="66 libros · 10 recursos transversales · "+enabled+" maestros con consulta documental disponible · "+(data.records.length-enabled)+" pendientes"+(meta?" · "+meta.byId.size+" registros experimentales conservados en tu sesión":"");
   $("visualCount").textContent=list.length+" recursos"+(search.value.trim()?" · búsqueda en todo el catálogo":"");
-  for(const r of list){const button=el("button",undefined,"visual-card");button.type="button";button.append(el("span",r.kind==="book"?"Libro "+r.position:"Bloque transversal","visual-kind"),el("strong",r.name),el("span",available(r)?"Consulta documental preparada":"Maestro pendiente","visual-state"));button.addEventListener("click",()=>{selected=r;showDetail();detail.scrollIntoView({block:"nearest"})});cards.append(button)}
+  for(const r of list){const button=el("button",undefined,"visual-card");button.type="button";button.append(el("span",r.kind==="book"?"Libro "+r.position:"Bloque transversal","visual-kind"),el("strong",r.name),el("span",available(r)?"Consulta documental disponible":"Maestro pendiente","visual-state"));button.addEventListener("click",()=>{selected=r;showDetail();detail.scrollIntoView({block:"nearest"})});cards.append(button)}
   if(!list.length)cards.append(el("p","No se encontraron recursos."));
   if(selected&&!list.includes(selected))selected=null;showDetail();
  }
