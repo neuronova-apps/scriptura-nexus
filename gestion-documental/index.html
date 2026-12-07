@@ -517,9 +517,9 @@ body.authenticated #authGate{display:none}
       </section>
       <section class="documents-panel" id="pilotHistorical" aria-labelledby="histTitle">
         <h2 id="histTitle">Libros históricos · W3.3E.3.8.3 · Lote C</h2>
-        <p>Procesamiento privado, experimental y de solo lectura. Lotes A y B verificados. Procesa únicamente Esdras, Nehemías, Ester y el bloque Históricos, diez ediciones por maestro. Exporta cada resultado antes de cerrar o actualizar la página. La conservación remota corresponde a W3.3E.3.8.4.</p>
+        <p>Registro de procesamiento histórico, experimental y de solo lectura. Los 13 maestros de los lotes A, B y C ya están procesados, verificados y conservados remotamente en W3.3E.3.8.4. El reprocesamiento está bloqueado para evitar duplicados. Para recuperar cualquier JSON original, utiliza la sección Exportaciones históricas conservadas.</p>
         <label for="histMaster">Maestro</label><select id="histMaster" disabled><option value="ESDRAS">Esdras</option><option value="NEHEMIAS">Nehemías</option><option value="ESTER">Ester</option><option value="HISTORICOS">Históricos (bloque)</option></select>
-        <button type="button" class="upload-submit" id="histRun" disabled>Procesar maestro</button>
+        <button type="button" class="upload-submit" id="histRun" disabled>Maestro conservado · no reprocesar</button>
         <button type="button" class="signout-button" id="histExport" disabled>Exportar resultado privado</button>
         <p id="histStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="histRows"></div>
       </section>

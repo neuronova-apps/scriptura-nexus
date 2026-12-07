@@ -29,7 +29,8 @@ test("historical mount enables processing only for authenticated user",()=>{
   const panel=global.mountSNPHistorical({});
   assert.equal(nodes.histRun.disabled,true);
   panel.setUser({id:"owner"});
-  assert.equal(nodes.histRun.disabled,false);
+  assert.equal(nodes.histRun.disabled,true);
+  assert.equal(nodes.histRun.textContent,"Maestro conservado · no reprocesar");
   assert.equal(nodes.histMaster.disabled,false);
   assert.equal(nodes.histExport.disabled,true);
   assert.equal(nodes.histStatus.textContent,"Selecciona un maestro.");
@@ -37,5 +38,18 @@ test("historical mount enables processing only for authenticated user",()=>{
   assert.equal(nodes.histRun.disabled,true);
  } finally {global.document=previous}
 });
-test("lots A and B cannot be reprocessed through panel",()=>{const {COMPLETED_AB}=require("../gestion-documental/pilot-historical.js");assert.equal(COMPLETED_AB.size,9);assert.ok(COMPLETED_AB.has("JOSUE"));assert.ok(COMPLETED_AB.has("1_REYES"));assert.ok(!COMPLETED_AB.has("ESDRAS"));const html=require("node:fs").readFileSync(require("node:path").join(__dirname,"../gestion-documental/index.html"),"utf8");const options=html.match(/<select id="histMaster" disabled>(.*?)<\/select>/s)[1];assert.deepEqual([...options.matchAll(/value="([^"]+)"/g)].map(m=>m[1]),["ESDRAS","NEHEMIAS","ESTER","HISTORICOS"]);});
+test("all 13 historical masters are blocked from reprocessing",()=>{const {COMPLETED}=require("../gestion-documental/pilot-historical.js");assert.equal(COMPLETED.size,13);assert.deepEqual([...COMPLETED],Object.keys(MASTERS));const html=require("node:fs").readFileSync(require("node:path").join(__dirname,"../gestion-documental/index.html"),"utf8");assert.ok(html.includes("El reprocesamiento está bloqueado"));assert.ok(html.includes("Maestro conservado · no reprocesar"));const options=html.match(/<select id="histMaster" disabled>(.*?)<\/select>/s)[1];assert.deepEqual([...options.matchAll(/value="([^"]+)"/g)].map(m=>m[1]),["ESDRAS","NEHEMIAS","ESTER","HISTORICOS"]);});
 test("lot C counts",()=>assert.equal(["ESDRAS","NEHEMIAS","ESTER","HISTORICOS"].reduce((s,k)=>s+MASTERS[k].n,0)*10,38870));
+
+test("completed historical masters cannot issue processing requests",async()=>{
+ const handlers={},nodes=Object.fromEntries(["histMaster","histRun","histExport","histStatus","histRows"].map(k=>[k,{disabled:true,value:"ESDRAS",textContent:"",addEventListener(event,fn){handlers[k+":"+event]=fn},replaceChildren(){}}]));
+ const previousDocument=global.document,previousFetch=global.fetch;let fetchCalls=0;
+ global.document={getElementById:k=>nodes[k]};
+ global.fetch=async()=>{fetchCalls++;throw new Error("No debe solicitarse el worker");};
+ try{
+  const panel=global.mountSNPHistorical({});
+  panel.setUser({id:"owner"});
+  for(const identity of Object.keys(MASTERS)){nodes.histMaster.value=identity;await handlers["histRun:click"]();assert.equal(nodes.histRun.disabled,true,identity);}
+  assert.equal(fetchCalls,0);
+ }finally{global.document=previousDocument;global.fetch=previousFetch;}
+});
