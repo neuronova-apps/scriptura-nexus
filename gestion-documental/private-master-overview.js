@@ -1,0 +1,112 @@
+"use strict";
+(function(root){
+const IDS=new Set(["GENESIS","EXODO","LEVITICO","NUMEROS","DEUTERONOMIO","PENTATEUCO","JOSUE","JUECES","RUT","1_SAMUEL","2_SAMUEL","1_REYES","2_REYES","1_CRONICAS","2_CRONICAS","ESDRAS","NEHEMIAS","ESTER","HISTORICOS","JOB","SALMOS","PROVERBIOS","ECLESIASTES","CANTAR_DE_LOS_CANTARES","POETICOS_SAPIENCIALES","LUCAS"]);
+const categories={identificacion:"Identificación general y alcance",resena:"Presentación original",autoria_datacion:"Autoría, datación y periodo narrado",reservas:"Certeza y reservas documentales",metadatos:"Metadatos originales"};
+const enc=new TextEncoder(),HEX=/^[a-f0-9]{64}$/;
+async function digest(text,crypto=root.crypto){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(text))),b=>b.toString(16).padStart(2,"0")).join("")}
+async function validate(q,id,crypto=root.crypto){
+ if(!IDS.has(id)||q?.schema!=="snp-w33f22-private-overview-v1"||q.identity!==id||q.semantic_approval!==false||q.active!==false||q.production_authorized!==false||q.production_writes!==0||q.scope!=="private_documentary_read_only"||!HEX.test(q.source_sha256)||!Number.isSafeInteger(q.source_bytes)||q.source_bytes<1||q.source_bytes>2097152||!Array.isArray(q.sections)||q.sections.length!==q.sections_returned||q.sections.length>q.sections_total||q.sections.length>1000||!Array.isArray(q.observed_version)||typeof q.source_version!=="string")throw Error("invalid_overview");
+ let end=0,last=0,lastLine=0;
+ for(const x of q.sections){
+  if(!Object.hasOwn(categories,x.category)||typeof x.markdown!=="string"||typeof x.title_raw!=="string"||!Number.isSafeInteger(x.id)||x.id<=last||!Number.isSafeInteger(x.byte_start)||!Number.isSafeInteger(x.byte_end)||x.byte_start<end||x.byte_end<=x.byte_start||x.byte_end>q.source_bytes||!Number.isSafeInteger(x.line_start)||!Number.isSafeInteger(x.line_end)||x.line_start<=lastLine||x.line_end<x.line_start||enc.encode(x.markdown).length!==x.byte_end-x.byte_start||!HEX.test(x.sha256)||await digest(x.markdown,crypto)!==x.sha256)throw Error("invalid_source_slice");
+  end=x.byte_end;last=x.id;lastLine=x.line_end;
+ }
+ for(const tag of ["identificacion","autoria_datacion"])if(!q.sections.some(x=>x.category===tag))throw Error("missing_category");
+ return q;
+}
+async function request(client,id,owner,current,fetcher=root.fetch,crypto=root.crypto){
+ if(!IDS.has(id)||!current())throw Error("not_available");
+ const {data,error}=await client.auth.getSession();if(error||data?.session?.user?.id!==owner||!data.session.access_token||!current())throw Error("session_changed");
+ const response=await fetcher("https://scriptura-nexus-worker.onrender.com/master-overview-"+id.toLowerCase(),{method:"POST",headers:{Authorization:"Bearer "+data.session.access_token},credentials:"omit",cache:"no-store",redirect:"error"});
+ if(!current())throw Error("session_changed");
+ if(!response.ok)throw Error("http_"+response.status);
+ const length=Number(response.headers?.get("content-length")||0);if(length>2097152)throw Error("response_limit");
+ const text=await response.text();if(enc.encode(text).length>2097152||!current())throw Error("response_limit_or_session");
+ const q=await validate(JSON.parse(text),id,crypto);
+ if(!current())throw Error("session_changed");return q;
+}
+// A deliberately limited renderer: all source strings are text nodes.
+// No HTML, remote images, executable links or Markdown plugins.
+function cells(line){
+ const t=line.trim();if(!t.startsWith("|")||!t.endsWith("|"))return null;
+ let result=[],part="",escaped=false,ticks=0;
+ for(let i=1;i<t.length-1;i++){
+  const c=t[i];if(escaped){part+=c;escaped=false;continue}
+  if(c==="\\"){part+=c;escaped=true;continue}
+  if(c==="`"){let n=1;while(t[i+n]==="`")n++;part+=c.repeat(n);i+=n-1;if(ticks===0)ticks=n;else if(ticks===n)ticks=0;continue}
+  if(c==="|"&&!ticks){result.push(part.trim());part=""}else part+=c;
+ }
+ result.push(part.trim());return result;
+}
+function make(doc,tag,text,cls){const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function inline(doc,node,text){
+ // Only recognize paired emphasis and inline code; all unmatched source is literal.
+ const re=/(`[^`\n]+`|\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g;let start=0;
+ for(const m of text.matchAll(re)){node.append(doc.createTextNode(text.slice(start,m.index)));const s=m[0],n=s.startsWith("`")?make(doc,"code",s.slice(1,-1)):s.startsWith("**")?make(doc,"strong",s.slice(2,-2)):make(doc,"em",s.slice(1,-1));node.append(n);start=m.index+s.length}
+ node.append(doc.createTextNode(text.slice(start)));
+}
+function renderMarkdown(doc,raw){
+ const parent=make(doc,"div",undefined,"master-markdown"),lines=raw.split(/\r\n|\n|\r/);
+ for(let i=0;i<lines.length;){
+  const line=lines[i];if(!line.trim()){i++;continue}
+  const fence=line.match(/^ {0,3}(`{3,}|~{3,})/);
+  if(fence){let end=i+1;while(end<lines.length&&!new RegExp("^ {0,3}"+fence[1][0]+"{"+fence[1].length+",}\\s*$").test(lines[end]))end++;parent.append(make(doc,"pre",lines.slice(i,Math.min(end+1,lines.length)).join("\n")));i=end+1;continue}
+  const head=cells(line),sep=cells(lines[i+1]||"");
+  if(head&&sep&&head.length===sep.length&&sep.every(x=>/^:?-{3,}:?$/.test(x))){
+   let end=i+2,rows=[];while(end<lines.length){const row=cells(lines[end]);if(!row||row.length!==head.length)break;rows.push(row);end++}
+   const wrap=make(doc,"div",undefined,"master-table-wrap"),table=make(doc,"table"),thead=make(doc,"thead"),tr=make(doc,"tr"),tbody=make(doc,"tbody");
+   for(const cell of head){const th=make(doc,"th");inline(doc,th,cell);tr.append(th)}thead.append(tr);table.append(thead);
+   for(const row of rows){const tr=make(doc,"tr");for(const cell of row){const td=make(doc,"td");inline(doc,td,cell);tr.append(td)}tbody.append(tr)}
+   table.append(tbody);wrap.append(table);parent.append(wrap);i=end;continue;
+  }
+  const h=line.match(/^ {0,3}#{1,6}\s+(.+)$/);
+  const list=line.match(/^\s*([-+*]|\d+[.)])\s+(.+)$/);
+  if(list){const ordered=/^\d/.test(list[1]),box=make(doc,ordered?"ol":"ul");while(i<lines.length){const m=lines[i].match(/^\s*([-+*]|\d+[.)])\s+(.+)$/);if(!m||/^\d/.test(m[1])!==ordered)break;const li=make(doc,"li");inline(doc,li,m[2]);box.append(li);i++}parent.append(box);continue}
+  const block=make(doc,h?"h4":line.startsWith(">")?"blockquote":"p");inline(doc,block,h?h[1]:line.startsWith(">")?line.replace(/^>\s?/,""):line);parent.append(block);i++;
+ }
+ return parent;
+}
+function display(doc,target,q){
+ target.replaceChildren();
+ const info=make(doc,"div",undefined,"master-provenance");
+ info.append(make(doc,"p","Documento: "+q.source_name+" · Versión documental "+q.source_version),make(doc,"p","Encabezado original: "+(q.observed_version.join(", ")||"No consta")+" · "+q.sections_returned+" secciones consultadas de "+q.sections_total),make(doc,"p","Lectura documental privada. Se mantienen las atribuciones tradicionales, hipótesis, incertidumbres y reservas del original; no se valida la exactitud histórica ni las referencias."));
+ if(q.documentary_overlay?.catalog_hold_preserved)info.append(make(doc,"p","Reserva de metadatos vigente: la versión documental aceptada y el encabezado original se conservan por separado.","master-warning"));
+ if(q.prior_issues?.length)info.append(make(doc,"p","Observaciones documentales: "+q.prior_issues.map(x=>typeof x==="string"?x:JSON.stringify(x)).join("; "),"master-warning"));
+ if(q.structural_warnings?.length)info.append(make(doc,"p","Advertencias estructurales: "+q.structural_warnings.join("; "),"master-warning"));
+ target.append(info);
+ for(const key of Object.keys(categories)){
+  const rows=q.sections.filter(x=>x.category===key);if(!rows.length)continue;
+  const fold=make(doc,"details",undefined,"master-topic"),summary=make(doc,"summary",categories[key]+" ("+rows.length+")");
+  if(key==="identificacion")fold.open=true;
+  fold.append(summary);
+  for(const s of rows){
+   const block=make(doc,"article",undefined,"master-section");
+   block.append(make(doc,"h4",s.title_raw),make(doc,"p","Documento original · líneas "+s.line_start+"–"+s.line_end,"master-anchor"));
+   if(key==="metadatos")block.append(make(doc,"pre",s.markdown));
+   else{
+    block.append(renderMarkdown(doc,s.markdown));
+    const original=make(doc,"details",undefined,"master-original");original.append(make(doc,"summary","Ver fragmento Markdown exacto"),make(doc,"pre",s.markdown));block.append(original);
+   }
+   fold.append(block);
+  }
+  target.append(fold);
+ }
+}
+function attach(doc,container,client,id,owner,current){
+ const button=make(doc,"button","Consultar reseña y datos del libro","upload-submit");button.type="button";
+ const area=make(doc,"div",undefined,"master-overview");const status=make(doc,"p","","master-status");status.setAttribute("role","status");
+ container.append(button,status,area);
+ let running=false,loaded=false;
+ const valid=()=>current()&&container.isConnected;
+ button.addEventListener("click",async()=>{
+  if(!valid()||running)return;
+  if(loaded){area.replaceChildren();loaded=false;button.textContent="Consultar reseña y datos del libro";status.textContent="";return}
+  running=true;button.disabled=true;status.textContent="Consultando el maestro privado…";
+  try{const q=await request(client,id,owner,valid);if(!valid())return;display(doc,area,q);loaded=true;button.textContent="Ocultar reseña y datos";status.textContent="Secciones originales verificadas. No se descargó el documento completo."}
+  catch(e){if(valid())status.textContent=e.message==="http_401"?"Acceso no autorizado. Inicia sesión como propietario.":e.message==="http_409"?"El servicio está ocupado; vuelve a consultar.":"No fue posible recuperar y verificar el maestro. Vuelve a consultar."}
+  finally{running=false;if(valid())button.disabled=false}
+ });
+}
+const api={IDS,categories,digest,validate,request,cells,renderMarkdown,display,attach};
+if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.SNPPrivateOverview=api;
+})(typeof window!=="undefined"?window:globalThis);

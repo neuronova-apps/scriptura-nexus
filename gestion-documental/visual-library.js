@@ -41,16 +41,20 @@ function mount(client,openBook){
  const group=$("visualGroup"),search=$("visualSearch"),cards=$("visualCards"),detail=$("visualDetail"),summary=$("visualSummary"),status=$("visualStatus"),refresh=$("visualRefresh");
  const el=(tag,t,cls)=>{const n=doc.createElement(tag);if(t!==undefined)n.textContent=t;if(cls)n.className=cls;return n};
  const format=n=>n.toLocaleString("es-PE");
- let user=null,epoch=0,busy=false,selected=null,meta=null;
+ let user=null,epoch=0,busy=false,selected=null,meta=null,detailRevision=0;
  const label=r=>!meta?"Sin consultar":meta.invalid.has(r.identity)?"Revisión de registro":meta.failed.has(r.identity)?"No verificado":meta.byId.has(r.identity)?"Conservado":"Sin conservación registrada";
  function showDetail(){
+  const revision=++detailRevision;
   detail.replaceChildren();detail.hidden=!selected;if(!selected)return;
   const r=selected,m=meta?.byId.get(r.identity);
   detail.append(el("h3",r.name),el("p",r.kind==="block"?"Recurso transversal":data.groups.find(g=>g.id===r.group).name+" · Libro "+r.position));
   detail.append(el("p",label(r),"visual-state"));
   if(m)detail.append(el("p",format(m.mentions)+" menciones · "+format(m.evaluations)+" evaluaciones. Resultado experimental, inactivo; no implica aprobación semántica."));
   else detail.append(el("p","El catálogo no acredita todavía una versión conservada de este recurso."));
-  detail.append(el("p","Reseña y recurso maestro: visualización pendiente de W3.3F.2."));
+  if(root.SNPPrivateOverview?.IDS.has(r.identity)&&user){
+    const owner=user.id,e=epoch,holder=el("div");detail.append(holder);
+    root.SNPPrivateOverview.attach(doc,holder,client,r.identity,owner,()=>epoch===e&&user?.id===owner&&selected===r&&detailRevision===revision);
+  }else detail.append(el("p","Reseña y datos documentales: maestro aún no habilitado para consulta privada."));
   if(r.kind==="book"){const button=el("button","Leer en la Biblia","upload-submit");button.type="button";button.addEventListener("click",async()=>{if(!user)return;const e=epoch;button.disabled=true;try{const ok=await openBook(r.readerCode);if(e===epoch&&user){if(ok){$("bibleLibrary").scrollIntoView({block:"start"})}else status.textContent="No se pudo abrir el libro. Revisa la edición o el estado del lector bíblico."}}catch{if(e===epoch&&user)status.textContent="No se pudo abrir el lector."}finally{if(e===epoch)button.disabled=false}});detail.append(button)}
   const close=el("button","Cerrar ficha","signout-button");close.type="button";close.addEventListener("click",()=>{selected=null;showDetail()});detail.append(close);
  }
