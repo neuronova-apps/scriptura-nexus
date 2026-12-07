@@ -12,3 +12,28 @@ test("active denied",async()=>{const f=fixture();f.source.active=true;await asse
 
 test("lot A only",()=>{assert.deepEqual(Object.keys(MASTERS),["JOSUE","JUECES","RUT","1_SAMUEL","2_SAMUEL"])});
 test("wrong preparation count",async()=>{const f=fixture();f.source.counts.remaining_flags=0;await assert.rejects(verify(f.source,f.identity,"source",null,webcrypto))});
+
+test("historical panel mounted before initial auth and connected to session",()=>{
+ const html=require("node:fs").readFileSync(require("node:path").join(__dirname,"../gestion-documental/index.html"),"utf8");
+ const mount=html.indexOf("histPanel=window.mountSNPHistorical(client)");
+ const session=html.indexOf("client.auth.getSession().then");
+ assert.ok(mount>=0&&session>mount);
+ assert.ok(html.includes("histPanel?.setUser(currentUser)"));
+ assert.ok(html.includes('src="./pilot-historical.js?v=1"'));
+});
+test("historical mount enables processing only for authenticated user",()=>{
+ const nodes=Object.fromEntries(["histMaster","histRun","histExport","histStatus","histRows"].map(k=>[k,{disabled:true,value:"JOSUE",textContent:"",addEventListener(){},replaceChildren(){}}]));
+ const previous=global.document;
+ global.document={getElementById:k=>nodes[k]};
+ try {
+  const panel=global.mountSNPHistorical({});
+  assert.equal(nodes.histRun.disabled,true);
+  panel.setUser({id:"owner"});
+  assert.equal(nodes.histRun.disabled,false);
+  assert.equal(nodes.histMaster.disabled,false);
+  assert.equal(nodes.histExport.disabled,true);
+  assert.equal(nodes.histStatus.textContent,"Selecciona un maestro.");
+  panel.setUser(null);
+  assert.equal(nodes.histRun.disabled,true);
+ } finally {global.document=previous}
+});

@@ -990,6 +990,7 @@ body.authenticated #authGate{display:none}
   try{pilotD5RPanel=window.mountSNPD5R(client)}catch(error){byId("pilotD5RStatus").textContent="No se pudo inicializar el piloto corregido.";}
   try{pilotVersionsPanel=window.mountSNPPilotVersions(client)}catch(error){byId("pilotVersionsStatus").textContent="No se pudo inicializar la consulta de versiones.";}
   try{pentPanel=window.mountSNPPentateuch(client)}catch(error){byId("pentStatus").textContent="No se pudo inicializar Pentateuco."}
+  try{histPanel=window.mountSNPHistorical(client)}catch(error){byId("histStatus").textContent="No se pudo inicializar históricos."}
   try{pilotLucasE3Panel=window.mountSNPLucasE3(client)}catch(error){byId("pilotLucasE3Status").textContent="No se pudo inicializar Lucas E.3.";}
   client.auth.getSession().then(({data,error})=>{
     if(error){loginMessage.textContent="No se pudo comprobar la sesión.";return;}
