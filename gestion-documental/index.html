@@ -543,14 +543,6 @@ body.authenticated #authGate{display:none}
         </div>
       </details>
 
-      <section class="documents-panel" id="pilotMajorProphets" aria-labelledby="majorTitle">
-        <h2 id="majorTitle">Profetas mayores · W3.3F.3.4.4 · Maestro transversal</h2>
-        <p>Lotes A y B: cinco libros verificados (103.570 evaluaciones; conservación pendiente). No reprocesar. Verificación experimental del maestro transversal de profetas mayores en diez ediciones privadas. No activa ni modifica datos de producción. Procesa cada maestro y exporta su JSON privado; la conservación y conciliación se realizan después.</p>
-        <label for="majorMaster">Maestro</label><select id="majorMaster" disabled><option value="PROFETAS_MAYORES">Profetas mayores (transversal) (1.135 referencias)</option></select>
-        <button type="button" class="upload-submit" id="majorRun" disabled>Procesar maestro</button>
-        <button type="button" class="signout-button" id="majorExport" disabled>Exportar resultado privado</button>
-        <p id="majorStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="majorRows"></div>
-      </section>
       <details class="workspace-fold" id="completedProcesses">
         <summary><span>Procesos anteriores y resultados conservados</span><small>Consultar historial, incidencias y exportaciones</small></summary>
         <div class="workspace-fold-body">
@@ -623,6 +615,26 @@ body.authenticated #authGate{display:none}
         <button type="button" class="upload-submit" id="poetRun" disabled>Procesar maestro</button>
         <button type="button" class="signout-button" id="poetExport" disabled>Exportar resultado privado</button>
         <p id="poetStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="poetRows"></div>
+      </section>
+      <section class="documents-panel" id="majorExports" aria-labelledby="majorExportsTitle">
+        <h2 id="majorExportsTitle">Profetas mayores · Seis exportaciones conservadas · W3.3F.3.5</h2>
+        <p>Consulta de solo lectura para el propietario autenticado. Recupera cada JSON original bajo demanda; la descarga se habilita únicamente después de verificar su tamaño y SHA-256. No procesa, modifica ni activa resultados.</p>
+        <button type="button" class="upload-submit" id="majorExportsRefresh" disabled>Actualizar lista</button>
+        <p id="majorExportsStatus" role="status" aria-live="polite">Inicia sesión para consultar tus exportaciones.</p>
+        <div class="documents-table-wrap">
+          <table class="documents-table">
+            <thead><tr><th>Maestro</th><th>Menciones</th><th>Evaluaciones</th><th>Estado</th><th>Archivo original</th></tr></thead>
+            <tbody id="majorExportsRows"><tr><td class="document-empty" colspan="5">Inicia sesión para consultar tus exportaciones.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="documents-panel" id="pilotMajorProphets" aria-labelledby="majorTitle">
+        <h2 id="majorTitle">Profetas mayores · W3.3F.3.4.4 · Maestro transversal</h2>
+        <p>Proceso concluido. Los seis originales están conservados; consulta el panel de exportaciones privadas. No reprocesar.</p>
+        <label for="majorMaster">Maestro</label><select id="majorMaster" disabled><option value="PROFETAS_MAYORES">Profetas mayores (transversal) (1.135 referencias)</option></select>
+        <button type="button" class="upload-submit" id="majorRun" disabled>Procesar maestro</button>
+        <button type="button" class="signout-button" id="majorExport" disabled>Exportar resultado privado</button>
+        <p id="majorStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="majorRows"></div>
       </section>
       <section class="documents-panel" id="historicalExports" aria-labelledby="historicalExportsTitle">
         <h2 id="historicalExportsTitle">Exportaciones históricas conservadas · W3.3E.3.8.4</h2>
@@ -728,8 +740,9 @@ body.authenticated #authGate{display:none}
 <script src="./pilot-pentateuch.js?v=3"></script>
  <script src="./pilot-historical.js?v=3"></script>
  <script src="./pilot-poetic.js?v=2"></script>
- <script src="./pilot-major-prophets.js?v=3"></script>
+ <script src="./pilot-major-prophets.js?v=4"></script>
 <script src="./historical-exports.js?v=w3385-1"></script>
+<script src="./major-exports.js?v=w33f35-1"></script>
 <script>
 (function(){
   const SUPABASE_URL = "https://okcfqprunrbfuficjcxz.supabase.co";
@@ -743,7 +756,7 @@ body.authenticated #authGate{display:none}
   const MAX_FILE_BYTES = 50 * 1024 * 1024;
   const allowedExtensions = new Set(["pdf","json","md","markdown","docx","doc","html","htm","xml","usfx","txt","csv","tsv","epub","sqlite","db","xlsx","zip"]);
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  let visualLibrary=null,bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null,pentPanel=null,histPanel=null,histExportsPanel=null,poetPanel=null,majorPanel=null;
+  let visualLibrary=null,bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null,pentPanel=null,histPanel=null,histExportsPanel=null,poetPanel=null,majorPanel=null,majorExportsPanel=null;
 
   const byId = id => document.getElementById(id);
   const verifyCoordinatesButton=byId("verifyCoordinatesButton");
@@ -816,6 +829,7 @@ body.authenticated #authGate{display:none}
      histPanel?.setUser(currentUser);
      poetPanel?.setUser(currentUser);
      majorPanel?.setUser(currentUser);
+     majorExportsPanel?.setUser(currentUser);
     histExportsPanel?.setUser(currentUser);
     inventoryButton.disabled=!user||inventoryBusy;
     normalizeBibleButton.disabled=!user||inventoryBusy;
@@ -1101,6 +1115,7 @@ body.authenticated #authGate{display:none}
   try{poetPanel=window.mountSNPPoetic(client)}catch(error){byId("poetStatus").textContent="No se pudo inicializar poéticos."}
   try{majorPanel=window.mountSNPMajorProphets(client)}catch(error){byId("majorStatus").textContent="No se pudo inicializar profetas mayores."}
   try{histPanel=window.mountSNPHistorical(client)}catch(error){byId("histStatus").textContent="No se pudo inicializar históricos."}
+  try{majorExportsPanel=window.mountSNPMajorExports(client)}catch(error){byId("majorExportsStatus").textContent="No se pudo inicializar la consulta privada."}
   try{histExportsPanel=window.mountSNPHistoricalExports(client)}catch(error){byId("historicalExportsStatus").textContent="No se pudo inicializar la consulta de exportaciones."}
   try{pilotLucasE3Panel=window.mountSNPLucasE3(client)}catch(error){byId("pilotLucasE3Status").textContent="No se pudo inicializar Lucas E.3.";}
   client.auth.getSession().then(({data,error})=>{
