@@ -1,0 +1,46 @@
+name: W3.3F.3.7 published site smoke check
+on:
+  push:
+    branches: [test/w33f37-major-visual]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, json, time
+          site="https://neuronova-apps.github.io/scriptura-nexus/gestion-documental/"
+          api="https://scriptura-nexus-worker.onrender.com"
+          def get(url):
+              req=urllib.request.Request(url,headers={"Cache-Control":"no-cache","User-Agent":"ScripturaNexus-deployment-smoke"})
+              with urllib.request.urlopen(req,timeout=12) as r:return r.read().decode("utf-8")
+          for attempt in range(3):
+              try:
+                  html=get(site+"?w33f37=9")
+                  assert 'private-master-overview.js?v=9' in html
+                  assert 'visual-library.js?v=w33f37' in html
+                  assert html.index('id="completedProcesses"')<html.index('id="pilotMajorProphets"')
+                  js=get(site+"private-master-overview.js?v=9")
+                  assert 'f7ca4b14528c6440779ad94924c799836ad6aa68' in js
+                  assert 'const MAJOR_PINS=' in js and 'PROFETAS_MAYORES' in js
+                  print("PAGES_VERSION_VERIFIED")
+                  break
+              except Exception as e:
+                  print("PAGES_ATTEMPT",attempt+1,type(e).__name__,str(e)[:160])
+                  if attempt==2:raise
+                  time.sleep(5)
+          health=json.loads(get(api+"/healthz"))
+          assert health["status"]=="ok" and health["private_major_prophets_queries"]=="w33f36_v1"
+          print("WORKER_VERSION_VERIFIED")
+          for route in ("master-overview-isaias","master-people-jeremias","master-chronology-lamentaciones","master-literature-ezequiel","master-context-daniel","master-languages-profetas_mayores","master-sources-profetas_mayores","master-coverage-profetas_mayores"):
+              req=urllib.request.Request(api+"/"+route,data=b"",method="POST",headers={"Origin":"https://neuronova-apps.github.io"})
+              try:
+                  with urllib.request.urlopen(req,timeout=12) as r:raise AssertionError("Unexpected unauthenticated response "+str(r.status))
+              except urllib.error.HTTPError as e:
+                  assert e.code==401, (route,e.code)
+                  print("DENIED",route,e.code)
+          print("LIVE_SMOKE_OK")
+          PY
