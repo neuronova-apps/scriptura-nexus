@@ -8,6 +8,7 @@ const literatureCategories={capitulos:"Estructura literaria y acontecimientos po
 const contextCategories={historico:"Contexto histórico, social y cultural",arqueologia:"Evidencias arqueológicas y documentos extrabíblicos",entorno_evidencias:"Entorno histórico y evidencias comunes",teologia:"Propósito, mensaje y temas teológicos",pactos:"Pactos, promesas y mandatos",instituciones:"Comparación jurídica, institucional y sapiencial",culto:"Culto, santuario y prácticas religiosas"};
 const languagesCategories={linguistica:"Información lingüística y códigos Strong",manuscritos:"Manuscritos y testimonios textuales",lengua_compartida:"Lengua y conceptos compartidos",tradiciones_textuales:"Tradiciones textuales y versificación"};
 const sourcesCategories={certeza:"Grados de certeza, respaldo y discrepancias",fuentes:"Fuentes y bibliografía",pendientes:"Pendientes, limitaciones y control documental",procedencia:"Procedencia y alcance documental"};
+const coverageCategories={relaciones:"Relaciones con otras Escrituras y referencias cruzadas",modelo:"Modelo reutilizable de la colección",otras:"Otras secciones originales"};
 const topics={
  overview:{schema:"snp-w33f22-private-overview-v1",route:"master-overview-",categories,required:()=>["identificacion","autoria_datacion"],open:"identificacion",button:"Consultar reseña y datos del libro",hide:"Ocultar reseña y datos"},
  people:{schema:"snp-w33f23-private-people-v1",route:"master-people-",categories:peopleCategories,required:q=>q.kind==="block"?["continuidad"]:["personajes","genealogias"],open:"personajes",button:"Consultar personajes y genealogías",hide:"Ocultar personajes y genealogías"},
@@ -15,7 +16,8 @@ const topics={
  literature:{schema:"snp-w33f25-private-literature-v1",route:"master-literature-",categories:literatureCategories,required:q=>q.kind==="block"?["funcion","continuidad","motivos"]:["capitulos"],open:"capitulos",button:"Consultar estructura literaria y capítulos",hide:"Ocultar estructura literaria y capítulos"},
  context:{schema:"snp-w33f26-private-context-v1",route:"master-context-",categories:contextCategories,required:q=>q.kind==="block"?["pactos","instituciones","culto","teologia","entorno_evidencias"]:["historico","arqueologia","teologia","pactos"],open:"historico",button:"Consultar contexto histórico, arqueológico y teológico",hide:"Ocultar contexto histórico, arqueológico y teológico"},
  languages:{schema:"snp-w33f27-private-languages-v1",route:"master-languages-",categories:languagesCategories,required:q=>q.kind==="block"?["lengua_compartida","tradiciones_textuales"]:["linguistica","manuscritos"],open:"linguistica",button:"Consultar lenguas originales y manuscritos",hide:"Ocultar lenguas originales y manuscritos"},
- sources:{schema:"snp-w33f28-private-sources-v1",route:"master-sources-",categories:sourcesCategories,required:q=>q.kind==="block"?["certeza","fuentes","procedencia"]:["certeza","fuentes","pendientes"],open:"certeza",button:"Consultar fuentes, bibliografía y grados de certeza",hide:"Ocultar fuentes, bibliografía y grados de certeza"}
+ sources:{schema:"snp-w33f28-private-sources-v1",route:"master-sources-",categories:sourcesCategories,required:q=>q.kind==="block"?["certeza","fuentes","procedencia"]:["certeza","fuentes","pendientes"],open:"certeza",button:"Consultar fuentes, bibliografía y grados de certeza",hide:"Ocultar fuentes, bibliografía y grados de certeza"},
+ coverage:{schema:"snp-w33f29-private-coverage-v1",route:"master-coverage-",categories:coverageCategories,required:()=>["relaciones"],open:"relaciones",button:"Consultar relaciones y cobertura documental",hide:"Ocultar relaciones y cobertura documental"}
 };
 const enc=new TextEncoder(),HEX=/^[a-f0-9]{64}$/;
 async function digest(text,crypto=root.crypto){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(text))),b=>b.toString(16).padStart(2,"0")).join("")}
@@ -29,8 +31,21 @@ async function validate(q,id,crypto=root.crypto,topic="overview"){
  }
  if(topic!=="overview"&&!["book","block"].includes(q.kind))throw Error("invalid_kind");
  const required=config.required(q);for(const tag of required)if(!q.sections.some(x=>x.category===tag))throw Error("missing_category");
- if(topic!=="overview"&&q.sections.some(x=>!required.includes(x.category)))throw Error("wrong_category");
+ if(topic!=="overview"&&topic!=="coverage"&&q.sections.some(x=>!required.includes(x.category)))throw Error("wrong_category");
+ if(topic==="coverage")validateCoverage(q);
  return q;
+}
+function validateCoverage(q){
+ const c=q.coverage, keys=["sections_total","sections_before","sections_added","sections_covered","bytes_total","bytes_before","bytes_added","bytes_covered","uncovered_sections","overlap_sections","duplicate_memberships"];
+ const names=Object.keys(topics).filter(k=>k!=="coverage");
+ if(!c||keys.some(k=>!Number.isSafeInteger(c[k])||c[k]<0)||c.sections_total!==q.sections_total||c.sections_covered!==c.sections_total||c.sections_added!==q.sections_returned||c.sections_before+c.sections_added!==c.sections_total||c.bytes_total!==q.source_bytes||c.bytes_covered!==c.bytes_total||c.bytes_before+c.bytes_added!==c.bytes_total||c.bytes_added!==q.sections.reduce((n,s)=>n+s.byte_end-s.byte_start,0)||c.uncovered_sections!==0||c.overlap_sections>c.sections_before||!Array.isArray(c.overlaps)||c.overlaps.length!==c.overlap_sections||!c.topics||Object.keys(c.topics).length!==names.length||names.some(k=>!Number.isSafeInteger(c.topics[k])||c.topics[k]<0||c.topics[k]>c.sections_before))throw Error("invalid_coverage");
+ const ids=new Set(q.sections.map(s=>s.id)),seen=new Set();let duplicates=0;
+ if(q.sections.some(s=>s.id>c.sections_total))throw Error("invalid_coverage_ids");
+ for(const x of c.overlaps){
+  if(!Number.isSafeInteger(x.id)||x.id<1||x.id>c.sections_total||ids.has(x.id)||seen.has(x.id)||typeof x.title_raw!=="string"||!Array.isArray(x.topics)||x.topics.length<2||new Set(x.topics).size!==x.topics.length||x.topics.some(k=>!names.includes(k)))throw Error("invalid_coverage_overlap");
+  seen.add(x.id);duplicates+=x.topics.length-1;
+ }
+ if(duplicates!==c.duplicate_memberships||names.reduce((n,k)=>n+c.topics[k],0)!==c.sections_before+duplicates)throw Error("invalid_coverage_sum");
 }
 async function request(client,id,owner,current,fetcher=root.fetch,crypto=root.crypto,topic="overview"){
  const config=topics[topic];if(!config)throw Error("unknown_topic");
@@ -94,6 +109,16 @@ function display(doc,target,q,topic="overview"){
  if(q.prior_issues?.length)info.append(make(doc,"p","Observaciones documentales: "+q.prior_issues.map(x=>typeof x==="string"?x:JSON.stringify(x)).join("; "),"master-warning"));
  if(q.structural_warnings?.length)info.append(make(doc,"p","Advertencias estructurales: "+q.structural_warnings.join("; "),"master-warning"));
  target.append(info);
+ if(topic==="coverage"){
+  const c=q.coverage,fmt=n=>n.toLocaleString("es-PE");
+  const box=make(doc,"div",undefined,"master-coverage");
+  box.append(make(doc,"h4","Cobertura de este maestro"),make(doc,"p",fmt(c.sections_covered)+" de "+fmt(c.sections_total)+" secciones disponibles · "+fmt(c.bytes_covered)+" de "+fmt(c.bytes_total)+" bytes · "+c.uncovered_sections+" secciones sin consulta."));
+  box.append(make(doc,"p","Cobertura estructural del original: no implica aprobación semántica ni que todas las referencias hayan sido validadas."));
+  const details=make(doc,"details",undefined,"master-original");
+  details.append(make(doc,"summary","Ver conciliación técnica"),make(doc,"p",fmt(c.sections_before)+" secciones recuperadas previamente; "+fmt(c.sections_added)+" adicionales; "+fmt(c.overlap_sections)+" con presencia en más de un tema; "+fmt(c.duplicate_memberships)+" pertenencias repetidas."));
+  for(const x of c.overlaps)details.append(make(doc,"p",x.title_raw+" · "+x.topics.map(k=>topics[k].button).join(" / ")));
+  box.append(details);target.append(box);
+ }
  for(const key of Object.keys(config.categories)){
   const rows=q.sections.filter(x=>x.category===key);if(!rows.length)continue;
   const fold=make(doc,"details",undefined,"master-topic"),summary=make(doc,"summary",config.categories[key]+" ("+rows.length+")");
@@ -128,6 +153,19 @@ function attach(doc,container,client,id,owner,current,topic="overview"){
   finally{running=false;if(valid())button.disabled=false}
  });
 }
-const api={IDS,categories,peopleCategories,chronologyCategories,literatureCategories,contextCategories,languagesCategories,sourcesCategories,topics,digest,validate,request,cells,renderMarkdown,display,attach};
+function attachIntegrated(doc,container,mountTopic,current){
+ const label=make(doc,"label","Tema de consulta","master-select-label"),select=make(doc,"select",undefined,"master-select"),slot=make(doc,"div");
+ const placeholder=make(doc,"option","Seleccionar un tema");placeholder.value="";select.append(placeholder);
+ for(const [key,config] of Object.entries(topics)){const option=make(doc,"option",config.button.replace(/^Consultar /,""));option.value=key;select.append(option)}
+ select.value="";label.append(select);container.append(label,slot);
+ let revision=0;
+ select.addEventListener("change",()=>{
+  const r=++revision,topic=select.value;slot.replaceChildren();
+  if(!current()||!Object.hasOwn(topics,topic))return;
+  const area=make(doc,"div");slot.append(area);
+  mountTopic(area,()=>current()&&revision===r&&select.value===topic,topic);
+ });
+}
+const api={IDS,categories,peopleCategories,chronologyCategories,literatureCategories,contextCategories,languagesCategories,sourcesCategories,coverageCategories,topics,digest,validate,request,cells,renderMarkdown,display,attach,attachIntegrated};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.SNPPrivateOverview=api;
 })(typeof window!=="undefined"?window:globalThis);
