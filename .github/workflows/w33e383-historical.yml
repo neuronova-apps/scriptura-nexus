@@ -1,7 +1,7 @@
-name: Historical lot B panel
+name: Historical lot C panel
 on:
   push:
-    branches: [test/w33e383-historical-lot-a, test/w33e383-historical-lot-b]
+    branches: [test/w33e383-historical-lot-a, test/w33e383-historical-lot-b, test/w33e383-historical-lot-c]
 permissions:
   contents: read
 jobs:

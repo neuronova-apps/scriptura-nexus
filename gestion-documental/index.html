@@ -516,9 +516,9 @@ body.authenticated #authGate{display:none}
         <p id="pentStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="pentRows"></div>
       </section>
       <section class="documents-panel" id="pilotHistorical" aria-labelledby="histTitle">
-        <h2 id="histTitle">Libros históricos · W3.3E.3.8.3 · Lote B</h2>
-        <p>Procesamiento privado, experimental y de solo lectura. Lote A verificado. Procesa únicamente Reyes y Crónicas, diez ediciones por maestro. Exporta cada resultado antes de cerrar o actualizar la página. La conservación remota corresponde a W3.3E.3.8.4.</p>
-        <label for="histMaster">Maestro</label><select id="histMaster" disabled><option value="1_REYES">1 Reyes</option><option value="2_REYES">2 Reyes</option><option value="1_CRONICAS">1 Crónicas</option><option value="2_CRONICAS">2 Crónicas</option></select>
+        <h2 id="histTitle">Libros históricos · W3.3E.3.8.3 · Lote C</h2>
+        <p>Procesamiento privado, experimental y de solo lectura. Lotes A y B verificados. Procesa únicamente Esdras, Nehemías, Ester y el bloque Históricos, diez ediciones por maestro. Exporta cada resultado antes de cerrar o actualizar la página. La conservación remota corresponde a W3.3E.3.8.4.</p>
+        <label for="histMaster">Maestro</label><select id="histMaster" disabled><option value="ESDRAS">Esdras</option><option value="NEHEMIAS">Nehemías</option><option value="ESTER">Ester</option><option value="HISTORICOS">Históricos (bloque)</option></select>
         <button type="button" class="upload-submit" id="histRun" disabled>Procesar maestro</button>
         <button type="button" class="signout-button" id="histExport" disabled>Exportar resultado privado</button>
         <p id="histStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="histRows"></div>
@@ -628,7 +628,7 @@ body.authenticated #authGate{display:none}
 <script src="./pilot-versions.js?v=2"></script>
 <script src="./pilot-lucas-e3.js?v=2"></script>
 <script src="./pilot-pentateuch.js?v=3"></script>
- <script src="./pilot-historical.js?v=2"></script>
+ <script src="./pilot-historical.js?v=3"></script>
 <script>
 (function(){
   const SUPABASE_URL = "https://okcfqprunrbfuficjcxz.supabase.co";
