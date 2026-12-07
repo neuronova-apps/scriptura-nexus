@@ -19,9 +19,9 @@ La inspección de la interfaz detectó que el panel W3.3E.3.8.3 todavía permit�
 
 ## Estado de aceptación
 
-La comprobación automatizada de inventario e integridad está satisfecha. La prueba de descarga real desde el navegador queda pendiente de una interacción del propietario: descargar un JSON desde la sección "Exportaciones históricas conservadas" y confirmar el mensaje de verificación SHA-256 y tamaño.
+La comprobación automatizada de inventario e integridad está satisfecha. El propietario confirmó la descarga real de Esdras desde la sección "Exportaciones históricas conservadas" y adjuntó el archivo recuperado. La verificación independiente del archivo descargado confirmó coincidencia exacta de tamaño y SHA-256 con el informe del lote C, además de 22/22 productos íntegros y la huella del manifiesto.
 
-No se declara cerrada la validación funcional completa hasta observar esa descarga real. No se requiere volver a ejecutar las evaluaciones de los lotes A, B o C.
+W3.3E.3.8.5 queda aceptada funcionalmente en su alcance: inventario de los 13 maestros y prueba real representativa de recuperación de Esdras. No se requiere volver a ejecutar las evaluaciones de los lotes A, B o C.
 
 ## Límites
 
@@ -34,4 +34,4 @@ Esta etapa no valida equivalencia textual entre ediciones bíblicas ni aprueba l
 - GitHub Actions aprobó 62/62 pruebas, con 0 fallidas.
 - La publicación de GitHub Pages del commit fusionado terminó correctamente.
 
-La aceptación de la descarga real sigue pendiente de confirmación manual desde la sesión del propietario.
+Aceptación de la descarga real: conforme. Esdras recuperado sin reprocesamiento, con identidad de bytes verificada frente al registro original. El expediente de los 13 maestros permanece inactivo. No se han comprobado manualmente las otras doce descargas en esta sesión.
