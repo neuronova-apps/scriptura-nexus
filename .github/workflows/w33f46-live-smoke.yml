@@ -1,0 +1,53 @@
+name: W3.3F.4.6 published smoke
+on:
+  push:
+    branches: [test/w33f46-minor-visual]
+    paths: ['.github/workflows/w33f46-live-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 - <<'PY'
+          import urllib.request,urllib.error,json,time,pathlib
+          origin="https://neuronova-apps.github.io"
+          site=origin+"/scriptura-nexus/gestion-documental/"
+          worker="https://scriptura-nexus-worker.onrender.com"
+          files=[("index.html",""),("private-master-overview.js","private-master-overview.js?v=10"),("visual-library.js","visual-library.js?v=w33f46")]
+          for name,url in files:
+              expect=pathlib.Path("gestion-documental",name).read_bytes()
+              for attempt in range(4):
+                  try:
+                      with urllib.request.urlopen(site+url,timeout=35) as res:
+                          raw=res.read()
+                      if name=="index.html":
+                          assert b'private-master-overview.js?v=10' in raw and b'visual-library.js?v=w33f46' in raw
+                      else:
+                          assert raw==expect,"published script differs"
+                      print("PUBLISHED_OK",name,flush=True)
+                      break
+                  except Exception:
+                      if attempt==3:raise
+                      time.sleep(5)
+          with urllib.request.urlopen(worker+"/healthz",timeout=90) as res:
+              health=json.load(res)
+          assert health["status"]=="ok" and health["private_minor_prophets_queries"]=="w33f45_v1"
+          print("WORKER_HEALTH_OK",flush=True)
+          topics=["overview","people","chronology","literature","context","languages","sources","coverage"]
+          ids=["oseas","abdias","profetas_menores","jonas","miqeuas","amos","malaquias","profetas_menores"]
+          ids[4]="miqueas"
+          for topic,identity in zip(topics,ids):
+              req=urllib.request.Request(worker+"/master-"+topic+"-"+identity,data=b"",headers={"Origin":origin},method="POST")
+              try:
+                  urllib.request.urlopen(req,timeout=35)
+              except urllib.error.HTTPError as exc:
+                  assert exc.code==401,(topic,identity,exc.code)
+                  print("ANON_DENIED",topic,identity,flush=True)
+              else:raise AssertionError("unexpected access")
+          PY
