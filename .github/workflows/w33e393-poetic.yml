@@ -1,0 +1,14 @@
+name: Poetic lot A panel
+on:
+  push:
+    branches: [test/w33e393-poetic-lot-a]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test tests/pilot-poetic.test.cjs tests/pilot-historical.test.cjs tests/pilot-pentateuch.test.cjs tests/pilot-lucas-e3.test.cjs tests/pilot-lucas-e4.test.cjs tests/pilot-versions.test.cjs tests/historical-exports.test.cjs
