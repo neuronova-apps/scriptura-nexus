@@ -2,27 +2,36 @@
 (function(root){
 const IDS=new Set(["GENESIS","EXODO","LEVITICO","NUMEROS","DEUTERONOMIO","PENTATEUCO","JOSUE","JUECES","RUT","1_SAMUEL","2_SAMUEL","1_REYES","2_REYES","1_CRONICAS","2_CRONICAS","ESDRAS","NEHEMIAS","ESTER","HISTORICOS","JOB","SALMOS","PROVERBIOS","ECLESIASTES","CANTAR_DE_LOS_CANTARES","POETICOS_SAPIENCIALES","LUCAS"]);
 const categories={identificacion:"Identificación general y alcance",resena:"Presentación original",autoria_datacion:"Autoría, datación y periodo narrado",reservas:"Certeza y reservas documentales",metadatos:"Metadatos originales"};
+const peopleCategories={personajes:"Personajes y entidades bíblicas",genealogias:"Genealogías y relaciones familiares",continuidad:"Continuidad de personajes, genealogías y colectivos"};
+const topics={
+ overview:{schema:"snp-w33f22-private-overview-v1",route:"master-overview-",categories,required:()=>["identificacion","autoria_datacion"],open:"identificacion",button:"Consultar reseña y datos del libro",hide:"Ocultar reseña y datos"},
+ people:{schema:"snp-w33f23-private-people-v1",route:"master-people-",categories:peopleCategories,required:q=>q.kind==="block"?["continuidad"]:["personajes","genealogias"],open:"personajes",button:"Consultar personajes y genealogías",hide:"Ocultar personajes y genealogías"}
+};
 const enc=new TextEncoder(),HEX=/^[a-f0-9]{64}$/;
 async function digest(text,crypto=root.crypto){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(text))),b=>b.toString(16).padStart(2,"0")).join("")}
-async function validate(q,id,crypto=root.crypto){
- if(!IDS.has(id)||q?.schema!=="snp-w33f22-private-overview-v1"||q.identity!==id||q.semantic_approval!==false||q.active!==false||q.production_authorized!==false||q.production_writes!==0||q.scope!=="private_documentary_read_only"||!HEX.test(q.source_sha256)||!Number.isSafeInteger(q.source_bytes)||q.source_bytes<1||q.source_bytes>2097152||!Array.isArray(q.sections)||q.sections.length!==q.sections_returned||q.sections.length>q.sections_total||q.sections.length>1000||!Array.isArray(q.observed_version)||typeof q.source_version!=="string")throw Error("invalid_overview");
+async function validate(q,id,crypto=root.crypto,topic="overview"){
+ const config=topics[topic];if(!config)throw Error("unknown_topic");
+ if(!IDS.has(id)||q?.schema!==config.schema||q.identity!==id||q.semantic_approval!==false||q.active!==false||q.production_authorized!==false||q.production_writes!==0||q.scope!=="private_documentary_read_only"||!HEX.test(q.source_sha256)||!Number.isSafeInteger(q.source_bytes)||q.source_bytes<1||q.source_bytes>2097152||!Array.isArray(q.sections)||q.sections.length!==q.sections_returned||q.sections.length>q.sections_total||q.sections.length>1000||!Array.isArray(q.observed_version)||typeof q.source_version!=="string")throw Error("invalid_overview");
  let end=0,last=0,lastLine=0;
  for(const x of q.sections){
-  if(!Object.hasOwn(categories,x.category)||typeof x.markdown!=="string"||typeof x.title_raw!=="string"||!Number.isSafeInteger(x.id)||x.id<=last||!Number.isSafeInteger(x.byte_start)||!Number.isSafeInteger(x.byte_end)||x.byte_start<end||x.byte_end<=x.byte_start||x.byte_end>q.source_bytes||!Number.isSafeInteger(x.line_start)||!Number.isSafeInteger(x.line_end)||x.line_start<=lastLine||x.line_end<x.line_start||enc.encode(x.markdown).length!==x.byte_end-x.byte_start||!HEX.test(x.sha256)||await digest(x.markdown,crypto)!==x.sha256)throw Error("invalid_source_slice");
+  if(!Object.hasOwn(config.categories,x.category)||typeof x.markdown!=="string"||typeof x.title_raw!=="string"||!Number.isSafeInteger(x.id)||x.id<=last||!Number.isSafeInteger(x.byte_start)||!Number.isSafeInteger(x.byte_end)||x.byte_start<end||x.byte_end<=x.byte_start||x.byte_end>q.source_bytes||!Number.isSafeInteger(x.line_start)||!Number.isSafeInteger(x.line_end)||x.line_start<=lastLine||x.line_end<x.line_start||enc.encode(x.markdown).length!==x.byte_end-x.byte_start||!HEX.test(x.sha256)||await digest(x.markdown,crypto)!==x.sha256)throw Error("invalid_source_slice");
   end=x.byte_end;last=x.id;lastLine=x.line_end;
  }
- for(const tag of ["identificacion","autoria_datacion"])if(!q.sections.some(x=>x.category===tag))throw Error("missing_category");
+ if(topic==="people"&&!["book","block"].includes(q.kind))throw Error("invalid_kind");
+ const required=config.required(q);for(const tag of required)if(!q.sections.some(x=>x.category===tag))throw Error("missing_category");
+ if(topic==="people"&&q.sections.some(x=>!required.includes(x.category)))throw Error("wrong_category");
  return q;
 }
-async function request(client,id,owner,current,fetcher=root.fetch,crypto=root.crypto){
+async function request(client,id,owner,current,fetcher=root.fetch,crypto=root.crypto,topic="overview"){
+ const config=topics[topic];if(!config)throw Error("unknown_topic");
  if(!IDS.has(id)||!current())throw Error("not_available");
  const {data,error}=await client.auth.getSession();if(error||data?.session?.user?.id!==owner||!data.session.access_token||!current())throw Error("session_changed");
- const response=await fetcher("https://scriptura-nexus-worker.onrender.com/master-overview-"+id.toLowerCase(),{method:"POST",headers:{Authorization:"Bearer "+data.session.access_token},credentials:"omit",cache:"no-store",redirect:"error"});
+ const response=await fetcher("https://scriptura-nexus-worker.onrender.com/"+config.route+id.toLowerCase(),{method:"POST",headers:{Authorization:"Bearer "+data.session.access_token},credentials:"omit",cache:"no-store",redirect:"error"});
  if(!current())throw Error("session_changed");
  if(!response.ok)throw Error("http_"+response.status);
  const length=Number(response.headers?.get("content-length")||0);if(length>2097152)throw Error("response_limit");
  const text=await response.text();if(enc.encode(text).length>2097152||!current())throw Error("response_limit_or_session");
- const q=await validate(JSON.parse(text),id,crypto);
+ const q=await validate(JSON.parse(text),id,crypto,topic);
  if(!current())throw Error("session_changed");return q;
 }
 // A deliberately limited renderer: all source strings are text nodes.
@@ -66,7 +75,8 @@ function renderMarkdown(doc,raw){
  }
  return parent;
 }
-function display(doc,target,q){
+function display(doc,target,q,topic="overview"){
+ const config=topics[topic];if(!config)throw Error("unknown_topic");
  target.replaceChildren();
  const info=make(doc,"div",undefined,"master-provenance");
  info.append(make(doc,"p","Documento: "+q.source_name+" · Versión documental "+q.source_version),make(doc,"p","Encabezado original: "+(q.observed_version.join(", ")||"No consta")+" · "+q.sections_returned+" secciones consultadas de "+q.sections_total),make(doc,"p","Lectura documental privada. Se mantienen las atribuciones tradicionales, hipótesis, incertidumbres y reservas del original; no se valida la exactitud histórica ni las referencias."));
@@ -74,10 +84,10 @@ function display(doc,target,q){
  if(q.prior_issues?.length)info.append(make(doc,"p","Observaciones documentales: "+q.prior_issues.map(x=>typeof x==="string"?x:JSON.stringify(x)).join("; "),"master-warning"));
  if(q.structural_warnings?.length)info.append(make(doc,"p","Advertencias estructurales: "+q.structural_warnings.join("; "),"master-warning"));
  target.append(info);
- for(const key of Object.keys(categories)){
+ for(const key of Object.keys(config.categories)){
   const rows=q.sections.filter(x=>x.category===key);if(!rows.length)continue;
-  const fold=make(doc,"details",undefined,"master-topic"),summary=make(doc,"summary",categories[key]+" ("+rows.length+")");
-  if(key==="identificacion")fold.open=true;
+  const fold=make(doc,"details",undefined,"master-topic"),summary=make(doc,"summary",config.categories[key]+" ("+rows.length+")");
+  if(key===config.open||(topic==="people"&&key==="continuidad"))fold.open=true;
   fold.append(summary);
   for(const s of rows){
    const block=make(doc,"article",undefined,"master-section");
@@ -92,21 +102,22 @@ function display(doc,target,q){
   target.append(fold);
  }
 }
-function attach(doc,container,client,id,owner,current){
- const button=make(doc,"button","Consultar reseña y datos del libro","upload-submit");button.type="button";
+function attach(doc,container,client,id,owner,current,topic="overview"){
+ const config=topics[topic];if(!config)throw Error("unknown_topic");
+ const button=make(doc,"button",config.button,"upload-submit");button.type="button";
  const area=make(doc,"div",undefined,"master-overview");const status=make(doc,"p","","master-status");status.setAttribute("role","status");
  container.append(button,status,area);
  let running=false,loaded=false;
  const valid=()=>current()&&container.isConnected;
  button.addEventListener("click",async()=>{
   if(!valid()||running)return;
-  if(loaded){area.replaceChildren();loaded=false;button.textContent="Consultar reseña y datos del libro";status.textContent="";return}
+  if(loaded){area.replaceChildren();loaded=false;button.textContent=config.button;status.textContent="";return}
   running=true;button.disabled=true;status.textContent="Consultando el maestro privado…";
-  try{const q=await request(client,id,owner,valid);if(!valid())return;display(doc,area,q);loaded=true;button.textContent="Ocultar reseña y datos";status.textContent="Secciones originales verificadas. No se descargó el documento completo."}
+  try{const q=await request(client,id,owner,valid,root.fetch,root.crypto,topic);if(!valid())return;display(doc,area,q,topic);loaded=true;button.textContent=config.hide;status.textContent="Secciones originales verificadas. No se descargó el documento completo."}
   catch(e){if(valid())status.textContent=e.message==="http_401"?"Acceso no autorizado. Inicia sesión como propietario.":e.message==="http_409"?"El servicio está ocupado; vuelve a consultar.":"No fue posible recuperar y verificar el maestro. Vuelve a consultar."}
   finally{running=false;if(valid())button.disabled=false}
  });
 }
-const api={IDS,categories,digest,validate,request,cells,renderMarkdown,display,attach};
+const api={IDS,categories,peopleCategories,topics,digest,validate,request,cells,renderMarkdown,display,attach};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.SNPPrivateOverview=api;
 })(typeof window!=="undefined"?window:globalThis);

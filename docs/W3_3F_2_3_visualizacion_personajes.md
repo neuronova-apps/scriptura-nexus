@@ -1,0 +1,3 @@
+# W3.3F.2.3 — Personajes y genealogías en fichas privadas
+
+Un segundo botón independiente consulta los apartados originales de personajes y genealogías (libros) o continuidad de personajes, genealogías y colectivos (bloques). No carga los fragmentos al seleccionar una ficha. Utiliza la sesión autenticada, el mismo control de revisión de ficha y el renderizador seguro de W3.3F.2.2. Conserva los textos, tablas, referencias, variantes, tipos de entidades y observaciones de certeza, con opción de ver los fragmentos exactos. No crea árboles ni identidades globales por inferencia. No se descargan los documentos completos ni se publican sus contenidos en el repositorio web. Primera cobertura: 26 maestros. Pendiente validación del propietario en navegador.
