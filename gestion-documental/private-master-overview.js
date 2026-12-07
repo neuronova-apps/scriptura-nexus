@@ -5,11 +5,13 @@ const categories={identificacion:"Identificación general y alcance",resena:"Pre
 const peopleCategories={personajes:"Personajes y entidades bíblicas",genealogias:"Genealogías y relaciones familiares",continuidad:"Continuidad de personajes, genealogías y colectivos"};
 const chronologyCategories={periodo:"Periodo histórico narrado y cronología conjunta",cronologia:"Cronología interna, acontecimientos y datos cuantitativos",geografia:"Geografía bíblica, lugares y desplazamientos"};
 const literatureCategories={capitulos:"Estructura literaria y acontecimientos por capítulos",funcion:"Función de cada libro",continuidad:"Continuidad literaria y puentes entre libros",motivos:"Temas transversales y motivos literarios"};
+const contextCategories={historico:"Contexto histórico, social y cultural",arqueologia:"Evidencias arqueológicas y documentos extrabíblicos",entorno_evidencias:"Entorno histórico y evidencias comunes",teologia:"Propósito, mensaje y temas teológicos",pactos:"Pactos, promesas y mandatos",instituciones:"Comparación jurídica, institucional y sapiencial",culto:"Culto, santuario y prácticas religiosas"};
 const topics={
  overview:{schema:"snp-w33f22-private-overview-v1",route:"master-overview-",categories,required:()=>["identificacion","autoria_datacion"],open:"identificacion",button:"Consultar reseña y datos del libro",hide:"Ocultar reseña y datos"},
  people:{schema:"snp-w33f23-private-people-v1",route:"master-people-",categories:peopleCategories,required:q=>q.kind==="block"?["continuidad"]:["personajes","genealogias"],open:"personajes",button:"Consultar personajes y genealogías",hide:"Ocultar personajes y genealogías"},
  chronology:{schema:"snp-w33f24-private-chronology-v1",route:"master-chronology-",categories:chronologyCategories,required:q=>q.kind==="block"?["periodo","geografia"]:["periodo","geografia","cronologia"],open:"periodo",button:"Consultar cronología y geografía",hide:"Ocultar cronología y geografía"},
- literature:{schema:"snp-w33f25-private-literature-v1",route:"master-literature-",categories:literatureCategories,required:q=>q.kind==="block"?["funcion","continuidad","motivos"]:["capitulos"],open:"capitulos",button:"Consultar estructura literaria y capítulos",hide:"Ocultar estructura literaria y capítulos"}
+ literature:{schema:"snp-w33f25-private-literature-v1",route:"master-literature-",categories:literatureCategories,required:q=>q.kind==="block"?["funcion","continuidad","motivos"]:["capitulos"],open:"capitulos",button:"Consultar estructura literaria y capítulos",hide:"Ocultar estructura literaria y capítulos"},
+ context:{schema:"snp-w33f26-private-context-v1",route:"master-context-",categories:contextCategories,required:q=>q.kind==="block"?["pactos","instituciones","culto","teologia","entorno_evidencias"]:["historico","arqueologia","teologia","pactos"],open:"historico",button:"Consultar contexto histórico, arqueológico y teológico",hide:"Ocultar contexto histórico, arqueológico y teológico"}
 };
 const enc=new TextEncoder(),HEX=/^[a-f0-9]{64}$/;
 async function digest(text,crypto=root.crypto){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(text))),b=>b.toString(16).padStart(2,"0")).join("")}
@@ -91,7 +93,7 @@ function display(doc,target,q,topic="overview"){
  for(const key of Object.keys(config.categories)){
   const rows=q.sections.filter(x=>x.category===key);if(!rows.length)continue;
   const fold=make(doc,"details",undefined,"master-topic"),summary=make(doc,"summary",config.categories[key]+" ("+rows.length+")");
-  if(key===config.open||(topic==="people"&&key==="continuidad"))fold.open=true;
+  if(key===config.open||(topic==="people"&&key==="continuidad")||(topic==="context"&&key==="entorno_evidencias"))fold.open=true;
   fold.append(summary);
   for(const s of rows){
    const block=make(doc,"article",undefined,"master-section");
@@ -122,6 +124,6 @@ function attach(doc,container,client,id,owner,current,topic="overview"){
   finally{running=false;if(valid())button.disabled=false}
  });
 }
-const api={IDS,categories,peopleCategories,chronologyCategories,literatureCategories,topics,digest,validate,request,cells,renderMarkdown,display,attach};
+const api={IDS,categories,peopleCategories,chronologyCategories,literatureCategories,contextCategories,topics,digest,validate,request,cells,renderMarkdown,display,attach};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.SNPPrivateOverview=api;
 })(typeof window!=="undefined"?window:globalThis);
