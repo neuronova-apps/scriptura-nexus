@@ -544,9 +544,9 @@ body.authenticated #authGate{display:none}
       </details>
 
       <section class="documents-panel" id="pilotMajorProphets" aria-labelledby="majorTitle">
-        <h2 id="majorTitle">Profetas mayores · W3.3F.3.4.3 · Lote B</h2>
-        <p>Lote A: Isaías y Jeremías verificados (59.440 evaluaciones; conservación pendiente). No reprocesar. Lote B: verificación experimental de Lamentaciones, Ezequiel y Daniel en diez ediciones privadas. No activa ni modifica datos de producción. Procesa cada maestro y exporta su JSON privado; la conservación y conciliación se realizan después.</p>
-        <label for="majorMaster">Maestro</label><select id="majorMaster" disabled><option value="LAMENTACIONES">Lamentaciones (1.452 referencias)</option><option value="EZEQUIEL">Ezequiel (1.520 referencias)</option><option value="DANIEL">Daniel (1.441 referencias)</option></select>
+        <h2 id="majorTitle">Profetas mayores · W3.3F.3.4.4 · Maestro transversal</h2>
+        <p>Lotes A y B: cinco libros verificados (103.570 evaluaciones; conservación pendiente). No reprocesar. Verificación experimental del maestro transversal de profetas mayores en diez ediciones privadas. No activa ni modifica datos de producción. Procesa cada maestro y exporta su JSON privado; la conservación y conciliación se realizan después.</p>
+        <label for="majorMaster">Maestro</label><select id="majorMaster" disabled><option value="PROFETAS_MAYORES">Profetas mayores (transversal) (1.135 referencias)</option></select>
         <button type="button" class="upload-submit" id="majorRun" disabled>Procesar maestro</button>
         <button type="button" class="signout-button" id="majorExport" disabled>Exportar resultado privado</button>
         <p id="majorStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="majorRows"></div>
@@ -728,7 +728,7 @@ body.authenticated #authGate{display:none}
 <script src="./pilot-pentateuch.js?v=3"></script>
  <script src="./pilot-historical.js?v=3"></script>
  <script src="./pilot-poetic.js?v=2"></script>
- <script src="./pilot-major-prophets.js?v=2"></script>
+ <script src="./pilot-major-prophets.js?v=3"></script>
 <script src="./historical-exports.js?v=w3385-1"></script>
 <script>
 (function(){
