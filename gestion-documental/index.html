@@ -523,6 +523,18 @@ body.authenticated #authGate{display:none}
         <button type="button" class="signout-button" id="histExport" disabled>Exportar resultado privado</button>
         <p id="histStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="histRows"></div>
       </section>
+      <section class="documents-panel" id="historicalExports" aria-labelledby="historicalExportsTitle">
+        <h2 id="historicalExportsTitle">Exportaciones históricas conservadas · W3.3E.3.8.4</h2>
+        <p>Consulta de solo lectura para el propietario autenticado. Recupera cada JSON original bajo demanda; la descarga se habilita únicamente después de verificar su tamaño y SHA-256. No procesa, modifica ni activa resultados.</p>
+        <button type="button" class="upload-submit" id="historicalExportsRefresh" disabled>Actualizar lista</button>
+        <p id="historicalExportsStatus" role="status" aria-live="polite">Inicia sesión para consultar tus exportaciones.</p>
+        <div class="documents-table-wrap">
+          <table class="documents-table">
+            <thead><tr><th>Maestro</th><th>Menciones</th><th>Evaluaciones</th><th>Estado</th><th>Archivo original</th></tr></thead>
+            <tbody id="historicalExportsRows"><tr><td class="document-empty" colspan="5">Inicia sesión para consultar tus exportaciones.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
       <section class="documents-panel" id="pilotLucasE3" aria-labelledby="pilotLucasE3Title">
         <h2 id="pilotLucasE3Title">Piloto Lucas · W3.3E.3.6E.3</h2>
         <p>Cotejo de 4.948 menciones con diez índices privados. Operación experimental, de solo lectura. No activa ni sustituye versiones.</p>
@@ -629,6 +641,7 @@ body.authenticated #authGate{display:none}
 <script src="./pilot-lucas-e3.js?v=2"></script>
 <script src="./pilot-pentateuch.js?v=3"></script>
  <script src="./pilot-historical.js?v=3"></script>
+<script src="./historical-exports.js?v=w3385-1"></script>
 <script>
 (function(){
   const SUPABASE_URL = "https://okcfqprunrbfuficjcxz.supabase.co";
@@ -642,7 +655,7 @@ body.authenticated #authGate{display:none}
   const MAX_FILE_BYTES = 50 * 1024 * 1024;
   const allowedExtensions = new Set(["pdf","json","md","markdown","docx","doc","html","htm","xml","usfx","txt","csv","tsv","epub","sqlite","db","xlsx","zip"]);
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  let bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null,pentPanel=null,histPanel=null;
+  let bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null,pentPanel=null,histPanel=null,histExportsPanel=null;
 
   const byId = id => document.getElementById(id);
   const verifyCoordinatesButton=byId("verifyCoordinatesButton");
@@ -712,6 +725,7 @@ body.authenticated #authGate{display:none}
     pilotLucasE3Panel?.setUser(currentUser);
     pentPanel?.setUser(currentUser);
      histPanel?.setUser(currentUser);
+    histExportsPanel?.setUser(currentUser);
     inventoryButton.disabled=!user||inventoryBusy;
     normalizeBibleButton.disabled=!user||inventoryBusy;
     normalizeMarkdownButton.disabled=!user||inventoryBusy;
@@ -991,6 +1005,7 @@ body.authenticated #authGate{display:none}
   try{pilotVersionsPanel=window.mountSNPPilotVersions(client)}catch(error){byId("pilotVersionsStatus").textContent="No se pudo inicializar la consulta de versiones.";}
   try{pentPanel=window.mountSNPPentateuch(client)}catch(error){byId("pentStatus").textContent="No se pudo inicializar Pentateuco."}
   try{histPanel=window.mountSNPHistorical(client)}catch(error){byId("histStatus").textContent="No se pudo inicializar históricos."}
+  try{histExportsPanel=window.mountSNPHistoricalExports(client)}catch(error){byId("historicalExportsStatus").textContent="No se pudo inicializar la consulta de exportaciones."}
   try{pilotLucasE3Panel=window.mountSNPLucasE3(client)}catch(error){byId("pilotLucasE3Status").textContent="No se pudo inicializar Lucas E.3.";}
   client.auth.getSession().then(({data,error})=>{
     if(error){loginMessage.textContent="No se pudo comprobar la sesión.";return;}
