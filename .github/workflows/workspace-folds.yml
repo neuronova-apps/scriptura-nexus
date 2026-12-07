@@ -1,0 +1,18 @@
+name: Simplified documentary workspace
+on:
+  push:
+    branches: [test/opt-snp-workspace-folds, main]
+    paths:
+      - 'gestion-documental/**'
+      - 'tests/**'
+      - '.github/workflows/workspace-folds.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test tests/*.test.cjs

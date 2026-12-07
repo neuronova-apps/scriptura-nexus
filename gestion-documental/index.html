@@ -252,6 +252,17 @@ body.authenticated #authGate{display:none}
 .bible-panel[hidden]{display:none!important}
 .bible-cache-panel{margin:16px 0;padding:16px;border-color:var(--line)}.bible-cache-panel h3{margin:0 0 10px;font-size:17px}.bible-cache-panel [hidden]{display:none!important}.bible-cache-badge{display:inline-block;border:1px solid var(--line);padding:7px 12px;border-radius:8px;font-weight:700;font-size:13px;margin:0 0 10px}.bible-cache-badge[data-state="active"]{background:#e4f5e9;color:#175b35;border-color:#9fcfb0}.bible-cache-badge[data-state="locked"]{background:#fff1d5;color:#854d0e;border-color:#e0be77}.bible-cache-badge[data-state="new"]{background:#eaf0f7;color:#39495e;border-color:#b4c4d7}.bible-cache-message:not(:empty){padding:10px 12px;border-left:3px solid var(--gold);background:var(--panel);font-size:13px;line-height:1.5}.bible-cache-delete{color:#b33d3d}.bible-cache-panel details{margin-top:14px}.bible-cache-panel details summary{font-size:13px;cursor:pointer}.bible-cache-panel #bibleCacheInstruction{font-size:13px;line-height:1.5}
 .snp-review-row{border-top:1px solid var(--line);padding:16px 0;overflow-wrap:anywhere}.snp-review-row h4{margin:0 0 8px;font-size:17px}.snp-review-row p{margin:7px 0;line-height:1.55;max-width:none}.snp-review-context{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:12px}.snp-review-row details{padding:10px;border:1px solid var(--line);border-radius:9px}.snp-review-row summary{cursor:pointer;font-weight:600}.snp-review-classification{font-size:13px;font-weight:650;padding:9px 11px;border-left:3px solid var(--gold);border-radius:7px;background:var(--soft-blue)}#markdownReview{scroll-margin-top:90px}
+
+.workspace-fold{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden;scroll-margin-top:90px}
+.workspace-fold>summary{cursor:pointer;padding:16px 20px;font-weight:650;line-height:1.5;overflow-wrap:anywhere}
+.workspace-fold>summary span{font-size:15px}
+.workspace-fold>summary small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin:3px 0 0 18px}
+.workspace-fold[open]>summary{border-bottom:1px solid var(--line)}
+.workspace-fold-body{padding:0 16px 16px}
+.workspace-fold-body>.section-heading:first-child{margin-top:18px}
+.workspace-fold-body>.documents-panel{margin-top:16px}
+.archive-note{font-size:12px;color:var(--muted);padding:12px 0 0;margin:0}
+@media(max-width:680px){.workspace-fold>summary{padding:14px}.workspace-fold-body{padding:0 8px 10px}.workspace-fold>summary span{font-size:14px}}
 </style>
 </head>
 <body>
@@ -328,7 +339,7 @@ body.authenticated #authGate{display:none}
           <h1>Gestión documental</h1>
           <p class="page-description">Un espacio de trabajo para recibir, procesar, revisar y organizar los documentos de investigación de SNP.</p>
         </div>
-        <span class="phase-pill">Biblioteca bíblica privada · W3.2</span>
+        <span class="phase-pill">Biblioteca privada</span>
       </div>
 
       <section class="hero-panel" aria-labelledby="hero-title">
@@ -387,6 +398,9 @@ body.authenticated #authGate{display:none}
         <details class="bible-tools"><summary>Auditar colección e índices privados</summary><p class="bible-help">Verifica los originales e índices y sus huellas SHA-256, coordenadas, apariciones y segmentos. Reutiliza la caché cifrada desbloqueada cuando coincide la huella; de lo contrario consulta Supabase. No modifica archivos ni certifica equivalencia editorial. Mantén la sesión abierta.</p><p class="bible-help"><label><input type="checkbox" id="bibleAuditCloud"> Releer todos los archivos directamente desde Supabase (mayor transferencia)</label></p><button type="button" class="upload-submit" id="bibleAudit">Verificar colección</button><div class="bible-audit" id="bibleAuditOutput"></div></details>
       </section>
 
+      <details class="workspace-fold" id="documentTools">
+        <summary><span>Herramientas de gestión documental</span><small>Carga, procesamiento, validación e inventario</small></summary>
+        <div class="workspace-fold-body">
       <div class="section-heading">
         <div><h2>Áreas de trabajo</h2><p>Componentes previstos para la gestión documental web.</p></div>
         <span class="section-note">Módulos de SNP Web</span>
@@ -460,8 +474,33 @@ body.authenticated #authGate{display:none}
           </div><span class="card-state">Manifiesto y control documental · OPT-SNP</span>
         </article>
       </section>
+      <section class="documents-panel" aria-labelledby="documentsTitle">
+        <h2 id="documentsTitle">Documentos recibidos</h2>
+        <p>Registro de los originales incorporados a tu espacio privado.</p>
+        <div class="documents-table-wrap">
+          <table class="documents-table">
+            <thead><tr><th>Documento</th><th>Formato</th><th>Tamaño</th><th>Estado</th><th>Recepción</th></tr></thead>
+            <tbody id="documentsBody"><tr><td class="document-empty" colspan="5">Inicia sesión para consultar tus documentos.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
 
+      <div class="section-heading">
+        <div><h2>Flujo de trabajo previsto</h2><p>La secuencia que seguirá cada documento dentro de SNP Web.</p></div>
+      </div>
+      <section class="workflow" aria-label="Flujo de procesamiento documental">
+        <div class="workflow-step"><span class="workflow-index">01</span><strong>Recepción</strong><span>Original y metadatos</span></div>
+        <div class="workflow-step"><span class="workflow-index">02</span><strong>Procesamiento</strong><span>Extracción y normalización</span></div>
+        <div class="workflow-step"><span class="workflow-index">03</span><strong>Validación</strong><span>Comprobaciones y revisión</span></div>
+        <div class="workflow-step"><span class="workflow-index">04</span><strong>Exportación</strong><span>Resultados autorizados</span></div>
+      </section>
+        </div>
+      </details>
 
+      <details class="workspace-fold" id="completedProcesses">
+        <summary><span>Procesos anteriores y resultados conservados</span><small>Consultar historial, incidencias y exportaciones</small></summary>
+        <div class="workspace-fold-body">
+          <p class="archive-note">Los paneles de etapas anteriores se mantienen para trazabilidad y consulta. No vuelvas a procesar maestros ya conservados. Las observaciones pendientes siguen vigentes; la conservación no implica aprobación semántica.</p>
       <section class="documents-panel" id="markdownReview" aria-labelledby="reviewTitle">
         <h2 id="reviewTitle">Revisión y clasificación de resultados Markdown · W3.3E.1</h2>
         <p>Distingue advertencias de extracción y discrepancias de cobertura de las particularidades editoriales o estructurales. Una diferencia de estado entre ediciones no es por sí misma un error. El informe se genera en este navegador a partir del original y los índices privados A, C y D; no activa Render ni modifica archivos.</p>
@@ -524,8 +563,8 @@ body.authenticated #authGate{display:none}
         <p id="histStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="histRows"></div>
       </section>
       <section class="documents-panel" id="pilotPoetic" aria-labelledby="poetTitle">
-        <h2 id="poetTitle">Libros poéticos y sapienciales · W3.3E.3.9.3 · Lote B</h2>
-        <p>Lote A verificado; conservación remota pendiente. Procesamiento privado experimental de Eclesiastés, Cantar de los Cantares y el bloque Poéticos y sapienciales contra diez ediciones. Las reservas de alcance y numeración se conservan; existencia de coordenada no implica equivalencia textual. Exporta cada resultado antes de cerrar o actualizar la página.</p>
+        <h2 id="poetTitle">Libros poéticos y sapienciales · W3.3E.3.9</h2>
+        <p>Registro histórico de los lotes A y B: seis maestros verificados, conservados privadamente y conciliados en W3.3E.3.9.5. No reprocesar. Los resultados permanecen experimentales e inactivos; las reservas de alcance y numeración se conservan. La recuperación de los originales poéticos desde esta interfaz todavía no está implementada.</p>
         <label for="poetMaster">Maestro</label><select id="poetMaster" disabled><option value="ECLESIASTES">Eclesiastés</option><option value="CANTAR_DE_LOS_CANTARES">Cantar de los Cantares</option><option value="POETICOS_SAPIENCIALES">Poéticos y sapienciales (bloque)</option></select>
         <button type="button" class="upload-submit" id="poetRun" disabled>Procesar maestro</button>
         <button type="button" class="signout-button" id="poetExport" disabled>Exportar resultado privado</button>
@@ -567,27 +606,8 @@ body.authenticated #authGate{display:none}
           <button class="signout-button" id="pilotVersionsDownload" type="button" disabled>Exportar versión verificada (JSON)</button>
         </div>
       </section>
-
-      <section class="documents-panel" aria-labelledby="documentsTitle">
-        <h2 id="documentsTitle">Documentos recibidos</h2>
-        <p>Registro de los originales incorporados a tu espacio privado.</p>
-        <div class="documents-table-wrap">
-          <table class="documents-table">
-            <thead><tr><th>Documento</th><th>Formato</th><th>Tamaño</th><th>Estado</th><th>Recepción</th></tr></thead>
-            <tbody id="documentsBody"><tr><td class="document-empty" colspan="5">Inicia sesión para consultar tus documentos.</td></tr></tbody>
-          </table>
         </div>
-      </section>
-
-      <div class="section-heading">
-        <div><h2>Flujo de trabajo previsto</h2><p>La secuencia que seguirá cada documento dentro de SNP Web.</p></div>
-      </div>
-      <section class="workflow" aria-label="Flujo de procesamiento documental">
-        <div class="workflow-step"><span class="workflow-index">01</span><strong>Recepción</strong><span>Original y metadatos</span></div>
-        <div class="workflow-step"><span class="workflow-index">02</span><strong>Procesamiento</strong><span>Extracción y normalización</span></div>
-        <div class="workflow-step"><span class="workflow-index">03</span><strong>Validación</strong><span>Comprobaciones y revisión</span></div>
-        <div class="workflow-step"><span class="workflow-index">04</span><strong>Exportación</strong><span>Resultados autorizados</span></div>
-      </section>
+      </details>
 
       <aside class="privacy-panel">
         <div class="privacy-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div>
@@ -607,6 +627,7 @@ body.authenticated #authGate{display:none}
   <a href="#historial"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M5.5 15a7 7 0 1 0 .2-6"/><path d="M12 8v4l3 2"/></svg><span>Historial</span></a>
 </nav>
 
+<script src="./workspace-folds.js?v=1"></script>
 <script>
 (function(){
   const root=document.documentElement;
@@ -746,6 +767,8 @@ body.authenticated #authGate{display:none}
     if(previousUserId!==currentUser?.id)manifestStatus.textContent=user?"Consulta bajo demanda; no se descargan textos bíblicos.":"Disponible con sesión autorizada.";
     if(previousUserId!==currentUser?.id) inventoryMessage.textContent=user?"Puedes solicitar inventario, normalización bíblica o procesamiento Markdown.":"Inicia sesión para solicitar el inventario.";
     document.body.classList.toggle("authenticated",!!user);
+    if(!user)window.SNPWorkspaceFolds?.closeAll(document);
+    else if(previousUserId!==currentUser?.id){const target=window.SNPWorkspaceFolds?.openForHash(window.location.hash,document);if(target)requestAnimationFrame(()=>{if(currentUser?.id===user.id)target.scrollIntoView({block:"start"})});}
     sessionControls.hidden=!user;
     sessionEmail.textContent=user ? user.email : "";
     if(user){
