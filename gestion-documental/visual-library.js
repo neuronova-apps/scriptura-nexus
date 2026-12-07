@@ -57,6 +57,7 @@ function mount(client,openBook){
     // Independent on-demand topics: no person data is fetched on selection.
     root.SNPPrivateOverview.attach(doc,holder,client,r.identity,owner,current);
     root.SNPPrivateOverview.attach(doc,holder,client,r.identity,owner,current,"people");
+    root.SNPPrivateOverview.attach(doc,holder,client,r.identity,owner,current,"chronology");
   }else detail.append(el("p","Reseña y datos documentales: maestro aún no habilitado para consulta privada."));
   if(r.kind==="book"){const button=el("button","Leer en la Biblia","upload-submit");button.type="button";button.addEventListener("click",async()=>{if(!user)return;const e=epoch;button.disabled=true;try{const ok=await openBook(r.readerCode);if(e===epoch&&user){if(ok){$("bibleLibrary").scrollIntoView({block:"start"})}else status.textContent="No se pudo abrir el libro. Revisa la edición o el estado del lector bíblico."}}catch{if(e===epoch&&user)status.textContent="No se pudo abrir el lector."}finally{if(e===epoch)button.disabled=false}});detail.append(button)}
   const close=el("button","Cerrar ficha","signout-button");close.type="button";close.addEventListener("click",()=>{selected=null;showDetail()});detail.append(close);

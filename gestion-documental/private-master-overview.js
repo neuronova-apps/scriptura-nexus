@@ -3,9 +3,11 @@
 const IDS=new Set(["GENESIS","EXODO","LEVITICO","NUMEROS","DEUTERONOMIO","PENTATEUCO","JOSUE","JUECES","RUT","1_SAMUEL","2_SAMUEL","1_REYES","2_REYES","1_CRONICAS","2_CRONICAS","ESDRAS","NEHEMIAS","ESTER","HISTORICOS","JOB","SALMOS","PROVERBIOS","ECLESIASTES","CANTAR_DE_LOS_CANTARES","POETICOS_SAPIENCIALES","LUCAS"]);
 const categories={identificacion:"Identificación general y alcance",resena:"Presentación original",autoria_datacion:"Autoría, datación y periodo narrado",reservas:"Certeza y reservas documentales",metadatos:"Metadatos originales"};
 const peopleCategories={personajes:"Personajes y entidades bíblicas",genealogias:"Genealogías y relaciones familiares",continuidad:"Continuidad de personajes, genealogías y colectivos"};
+const chronologyCategories={periodo:"Periodo histórico narrado y cronología conjunta",cronologia:"Cronología interna, acontecimientos y datos cuantitativos",geografia:"Geografía bíblica, lugares y desplazamientos"};
 const topics={
  overview:{schema:"snp-w33f22-private-overview-v1",route:"master-overview-",categories,required:()=>["identificacion","autoria_datacion"],open:"identificacion",button:"Consultar reseña y datos del libro",hide:"Ocultar reseña y datos"},
- people:{schema:"snp-w33f23-private-people-v1",route:"master-people-",categories:peopleCategories,required:q=>q.kind==="block"?["continuidad"]:["personajes","genealogias"],open:"personajes",button:"Consultar personajes y genealogías",hide:"Ocultar personajes y genealogías"}
+ people:{schema:"snp-w33f23-private-people-v1",route:"master-people-",categories:peopleCategories,required:q=>q.kind==="block"?["continuidad"]:["personajes","genealogias"],open:"personajes",button:"Consultar personajes y genealogías",hide:"Ocultar personajes y genealogías"},
+ chronology:{schema:"snp-w33f24-private-chronology-v1",route:"master-chronology-",categories:chronologyCategories,required:q=>q.kind==="block"?["periodo","geografia"]:["periodo","geografia","cronologia"],open:"periodo",button:"Consultar cronología y geografía",hide:"Ocultar cronología y geografía"}
 };
 const enc=new TextEncoder(),HEX=/^[a-f0-9]{64}$/;
 async function digest(text,crypto=root.crypto){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(text))),b=>b.toString(16).padStart(2,"0")).join("")}
@@ -17,9 +19,9 @@ async function validate(q,id,crypto=root.crypto,topic="overview"){
   if(!Object.hasOwn(config.categories,x.category)||typeof x.markdown!=="string"||typeof x.title_raw!=="string"||!Number.isSafeInteger(x.id)||x.id<=last||!Number.isSafeInteger(x.byte_start)||!Number.isSafeInteger(x.byte_end)||x.byte_start<end||x.byte_end<=x.byte_start||x.byte_end>q.source_bytes||!Number.isSafeInteger(x.line_start)||!Number.isSafeInteger(x.line_end)||x.line_start<=lastLine||x.line_end<x.line_start||enc.encode(x.markdown).length!==x.byte_end-x.byte_start||!HEX.test(x.sha256)||await digest(x.markdown,crypto)!==x.sha256)throw Error("invalid_source_slice");
   end=x.byte_end;last=x.id;lastLine=x.line_end;
  }
- if(topic==="people"&&!["book","block"].includes(q.kind))throw Error("invalid_kind");
+ if(topic!=="overview"&&!["book","block"].includes(q.kind))throw Error("invalid_kind");
  const required=config.required(q);for(const tag of required)if(!q.sections.some(x=>x.category===tag))throw Error("missing_category");
- if(topic==="people"&&q.sections.some(x=>!required.includes(x.category)))throw Error("wrong_category");
+ if(topic!=="overview"&&q.sections.some(x=>!required.includes(x.category)))throw Error("wrong_category");
  return q;
 }
 async function request(client,id,owner,current,fetcher=root.fetch,crypto=root.crypto,topic="overview"){
@@ -118,6 +120,6 @@ function attach(doc,container,client,id,owner,current,topic="overview"){
   finally{running=false;if(valid())button.disabled=false}
  });
 }
-const api={IDS,categories,peopleCategories,topics,digest,validate,request,cells,renderMarkdown,display,attach};
+const api={IDS,categories,peopleCategories,chronologyCategories,topics,digest,validate,request,cells,renderMarkdown,display,attach};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.SNPPrivateOverview=api;
 })(typeof window!=="undefined"?window:globalThis);
