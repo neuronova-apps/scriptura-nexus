@@ -263,6 +263,21 @@ body.authenticated #authGate{display:none}
 .workspace-fold-body>.documents-panel{margin-top:16px}
 .archive-note{font-size:12px;color:var(--muted);padding:12px 0 0;margin:0}
 @media(max-width:680px){.workspace-fold>summary{padding:14px}.workspace-fold-body{padding:0 8px 10px}.workspace-fold>summary span{font-size:14px}}
+
+.visual-library{margin-top:18px}
+.visual-filters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.visual-filters label{display:grid;gap:5px;font-size:13px;color:var(--muted)}
+.visual-filters input,.visual-filters select{min-width:0;width:100%;background:var(--surface);color:inherit;border:1px solid var(--line);padding:10px;border-radius:8px;font:inherit}
+.visual-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0;font-size:12px;color:var(--muted)}
+.visual-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
+.visual-card{display:grid;gap:5px;text-align:left;min-height:96px;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;font:inherit;cursor:pointer}
+.visual-card:hover,.visual-card:focus-visible{border-color:var(--navy-2)}
+.visual-card strong{font-size:15px;overflow-wrap:anywhere}
+.visual-kind,.visual-state{font-size:12px;color:var(--muted)}
+.visual-detail{border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:14px}
+.visual-detail button{margin:8px 8px 0 0}
+#visualStatus{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:680px){.visual-filters{grid-template-columns:1fr}.visual-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-card{min-height:90px;padding:10px}}
 </style>
 </head>
 <body>
@@ -305,7 +320,7 @@ body.authenticated #authGate{display:none}
       </a>
     </nav>
     <div class="nav-label">Biblioteca privada</div>
-    <nav class="side-nav"><a class="nav-link" href="#bibleLibrary"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v15M3 4h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6v15h-6a3 3 0 0 0-3 2 3 3 0 0 0-3-2H3z"/></svg><span>Biblioteca bíblica</span></a></nav>
+    <nav class="side-nav"><a class="nav-link" href="#visualLibrary"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v16H4zM14 4h6v16h-6z"/></svg><span>Libros y bloques</span></a><a class="nav-link" href="#bibleLibrary"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v15M3 4h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6v15h-6a3 3 0 0 0-3 2 3 3 0 0 0-3-2H3z"/></svg><span>Biblioteca bíblica</span></a></nav>
     <div class="nav-label">Gestión documental</div>
     <nav class="side-nav">
       <a class="nav-link" href="#carga"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>Cargar documentos</span></a>
@@ -357,6 +372,16 @@ body.authenticated #authGate{display:none}
             <svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h14l8 8v29H14a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/><path d="M28 5v9h8M17 23h12M17 29h12M17 35h8"/><path d="M6 13v27a4 4 0 0 0 4 4"/></svg>
           </div>
         </div>
+      </section>
+
+      <section class="bible-panel visual-library" id="visualLibrary" hidden aria-labelledby="visualTitle">
+        <h2 id="visualTitle">Libros y bloques bíblicos</h2>
+        <p id="visualSummary"></p>
+        <div class="visual-filters"><label>Grupo bíblico<select id="visualGroup"></select></label><label>Buscar en todo el catálogo<input id="visualSearch" type="search" placeholder="Ej. Génesis, Juan, Profetas"></label></div>
+        <div class="visual-toolbar"><span id="visualCount"></span><button class="signout-button" type="button" id="visualRefresh">Actualizar estado</button></div>
+        <div id="visualCards" class="visual-cards"></div>
+        <article id="visualDetail" class="visual-detail" hidden></article>
+        <p id="visualStatus" role="status"></p>
       </section>
 
       <section class="bible-panel" id="bibleLibrary" hidden aria-labelledby="bibleTitle">
@@ -621,7 +646,7 @@ body.authenticated #authGate{display:none}
 
 <nav class="mobile-bottom" aria-label="Navegación móvil">
   <a class="active" href="#inicio" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a>
-  <a href="#carga"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>Carga</span></a>
+  <a href="#visualLibrary"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>Biblioteca</span></a>
   <a href="#procesamiento"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Proceso</span></a>
   <a href="#validacion"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12 3 3 5-6"/><path d="M20 12a8 8 0 1 1-4.7-7.3"/></svg><span>Validación</span></a>
   <a href="#historial"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M5.5 15a7 7 0 1 0 .2-6"/><path d="M12 8v4l3 2"/></svg><span>Historial</span></a>
@@ -661,7 +686,9 @@ body.authenticated #authGate{display:none}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./bible-core.js"></script>
 <script src="./bible-vault.js?v=opt-02"></script>
-<script src="./bible-library.js?v=opt-02"></script>
+<script src="./bible-library.js?v=w33f1"></script>
+<script src="./visual-catalog-data.js?v=1"></script>
+<script src="./visual-library.js?v=1"></script>
 <script src="./markdown-review-core.js?v=w33e1-1"></script>
 <script src="./markdown-review.js?v=w33e1-1"></script>
 <script src="./pilot-d4b.js?v=1"></script>
@@ -685,7 +712,7 @@ body.authenticated #authGate{display:none}
   const MAX_FILE_BYTES = 50 * 1024 * 1024;
   const allowedExtensions = new Set(["pdf","json","md","markdown","docx","doc","html","htm","xml","usfx","txt","csv","tsv","epub","sqlite","db","xlsx","zip"]);
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  let bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null,pentPanel=null,histPanel=null,histExportsPanel=null,poetPanel=null;
+  let visualLibrary=null,bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null,pentPanel=null,histPanel=null,histExportsPanel=null,poetPanel=null;
 
   const byId = id => document.getElementById(id);
   const verifyCoordinatesButton=byId("verifyCoordinatesButton");
@@ -749,6 +776,7 @@ body.authenticated #authGate{display:none}
     const previousUserId=currentUser?.id;
     currentUser=user||null;
     bibleLibrary?.setUser(currentUser);
+    visualLibrary?.setUser(currentUser);
     pilotPanel?.setUser(currentUser);
     pilotD5RPanel?.setUser(currentUser);
     pilotVersionsPanel?.setUser(currentUser);
@@ -844,6 +872,7 @@ body.authenticated #authGate{display:none}
     console.error("SNP Bible library initialization failed",error);
     loginMessage.textContent="El acceso está disponible; la biblioteca bíblica no pudo inicializarse. Recarga la página después de iniciar sesión.";
   }
+  try{visualLibrary=window.mountSNPVisualLibrary(client,code=>bibleLibrary?.openBook(code))}catch(error){console.error("Visual library initialization failed",error)}
   signOutButton.addEventListener("click",async()=>{
     signOutButton.disabled=true;
     const {error}=await client.auth.signOut();

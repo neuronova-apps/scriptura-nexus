@@ -195,7 +195,15 @@ window.mountSNPBible = function mountBible(client,config){
     for(const entry of entries){ensure(e);try{const v=await load(entry.doc.id,e,true,forceNetwork);const s=v.stats;segments+=s.item_count;passed++;auditOutput.append(text("p",entry.code+" · SHA-256 de original e índice comprobados · "+s.item_count.toLocaleString("es-PE")+" segmentos · "+v.repeats+" apariciones adicionales de capítulos · "+(v.report.repeated_verse_labels||[]).length+" etiquetas repetidas dentro de apariciones · "+(v.report.internal_numeric_verse_gaps||[]).length+" capítulos con discontinuidades numéricas."))}catch(error){ensure(e);auditOutput.append(text("p",entry.code+" · Revisión pendiente: "+error.message))}cache.clear()}
     status.textContent="Auditoría de lectura: "+passed+"/"+entries.length+" aprobadas; "+segments.toLocaleString("es-PE")+" segmentos comprobados. No equivale a cotejo editorial externo.";
   }));
-  return {setUser(next){
+  return {async openBook(code){
+    if(busy||!user||!edition.value||!Object.hasOwn(names,code))return false;
+    let opened=false;
+    await run(async e=>{const v=await load(edition.value,e);ensure(e);
+      if(!Object.hasOwn(v.index.books,code))throw Error("El libro no está disponible en la edición seleccionada.");
+      choose(book,Object.keys(v.index.books).map(c=>[c,(names[c]||c)+" ("+c+")"]),code);
+      fillChapters(v,"1");start.value="";end.value="";present(v,ref());opened=true;
+    });return opened;
+  },setUser(next){
     if(next?.id===user?.id)return;epoch++;clear();user=next||null;lock(false);if(!user)return;
     root.hidden=false;run(async e=>{await queryCatalog(e);if(localUI){if(vaultSupported){vault=window.SNPBibleVault(user.id);await cacheSize(e)}else cacheStatus("Este navegador no admite caché cifrada. La lectura desde Supabase sigue disponible.");status.textContent="Selecciona una edición y pulsa Consultar. Si deseas ahorrar transferencia entre sesiones, configura o desbloquea la caché privada.";metrics();paintVault()}else{const v=await selectEdition(e);present(v,ref())}});
   }};

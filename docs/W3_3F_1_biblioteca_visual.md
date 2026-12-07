@@ -1,0 +1,5 @@
+# W3.3F.1 — Biblioteca visual de libros y bloques
+
+Catálogo de 76 identidades (66 libros y 10 bloques), derivado de consolidation_inputs/catalog.json del Worker. Solo los nombres, agrupaciones y códigos de lectura se incorporan al código estático. Cinco consultas SELECT de metadatos, filtradas por propietario, muestran el estado de conservación. No se descargan originales ni manifiestos en el catálogo. Los registros activos, autorizados, inválidos o duplicados no se presentan como conservados. Génesis, Pentateuco y Lucas conservan las versiones fijadas. La ausencia de un registro y las incidencias de consulta se distinguen.
+
+Grupos, búsqueda de nombres, fichas y apertura explícita del lector bíblico en la edición seleccionada. No se alteran fuentes, tablas, permisos ni resultados; los paneles anteriores siguen plegados. Las reseñas y maestros privados requieren W3.3F.2. La validación física autenticada queda pendiente de confirmación del propietario.
