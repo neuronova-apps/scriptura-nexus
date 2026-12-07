@@ -1,7 +1,7 @@
 name: Historical lot C panel
 on:
   push:
-    branches: [test/w33e383-historical-lot-a, test/w33e383-historical-lot-b, test/w33e383-historical-lot-c]
+    branches: [test/w33e383-historical-lot-a, test/w33e383-historical-lot-b, test/w33e383-historical-lot-c, test/w33e385-historical-readonly-retrieval]
 permissions:
   contents: read
 jobs:
@@ -11,4 +11,4 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: node --test tests/pilot-historical.test.cjs tests/pilot-pentateuch.test.cjs tests/pilot-lucas-e3.test.cjs tests/pilot-lucas-e4.test.cjs tests/pilot-versions.test.cjs
+      - run: node --test tests/pilot-historical.test.cjs tests/pilot-pentateuch.test.cjs tests/pilot-lucas-e3.test.cjs tests/pilot-lucas-e4.test.cjs tests/pilot-versions.test.cjs tests/historical-exports.test.cjs
