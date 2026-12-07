@@ -543,6 +543,14 @@ body.authenticated #authGate{display:none}
         </div>
       </details>
 
+      <section class="documents-panel" id="pilotMinorProphets" aria-labelledby="minorTitle">
+        <h2 id="minorTitle">Profetas menores · W3.3F.4.3.2 · Lote A</h2>
+        <p>Verificación experimental de Oseas, Joel y Amós en diez ediciones privadas. Procesa cada maestro y exporta su JSON privado. No activa contenido ni modifica datos de producción.</p>
+        <label for="minorMaster">Maestro</label><select id="minorMaster" disabled><option value="OSEAS">Oseas (1.112 referencias)</option><option value="JOEL">Joel (1.238 referencias)</option><option value="AMOS">Amós (862 referencias)</option></select>
+        <button type="button" class="upload-submit" id="minorRun" disabled>Procesar maestro</button>
+        <button type="button" class="signout-button" id="minorExport" disabled>Exportar resultado privado</button>
+        <p id="minorStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="minorRows"></div>
+      </section>
       <details class="workspace-fold" id="completedProcesses">
         <summary><span>Procesos anteriores y resultados conservados</span><small>Consultar historial, incidencias y exportaciones</small></summary>
         <div class="workspace-fold-body">
@@ -741,6 +749,7 @@ body.authenticated #authGate{display:none}
  <script src="./pilot-historical.js?v=3"></script>
  <script src="./pilot-poetic.js?v=2"></script>
  <script src="./pilot-major-prophets.js?v=4"></script>
+ <script src="./pilot-minor-prophets.js?v=1"></script>
 <script src="./historical-exports.js?v=w3385-1"></script>
 <script src="./major-exports.js?v=w33f35-1"></script>
 <script>
@@ -756,7 +765,7 @@ body.authenticated #authGate{display:none}
   const MAX_FILE_BYTES = 50 * 1024 * 1024;
   const allowedExtensions = new Set(["pdf","json","md","markdown","docx","doc","html","htm","xml","usfx","txt","csv","tsv","epub","sqlite","db","xlsx","zip"]);
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  let visualLibrary=null,bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null,pentPanel=null,histPanel=null,histExportsPanel=null,poetPanel=null,majorPanel=null,majorExportsPanel=null;
+  let visualLibrary=null,bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null,pentPanel=null,histPanel=null,histExportsPanel=null,poetPanel=null,majorPanel=null,majorExportsPanel=null,minorPanel=null;
 
   const byId = id => document.getElementById(id);
   const verifyCoordinatesButton=byId("verifyCoordinatesButton");
@@ -829,6 +838,7 @@ body.authenticated #authGate{display:none}
      histPanel?.setUser(currentUser);
      poetPanel?.setUser(currentUser);
      majorPanel?.setUser(currentUser);
+     minorPanel?.setUser(currentUser);
      majorExportsPanel?.setUser(currentUser);
     histExportsPanel?.setUser(currentUser);
     inventoryButton.disabled=!user||inventoryBusy;
@@ -1114,6 +1124,7 @@ body.authenticated #authGate{display:none}
   try{pentPanel=window.mountSNPPentateuch(client)}catch(error){byId("pentStatus").textContent="No se pudo inicializar Pentateuco."}
   try{poetPanel=window.mountSNPPoetic(client)}catch(error){byId("poetStatus").textContent="No se pudo inicializar poéticos."}
   try{majorPanel=window.mountSNPMajorProphets(client)}catch(error){byId("majorStatus").textContent="No se pudo inicializar profetas mayores."}
+  try{minorPanel=window.mountSNPMinorProphets(client)}catch(error){byId("minorStatus").textContent="No se pudo inicializar profetas menores."}
   try{histPanel=window.mountSNPHistorical(client)}catch(error){byId("histStatus").textContent="No se pudo inicializar históricos."}
   try{majorExportsPanel=window.mountSNPMajorExports(client)}catch(error){byId("majorExportsStatus").textContent="No se pudo inicializar la consulta privada."}
   try{histExportsPanel=window.mountSNPHistoricalExports(client)}catch(error){byId("historicalExportsStatus").textContent="No se pudo inicializar la consulta de exportaciones."}
