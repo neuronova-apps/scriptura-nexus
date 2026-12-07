@@ -42,6 +42,7 @@ function mount(client,openBook){
  const el=(tag,t,cls)=>{const n=doc.createElement(tag);if(t!==undefined)n.textContent=t;if(cls)n.className=cls;return n};
  const format=n=>n.toLocaleString("es-PE");
  let user=null,epoch=0,busy=false,selected=null,meta=null,detailRevision=0;
+ const available=r=>root.SNPPrivateOverview?.IDS.has(r.identity)===true;
  const label=r=>!meta?"Sin consultar":meta.invalid.has(r.identity)?"Revisión de registro":meta.failed.has(r.identity)?"No verificado":meta.byId.has(r.identity)?"Conservado":"Sin conservación registrada";
  function showDetail(){
   const revision=++detailRevision;
@@ -51,26 +52,32 @@ function mount(client,openBook){
   detail.append(el("p",label(r),"visual-state"));
   if(m)detail.append(el("p",format(m.mentions)+" menciones · "+format(m.evaluations)+" evaluaciones. Resultado experimental, inactivo; no implica aprobación semántica."));
   else detail.append(el("p","El catálogo no acredita todavía una versión conservada de este recurso."));
-  if(root.SNPPrivateOverview?.IDS.has(r.identity)&&user){
+  if(available(r)&&user){
     const owner=user.id,e=epoch,holder=el("div");detail.append(holder);
     const current=()=>epoch===e&&user?.id===owner&&selected===r&&detailRevision===revision;
-    // Independent on-demand topics: no person data is fetched on selection.
-    root.SNPPrivateOverview.attach(doc,holder,client,r.identity,owner,current);
-    root.SNPPrivateOverview.attach(doc,holder,client,r.identity,owner,current,"people");
-    root.SNPPrivateOverview.attach(doc,holder,client,r.identity,owner,current,"chronology");
-    root.SNPPrivateOverview.attach(doc,holder,client,r.identity,owner,current,"literature");
-    root.SNPPrivateOverview.attach(doc,holder,client,r.identity,owner,current,"context");
-    root.SNPPrivateOverview.attach(doc,holder,client,r.identity,owner,current,"languages");
-    root.SNPPrivateOverview.attach(doc,holder,client,r.identity,owner,current,"sources");
-  }else detail.append(el("p","Reseña y datos documentales: maestro aún no habilitado para consulta privada."));
+    // One topic at a time, explicitly requested; changing topic invalidates prior callbacks.
+    root.SNPPrivateOverview.attachIntegrated(doc,holder,(area,current,topic)=>{
+      switch(topic){
+        case "overview":return root.SNPPrivateOverview.attach(doc,area,client,r.identity,owner,current);
+        case "people":return root.SNPPrivateOverview.attach(doc,area,client,r.identity,owner,current,"people");
+        case "chronology":return root.SNPPrivateOverview.attach(doc,area,client,r.identity,owner,current,"chronology");
+        case "literature":return root.SNPPrivateOverview.attach(doc,area,client,r.identity,owner,current,"literature");
+        case "context":return root.SNPPrivateOverview.attach(doc,area,client,r.identity,owner,current,"context");
+        case "languages":return root.SNPPrivateOverview.attach(doc,area,client,r.identity,owner,current,"languages");
+        case "sources":return root.SNPPrivateOverview.attach(doc,area,client,r.identity,owner,current,"sources");
+        case "coverage":return root.SNPPrivateOverview.attach(doc,area,client,r.identity,owner,current,"coverage");
+      }
+    },current);
+  }else detail.append(el("p","Maestro pendiente de recuperación, conciliación y conservación para consulta privada. El acceso al lector bíblico es independiente."));
   if(r.kind==="book"){const button=el("button","Leer en la Biblia","upload-submit");button.type="button";button.addEventListener("click",async()=>{if(!user)return;const e=epoch;button.disabled=true;try{const ok=await openBook(r.readerCode);if(e===epoch&&user){if(ok){$("bibleLibrary").scrollIntoView({block:"start"})}else status.textContent="No se pudo abrir el libro. Revisa la edición o el estado del lector bíblico."}}catch{if(e===epoch&&user)status.textContent="No se pudo abrir el lector."}finally{if(e===epoch)button.disabled=false}});detail.append(button)}
   const close=el("button","Cerrar ficha","signout-button");close.type="button";close.addEventListener("click",()=>{selected=null;showDetail()});detail.append(close);
  }
  function render(){
   cards.replaceChildren();const list=filterCatalog(group.value,search.value);
-  summary.textContent="66 libros · 10 recursos transversales"+(meta?" · "+meta.byId.size+" conservados en tu sesión":"");
+  const enabled=data.records.filter(available).length;
+  summary.textContent="66 libros · 10 recursos transversales · "+enabled+" maestros con consulta documental preparada · "+(data.records.length-enabled)+" pendientes"+(meta?" · "+meta.byId.size+" registros experimentales conservados en tu sesión":"");
   $("visualCount").textContent=list.length+" recursos"+(search.value.trim()?" · búsqueda en todo el catálogo":"");
-  for(const r of list){const button=el("button",undefined,"visual-card");button.type="button";button.append(el("span",r.kind==="book"?"Libro "+r.position:"Bloque transversal","visual-kind"),el("strong",r.name),el("span",label(r),"visual-state"));button.addEventListener("click",()=>{selected=r;showDetail();detail.scrollIntoView({block:"nearest"})});cards.append(button)}
+  for(const r of list){const button=el("button",undefined,"visual-card");button.type="button";button.append(el("span",r.kind==="book"?"Libro "+r.position:"Bloque transversal","visual-kind"),el("strong",r.name),el("span",available(r)?"Consulta documental preparada":"Maestro pendiente","visual-state"));button.addEventListener("click",()=>{selected=r;showDetail();detail.scrollIntoView({block:"nearest"})});cards.append(button)}
   if(!list.length)cards.append(el("p","No se encontraron recursos."));
   if(selected&&!list.includes(selected))selected=null;showDetail();
  }
