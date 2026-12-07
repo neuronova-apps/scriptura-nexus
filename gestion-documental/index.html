@@ -515,6 +515,14 @@ body.authenticated #authGate{display:none}
         <button type="button" class="signout-button" id="pentExport" disabled>Exportar resultado privado</button>
         <p id="pentStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="pentRows"></div>
       </section>
+      <section class="documents-panel" id="pilotHistorical" aria-labelledby="histTitle">
+        <h2 id="histTitle">Libros históricos · W3.3E.3.8.3 · Lote A</h2>
+        <p>Procesamiento privado, experimental y de solo lectura. Cinco maestros, diez ediciones por maestro. Exporta cada resultado antes de cerrar o actualizar la página. La conservación remota corresponde a W3.3E.3.8.4.</p>
+        <label for="histMaster">Maestro</label><select id="histMaster" disabled><option value="JOSUE">Josué</option><option value="JUECES">Jueces</option><option value="RUT">Rut</option><option value="1_SAMUEL">1 Samuel</option><option value="2_SAMUEL">2 Samuel</option></select>
+        <button type="button" class="upload-submit" id="histRun" disabled>Procesar maestro</button>
+        <button type="button" class="signout-button" id="histExport" disabled>Exportar resultado privado</button>
+        <p id="histStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="histRows"></div>
+      </section>
       <section class="documents-panel" id="pilotLucasE3" aria-labelledby="pilotLucasE3Title">
         <h2 id="pilotLucasE3Title">Piloto Lucas · W3.3E.3.6E.3</h2>
         <p>Cotejo de 4.948 menciones con diez índices privados. Operación experimental, de solo lectura. No activa ni sustituye versiones.</p>
@@ -620,6 +628,7 @@ body.authenticated #authGate{display:none}
 <script src="./pilot-versions.js?v=2"></script>
 <script src="./pilot-lucas-e3.js?v=2"></script>
 <script src="./pilot-pentateuch.js?v=3"></script>
+ <script src="./pilot-historical.js?v=1"></script>
 <script>
 (function(){
   const SUPABASE_URL = "https://okcfqprunrbfuficjcxz.supabase.co";
@@ -633,7 +642,7 @@ body.authenticated #authGate{display:none}
   const MAX_FILE_BYTES = 50 * 1024 * 1024;
   const allowedExtensions = new Set(["pdf","json","md","markdown","docx","doc","html","htm","xml","usfx","txt","csv","tsv","epub","sqlite","db","xlsx","zip"]);
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  let bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null,pentPanel=null;
+  let bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null,pentPanel=null,histPanel=null;
 
   const byId = id => document.getElementById(id);
   const verifyCoordinatesButton=byId("verifyCoordinatesButton");
@@ -702,6 +711,7 @@ body.authenticated #authGate{display:none}
     pilotVersionsPanel?.setUser(currentUser);
     pilotLucasE3Panel?.setUser(currentUser);
     pentPanel?.setUser(currentUser);
+     histPanel?.setUser(currentUser);
     inventoryButton.disabled=!user||inventoryBusy;
     normalizeBibleButton.disabled=!user||inventoryBusy;
     normalizeMarkdownButton.disabled=!user||inventoryBusy;
