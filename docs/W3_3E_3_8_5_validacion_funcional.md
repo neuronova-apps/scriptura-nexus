@@ -26,3 +26,12 @@ No se declara cerrada la validación funcional completa hasta observar esa desca
 ## Límites
 
 Esta etapa no valida equivalencia textual entre ediciones bíblicas ni aprueba las menciones pendientes, ambiguas, ausentes o parciales. Tampoco activa versiones ni escribe en producción.
+
+## Resultado de la corrección preventiva
+
+- La regresión del bloqueo se incorporó y fusionó en `main` mediante el PR #9, commit `96e1a1103cf5d4e0ab7373d2c55465f6b59613f2`.
+- La prueba ampliada recorrió los 13 maestros y confirmó que ninguno puede emitir solicitudes al worker desde el panel de procesamiento.
+- GitHub Actions aprobó 62/62 pruebas, con 0 fallidas.
+- La publicación de GitHub Pages del commit fusionado terminó correctamente.
+
+La aceptación de la descarga real sigue pendiente de confirmación manual desde la sesión del propietario.
