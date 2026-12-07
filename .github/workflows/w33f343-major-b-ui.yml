@@ -1,0 +1,15 @@
+name: W3.3F.3.4.3 lot B UI
+on:
+  push:
+    branches: [test/w33f343-major-b-ui]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test tests/*.test.cjs
+
