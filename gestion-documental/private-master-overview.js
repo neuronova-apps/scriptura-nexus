@@ -4,10 +4,12 @@ const IDS=new Set(["GENESIS","EXODO","LEVITICO","NUMEROS","DEUTERONOMIO","PENTAT
 const categories={identificacion:"Identificación general y alcance",resena:"Presentación original",autoria_datacion:"Autoría, datación y periodo narrado",reservas:"Certeza y reservas documentales",metadatos:"Metadatos originales"};
 const peopleCategories={personajes:"Personajes y entidades bíblicas",genealogias:"Genealogías y relaciones familiares",continuidad:"Continuidad de personajes, genealogías y colectivos"};
 const chronologyCategories={periodo:"Periodo histórico narrado y cronología conjunta",cronologia:"Cronología interna, acontecimientos y datos cuantitativos",geografia:"Geografía bíblica, lugares y desplazamientos"};
+const literatureCategories={capitulos:"Estructura literaria y acontecimientos por capítulos",funcion:"Función de cada libro",continuidad:"Continuidad literaria y puentes entre libros",motivos:"Temas transversales y motivos literarios"};
 const topics={
  overview:{schema:"snp-w33f22-private-overview-v1",route:"master-overview-",categories,required:()=>["identificacion","autoria_datacion"],open:"identificacion",button:"Consultar reseña y datos del libro",hide:"Ocultar reseña y datos"},
  people:{schema:"snp-w33f23-private-people-v1",route:"master-people-",categories:peopleCategories,required:q=>q.kind==="block"?["continuidad"]:["personajes","genealogias"],open:"personajes",button:"Consultar personajes y genealogías",hide:"Ocultar personajes y genealogías"},
- chronology:{schema:"snp-w33f24-private-chronology-v1",route:"master-chronology-",categories:chronologyCategories,required:q=>q.kind==="block"?["periodo","geografia"]:["periodo","geografia","cronologia"],open:"periodo",button:"Consultar cronología y geografía",hide:"Ocultar cronología y geografía"}
+ chronology:{schema:"snp-w33f24-private-chronology-v1",route:"master-chronology-",categories:chronologyCategories,required:q=>q.kind==="block"?["periodo","geografia"]:["periodo","geografia","cronologia"],open:"periodo",button:"Consultar cronología y geografía",hide:"Ocultar cronología y geografía"},
+ literature:{schema:"snp-w33f25-private-literature-v1",route:"master-literature-",categories:literatureCategories,required:q=>q.kind==="block"?["funcion","continuidad","motivos"]:["capitulos"],open:"capitulos",button:"Consultar estructura literaria y capítulos",hide:"Ocultar estructura literaria y capítulos"}
 };
 const enc=new TextEncoder(),HEX=/^[a-f0-9]{64}$/;
 async function digest(text,crypto=root.crypto){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(text))),b=>b.toString(16).padStart(2,"0")).join("")}
@@ -120,6 +122,6 @@ function attach(doc,container,client,id,owner,current,topic="overview"){
   finally{running=false;if(valid())button.disabled=false}
  });
 }
-const api={IDS,categories,peopleCategories,chronologyCategories,topics,digest,validate,request,cells,renderMarkdown,display,attach};
+const api={IDS,categories,peopleCategories,chronologyCategories,literatureCategories,topics,digest,validate,request,cells,renderMarkdown,display,attach};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.SNPPrivateOverview=api;
 })(typeof window!=="undefined"?window:globalThis);
