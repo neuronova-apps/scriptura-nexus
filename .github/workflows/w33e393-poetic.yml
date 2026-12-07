@@ -1,7 +1,7 @@
-name: Poetic lot A panel
+name: Poetic lot B panel
 on:
   push:
-    branches: [test/w33e393-poetic-lot-a]
+    branches: [test/w33e393-poetic-lot-a, test/w33e393-poetic-lot-b]
 permissions:
   contents: read
 jobs:
