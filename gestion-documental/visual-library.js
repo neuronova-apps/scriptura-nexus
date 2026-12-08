@@ -56,8 +56,8 @@ function mount(client,openBook){
   const r=selected,m=meta?.byId.get(r.identity);
   detail.append(el("h3",r.name),el("p",r.kind==="block"?"Recurso transversal":data.groups.find(g=>g.id===r.group).name+" · Libro "+r.position));
   if(preview(r)){
-    detail.append(el("p","Consulta preliminar disponible · v1.2.2","visual-state"),el("p","Dictamen B provisional. Conserva las reservas documentales; no acredita conservación experimental privada ni aprobación definitiva."));
-    const link=el("a","Consultar Hechos y expansión cristiana","upload-submit");link.href="../recursos/hechos-expansion-cristiana.html";detail.append(link);
+    detail.append(el("p","Consulta preliminar disponible · v1.2.2","visual-state"),el("p","19 secciones · 31 catálogos · 666 registros · 25 itinerarios · 111 menciones y escalas. Dictamen B provisional. Conserva las reservas documentales; no acredita conservación experimental privada ni aprobación definitiva."));
+    const link=el("a","Consultar Hechos y expansión cristiana","upload-submit");link.href="../recursos/hechos-expansion-cristiana/";link.style.display="inline-block";detail.append(link);
     const close=el("button","Cerrar ficha","signout-button");close.type="button";close.addEventListener("click",()=>{selected=null;showDetail()});detail.append(close);return;
   }
   detail.append(el("p",label(r),"visual-state"));
@@ -85,8 +85,9 @@ function mount(client,openBook){
  }
  function render(){
   cards.replaceChildren();const list=filterCatalog(group.value,search.value);
-  const enabled=data.records.filter(available).length;
-  summary.textContent="66 libros · 10 recursos transversales · "+enabled+" maestros con consulta documental disponible · "+(data.records.length-enabled)+" pendientes"+(meta?" · "+meta.byId.size+" registros experimentales conservados en tu sesión":"");
+  const enabled=data.records.filter(r=>available(r)&&!preview(r)).length;
+  const preliminaryCount=data.records.filter(preview).length;
+  summary.textContent="66 libros · 10 recursos transversales · "+enabled+" maestros con consulta documental disponible · "+preliminaryCount+" consulta preliminar web · "+(data.records.length-enabled-preliminaryCount)+" pendientes"+(meta?" · "+meta.byId.size+" registros experimentales conservados en tu sesión":"");
   $("visualCount").textContent=list.length+" recursos"+(search.value.trim()?" · búsqueda en todo el catálogo":"");
   for(const r of list){const button=el("button",undefined,"visual-card");button.type="button";button.append(el("span",r.kind==="book"?"Libro "+r.position:"Bloque transversal","visual-kind"),el("strong",r.name),el("span",preview(r)?"Consulta preliminar disponible":available(r)?"Consulta documental disponible":"Maestro pendiente","visual-state"));button.addEventListener("click",()=>{selected=r;showDetail();detail.scrollIntoView({block:"nearest"})});cards.append(button)}
   if(!list.length)cards.append(el("p","No se encontraron recursos."));
