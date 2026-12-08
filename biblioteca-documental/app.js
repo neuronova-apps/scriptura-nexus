@@ -1,0 +1,49 @@
+"use strict";
+(()=>{
+const $=id=>document.getElementById(id), M=window.SNBDA,C=window.SNPBibleCore,vault=window.SNPBibleVault("biblioteca-local");
+let rows=[],busy=false,loaded=null;
+const status=(m)=>{$("status").textContent=m};
+const node=(tag,t)=>{const x=document.createElement(tag);x.textContent=t;return x};
+const options=(el,values,preferred)=>{el.replaceChildren(...values.map(([v,t])=>new Option(t,v)));if(values.some(x=>x[0]===preferred))el.value=preferred};
+const names={GEN:"Génesis",EXO:"Éxodo",LEV:"Levítico",NUM:"Números",DEU:"Deuteronomio",JOS:"Josué",JDG:"Jueces",RUT:"Rut", "1SA":"1 Samuel","2SA":"2 Samuel","1KI":"1 Reyes","2KI":"2 Reyes","1CH":"1 Crónicas","2CH":"2 Crónicas",EZR:"Esdras",NEH:"Nehemías",EST:"Ester",JOB:"Job",PSA:"Salmos",PRO:"Proverbios",ECC:"Eclesiastés",SNG:"Cantar de los Cantares",ISA:"Isaías",JER:"Jeremías",LAM:"Lamentaciones",EZK:"Ezequiel",DAN:"Daniel",HOS:"Oseas",JOL:"Joel",AMO:"Amós",OBA:"Abdías",JON:"Jonás",MIC:"Miqueas",NAM:"Nahúm",HAB:"Habacuc",ZEP:"Sofonías",HAG:"Hageo",ZEC:"Zacarías",MAL:"Malaquías",MAT:"Mateo",MRK:"Marcos",LUK:"Lucas",JHN:"Juan",ACT:"Hechos",ROM:"Romanos","1CO":"1 Corintios","2CO":"2 Corintios",GAL:"Gálatas",EPH:"Efesios",PHP:"Filipenses",COL:"Colosenses","1TH":"1 Tesalonicenses","2TH":"2 Tesalonicenses","1TI":"1 Timoteo","2TI":"2 Timoteo",TIT:"Tito",PHM:"Filemón",HEB:"Hebreos",JAS:"Santiago","1PE":"1 Pedro","2PE":"2 Pedro","1JN":"1 Juan","2JN":"2 Juan","3JN":"3 Juan",JUD:"Judas",REV:"Apocalipsis",TOB:"Tobías",JDT:"Judit",WIS:"Sabiduría",SIR:"Sirácida",BAR:"Baruc","1MA":"1 Macabeos","2MA":"2 Macabeos"};
+const title=c=>names[c]?names[c]+" ("+c+")":c;
+function sync(){const unlocked=vault.isUnlocked();$("private").hidden=!unlocked;$("reader").hidden=!unlocked||!rows.length;for(const e of document.querySelectorAll("button,input,select"))e.disabled=busy;for(const id of ["open","create","pass"])$(id).disabled=busy||unlocked;$("lock").disabled=busy||!unlocked}
+async function run(fn){if(busy)return;busy=true;sync();try{await fn()}catch(e){status("No completado: "+e.message)}finally{busy=false;sync()}}
+async function refresh(){const old=$("edition").value;rows=(await vault.inspect()).entries.filter(r=>M.codes.includes(r.id));options($("edition"),M.codes.filter(c=>rows.some(r=>r.id===c)).map(c=>[c,c]),old||"NBLA");$("count").textContent=rows.length+" de 10 ediciones importadas";const compare=$("compare");compare.replaceChildren();for(const r of rows){const l=node("label",""),i=document.createElement("input");i.type="checkbox";i.value=r.id;i.checked=true;l.append(i,document.createTextNode(" "+r.id));compare.append(l)}}
+async function load(code){if(loaded?.code===code)return loaded;const row=rows.find(r=>r.id===code);if(!row)throw Error("Edición no importada");const bytes=await vault.get(code,row.bytes);if(!bytes)throw Error("No se pudo descifrar la edición");const p=M.unpack(bytes);if(p.code!==code)throw Error("Identidad local incorrecta");const v=await M.validate(p.raw,p.bundle,p.origin);loaded={...v,code};return loaded}
+function clearOutput(){$("output").replaceChildren();$("auditOutput").replaceChildren()}
+function occurrences(v){const b=v.data.index.books[$("book").value];const pp=b.chapter_lookup[$("chapter").value]||[];options($("occ"),[["","Todas"],...pp.map((_,i)=>[String(i+1),"Aparición "+(i+1)])]);}
+function chapters(v,preferred){const b=v.data.index.books[$("book").value];options($("chapter"),Object.keys(b.chapter_lookup).map(c=>[c,c]),preferred);occurrences(v)}
+async function selectEdition(){const v=await load($("edition").value);options($("book"),Object.keys(v.data.index.books).map(c=>[c,title(c)]),$("book").value||"GEN");chapters(v,$("chapter").value);return v}
+function render(v,book,ch,first,last,occ){
+  const box=document.createElement("section");box.append(node("h3",v.code+" · "+title(book)+" "+ch));
+  const groups=C.select(v.data,book,ch,first,last,occ);
+  if(!groups.length){box.append(node("p","Coordenada nativa no localizada. No implica omisión editorial."));return box}
+  for(const g of groups){box.append(node("small",g.ic.selector));for(const i of g.selected){const item=g.raw.items[i],p=node("p","");if(item.verse_numbers.length){const label=node("strong",item.verse_numbers.join(", ")+" ");p.append(label)}p.append(document.createTextNode(C.textOf(item)));box.append(p)}}return box
+}
+async function read(){const v=await load($("edition").value);$("output").replaceChildren(render(v,$("book").value,$("chapter").value,$("first").value.trim(),$("last").value.trim(),$("occ").value));status("Consulta local · "+v.code+" · "+(v.origin==="local"?"índice reconstruido":"índice importado"))}
+async function access(mode){await vault.unlock($("pass").value,mode);$("pass").value="";await refresh();if(rows.length)await selectEdition();status("Biblioteca local desbloqueada")}
+$("open").onclick=()=>run(()=>access("unlock"));$("create").onclick=()=>run(()=>access("create"));
+$("lock").onclick=()=>run(async()=>{vault.lock();loaded=null;rows=[];clearOutput();$("source").value="";$("index").value="";$("pass").value="";status("Biblioteca bloqueada")});
+$("import").onclick=()=>run(async()=>{
+  const code=$("importCode").value,f=$("source").files[0],idx=$("index").files[0];if(!f)throw Error("Selecciona el original JSON");
+  if(f.size>16*1024*1024||idx?.size>32*1024*1024)throw Error("Archivo fuera del límite admitido");
+  if(!idx&&!$("rebuild").checked)throw Error("Selecciona el índice existente o autoriza la reconstrucción local");
+  const raw=new Uint8Array(await f.arrayBuffer()),origin=idx?"importado":"local";
+  const v=await M.validate(raw,idx?await M.readBundle(new Uint8Array(await idx.arrayBuffer())):null,origin);
+  if(!confirm("Confirma que "+f.name+" corresponde a "+code+" y tienes autorización para su uso local. "+(rows.some(r=>r.id===code)?"Se sustituirá la copia local de esta edición.":"")))return;
+  for(const r of rows){if(r.id===code)continue;const other=await load(r.id);if(other.hash===v.hash)throw Error("Este original ya está registrado como "+r.id)}
+  const packed=M.pack(raw,v.bundle,origin,code);await vault.put(code,packed);const check=await vault.get(code,packed.length);if(!check||await M.sha(check)!==await M.sha(packed))throw Error("No se pudo confirmar la copia cifrada");
+  loaded=null;await refresh();$("edition").value=code;await selectEdition();$("source").value="";$("index").value="";$("rebuild").checked=false;clearOutput();status(code+" importada y verificada estructuralmente · SHA-256: "+v.hash);
+});
+$("edition").onchange=()=>run(async()=>{await selectEdition();await read()});
+$("book").onchange=()=>run(async()=>{chapters(await load($("edition").value));$("first").value=$("last").value="";await read()});
+$("chapter").onchange=()=>run(async()=>{occurrences(await load($("edition").value));$("first").value=$("last").value="";await read()});
+$("read").onclick=()=>run(read);
+for(const [id,delta] of [["prev",-1],["next",1]])$(id).onclick=()=>run(async()=>{const e=$("chapter"),n=e.selectedIndex+delta;if(n<0||n>=e.options.length)return;e.selectedIndex=n;occurrences(await load($("edition").value));$("first").value=$("last").value="";await read()});
+$("search").onclick=()=>run(async()=>{const v=await load($("edition").value),r=C.search(v.data,$("term").value,$("onlyBook").checked?$("book").value:"",60);$("output").replaceChildren(node("h3",v.code+" · "+r.total+" coincidencias (máximo 60)"));for(const hit of r.found){const p=node("p",hit.text),b=node("button",title(hit.book)+" "+hit.chapter+":"+hit.labels.join(", "));b.type="button";b.onclick=()=>run(async()=>{$("book").value=hit.book;chapters(await load(v.code),hit.chapter);$("occ").value=hit.selector.split("@")[1]||"";$("first").value=$("last").value="";await read()});$("output").append(b,p)}status("Búsqueda local completada")});
+$("compareBtn").onclick=()=>run(async()=>{const ids=[...$("compare").querySelectorAll("input:checked")].map(x=>x.value);if(!ids.length)throw Error("Selecciona ediciones");const book=$("book").value,ch=$("chapter").value,f=$("first").value.trim(),l=$("last").value.trim();$("output").replaceChildren(node("p","Comparación por coordenadas nativas, no equivalencias editoriales. Se muestran todas las apariciones."));for(const id of ids){$("output").append(render(await load(id),book,ch,f,l,""))}status("Comparación local completada")});
+$("audit").onclick=()=>run(async()=>{let items=0,chap=0,physical=0;const out=$("auditOutput");out.replaceChildren();for(const code of M.codes){if(!rows.some(r=>r.id===code)){out.append(node("p",code+" · pendiente de importar"));continue}const v=await load(code),s=v.data.stats;items+=s.item_count;chap+=s.distinct_chapter_count;physical+=s.chapter_count;out.append(node("p",code+" · "+s.book_count+" libros/códigos · "+s.distinct_chapter_count+" capítulos lógicos · "+s.item_count+" segmentos · "+(v.origin==="local"?"índice reconstruido":"índice importado")+" · SHA-256 "+v.hash))}out.prepend(node("h3",rows.length+"/10 · "+items+" segmentos · "+chap+" capítulos lógicos · "+physical+" apariciones físicas"));out.append(node("p",rows.length===10&&items===343093&&chap===12212&&physical===12222?"Totales estructurales coinciden con W3.2H. No certifica identidad editorial ni huellas históricas.":"Colección incompleta o totales distintos de W3.2H (343093 / 12212 / 12222)."));status("Auditoría estructural local completada")});
+$("purge").onclick=()=>run(async()=>{if(!confirm("¿Eliminar todas las copias locales cifradas? Los archivos originales y la gestión anterior no cambiarán."))return;await vault.purge();loaded=null;rows=[];clearOutput();status("Biblioteca local eliminada")});
+options($("importCode"),M.codes.map(c=>[c,c]),"NBLA");sync();vault.inspect().then(v=>status(v.configured?"Desbloquea tu biblioteca local.":"Crea una frase local para comenzar.")).catch(e=>status(e.message));
+})();

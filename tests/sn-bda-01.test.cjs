@@ -1,0 +1,12 @@
+const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),{webcrypto}=require("node:crypto");
+const ctx={window:null,crypto:webcrypto,TextEncoder,TextDecoder,Uint8Array,DataView,Blob,DecompressionStream};ctx.window=ctx;vm.createContext(ctx);
+for(const f of ["bible-core.js","model.js"])vm.runInContext(fs.readFileSync("biblioteca-documental/"+f,"utf8"),ctx);
+const M=ctx.SNBDA,C=ctx.SNPBibleCore;
+const item=(n,t)=>({type:"verse",verse_numbers:[n],lines:[t],rlw_lines:[]});
+const sample={books:[{usfm:"GEN",chapters:[{usfm:"GEN.1",items:[item("1","Texto de prueba")]},{usfm:"GEN.1",items:[item("2","Segundo texto")]}]},{usfm:"TOB",chapters:[{usfm:"TOB.1",items:[item("1","Otro texto")]}]}]};
+const raw=new TextEncoder().encode(JSON.stringify(sample));
+test("reconstrucción conserva apariciones, libros y etiquetas",async()=>{const v=await M.validate(raw,null,"local");assert.equal(v.data.stats.book_count,2);assert.equal(v.data.stats.chapter_count,3);assert.equal(v.data.stats.distinct_chapter_count,2);assert.equal(C.select(v.data,"GEN","1","","","2").length,1);assert.equal(C.search(v.data,"texto").total,3);assert.equal(C.select(v.data,"TOB","1","1").length,1)});
+test("producto importado se valida contra original y localizadores",async()=>{const v=await M.validate(raw,null,"local");assert.equal((await M.validate(raw,v.bundle,"importado")).hash,v.hash);v.bundle.index.books.GEN.chapters[0].verses["1"]=[999];await assert.rejects(M.validate(raw,v.bundle,"importado"),/Mapa de versículos/)});
+test("rechaza original de otra huella",async()=>{const v=await M.validate(raw,null,"local");await assert.rejects(M.validate(new TextEncoder().encode(JSON.stringify(sample)+" "),v.bundle,"importado"),/huella/)});
+test("paquete conserva bytes y procedencia",async()=>{const v=await M.validate(raw,null,"local");const p=M.unpack(M.pack(raw,v.bundle,"local","NBLA"));assert.equal(p.code,"NBLA");assert.equal(await M.sha(p.raw),v.hash)});
+test("interfaz autónoma sin conexiones API",()=>{const html=fs.readFileSync("biblioteca-documental/index.html","utf8");assert.match(html,/connect-src 'none'/);for(const f of ["app.js","model.js","vault.js","bible-core.js"]){assert.doesNotMatch(fs.readFileSync("biblioteca-documental/"+f,"utf8"),/\bfetch\s*\(|https?:\/\//)}});

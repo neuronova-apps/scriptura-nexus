@@ -1,30 +1,18 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Biblioteca documental autónoma de Scriptura Nexus.">
-<title>Biblioteca documental | Scriptura Nexus</title>
-<style>
-:root{color-scheme:light dark;--bg:#f5f3ee;--paper:#fffefa;--ink:#252c2c;--muted:#54635e;--accent:#285c50;--line:#d7dfd8;--header:#173c35}
-*{box-sizing:border-box}body{margin:0;font:1rem/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}a{color:var(--accent);text-underline-offset:3px}a:focus-visible{outline:3px solid currentColor;outline-offset:4px}.hero{background:var(--header);color:#fff;padding:2.5rem max(1.25rem,calc((100% - 1080px)/2))}.brand{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#c8ded3}.hero h1{font:500 clamp(2rem,5vw,3.5rem)/1.15 Georgia,serif;margin:.8rem 0}.hero a{color:#fff}.hero p{max-width:720px}.wrap{max-width:1120px;margin:auto;padding:1.5rem 1.25rem 3rem}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(1rem,3vw,1.75rem)}h2{font:600 1.5rem/1.3 Georgia,serif;margin:0 0 .8rem}.status{color:var(--muted)}footer{border-top:1px solid var(--line);text-align:center;padding:1.5rem 1rem;color:var(--muted);font-size:.9rem}@media(prefers-color-scheme:dark){:root{--bg:#161d1b;--paper:#202a26;--ink:#ecf1eb;--muted:#b6c5ba;--accent:#99c7b2;--line:#3a4b43;--header:#102a24}}
-</style>
-</head>
-<body>
-<header class="hero">
-<nav aria-label="Navegación principal"><a href="../">Inicio de Scriptura Nexus</a></nav>
-<p class="brand">SN · Investigación bíblica</p>
-<h1>Biblioteca documental</h1>
-<p>Consulta documental autónoma de Scriptura Nexus.</p>
-</header>
-<main class="wrap">
-<section class="panel" aria-labelledby="estado">
-<h2 id="estado">Biblioteca en preparación</h2>
-<p class="status">Ruta inicial establecida. Los contenidos documentales todavía no se han incorporado.</p>
-<p>Este espacio está destinado a reunir los recursos bíblicos, históricos y documentales autorizados para publicación, mediante archivos del propio repositorio.</p>
-<p>La biblioteca es independiente de la gestión documental existente y no requiere Supabase, Render ni servicios externos de procesamiento para mostrar esta página.</p>
-</section>
-</main>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Biblioteca documental | Scriptura Nexus</title><link rel="stylesheet" href="style.css"></head>
+<body><header><nav><a href="../">Inicio de Scriptura Nexus</a></nav><p class="brand">SN · Investigación bíblica</p><h1>Biblioteca documental</h1><p>Biblioteca bíblica autónoma · SN-BDA-01</p></header>
+<main>
+<section><h2>Biblioteca bíblica privada local</h2><p>Diez ediciones previstas: LBLA, NBLA, RVR1960, RVC, RVA2015, NVI, NTV, TLA, DHH94I y DHHS94. Los textos no se descargan de servicios externos ni se publican en GitHub. Importa únicamente archivos de uso autorizado. Las copias se guardan cifradas en este navegador; conserva tus originales y tu frase local.</p>
+<label>Frase local (14 caracteres como mínimo)<input id="pass" type="password" autocomplete="off" minlength="14" maxlength="256"></label>
+<div class="actions"><button id="create">Crear biblioteca</button><button id="open">Desbloquear</button><button id="lock">Bloquear</button></div><p id="status" role="status">Preparando biblioteca...</p></section>
+<section id="private" hidden><h2>Importar edición</h2><p id="count"></p><div class="fields"><label>Edición<select id="importCode"></select></label><label>Original JSON<input id="source" type="file" accept=".json,application/json"></label><label>Índice W3.2 (JSON o gzip)<input id="index" type="file" accept=".json,.gz,.gzip,application/gzip,application/json"></label></div>
+<label class="check"><input id="rebuild" type="checkbox"> Autorizar reconstrucción local del índice cuando no disponga del producto W3.2.</label><div class="actions"><button id="import">Importar y verificar</button><button id="audit">Auditar colección</button><button id="purge">Eliminar biblioteca local</button></div><div id="auditOutput"></div></section>
+<section id="reader" hidden><h2>Lector y comparador</h2><div class="fields"><label>Edición<select id="edition"></select></label><label>Libro<select id="book"></select></label><label>Capítulo<select id="chapter"></select></label><label>Aparición<select id="occ"></select></label><label>Versículo inicial<input id="first" placeholder="Opcional"></label><label>Versículo final<input id="last" placeholder="Opcional"></label></div><div class="actions"><button id="prev">Anterior</button><button id="read">Consultar</button><button id="next">Siguiente</button></div>
+<h3>Búsqueda literal</h3><div class="fields"><label>Palabra o frase<input id="term" type="search"></label><label class="check"><input id="onlyBook" type="checkbox"> Solo libro seleccionado</label></div><button id="search">Buscar</button>
+<h3>Comparación de ediciones</h3><div id="compare" class="checks"></div><button id="compareBtn">Comparar coordenadas</button><div id="output"></div></section>
+<section><h2>Otros recursos documentales</h2><p>La integración del resto de los recursos se realizará en etapas posteriores. La gestión documental anterior permanece independiente.</p></section></main>
 <footer>Scriptura Nexus · Biblioteca documental autónoma</footer>
-</body>
-</html>
+<script src="bible-core.js" defer></script><script src="vault.js" defer></script><script src="model.js" defer></script><script src="app.js" defer></script></body></html>
