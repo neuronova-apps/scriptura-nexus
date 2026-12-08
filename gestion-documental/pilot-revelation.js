@@ -4,6 +4,9 @@
 
  const MASTERS=Object.freeze({"APOCALIPSIS":{"name":"Apocalipsis","n":2422,"sha":"5f32715106d619fceca4288e4b7a8a33b7b6857bd6c565e40a6f725a089d06fb","w":2353,"scope":1242}});
  const COMPLETED=new Set();
+ // Pins reproduced in the exact deployed Render image (Python 3.12.16, zlib 1.3.1).
+ const PREPARATION=Object.freeze({structure_sha256:"aafcf149c5c56e928dac2e0f2db4a82a2614525dad91fb0f3ba416152cb9c4ca",reference_sha256:"1f6b87cfef6b8eb934bc0048b58cfa503345a53d0246ecf8b6ed3ae30bb2e2c6"});
+ function verifyPreparationPins(payload){return payload?.structure_sha256===PREPARATION.structure_sha256&&payload?.reference_sha256===PREPARATION.reference_sha256;}
  const check=(x,m)=>{if(!x)throw Error(m)},hex=/^[a-f0-9]{64}$/;
  async function sha(bytes,cryptoImpl){return Array.from(new Uint8Array(await cryptoImpl.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("")}
  async function product(p,cryptoImpl){
@@ -53,7 +56,7 @@
     const {data,error}=await client.auth.getSession();check(!error&&data.session?.user.id===id&&current(),"Sesión no disponible.");
     const r=await fetch("https://scriptura-nexus-worker.onrender.com/pilot-revelation-"+identity.toLowerCase()+"-"+part.toLowerCase(),{method:"POST",headers:{Authorization:"Bearer "+data.session.access_token},credentials:"omit",cache:"no-store",redirect:"error"});
     check(current(),"Sesión modificada.");check(r.ok,"No se confirmó "+part+" ("+r.status+"). Reintenta sin cerrar la página.");
-    const payload=await r.json();check(payload.structure_sha256==="da36cc161b2728d54ecde3f9de28dd4d69ec712fc37c7d280deab0f107d258fe"&&payload.reference_sha256==="a23f5242325bd36d81b7c5b8aad97a132739bb55f8b71e6b9612866a6b91d3e2","Huellas de preparación incompatibles.");return verify(payload,identity,part,s.source);
+    const payload=await r.json();check(verifyPreparationPins(payload),"Huellas de preparación incompatibles.");return verify(payload,identity,part,s.source);
    }
    try{
     if(!s.source){status.textContent="Verificando fuente…";const src=await request("source");if(!current())return;s.source=src}
@@ -66,5 +69,5 @@
   sync();return{setUser};
  }
  root.mountSNPRevelation=mount;
- if(typeof module!=="undefined"&&module.exports)module.exports={MASTERS,EDITIONS,PINS,verify,assemble,COMPLETED};
+ if(typeof module!=="undefined"&&module.exports)module.exports={MASTERS,EDITIONS,PINS,verify,assemble,COMPLETED,PREPARATION,verifyPreparationPins};
 })(typeof window!=="undefined"?window:globalThis);
