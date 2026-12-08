@@ -74,7 +74,7 @@ test("Gospel provenance is validated against exact pins, not only response shape
     schema: config.schema, identity: "MATEO", kind: pin.kind,
     source_sha256: pin.sha, source_bytes: pin.bytes, source_version: pin.version,
     current_structure_sha256: pin.currentStructure, previous_structure_sha256: pin.previousStructure,
-    observed_version: [pin.version], source_name: pin.file,
+    adapter_version: "w3.3a.1", observed_version: [pin.version], source_name: pin.file,
     conservation_evidence: "W3.3F.5.2/W3.3F.5.3.1",
     catalog_state: "revisado_rd44_dictamen_A",
     prior_issues: [], documentary_overlay: null, structural_warnings: [],
