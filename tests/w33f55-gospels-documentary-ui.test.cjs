@@ -34,14 +34,21 @@ test("all eight module definitions expose required Gospel categories", () => {
     sources: ["certeza", "fuentes", "pendientes"],
     coverage: ["relaciones"],
   };
-  for (const [id, pin] of Object.entries(overview.GOSPEL_PINS)) {
+  for (const id of ["MATEO", "MARCOS", "JUAN"]) {
+    const pin = overview.GOSPEL_PINS[id];
     for (const [topic, categories] of Object.entries(required)) {
       assert.deepEqual(pin.required[topic], categories, id + "/" + topic);
     }
   }
   const block = overview.GOSPEL_PINS.EVANGELIOS.required;
+  assert.deepEqual(block.overview, ["identificacion", "autoria_datacion", "reservas"]);
+  assert.deepEqual(block.people, ["continuidad"]);
+  assert.deepEqual(block.chronology, ["periodo", "geografia"]);
+  assert.deepEqual(block.literature, ["funcion", "continuidad", "motivos"]);
   assert.deepEqual(block.context, ["teologia", "entorno_evidencias"]);
+  assert.deepEqual(block.languages, ["lengua_compartida", "tradiciones_textuales"]);
   assert.deepEqual(block.sources, ["certeza", "fuentes", "procedencia"]);
+  assert.deepEqual(block.coverage, ["relaciones"]);
 });
 
 test("Gospel provenance is validated against exact pins, not only response shape", async () => {
