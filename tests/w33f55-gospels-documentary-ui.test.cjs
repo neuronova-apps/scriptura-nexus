@@ -49,15 +49,16 @@ test("Gospel provenance is validated against exact pins, not only response shape
   const topic = "overview";
   const config = overview.topics[topic];
   const categories = pin.required[topic];
-  const sections = categories.map((category, index) => {
-    const markdown = "x";
-    return {
+  const sections = [];
+  for (let index = 0; index < categories.length; index++) {
+    const category = categories[index], markdown = "x";
+    sections.push({
       id: index + 1, category, markdown, title_raw: "## " + category,
       byte_start: index, byte_end: index + 1,
       line_start: index + 1, line_end: index + 1,
       sha256: await overview.digest(markdown),
-    };
-  });
+    });
+  }
   const response = {
     schema: config.schema, identity: "MATEO", kind: pin.kind,
     source_sha256: pin.sha, source_bytes: pin.bytes, source_version: pin.version,
