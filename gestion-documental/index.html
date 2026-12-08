@@ -177,7 +177,7 @@ body.sidebar-collapsed .brand{padding-bottom:24px}
   .workflow-step:nth-child(4){border-top:1px solid var(--line)}
   .privacy-panel{padding:15px}
   .page-footer{display:block;line-height:1.8}
-  .mobile-bottom{position:fixed;z-index:25;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 5px max(8px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface);box-shadow:0 -8px 24px rgba(20,35,61,.07)}
+  .mobile-bottom{position:fixed;z-index:25;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 5px max(8px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface);box-shadow:0 -8px 24px rgba(20,35,61,.07)}
   .mobile-bottom a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:48px;color:var(--muted);font-size:9px;font-weight:650}
   .mobile-bottom a.active{color:var(--navy-2)}
   :root[data-theme="dark"] .mobile-bottom a.active{color:var(--gold)}
@@ -299,6 +299,9 @@ body.authenticated #authGate{display:none}
 .master-table-wrap th,.master-table-wrap td{padding:9px;border:1px solid var(--line);text-align:left;vertical-align:top;min-width:85px}
 .master-original{margin-top:8px;border-top:1px solid var(--line)}
 @media(max-width:680px){.master-section{padding:8px}.master-section p,.master-section td,.master-section th{font-size:13px}.master-table-wrap{max-width:100%}}
+.study-heading{margin-bottom:12px}.study-heading h1{font-size:clamp(25px,4vw,35px)}.study-heading .page-description{margin-bottom:0}.study-heading+.bible-panel{margin-top:12px}
+.admin-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.admin-shortcuts a{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--ink)}.admin-shortcuts svg{width:16px;height:16px;stroke:currentColor}
+#technicalWorkspace .workspace-fold{margin-top:12px}#technicalWorkspace .workspace-fold-body{min-width:0}
 </style>
 </head>
 <body>
@@ -342,12 +345,10 @@ body.authenticated #authGate{display:none}
     </nav>
     <div class="nav-label">Biblioteca privada</div>
     <nav class="side-nav"><a class="nav-link" href="#visualLibrary"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v16H4zM14 4h6v16h-6z"/></svg><span>Libros y bloques</span></a><a class="nav-link" href="#bibleLibrary"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v15M3 4h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6v15h-6a3 3 0 0 0-3 2 3 3 0 0 0-3-2H3z"/></svg><span>Biblioteca bíblica</span></a></nav>
-    <div class="nav-label">Gestión documental</div>
+    <div class="nav-label">Estudio bíblico</div>
     <nav class="side-nav">
-      <a class="nav-link" href="#carga"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>Cargar documentos</span></a>
-      <a class="nav-link" href="#procesamiento"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Procesamiento</span></a>
-      <a class="nav-link" href="#validacion"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12 3 3 5-6"/><path d="M20 12a8 8 0 1 1-4.7-7.3"/></svg><span>Resultados y validación</span></a>
-      <a class="nav-link" href="#historial"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M5.5 15a7 7 0 1 0 .2-6"/><path d="M12 8v4l3 2"/></svg><span>Historial y exportaciones</span></a>
+      <a class="nav-link" href="#bibleComparator"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v16H4zM14 4h6v16h-6zM10 8h4M10 16h4"/></svg><span>Comparar Biblias</span></a>
+      <a class="nav-link" href="#technicalWorkspace"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16M8 4v4M16 10v4M10 16v4"/></svg><span>Gestión técnica</span></a>
     </nav>
     <div class="sidebar-bottom"><strong>Scriptura Nexus Privado</strong>Gestión documental web<br>Interfaz en preparación</div>
   </aside>
@@ -369,6 +370,40 @@ body.authenticated #authGate{display:none}
     </header>
 
     <main class="content">
+      <div class="page-heading study-heading"><div><h1>Biblioteca de estudio bíblico</h1><p class="page-description">Lee, compara y consulta los libros de las Escrituras.</p></div></div>
+
+
+      <section class="bible-panel visual-library" id="visualLibrary" hidden aria-labelledby="visualTitle">
+        <h2 id="visualTitle">Libros y bloques bíblicos</h2>
+        <p id="visualSummary"></p>
+        <div class="visual-filters"><label>Grupo bíblico<select id="visualGroup"></select></label><label>Buscar en todo el catálogo<input id="visualSearch" type="search" placeholder="Ej. Génesis, Juan, Profetas"></label></div>
+        <div class="visual-toolbar"><span id="visualCount"></span></div>
+        <div id="visualCards" class="visual-cards"></div>
+        <article id="visualDetail" class="visual-detail" hidden></article>
+        <p id="visualStatus" role="status"></p>
+      </section>
+
+      <section class="bible-panel" id="bibleLibrary" hidden aria-labelledby="bibleTitle">
+        <h2 id="bibleTitle">Biblioteca bíblica</h2>
+        <p id="bibleCount">Ediciones privadas</p>
+        <p>Consulta el texto original y sus referencias nativas. Los índices se verifican contra los archivos privados; no se corrigen las diferencias editoriales de manera automática.</p>
+        <div class="bible-controls">
+          <label>Edición<select id="bibleEdition"></select></label><label>Libro<select id="bibleBook"></select></label><label>Capítulo<select id="bibleChapter"></select></label><label>Aparición<select id="bibleOccurrence"></select></label>
+          <label>Etiqueta inicial (opcional)<input id="bibleStart" type="text" maxlength="16" placeholder="Ej. 16"></label><label>Etiqueta final (opcional)<input id="bibleEnd" type="text" maxlength="16" placeholder="Ej. 18"></label>
+        </div>
+        <p class="bible-help">Selecciona una edición y pulsa Consultar para cargarla. Deja ambas etiquetas vacías para leer el capítulo. Indica una etiqueta para un versículo o dos para un rango dentro del capítulo.</p>
+        <div class="bible-actions"><button type="button" class="upload-submit" id="bibleRead">Consultar</button><button type="button" class="signout-button" id="biblePrev">Capítulo anterior</button><button type="button" class="signout-button" id="bibleNext">Capítulo siguiente</button><button type="button" class="signout-button" id="bibleSmaller">A−</button><button type="button" class="signout-button" id="bibleLarger">A+</button><button type="button" class="signout-button" id="bibleReload">Actualizar biblioteca</button></div>
+        <details class="bible-tools" id="bibleSearchPanel"><summary>Buscar en una edición</summary><div class="bible-controls"><label>Palabra o frase<input type="search" id="bibleTerm" maxlength="200" placeholder="Buscar texto literal"></label><button type="button" class="upload-submit" id="bibleSearch">Buscar</button></div><label class="bible-help"><input type="checkbox" id="bibleSearchBook"> Solo en el libro seleccionado</label></details>
+        <details class="bible-tools" id="bibleComparator"><summary>Comparar ediciones</summary><div class="bible-checks" id="bibleCompareEditions"></div><button type="button" class="upload-submit" id="bibleCompare">Comparar referencia</button></details>
+        <p class="upload-message" id="bibleStatus" role="status" aria-live="polite"></p><div class="bible-output" id="bibleOutput"></div>
+      </section>
+
+      <details class="workspace-fold" id="technicalWorkspace">
+        <summary><span>Gestión y configuración técnica</span><small>Herramientas, caché, verificaciones, historial y resultados conservados</small></summary>
+        <div class="workspace-fold-body">
+          <details class="workspace-fold" id="workspaceIntroduction">
+            <summary>Información del espacio de trabajo</summary>
+            <div class="workspace-fold-body">
       <div class="page-kicker">Scriptura Nexus Privado · Plataforma web</div>
       <div class="page-heading">
         <div>
@@ -377,7 +412,6 @@ body.authenticated #authGate{display:none}
         </div>
         <span class="phase-pill">Biblioteca privada</span>
       </div>
-
       <section class="hero-panel" aria-labelledby="hero-title">
         <div class="hero-copy">
           <div class="hero-eyebrow">Centro de gestión documental</div>
@@ -394,29 +428,16 @@ body.authenticated #authGate{display:none}
           </div>
         </div>
       </section>
+      <aside class="privacy-panel">
+        <div class="privacy-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div><h3>Privacidad y conservación documental</h3><p>Los documentos originales se guardan en almacenamiento privado de Supabase. El inventario se solicita al motor Python mediante una sesión autorizada. Los originales y las credenciales privadas no se publican en el repositorio de SN.</p></div>
+      </aside>
 
-      <section class="bible-panel visual-library" id="visualLibrary" hidden aria-labelledby="visualTitle">
-        <h2 id="visualTitle">Libros y bloques bíblicos</h2>
-        <p id="visualSummary"></p>
-        <div class="visual-filters"><label>Grupo bíblico<select id="visualGroup"></select></label><label>Buscar en todo el catálogo<input id="visualSearch" type="search" placeholder="Ej. Génesis, Juan, Profetas"></label></div>
-        <div class="visual-toolbar"><span id="visualCount"></span><button class="signout-button" type="button" id="visualRefresh">Actualizar estado</button></div>
-        <div id="visualCards" class="visual-cards"></div>
-        <article id="visualDetail" class="visual-detail" hidden></article>
-        <p id="visualStatus" role="status"></p>
-        <details class="master-original" id="actsAcceptance"><summary>Verificación de Hechos · W3.3F.6.6</summary><p>Comprueba el registro conservado de Hechos y las ocho consultas privadas con tu sesión. Solo lectura: no reprocesa ni activa los maestros. El informe no contiene textos ni credenciales. Expansión cristiana permanece bloqueada.</p><div class="bible-actions"><button type="button" class="upload-submit" id="actsAcceptanceRun" disabled>Verificar 8 consultas</button><button type="button" class="signout-button" id="actsAcceptanceExport" disabled>Exportar informe de verificación</button></div><p id="actsAcceptanceStatus" role="status">Inicia sesión.</p><ol id="actsAcceptanceRows"></ol></details>
-        <details class="master-original" id="gospelAcceptance"><summary>Verificación de los Evangelios · W3.3F.5.6</summary><p>Comprueba con tu sesión los cuatro registros conservados y las 32 consultas privadas. No vuelve a procesar los maestros ni modifica los documentos. El informe solo contiene resultados técnicos, no textos ni credenciales.</p><div class="bible-actions"><button type="button" class="upload-submit" id="gospelAcceptanceRun" disabled>Verificar 32 consultas</button><button type="button" class="signout-button" id="gospelAcceptanceExport" disabled>Exportar informe de verificación</button></div><p id="gospelAcceptanceStatus" role="status">Inicia sesión.</p><ol id="gospelAcceptanceRows"></ol></details>
-      </section>
-
-      <section class="bible-panel" id="bibleLibrary" hidden aria-labelledby="bibleTitle">
-        <h2 id="bibleTitle">Biblioteca bíblica</h2>
-        <p id="bibleCount">Ediciones privadas</p>
-        <p>Consulta el texto original y sus referencias nativas. Los índices se verifican contra los archivos privados; no se corrigen las diferencias editoriales de manera automática.</p>
-        <div class="bible-controls">
-          <label>Edición<select id="bibleEdition"></select></label><label>Libro<select id="bibleBook"></select></label><label>Capítulo<select id="bibleChapter"></select></label><label>Aparición<select id="bibleOccurrence"></select></label>
-          <label>Etiqueta inicial (opcional)<input id="bibleStart" type="text" maxlength="16" placeholder="Ej. 16"></label><label>Etiqueta final (opcional)<input id="bibleEnd" type="text" maxlength="16" placeholder="Ej. 18"></label>
-        </div>
-        <p class="bible-help">Selecciona una edición y pulsa Consultar para cargarla. Deja ambas etiquetas vacías para leer el capítulo. Indica una etiqueta para un versículo o dos para un rango dentro del capítulo.</p>
-        <div class="bible-actions"><button type="button" class="upload-submit" id="bibleRead">Consultar</button><button type="button" class="signout-button" id="biblePrev">Capítulo anterior</button><button type="button" class="signout-button" id="bibleNext">Capítulo siguiente</button><button type="button" class="signout-button" id="bibleSmaller">A−</button><button type="button" class="signout-button" id="bibleLarger">A+</button><button type="button" class="signout-button" id="bibleReload">Actualizar biblioteca</button></div>
+            </div>
+          </details>
+          <details class="workspace-fold" id="bibleMaintenance">
+            <summary>Configuración y auditoría de la biblioteca</summary>
+            <div class="workspace-fold-body">
         <section class="bible-tools bible-cache-panel" aria-labelledby="bibleCacheTitle">
           <h3 id="bibleCacheTitle">Caché privada y consumo</h3>
           <div class="bible-cache-badge" id="bibleCacheBadge" data-state="unavailable">Comprobando estado de caché…</div>
@@ -440,15 +461,31 @@ body.authenticated #authGate{display:none}
           </details>
           <p class="bible-help">Los contadores muestran las transferencias de esta sesión, no la facturación total. Las consultas de lectura no usan Render. <a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer">Consultar Supabase</a> · <a href="https://dashboard.render.com" target="_blank" rel="noopener noreferrer">Consultar Render</a>.</p>
         </section>
-        <details class="bible-tools"><summary>Buscar en una edición</summary><div class="bible-controls"><label>Palabra o frase<input type="search" id="bibleTerm" maxlength="200" placeholder="Buscar texto literal"></label><button type="button" class="upload-submit" id="bibleSearch">Buscar</button></div><label class="bible-help"><input type="checkbox" id="bibleSearchBook"> Solo en el libro seleccionado</label></details>
-        <details class="bible-tools"><summary>Comparar ediciones</summary><div class="bible-checks" id="bibleCompareEditions"></div><button type="button" class="upload-submit" id="bibleCompare">Comparar referencia</button></details>
-        <p class="upload-message" id="bibleStatus" role="status" aria-live="polite"></p><div class="bible-output" id="bibleOutput"></div>
         <details class="bible-tools"><summary>Auditar colección e índices privados</summary><p class="bible-help">Verifica los originales e índices y sus huellas SHA-256, coordenadas, apariciones y segmentos. Reutiliza la caché cifrada desbloqueada cuando coincide la huella; de lo contrario consulta Supabase. No modifica archivos ni certifica equivalencia editorial. Mantén la sesión abierta.</p><p class="bible-help"><label><input type="checkbox" id="bibleAuditCloud"> Releer todos los archivos directamente desde Supabase (mayor transferencia)</label></p><button type="button" class="upload-submit" id="bibleAudit">Verificar colección</button><div class="bible-audit" id="bibleAuditOutput"></div></details>
-      </section>
 
+            </div>
+          </details>
+          <details class="workspace-fold" id="documentaryChecks">
+            <summary>Verificaciones documentales y estado de conservación</summary>
+            <div class="workspace-fold-body">
+              <p id="visualTechnicalSummary"></p>
+              <div class="visual-toolbar"><button class="signout-button" type="button" id="visualRefresh">Actualizar estado</button></div>
+              <p id="visualTechnicalStatus" role="status"></p>
+        <details class="master-original" id="actsAcceptance"><summary>Verificación de Hechos · W3.3F.6.6</summary><p>Comprueba el registro conservado de Hechos y las ocho consultas privadas con tu sesión. Solo lectura: no reprocesa ni activa los maestros. El informe no contiene textos ni credenciales. Expansión cristiana permanece bloqueada.</p><div class="bible-actions"><button type="button" class="upload-submit" id="actsAcceptanceRun" disabled>Verificar 8 consultas</button><button type="button" class="signout-button" id="actsAcceptanceExport" disabled>Exportar informe de verificación</button></div><p id="actsAcceptanceStatus" role="status">Inicia sesión.</p><ol id="actsAcceptanceRows"></ol></details>
+        <details class="master-original" id="gospelAcceptance"><summary>Verificación de los Evangelios · W3.3F.5.6</summary><p>Comprueba con tu sesión los cuatro registros conservados y las 32 consultas privadas. No vuelve a procesar los maestros ni modifica los documentos. El informe solo contiene resultados técnicos, no textos ni credenciales.</p><div class="bible-actions"><button type="button" class="upload-submit" id="gospelAcceptanceRun" disabled>Verificar 32 consultas</button><button type="button" class="signout-button" id="gospelAcceptanceExport" disabled>Exportar informe de verificación</button></div><p id="gospelAcceptanceStatus" role="status">Inicia sesión.</p><ol id="gospelAcceptanceRows"></ol></details>
+
+            </div>
+          </details>
       <details class="workspace-fold" id="documentTools">
         <summary><span>Herramientas de gestión documental</span><small>Carga, procesamiento, validación e inventario</small></summary>
         <div class="workspace-fold-body">
+    <div class="nav-label">Gestión documental</div>
+    <nav class="admin-shortcuts">
+      <a class="nav-link" href="#carga"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>Cargar documentos</span></a>
+      <a class="nav-link" href="#procesamiento"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Procesamiento</span></a>
+      <a class="nav-link" href="#validacion"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12 3 3 5-6"/><path d="M20 12a8 8 0 1 1-4.7-7.3"/></svg><span>Resultados y validación</span></a>
+      <a class="nav-link" href="#historial"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M5.5 15a7 7 0 1 0 .2-6"/><path d="M12 8v4l3 2"/></svg><span>Historial y exportaciones</span></a>
+    </nav>
       <div class="section-heading">
         <div><h2>Áreas de trabajo</h2><p>Componentes previstos para la gestión documental web.</p></div>
         <span class="section-note">Módulos de SNP Web</span>
@@ -753,10 +790,10 @@ body.authenticated #authGate{display:none}
         </div>
       </details>
 
-      <aside class="privacy-panel">
-        <div class="privacy-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div>
-        <div><h3>Privacidad y conservación documental</h3><p>Los documentos originales se guardan en almacenamiento privado de Supabase. El inventario se solicita al motor Python mediante una sesión autorizada. Los originales y las credenciales privadas no se publican en el repositorio de SN.</p></div>
-      </aside>
+
+
+        </div>
+      </details>
 
       <footer class="page-footer"><span><strong>Scriptura Nexus Privado</strong> · Gestión documental</span><span>Interfaz web · Versión inicial</span></footer>
     </main>
@@ -764,14 +801,13 @@ body.authenticated #authGate{display:none}
 </div>
 
 <nav class="mobile-bottom" aria-label="Navegación móvil">
-  <a class="active" href="#inicio" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a>
-  <a href="#visualLibrary"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>Biblioteca</span></a>
-  <a href="#procesamiento"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Proceso</span></a>
-  <a href="#validacion"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12 3 3 5-6"/><path d="M20 12a8 8 0 1 1-4.7-7.3"/></svg><span>Validación</span></a>
-  <a href="#historial"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M5.5 15a7 7 0 1 0 .2-6"/><path d="M12 8v4l3 2"/></svg><span>Historial</span></a>
+  <a class="active" href="#bibleLibrary" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v15M3 4h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6v15h-6a3 3 0 0 0-3 2 3 3 0 0 0-3-2H3z"/></svg><span>Biblias</span></a>
+  <a href="#visualLibrary"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>Libros</span></a>
+  <a href="#bibleComparator"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v16H4zM14 4h6v16h-6z"/></svg><span>Comparar</span></a>
+  <a href="#technicalWorkspace"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16M8 4v4M16 10v4"/></svg><span>Gestión</span></a>
 </nav>
 
-<script src="./workspace-folds.js?v=1"></script>
+<script src="./workspace-folds.js?v=study-1"></script>
 <script>
 (function(){
   const root=document.documentElement;
@@ -805,10 +841,10 @@ body.authenticated #authGate{display:none}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./bible-core.js"></script>
 <script src="./bible-vault.js?v=opt-02"></script>
-<script src="./bible-library.js?v=w33f1"></script>
+<script src="./bible-library.js?v=study-1"></script>
 <script src="./visual-catalog-data.js?v=1"></script>
-<script src="./private-master-overview.js?v=w33f11-final"></script>
-<script src="./visual-library.js?v=w33f11-final"></script>
+<script src="./private-master-overview.js?v=study-1"></script>
+<script src="./visual-library.js?v=study-1"></script>
 <script src="./markdown-review-core.js?v=w33e1-1"></script>
 <script src="./markdown-review.js?v=w33e1-1"></script>
 <script src="./pilot-d4b.js?v=1"></script>
