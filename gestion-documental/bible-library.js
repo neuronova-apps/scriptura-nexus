@@ -4,6 +4,7 @@ window.mountSNPBible = function mountBible(client,config){
   if(!core||!root)return {setUser(){}};
   const edition=$("bibleEdition"),book=$("bibleBook"),chapter=$("bibleChapter"),occ=$("bibleOccurrence"),start=$("bibleStart"),end=$("bibleEnd"),term=$("bibleTerm"),output=$("bibleOutput"),status=$("bibleStatus"),checks=$("bibleCompareEditions"),auditOutput=$("bibleAuditOutput");
   const controls=Array.from(root.querySelectorAll("button,input,select"));
+  const maintenance=$("bibleMaintenance");if(maintenance)controls.push(...maintenance.querySelectorAll("button,input,select"));
   let user=null,epoch=0,busy=false,entries=[],cache=new Map(),font=18;
   let vault=null,transfer=0,saved=0,ramHits=0,networkReads=0;
   let vaultInfo=null;
