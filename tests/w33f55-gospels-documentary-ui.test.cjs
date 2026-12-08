@@ -55,25 +55,30 @@ test("Gospel provenance is validated against exact pins, not only response shape
   const pin = overview.GOSPEL_PINS.MATEO;
   const topic = "overview";
   const config = overview.topics[topic];
-  const categories = pin.required[topic];
+  const categories = pin.categories[topic];
   const sections = [];
-  for (let index = 0; index < categories.length; index++) {
-    const category = categories[index], markdown = "x";
-    sections.push({
-      id: index + 1, category, markdown, title_raw: "## " + category,
-      byte_start: index, byte_end: index + 1,
-      line_start: index + 1, line_end: index + 1,
-      sha256: await overview.digest(markdown),
-    });
+  let index = 0;
+  for (const [category, count] of Object.entries(categories)) {
+    for (let n = 0; n < count; n++) {
+      const markdown = "x";
+      sections.push({
+        id: index + 1, category, markdown, title_raw: "## " + category,
+        byte_start: index, byte_end: index + 1,
+        line_start: index + 1, line_end: index + 1,
+        sha256: await overview.digest(markdown),
+      });
+      index++;
+    }
   }
   const response = {
     schema: config.schema, identity: "MATEO", kind: pin.kind,
     source_sha256: pin.sha, source_bytes: pin.bytes, source_version: pin.version,
+    current_structure_sha256: pin.currentStructure, previous_structure_sha256: pin.previousStructure,
     observed_version: [pin.version], source_name: pin.file,
     conservation_evidence: "W3.3F.5.2/W3.3F.5.3.1",
     catalog_state: "revisado_rd44_dictamen_A",
     prior_issues: [], documentary_overlay: null, structural_warnings: [],
-    sections, sections_total: pin.sections, sections_returned: sections.length,
+    sections, sections_total: pin.sections, sections_returned: pin.topics[topic],
     semantic_approval: false, active: false, production_authorized: false,
     production_writes: 0, scope: "private_documentary_read_only",
   };
