@@ -155,7 +155,7 @@ function display(doc,target,q,topic="overview"){
  if(MINOR_PINS[q.identity]?.family==="alternate_book_22"&&topic==="people")info.append(make(doc,"p","El original organiza personajes, pueblos y colectivos sin un apartado independiente de genealogías."));
  if(q.prior_issues?.length)info.append(make(doc,"p","Observaciones documentales: "+q.prior_issues.map(x=>typeof x==="string"?x:JSON.stringify(x)).join("; "),"master-warning"));
  if(q.structural_warnings?.length)info.append(make(doc,"p","Advertencias estructurales: "+q.structural_warnings.join("; "),"master-warning"));
- target.append(info);
+ const provenance=make(doc,"details",undefined,"master-original");provenance.append(make(doc,"summary","Procedencia, integridad y reservas documentales"),info);target.append(provenance);
  if(topic==="coverage"){
   const c=q.coverage,fmt=n=>n.toLocaleString("es-PE");
   const box=make(doc,"div",undefined,"master-coverage");
@@ -181,6 +181,7 @@ function display(doc,target,q,topic="overview"){
    }
    fold.append(block);
   }
+  if(key==="metadatos")fold.open=false;
   target.append(fold);
  }
 }
