@@ -91,8 +91,10 @@ test("Gospel provenance is validated against exact pins, not only response shape
 });
 
 test("private visual catalog reads the conserved Gospel export table", () => {
-  assert.equal(
-    library.sources.some(s => s.table === "snp_w33f5_owner_exports" && s.group === "EVANGELIOS" && s.state && s.approved),
-    true,
-  );
+  const source = library.sources.find(s => s.table === "snp_w33f5_owner_exports");
+  assert.ok(source);
+  assert.equal(source.group, "EVANGELIOS");
+  assert.equal(source.state, true);
+  assert.equal(source.approved, true);
+  assert.deepEqual(source.identities, ["MATEO", "MARCOS", "JUAN", "EVANGELIOS"]);
 });
