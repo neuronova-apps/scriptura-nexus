@@ -5,7 +5,7 @@ const assert=require("node:assert/strict"),http=require("node:http"),fs=require(
  const server=http.createServer((req,res)=>{const file=path.join(dir,req.url==="/"?"/index.html":req.url);if(!file.startsWith(dir+path.sep)||!fs.existsSync(file)){res.writeHead(404);res.end();return}const ext=path.extname(file);res.setHeader("Content-Type",ext===".js"?"text/javascript":ext===".css"?"text/css":"text/html");res.end(fs.readFileSync(file))});
  await new Promise(r=>server.listen(0,"127.0.0.1",r));
  let browser;try{
- browser=await chromium.launch({headless:true,args:["--no-sandbox"]});const page=await browser.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));
+ browser=await chromium.launch({headless:true,executablePath:process.env.SN_CHROME||undefined,args:["--no-sandbox"]});const page=await browser.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto("http://127.0.0.1:"+server.address().port+"/");
  await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("Crear biblioteca"));
  assert.equal(await page.locator("#create").isEnabled(),true);

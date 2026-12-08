@@ -16,5 +16,8 @@ jobs:
           node-version: '22'
       - run: node --test tests/sn-bda-01.test.cjs
       - run: npm install --no-save --package-lock=false playwright@1.51.1
-      - run: npx playwright install --with-deps chromium
-      - run: node tests/sn-bda-browser.cjs
+      - name: Run browser smoke test with installed Chrome
+        run: |
+          export SN_CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$SN_CHROME"
+          node tests/sn-bda-browser.cjs
