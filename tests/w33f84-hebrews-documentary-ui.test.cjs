@@ -1,7 +1,7 @@
 const test=require("node:test"),assert=require("node:assert/strict"),{webcrypto}=require("node:crypto");
 const api=require("../gestion-documental/private-master-overview.js"),lib=require("../gestion-documental/visual-library.js");
 test("1 Hebrews resource and 8 topics integrated with archive metadata pins",()=>{
- assert.equal(Object.keys(api.HEBREWS_PINS).length,1);assert.equal(api.IDS.size,73);
+ assert.equal(Object.keys(api.HEBREWS_PINS).length,1);assert.equal(api.IDS.size,74);
  assert.equal(Object.values(api.HEBREWS_PINS).reduce((n,p)=>n+Object.keys(p.topics).length,0),8);
  const res=lib.sources.map(()=>({data:[]})),i=lib.sources.findIndex(s=>s.table==="snp_w33f8_owner_exports");
  res[i].data=Object.entries(lib.hebrewsPins).map(([identity,p])=>({identity,owner_id:"owner",version_id:p.version,candidate_count:p.n,evaluations:p.n*10,active:false,approved:false,production_authorized:false,state:"conserved_experimental"}));
