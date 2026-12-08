@@ -548,19 +548,19 @@ body.authenticated #authGate{display:none}
       
       
 
-      <section class="documents-panel" id="pilotHebrews" aria-labelledby="hebrewsTitle">
-        <h2 id="hebrewsTitle">Hebreos · W3.3F.8.2</h2>
-        <p>Procesamiento privado del maestro RD-64 v1.2.0 en diez ediciones. Las reservas documentales se conservan. No activa ni aprueba referencias.</p>
-        <label for="hebrewsMaster">Maestro</label><select id="hebrewsMaster" disabled><option value="HEBREOS">Hebreos (2.159 referencias candidatas)</option></select>
-        <button type="button" class="upload-submit" id="hebrewsRun" disabled>Procesar maestro</button>
-        <button type="button" class="signout-button" id="hebrewsExport" disabled>Exportar resultado privado</button>
-        <p id="hebrewsStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="hebrewsRows"></div>
-      </section>
 
       <details class="workspace-fold" id="completedProcesses">
         <summary><span>Procesos anteriores y resultados conservados</span><small>Consultar historial, incidencias y exportaciones</small></summary>
         <div class="workspace-fold-body">
           <p class="archive-note">Los paneles de etapas anteriores se mantienen para trazabilidad y consulta. No vuelvas a procesar maestros ya conservados. Las observaciones pendientes siguen vigentes; la conservación no implica aprobación semántica.</p>
+      <section class="documents-panel" id="pilotHebrews" aria-labelledby="hebrewsTitle">
+        <h2 id="hebrewsTitle">Hebreos · W3.3F.8.5 · Proceso completado</h2>
+        <p>Resultado original conservado en W3.3F.8.3: 2.159 candidatos, 21.590 evaluaciones y 22 productos íntegros. Consulta los ocho módulos desde Libros y bloques bíblicos. Descarga el JSON original con verificación SHA-256. No reprocesar ni activar. Las reservas y matrices complementarias pendientes se mantienen.</p>
+        <label for="hebrewsMaster">Maestro</label><select id="hebrewsMaster" disabled><option value="HEBREOS">Hebreos (2.159 referencias candidatas)</option></select>
+        <button type="button" class="upload-submit" id="hebrewsRun" disabled>Maestro conservado · no reprocesar</button>
+        <button type="button" class="signout-button" id="hebrewsExport" disabled>Descargar JSON original</button>
+        <p id="hebrewsStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="hebrewsRows"></div>
+      </section>
       <section class="documents-panel" id="pilotPauline" aria-labelledby="paulineTitle">
         <h2 id="paulineTitle">Cartas paulinas · W3.3F.7.6 · Proceso completado</h2>
         <p>14/14 resultados originales conservados en W3.3F.7.4: 16.967 candidatos, 169.670 evaluaciones y 308 productos íntegros. Consulta los ocho módulos desde Libros y bloques bíblicos. Descarga individual de los JSON originales con verificación SHA-256. No reprocesar ni activar. Las reservas y matrices complementarias pendientes se mantienen.</p>
@@ -803,7 +803,7 @@ body.authenticated #authGate{display:none}
  <script src="./pilot-gospels.js?v=5"></script>
 <script src="./pilot-acts.js?v=2"></script>
 <script src="./pilot-pauline.js?v=w33f76-1"></script>
-<script src="./pilot-hebrews.js?v=w33f82-1"></script>
+<script src="./pilot-hebrews.js?v=w33f85-1"></script>
 <script src="./gospel-acceptance.js?v=1"></script>
 <script src="./acts-acceptance.js?v=w33f66-1"></script>
 <script src="./historical-exports.js?v=w3385-1"></script>
