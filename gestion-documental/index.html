@@ -403,6 +403,7 @@ body.authenticated #authGate{display:none}
         <div id="visualCards" class="visual-cards"></div>
         <article id="visualDetail" class="visual-detail" hidden></article>
         <p id="visualStatus" role="status"></p>
+        <details class="master-original" id="actsAcceptance"><summary>Verificación de Hechos · W3.3F.6.6</summary><p>Comprueba el registro conservado de Hechos y las ocho consultas privadas con tu sesión. Solo lectura: no reprocesa ni activa los maestros. El informe no contiene textos ni credenciales. Expansión cristiana permanece bloqueada.</p><div class="bible-actions"><button type="button" class="upload-submit" id="actsAcceptanceRun" disabled>Verificar 8 consultas</button><button type="button" class="signout-button" id="actsAcceptanceExport" disabled>Exportar informe de verificación</button></div><p id="actsAcceptanceStatus" role="status">Inicia sesión.</p><ol id="actsAcceptanceRows"></ol></details>
         <details class="master-original" id="gospelAcceptance"><summary>Verificación de los Evangelios · W3.3F.5.6</summary><p>Comprueba con tu sesión los cuatro registros conservados y las 32 consultas privadas. No vuelve a procesar los maestros ni modifica los documentos. El informe solo contiene resultados técnicos, no textos ni credenciales.</p><div class="bible-actions"><button type="button" class="upload-submit" id="gospelAcceptanceRun" disabled>Verificar 32 consultas</button><button type="button" class="signout-button" id="gospelAcceptanceExport" disabled>Exportar informe de verificación</button></div><p id="gospelAcceptanceStatus" role="status">Inicia sesión.</p><ol id="gospelAcceptanceRows"></ol></details>
       </section>
 
@@ -546,18 +547,18 @@ body.authenticated #authGate{display:none}
 
       
       
+      <details class="workspace-fold" id="completedProcesses">
+        <summary><span>Procesos anteriores y resultados conservados</span><small>Consultar historial, incidencias y exportaciones</small></summary>
+        <div class="workspace-fold-body">
+          <p class="archive-note">Los paneles de etapas anteriores se mantienen para trazabilidad y consulta. No vuelvas a procesar maestros ya conservados. Las observaciones pendientes siguen vigentes; la conservación no implica aprobación semántica.</p>
       <section class="documents-panel" id="pilotActs" aria-labelledby="actsTitle">
-        <h2 id="actsTitle">Hechos · W3.3F.6.3.2</h2>
-        <p>Evaluación experimental de Hechos: 4.478 referencias, 44.780 evaluaciones en diez ediciones. El maestro transversal de expansión cristiana permanece bloqueado por revisión documental. Exporta el resultado privado sin activarlo.</p>
+        <h2 id="actsTitle">Hechos · W3.3F.6.3.2 · Proceso completado</h2>
+        <p>Evaluación experimental de Hechos: 4.478 referencias, 44.780 evaluaciones en diez ediciones. El maestro transversal de expansión cristiana permanece bloqueado por revisión documental. Resultado conservado. No reprocesar ni activar.</p>
         <label for="actsMaster">Maestro</label><select id="actsMaster" disabled><option value="HECHOS">Hechos de los Apóstoles (4.478 referencias)</option></select>
         <button type="button" class="upload-submit" id="actsRun" disabled>Procesar maestro</button>
         <button type="button" class="signout-button" id="actsExport" disabled>Exportar resultado privado</button>
         <p id="actsStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="actsRows"></div>
       </section>
-      <details class="workspace-fold" id="completedProcesses">
-        <summary><span>Procesos anteriores y resultados conservados</span><small>Consultar historial, incidencias y exportaciones</small></summary>
-        <div class="workspace-fold-body">
-          <p class="archive-note">Los paneles de etapas anteriores se mantienen para trazabilidad y consulta. No vuelvas a procesar maestros ya conservados. Las observaciones pendientes siguen vigentes; la conservación no implica aprobación semántica.</p>
 <section class="documents-panel" id="pilotGospels" aria-labelledby="gospelTitle">
         <h2 id="gospelTitle">Evangelios · W3.3F.5.3.5 · Proceso completado</h2>
         <p>Proceso concluido y conservado. No reprocesar. Consulta los maestros desde Libros y bloques bíblicos.</p>
@@ -782,8 +783,9 @@ body.authenticated #authGate{display:none}
  <script src="./pilot-major-prophets.js?v=4"></script>
  <script src="./pilot-minor-prophets.js?v=6"></script>
  <script src="./pilot-gospels.js?v=5"></script>
-<script src="./pilot-acts.js?v=1"></script>
+<script src="./pilot-acts.js?v=2"></script>
 <script src="./gospel-acceptance.js?v=1"></script>
+<script src="./acts-acceptance.js?v=w33f66-1"></script>
 <script src="./historical-exports.js?v=w3385-1"></script>
 <script src="./major-exports.js?v=w33f35-1"></script>
  <script src="./minor-exports.js?v=w33f44-1"></script>
@@ -800,7 +802,7 @@ body.authenticated #authGate{display:none}
   const MAX_FILE_BYTES = 50 * 1024 * 1024;
   const allowedExtensions = new Set(["pdf","json","md","markdown","docx","doc","html","htm","xml","usfx","txt","csv","tsv","epub","sqlite","db","xlsx","zip"]);
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  let visualLibrary=null,bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null,pentPanel=null,histPanel=null,histExportsPanel=null,poetPanel=null,majorPanel=null,majorExportsPanel=null,minorPanel=null,minorExportsPanel=null,gospelPanel=null,gospelAcceptance=null,actsPanel=null;
+  let visualLibrary=null,bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null,pentPanel=null,histPanel=null,histExportsPanel=null,poetPanel=null,majorPanel=null,majorExportsPanel=null,minorPanel=null,minorExportsPanel=null,gospelPanel=null,gospelAcceptance=null,actsPanel=null,actsAcceptance=null;
 
   const byId = id => document.getElementById(id);
   const verifyCoordinatesButton=byId("verifyCoordinatesButton");
@@ -877,6 +879,7 @@ body.authenticated #authGate{display:none}
      gospelPanel?.setUser(currentUser);
      actsPanel?.setUser(currentUser);
      gospelAcceptance?.setUser(currentUser);
+     actsAcceptance?.setUser(currentUser);
      minorExportsPanel?.setUser(currentUser);
      majorExportsPanel?.setUser(currentUser);
     histExportsPanel?.setUser(currentUser);
@@ -1165,6 +1168,7 @@ body.authenticated #authGate{display:none}
   try{majorPanel=window.mountSNPMajorProphets(client)}catch(error){byId("majorStatus").textContent="No se pudo inicializar profetas mayores."}
   try{minorPanel=window.mountSNPMinorProphets(client)}catch(error){byId("minorStatus").textContent="No se pudo inicializar profetas menores."}
   try{gospelAcceptance=window.mountSNPGospelAcceptance(client)}catch(error){byId("gospelAcceptanceStatus").textContent="No se pudo inicializar la verificación.";}
+  try{actsAcceptance=window.mountSNPActsAcceptance(client)}catch(error){byId("actsAcceptanceStatus").textContent="No se pudo inicializar la verificación de Hechos.";}
   try{actsPanel=window.mountSNPActs(client)}catch(error){byId("actsStatus").textContent="No se pudo inicializar Hechos.";}
   try{gospelPanel=window.mountSNPGospels(client)}catch(error){byId("gospelStatus").textContent="No se pudo inicializar Evangelios."}
   try{minorExportsPanel=window.mountSNPMinorExports(client)}catch(error){byId("minorExportsStatus").textContent="No se pudo inicializar la consulta privada."}
