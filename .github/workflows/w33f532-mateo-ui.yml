@@ -1,0 +1,14 @@
+name: W3.3F.5.3.2 Mateo private panel
+on:
+  push:
+    branches: [test/w33f532-mateo-ui]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test tests/*.test.cjs
