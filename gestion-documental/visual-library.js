@@ -9,7 +9,8 @@ const sources=[
  {table:"snp_lucas_pilot_exports",kind:"lucas",state:true},
  {table:"snp_w33f35_owner_exports",group:"PROFETAS_MAYORES",state:true,approved:true},
  {table:"snp_w33f44_owner_exports",group:"PROFETAS_MENORES",state:true,approved:true},
- {table:"snp_w33f5_owner_exports",group:"EVANGELIOS",identities:["MATEO","MARCOS","JUAN","EVANGELIOS"],state:true,approved:true}
+ {table:"snp_w33f5_owner_exports",group:"EVANGELIOS",identities:["MATEO","MARCOS","JUAN","EVANGELIOS"],state:true,approved:true},
+ {table:"snp_w33f6_owner_exports",group:"HECHOS_EXPANSION_CRISTIANA",identities:["HECHOS"],state:true,approved:true}
 ];
 const legacy={"86f3b9e5b6e1a7174fdaafc1e10f5e55f3d63535934f769d873084124a75415e":"GENESIS","6b9f6d3752af8468ed037cbeded1f226d2ef96053322ebb159221c12e7e6717":"PENTATEUCO"};
 const lucas="2ec36be21b66e5f90fde9f99b65e44987ff03be093ce8beea90cbaa11bc65220";
@@ -26,6 +27,7 @@ function reconcile(results,owner){
    const id=s.kind==="legacy"?legacy[v.version_id]:s.kind==="lucas"?(v.version_id===lucas?"LUCAS":null):v.identity;
    if(!belongs.has(id))continue;
    if(v.owner_id!==owner||v.active!==false||v.production_authorized!==false||(s.state&&v.state!=="conserved_experimental")||(s.approved&&v.approved!==false)||!Number.isSafeInteger(v.candidate_count)||v.candidate_count<1||v.evaluations!==v.candidate_count*10||!/^[a-f0-9]{64}$/.test(v.version_id||"")||byId.has(id)){invalid.add(id);continue}
+   if(id==="HECHOS"&&(v.version_id!=="58d207e6c9a15c1b993363f5fd1a8cc4b856978ebda981df111fe76abfc6c695"||v.candidate_count!==4478)){invalid.add(id);continue}
    byId.set(id,{mentions:v.candidate_count,evaluations:v.evaluations});
   }
  }
