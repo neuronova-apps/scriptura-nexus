@@ -40,6 +40,62 @@ async function readMetadata(client,owner){
   try{return await client.from(s.table).select(fields).eq("owner_id",owner)}catch{return {error:true}}
  }));
 }
+
+ // EXP uses the same topic selector and safe Markdown renderer as the private library.
+ // Its authorized public preliminary source is not a private experimental export.
+const EXP_SOURCE=Object.freeze({path:"../recursos/hechos-expansion-cristiana.md",blob:"74efa9d7ab67d419c891bd0be6bd438a02bfe3a6",bytes:114830,version:"1.2.2"});
+const EXP_TOPICS=Object.freeze({"overview":[1],"people":[6],"chronology":[4,5],"literature":[3,8,13],"context":[7,9,10,11],"languages":[14,15],"sources":[2,16,18],"coverage":[12,17,19]});
+function splitExp(raw){
+ if(!/^---\r?\n/.test(raw)||!raw.includes("resource_id: SN-CTX-EXP-001")||!raw.includes("publication_status: preliminar_consulta"))throw Error("exp_metadata");
+ const body=raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/,"");
+ const heads=Array.from(body.matchAll(/^## (\d{2})\. (.+)$/gm));
+ if(heads.length!==19||heads.some((h,i)=>Number(h[1])!==i+1))throw Error("exp_sections");
+ const records=body.match(/^\|\s*EXP-[A-Z]+-\d{4}\s*\|/gm)||[];
+ if(records.length!==666||(body.match(/^\|\s*EXP-STP-\d{4}\s*\|/gm)||[]).length!==111)throw Error("exp_records");
+ return heads.map((h,i)=>({id:i+1,title:h[2],markdown:(i===0?body.slice(0,h.index):"")+body.slice(h.index,heads[i+1]?.index??body.length)}));
+}
+async function verifyExp(bytes,crypto=root.crypto){
+ if(bytes.length!==EXP_SOURCE.bytes)throw Error("exp_size");
+ const prefix=new TextEncoder().encode("blob "+bytes.length+"\0"),input=new Uint8Array(prefix.length+bytes.length);
+ input.set(prefix);input.set(bytes,prefix.length);
+ const sha=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-1",input)),n=>n.toString(16).padStart(2,"0")).join("");
+ if(sha!==EXP_SOURCE.blob)throw Error("exp_blob");
+ return splitExp(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
+}
+function attachExp(doc,container,current,topic,fetcher=root.fetch,crypto=root.crypto){
+ const api=root.SNPPrivateOverview,config=api.topics[topic],ids=EXP_TOPICS[topic];
+ if(!config||!ids)throw Error("exp_topic");
+ const make=(tag,text,cls)=>{const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+ const button=make("button",config.button,"upload-submit");button.type="button";
+ const status=make("p","","master-status");status.setAttribute("role","status");
+ const area=make("div",undefined,"master-overview");container.append(button,status,area);
+ let running=false,loaded=false;
+ const valid=()=>current()&&container.isConnected;
+ button.addEventListener("click",async()=>{
+  if(!valid()||running)return;
+  if(loaded){area.replaceChildren();loaded=false;button.textContent=config.button;status.textContent="";return;}
+  running=true;button.disabled=true;status.textContent="Consultando el maestro preliminar…";
+  try{
+   const response=await fetcher(EXP_SOURCE.path,{cache:"no-store",credentials:"omit",redirect:"error"});
+   if(!valid())return;
+   if(!response.ok)throw Error("exp_http");
+   const size=Number(response.headers?.get("content-length")||0);if(size>2097152)throw Error("exp_size");
+   const buffer=await response.arrayBuffer();if(buffer.byteLength>2097152||!valid())throw Error("exp_size");
+   const sections=await verifyExp(new Uint8Array(buffer),crypto);if(!valid())return;
+   const info=make("div",undefined,"master-provenance");
+   info.append(make("p","Documento: Hechos y expansión cristiana · Versión 1.2.2"),make("p",ids.length+" de 19 secciones en este tema · 666 registros en el maestro"),make("p","Consulta preliminar autorizada. Dictamen B provisional; no implica aprobación semántica ni conservación experimental privada.","master-warning"));
+   area.append(info);
+   for(const section of sections.filter(s=>ids.includes(s.id))){
+    const fold=make("details",undefined,"master-topic");fold.open=true;fold.append(make("summary",section.title));
+    const article=make("article",undefined,"master-section");article.append(api.renderMarkdown(doc,section.markdown));
+    const original=make("details",undefined,"master-original");original.append(make("summary","Ver fragmento Markdown exacto"),make("pre",section.markdown));article.append(original);fold.append(article);area.append(fold);
+   }
+   loaded=true;button.textContent=config.hide;status.textContent="Fragmentos del maestro recuperados; identidad del archivo comprobada.";
+  }catch(e){if(valid()){area.replaceChildren();status.textContent="No fue posible recuperar y comprobar el maestro preliminar. Vuelve a consultar.";}}
+  finally{running=false;if(valid())button.disabled=false;}
+ });
+}
+
 function mount(client,openBook){
  const doc=root.document,$=id=>doc.getElementById(id),panel=$("visualLibrary");
  if(!panel)return {setUser(){}};
@@ -57,7 +113,11 @@ function mount(client,openBook){
   detail.append(el("h3",r.name),el("p",r.kind==="block"?"Recurso transversal":data.groups.find(g=>g.id===r.group).name+" · Libro "+r.position));
   if(preview(r)){
     detail.append(el("p","Consulta preliminar disponible · v1.2.2","visual-state"),el("p","19 secciones · 31 catálogos · 666 registros · 25 itinerarios · 111 menciones y escalas. Dictamen B provisional. Conserva las reservas documentales; no acredita conservación experimental privada ni aprobación definitiva."));
-    const link=el("a","Consultar Hechos y expansión cristiana","upload-submit");link.href="../recursos/hechos-expansion-cristiana/";link.style.display="inline-block";detail.append(link);
+    if(user){
+      const owner=user.id,e=epoch,holder=el("div");detail.append(holder);
+      const current=()=>epoch===e&&user?.id===owner&&selected===r&&detailRevision===revision;
+      root.SNPPrivateOverview.attachIntegrated(doc,holder,(area,current,topic)=>attachExp(doc,area,current,topic),current);
+    }
     const close=el("button","Cerrar ficha","signout-button");close.type="button";close.addEventListener("click",()=>{selected=null;showDetail()});detail.append(close);return;
   }
   detail.append(el("p",label(r),"visual-state"));
@@ -106,6 +166,6 @@ function mount(client,openBook){
  search.addEventListener("input",()=>{selected=null;render()});refresh.addEventListener("click",load);
  return {setUser(next){if(next?.id===user?.id)return;epoch++;user=next||null;busy=false;meta=null;selected=null;search.value="";group.value="PENTATEUCO";status.textContent="";cards.replaceChildren();detail.replaceChildren();detail.hidden=true;summary.textContent="";$("visualCount").textContent="";panel.hidden=!user;refresh.disabled=!user;if(user){render();load()}}};
 }
-const api={filterCatalog,reconcile,readMetadata,sources,mount,data};
+const api={filterCatalog,reconcile,readMetadata,sources,mount,data,EXP_SOURCE,EXP_TOPICS,splitExp,verifyExp,attachExp};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.mountSNPVisualLibrary=mount;
 })(typeof window!=="undefined"?window:globalThis);
