@@ -1,7 +1,7 @@
 const test=require("node:test"),assert=require("node:assert/strict"),{webcrypto}=require("node:crypto");
 const api=require("../gestion-documental/private-master-overview.js"),lib=require("../gestion-documental/visual-library.js");
 test("8 general epistles resources and 64 topics integrated with archive metadata pins",()=>{
- assert.equal(Object.keys(api.GENERAL_PINS).length,8);assert.equal(api.IDS.size,73);
+ assert.equal(Object.keys(api.GENERAL_PINS).length,8);assert.equal(api.IDS.size,74);
  assert.equal(Object.values(api.GENERAL_PINS).reduce((n,p)=>n+Object.keys(p.topics).length,0),64);
  const res=lib.sources.map(()=>({data:[]})),i=lib.sources.findIndex(s=>s.table==="snp_w33f9_owner_exports");
  res[i].data=Object.entries(lib.generalPins).map(([identity,p])=>({identity,owner_id:"owner",version_id:p.version,candidate_count:p.n,evaluations:p.n*10,active:false,approved:false,production_authorized:false,state:"conserved_experimental"}));
@@ -22,4 +22,4 @@ test("all general epistles provenance pins validate synthetic fragments and reje
  }
 });
 
-test("catalog and documentary scope",()=>{assert.equal(Object.values(api.GENERAL_PINS).reduce((n,p)=>n+p.bytes,0),783554);assert.equal(Object.values(api.GENERAL_PINS).reduce((n,p)=>n+p.sections,0),445);assert.equal(lib.filterCatalog("EPISTOLAS_GENERALES","").length,8);assert.ok(!api.IDS.has("EGEN"));assert.ok(!api.IDS.has("APOCALIPSIS"));});
+test("catalog and documentary scope",()=>{assert.equal(Object.values(api.GENERAL_PINS).reduce((n,p)=>n+p.bytes,0),783554);assert.equal(Object.values(api.GENERAL_PINS).reduce((n,p)=>n+p.sections,0),445);assert.equal(lib.filterCatalog("EPISTOLAS_GENERALES","").length,8);assert.ok(!api.IDS.has("EGEN"));assert.ok(api.IDS.has("APOCALIPSIS"));});
