@@ -403,6 +403,7 @@ body.authenticated #authGate{display:none}
         <div id="visualCards" class="visual-cards"></div>
         <article id="visualDetail" class="visual-detail" hidden></article>
         <p id="visualStatus" role="status"></p>
+        <details class="master-original" id="gospelAcceptance"><summary>Verificación de los Evangelios · W3.3F.5.6</summary><p>Comprueba con tu sesión los cuatro registros conservados y las 32 consultas privadas. No vuelve a procesar los maestros ni modifica los documentos. El informe solo contiene resultados técnicos, no textos ni credenciales.</p><div class="bible-actions"><button type="button" class="upload-submit" id="gospelAcceptanceRun" disabled>Verificar 32 consultas</button><button type="button" class="signout-button" id="gospelAcceptanceExport" disabled>Exportar informe de verificación</button></div><p id="gospelAcceptanceStatus" role="status">Inicia sesión.</p><ol id="gospelAcceptanceRows"></ol></details>
       </section>
 
       <section class="bible-panel" id="bibleLibrary" hidden aria-labelledby="bibleTitle">
@@ -544,18 +545,19 @@ body.authenticated #authGate{display:none}
       </details>
 
       
-      <section class="documents-panel" id="pilotGospels" aria-labelledby="gospelTitle">
-        <h2 id="gospelTitle">Evangelios · W3.3F.5.3.5 · Maestro transversal</h2>
-        <p>Evaluación experimental del maestro transversal de los Evangelios: 1.936 referencias, 19.360 evaluaciones en diez ediciones. Exporta el resultado privado sin activarlo.</p>
+      
+      <details class="workspace-fold" id="completedProcesses">
+        <summary><span>Procesos anteriores y resultados conservados</span><small>Consultar historial, incidencias y exportaciones</small></summary>
+        <div class="workspace-fold-body">
+          <p class="archive-note">Los paneles de etapas anteriores se mantienen para trazabilidad y consulta. No vuelvas a procesar maestros ya conservados. Las observaciones pendientes siguen vigentes; la conservación no implica aprobación semántica.</p>
+<section class="documents-panel" id="pilotGospels" aria-labelledby="gospelTitle">
+        <h2 id="gospelTitle">Evangelios · W3.3F.5.3.5 · Proceso completado</h2>
+        <p>Proceso concluido y conservado. No reprocesar. Consulta los maestros desde Libros y bloques bíblicos.</p>
         <label for="gospelMaster">Maestro</label><select id="gospelMaster" disabled><option value="EVANGELIOS">Evangelios (transversal, 1.936 referencias)</option></select>
         <button type="button" class="upload-submit" id="gospelRun" disabled>Procesar maestro</button>
         <button type="button" class="signout-button" id="gospelExport" disabled>Exportar resultado privado</button>
         <p id="gospelStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="gospelRows"></div>
       </section>
-      <details class="workspace-fold" id="completedProcesses">
-        <summary><span>Procesos anteriores y resultados conservados</span><small>Consultar historial, incidencias y exportaciones</small></summary>
-        <div class="workspace-fold-body">
-          <p class="archive-note">Los paneles de etapas anteriores se mantienen para trazabilidad y consulta. No vuelvas a procesar maestros ya conservados. Las observaciones pendientes siguen vigentes; la conservación no implica aprobación semántica.</p>
       <section class="documents-panel" id="markdownReview" aria-labelledby="reviewTitle">
         <h2 id="reviewTitle">Revisión y clasificación de resultados Markdown · W3.3E.1</h2>
         <p>Distingue advertencias de extracción y discrepancias de cobertura de las particularidades editoriales o estructurales. Una diferencia de estado entre ediciones no es por sí misma un error. El informe se genera en este navegador a partir del original y los índices privados A, C y D; no activa Render ni modifica archivos.</p>
@@ -771,7 +773,8 @@ body.authenticated #authGate{display:none}
  <script src="./pilot-poetic.js?v=2"></script>
  <script src="./pilot-major-prophets.js?v=4"></script>
  <script src="./pilot-minor-prophets.js?v=6"></script>
- <script src="./pilot-gospels.js?v=4"></script>
+ <script src="./pilot-gospels.js?v=5"></script>
+<script src="./gospel-acceptance.js?v=1"></script>
 <script src="./historical-exports.js?v=w3385-1"></script>
 <script src="./major-exports.js?v=w33f35-1"></script>
  <script src="./minor-exports.js?v=w33f44-1"></script>
@@ -788,7 +791,7 @@ body.authenticated #authGate{display:none}
   const MAX_FILE_BYTES = 50 * 1024 * 1024;
   const allowedExtensions = new Set(["pdf","json","md","markdown","docx","doc","html","htm","xml","usfx","txt","csv","tsv","epub","sqlite","db","xlsx","zip"]);
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  let visualLibrary=null,bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null,pentPanel=null,histPanel=null,histExportsPanel=null,poetPanel=null,majorPanel=null,majorExportsPanel=null,minorPanel=null,minorExportsPanel=null,gospelPanel=null;
+  let visualLibrary=null,bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null,pentPanel=null,histPanel=null,histExportsPanel=null,poetPanel=null,majorPanel=null,majorExportsPanel=null,minorPanel=null,minorExportsPanel=null,gospelPanel=null,gospelAcceptance=null;
 
   const byId = id => document.getElementById(id);
   const verifyCoordinatesButton=byId("verifyCoordinatesButton");
@@ -863,6 +866,7 @@ body.authenticated #authGate{display:none}
      majorPanel?.setUser(currentUser);
      minorPanel?.setUser(currentUser);
      gospelPanel?.setUser(currentUser);
+     gospelAcceptance?.setUser(currentUser);
      minorExportsPanel?.setUser(currentUser);
      majorExportsPanel?.setUser(currentUser);
     histExportsPanel?.setUser(currentUser);
@@ -1150,6 +1154,7 @@ body.authenticated #authGate{display:none}
   try{poetPanel=window.mountSNPPoetic(client)}catch(error){byId("poetStatus").textContent="No se pudo inicializar poéticos."}
   try{majorPanel=window.mountSNPMajorProphets(client)}catch(error){byId("majorStatus").textContent="No se pudo inicializar profetas mayores."}
   try{minorPanel=window.mountSNPMinorProphets(client)}catch(error){byId("minorStatus").textContent="No se pudo inicializar profetas menores."}
+  try{gospelAcceptance=window.mountSNPGospelAcceptance(client)}catch(error){byId("gospelAcceptanceStatus").textContent="No se pudo inicializar la verificación.";}
   try{gospelPanel=window.mountSNPGospels(client)}catch(error){byId("gospelStatus").textContent="No se pudo inicializar Evangelios."}
   try{minorExportsPanel=window.mountSNPMinorExports(client)}catch(error){byId("minorExportsStatus").textContent="No se pudo inicializar la consulta privada."}
   try{histPanel=window.mountSNPHistorical(client)}catch(error){byId("histStatus").textContent="No se pudo inicializar históricos."}
