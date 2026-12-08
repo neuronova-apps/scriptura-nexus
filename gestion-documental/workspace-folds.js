@@ -1,6 +1,6 @@
 "use strict";
 (function(root){
-  const ids=["documentTools","completedProcesses"];
+  const ids=["technicalWorkspace","workspaceIntroduction","bibleMaintenance","documentaryChecks","documentTools","completedProcesses","actsAcceptance","gospelAcceptance","bibleComparator","bibleSearchPanel"];
   function openForHash(hash,doc){
     if(typeof hash!=="string"||!hash.startsWith("#")||hash.length<2)return null;
     let id;try{id=decodeURIComponent(hash.slice(1))}catch{return null}
