@@ -1,8 +1,8 @@
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
 const {openForHash,closeAll}=require("../gestion-documental/workspace-folds.js");
 const html=fs.readFileSync(path.join(__dirname,"../gestion-documental/index.html"),"utf8");
-const archived=["markdownReview","pilotD4B","pilotD5R","pilotPentateuch","pilotHistorical","pilotPoetic","historicalExports","pilotLucasE3","pilotVersions"];
-test("closed default groups preserve nine previous panels and document tools",()=>{
+const archived=["pilotPauline","markdownReview","pilotD4B","pilotD5R","pilotPentateuch","pilotHistorical","pilotPoetic","historicalExports","pilotLucasE3","pilotVersions"];
+test("closed default groups preserve archived panels and document tools",()=>{
   for(const id of ["documentTools","completedProcesses"]){assert.match(html,new RegExp('<details class="workspace-fold" id="'+id+'">'));}
   const tools=html.slice(html.indexOf('id="documentTools"'),html.indexOf('id="completedProcesses"'));
   const archive=html.slice(html.indexOf('id="completedProcesses"'),html.indexOf('<aside class="privacy-panel">'));

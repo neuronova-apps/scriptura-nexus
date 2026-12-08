@@ -547,19 +547,19 @@ body.authenticated #authGate{display:none}
 
       
       
-      <section class="documents-panel" id="pilotPauline" aria-labelledby="paulineTitle">
-        <h2 id="paulineTitle">Cartas paulinas · W3.3F.7.3</h2>
-        <p>Procesamiento privado por maestro en diez ediciones. Los resultados no activan ni aprueban referencias. El transversal incluye su maestro derivado; las matrices complementarias conservan su procedencia y no se consideran procesadas.</p>
-        <label for="paulineMaster">Maestro</label><select id="paulineMaster" disabled><option value="ROMANOS">Romanos (2,485 referencias)</option><option value="1_CORINTIOS">1 Corintios (2,779 referencias)</option><option value="2_CORINTIOS">2 Corintios (1,498 referencias)</option><option value="GALATAS">Gálatas (1,195 referencias)</option><option value="EFESIOS">Efesios (1,234 referencias)</option><option value="FILIPENSES">Filipenses (1,090 referencias)</option><option value="COLOSENSES">Colosenses (1,158 referencias)</option><option value="1_TESALONICENSES">1 Tesalonicenses (1,080 referencias)</option><option value="2_TESALONICENSES">2 Tesalonicenses (822 referencias)</option><option value="1_TIMOTEO">1 Timoteo (1,188 referencias)</option><option value="2_TIMOTEO">2 Timoteo (1,041 referencias)</option><option value="TITO">Tito (811 referencias)</option><option value="FILEMON">Filemón (576 referencias)</option><option value="EPISTOLAS_PAULINAS">Cartas paulinas (transversal) (10 referencias)</option></select>
-        <button type="button" class="upload-submit" id="paulineRun" disabled>Procesar maestro</button>
-        <button type="button" class="signout-button" id="paulineExport" disabled>Exportar resultado privado</button>
-        <p id="paulineStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="paulineRows"></div>
-      </section>
 
       <details class="workspace-fold" id="completedProcesses">
         <summary><span>Procesos anteriores y resultados conservados</span><small>Consultar historial, incidencias y exportaciones</small></summary>
         <div class="workspace-fold-body">
           <p class="archive-note">Los paneles de etapas anteriores se mantienen para trazabilidad y consulta. No vuelvas a procesar maestros ya conservados. Las observaciones pendientes siguen vigentes; la conservación no implica aprobación semántica.</p>
+      <section class="documents-panel" id="pilotPauline" aria-labelledby="paulineTitle">
+        <h2 id="paulineTitle">Cartas paulinas · W3.3F.7.6 · Proceso completado</h2>
+        <p>14/14 resultados originales conservados en W3.3F.7.4: 16.967 candidatos, 169.670 evaluaciones y 308 productos íntegros. Consulta los ocho módulos desde Libros y bloques bíblicos. Descarga individual de los JSON originales con verificación SHA-256. No reprocesar ni activar. Las reservas y matrices complementarias pendientes se mantienen.</p>
+        <label for="paulineMaster">Maestro</label><select id="paulineMaster" disabled><option value="ROMANOS">Romanos (2,485 referencias)</option><option value="1_CORINTIOS">1 Corintios (2,779 referencias)</option><option value="2_CORINTIOS">2 Corintios (1,498 referencias)</option><option value="GALATAS">Gálatas (1,195 referencias)</option><option value="EFESIOS">Efesios (1,234 referencias)</option><option value="FILIPENSES">Filipenses (1,090 referencias)</option><option value="COLOSENSES">Colosenses (1,158 referencias)</option><option value="1_TESALONICENSES">1 Tesalonicenses (1,080 referencias)</option><option value="2_TESALONICENSES">2 Tesalonicenses (822 referencias)</option><option value="1_TIMOTEO">1 Timoteo (1,188 referencias)</option><option value="2_TIMOTEO">2 Timoteo (1,041 referencias)</option><option value="TITO">Tito (811 referencias)</option><option value="FILEMON">Filemón (576 referencias)</option><option value="EPISTOLAS_PAULINAS">Cartas paulinas (transversal) (10 referencias)</option></select>
+        <button type="button" class="upload-submit" id="paulineRun" disabled>Maestro conservado · no reprocesar</button>
+        <button type="button" class="signout-button" id="paulineExport" disabled>Descargar JSON original</button>
+        <p id="paulineStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="paulineRows"></div>
+      </section>
       <section class="documents-panel" id="pilotActs" aria-labelledby="actsTitle">
         <h2 id="actsTitle">Hechos · W3.3F.6.3.2 · Proceso completado</h2>
         <p>Evaluación experimental de Hechos: 4.478 referencias, 44.780 evaluaciones en diez ediciones. El maestro transversal de expansión cristiana permanece bloqueado por revisión documental. Resultado conservado. No reprocesar ni activar.</p>
@@ -793,7 +793,7 @@ body.authenticated #authGate{display:none}
  <script src="./pilot-minor-prophets.js?v=6"></script>
  <script src="./pilot-gospels.js?v=5"></script>
 <script src="./pilot-acts.js?v=2"></script>
-<script src="./pilot-pauline.js?v=w33f73-1"></script>
+<script src="./pilot-pauline.js?v=w33f76-1"></script>
 <script src="./gospel-acceptance.js?v=1"></script>
 <script src="./acts-acceptance.js?v=w33f66-1"></script>
 <script src="./historical-exports.js?v=w3385-1"></script>
