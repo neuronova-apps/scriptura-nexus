@@ -24,7 +24,7 @@ function render(v,book,ch,first,last,occ){
 async function read(){const v=await load($("edition").value);$("output").replaceChildren(render(v,$("book").value,$("chapter").value,$("first").value.trim(),$("last").value.trim(),$("occ").value));status("Consulta local · "+v.code+" · "+(v.origin==="local"?"índice reconstruido":"índice importado"))}
 async function access(mode){await vault.unlock($("pass").value,mode);$("pass").value="";await refresh();if(rows.length)await selectEdition();status("Biblioteca local desbloqueada")}
 $("open").onclick=()=>run(()=>access("unlock"));$("create").onclick=()=>run(()=>access("create"));
-$("lock").onclick=()=>run(async()=>{vault.lock();loaded=null;rows=[];clearOutput();$("source").value="";$("index").value="";$("pass").value="";status("Biblioteca bloqueada")});
+$("lock").onclick=()=>run(async()=>{vault.lock();loaded=null;rows=[];clearOutput();$("source").value="";$("index").value="";$("batchFiles").value="";$("batchResult").replaceChildren();$("pass").value="";status("Biblioteca bloqueada")});
 $("import").onclick=()=>run(async()=>{
   const code=$("importCode").value,f=$("source").files[0],idx=$("index").files[0];if(!f)throw Error("Selecciona el original JSON");
   if(f.size>16*1024*1024||idx?.size>32*1024*1024)throw Error("Archivo fuera del límite admitido");
@@ -33,8 +33,38 @@ $("import").onclick=()=>run(async()=>{
   const v=await M.validate(raw,idx?await M.readBundle(new Uint8Array(await idx.arrayBuffer())):null,origin);
   if(!confirm("Confirma que "+f.name+" corresponde a "+code+" y tienes autorización para su uso local. "+(rows.some(r=>r.id===code)?"Se sustituirá la copia local de esta edición.":"")))return;
   for(const r of rows){if(r.id===code)continue;const other=await load(r.id);if(other.hash===v.hash)throw Error("Este original ya está registrado como "+r.id)}
-  const packed=M.pack(raw,v.bundle,origin,code);await vault.put(code,packed);const check=await vault.get(code,packed.length);if(!check||await M.sha(check)!==await M.sha(packed))throw Error("No se pudo confirmar la copia cifrada");
+  if(!window.SNBDAHistoricalCheck(code,v)||window.SNBDAIdentify(v.hash,raw.length)!==code)throw Error("El original no coincide con el inventario histórico W3.2H; usa el archivo original exacto.");if(idx&&window.SNBDAIdentify(await M.sha(new Uint8Array(await idx.arrayBuffer())),idx.size,"index")!==code)throw Error("El índice seleccionado no coincide con el producto histórico W3.2H.");const packed=M.pack(raw,v.bundle,origin,code);await vault.put(code,packed);const check=await vault.get(code,packed.length);if(!check||await M.sha(check)!==await M.sha(packed))throw Error("No se pudo confirmar la copia cifrada");
   loaded=null;await refresh();$("edition").value=code;await selectEdition();$("source").value="";$("index").value="";$("rebuild").checked=false;clearOutput();status(code+" importada y verificada estructuralmente · SHA-256: "+v.hash);
+});
+async function saveHistorical(code,raw,indexBytes,allowRebuild){
+ const H=window.SNBDAHistorical[code];
+ if(window.SNBDAIdentify(await M.sha(raw),raw.length)!==code)throw Error("Original no coincide con W3.2H");
+ if(indexBytes&&window.SNBDAIdentify(await M.sha(indexBytes),indexBytes.length,"index")!==code)throw Error("Índice no coincide con W3.2H");
+ if(!indexBytes&&!allowRebuild)throw Error("Índice histórico no seleccionado");
+ const origin=indexBytes?"importado":"local";
+ const v=await M.validate(raw,indexBytes?await M.readBundle(indexBytes):null,origin);
+ if(!window.SNBDAHistoricalCheck(code,v))throw Error("Recuentos históricos inconsistentes");
+ const packed=M.pack(raw,v.bundle,origin,code);await vault.put(code,packed);
+ const check=await vault.get(code,packed.length);if(!check||await M.sha(check)!==await M.sha(packed))throw Error("No se pudo confirmar copia cifrada");
+ loaded=null;return origin;
+}
+$("batch").onclick=()=>run(async()=>{
+ const files=[...$("batchFiles").files],out=$("batchResult");out.replaceChildren();
+ if(!files.length)throw Error("Selecciona los originales y los índices");
+ if(!confirm("Confirma que tienes autorización de uso local para los archivos. Las ediciones coincidentes podrán sustituir sus copias locales."))return;
+ const sources=new Map(),indices=new Map();let ok=0,failed=0;
+ for(const f of files){
+   if(f.size>16*1024*1024){out.append(node("p",f.name+" · fuera de límite"));continue}
+   const bytes=new Uint8Array(await f.arrayBuffer()),hash=await M.sha(bytes);
+   const code=window.SNBDAIdentify(hash,bytes.length),idx=window.SNBDAIdentify(hash,bytes.length,"index");
+   if(code)sources.set(code,f);else if(idx)indices.set(idx,f);else out.append(node("p",f.name+" · no coincide con el inventario histórico; no importado"));
+ }
+ for(const code of M.codes){
+   const f=sources.get(code);if(!f)continue;status("Verificando "+code+"…");
+   try{const idx=indices.get(code),origin=await saveHistorical(code,new Uint8Array(await f.arrayBuffer()),idx?new Uint8Array(await idx.arrayBuffer()):null,$("batchRebuild").checked);ok++;out.append(node("p",code+" · original histórico exacto · "+(origin==="local"?"índice reconstruido":"índice histórico exacto"))}
+   catch(e){failed++;out.append(node("p",code+" · no importada: "+e.message))}
+ }
+ await refresh();if(rows.length){await selectEdition();await read()}$("batchFiles").value="";$("batchRebuild").checked=false;status(ok+" ediciones incorporadas; "+failed+" errores. "+rows.length+"/10 almacenadas. Ejecuta la auditoría.");
 });
 $("edition").onchange=()=>run(async()=>{await selectEdition();await read()});
 $("book").onchange=()=>run(async()=>{chapters(await load($("edition").value));$("first").value=$("last").value="";await read()});
@@ -43,7 +73,7 @@ $("read").onclick=()=>run(read);
 for(const [id,delta] of [["prev",-1],["next",1]])$(id).onclick=()=>run(async()=>{const e=$("chapter"),n=e.selectedIndex+delta;if(n<0||n>=e.options.length)return;e.selectedIndex=n;occurrences(await load($("edition").value));$("first").value=$("last").value="";await read()});
 $("search").onclick=()=>run(async()=>{const v=await load($("edition").value),r=C.search(v.data,$("term").value,$("onlyBook").checked?$("book").value:"",60);$("output").replaceChildren(node("h3",v.code+" · "+r.total+" coincidencias (máximo 60)"));for(const hit of r.found){const p=node("p",hit.text),b=node("button",title(hit.book)+" "+hit.chapter+":"+hit.labels.join(", "));b.type="button";b.onclick=()=>run(async()=>{$("book").value=hit.book;chapters(await load(v.code),hit.chapter);$("occ").value=hit.selector.split("@")[1]||"";$("first").value=$("last").value="";await read()});$("output").append(b,p)}status("Búsqueda local completada")});
 $("compareBtn").onclick=()=>run(async()=>{const ids=[...$("compare").querySelectorAll("input:checked")].map(x=>x.value);if(!ids.length)throw Error("Selecciona ediciones");const book=$("book").value,ch=$("chapter").value,f=$("first").value.trim(),l=$("last").value.trim();$("output").replaceChildren(node("p","Comparación por coordenadas nativas, no equivalencias editoriales. Se muestran todas las apariciones."));for(const id of ids){$("output").append(render(await load(id),book,ch,f,l,""))}status("Comparación local completada")});
-$("audit").onclick=()=>run(async()=>{let items=0,chap=0,physical=0;const out=$("auditOutput");out.replaceChildren();for(const code of M.codes){if(!rows.some(r=>r.id===code)){out.append(node("p",code+" · pendiente de importar"));continue}const v=await load(code),s=v.data.stats;items+=s.item_count;chap+=s.distinct_chapter_count;physical+=s.chapter_count;out.append(node("p",code+" · "+s.book_count+" libros/códigos · "+s.distinct_chapter_count+" capítulos lógicos · "+s.item_count+" segmentos · "+(v.origin==="local"?"índice reconstruido":"índice importado")+" · SHA-256 "+v.hash))}out.prepend(node("h3",rows.length+"/10 · "+items+" segmentos · "+chap+" capítulos lógicos · "+physical+" apariciones físicas"));out.append(node("p",rows.length===10&&items===343093&&chap===12212&&physical===12222?"Totales estructurales coinciden con W3.2H. No certifica identidad editorial ni huellas históricas.":"Colección incompleta o totales distintos de W3.2H (343093 / 12212 / 12222)."));status("Auditoría estructural local completada")});
+$("audit").onclick=()=>run(async()=>{let items=0,chap=0,physical=0,exact=0;const out=$("auditOutput");out.replaceChildren();for(const code of M.codes){if(!rows.some(r=>r.id===code)){out.append(node("p",code+" · pendiente de importar"));continue}const v=await load(code),s=v.data.stats;const verified=window.SNBDAHistoricalCheck(code,v);if(verified)exact++;items+=s.item_count;chap+=s.distinct_chapter_count;physical+=s.chapter_count;out.append(node("p",code+" · "+(verified?"original histórico conforme":"original histórico no conforme")+" · "+s.book_count+" libros/códigos · "+s.distinct_chapter_count+" capítulos lógicos · "+s.item_count+" segmentos · "+(v.origin==="local"?"índice reconstruido":"índice importado")+" · SHA-256 "+v.hash))}out.prepend(node("h3",rows.length+"/10 · "+items+" segmentos · "+chap+" capítulos lógicos · "+physical+" apariciones físicas"));out.append(node("p",exact===10&&rows.length===10&&items===343093&&chap===12212&&physical===12222?"Los diez originales coinciden con las huellas y recuentos históricos W3.2H. No certifica identidad editorial ni permisos de publicación.":"Colección incompleta o huellas/recuentos distintos de W3.2H (343093 / 12212 / 12222)."));status("Auditoría estructural local completada")});
 $("purge").onclick=()=>run(async()=>{if(!confirm("¿Eliminar todas las copias locales cifradas? Los archivos originales y la gestión anterior no cambiarán."))return;await vault.purge();loaded=null;rows=[];clearOutput();status("Biblioteca local eliminada")});
 options($("importCode"),M.codes.map(c=>[c,c]),"NBLA");sync();vault.inspect().then(v=>status(v.configured?"Desbloquea tu biblioteca local.":"Crea una frase local para comenzar.")).catch(e=>status(e.message));
 })();
