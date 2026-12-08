@@ -14,3 +14,6 @@ Verificación local de diez originales, seis recuentos por edición, lectura de 
 
 ## Corrección de arranque SN-BDA-01.2
 Se corrigió un paréntesis faltante en app.js que impedía inicializar toda la interfaz. Se incorporaron comprobaciones de sintaxis de todos los scripts, arranque con DOM simulado y prueba Chromium con IndexedDB real (crear, bloquear, recargar, desbloquear y verificar colección vacía). No se alteran los originales ni el formato del almacén. La sección de importación aparece después de crear/desbloquear la biblioteca; los textos reales aún requieren importación privada.
+
+## Navegación y limpieza visual
+La ruta principal conserva el lector bíblico; la ruta libros/ conserva los documentos de contexto en su almacén separado. Ambos accesos son visibles en la cabecera. Se prioriza el lector tras desbloquear y se pliega la gestión técnica cuando hay diez ediciones, sin eliminar controles, auditorías ni archivos. En libros/ se pliega la gestión técnica al completar las fuentes esperadas. No cambia IndexedDB, las frases locales ni los formatos almacenados.

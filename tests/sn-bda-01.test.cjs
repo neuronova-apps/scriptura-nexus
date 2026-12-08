@@ -38,3 +38,5 @@ test("arranque de interfaz y botones con almacén local simulado",async()=>{
  await el("lock").onclick();assert.equal(el("private").hidden,true);assert.equal(el("open").disabled,false);
  el("pass").value="frase de prueba local";await el("open").onclick();assert.equal(el("private").hidden,false);
 });
+
+test("lector prioritario y procedimientos técnicos plegables",()=>{const s=fs.readFileSync("biblioteca-documental/index.html","utf8");assert.ok(s.indexOf('id="reader"')<s.indexOf('id="private"'));assert.match(s,/id="bibleTechnical"/);assert.match(s,/href="libros\/"/);assert.match(fs.readFileSync("biblioteca-documental/app.js","utf8"),/bibleTechnical.*open=rows.length<10/)});

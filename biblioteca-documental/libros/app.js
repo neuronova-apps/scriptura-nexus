@@ -5,9 +5,9 @@ let ready=false,busy=false,configured=false,stored=new Map(),current=null;
 const text=(id,value)=>{$(id).textContent=value},status=m=>text("docStatus",m);
 const el=(tag,t)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e};
 const opt=(v,t)=>new Option(t,v);
-function sync(){const u=vault.isUnlocked();$("docPrivate").hidden=!u;$("docGlobal").hidden=!u;$("docReader").hidden=!u||!current;$("docPass").disabled=!ready||busy||u;$("docCreate").disabled=!ready||busy||u||configured;$("docOpen").disabled=!ready||busy||u||!configured;$("docLock").disabled=!ready||busy||!u;$("docBoot").hidden=ready;for(const id of ["docImport","docAudit","docGlobalSearch","docSearch","docFull","docFiles","docFolder","docSection"])$(id).disabled=busy||!u;for(const b of $("docCatalog").querySelectorAll("button"))b.disabled=busy||!u||b.dataset.available!=="yes"}
+function sync(){const u=vault.isUnlocked();$("docPrivate").hidden=!u;$("docGlobal").hidden=!u;$("docReader").hidden=!u||!current;$("docPass").disabled=!ready||busy||u;$("docCreate").disabled=!ready||busy||u||configured;$("docOpen").disabled=!ready||busy||u||!configured;$("docLock").disabled=!ready||busy||!u;$("docBoot").hidden=ready;$("docPassLabel").hidden=u;$("docCreate").hidden=u||configured;$("docOpen").hidden=u||!configured;$("docLock").hidden=!u;for(const id of ["docImport","docAudit","docGlobalSearch","docSearch","docFull","docFiles","docFolder","docSection"])$(id).disabled=busy||!u;for(const b of $("docCatalog").querySelectorAll("button"))b.disabled=busy||!u||b.dataset.available!=="yes"}
 async function run(fn){if(!ready||busy)return;busy=true;sync();try{await fn()}catch(e){status("No completado: "+e.message)}finally{busy=false;sync()}}
-async function refresh(){const info=await vault.inspect();stored=new Map(info.entries.map(x=>[x.id,x.bytes]));renderCatalog()}
+async function refresh(){const info=await vault.inspect();stored=new Map(info.entries.map(x=>[x.id,x.bytes]));$("docTechnical").open=M.cat.records.filter(r=>r.source).some(r=>!stored.has(r.identity));renderCatalog()}
 function renderCatalog(){
  const g=$("docGroup").value,q=M.fold($("docFilter").value),av=$("docAvailable").value,list=$("docCatalog");list.replaceChildren();
  const u=vault.isUnlocked(),all=M.cat.records;
