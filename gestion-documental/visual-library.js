@@ -62,8 +62,32 @@ async function verifyExp(bytes,crypto=root.crypto){
  if(sha!==EXP_SOURCE.blob)throw Error("exp_blob");
  return splitExp(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
 }
-function attachExp(doc,container,current,topic,fetcher=root.fetch,crypto=root.crypto){
- const api=root.SNPPrivateOverview,config=api.topics[topic],ids=EXP_TOPICS[topic];
+const PRIVATE_EXP=Object.freeze({sha:"c29e0542b4f51f3966474198a032c4145ff81bfc419edcf4702287ae9a66b8ae",bytes:114367,groups:Object.freeze({overview:[0,1,2],people:[6,7,10],chronology:[4,5],literature:[3,8,13],context:[9,11],languages:[14,15],sources:[16,18],coverage:[12,17,19]})});
+async function verifyPrivateExp(q,topic,crypto=root.crypto){
+ const ids=PRIVATE_EXP.groups[topic];
+ if(!ids||q?.schema!=="snp-exp-preliminary-v1"||q.identity!=="HECHOS_EXPANSION_CRISTIANA"||q.topic!==topic||q.source_sha256!==PRIVATE_EXP.sha||q.source_bytes!==PRIVATE_EXP.bytes||q.source_version!=="1.2.2"||q.review_verdict!=="B_provisional"||q.scope!=="private_documentary_read_only"||q.sections_total!==20||q.semantic_approval!==false||q.experimental_preparation_eligible!==false||q.active!==false||q.production_authorized!==false||q.production_writes!==0||!Array.isArray(q.sections)||q.sections.length!==ids.length)throw Error("exp_private_metadata");
+ const enc=new TextEncoder();
+ for(let i=0;i<ids.length;i++){
+  const s=q.sections[i];
+  if(s.number!==ids[i]||typeof s.title!=="string"||typeof s.markdown!=="string"||!Number.isSafeInteger(s.byte_start)||!Number.isSafeInteger(s.byte_end)||s.byte_start<0||s.byte_end>PRIVATE_EXP.bytes||s.byte_end-s.byte_start!==enc.encode(s.markdown).length||!/^[a-f0-9]{64}$/.test(s.sha256||""))throw Error("exp_private_section");
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(s.markdown))),n=>n.toString(16).padStart(2,"0")).join("");
+  if(hash!==s.sha256)throw Error("exp_private_hash");
+ }
+ return q.sections.map(s=>({id:s.number,title:s.title,markdown:s.markdown}));
+}
+async function requestPrivateExp(client,owner,current,topic,fetcher=root.fetch,crypto=root.crypto){
+ const {data,error}=await client.auth.getSession();
+ if(error||data?.session?.user?.id!==owner||!data.session.access_token||!current())throw Error("session_changed");
+ const response=await fetcher("https://scriptura-nexus-worker.onrender.com/master-exp-"+topic,{method:"POST",headers:{Authorization:"Bearer "+data.session.access_token},credentials:"omit",cache:"no-store",redirect:"error"});
+ if(!current()||!response.ok)throw Error("exp_private_http");
+ if(Number(response.headers?.get("content-length")||0)>2097152)throw Error("exp_size");
+ const raw=await response.text();if(new TextEncoder().encode(raw).length>2097152||!current())throw Error("exp_size");
+ const sections=await verifyPrivateExp(JSON.parse(raw),topic,crypto);
+ if(!current())throw Error("session_changed");
+ return sections;
+}
+function attachExp(doc,container,current,topic,fetcher=root.fetch,crypto=root.crypto,client=null,owner=null){
+ const api=root.SNPPrivateOverview,config=api.topics[topic],ids=client?PRIVATE_EXP.groups[topic]:EXP_TOPICS[topic];
  if(!config||!ids)throw Error("exp_topic");
  const make=(tag,text,cls)=>{const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
  const button=make("button",config.button,"upload-submit");button.type="button";
@@ -76,14 +100,19 @@ function attachExp(doc,container,current,topic,fetcher=root.fetch,crypto=root.cr
   if(loaded){area.replaceChildren();loaded=false;button.textContent=config.button;status.textContent="";return;}
   running=true;button.disabled=true;status.textContent="Consultando el maestro preliminar…";
   try{
-   const response=await fetcher(EXP_SOURCE.path,{cache:"no-store",credentials:"omit",redirect:"error"});
+   let sections;
+   if(client){sections=await requestPrivateExp(client,owner,valid,topic,fetcher,crypto);}
+   else{
+    const response=await fetcher(EXP_SOURCE.path,{cache:"no-store",credentials:"omit",redirect:"error"});
+    if(!valid())return;
+    if(!response.ok)throw Error("exp_http");
+    const size=Number(response.headers?.get("content-length")||0);if(size>2097152)throw Error("exp_size");
+    const buffer=await response.arrayBuffer();if(buffer.byteLength>2097152||!valid())throw Error("exp_size");
+    sections=await verifyExp(new Uint8Array(buffer),crypto);
+   }
    if(!valid())return;
-   if(!response.ok)throw Error("exp_http");
-   const size=Number(response.headers?.get("content-length")||0);if(size>2097152)throw Error("exp_size");
-   const buffer=await response.arrayBuffer();if(buffer.byteLength>2097152||!valid())throw Error("exp_size");
-   const sections=await verifyExp(new Uint8Array(buffer),crypto);if(!valid())return;
    const info=make("div",undefined,"master-provenance");
-   info.append(make("p","Documento: Hechos y expansión cristiana · Versión 1.2.2"),make("p",ids.length+" de 19 secciones en este tema · 666 registros en el maestro"),make("p","Consulta preliminar autorizada. Dictamen B provisional; no implica aprobación semántica ni conservación experimental privada.","master-warning"));
+   info.append(make("p","Documento: Hechos y expansión cristiana · Versión 1.2.2"),make("p",ids.filter(n=>n!==0).length+" de 19 secciones en este tema · 666 registros en el maestro"),make("p","Consulta documental preliminar autorizada. Maestro original conservado en el servicio documental; dictamen B provisional. No implica aprobación semántica ni conservación experimental privada.","master-warning"));
    area.append(info);
    for(const section of sections.filter(s=>ids.includes(s.id))){
     const fold=make("details",undefined,"master-topic");fold.open=true;fold.append(make("summary",section.title));
@@ -112,11 +141,11 @@ function mount(client,openBook){
   const r=selected,m=meta?.byId.get(r.identity);
   detail.append(el("h3",r.name),el("p",r.kind==="block"?"Recurso transversal":data.groups.find(g=>g.id===r.group).name+" · Libro "+r.position));
   if(preview(r)){
-    detail.append(el("p","Consulta preliminar disponible · v1.2.2","visual-state"),el("p","19 secciones · 31 catálogos · 666 registros · 25 itinerarios · 111 menciones y escalas. Dictamen B provisional. Conserva las reservas documentales; no acredita conservación experimental privada ni aprobación definitiva."));
+    detail.append(el("p","Consulta documental disponible · v1.2.2 preliminar","visual-state"),el("p","19 secciones · 31 catálogos · 666 registros · 25 itinerarios · 111 menciones y escalas. Dictamen B provisional. Conserva las reservas documentales; no acredita conservación experimental privada ni aprobación definitiva."));
     if(user){
       const owner=user.id,e=epoch,holder=el("div");detail.append(holder);
       const current=()=>epoch===e&&user?.id===owner&&selected===r&&detailRevision===revision;
-      root.SNPPrivateOverview.attachIntegrated(doc,holder,(area,current,topic)=>attachExp(doc,area,current,topic),current);
+      root.SNPPrivateOverview.attachIntegrated(doc,holder,(area,current,topic)=>attachExp(doc,area,current,topic,root.fetch,root.crypto,client,owner),current);
     }
     const close=el("button","Cerrar ficha","signout-button");close.type="button";close.addEventListener("click",()=>{selected=null;showDetail()});detail.append(close);return;
   }
@@ -147,9 +176,9 @@ function mount(client,openBook){
   cards.replaceChildren();const list=filterCatalog(group.value,search.value);
   const enabled=data.records.filter(r=>available(r)&&!preview(r)).length;
   const preliminaryCount=data.records.filter(preview).length;
-  summary.textContent="66 libros · 10 recursos transversales · "+enabled+" maestros con consulta documental disponible · "+preliminaryCount+" consulta preliminar web · "+(data.records.length-enabled-preliminaryCount)+" pendientes"+(meta?" · "+meta.byId.size+" registros experimentales conservados en tu sesión":"");
+  summary.textContent="66 libros · 10 recursos transversales · "+enabled+" maestros con consulta documental disponible · "+preliminaryCount+" maestro con consulta documental preliminar · "+(data.records.length-enabled-preliminaryCount)+" pendientes"+(meta?" · "+meta.byId.size+" registros experimentales conservados en tu sesión":"");
   $("visualCount").textContent=list.length+" recursos"+(search.value.trim()?" · búsqueda en todo el catálogo":"");
-  for(const r of list){const button=el("button",undefined,"visual-card");button.type="button";button.append(el("span",r.kind==="book"?"Libro "+r.position:"Bloque transversal","visual-kind"),el("strong",r.name),el("span",preview(r)?"Consulta preliminar disponible":available(r)?"Consulta documental disponible":"Maestro pendiente","visual-state"));button.addEventListener("click",()=>{selected=r;showDetail();detail.scrollIntoView({block:"nearest"})});cards.append(button)}
+  for(const r of list){const button=el("button",undefined,"visual-card");button.type="button";button.append(el("span",r.kind==="book"?"Libro "+r.position:"Bloque transversal","visual-kind"),el("strong",r.name),el("span",preview(r)?"Consulta documental disponible (preliminar)":available(r)?"Consulta documental disponible":"Maestro pendiente","visual-state"));button.addEventListener("click",()=>{selected=r;showDetail();detail.scrollIntoView({block:"nearest"})});cards.append(button)}
   if(!list.length)cards.append(el("p","No se encontraron recursos."));
   if(selected&&!list.includes(selected))selected=null;showDetail();
  }
@@ -166,6 +195,6 @@ function mount(client,openBook){
  search.addEventListener("input",()=>{selected=null;render()});refresh.addEventListener("click",load);
  return {setUser(next){if(next?.id===user?.id)return;epoch++;user=next||null;busy=false;meta=null;selected=null;search.value="";group.value="PENTATEUCO";status.textContent="";cards.replaceChildren();detail.replaceChildren();detail.hidden=true;summary.textContent="";$("visualCount").textContent="";panel.hidden=!user;refresh.disabled=!user;if(user){render();load()}}};
 }
-const api={filterCatalog,reconcile,readMetadata,sources,mount,data,EXP_SOURCE,EXP_TOPICS,splitExp,verifyExp,attachExp};
+const api={filterCatalog,reconcile,readMetadata,sources,mount,data,EXP_SOURCE,EXP_TOPICS,splitExp,verifyExp,attachExp,PRIVATE_EXP,verifyPrivateExp,requestPrivateExp};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.mountSNPVisualLibrary=mount;
 })(typeof window!=="undefined"?window:globalThis);
