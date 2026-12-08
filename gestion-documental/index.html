@@ -549,6 +549,15 @@ body.authenticated #authGate{display:none}
       
 
 
+      <section class="documents-panel" id="pilotGeneral" aria-labelledby="generalTitle">
+        <h2 id="generalTitle">Cartas generales · W3.3F.9.2</h2>
+        <p>Procesamiento privado de ocho maestros en diez ediciones. Las reservas documentales se conservan. No activa ni aprueba referencias. Exporta cada resultado antes de seleccionar el siguiente maestro.</p>
+        <label for="generalMaster">Maestro</label><select id="generalMaster" disabled><option value="SANTIAGO">Santiago (1,294 referencias candidatas)</option><option value="1_PEDRO">1 Pedro (1,256 referencias candidatas)</option><option value="2_PEDRO">2 Pedro (1,106 referencias candidatas)</option><option value="1_JUAN">1 Juan (1,100 referencias candidatas)</option><option value="2_JUAN">2 Juan (447 referencias candidatas)</option><option value="3_JUAN">3 Juan (549 referencias candidatas)</option><option value="JUDAS">Judas (404 referencias candidatas)</option><option value="EPISTOLAS_GENERALES">Epístolas generales (transversal) (1,470 referencias candidatas)</option></select>
+        <button type="button" class="upload-submit" id="generalRun" disabled>Procesar maestro</button>
+        <button type="button" class="signout-button" id="generalExport" disabled>Exportar resultado privado</button>
+        <p id="generalStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="generalRows"></div>
+      </section>
+
       <details class="workspace-fold" id="completedProcesses">
         <summary><span>Procesos anteriores y resultados conservados</span><small>Consultar historial, incidencias y exportaciones</small></summary>
         <div class="workspace-fold-body">
@@ -804,6 +813,7 @@ body.authenticated #authGate{display:none}
 <script src="./pilot-acts.js?v=2"></script>
 <script src="./pilot-pauline.js?v=w33f76-1"></script>
 <script src="./pilot-hebrews.js?v=w33f85-1"></script>
+<script src="./pilot-general.js?v=w33f92-1"></script>
 <script src="./gospel-acceptance.js?v=1"></script>
 <script src="./acts-acceptance.js?v=w33f66-1"></script>
 <script src="./historical-exports.js?v=w3385-1"></script>
@@ -822,7 +832,7 @@ body.authenticated #authGate{display:none}
   const MAX_FILE_BYTES = 50 * 1024 * 1024;
   const allowedExtensions = new Set(["pdf","json","md","markdown","docx","doc","html","htm","xml","usfx","txt","csv","tsv","epub","sqlite","db","xlsx","zip"]);
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  let visualLibrary=null,bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null,pentPanel=null,histPanel=null,histExportsPanel=null,poetPanel=null,majorPanel=null,majorExportsPanel=null,minorPanel=null,minorExportsPanel=null,gospelPanel=null,gospelAcceptance=null,actsPanel=null,actsAcceptance=null,paulinePanel=null,hebrewsPanel=null;
+  let visualLibrary=null,bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null,pentPanel=null,histPanel=null,histExportsPanel=null,poetPanel=null,majorPanel=null,majorExportsPanel=null,minorPanel=null,minorExportsPanel=null,gospelPanel=null,gospelAcceptance=null,actsPanel=null,actsAcceptance=null,paulinePanel=null,hebrewsPanel=null,generalPanel=null;
 
   const byId = id => document.getElementById(id);
   const verifyCoordinatesButton=byId("verifyCoordinatesButton");
@@ -900,6 +910,7 @@ body.authenticated #authGate{display:none}
      actsPanel?.setUser(currentUser);
      paulinePanel?.setUser(currentUser);
      hebrewsPanel?.setUser(currentUser);
+     generalPanel?.setUser(currentUser);
      gospelAcceptance?.setUser(currentUser);
      actsAcceptance?.setUser(currentUser);
      minorExportsPanel?.setUser(currentUser);
@@ -1191,6 +1202,7 @@ body.authenticated #authGate{display:none}
   try{minorPanel=window.mountSNPMinorProphets(client)}catch(error){byId("minorStatus").textContent="No se pudo inicializar profetas menores."}
   try{gospelAcceptance=window.mountSNPGospelAcceptance(client)}catch(error){byId("gospelAcceptanceStatus").textContent="No se pudo inicializar la verificación.";}
   try{actsAcceptance=window.mountSNPActsAcceptance(client)}catch(error){byId("actsAcceptanceStatus").textContent="No se pudo inicializar la verificación de Hechos.";}
+  try{generalPanel=window.mountSNPGeneral(client)}catch(error){byId("generalStatus").textContent="No se pudo inicializar cartas generales.";}
   try{hebrewsPanel=window.mountSNPHebrews(client)}catch(error){byId("hebrewsStatus").textContent="No se pudo inicializar Hebreos.";}
   try{paulinePanel=window.mountSNPPauline(client)}catch(error){byId("paulineStatus").textContent="No se pudo inicializar cartas paulinas.";}
   try{actsPanel=window.mountSNPActs(client)}catch(error){byId("actsStatus").textContent="No se pudo inicializar Hechos.";}
