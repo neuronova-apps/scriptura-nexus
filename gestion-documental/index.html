@@ -551,19 +551,20 @@ body.authenticated #authGate{display:none}
 
 
 
-      <section class="documents-panel" id="pilotRevelation" aria-labelledby="revelationTitle">
-        <h2 id="revelationTitle">Apocalipsis · W3.3F.10</h2>
-        <p>Maestro RD-73.1 verificado. Procesamiento privado de 2.422 referencias candidatas en diez ediciones; 24.220 evaluaciones previstas. Se mantienen las reservas de versificación y de testigos textuales. No activa ni aprueba referencias. Exporta el JSON original al finalizar.</p>
-        <label for="revelationMaster">Maestro</label><select id="revelationMaster" disabled><option value="APOCALIPSIS">Apocalipsis (2.422 referencias candidatas)</option></select>
-        <button type="button" class="upload-submit" id="revelationRun" disabled>Procesar maestro</button>
-        <button type="button" class="signout-button" id="revelationExport" disabled>Exportar resultado privado</button>
-        <p id="revelationStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="revelationRows"></div>
-      </section>
+
 
       <details class="workspace-fold" id="completedProcesses">
         <summary><span>Procesos anteriores y resultados conservados</span><small>Consultar historial, incidencias y exportaciones</small></summary>
         <div class="workspace-fold-body">
           <p class="archive-note">Los paneles de etapas anteriores se mantienen para trazabilidad y consulta. No vuelvas a procesar maestros ya conservados. Las observaciones pendientes siguen vigentes; la conservación no implica aprobación semántica.</p>
+      <section class="documents-panel" id="pilotRevelation" aria-labelledby="revelationTitle">
+        <h2 id="revelationTitle">Apocalipsis · W3.3F.10 · Proceso completado</h2>
+        <p>Original conservado: 2.422 candidatos, 24.220 evaluaciones y 22 productos íntegros. Consulta los ocho módulos desde Libros y bloques bíblicos. Descarga el JSON original con verificación SHA-256. No reprocesar ni activar. Las reservas documentales se mantienen.</p>
+        <label for="revelationMaster">Maestro</label><select id="revelationMaster" disabled><option value="APOCALIPSIS">Apocalipsis (2.422 referencias candidatas)</option></select>
+        <button type="button" class="upload-submit" id="revelationRun" disabled>Maestro conservado · no reprocesar</button>
+        <button type="button" class="signout-button" id="revelationExport" disabled>Descargar JSON original</button>
+        <p id="revelationStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="revelationRows"></div>
+      </section>
       <section class="documents-panel" id="pilotGeneral" aria-labelledby="generalTitle">
         <h2 id="generalTitle">Cartas generales · W3.3F.9.5 · Proceso completado</h2>
         <p>8/8 resultados originales conservados en W3.3F.9.3: 7.626 candidatos, 76.260 evaluaciones y 176 productos íntegros. Consulta los ocho módulos de cada maestro desde Libros y bloques bíblicos. Descarga individual del JSON original con verificación SHA-256. No reprocesar ni activar. Las reservas y matrices complementarias pendientes se mantienen.</p>
@@ -806,8 +807,8 @@ body.authenticated #authGate{display:none}
 <script src="./bible-vault.js?v=opt-02"></script>
 <script src="./bible-library.js?v=w33f1"></script>
 <script src="./visual-catalog-data.js?v=1"></script>
-<script src="./private-master-overview.js?v=w33f65-1-w33f75-w33f84-w33f94"></script>
-<script src="./visual-library.js?v=w33f65-1-exp-integrated-122-r3-private-w33f75-w33f84-w33f94"></script>
+<script src="./private-master-overview.js?v=w33f10-closure"></script>
+<script src="./visual-library.js?v=w33f10-closure"></script>
 <script src="./markdown-review-core.js?v=w33e1-1"></script>
 <script src="./markdown-review.js?v=w33e1-1"></script>
 <script src="./pilot-d4b.js?v=1"></script>
@@ -824,7 +825,7 @@ body.authenticated #authGate{display:none}
 <script src="./pilot-pauline.js?v=w33f76-1"></script>
 <script src="./pilot-hebrews.js?v=w33f85-1"></script>
 <script src="./pilot-general.js?v=w33f95-1"></script>
-<script src="./pilot-revelation.js?v=w33f10-render-2"></script>
+<script src="./pilot-revelation.js?v=w33f10-closure"></script>
 <script src="./gospel-acceptance.js?v=1"></script>
 <script src="./acts-acceptance.js?v=w33f66-1"></script>
 <script src="./historical-exports.js?v=w3385-1"></script>
