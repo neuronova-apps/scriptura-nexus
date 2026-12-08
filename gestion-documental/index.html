@@ -549,19 +549,20 @@ body.authenticated #authGate{display:none}
       
 
 
-      <section class="documents-panel" id="pilotGeneral" aria-labelledby="generalTitle">
-        <h2 id="generalTitle">Cartas generales · W3.3F.9.2</h2>
-        <p>Procesamiento privado de ocho maestros en diez ediciones. Las reservas documentales se conservan. No activa ni aprueba referencias. Exporta cada resultado antes de seleccionar el siguiente maestro.</p>
-        <label for="generalMaster">Maestro</label><select id="generalMaster" disabled><option value="SANTIAGO">Santiago (1,294 referencias candidatas)</option><option value="1_PEDRO">1 Pedro (1,256 referencias candidatas)</option><option value="2_PEDRO">2 Pedro (1,106 referencias candidatas)</option><option value="1_JUAN">1 Juan (1,100 referencias candidatas)</option><option value="2_JUAN">2 Juan (447 referencias candidatas)</option><option value="3_JUAN">3 Juan (549 referencias candidatas)</option><option value="JUDAS">Judas (404 referencias candidatas)</option><option value="EPISTOLAS_GENERALES">Epístolas generales (transversal) (1,470 referencias candidatas)</option></select>
-        <button type="button" class="upload-submit" id="generalRun" disabled>Procesar maestro</button>
-        <button type="button" class="signout-button" id="generalExport" disabled>Exportar resultado privado</button>
-        <p id="generalStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="generalRows"></div>
-      </section>
+
 
       <details class="workspace-fold" id="completedProcesses">
         <summary><span>Procesos anteriores y resultados conservados</span><small>Consultar historial, incidencias y exportaciones</small></summary>
         <div class="workspace-fold-body">
           <p class="archive-note">Los paneles de etapas anteriores se mantienen para trazabilidad y consulta. No vuelvas a procesar maestros ya conservados. Las observaciones pendientes siguen vigentes; la conservación no implica aprobación semántica.</p>
+      <section class="documents-panel" id="pilotGeneral" aria-labelledby="generalTitle">
+        <h2 id="generalTitle">Cartas generales · W3.3F.9.5 · Proceso completado</h2>
+        <p>8/8 resultados originales conservados en W3.3F.9.3: 7.626 candidatos, 76.260 evaluaciones y 176 productos íntegros. Consulta los ocho módulos de cada maestro desde Libros y bloques bíblicos. Descarga individual del JSON original con verificación SHA-256. No reprocesar ni activar. Las reservas y matrices complementarias pendientes se mantienen.</p>
+        <label for="generalMaster">Maestro</label><select id="generalMaster" disabled><option value="SANTIAGO">Santiago (1,294 referencias candidatas)</option><option value="1_PEDRO">1 Pedro (1,256 referencias candidatas)</option><option value="2_PEDRO">2 Pedro (1,106 referencias candidatas)</option><option value="1_JUAN">1 Juan (1,100 referencias candidatas)</option><option value="2_JUAN">2 Juan (447 referencias candidatas)</option><option value="3_JUAN">3 Juan (549 referencias candidatas)</option><option value="JUDAS">Judas (404 referencias candidatas)</option><option value="EPISTOLAS_GENERALES">Epístolas generales (transversal) (1,470 referencias candidatas)</option></select>
+        <button type="button" class="upload-submit" id="generalRun" disabled>Maestro conservado · no reprocesar</button>
+        <button type="button" class="signout-button" id="generalExport" disabled>Descargar JSON original</button>
+        <p id="generalStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="generalRows"></div>
+      </section>
       <section class="documents-panel" id="pilotHebrews" aria-labelledby="hebrewsTitle">
         <h2 id="hebrewsTitle">Hebreos · W3.3F.8.5 · Proceso completado</h2>
         <p>Resultado original conservado en W3.3F.8.3: 2.159 candidatos, 21.590 evaluaciones y 22 productos íntegros. Consulta los ocho módulos desde Libros y bloques bíblicos. Descarga el JSON original con verificación SHA-256. No reprocesar ni activar. Las reservas y matrices complementarias pendientes se mantienen.</p>
@@ -813,7 +814,7 @@ body.authenticated #authGate{display:none}
 <script src="./pilot-acts.js?v=2"></script>
 <script src="./pilot-pauline.js?v=w33f76-1"></script>
 <script src="./pilot-hebrews.js?v=w33f85-1"></script>
-<script src="./pilot-general.js?v=w33f92-1"></script>
+<script src="./pilot-general.js?v=w33f95-1"></script>
 <script src="./gospel-acceptance.js?v=1"></script>
 <script src="./acts-acceptance.js?v=w33f66-1"></script>
 <script src="./historical-exports.js?v=w3385-1"></script>
