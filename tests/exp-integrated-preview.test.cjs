@@ -21,6 +21,6 @@ test("EXP: integrated selector preserves the preliminary/private distinction",()
  assert.ok(js.includes("attachIntegrated(doc,holder,(area,current,topic)=>attachExp"));
  assert.ok(js.includes("api.renderMarkdown(doc,section.markdown)"));
  assert.ok(js.includes("no acredita conservación experimental privada"));
- assert.ok(html.includes("visual-library.js?v=w33f10-closure"));
+ assert.ok(html.includes("visual-library.js?v=w33f11-final"));
  assert.ok(!api.sources.some(s=>s.identities?.includes("HECHOS_EXPANSION_CRISTIANA")));
 });
