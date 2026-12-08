@@ -1,14 +1,14 @@
 "use strict";
 (()=>{
 const $=id=>document.getElementById(id), M=window.SNBDA,C=window.SNPBibleCore,vault=window.SNPBibleVault("biblioteca-local");
-let rows=[],busy=false,loaded=null,closureReport=null;
+let rows=[],busy=false,loaded=null,closureReport=null,ready=false,configured=false;
 const status=(m)=>{$("status").textContent=m};
 const node=(tag,t)=>{const x=document.createElement(tag);x.textContent=t;return x};
 const options=(el,values,preferred)=>{el.replaceChildren(...values.map(([v,t])=>new Option(t,v)));if(values.some(x=>x[0]===preferred))el.value=preferred};
 const names={GEN:"Génesis",EXO:"Éxodo",LEV:"Levítico",NUM:"Números",DEU:"Deuteronomio",JOS:"Josué",JDG:"Jueces",RUT:"Rut", "1SA":"1 Samuel","2SA":"2 Samuel","1KI":"1 Reyes","2KI":"2 Reyes","1CH":"1 Crónicas","2CH":"2 Crónicas",EZR:"Esdras",NEH:"Nehemías",EST:"Ester",JOB:"Job",PSA:"Salmos",PRO:"Proverbios",ECC:"Eclesiastés",SNG:"Cantar de los Cantares",ISA:"Isaías",JER:"Jeremías",LAM:"Lamentaciones",EZK:"Ezequiel",DAN:"Daniel",HOS:"Oseas",JOL:"Joel",AMO:"Amós",OBA:"Abdías",JON:"Jonás",MIC:"Miqueas",NAM:"Nahúm",HAB:"Habacuc",ZEP:"Sofonías",HAG:"Hageo",ZEC:"Zacarías",MAL:"Malaquías",MAT:"Mateo",MRK:"Marcos",LUK:"Lucas",JHN:"Juan",ACT:"Hechos",ROM:"Romanos","1CO":"1 Corintios","2CO":"2 Corintios",GAL:"Gálatas",EPH:"Efesios",PHP:"Filipenses",COL:"Colosenses","1TH":"1 Tesalonicenses","2TH":"2 Tesalonicenses","1TI":"1 Timoteo","2TI":"2 Timoteo",TIT:"Tito",PHM:"Filemón",HEB:"Hebreos",JAS:"Santiago","1PE":"1 Pedro","2PE":"2 Pedro","1JN":"1 Juan","2JN":"2 Juan","3JN":"3 Juan",JUD:"Judas",REV:"Apocalipsis",TOB:"Tobías",JDT:"Judit",WIS:"Sabiduría",SIR:"Sirácida",BAR:"Baruc","1MA":"1 Macabeos","2MA":"2 Macabeos"};
 const title=c=>names[c]?names[c]+" ("+c+")":c;
-function sync(){const unlocked=vault.isUnlocked();$("private").hidden=!unlocked;$("reader").hidden=!unlocked||!rows.length;for(const e of document.querySelectorAll("button,input,select"))e.disabled=busy;for(const id of ["open","create","pass"])$(id).disabled=busy||unlocked;$("lock").disabled=busy||!unlocked}
-async function run(fn){if(busy)return;busy=true;sync();try{await fn()}catch(e){status("No completado: "+e.message)}finally{busy=false;sync()}}
+function sync(){const unlocked=vault.isUnlocked();$("private").hidden=!unlocked;$("reader").hidden=!unlocked||!rows.length;$("preview").hidden=unlocked;for(const e of document.querySelectorAll("button,input,select"))e.disabled=busy||!ready;$("pass").disabled=busy||!ready||unlocked;$("create").disabled=busy||!ready||unlocked||configured;$("open").disabled=busy||!ready||unlocked||!configured;$("lock").disabled=busy||!ready||!unlocked;$("bootError").hidden=ready}
+async function run(fn){if(busy||!ready)return;busy=true;sync();try{await fn()}catch(e){status("No completado: "+e.message)}finally{busy=false;sync()}}
 async function refresh(){const old=$("edition").value;rows=(await vault.inspect()).entries.filter(r=>M.codes.includes(r.id));options($("edition"),M.codes.filter(c=>rows.some(r=>r.id===c)).map(c=>[c,c]),old||"NBLA");$("count").textContent=rows.length+" de 10 ediciones importadas";const compare=$("compare");compare.replaceChildren();for(const r of rows){const l=node("label",""),i=document.createElement("input");i.type="checkbox";i.value=r.id;i.checked=true;l.append(i,document.createTextNode(" "+r.id));compare.append(l)}}
 async function load(code){if(loaded?.code===code)return loaded;const row=rows.find(r=>r.id===code);if(!row)throw Error("Edición no importada");const bytes=await vault.get(code,row.bytes);if(!bytes)throw Error("No se pudo descifrar la edición");const p=M.unpack(bytes);if(p.code!==code)throw Error("Identidad local incorrecta");const v=await M.validate(p.raw,p.bundle,p.origin);loaded={...v,code};return loaded}
 function resetClosure(){closureReport=null;$("closureOutput").replaceChildren();$("downloadClosure").hidden=true;for(const id of ["acceptReader","acceptPersistence","acceptOffline"])$(id).checked=false}
@@ -23,7 +23,7 @@ function render(v,book,ch,first,last,occ){
   for(const g of groups){box.append(node("small",g.ic.selector));for(const i of g.selected){const item=g.raw.items[i],p=node("p","");if(item.verse_numbers.length){const label=node("strong",item.verse_numbers.join(", ")+" ");p.append(label)}p.append(document.createTextNode(C.textOf(item)));box.append(p)}}return box
 }
 async function read(){const v=await load($("edition").value);$("output").replaceChildren(render(v,$("book").value,$("chapter").value,$("first").value.trim(),$("last").value.trim(),$("occ").value));status("Consulta local · "+v.code+" · "+(v.origin==="local"?"índice reconstruido":"índice importado"))}
-async function access(mode){await vault.unlock($("pass").value,mode);$("pass").value="";await refresh();if(rows.length)await selectEdition();status("Biblioteca local desbloqueada")}
+async function access(mode){await vault.unlock($("pass").value,mode);configured=true;$("pass").value="";await refresh();if(rows.length)await selectEdition();status("Biblioteca local desbloqueada")}
 $("open").onclick=()=>run(()=>access("unlock"));$("create").onclick=()=>run(()=>access("create"));
 $("lock").onclick=()=>run(async()=>{vault.lock();loaded=null;rows=[];clearOutput();$("source").value="";$("index").value="";$("batchFiles").value="";$("batchResult").replaceChildren();$("pass").value="";status("Biblioteca bloqueada")});
 $("import").onclick=()=>run(async()=>{
@@ -62,7 +62,7 @@ $("batch").onclick=()=>run(async()=>{
  }
  for(const code of M.codes){
    const f=sources.get(code);if(!f)continue;status("Verificando "+code+"…");
-   try{const idx=indices.get(code),origin=await saveHistorical(code,new Uint8Array(await f.arrayBuffer()),idx?new Uint8Array(await idx.arrayBuffer()):null,$("batchRebuild").checked);ok++;out.append(node("p",code+" · original histórico exacto · "+(origin==="local"?"índice reconstruido":"índice histórico exacto"))}
+   try{const idx=indices.get(code),origin=await saveHistorical(code,new Uint8Array(await f.arrayBuffer()),idx?new Uint8Array(await idx.arrayBuffer()):null,$("batchRebuild").checked);ok++;out.append(node("p",code+" · original histórico exacto · "+(origin==="local"?"índice reconstruido":"índice histórico exacto")))}
    catch(e){failed++;out.append(node("p",code+" · no importada: "+e.message))}
  }
  resetClosure();await refresh();if(rows.length){await selectEdition();await read()}$("batchFiles").value="";$("batchRebuild").checked=false;status(ok+" ediciones incorporadas; "+failed+" errores. "+rows.length+"/10 almacenadas. Ejecuta la auditoría.");
@@ -90,6 +90,6 @@ $("verifyClosure").onclick=()=>run(async()=>{
 });
 for(const id of ["acceptReader","acceptPersistence","acceptOffline"])$(id).onchange=()=>{closureReport=null;$("closureOutput").replaceChildren();$("downloadClosure").hidden=true};
 $("downloadClosure").onclick=()=>{if(!closureReport)return;const url=URL.createObjectURL(new Blob([JSON.stringify(closureReport,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="SN_BDA_01_2_verificacion.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-$("purge").onclick=()=>run(async()=>{if(!confirm("¿Eliminar todas las copias locales cifradas? Los archivos originales y la gestión anterior no cambiarán."))return;await vault.purge();loaded=null;rows=[];clearOutput();status("Biblioteca local eliminada")});
-options($("importCode"),M.codes.map(c=>[c,c]),"NBLA");sync();vault.inspect().then(v=>status(v.configured?"Desbloquea tu biblioteca local.":"Crea una frase local para comenzar.")).catch(e=>status(e.message));
+$("purge").onclick=()=>run(async()=>{if(!confirm("¿Eliminar todas las copias locales cifradas? Los archivos originales y la gestión anterior no cambiarán."))return;await vault.purge();configured=false;loaded=null;rows=[];clearOutput();$("batchResult").replaceChildren();status("Biblioteca local eliminada. Puedes crear una nueva.")});
+options($("importCode"),M.codes.map(c=>[c,c]),"NBLA");sync();vault.inspect().then(v=>{configured=v.configured;ready=true;sync();status(configured?"Escribe tu frase y pulsa Desbloquear.":"Escribe una frase de al menos 14 caracteres y pulsa Crear biblioteca.")}).catch(e=>{$("bootError").textContent="No se pudo iniciar el almacenamiento local: "+e.message+". Comprueba que el navegador permita IndexedDB en este sitio.";status("Biblioteca no disponible.");});
 })();

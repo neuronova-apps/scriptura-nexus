@@ -21,3 +21,20 @@ test("coordenadas nativas y expansión de intervalos con raya en",async()=>{cons
 test("colección vacía no obtiene cierre",async()=>{const r=await A.verify(async()=>{throw Error("no")},[],{reader:true,persistence:true,no_remote:true});assert.equal(r.verdict,"INCOMPLETO_O_NO_CONFORME");assert.equal(r.editions.length,10);assert.equal(r.checks.ten_originals,false)});
 test("cierre requiere totales, identidad y confirmaciones manuales",()=>{const editions=Object.entries(ctx.SNBDAHistorical).map(([code,stats])=>({code,stats,exact:true,read:true,john:true,search:true,special:true})),coord={pairs:45,common:1403825,exclusive:76526,union:35855,intersection:31080},manual={reader:true,persistence:true,no_remote:true};assert.equal(A.assess(editions,coord,manual).verdict,"CONFORME");assert.equal(A.assess(editions,coord,{...manual,no_remote:false}).verdict,"PENDIENTE_ACEPTACION_MANUAL");assert.equal(A.assess(editions,{...coord,common:1},manual).verdict,"INCOMPLETO_O_NO_CONFORME");editions[0].exact=false;assert.equal(A.assess(editions,coord,manual).verdict,"INCOMPLETO_O_NO_CONFORME")});
 test("interfaz de cierre local exporta informe y no utiliza red",()=>{const html=fs.readFileSync("biblioteca-documental/index.html","utf8"),app=fs.readFileSync("biblioteca-documental/app.js","utf8"),source=fs.readFileSync("biblioteca-documental/acceptance.js","utf8");assert.match(html,/id="verifyClosure"/);assert.match(app,/SN_BDA_01_2_verificacion.json/);assert.doesNotMatch(source,/\bfetch\s*\(|https?:\/\//)});
+
+for(const file of ["app.js","acceptance.js","historical.js","model.js","vault.js","bible-core.js"]){test("Sintaxis ejecutable: "+file,()=>{assert.doesNotThrow(()=>new vm.Script(fs.readFileSync("biblioteca-documental/"+file,"utf8"),{filename:file}))})}
+test("arranque de interfaz y botones con almacén local simulado",async()=>{
+ const html=fs.readFileSync("biblioteca-documental/index.html","utf8"),elements=new Map();
+ function elem(){return {hidden:false,disabled:false,value:"",checked:false,textContent:"",children:[],replaceChildren(...x){this.children=x;if(x[0]?.value!==undefined)this.value=x[0].value},append(...x){this.children.push(...x)},querySelectorAll(){return []}}}
+ for(const match of html.matchAll(/id="([^"]+)"/g))elements.set(match[1],elem());
+ const el=id=>elements.get(id);let unlocked=false,configured=false;
+ const vault={isUnlocked:()=>unlocked,inspect:async()=>({configured,entries:[]}),unlock:async(pass,mode)=>{if(pass.length<14)throw Error("Frase demasiado corta");configured=true;unlocked=true},lock(){unlocked=false}};
+ const sandbox={window:null,SNBDA:{codes:["NBLA","LBLA"]},SNPBibleCore:{},SNPBibleVault:()=>vault,Option:function(t,v){this.textContent=t;this.value=v},document:{getElementById:el,querySelectorAll:()=>[...elements.values()],createElement:elem,createTextNode:x=>x}};sandbox.window=sandbox;
+ vm.runInNewContext(fs.readFileSync("biblioteca-documental/app.js","utf8"),sandbox);
+ await new Promise(r=>setImmediate(r));
+ assert.match(el("status").textContent,/Crear biblioteca/);assert.equal(el("create").disabled,false);assert.equal(el("open").disabled,true);
+ el("pass").value="corta";await el("create").onclick();assert.match(el("status").textContent,/No completado/);
+ el("pass").value="frase de prueba local";await el("create").onclick();assert.equal(el("private").hidden,false);assert.equal(el("preview").hidden,true);assert.equal(el("reader").hidden,true);
+ await el("lock").onclick();assert.equal(el("private").hidden,true);assert.equal(el("open").disabled,false);
+ el("pass").value="frase de prueba local";await el("open").onclick();assert.equal(el("private").hidden,false);
+});

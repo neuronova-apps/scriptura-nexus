@@ -11,3 +11,6 @@ Se recuperaron de W3.2H los diez registros de huellas y recuentos históricos me
 
 ## SN-BDA-01.2
 Verificación local de diez originales, seis recuentos por edición, lectura de Génesis 1:1 y Juan 3:16, búsqueda, repeticiones de RVR1960/TLA y Tobías en DHH. Reproduce los 45 pares de W3.2E con expansión de intervalos de raya en, sin adjudicar equivalencias editoriales. La descarga JSON no incluye textos bíblicos. El dictamen CONFORME exige concordancia de originales, totales, coordenadas y tres confirmaciones manuales. Las confirmaciones manuales son declarativas; los índices reconstruidos no se presentan como productos históricos exactos. Consultar sin red requiere que la página esté previamente cargada; no se implementa inicio sin conexión. El cierre del propietario sigue pendiente hasta recibir el informe real.
+
+## Corrección de arranque SN-BDA-01.2
+Se corrigió un paréntesis faltante en app.js que impedía inicializar toda la interfaz. Se incorporaron comprobaciones de sintaxis de todos los scripts, arranque con DOM simulado y prueba Chromium con IndexedDB real (crear, bloquear, recargar, desbloquear y verificar colección vacía). No se alteran los originales ni el formato del almacén. La sección de importación aparece después de crear/desbloquear la biblioteca; los textos reales aún requieren importación privada.
