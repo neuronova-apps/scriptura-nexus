@@ -4,6 +4,7 @@ on:
     paths:
       - 'biblioteca-documental/**'
       - 'tests/sn-bda-01.test.cjs'
+      - 'tests/sn-bda-browser.cjs'
       - '.github/workflows/sn-bda-01.yml'
   workflow_dispatch:
 jobs:
