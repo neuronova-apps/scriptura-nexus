@@ -9,7 +9,7 @@ const sources=[
  {table:"snp_lucas_pilot_exports",kind:"lucas",state:true},
  {table:"snp_w33f35_owner_exports",group:"PROFETAS_MAYORES",state:true,approved:true},
  {table:"snp_w33f44_owner_exports",group:"PROFETAS_MENORES",state:true,approved:true},
- {table:"snp_w33f5_owner_exports",group:"EVANGELIOS",state:true,approved:true}
+ {table:"snp_w33f5_owner_exports",group:"EVANGELIOS",identities:["MATEO","MARCOS","JUAN","EVANGELIOS"],state:true,approved:true}
 ];
 const legacy={"86f3b9e5b6e1a7174fdaafc1e10f5e55f3d63535934f769d873084124a75415e":"GENESIS","6b9f6d3752af8468ed037cbeded1f226d2ef96053322ebb159221c12e7e6717":"PENTATEUCO"};
 const lucas="2ec36be21b66e5f90fde9f99b65e44987ff03be093ce8beea90cbaa11bc65220";
@@ -19,7 +19,7 @@ function reconcile(results,owner){
  const byId=new Map(),failed=new Set(),invalid=new Set();
  for(let i=0;i<sources.length;i++){
   const s=sources[i],res=results[i];
-  const expected=data.records.filter(r=>s.group?r.group===s.group&&(s.group!=="PENTATEUCO"||!Object.values(legacy).includes(r.identity)):s.kind==="lucas"?r.identity==="LUCAS":Object.values(legacy).includes(r.identity));
+  const expected=data.records.filter(r=>s.identities?s.identities.includes(r.identity):s.group?r.group===s.group&&(s.group!=="PENTATEUCO"||!Object.values(legacy).includes(r.identity)):s.kind==="lucas"?r.identity==="LUCAS":Object.values(legacy).includes(r.identity));
   const belongs=new Set(expected.map(r=>r.identity));
   if(!res||res.error||!Array.isArray(res.data)){for(const id of belongs)failed.add(id);continue}
   for(const v of res.data){
