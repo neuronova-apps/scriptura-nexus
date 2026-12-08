@@ -10,8 +10,10 @@ const sources=[
  {table:"snp_w33f35_owner_exports",group:"PROFETAS_MAYORES",state:true,approved:true},
  {table:"snp_w33f44_owner_exports",group:"PROFETAS_MENORES",state:true,approved:true},
  {table:"snp_w33f5_owner_exports",group:"EVANGELIOS",identities:["MATEO","MARCOS","JUAN","EVANGELIOS"],state:true,approved:true},
- {table:"snp_w33f6_owner_exports",group:"HECHOS_EXPANSION_CRISTIANA",identities:["HECHOS"],state:true,approved:true}
+ {table:"snp_w33f6_owner_exports",group:"HECHOS_EXPANSION_CRISTIANA",identities:["HECHOS"],state:true,approved:true},
+ {table:"snp_w33f7_owner_exports",group:"EPISTOLAS_PAULINAS",identities:["ROMANOS","1_CORINTIOS","2_CORINTIOS","GALATAS","EFESIOS","FILIPENSES","COLOSENSES","1_TESALONICENSES","2_TESALONICENSES","1_TIMOTEO","2_TIMOTEO","TITO","FILEMON","EPISTOLAS_PAULINAS"],state:true,approved:true}
 ];
+const paulinePins=Object.freeze({"ROMANOS":{"version":"68f7b7f1e5ceeac616e5c0ffa2f490764b5816c2fa20cbad46a64b4eca84660c","n":2485},"1_CORINTIOS":{"version":"62faf263e41bee51228cf4d372c38b09995ad17f3976fb594f1d732bdb79e02a","n":2779},"2_CORINTIOS":{"version":"d81b8ad9ea01d6f641b713d733f36e405d3288d3cdeffb39e4f6b52ff36c39cc","n":1498},"GALATAS":{"version":"fc8e704e752f07b5394ef75614a4bf7d0e393642fcfb0ab3c3b07290c084425c","n":1195},"EFESIOS":{"version":"01fa436ca3e29dce10c40888c5e015522459d284e06787d757147ebc8c560603","n":1234},"FILIPENSES":{"version":"a701b7785159e70d7ef6e3fa00adc82ca9bcdfa2e6c09c3a93d8413094e60ba8","n":1090},"COLOSENSES":{"version":"56aaff87da76ac0a75a006b5432684584c3aa2ce7f3288c07f68317d70b0a4cd","n":1158},"1_TESALONICENSES":{"version":"04813e93d73eea20c7c04429f5391ba59b3bf96ce5a8ff568f53117f959403b2","n":1080},"2_TESALONICENSES":{"version":"265ce3de2b98ba83555f98364ac90d9275aec411e01d2762fe0e9bf38c95f9df","n":822},"1_TIMOTEO":{"version":"6b38ffc3ffa16feddb9de1262153cf2be34d70720ef31fea345bd33c008a0e32","n":1188},"2_TIMOTEO":{"version":"322d1ae363c8e51480180d6d7f252382ef5365d12a3f7a7937a6fc0e8025f483","n":1041},"TITO":{"version":"09f4fd0d5b62812af7ab0c6f2931534137be51b8b093f11c9fd677db3e7ee271","n":811},"FILEMON":{"version":"9f2cd21e07207050f6e8e5dbd617d26317c2050682bb129e5fa87e8410dd3c4e","n":576},"EPISTOLAS_PAULINAS":{"version":"bfb2ef35028eaab8f0ef7e803aadbdea8ce0dbaee4d2dd300cf9538b0b59412b","n":10}});
 const legacy={"86f3b9e5b6e1a7174fdaafc1e10f5e55f3d63535934f769d873084124a75415e":"GENESIS","6b9f6d3752af8468ed037cbeded1f226d2ef96053322ebb159221c12e7e6717":"PENTATEUCO"};
 const lucas="2ec36be21b66e5f90fde9f99b65e44987ff03be093ce8beea90cbaa11bc65220";
 const normalize=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
@@ -28,6 +30,7 @@ function reconcile(results,owner){
    if(!belongs.has(id))continue;
    if(v.owner_id!==owner||v.active!==false||v.production_authorized!==false||(s.state&&v.state!=="conserved_experimental")||(s.approved&&v.approved!==false)||!Number.isSafeInteger(v.candidate_count)||v.candidate_count<1||v.evaluations!==v.candidate_count*10||!/^[a-f0-9]{64}$/.test(v.version_id||"")||byId.has(id)){invalid.add(id);continue}
    if(id==="HECHOS"&&(v.version_id!=="58d207e6c9a15c1b993363f5fd1a8cc4b856978ebda981df111fe76abfc6c695"||v.candidate_count!==4478)){invalid.add(id);continue}
+   if(Object.hasOwn(paulinePins,id)&&(v.version_id!==paulinePins[id].version||v.candidate_count!==paulinePins[id].n)){invalid.add(id);continue}
    byId.set(id,{mentions:v.candidate_count,evaluations:v.evaluations});
   }
  }
@@ -195,6 +198,6 @@ function mount(client,openBook){
  search.addEventListener("input",()=>{selected=null;render()});refresh.addEventListener("click",load);
  return {setUser(next){if(next?.id===user?.id)return;epoch++;user=next||null;busy=false;meta=null;selected=null;search.value="";group.value="PENTATEUCO";status.textContent="";cards.replaceChildren();detail.replaceChildren();detail.hidden=true;summary.textContent="";$("visualCount").textContent="";panel.hidden=!user;refresh.disabled=!user;if(user){render();load()}}};
 }
-const api={filterCatalog,reconcile,readMetadata,sources,mount,data,EXP_SOURCE,EXP_TOPICS,splitExp,verifyExp,attachExp,PRIVATE_EXP,verifyPrivateExp,requestPrivateExp};
+const api={filterCatalog,reconcile,readMetadata,sources,mount,data,paulinePins,EXP_SOURCE,EXP_TOPICS,splitExp,verifyExp,attachExp,PRIVATE_EXP,verifyPrivateExp,requestPrivateExp};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.mountSNPVisualLibrary=mount;
 })(typeof window!=="undefined"?window:globalThis);
