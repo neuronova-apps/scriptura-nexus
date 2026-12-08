@@ -140,7 +140,7 @@ function attachExp(doc,container,current,topic,fetcher=root.fetch,crypto=root.cr
 function mount(client,openBook){
  const doc=root.document,$=id=>doc.getElementById(id),panel=$("visualLibrary");
  if(!panel)return {setUser(){}};
- const group=$("visualGroup"),search=$("visualSearch"),cards=$("visualCards"),detail=$("visualDetail"),summary=$("visualSummary"),status=$("visualStatus"),refresh=$("visualRefresh");
+ const group=$("visualGroup"),search=$("visualSearch"),cards=$("visualCards"),detail=$("visualDetail"),summary=$("visualSummary"),status=$("visualStatus"),refresh=$("visualRefresh"),technicalSummary=$("visualTechnicalSummary"),technicalStatus=$("visualTechnicalStatus");
  const el=(tag,t,cls)=>{const n=doc.createElement(tag);if(t!==undefined)n.textContent=t;if(cls)n.className=cls;return n};
  const format=n=>n.toLocaleString("es-PE");
  let user=null,epoch=0,busy=false,selected=null,meta=null,detailRevision=0;
@@ -161,9 +161,10 @@ function mount(client,openBook){
     }
     const close=el("button","Cerrar ficha","signout-button");close.type="button";close.addEventListener("click",()=>{selected=null;showDetail()});detail.append(close);return;
   }
-  detail.append(el("p",label(r),"visual-state"));
-  if(m)detail.append(el("p",format(m.mentions)+" menciones · "+format(m.evaluations)+" evaluaciones. Resultado experimental, inactivo; no implica aprobación semántica."));
-  else detail.append(el("p","El catálogo no acredita todavía una versión conservada de este recurso."));
+  const conservation=el("details",undefined,"master-original");conservation.append(el("summary","Estado y conservación documental"),el("p",label(r),"visual-state"));
+  if(m)conservation.append(el("p",format(m.mentions)+" menciones · "+format(m.evaluations)+" evaluaciones. Resultado experimental, inactivo; no implica aprobación semántica."));
+  else conservation.append(el("p","El catálogo no acredita todavía una versión conservada de este recurso."));
+  detail.append(conservation);
   if(available(r)&&user){
     const owner=user.id,e=epoch,holder=el("div");detail.append(holder);
     const current=()=>epoch===e&&user?.id===owner&&selected===r&&detailRevision===revision;
@@ -188,15 +189,16 @@ function mount(client,openBook){
   cards.replaceChildren();const list=filterCatalog(group.value,search.value);
   const enabled=data.records.filter(r=>available(r)&&!preview(r)).length;
   const preliminaryCount=data.records.filter(preview).length;
-  summary.textContent="66 libros · 10 recursos transversales · "+enabled+" maestros con consulta documental disponible · "+preliminaryCount+" maestro con consulta documental preliminar · "+(data.records.length-enabled-preliminaryCount)+" pendientes"+(meta?" · "+meta.byId.size+" registros experimentales conservados en tu sesión":"");
+  summary.textContent="66 libros bíblicos y 10 recursos transversales";
+  (technicalSummary||summary).textContent="66 libros · 10 recursos transversales · "+enabled+" maestros con consulta documental disponible · "+preliminaryCount+" maestro con consulta documental preliminar · "+(data.records.length-enabled-preliminaryCount)+" pendientes"+(meta?" · "+meta.byId.size+" registros experimentales conservados en tu sesión":"");
   $("visualCount").textContent=list.length+" recursos"+(search.value.trim()?" · búsqueda en todo el catálogo":"");
-  for(const r of list){const button=el("button",undefined,"visual-card");button.type="button";button.append(el("span",r.kind==="book"?"Libro "+r.position:"Bloque transversal","visual-kind"),el("strong",r.name),el("span",preview(r)?"Consulta documental disponible (preliminar)":available(r)?"Consulta documental disponible":"Maestro pendiente","visual-state"));button.addEventListener("click",()=>{selected=r;showDetail();detail.scrollIntoView({block:"nearest"})});cards.append(button)}
+  for(const r of list){const button=el("button",undefined,"visual-card");button.type="button";button.append(el("span",r.kind==="book"?"Libro "+r.position:"Bloque transversal","visual-kind"),el("strong",r.name),el("span",preview(r)?"Consulta preliminar":available(r)?"":"Maestro pendiente","visual-state"));button.addEventListener("click",()=>{selected=r;showDetail();detail.scrollIntoView({block:"nearest"})});cards.append(button)}
   if(!list.length)cards.append(el("p","No se encontraron recursos."));
   if(selected&&!list.includes(selected))selected=null;showDetail();
  }
  async function load(){
   if(!user||busy)return;const e=epoch,owner=user.id;busy=true;refresh.disabled=true;status.textContent="Consultando metadatos privados…";
-  try{const result=await readMetadata(client,owner);if(e!==epoch||user?.id!==owner)return;meta=reconcile(result,owner);status.textContent=meta.failed.size||meta.invalid.size?"Algunos registros no pudieron verificarse. Revisa la conexión o vuelve a consultar.":"Metadatos consultados. No se descargaron originales.";}
+  try{const result=await readMetadata(client,owner);if(e!==epoch||user?.id!==owner)return;meta=reconcile(result,owner);status.textContent=meta.failed.size||meta.invalid.size?"Algunos registros no pudieron verificarse. Revisa la conexión o vuelve a consultar.":"";if(technicalStatus)technicalStatus.textContent=status.textContent||"Metadatos consultados. No se descargaron originales.";}
   catch{if(e===epoch){meta=null;status.textContent="No fue posible comprobar la conservación."}}
   finally{if(e===epoch){busy=false;refresh.disabled=false;render()}}
  }
@@ -205,7 +207,7 @@ function mount(client,openBook){
  group.value="PENTATEUCO";
  group.addEventListener("change",()=>{search.value="";selected=null;render()});
  search.addEventListener("input",()=>{selected=null;render()});refresh.addEventListener("click",load);
- return {setUser(next){if(next?.id===user?.id)return;epoch++;user=next||null;busy=false;meta=null;selected=null;search.value="";group.value="PENTATEUCO";status.textContent="";cards.replaceChildren();detail.replaceChildren();detail.hidden=true;summary.textContent="";$("visualCount").textContent="";panel.hidden=!user;refresh.disabled=!user;if(user){render();load()}}};
+ return {setUser(next){if(next?.id===user?.id)return;epoch++;user=next||null;busy=false;meta=null;selected=null;search.value="";group.value="PENTATEUCO";status.textContent="";cards.replaceChildren();detail.replaceChildren();detail.hidden=true;summary.textContent="";if(technicalSummary)technicalSummary.textContent="";if(technicalStatus)technicalStatus.textContent="";$("visualCount").textContent="";panel.hidden=!user;refresh.disabled=!user;if(user){render();load()}}};
 }
 const api={filterCatalog,reconcile,readMetadata,sources,mount,data,paulinePins,hebrewsPins,generalPins,revelationPins,EXP_SOURCE,EXP_TOPICS,splitExp,verifyExp,attachExp,PRIVATE_EXP,verifyPrivateExp,requestPrivateExp};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.mountSNPVisualLibrary=mount;
