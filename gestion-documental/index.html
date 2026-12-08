@@ -547,6 +547,15 @@ body.authenticated #authGate{display:none}
 
       
       
+      <section class="documents-panel" id="pilotPauline" aria-labelledby="paulineTitle">
+        <h2 id="paulineTitle">Cartas paulinas · W3.3F.7.3</h2>
+        <p>Procesamiento privado por maestro en diez ediciones. Los resultados no activan ni aprueban referencias. El transversal incluye su maestro derivado; las matrices complementarias conservan su procedencia y no se consideran procesadas.</p>
+        <label for="paulineMaster">Maestro</label><select id="paulineMaster" disabled><option value="ROMANOS">Romanos (2,485 referencias)</option><option value="1_CORINTIOS">1 Corintios (2,779 referencias)</option><option value="2_CORINTIOS">2 Corintios (1,498 referencias)</option><option value="GALATAS">Gálatas (1,195 referencias)</option><option value="EFESIOS">Efesios (1,234 referencias)</option><option value="FILIPENSES">Filipenses (1,090 referencias)</option><option value="COLOSENSES">Colosenses (1,158 referencias)</option><option value="1_TESALONICENSES">1 Tesalonicenses (1,080 referencias)</option><option value="2_TESALONICENSES">2 Tesalonicenses (822 referencias)</option><option value="1_TIMOTEO">1 Timoteo (1,188 referencias)</option><option value="2_TIMOTEO">2 Timoteo (1,041 referencias)</option><option value="TITO">Tito (811 referencias)</option><option value="FILEMON">Filemón (576 referencias)</option><option value="EPISTOLAS_PAULINAS">Cartas paulinas (transversal) (10 referencias)</option></select>
+        <button type="button" class="upload-submit" id="paulineRun" disabled>Procesar maestro</button>
+        <button type="button" class="signout-button" id="paulineExport" disabled>Exportar resultado privado</button>
+        <p id="paulineStatus" role="status" aria-live="polite">Inicia sesión.</p><div id="paulineRows"></div>
+      </section>
+
       <details class="workspace-fold" id="completedProcesses">
         <summary><span>Procesos anteriores y resultados conservados</span><small>Consultar historial, incidencias y exportaciones</small></summary>
         <div class="workspace-fold-body">
@@ -784,6 +793,7 @@ body.authenticated #authGate{display:none}
  <script src="./pilot-minor-prophets.js?v=6"></script>
  <script src="./pilot-gospels.js?v=5"></script>
 <script src="./pilot-acts.js?v=2"></script>
+<script src="./pilot-pauline.js?v=w33f73-1"></script>
 <script src="./gospel-acceptance.js?v=1"></script>
 <script src="./acts-acceptance.js?v=w33f66-1"></script>
 <script src="./historical-exports.js?v=w3385-1"></script>
@@ -802,7 +812,7 @@ body.authenticated #authGate{display:none}
   const MAX_FILE_BYTES = 50 * 1024 * 1024;
   const allowedExtensions = new Set(["pdf","json","md","markdown","docx","doc","html","htm","xml","usfx","txt","csv","tsv","epub","sqlite","db","xlsx","zip"]);
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  let visualLibrary=null,bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null,pentPanel=null,histPanel=null,histExportsPanel=null,poetPanel=null,majorPanel=null,majorExportsPanel=null,minorPanel=null,minorExportsPanel=null,gospelPanel=null,gospelAcceptance=null,actsPanel=null,actsAcceptance=null;
+  let visualLibrary=null,bibleLibrary=null,reviewPanel=null,pilotPanel=null,pilotD5RPanel=null,pilotVersionsPanel=null,pilotLucasE3Panel=null,pentPanel=null,histPanel=null,histExportsPanel=null,poetPanel=null,majorPanel=null,majorExportsPanel=null,minorPanel=null,minorExportsPanel=null,gospelPanel=null,gospelAcceptance=null,actsPanel=null,actsAcceptance=null,paulinePanel=null;
 
   const byId = id => document.getElementById(id);
   const verifyCoordinatesButton=byId("verifyCoordinatesButton");
@@ -878,6 +888,7 @@ body.authenticated #authGate{display:none}
      minorPanel?.setUser(currentUser);
      gospelPanel?.setUser(currentUser);
      actsPanel?.setUser(currentUser);
+     paulinePanel?.setUser(currentUser);
      gospelAcceptance?.setUser(currentUser);
      actsAcceptance?.setUser(currentUser);
      minorExportsPanel?.setUser(currentUser);
@@ -1169,6 +1180,7 @@ body.authenticated #authGate{display:none}
   try{minorPanel=window.mountSNPMinorProphets(client)}catch(error){byId("minorStatus").textContent="No se pudo inicializar profetas menores."}
   try{gospelAcceptance=window.mountSNPGospelAcceptance(client)}catch(error){byId("gospelAcceptanceStatus").textContent="No se pudo inicializar la verificación.";}
   try{actsAcceptance=window.mountSNPActsAcceptance(client)}catch(error){byId("actsAcceptanceStatus").textContent="No se pudo inicializar la verificación de Hechos.";}
+  try{paulinePanel=window.mountSNPPauline(client)}catch(error){byId("paulineStatus").textContent="No se pudo inicializar cartas paulinas.";}
   try{actsPanel=window.mountSNPActs(client)}catch(error){byId("actsStatus").textContent="No se pudo inicializar Hechos.";}
   try{gospelPanel=window.mountSNPGospels(client)}catch(error){byId("gospelStatus").textContent="No se pudo inicializar Evangelios."}
   try{minorExportsPanel=window.mountSNPMinorExports(client)}catch(error){byId("minorExportsStatus").textContent="No se pudo inicializar la consulta privada."}
