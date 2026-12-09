@@ -13,7 +13,7 @@ async function run(fn){if(busy||!ready)return;busy=true;sync();try{await fn()}ca
 async function refresh(){const old=$("edition").value;rows=(await vault.inspect()).entries.filter(r=>M.codes.includes(r.id));localCount=rows.length;options($("edition"),M.codes.filter(c=>rows.some(r=>r.id===c)).map(c=>[c,c]),old||"NBLA");$("count").textContent=rows.length+" de 10 ediciones importadas";const compare=$("compare");compare.replaceChildren();for(const r of rows){const l=node("label",""),i=document.createElement("input");i.type="checkbox";i.value=r.id;i.checked=true;l.append(i,document.createTextNode(" "+r.id));compare.append(l)}}
 async function load(code){if(loaded?.code===code)return loaded;const row=rows.find(r=>r.id===code);if(!row)throw Error("Edición no importada");const bytes=await vault.get(code,row.bytes);if(!bytes)throw Error("No se pudo descifrar la edición");const p=M.unpack(bytes);if(p.code!==code)throw Error("Identidad local incorrecta");const v=await M.validate(p.raw,p.bundle,p.origin);loaded={...v,code};return loaded}
 function resetClosure(){closureReport=null;$("closureOutput").replaceChildren();$("downloadClosure").hidden=true;for(const id of ["acceptReader","acceptPersistence","acceptOffline"])$(id).checked=false}
-function clearOutput(){$("output").replaceChildren();$("auditOutput").replaceChildren();resetClosure()}
+function clearOutput(){stepReport=null;$("stepDownload").hidden=true;$("stepCoordinateOutput").replaceChildren();$("stepAuditOutput").replaceChildren();$("stepCoordinatePanel").open=false;$("output").replaceChildren();$("auditOutput").replaceChildren();resetClosure()}
 function occurrences(v){const b=v.data.index.books[$("book").value];const pp=b.chapter_lookup[$("chapter").value]||[];options($("occ"),[["","Todas"],...pp.map((_,i)=>[String(i+1),"Aparición "+(i+1)])]);}
 function updateLinks(){const book=$("book").value,chapter=$("chapter").value,first=$("first").value.trim(),last=$("last").value.trim(),edition=$("edition").value;
  const ref="libro="+encodeURIComponent(book)+"&capitulo="+encodeURIComponent(chapter)+"&inicio="+encodeURIComponent(first)+"&fin="+encodeURIComponent(last)+"&edicion="+encodeURIComponent(edition)+"&aparicion="+encodeURIComponent($("occ").value);
@@ -29,7 +29,40 @@ function render(v,book,ch,first,last,occ){
 }
 async function read(){updateLinks();const v=await load($("edition").value);$("output").replaceChildren(render(v,$("book").value,$("chapter").value,$("first").value.trim(),$("last").value.trim(),$("occ").value));status("Consulta local · "+v.code+" · "+(v.origin==="local"?"índice reconstruido":"índice importado"))}
 async function access(mode){let m;if(S)m=await S.start(vault,"biblioteca-local",$("pass").value,$("bibleOtherPass").value,$("bibleRemember").checked,mode);else await vault.unlock($("pass").value,mode);$("pass").value=$("bibleOtherPass").value="";$("bibleSessionStatus").textContent=sessionMessage(m);if(m&&m.mode!=="manual")S.watch(()=>{vault.lock();location.reload()});await opened()}
-async function opened(){configured=true;$("bibleTechnical").open=false;await refresh();if(rows.length){const hash=typeof location!=="undefined"?location.hash.slice(1):"";const q=new URLSearchParams(hash);const code=q.get("edicion");if(code&&rows.some(r=>r.id===code))$("edition").value=code;const v=await selectEdition();const book=q.get("libro");if(book&&v.data.index.books[book]){$("book").value=book;chapters(v,q.get("capitulo")||"1");if([...$("occ").options].some(o=>o.value===q.get("aparicion")))$("occ").value=q.get("aparicion");$("first").value=/^\d+[a-z]?(?:[-–]\d+[a-z]?)?$/i.test(q.get("inicio")||"")?q.get("inicio"):"";$("last").value=$("first").value&&/^\d+[a-z]?(?:[-–]\d+[a-z]?)?$/i.test(q.get("fin")||"")?q.get("fin"):""}await read();if(hash==="comparar"){$("compareOptions").open=true;await comparePassage()}if(q.get("buscar")){$("searchBox").open=true;$("term").value=q.get("buscar");updateLinks();await searchBible()}}else status("Biblioteca vacía. Utiliza Recuperar biblioteca privada.")}
+
+const stepLabels={exacta:"Etiqueta exacta y única",agrupada:"Etiqueta agrupada o fragmentada",multiple:"Varias ubicaciones nativas",ausente:"Etiqueta no localizada",libroAusente:"Libro no disponible"};
+async function stepReference(raw){
+ const T=window.SNBDAStepCheck,panel=$("stepCoordinatePanel"),out=$("stepCoordinateOutput");
+ panel.open=true;out.replaceChildren();const ref=T.reference(raw);
+ out.append(node("h3",ref.kind==="simple"?(names[ref.book]||ref.book)+" "+ref.chapter+":"+ref.verse:"Referencia de STEP"));
+ if(ref.kind!=="simple"){out.append(node("p",ref.kind==="marked"?"La referencia "+ref.source+" contiene una marca de versificación alternativa. No se asigna automáticamente a una Biblia española.":"La referencia no se reconoce en el inventario verificado de STEP."));status("Consulta sin equivalencia automática");return}
+ out.append(node("p","Se comprueba la presencia de la misma etiqueta numérica en las Biblias locales. No certifica equivalencia textual ni de versificación."));
+ let checked=0;
+ for(const edition of M.codes){
+  if(!rows.some(r=>r.id===edition)){out.append(node("p",edition+" · No disponible en este navegador"));continue}
+  try{status("Comprobando coordenada en "+edition+"…");const v=await load(edition),r=T.check(v.data.index,ref),item=document.createElement("div");item.append(node("h4",edition),node("p",stepLabels[r.status]));
+   if(r.status==="agrupada"||r.status==="multiple")item.append(node("p","Etiquetas nativas: "+r.locations.map(x=>x.labels.join(", ")).join(" / ")+". Requiere cotejo de contenido."));
+   if(r.status==="exacta"){
+    const b=node("button","Leer etiqueta "+ref.verse+" en "+edition);b.type="button";const textBox=document.createElement("div");b.onclick=()=>run(async()=>{const v=await load(edition);const current=T.check(v.data.index,ref);if(current.status!=="exacta")throw Error("La etiqueta ya no es única.");const location=current.locations[0];textBox.replaceChildren(render(v,ref.book,ref.chapter,String(ref.verse),"",String(location.occurrence)))});item.append(b,textBox)
+   }out.append(item);checked++;
+  }catch(e){out.append(node("p",edition+" · No se pudo verificar: "+e.message))}
+ }
+ status(checked+" de 10 ediciones comprobadas localmente.");
+}
+let stepReport=null;
+$("stepAudit").onclick=()=>run(async()=>{
+ const T=window.SNBDAStepCheck,d=T.source(),out=$("stepAuditOutput");out.replaceChildren();stepReport=null;$("stepDownload").hidden=true;
+ const reports=[];
+ for(const edition of M.codes){if(!rows.some(r=>r.id===edition)){reports.push({edition,state:"no disponible"});out.append(node("p",edition+" · No disponible en este navegador"));continue}
+  try{status("Revisando referencias en "+edition+"…");const v=await load(edition),result=T.audit(v.data.index,d);reports.push({edition,state:"examinada",historical:window.SNBDAHistoricalCheck(edition,v),...result});const box=document.createElement("section");box.append(node("h4",edition));for(const key of T.statuses)box.append(node("p",stepLabels[key]+": "+result.counts[key].toLocaleString("es-PE")));out.append(box)}
+  catch(e){reports.push({edition,state:"no comprobada"});out.append(node("p",edition+" · No se pudo verificar: "+e.message))}
+ }
+ stepReport={schema:"SN-BDA-06-COORDENADAS-1",revision:T.revision,scope:d.scope,totalSimple:d.total,markedExcluded:d.markedReferences.length,editions:reports};
+ $("stepDownload").hidden=false;status(reports.filter(r=>r.state==="examinada").length+" de 10 ediciones examinadas. No se han modificado los textos.")
+});
+$("stepDownload").onclick=()=>{if(!stepReport)return;const url=URL.createObjectURL(new Blob([JSON.stringify(stepReport,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="SN_BDA_06_verificacion_coordenadas.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+
+async function opened(){configured=true;$("bibleTechnical").open=false;await refresh();if(rows.length){const hash=typeof location!=="undefined"?location.hash.slice(1):"";const q=new URLSearchParams(hash);const code=q.get("edicion");if(code&&rows.some(r=>r.id===code))$("edition").value=code;const v=await selectEdition();if(q.has("step")){$("output").replaceChildren();await stepReference(q.get("step"));return}const book=q.get("libro");if(book&&v.data.index.books[book]){$("book").value=book;chapters(v,q.get("capitulo")||"1");if([...$("occ").options].some(o=>o.value===q.get("aparicion")))$("occ").value=q.get("aparicion");$("first").value=/^\d+[a-z]?(?:[-–]\d+[a-z]?)?$/i.test(q.get("inicio")||"")?q.get("inicio"):"";$("last").value=$("first").value&&/^\d+[a-z]?(?:[-–]\d+[a-z]?)?$/i.test(q.get("fin")||"")?q.get("fin"):""}await read();if(hash==="comparar"){$("compareOptions").open=true;await comparePassage()}if(q.get("buscar")){$("searchBox").open=true;$("term").value=q.get("buscar");updateLinks();await searchBible()}}else status("Biblioteca vacía. Utiliza Recuperar biblioteca privada.")}
 $("open").onclick=()=>run(()=>access("unlock"));$("create").onclick=()=>run(()=>access("create"));
 $("lock").onclick=()=>run(async()=>{if(S)await S.end();$("bibleSessionStatus").textContent="";$("bibleRemember").checked=false;vault.lock();loaded=null;rows=[];clearOutput();$("source").value="";$("index").value="";$("batchFiles").value="";$("batchResult").replaceChildren();$("pass").value="";status("Biblioteca bloqueada")});
 $("import").onclick=()=>run(async()=>{
