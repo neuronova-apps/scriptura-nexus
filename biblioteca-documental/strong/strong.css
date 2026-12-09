@@ -1,2 +1,4 @@
 #results{display:grid;gap:.85rem;margin:1rem 0}.lex-card{border:1px solid var(--line);border-radius:10px;padding:1rem;min-width:0}.lex-card h3{font-size:1.6rem;margin:.15rem 0;overflow-wrap:anywhere}.lex-meta{color:var(--muted)}.lex-card dt{font-weight:600;margin-top:.8rem}.lex-card dd{margin:.2rem 0 .8rem;overflow-wrap:anywhere}.lex-card a{display:inline-block;margin-top:.4rem}#position{align-self:center}#pages[hidden]{display:none}
 #esResults{display:grid;gap:.85rem;margin:1rem 0}#esPages[hidden]{display:none}#esImportResult p{font-size:.9rem;overflow-wrap:anywhere;margin:.4rem 0}
+
+.lex-study{margin-top:1rem;border-top:1px solid var(--line);padding-top:.8rem}.lex-study h4{font-size:1rem;margin:1.2rem 0 .4rem}.lex-study h5{font-size:1rem;margin:.4rem 0}.lex-context{padding:.7rem 0;border-bottom:1px solid var(--line)}.lex-related{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.lex-study p{overflow-wrap:anywhere}
