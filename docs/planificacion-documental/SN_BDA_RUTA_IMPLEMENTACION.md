@@ -21,8 +21,8 @@ Fecha de corte: 9 de diciembre de 2026.
 | SN-BDA-04 | Cronología y geografía bíblica | Aceptada por el propietario |
 | SN-BDA-04.1 | Navegación bíblica y disponibilidad documental | Aceptada por el propietario |
 | SN-BDA-04.2 | Sesión unificada y acceso recordado opcional | Aceptada por el propietario como parte del cierre de SN-BDA-04 |
-| SN-BDA-05 | Contexto bíblico | Implementación registrada; verificación y aceptación pendientes |
-| SN-BDA-06 | Strong | Pendiente |
+| SN-BDA-05 | Contexto bíblico | Implementada y pruebas automatizadas conformes; continuidad autorizada por el propietario |
+| SN-BDA-06 | Strong | Edición clásica implementada; colección española y aceptación pendientes |
 | SN-BDA-07 | Diccionario bíblico | Pendiente |
 | SN-BDA-08 | Biblia de estudio | Pendiente |
 | SN-BDA-09 | Interlineal | Pendiente |
@@ -33,7 +33,7 @@ Fecha de corte: 9 de diciembre de 2026.
 Las denominaciones de las etapas futuras recuperan la ruta acordada; sus contratos técnicos particulares se definirán al autorizar cada etapa, sin alterar el orden ni introducir nuevas subetapas innecesarias.
 
 ## Punto exacto de continuación
-SN-BDA-04 y sus correcciones aceptadas por el propietario. El punto de continuidad actual es SN-BDA-05 (contexto bíblico), implementada y en verificación. SN-BDA-06 (Strong) es la siguiente etapa del plan y no se ha iniciado.
+SN-BDA-04 y sus correcciones aceptadas por el propietario. El punto de continuidad actual es SN-BDA-06 (Strong). Edición clásica implementada; verificación, aceptación y colección española pendientes. SN-BDA-07 no iniciada.
 
 Cierre de SN-BDA-03.2 (8 de diciembre de 2026): el propietario comunica que la etapa está completada y solicita continuar. GitHub acredita repositorio dedicado privado con rama main, commit de inicialización de biblioteca cifrada 891456e794ef6704e5af10f3376a303815036b52, manifiesto y 27 fragmentos. El inventario comunicado por el propietario comprende 10 Biblias, 74 documentos y 105,6 MiB cifrados. La corrección r4 está registrada en 60e416948aac46fbfac27d71cb2d42d39adbdd7a. Se distingue aceptación del propietario de una prueba física independiente, que no se ejecutó desde este chat. No se afirma sincronización continua, contraseña única ni verificación de revocación de credenciales; mantener credencial de solo lectura para recuperación y revocar la de escritura tras activación. No publicar paquetes ni credenciales. No repetir SN-BDA-03.2 por falta de acceso a la pantalla del propietario.
 
@@ -61,10 +61,13 @@ Cierre de SN-BDA-03.2 (8 de diciembre de 2026): el propietario comunica que la e
 ## Continuidad permanente
 Antes de cualquier nueva instrucción, consultar este expediente, los commits y las evidencias de aceptación. Actualizar este mismo registro al cerrar una etapa o cambiar una decisión autorizada, conservando el historial Git. Distinguir código implementado, despliegue, prueba técnica y aceptación real. No declarar protección formal de rama ni respaldo íntegro de originales por la sola existencia de este documento.
 
-Estado de corte: SN-BDA-03.2 y SN-BDA-04 aceptadas por el propietario; SN-BDA-05 implementada, verificación y aceptación pendientes; SN-BDA-06 a SN-BDA-12 pendientes.
+Estado de corte: SN-BDA-03.2 y SN-BDA-04 aceptadas; SN-BDA-05 implementada y con continuidad autorizada; SN-BDA-06 edición clásica implementada, colección española y aceptación pendientes; SN-BDA-07 a SN-BDA-12 pendientes.
 
 ## Ajuste de presentación solicitado el 9 de diciembre de 2026
 Eliminar de las vistas ordinarias los IDs internos, huellas SHA-256, líneas, nombres de archivo y paneles de trazabilidad; mantener los datos originales, validación y auditoría técnica en su ámbito. Conservar referencias bíblicas, reservas históricas, fechas y lugares. Limpiar resultados al cambiar filtros de cronología/geografía. Esta corrección fue aceptada posteriormente por el propietario al autorizar SN-BDA-05.
 
 ## Continuidad SN-BDA-05 — 9 de diciembre de 2026
 El propietario declaró conforme SN-BDA-04 y autorizó SN-BDA-05. Se conserva la preferencia de no mostrar IDs, trazabilidad ni detalles de auditoría. SN-BDA-05 ofrece una vista de contexto por libro, tema y búsqueda: autoría y composición, destinatarios, contexto histórico/social/cultural, arqueología, propósito, pactos y relaciones bíblicas. Usa los encabezados de los documentos privados existentes, cotejados en ejemplos de Génesis, Éxodo y Juan; no genera nuevos datos ni afirma cobertura semántica exhaustiva de todos los originales. Conserva citas, hipótesis y reservas. No modifica la biblioteca cifrada ni el acceso. Verificación y aceptación pendientes; SN-BDA-06 no iniciada. Este corte sustituye el estado de continuidad anterior, conservado como antecedente.
+
+## Continuidad SN-BDA-06 — 9 de diciembre de 2026
+El propietario solicita avanzar con Strong. Los 24 originales privados en español no están disponibles en la web y P4.1 sigue pendiente en su línea independiente. Se incorpora, como edición separada y no sustituta, Strong clásico de Open Scriptures (8.674 entradas H y 5.523 G, definiciones en inglés; 14.197 registros, algunas entradas carecen de definición). Se conserva la licencia CC-BY-SA declarada por el editor, atribución y cabeceras originales. Búsqueda por número, palabra, transliteración o definición; acceso desde Biblia, Documentos y biblioteca central. No se muestran IDs internos; el número Strong es parte del contenido léxico. No se atribuye morfología ni concordancia por pasaje sin evidencia. No se modifica la bóveda privada ni se publica la colección española. SN-BDA-07 no iniciada; falta la integración de los originales españoles y la aceptación funcional de SN-BDA-06.
