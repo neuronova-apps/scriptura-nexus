@@ -4,3 +4,5 @@
 .doc-text p{margin:.5rem 0;line-height:1.65}.doc-table{overflow-x:auto;margin:.8rem 0}.doc-table table{min-width:440px}.doc-table th{background:var(--bg)}.doc-text blockquote{border-left:3px solid var(--accent);padding-left:1rem;margin-left:0}.doc-text code{overflow-wrap:anywhere}.doc-text h2,.doc-text h3,.doc-text h4{margin:1.1rem 0 .5rem}.person-section .doc-meta{margin:.5rem 0}.person-section .doc-meta summary{font-weight:400}
 
 #personCards{display:grid;gap:.8rem;margin:.8rem 0}#personCards:empty{display:none}#personCards dt{font-size:.85rem;font-weight:650;color:var(--muted)}#personCards dd{margin:0 0 .65rem;overflow-wrap:anywhere}#personCards .doc-card{padding:1rem}#personCards a{display:inline-block;margin-right:.4rem}
+
+.history-cards{display:grid;gap:.65rem;margin:.6rem 0}.history-cards dt{font-weight:600;font-size:.86rem}.history-cards dd{margin:0 0 .55rem;overflow-wrap:anywhere}#historyResults{display:grid;gap:.7rem;margin:.6rem 0}
