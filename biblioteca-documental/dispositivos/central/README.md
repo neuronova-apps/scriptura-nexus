@@ -6,3 +6,6 @@ Aceptación pendiente: creación privada, carga real con autorización, restaura
 
 ## Corrección de acceso desde otros dispositivos (r2)
 Carga de scripts con versión para evitar incompatibilidad de caché HTML/JS. Recuperación visible en navegador vacío, diagnóstico de manifiesto inexistente y prueba del flujo de navegador móvil con API simulada. La verificación del repositorio privado confirmó que solo contiene README.md; no hay colección central real. No se sustituye la carga inicial desde el navegador de origen.
+
+## r4: recuperación de bibliotecas incompletas
+La recuperación central completa los recursos faltantes de bóvedas configuradas. Si están vacías, adopta el perfil remoto después de validar su autenticación y todos los originales. Si contienen archivos, verifica sus datos y frase local, conserva sus registros y añade únicamente los ausentes con cifrado local. Las modificaciones son atómicas por colección; las diferencias de frase con archivos existentes se rechazan sin pérdida. La restauración portátil anterior conserva su política de no sobrescritura. No se modifica el repositorio de datos central.

@@ -108,6 +108,50 @@ window.SNPBibleVault = function makeVault(owner){
     const check=profiles.get("v1");check.onsuccess=()=>{if(check.result||g!==generation){tx.abort();return}const count=data.count();count.onsuccess=()=>{if(count.result||g!==generation){tx.abort();return}const sc=sizes.count();sc.onsuccess=()=>{if(sc.result||g!==generation){tx.abort();return}profiles.add(p,"v1");for(const r of snapshot.entries){data.add({iv:r.iv,cipher:r.cipher},r.id);sizes.add({id:r.id,size:r.cipher.byteLength+r.iv.byteLength,at:Date.now()})}}}};
     await done;lock();return snapshot.entries.length;
   }
+
+  // Central recovery: fill missing entries; a configured but empty vault can adopt
+  // the verified remote profile. Never replace an existing encrypted record.
+  async function recover(snapshot,pass,validate){
+    if(snapshot.owner!==owner||typeof pass!=="string"||pass.length<14||pass.length>256)throw Error("Colección o frase incorrecta");
+    const g=generation,d=await open(),remote={salt:snapshot.salt,proof:snapshot.proof};
+    const base=await crypto.subtle.importKey("raw",encoder.encode(pass),"PBKDF2",false,["deriveKey"]);
+    const derive=salt=>crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:600000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+    const remoteKey=await derive(remote.salt);
+    async function prove(k,p,message){try{if(new TextDecoder().decode(await decrypt(k,p.proof,"proof"))!=="SNP-cache-v1")throw Error("proof")}catch{throw Error(message)}}
+    await prove(remoteKey,remote,"Frase de origen incorrecta o copia dañada. No se guardó nada.");
+    const ids=snapshot.entries.map(r=>r.id),expected=JSON.stringify(snapshot.entries.map(r=>[r.id,r.cipher.byteLength]));
+    if(!ids.length||new Set(ids).size!==ids.length||new TextDecoder().decode(await decrypt(remoteKey,snapshot.seal,"portable-manifest-v1"))!==expected)throw Error("Inventario de copia alterado");
+    const tx0=d.transaction(["profile","data","sizes"]),[local,keys,rows]=await Promise.all([request(tx0.objectStore("profile").get("v1")),request(tx0.objectStore("data").getAllKeys()),request(tx0.objectStore("sizes").getAll())]);
+    if(keys.length!==rows.length||keys.some(id=>!ids.includes(id)||!rows.some(r=>r.id===id))||keys.length&&!local)throw Error("Inventario local incompatible. No se modificó.");
+    const preserve=keys.length>0,localKey=preserve?await derive(local.salt):remoteKey;
+    if(preserve)await prove(localKey,local,"La frase original no abre la colección local con archivos. Se conservaron sin cambios.");
+    const kept=new Map(),add=[];
+    for(const r of snapshot.entries){
+      if(r.cipher.byteLength>MAX+16)throw Error("Registro demasiado grande");
+      const bytes=await decrypt(remoteKey,r,r.id);await validate(r.id,bytes);
+      if(keys.includes(r.id)){
+        const old=await request(d.transaction("data").objectStore("data").get(r.id)),row=rows.find(x=>x.id===r.id);
+        if(!old||old.iv.byteLength+old.cipher.byteLength!==row.size)throw Error("Copia local inconsistente");
+        await validate(r.id,await decrypt(localKey,old,r.id));kept.set(r.id,{iv:old.iv,size:old.cipher.byteLength});
+      }else{const record=preserve?await encrypt(localKey,bytes,r.id):{iv:r.iv,cipher:r.cipher};add.push({id:r.id,...record})}
+    }
+    if(g!==generation)throw Error("Operación cancelada");
+    const same=(a,b)=>!!a&&!!b&&String(new Uint8Array(a))===String(new Uint8Array(b));
+    const tx=d.transaction(["profile","data","sizes"],"readwrite"),done=complete(tx),profiles=tx.objectStore("profile"),data=tx.objectStore("data"),sizes=tx.objectStore("sizes");
+    const check=profiles.get("v1"),ks=data.getAllKeys(),ss=sizes.getAll();
+    let pending=3;
+    function checked(){
+      if(--pending)return;
+      const p=check.result,k=ks.result,s=ss.result;
+      if(g!==generation||!!p!==!!local||local&&(!same(p.salt,local.salt)||!same(p.proof.iv,local.proof.iv))||k.length!==keys.length||k.some(id=>!keys.includes(id))||s.length!==rows.length||s.some(r=>!rows.some(o=>o.id===r.id&&o.size===r.size&&o.at===r.at))){tx.abort();return}
+      let remaining=keys.length;
+      function write(){if(!preserve)profiles.put(remote,"v1");for(const r of add){data.add({iv:r.iv,cipher:r.cipher},r.id);sizes.add({id:r.id,size:r.cipher.byteLength+r.iv.byteLength,at:Date.now()})}}
+      if(!remaining){write();return}
+      for(const id of keys){const req=data.get(id);req.onsuccess=()=>{const r=req.result,v=kept.get(id);if(!r||!same(r.iv,v.iv)||r.cipher.byteLength!==v.size){tx.abort();return}if(!--remaining)write()}}
+    }
+    check.onsuccess=ks.onsuccess=ss.onsuccess=checked;
+    await done;lock();return {added:add.length,preserved:keys.length,total:ids.length};
+  }
   async function size(){return (await inspect()).bytes}
-  return {unlock,lock,get,put,purge,size,inspect,snapshot,restore,isUnlocked:()=>!!key,max:MAX};
+  return {unlock,lock,get,put,purge,size,inspect,snapshot,restore,recover,isUnlocked:()=>!!key,max:MAX};
 };
