@@ -62,3 +62,6 @@ Cierre de SN-BDA-03.2 (8 de diciembre de 2026): el propietario comunica que la e
 Antes de cualquier nueva instrucción, consultar este expediente, los commits y las evidencias de aceptación. Actualizar este mismo registro al cerrar una etapa o cambiar una decisión autorizada, conservando el historial Git. Distinguir código implementado, despliegue, prueba técnica y aceptación real. No declarar protección formal de rama ni respaldo íntegro de originales por la sola existencia de este documento.
 
 Estado de corte: SN-BDA-03.2 aceptada; SN-BDA-04, 04.1 y 04.2 implementadas, aceptación funcional pendiente; SN-BDA-05 siguiente etapa planificada y no iniciada; SN-BDA-06 a SN-BDA-12 pendientes.
+
+## Ajuste de presentación solicitado el 9 de diciembre de 2026
+Eliminar de las vistas ordinarias los IDs internos, huellas SHA-256, líneas, nombres de archivo y paneles de trazabilidad; mantener los datos originales, validación y auditoría técnica en su ámbito. Conservar referencias bíblicas, reservas históricas, fechas y lugares. Limpiar resultados al cambiar filtros de cronología/geografía. Esta corrección no abre otra etapa ni autoriza SN-BDA-05; la aceptación funcional sigue pendiente.
