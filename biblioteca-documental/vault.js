@@ -152,6 +152,17 @@ window.SNPBibleVault = function makeVault(owner){
     check.onsuccess=ks.onsuccess=ss.onsuccess=checked;
     await done;lock();return {added:add.length,preserved:keys.length,total:ids.length};
   }
+
+  // Only non-exportable WebCrypto keys, never the original passphrase.
+  function sessionKey(){if(!key||!profile)throw Error("Biblioteca bloqueada");return key}
+  async function resumeSession(candidate){
+    if(!candidate||candidate.type!=="secret"||candidate.extractable!==false||candidate.algorithm?.name!=="AES-GCM"||candidate.algorithm?.length!==256||!candidate.usages.includes("decrypt")||!candidate.usages.includes("encrypt"))throw Error("Clave de sesión inválida");
+    const g=generation,d=await open(),p=await request(d.transaction("profile").objectStore("profile").get("v1"));
+    if(!p)throw Error("No existe biblioteca local");
+    try{if(new TextDecoder().decode(await decrypt(candidate,p.proof,"proof"))!=="SNP-cache-v1")throw Error("proof")}catch{throw Error("La sesión no corresponde a esta biblioteca")}
+    if(g!==generation)throw Error("Sesión cancelada");
+    profile=p;key=candidate;
+  }
   async function size(){return (await inspect()).bytes}
-  return {unlock,lock,get,put,purge,size,inspect,snapshot,restore,recover,isUnlocked:()=>!!key,max:MAX};
+  return {unlock,lock,get,put,purge,size,inspect,snapshot,restore,recover,sessionKey,resumeSession,isUnlocked:()=>!!key,max:MAX};
 };

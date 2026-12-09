@@ -22,3 +22,5 @@
 #output p{font-size:1.02rem;line-height:1.8}
 #searchBox,#compareOptions{margin-top:1rem}
 @media(max-width:640px){.study-page .module-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.study-page .module-nav a{white-space:normal;text-align:center;padding:.35rem .15rem;font-size:.78rem;line-height:1.25}.study-page .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.study-page label{font-size:.9rem}.study-page main>section{padding:.9rem;scroll-margin-top:145px}.study-page .actions button,.study-page .actions a{font-size:.88rem}.study-page input,.study-page select{width:100%}}
+
+.session-note{font-size:.85rem;color:var(--muted);margin:.35rem 0}.session-note:empty{display:none}#bibleSessionFields details,#docsSessionFields details{margin:.55rem 0}#bibleSessionFields input[type=checkbox],#docsSessionFields input[type=checkbox]{width:auto}
