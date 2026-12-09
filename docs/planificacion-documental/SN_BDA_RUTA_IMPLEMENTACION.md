@@ -33,7 +33,7 @@ Fecha de corte: 9 de diciembre de 2026.
 Las denominaciones de las etapas futuras recuperan la ruta acordada; sus contratos técnicos particulares se definirán al autorizar cada etapa, sin alterar el orden ni introducir nuevas subetapas innecesarias.
 
 ## Punto exacto de continuación
-SN-BDA-04, SN-BDA-04.1 y SN-BDA-04.2 ya implementadas. El punto de continuidad es la aceptación funcional de lo implementado, sin repetir código ni crear subetapas. SN-BDA-05 (contexto bíblico) es la siguiente etapa del plan, no iniciada ni autorizada todavía.
+SN-BDA-04 y sus correcciones aceptadas por el propietario. El punto de continuidad actual es SN-BDA-05 (contexto bíblico), implementada y en verificación. SN-BDA-06 (Strong) es la siguiente etapa del plan y no se ha iniciado.
 
 Cierre de SN-BDA-03.2 (8 de diciembre de 2026): el propietario comunica que la etapa está completada y solicita continuar. GitHub acredita repositorio dedicado privado con rama main, commit de inicialización de biblioteca cifrada 891456e794ef6704e5af10f3376a303815036b52, manifiesto y 27 fragmentos. El inventario comunicado por el propietario comprende 10 Biblias, 74 documentos y 105,6 MiB cifrados. La corrección r4 está registrada en 60e416948aac46fbfac27d71cb2d42d39adbdd7a. Se distingue aceptación del propietario de una prueba física independiente, que no se ejecutó desde este chat. No se afirma sincronización continua, contraseña única ni verificación de revocación de credenciales; mantener credencial de solo lectura para recuperación y revocar la de escritura tras activación. No publicar paquetes ni credenciales. No repetir SN-BDA-03.2 por falta de acceso a la pantalla del propietario.
 
@@ -61,10 +61,10 @@ Cierre de SN-BDA-03.2 (8 de diciembre de 2026): el propietario comunica que la e
 ## Continuidad permanente
 Antes de cualquier nueva instrucción, consultar este expediente, los commits y las evidencias de aceptación. Actualizar este mismo registro al cerrar una etapa o cambiar una decisión autorizada, conservando el historial Git. Distinguir código implementado, despliegue, prueba técnica y aceptación real. No declarar protección formal de rama ni respaldo íntegro de originales por la sola existencia de este documento.
 
-Estado de corte: SN-BDA-03.2 aceptada; SN-BDA-04, 04.1 y 04.2 implementadas, aceptación funcional pendiente; SN-BDA-05 siguiente etapa planificada y no iniciada; SN-BDA-06 a SN-BDA-12 pendientes.
+Estado de corte: SN-BDA-03.2 y SN-BDA-04 aceptadas por el propietario; SN-BDA-05 implementada, verificación y aceptación pendientes; SN-BDA-06 a SN-BDA-12 pendientes.
 
 ## Ajuste de presentación solicitado el 9 de diciembre de 2026
-Eliminar de las vistas ordinarias los IDs internos, huellas SHA-256, líneas, nombres de archivo y paneles de trazabilidad; mantener los datos originales, validación y auditoría técnica en su ámbito. Conservar referencias bíblicas, reservas históricas, fechas y lugares. Limpiar resultados al cambiar filtros de cronología/geografía. Esta corrección no abre otra etapa ni autoriza SN-BDA-05; la aceptación funcional sigue pendiente.
+Eliminar de las vistas ordinarias los IDs internos, huellas SHA-256, líneas, nombres de archivo y paneles de trazabilidad; mantener los datos originales, validación y auditoría técnica en su ámbito. Conservar referencias bíblicas, reservas históricas, fechas y lugares. Limpiar resultados al cambiar filtros de cronología/geografía. Esta corrección fue aceptada posteriormente por el propietario al autorizar SN-BDA-05.
 
 ## Continuidad SN-BDA-05 — 9 de diciembre de 2026
 El propietario declaró conforme SN-BDA-04 y autorizó SN-BDA-05. Se conserva la preferencia de no mostrar IDs, trazabilidad ni detalles de auditoría. SN-BDA-05 ofrece una vista de contexto por libro, tema y búsqueda: autoría y composición, destinatarios, contexto histórico/social/cultural, arqueología, propósito, pactos y relaciones bíblicas. Usa los encabezados de los documentos privados existentes, cotejados en ejemplos de Génesis, Éxodo y Juan; no genera nuevos datos ni afirma cobertura semántica exhaustiva de todos los originales. Conserva citas, hipótesis y reservas. No modifica la biblioteca cifrada ni el acceso. Verificación y aceptación pendientes; SN-BDA-06 no iniciada. Este corte sustituye el estado de continuidad anterior, conservado como antecedente.
