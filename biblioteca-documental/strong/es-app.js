@@ -1,6 +1,6 @@
 "use strict";
 (()=>{
- const $=id=>document.getElementById(id), M=window.SNStrongES,V=window.SNPBibleVault("documentos-locales-v1"),S=window.SNBDASession;
+ const $=id=>document.getElementById(id), M=window.SNStrongES,I=window.SNStrongImport,V=window.SNPBibleVault("documentos-locales-v1"),S=window.SNBDASession;
  const MAX=16*1024*1024,AAD=new TextEncoder().encode("SN-BDA-STRONG-ES-1|Editorial Caribe 2002"),dec=new TextDecoder("utf-8",{fatal:true});
  let pack=null,results=[],page=0,busy=false,epoch=0;
  const status=s=>$("esStatus").textContent=s;
@@ -12,10 +12,10 @@
  function parse(b){if(b.byteLength>MAX)throw Error("Paquete demasiado grande.");return M.validate(JSON.parse(dec.decode(b)))}
  async function seal(bytes){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:AAD},V.sessionKey(),bytes));const out=new Uint8Array(12+c.length);out.set(iv);out.set(c,12);return out}
  async function unseal(bytes){if(bytes.byteLength<28||bytes.byteLength>MAX+28)throw Error("Copia cifrada no válida.");try{return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes.slice(0,12),additionalData:AAD},V.sessionKey(),bytes.slice(12)))}catch{throw Error("La copia no corresponde a la clave de tu biblioteca documental.")}}
- function sync(){const u=V.isUnlocked();$("esAccess").hidden=u;$("esActions").hidden=!u;$("esLookup").hidden=!u||!pack;$("esSetup").hidden=!u;for(const id of ["esUnlock","esFile","esImport","esPublish","esRetrieve","esSearch","esTerm","esLanguage","esToken"])$(id).disabled=busy; $("esPublish").disabled=busy||!pack;$("esLock").disabled=busy;}
+ function sync(){const u=V.isUnlocked();$("esAccess").hidden=u;$("esActions").hidden=!u;$("esLookup").hidden=!u||!pack;$("esSetup").hidden=!u;for(const id of ["esUnlock","esFile","esImportLanguage","esImport","esPublish","esRetrieve","esSearch","esTerm","esLanguage","esToken"])$(id).disabled=busy; $("esPublish").disabled=busy||!pack;$("esLock").disabled=busy;}
  function present(p){if(!V.isUnlocked())throw Error("Sesión cerrada.");pack=p;results=[];page=0;render();$("esEdition").textContent=p?p.counts.H.toLocaleString("es-PE")+" entradas de hebreo/arameo y "+p.counts.G.toLocaleString("es-PE")+" de griego. "+(p.status==="partial-review"?"Colección parcial: transcripción de los originales pendiente de revisión, especialmente las formas hebreas.":"Colección revisada según el paquete importado."):"La edición española aún no está disponible en este navegador.";sync()}
- async function load(){const bytes=await read();present(bytes?parse(await unseal(new Uint8Array(bytes))):null);status(bytes?"Diccionario privado disponible.":"Importa tu paquete español o recupera la copia privada.")}
- function clear(){epoch++;V.lock();pack=null;results=[];page=0;render();$("esEdition").textContent="";$("esTerm").value="";$("esFile").value="";$("esToken").value="";sync();status("Biblioteca bloqueada.")}
+ async function load(){const bytes=await read();present(bytes?parse(await unseal(new Uint8Array(bytes))):null);status(bytes?"Diccionario privado disponible.":"Importa tus archivos PDF, HTML o JSON, o recupera la copia privada.")}
+ function clear(){epoch++;$("esImportResult").replaceChildren();V.lock();pack=null;results=[];page=0;render();$("esEdition").textContent="";$("esTerm").value="";$("esFile").value="";$("esToken").value="";sync();status("Biblioteca bloqueada.")}
  async function run(fn){if(busy)return;busy=true;sync();try{await fn()}catch(e){status("No completado: "+e.message)}finally{busy=false;$("esPass").value="";$("esToken").value="";sync()}}
  function render(){const out=$("esResults");out.replaceChildren();for(const [code,vs] of results.slice(page*20,page*20+20)){
   const card=el("article");card.className="lex-card";card.append(el("h3",code));
@@ -36,7 +36,23 @@
  function protects(old,next){if(old&&Object.keys(old.entries).some(k=>!next.entries[k]))throw Error("La nueva colección eliminaría entradas existentes.");if(old?.status==="reviewed"&&next.status!=="reviewed")throw Error("No se reemplaza una colección revisada por una parcial.")}
  $("esUnlock").onclick=()=>run(async()=>{await V.unlock($("esPass").value,"unlock");await load()});
  $("esLock").onclick=()=>run(async()=>{await S?.end();clear()});
- $("esImport").onclick=()=>run(async()=>{const file=$("esFile").files[0];if(!file||file.size>MAX)throw Error("Selecciona el paquete español.");const bytes=new Uint8Array(await file.arrayBuffer()),p=parse(bytes);protects(pack,p);if(!confirm("¿Conservar esta colección para tu consulta privada?"))return;const mark=epoch,cipher=await seal(bytes);if(mark!==epoch)throw Error("Sesión cerrada.");await save(cipher);present(p);$("esFile").value="";status("Colección guardada en este navegador.")});
+ $("esImport").onclick=()=>run(async()=>{
+ const files=Array.from($("esFile").files),lang=$("esImportLanguage").value,out=$("esImportResult");out.replaceChildren();
+ if(!files.length)throw Error("Selecciona uno o varios PDF, HTML o JSON.");if(files.length>30)throw Error("Selecciona hasta 30 archivos a la vez.");
+ if(!confirm("Confirma que estos archivos corresponden a tu edición española de Editorial Caribe y que puedes conservarlos para consulta privada."))return;
+ const mark=epoch;let next=pack,ok=0,failed=0,added=0,duplicates=0,variants=0,skipped=0,alerts=0;
+ for(let i=0;i<files.length;i++){const file=files[i];if(mark!==epoch||!V.isUnlocked())throw Error("Sesión cerrada.");status("Procesando archivo "+(i+1)+" de "+files.length+"…");
+  try{const r=await I.readFile(file,lang,(n,total)=>status("Archivo "+(i+1)+" de "+files.length+": página "+n+" de "+total));if(mark!==epoch)throw Error("Sesión cerrada.");
+   if(r.pack.sources.length===1&&r.pack.sources[0].sha256&&next?.sources.some(x=>x.sha256===r.pack.sources[0].sha256)){duplicates+=Object.keys(r.pack.entries).length;ok++;out.append(el("p",file.name+": ya incorporado."));continue}
+   const m=I.merge(next,r.pack);next=m.pack;ok++;added+=m.added;duplicates+=m.duplicates;variants+=m.variants;skipped+=m.skipped;alerts+=r.warnings.length;
+   const p=el("p",file.name+": "+m.added+" entradas nuevas"+(r.warnings.length?" · "+r.warnings.length+" advertencias de lectura":"")+".");out.append(p);
+  }catch(e){if(mark!==epoch)throw Error("Sesión cerrada.");failed++;out.append(el("p",file.name+": "+e.message))}
+ }
+ if(!ok||!next)throw Error("No se importaron archivos. Se conservó la colección anterior.");
+ protects(pack,next);const bytes=new TextEncoder().encode(JSON.stringify(next));if(bytes.byteLength>MAX)throw Error("Colección demasiado grande; no se modificaron los datos.");
+ const cipher=await seal(bytes);if(mark!==epoch||!V.isUnlocked())throw Error("Sesión cerrada.");await save(cipher);present(next);$("esFile").value="";
+ status(ok+" archivos procesados · "+added+" entradas nuevas · "+duplicates+" duplicados · "+variants+" lecturas por cotejar"+(skipped?" · "+skipped+" variantes no incorporadas":"")+(alerts?" · "+alerts+" alertas de extracción":"")+(failed?" · "+failed+" archivos no importados":"")+". Colección guardada.");
+ });
  $("esPublish").onclick=()=>run(async()=>{if(!pack)throw Error("Importa la colección primero.");if(!confirm("¿Guardar una copia cifrada de tu diccionario en el repositorio privado autorizado?"))return;const c=remote($("esToken").value.trim());await c.check();const old=await c.meta();if(old){const existing=parse(await unseal(await c.get(old)));protects(existing,pack)}const bytes=await read();if(!bytes)throw Error("No hay colección local.");await c.check();if(!V.isUnlocked())throw Error("Sesión cerrada.");await c.put(new Uint8Array(bytes),old);const confirmed=await c.meta();if(!confirmed||confirmed.size!==bytes.byteLength)throw Error("No se pudo confirmar la copia.");status("Copia española cifrada guardada. Revoca el permiso de escritura cuando termines.")});
  $("esRetrieve").onclick=()=>run(async()=>{const c=remote($("esToken").value.trim());await c.check();const m=await c.meta(),bytes=await c.get(m),p=parse(await unseal(bytes));protects(pack,p);if(!V.isUnlocked())throw Error("Sesión cerrada.");await save(bytes);present(p);status("Diccionario español recuperado.")});
  $("esLookup").addEventListener("submit",e=>{e.preventDefault();if(!pack)return;results=M.search(pack,$("esTerm").value,$("esLanguage").value);page=0;render();status(results.length?results.length+" resultados.":"No se encontró en esta colección. Puede faltar en el lote parcial.")});
