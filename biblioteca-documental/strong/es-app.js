@@ -12,10 +12,10 @@
  function parse(b){if(b.byteLength>MAX)throw Error("Paquete demasiado grande.");return M.validate(JSON.parse(dec.decode(b)))}
  async function seal(bytes){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:AAD},V.sessionKey(),bytes));const out=new Uint8Array(12+c.length);out.set(iv);out.set(c,12);return out}
  async function unseal(bytes){if(bytes.byteLength<28||bytes.byteLength>MAX+28)throw Error("Copia cifrada no válida.");try{return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes.slice(0,12),additionalData:AAD},V.sessionKey(),bytes.slice(12)))}catch{throw Error("La copia no corresponde a la clave de tu biblioteca documental.")}}
- function sync(){const u=V.isUnlocked();$("esAccess").hidden=u;$("esActions").hidden=!u;$("esLookup").hidden=!u||!pack;$("esSetup").hidden=!u;for(const id of ["esUnlock","esFile","esImportLanguage","esImport","esPublish","esRetrieve","esSearch","esTerm","esLanguage","esToken"])$(id).disabled=busy; $("esPublish").disabled=busy||!pack;$("esLock").disabled=busy;}
- function present(p){if(!V.isUnlocked())throw Error("Sesión cerrada.");pack=p;results=[];page=0;render();$("esEdition").textContent=p?p.counts.H.toLocaleString("es-PE")+" entradas de hebreo/arameo y "+p.counts.G.toLocaleString("es-PE")+" de griego. "+(p.status==="partial-review"?"Colección parcial: transcripción de los originales pendiente de revisión, especialmente las formas hebreas.":"Colección revisada según el paquete importado."):"La edición española aún no está disponible en este navegador.";sync()}
+ function sync(){const u=V.isUnlocked();$("esAccess").hidden=u;$("esActions").hidden=!u;$("esLookup").hidden=!u||!pack;$("esSetup").hidden=!u;for(const id of ["esUnlock","esFile","esImportLanguage","esImport","esPublish","esRetrieve","esSearch","esTerm","esLanguage","esToken"])$(id).disabled=busy; $("esPublish").disabled=busy||!pack;$("esLock").disabled=busy;$("esCoverage").disabled=busy||!pack;}
+ function present(p){if(!V.isUnlocked())throw Error("Sesión cerrada.");pack=p;$("esCoverageResult").replaceChildren();results=[];page=0;render();$("esEdition").textContent=p?p.counts.H.toLocaleString("es-PE")+" entradas de hebreo/arameo y "+p.counts.G.toLocaleString("es-PE")+" de griego. "+(p.status==="partial-review"?"Colección parcial: transcripción de los originales pendiente de revisión, especialmente las formas hebreas.":"Colección revisada según el paquete importado."):"La edición española aún no está disponible en este navegador.";sync()}
  async function load(){const bytes=await read();present(bytes?parse(await unseal(new Uint8Array(bytes))):null);status(bytes?"Diccionario privado disponible.":"Importa tus archivos PDF, HTML o JSON, o recupera la copia privada.");if(pack)followLink()}
- function clear(){epoch++;$("esImportResult").replaceChildren();V.lock();pack=null;results=[];page=0;render();$("esEdition").textContent="";$("esTerm").value="";$("esFile").value="";$("esToken").value="";sync();status("Biblioteca bloqueada.")}
+ function clear(){epoch++;$("esCoverageResult").replaceChildren();$("esImportResult").replaceChildren();V.lock();pack=null;results=[];page=0;render();$("esEdition").textContent="";$("esTerm").value="";$("esFile").value="";$("esToken").value="";sync();status("Biblioteca bloqueada.")}
  async function run(fn){if(busy)return;busy=true;sync();try{await fn()}catch(e){status("No completado: "+e.message)}finally{busy=false;$("esPass").value="";$("esToken").value="";sync()}}
  function link(label,href){const a=el("a",label);a.href=href;return a}
  function study(card,code,vs){
@@ -74,6 +74,19 @@
  });
  $("esPublish").onclick=()=>run(async()=>{if(!pack)throw Error("Importa la colección primero.");if(!confirm("¿Guardar una copia cifrada de tu diccionario en el repositorio privado autorizado?"))return;const c=remote($("esToken").value.trim());await c.check();const old=await c.meta();if(old){const existing=parse(await unseal(await c.get(old)));protects(existing,pack)}const bytes=await read();if(!bytes)throw Error("No hay colección local.");await c.check();if(!V.isUnlocked())throw Error("Sesión cerrada.");await c.put(new Uint8Array(bytes),old);const confirmed=await c.meta();if(!confirmed||confirmed.size!==bytes.byteLength)throw Error("No se pudo confirmar la copia.");status("Copia española cifrada guardada. Revoca el permiso de escritura cuando termines.")});
  $("esRetrieve").onclick=()=>run(async()=>{const c=remote($("esToken").value.trim());await c.check();const m=await c.meta(),bytes=await c.get(m),p=parse(await unseal(bytes));protects(pack,p);if(!V.isUnlocked())throw Error("Sesión cerrada.");await save(bytes);present(p);status("Diccionario español recuperado.")});
+ $("esCoverage").onclick=()=>run(async()=>{
+ const mark=epoch,out=$("esCoverageResult"),snapshot=pack;out.replaceChildren();if(!snapshot)return;
+ status("Comprobando el diccionario completo…");
+ for(const [p,label] of [["H","Hebreo y arameo"],["G","Griego"]]){
+  const lexical=await T.stepInventory(p);if(mark!==epoch||!V.isUnlocked()||pack!==snapshot)return;
+  const c=T.coverage(snapshot,p,lexical),section=el("div");section.append(el("h3",label),el("p",c.present.toLocaleString("es-PE")+" de "+c.expected.toLocaleString("es-PE")+" números esperados en la edición española."));
+  for(const [name,keys] of [["Faltan en la edición española importada",c.missing],["Entradas con lema o definición incompletos",c.incomplete],["Lecturas alternativas por cotejar",c.variants],["Fuera del inventario de importación",c.extra],["Sin entrada complementaria en STEP",c.noLexical],["Sin categoría gramatical interpretable",c.noGrammar]]){
+   if(!keys.length)continue;const d=el("details");d.append(el("summary",name+" ("+keys.length.toLocaleString("es-PE")+")"),el("p",keys.join(", ")));section.append(d)
+  }
+  if(!c.missing.length&&!c.incomplete.length&&!c.extra.length)section.append(el("p","Cobertura numérica completa según el inventario de importación."));out.append(section)
+ }
+ status("Revisión de cobertura realizada en tu navegador. No se modificaron las entradas.")
+ });
  function lookup(){if(!pack||!V.isUnlocked())return;results=M.search(pack,$("esTerm").value,$("esLanguage").value);page=0;render();status(results.length?results.length+" resultados.":"No se encontró en esta colección. Puede faltar en el lote parcial.")}
  function followLink(){const q=new URLSearchParams(location.hash.slice(1)).get("buscar");if(!q||!pack||!V.isUnlocked())return;$("esTerm").value=q.slice(0,150);$("esLanguage").value="all";lookup()}
  window.addEventListener("hashchange",followLink);$("esLookup").addEventListener("submit",e=>{e.preventDefault();lookup()});
