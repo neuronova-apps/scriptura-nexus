@@ -55,3 +55,21 @@ test("SN-BDA-08: destino privado separado y sin sobrescritura",async()=>{
  const requests=[],transport=async(url,opts)=>{requests.push([url,opts.method]);return {ok:true,status:200,json:async()=>url.endsWith("scriptura-nexus-biblioteca-privada")?{full_name:"neuronova-apps/scriptura-nexus-biblioteca-privada",private:true,visibility:"private",default_branch:"main"}:{sha:"a".repeat(40),size:100}}};
  const remote=P.remote("github_pat_synthetic",transport);await assert.rejects(remote.publish(new Uint8Array(100)),/sobrescribirá/);assert.ok(requests.some(([u])=>u.includes("/contents/biblia-estudio/coleccion.bin")));assert.ok(requests.every(([,m])=>m==="GET"))
 });
+
+require("../biblioteca-documental/estudio/conciliacion.js");const R=globalThis.SNBDA08Reconcile;
+const heading=(ordinal,text,bookBoundary=false)=>({...block(ordinal,text),center:true,bookBoundary,boundary:bookBoundary});
+test("SN-BDA-08: resumen de salmo con encabezado explícito, sin rango fabricado",()=>{
+ const blocks=[heading(0,"SALMO 139"),block(1,"Resumen sintético del capítulo.")],rows=M.extract(blocks,"AT","a.html");
+ const q=R.reconcile([{file:"a.html",testament:"AT",blocks}],rows,["PSA:139"]);
+ assert.equal(q.recovered.length,1);assert.equal(rows[1].reason,"comentario-por-encabezado");assert.deepEqual(rows[1].loc,{book:"PSA",chapter:139,endChapter:139,first:"",last:""});assert.equal(M.audit([],M.catalog(rows)).counts.chapters,1)
+});
+test("SN-BDA-08: libro de capítulo único requiere título y cuerpo",()=>{
+ const blocks=[heading(0,"LA SEGUNDA EPISTOLA GENERAL DE SAN JUAN",true),heading(1,"CAPITULO"),block(2,"Comentario sintético.")],rows=M.extract(blocks,"NT","a.html");
+ const q=R.reconcile([{file:"a.html",testament:"NT",blocks}],rows,["2JN:1","3JN:1"]);assert.equal(q.recovered[0].chapter,"2JN:1");assert.equal(rows.find(r=>r.ordinal===2).loc.book,"2JN");
+ const empty=[heading(0,"SALMO 139")],r=M.extract(empty,"AT","a.html");assert.equal(R.reconcile([{file:"a.html",testament:"AT",blocks:empty}],r,["PSA:139"]).recovered.length,0)
+});
+test("SN-BDA-08: no se asigna por cita incidental, capítulo ambiguo ni título previo ajeno",()=>{
+ const blocks=[heading(0,"CAPITULO 39"),block(1,"Cita secundaria.","https://ref.ly/Job39.1","1","véase")],rows=M.extract(blocks,"AT","a.html");
+ const q=R.reconcile([{file:"a.html",testament:"AT",blocks}],rows,["JOB:39"]);assert.equal(q.recovered.length,0);assert.ok(q.candidates.length>0);assert.ok(rows.every(r=>!r.loc));
+ const bad=[heading(0,"SALMO 139"),marked(1,"Texto sintético",[["https://ref.ly/Job39.1","1",true]])],r=M.extract(bad,"AT","a.html");assert.equal(R.reconcile([{file:"a.html",testament:"AT",blocks:bad}],r,["PSA:139"]).recovered.length,0)
+});

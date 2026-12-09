@@ -1,6 +1,6 @@
 "use strict";
 (function(){
- const $=id=>document.getElementById(id),M=window.SNBDA08,L=window.SNBDA07Links,P=window.SNBDA08Private,C=window.SNBDA08Cache,V=window.SNPBibleVault("documentos-locales-v1"),S=window.SNBDASession;
+ const $=id=>document.getElementById(id),M=window.SNBDA08,L=window.SNBDA07Links,P=window.SNBDA08Private,C=window.SNBDA08Cache,V=window.SNPBibleVault("documentos-locales-v1"),S=window.SNBDASession,R=window.SNBDA08Reconcile;
  let rows=[],report=null,busy=false,files=[],stored=false,epoch=0;
  const add=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
  const option=(select,value,label)=>{const e=add(select,"option",label);e.value=value;return e};
@@ -19,7 +19,7 @@
  function chapters(){const b=M.books.find(b=>b.code===$("book").value);$("chapter").replaceChildren();if(!b)return;for(let c=1;c<=b.chapters;c++)option($("chapter"),String(c),String(c));$("reader").href=coordHref(b.code,1)}
  function renderRecord(parent,r){
   const box=add(parent,"article","");if(r.loc&&r.reason==="referencia-inicial")add(box,"h3",L.fullLabel({book:r.loc.book,chapter:String(r.loc.chapter),first:r.loc.first,last:r.loc.endChapter===r.loc.chapter?r.loc.last:""})+(r.loc.endChapter!==r.loc.chapter?" – "+r.loc.endChapter+":"+r.loc.last:""));
-  if(r.reason==="continuacion-contextual")add(box,"p","Continuación del comentario, sin versículo propio confirmado.");if(["comentario-capitulo","comentario-contextual-capitulo"].includes(r.reason))add(box,"p","Comentario del capítulo; no se asigna un rango de versículos al párrafo completo.");
+  if(r.reason==="continuacion-contextual")add(box,"p","Continuación del comentario, sin versículo propio confirmado.");if(["comentario-capitulo","comentario-contextual-capitulo","comentario-por-encabezado"].includes(r.reason))add(box,"p","Comentario del capítulo; no se asigna un rango de versículos al párrafo completo.");
   const p=add(box,r.reason==="encabezado-confirmado"?"h3":"p",r.text);p.dir="auto";
   if(r.images)add(box,"p","Recurso gráfico original no incorporado.");
   const refs=L.collect({blocks:[r]});if(refs.length){const d=add(box,"details","");add(d,"summary","Referencias bíblicas");for(const x of refs){const p=add(d,"p","");if(x.state==="linked")link(p,x.label,x.href);else p.textContent=x.label+" (sin enlace local confirmado)"}}
@@ -28,7 +28,7 @@
  $("book").onchange=()=>{chapters();$("output").replaceChildren();$("queryStatus").textContent=""};$("chapter").onchange=()=>{$("reader").href=coordHref($("book").value,Number($("chapter").value));$("output").replaceChildren();$("queryStatus").textContent=""};$("lookup").onsubmit=e=>{e.preventDefault();read()};
  $("files").onchange=()=>{if(busy||stored)return;clear();files=[...$("files").files];$("status").textContent=files.length+" archivos seleccionados."};
  async function prepare(source,mark){
-  clear();const inventory=[],parsed=[],seen=new Set();let total=0;
+  clear();const inventory=[],parsed=[],samples=[],seen=new Set();let total=0;
    for(const [i,f] of source.entries()){
     if(mark!==epoch)throw Error("Sesión cerrada.");$("status").textContent="Preparando "+(i+1)+" de "+source.length+"…";
     try{total+=f.size;if(total>256*1024*1024||f.size>32*1024*1024||!(/\.html?$/i.test(f.name)))throw Error("Formato o tamaño no admitido");
@@ -36,13 +36,16 @@
      if(seen.has(sha256)){inventory.push({name:f.name,bytes:f.size,sha256,testament:"duplicate"});continue}seen.add(sha256);
      const decoded=M.decode(bytes),text=decoded.text;
      const t=document.createElement("template");t.innerHTML=text;t.content.querySelectorAll("script,style,iframe,object,embed,link,meta,noscript").forEach(x=>x.remove());
-     const r=M.inspect(t.content,f.name);inventory.push({name:f.name,bytes:f.size,sha256,testament:r.testament,encodingReplacements:decoded.replacements,paragraphs:r.blocks.length,assigned:r.rows.filter(x=>x.loc).length,unassigned:r.rows.filter(x=>!x.loc).length});parsed.push(...r.rows)
+     const r=M.inspect(t.content,f.name);inventory.push({name:f.name,bytes:f.size,sha256,testament:r.testament,encodingReplacements:decoded.replacements,paragraphs:r.blocks.length,assigned:r.rows.filter(x=>x.loc).length,unassigned:r.rows.filter(x=>!x.loc).length});parsed.push(...r.rows);samples.push({file:f.name,testament:r.testament,blocks:r.blocks})
     }catch{inventory.push({name:f.name,bytes:f.size,testament:"error"})}
    }
-   if(mark!==epoch)throw Error("Sesión cerrada.");const catalog=M.catalog(parsed),audit=M.audit(inventory,catalog);activate(audit,catalog)
+   if(mark!==epoch)throw Error("Sesión cerrada.");const baseline=M.audit(inventory,M.catalog(parsed)),reconciliation=R.reconcile(samples,parsed,baseline.missing);
+   const countsByFile=new Map();for(const r of parsed){if(!countsByFile.has(r.file))countsByFile.set(r.file,{assigned:0,unassigned:0});countsByFile.get(r.file)[r.loc?"assigned":"unassigned"]++}
+   for(const f of inventory){if(countsByFile.has(f.name))Object.assign(f,countsByFile.get(f.name))}
+   const catalog=M.catalog(parsed),audit=M.audit(inventory,catalog);audit.reconciliation=reconciliation;activate(audit,catalog)
  }
- function activate(audit,catalog){rows=catalog;report=audit;const c=report.counts,out=$("inventory");out.replaceChildren();add(out,"p",c.AT+" de 26 HTML del AT · "+c.NT+" de 22 del NT · "+c.unknown+" no identificados o no examinados · "+c.duplicates+" duplicados físicos.");add(out,"p",c.books+" de 66 libros · "+c.chapters+" de 1.189 capítulos con comentario reconocido por referencia inicial o marcas editoriales · "+c.overlaps+" capítulos con fuentes solapadas.");add(out,"p",c.records+" bloques conservados · "+c.unassigned+" sin coordenada confirmada · "+c.exactRepeats+" repeticiones exactas.");add(out,"p",c.chapterLevelRecords+" bloques reconocidos mediante marcas editoriales · "+c.encodingReplacements+" caracteres de sustitución detectados al leer UTF-8 (conservados como reserva).");add(out,"p","La cobertura indicada no garantiza que todos los versículos tengan comentario propio.");
-   const d=add(out,"details","");add(d,"summary","Capítulos sin comentario reconocido");for(const x of report.missing)add(d,"p",x);
+ function activate(audit,catalog){rows=catalog;report=audit;const c=report.counts,out=$("inventory");out.replaceChildren();add(out,"p",c.AT+" de 26 HTML del AT · "+c.NT+" de 22 del NT · "+c.unknown+" no identificados o no examinados · "+c.duplicates+" duplicados físicos.");add(out,"p",c.books+" de 66 libros · "+c.chapters+" de 1.189 capítulos con comentario reconocido por referencias, marcas o encabezados documentales · "+c.overlaps+" capítulos con fuentes solapadas.");add(out,"p",c.records+" bloques conservados · "+c.unassigned+" sin coordenada confirmada · "+c.exactRepeats+" repeticiones exactas.");add(out,"p",c.chapterLevelRecords+" bloques reconocidos mediante marcas editoriales · "+c.encodingReplacements+" caracteres de sustitución detectados al leer UTF-8 (conservados como reserva).");add(out,"p",c.headingRecords+" bloques vinculados por encabezado explícito del libro o salmo, sin asignación de versículos.");add(out,"p","La cobertura indicada no garantiza que todos los versículos tengan comentario propio.");
+   const d=add(out,"details","");add(d,"summary","Capítulos sin comentario reconocido ("+report.missing.length+")");for(const x of report.missing)add(d,"p",x);if(report.reconciliation){const review=add(out,"details","");add(review,"summary","Conciliación documental");add(review,"p",new Set(report.reconciliation.recovered.map(x=>x.chapter)).size+" capítulos recuperados por encabezado explícito. El informe incluye candidatos estructurales sin textos de comentario.")}
    $("book").replaceChildren();for(const b of M.books)option($("book"),b.code,b.name);chapters();
    const fragments=[...new Set(rows.filter(r=>!r.loc).flatMap(r=>r.sources.map(s=>s.file)))];$("fragmentFile").replaceChildren();for(const f of fragments)option($("fragmentFile"),f,f);
    $("reserved").hidden=!fragments.length;$("lookup").hidden=!rows.some(r=>r.loc);$("intro").textContent=rows.length?"Comentario preparado para esta sesión. Selecciona un libro y capítulo.":"No se reconocieron comentarios de la edición esperada.";$("status").textContent="Preparación local terminada.";if(rows.some(r=>r.loc))$("setup").open=false;
