@@ -33,15 +33,16 @@
    await vault.resumeSession(r.keys[owner]);const latest=await current();if(!valid(latest,readMarker())||latest.id!==r.id){vault.lock();return null}active=r;return {mode:r.trusted?"trusted":"tab",expires:r.expires}
   }catch{vault.lock();return null}
  }
- async function end(){const id=active?.id||readMarker();active=null;if(id)clearMarkers(id);if(timer)clearTimeout(timer);try{if(id)await remove(id);return true}catch{return false}finally{notify()}}
- // Reload protected pages on cross-tab sign-out, expiration, or restoration from
- // the back-forward cache, so old decrypted DOM cannot remain visible.
+ async function end(){const id=active?.id||readMarker();active=null;if(disposeWatch){disposeWatch();disposeWatch=null}if(id)clearMarkers(id);if(timer)clearTimeout(timer);try{if(id)await remove(id);return true}catch{return false}finally{notify()}}
+ // The maximum portable setTimeout delay is 2^31-1 ms (about 24.8 days).
+ // Recheck long trusted sessions periodically instead of overflowing the timer.
  function watch(onLock){
-  if(disposeWatch)disposeWatch();let stopped=false,checking=false;
-  function close(){if(stopped)return;stopped=true;active=null;if(timer)clearTimeout(timer);onLock()}
-  async function check(){if(stopped||checking||!active)return;checking=true;try{const r=await current();if(!valid(r,readMarker())||r.id!==active.id){if(r?.id===active.id&&Date.now()>=r.expires)await remove(r.id);close()}}catch{close()}finally{checking=false}}
-  if(timer)clearTimeout(timer);if(active)timer=setTimeout(()=>{end().catch(()=>{}).finally(close)},Math.max(0,active.expires-Date.now()));
-  const storage=e=>{if(e.key===SIGNAL||e.key===TKEY||e.key===null)check()},visible=()=>{if(!document.hidden)check()},pageshow=e=>{if(e.persisted){if(active)check();else onLock()}};root.addEventListener("storage",storage);document.addEventListener("visibilitychange",visible);root.addEventListener("pageshow",pageshow);disposeWatch=()=>{stopped=true;root.removeEventListener("storage",storage);document.removeEventListener("visibilitychange",visible);root.removeEventListener("pageshow",pageshow);if(timer)clearTimeout(timer)};
+  if(disposeWatch)disposeWatch();let stopped=false,checking=false;const id=active?.id;
+  function close(){if(stopped||active?.id!==id)return;active=null;clearMarkers(id);disposeWatch?.();disposeWatch=null;onLock()}
+  async function check(){if(stopped||checking||active?.id!==id)return;checking=true;try{const r=await current();if(stopped||active?.id!==id)return;if(!valid(r,readMarker())||r.id!==id){if(r?.id===id&&Date.now()>=r.expires)try{await remove(id)}catch{}close()}}catch{close()}finally{checking=false}}
+  function schedule(){if(stopped||active?.id!==id)return;const remaining=active.expires-Date.now();if(remaining<=0){check();return}timer=setTimeout(async()=>{await check();schedule()},Math.min(remaining,3600000))}
+  const storage=e=>{if(e.key===SIGNAL||e.key===TKEY||e.key===null)check()},visible=()=>{if(!document.hidden)check()},pageshow=e=>{if(e.persisted)check()};
+  root.addEventListener("storage",storage);document.addEventListener("visibilitychange",visible);root.addEventListener("pageshow",pageshow);disposeWatch=()=>{stopped=true;root.removeEventListener("storage",storage);document.removeEventListener("visibilitychange",visible);root.removeEventListener("pageshow",pageshow);if(timer)clearTimeout(timer)};schedule();
  }
  root.SNBDASession={start,resume,end,watch};
 })(window);
