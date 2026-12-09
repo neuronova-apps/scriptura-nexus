@@ -1,6 +1,6 @@
 "use strict";
 (()=>{
- const $=id=>document.getElementById(id), M=window.SNStrongES,I=window.SNStrongImport,V=window.SNPBibleVault("documentos-locales-v1"),S=window.SNBDASession;
+ const $=id=>document.getElementById(id), M=window.SNStrongES,I=window.SNStrongImport,T=window.SNStrongStudy,V=window.SNPBibleVault("documentos-locales-v1"),S=window.SNBDASession;
  const MAX=16*1024*1024,AAD=new TextEncoder().encode("SN-BDA-STRONG-ES-1|Editorial Caribe 2002"),dec=new TextDecoder("utf-8",{fatal:true});
  let pack=null,results=[],page=0,busy=false,epoch=0;
  const status=s=>$("esStatus").textContent=s;
@@ -17,10 +17,25 @@
  async function load(){const bytes=await read();present(bytes?parse(await unseal(new Uint8Array(bytes))):null);status(bytes?"Diccionario privado disponible.":"Importa tus archivos PDF, HTML o JSON, o recupera la copia privada.")}
  function clear(){epoch++;$("esImportResult").replaceChildren();V.lock();pack=null;results=[];page=0;render();$("esEdition").textContent="";$("esTerm").value="";$("esFile").value="";$("esToken").value="";sync();status("Biblioteca bloqueada.")}
  async function run(fn){if(busy)return;busy=true;sync();try{await fn()}catch(e){status("No completado: "+e.message)}finally{busy=false;$("esPass").value="";$("esToken").value="";sync()}}
+ function link(label,href){const a=el("a",label);a.href=href;return a}
+ function study(card,code,vs){
+  const detail=el("details"),body=el("div");detail.className="lex-study";detail.append(el("summary","Ampliar estudio de la palabra"),body);card.append(detail);
+  let started=false;detail.ontoggle=async()=>{if(!detail.open||started)return;started=true;const mark=epoch,active=()=>mark===epoch&&V.isUnlocked()&&card.isConnected;
+   body.append(el("h4","Origen de la palabra"));const rel=T.related(code,vs);
+   if(rel.length){const links=el("div");links.className="lex-related";for(const k of rel){const b=el("button",k);b.type="button";b.onclick=()=>{if(!V.isUnlocked()||!pack)return;$("esTerm").value=k;$("esLanguage").value=k[0];results=M.search(pack,k,k[0]);page=0;render();status(results.length?"Entrada relacionada.":"Esta entrada aún no está en tu diccionario.");$("esResults").scrollIntoView({block:"start"})};links.append(b)}body.append(el("p","Números relacionados indicados por Strong (Caribe)."),links)}else body.append(el("p","No se identificaron relaciones numéricas explícitas en la definición."));
+   const gr=el("div");gr.append(el("h4","Categoría gramatical y transliteración"),el("p","Consultando STEP Bible…"));body.append(gr);
+   try{const rows=await T.step(code);if(!active())return;gr.replaceChildren(el("h4","Categoría gramatical y transliteración"));if(rows.length){for(const r of rows){const p=el("p",r.lemma+" · "+r.translit+(T.grammar(r.morph)?" · "+T.grammar(r.morph):""));p.dir="auto";gr.append(p)}gr.append(el("p","Clasificación léxica de STEP Bible, no análisis gramatical de un versículo."))}else gr.append(el("p",code[0]==="H"?"La fuente gramatical hebrea y aramea todavía no está integrada.":"No hay una clasificación griega disponible en esta fuente para la entrada."))}catch{if(!active())return;gr.replaceChildren(el("h4","Categoría gramatical"),el("p","No se pudo consultar STEP Bible."))}
+   const source=link("STEP Bible · Tyndale House Cambridge","https://www.stepbible.org/");source.target="_blank";source.rel="noopener noreferrer";gr.append(source);
+   const d=el("div");d.append(el("h4","Referencias y sentido contextual"),el("p","Consultando tus documentos privados…"));body.append(d);
+   try{const found=await T.documents(V,code,active);if(!found||!active())return;d.replaceChildren(el("h4","Referencias y sentido contextual"));if(!found.checked)d.append(el("p","No hay documentos maestros disponibles para consultar."));else{d.append(el("p",found.matches.length?"Referencias seleccionadas en los documentos maestros. No constituyen un recuento de todas las apariciones bíblicas.":"No se encontró una relación léxica explícita en los documentos consultados."));for(const r of found.matches.slice(0,80)){const item=el("div");item.className="lex-context";item.append(el("h5",r.name));if(r.lemma)item.append(el("p",r.lemma+(r.translit?" · "+r.translit:"")));if(r.gloss)item.append(el("p",r.gloss));if(r.reference)item.append(el("p","Referencias: "+r.reference));if(r.candidate)item.append(el("p",r.shared?"Relación compartida con otras entradas; requiere cotejo.":"Relación léxica candidata según el documento."));const refs=el("div");refs.className="lex-related";for(const ref of r.refs)refs.append(link("Leer "+ref.label,window.SNBDAReferences.href(ref)));if(r.book)refs.append(link("Contexto del libro","../libros/#contexto&libro="+encodeURIComponent(r.book)));item.append(refs);d.append(item)}if(found.matches.length>80)d.append(el("p","Se muestran los primeros 80 resultados."));if(found.failed)d.append(el("p","Algunos documentos no pudieron consultarse."))}
+   }catch{if(!active())return;d.replaceChildren(el("h4","Referencias y sentido contextual"),el("p","No se pudieron consultar tus documentos privados."))}
+   if(!active())return;body.append(el("h4","Recursos complementarios"),el("p","La concordancia completa por ocurrencias, el interlineal LBLA y los comentarios bíblicos aún no están integrados en esta ficha. No se generan datos para sustituirlos.")); 
+  }
+ }
  function render(){const out=$("esResults");out.replaceChildren();for(const [code,vs] of results.slice(page*20,page*20+20)){
-  const card=el("article");card.className="lex-card";card.append(el("h3",code));
+  const card=el("article");card.className="lex-card";card.append(el("h3",code),el("p","Strong · Editorial Caribe (2002)"));
   for(const v of vs){if(vs.length>1)card.append(el("p","Lectura pendiente de cotejo"));if(v.lemma){const h=el("p",v.lemma);h.dir="auto";h.className="lex-meta";card.append(h)}const t=el("p",v.text);t.dir="auto";card.append(t)}
-  const a=el("a","Buscar este número en mis documentos");a.href="../libros/#buscar="+encodeURIComponent(code);card.append(a);out.append(card)
+  const a=el("a","Buscar este número en mis documentos");a.href="../libros/#buscar="+encodeURIComponent(code);card.append(a);study(card,code,vs);out.append(card)
  }$("esPages").hidden=results.length<=20;$("esPrev").disabled=page===0;$("esNext").disabled=(page+1)*20>=results.length;$("esPosition").textContent=results.length?(page*20+1)+"–"+Math.min((page+1)*20,results.length)+" de "+results.length:""}
  function b64(bytes){let s="";for(let i=0;i<bytes.length;i+=32768)s+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(s)}
  function un64(s){if(typeof s!=="string"||s.length>MAX*2)throw Error("Copia remota inválida.");return Uint8Array.from(atob(s.replace(/\s/g,"")),x=>x.charCodeAt(0))}
