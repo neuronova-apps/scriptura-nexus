@@ -68,3 +68,6 @@ Git blob: 0bebdeeec31f93b42ec591909da3f18626a684a8
  * 
  * Ulrik Petersen
  */
+
+### Corpus de apariciones
+STEP Bible (Tyndale House Cambridge / STEPBible.org, CC BY 4.0), TAHOT y TAGNT, [revisión fijada](https://github.com/STEPBible/STEPBible-Data/tree/02843f07cbb5009e00999a7c0efead6430dbb6e7/Translators%20Amalgamated%20OT%2BNT). Se consultan cuatro tramos hebreos y dos griegos en origen, sin redistribución de los archivos completos. Adaptación: selección de etiquetas clásicas, formas, códigos morfológicos y segmentación hebrea; conservación de referencias y marcas de ediciones/testimonios. No se afirma equivalencia automática entre versificaciones ni análisis morfológico español exhaustivo. No se usan las glosas traducidas como definiciones de la edición privada.
