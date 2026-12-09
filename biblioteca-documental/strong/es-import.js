@@ -10,10 +10,10 @@
  function validCode(k){const m=/^([HG])([1-9]\d{0,3})$/.exec(k);if(!m)return false;const n=+m[2];return m[1]==="H"?n<=8674&&![3400,4187].includes(n):n<=5624&&![1685,2717].includes(n)&&!(n>=3203&&n<=3302)}
  // Text items are grouped by baseline and separated by page column. Never use
  // the PDF's internal stream order to concatenate both columns.
- function pdfLines(items,width,height){
+ function pdfLines(items,width,height,tolerance=2.5){
   const cols=[[],[]];for(const it of items){if(typeof it.str!=="string"||!it.str.trim())continue;const x=it.transform[4],y=height-it.transform[5];if(y<35||y>height-66)continue;cols[x<width/2?0:1].push({x,y,s:it.str,w:it.width||0})}
   const out=[];for(let c=0;c<2;c++){const sorted=cols[c].sort((a,b)=>a.y-b.y||a.x-b.x),rows=[];
-   for(const item of sorted){let r=rows[rows.length-1];if(!r||Math.abs(r.y-item.y)>2.5){r={y:item.y,parts:[]};rows.push(r)}r.parts.push(item)}
+   for(const item of sorted){let r=rows[rows.length-1];if(!r||Math.abs(r.y-item.y)>tolerance){r={y:item.y,parts:[]};rows.push(r)}r.parts.push(item)}
    for(const row of rows){row.parts.sort((a,b)=>a.x-b.x);let s="",end=null;for(const p of row.parts){if(s&&p.x-end>1.7&&!/\s$/.test(s)&&!/^\s/.test(p.s))s+=" ";s+=p.s;end=Math.max(end??p.x,p.x+p.w)}
     const x=row.parts[0].x,header=x<width*(c===0?.205:.59);out.push({text:clean(s),header})}
   }return out
@@ -29,10 +29,10 @@
   }
   for(let i=0;i<lines.length;i++){const line=lines[i],s=clean(line.text);if(!s)continue;
    if(/^(?:Strong,\s*J\.|Exportado de Estudio|DICCIONARIO DE|PALABRAS HEBREAS Y|PALABRAS GRIEGAS|ARAMEAS$|GRIEGAS$)/i.test(s))continue;
-   if(/^[\p{Script=Hebrew}\p{Script=Greek}\p{M}]{1,3}$/u.test(s))continue;
+   if(/^[\p{Script=Hebrew}\p{Script=Greek}\p{M}]{1,3}$/u.test(s)&&!pending)continue;
    const m=/^(?:([HG])\s*)?(\d{1,4})\s*(?:[.:]\s*|\s+|$)(.*)$/i.exec(s);
    if(m&&line.header!==false){
-    const rest=clean(m[3]),next=lines[i+1]?.text||"",native=family(rest.slice(0,95))||(!rest?family(clean(next).slice(0,95)):"");
+    const rest=clean(m[3]),next=clean(lines[i+1]?.text||""),head=/^[\p{Script=Hebrew}\p{Script=Greek}\p{M}\ufb1d-\ufb4f\s]+/u.exec(rest||next)?.[0]||"",native=family(head);
     const prefix=m[1]?.toUpperCase()||language||native;
     // A number in a running definition is not a new entry; require an
     // original-script headword, or an explicit Strong prefix.
@@ -52,14 +52,14 @@
   function walk(node){if(node.nodeType===3){buf+=node.textContent;return}if(node.nodeType!==1&&node.nodeType!==11)return;const isBlock=block.test(node.tagName||"");if(isBlock)flush();for(const child of node.childNodes)walk(child);if(node.tagName==="TD"||node.tagName==="TH")buf+=" ";if(isBlock)flush()}walk(template.content);flush();return lines
  }
  let pdfModule;
- async function pdf(file,language,progress){
+ async function pdf(file,language,progress,repair=false){
   if(!pdfModule)pdfModule=import("./vendor/pdf.min.mjs").catch(e=>{pdfModule=null;throw e});const lib=await pdfModule;lib.GlobalWorkerOptions.workerSrc=new URL("./vendor/pdf.worker.min.mjs",location.href).href;
   const task=lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,useWasm:false,disableFontFace:true,useSystemFonts:false,verbosity:0,enableXfa:false});
-  try{const doc=await task.promise;if(doc.numPages>400)throw Error("El PDF supera 400 páginas.");let lines=[],n=0;
+  try{const doc=await task.promise;if(doc.numPages>400)throw Error("El PDF supera 400 páginas.");let lines=[],alternate=[],n=0;
    for(let i=1;i<=doc.numPages;i++){const p=await doc.getPage(i),v=p.getViewport({scale:1});if(p.rotate!==0)throw Error("PDF girado; requiere revisión antes de importar.");
     const content=await p.getTextContent();n+=content.items.filter(it=>typeof it.str==="string"&&it.str.trim()).length;
-    lines.push(...pdfLines(content.items,v.width,v.height).map(row=>({...row,page:i})));p.cleanup();progress(i,doc.numPages)}
-   if(!n)throw Error("El PDF no contiene texto seleccionable; no se aplicó OCR.");return parseLines(lines,language,file.name)
+    lines.push(...pdfLines(content.items,v.width,v.height).map(row=>({...row,page:i})));if(repair)alternate.push(...pdfLines(content.items,v.width,v.height,1.2).map(row=>({...row,page:i})));p.cleanup();progress(i,doc.numPages)}
+   if(!n)throw Error("El PDF no contiene texto seleccionable; no se aplicó OCR.");const result=parseLines(lines,language,file.name);if(repair){const alt=parseLines(alternate,language,file.name);for(const [k,vs] of Object.entries(alt.entries)){if(!result.entries[k]&&vs.length===1)result.entries[k]=vs;else if(!result.entries[k]&&vs.length>1)result.warnings.push(k+": lecturas alternativas en extracción; no incorporadas")}}return result
   }finally{await task.destroy()}
  }
  function build(entries,sources,status="partial-review"){
@@ -78,15 +78,16 @@
   const sources=old.sources.slice(),known=new Set(sources.map(s=>s?.sha256||JSON.stringify(s)));for(const s of next.sources){const k=s?.sha256||JSON.stringify(s);if(!known.has(k)){known.add(k);sources.push(s)}}
   return {pack:build(entries,sources,old.status==="reviewed"?"reviewed":"partial-review"),added,duplicates,variants,skipped}
  }
- async function readFile(file,language,progress=()=>{}){
+ async function readFile(file,language,progress=()=>{},repair=false){
   if(file.size>32*1024*1024)throw Error("Archivo superior a 32 MB.");
   const name=file.name,ext=name.split(".").pop().toLowerCase();if(ext==="json"){if(file.size>16*1024*1024)throw Error("Paquete demasiado grande.");return {pack:M.validate(JSON.parse(await file.text())),warnings:[]}}
   const inferred=hint(name);if(language!=="auto"&&inferred&&inferred!==language)throw Error("El idioma elegido no coincide con el tramo conocido del archivo.");
   const lang=language==="auto"?inferred:language;
-  let res;if(ext==="pdf")res=await pdf(file,lang,progress);else if(["html","htm"].includes(ext))res=parseLines(htmlLines(await file.text()),lang,name);else throw Error("Formato no admitido.");
+  let res;if(ext==="pdf")res=await pdf(file,lang,progress,repair);else if(["html","htm"].includes(ext))res=parseLines(htmlLines(await file.text()),lang,name);else throw Error("Formato no admitido.");
   if(!Object.keys(res.entries).length)throw Error("No se identificaron entradas Strong con texto original. Revisa el archivo y el idioma.");
   const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await file.arrayBuffer())),x=>x.toString(16).padStart(2,"0")).join("");
   return {pack:build(res.entries,[{file:name,sha256:digest,count:Object.keys(res.entries).length}]),warnings:res.warnings}
  }
- root.SNStrongImport={validCode,pdfLines,parseLines,htmlLines,hint,merge,readFile,build};
+ function fillMissing(old,next){M.validate(old);M.validate(next);if(old.status==="reviewed")throw Error("La colección revisada no necesita este procedimiento.");const entries=Object.create(null);let skipped=0;for(const [k,vs] of Object.entries(next.entries)){if(Object.hasOwn(old.entries,k)||!validCode(k)){skipped++;continue}entries[k]=vs.slice()}const keys=Object.keys(entries);if(!keys.length)return {pack:old,added:0,duplicates:skipped,variants:0,skipped:0};const merged=merge(old,build(entries,next.sources));return {...merged,duplicates:skipped}}
+ root.SNStrongImport={fillMissing,validCode,pdfLines,parseLines,htmlLines,hint,merge,readFile,build};
 })(typeof window==="undefined"?globalThis:window);
