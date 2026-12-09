@@ -88,7 +88,20 @@
   const card=el("article");card.className="lex-card";card.append(el("h3",code));
   if(vs.length>1)card.append(el("p","Lecturas disponibles en la edición importada"));
   const checks=[];
-  for(const v of vs){const state=R.readingState(code,v);if(state==="documented")card.append(el("p","Lectura con decisión documentada"));else if(state==="unverified"){const note=el("p");note.hidden=true;card.append(note);checks.push({v,note})}if(v.lemma){const h=el("p",(v.lemmaReview?.action==="restore"?"Lema recuperado del original: ":v.lemmaReview?.action==="normalize"||v.lemmaCorrection?.kind==="step-reversed-consonants"?"Lema normalizado según STEP: ":"Lema: ")+v.lemma);h.dir="auto";h.className="lex-meta";card.append(h);if(v.lemmaReview?.action==="restore"||v.lemmaReview?.action==="normalize"){const note=el("details"),raw=el("p",v.lemmaOriginal||"");raw.dir="auto";note.append(el("summary","Lectura extraída del original"),raw,el("p",v.lemmaReview.evidence));card.append(note)}else if(v.lemmaCorrection?.kind==="step-reversed-consonants"){const note=el("details"),raw=el("p",v.lemmaOriginal||"");raw.dir="auto";note.append(el("summary","Lectura extraída del original"),raw,el("p","Se corrigió la inversión de consonantes mediante cotejo con STEP. La vocalización exacta del original requiere cotejo textual."));card.append(note)}}const t=el("p",v.text);t.dir="auto";card.append(t)}
+  for(const v of vs){
+   const state=R.readingState(code,v),reviewed=state==="documented",action=reviewed?v.lemmaReview.action:null,automatic=v.lemmaCorrection?.kind==="step-reversed-consonants";
+   if(v.lemma){const h=el("p",(action==="restore"?"Lema recuperado del original: ":action==="normalize"||automatic?"Lema normalizado según STEP: ":"Lema: ")+v.lemma);h.dir="auto";h.className="lex-meta";card.append(h)}
+   if(state==="unverified"){const note=el("p");note.hidden=true;card.append(note);checks.push({v,note})}
+   const t=el("p",v.text);t.dir="auto";card.append(t);
+   if(reviewed||automatic){
+    const note=el("details");note.className="lex-context";note.append(el("summary","Consultar información del cotejo"));
+    if(reviewed)note.append(el("p","Lectura con decisión documentada"));
+    if(v.lemmaOriginal){const raw=el("p",v.lemmaOriginal);raw.dir="auto";note.append(el("h4","Lectura extraída del original"),raw)}
+    if(automatic)note.append(el("p","Se corrigió la inversión de consonantes mediante cotejo con STEP. La vocalización exacta del original requiere cotejo textual."));
+    if(reviewed)note.append(el("p",v.lemmaReview.evidence));
+    card.append(note)
+   }
+  }
   const a=el("a","Buscar este número en mis documentos");a.href="../libros/#buscar="+encodeURIComponent(code);card.append(a);study(card,code,vs);out.append(card);
   if(checks.length){const mark=epoch,snapshot=pack,active=()=>mark===epoch&&pack===snapshot&&V.isUnlocked()&&card.isConnected;T.step(code).then(lexical=>{if(!active())return;for(const {v,note} of checks){if(R.readingState(code,v,{[code]:lexical})==="pending"){note.textContent="Lectura pendiente de cotejo";note.hidden=false}}}).catch(()=>{if(!active())return;checks[0].note.textContent="No se pudo comprobar el estado de cotejo.";checks[0].note.hidden=false})}
  }$("esPages").hidden=results.length<=20;$("esPrev").disabled=page===0;$("esNext").disabled=(page+1)*20>=results.length;$("esPosition").textContent=results.length?(page*20+1)+"–"+Math.min((page+1)*20,results.length)+" de "+results.length:""}
