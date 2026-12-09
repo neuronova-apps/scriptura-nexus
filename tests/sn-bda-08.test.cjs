@@ -73,3 +73,14 @@ test("SN-BDA-08: no se asigna por cita incidental, capítulo ambiguo ni título 
  const q=R.reconcile([{file:"a.html",testament:"AT",blocks}],rows,["JOB:39"]);assert.equal(q.recovered.length,0);assert.ok(q.candidates.length>0);assert.ok(rows.every(r=>!r.loc));
  const bad=[heading(0,"SALMO 139"),marked(1,"Texto sintético",[["https://ref.ly/Job39.1","1",true]])],r=M.extract(bad,"AT","a.html");assert.equal(R.reconcile([{file:"a.html",testament:"AT",blocks:bad}],r,["PSA:139"]).recovered.length,0)
 });
+
+test("SN-BDA-08: límite de salmo corrige únicamente contexto arrastrado, no rangos",()=>{
+ const blocks=[heading(0,"SALMO 138"),block(1,"1. Comentario sintético","https://ref.ly/Ps138.1","1"),heading(2,"SALMO 139"),block(3,"Resumen sintético")],rows=M.extract(blocks,"AT","a.html");
+ assert.equal(rows.find(r=>r.ordinal===3).loc.chapter,138);
+ const q=R.reconcile([{file:"a.html",testament:"AT",blocks}],rows,["PSA:139"]);assert.equal(q.recovered.length,1);assert.equal(q.correctedContext.length,2);assert.equal(rows.find(r=>r.ordinal===1).loc.chapter,138);assert.equal(rows.find(r=>r.ordinal===3).loc.chapter,139);assert.equal(rows.find(r=>r.ordinal===3).loc.first,"");
+ const wrong=rows.map(r=>({...r,loc:r.loc&&{...r.loc}}));wrong[3].loc={book:"PSA",chapter:138,endChapter:138,first:"2",last:""};wrong[3].reason="referencia-inicial";const rejected=R.reconcile([{file:"a.html",testament:"AT",blocks}],wrong,["PSA:139"]);assert.equal(rejected.recovered.length,0);assert.equal(wrong[3].loc.chapter,138)
+});
+test("SN-BDA-08: capítulo único explícito, no inferido del archivo",()=>{
+ const blocks=[heading(0,"LA EPISTOLA GENERAL DE SAN JUDAS",true),heading(1,"CAPITULO UNICO"),block(2,"Comentario sintético.")],rows=M.extract(blocks,"NT","a.html");
+ const q=R.reconcile([{file:"a.html",testament:"NT",blocks}],rows,["JUD:1"]);assert.equal(q.recovered[0].chapter,"JUD:1")
+});
