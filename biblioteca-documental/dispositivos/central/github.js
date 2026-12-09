@@ -1,0 +1,46 @@
+"use strict";
+(function(root){
+ const REPO="neuronova-apps/scriptura-nexus-biblioteca-privada",API="https://api.github.com/repos/"+REPO,CHUNK=4*1024*1024,MAX=512*1024*1024,PATH="biblioteca/manifest.json";
+ const hex=/^[a-f0-9]{64}$/,git=/^[a-f0-9]{40}$/;
+ const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
+ function b64(bytes){let text="";for(let i=0;i<bytes.length;i+=32768)text+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(text)}
+ function un64(text){if(typeof text!=="string"||text.length>8*1024*1024)throw Error("Contenido remoto no válido");const s=atob(text.replace(/\s/g,""));return Uint8Array.from(s,c=>c.charCodeAt(0))}
+ function manifest(m){
+  if(m?.schema!=="SN-BDA-CENTRAL-1"||!Number.isSafeInteger(m.bytes)||m.bytes<5||m.bytes>MAX||!Array.isArray(m.parts)||m.parts.length!==Math.ceil(m.bytes/CHUNK)||m.parts.length>128||m.bibles!==10||m.documents!==74)throw Error("Inventario central incompatible");
+  let sum=0;for(let i=0;i<m.parts.length;i++){const p=m.parts[i],n=Math.min(CHUNK,m.bytes-sum);if(p.index!==i||p.bytes!==n||!git.test(p.blob)||!hex.test(p.sha256))throw Error("Fragmento remoto no válido");sum+=p.bytes}if(sum!==m.bytes)throw Error("Tamaño remoto inconsistente");return m;
+ }
+ function client(token,transport=fetch){
+  if(typeof token!=="string"||!/^github_pat_[A-Za-z0-9_]+$/.test(token))throw Error("Usa una credencial fine-grained de GitHub, limitada al repositorio privado.");
+  async function req(path,method="GET",body,allowMissing=false){
+   const r=await transport(API+path,{method,headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28",...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined,cache:"no-store",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer"});
+   if(r.status===404&&allowMissing)return null;
+   if(!r.ok)throw Error("GitHub respondió "+r.status+". Comprueba el repositorio, la credencial, permisos y conexión.");
+   return r.json()
+  }
+  async function check(){const r=await req("");if(r.full_name?.toLowerCase()!==REPO||r.private!==true||r.visibility!=="private"||r.default_branch!=="main")throw Error("Se requiere el repositorio dedicado privado con rama main. No se enviarán datos.");return r}
+  async function head(){const r=await req("/git/ref/heads/main");if(!git.test(r.object?.sha))throw Error("Rama main inválida; inicializa el repositorio con README.");return r.object.sha}
+  async function readManifest(commit,missing=false){const r=await req("/contents/"+PATH+"?ref="+commit,"GET",undefined,missing);if(!r)return null;if(r.encoding!=="base64"||r.size>131072)throw Error("Manifiesto remoto inválido");return manifest(JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(un64(r.content))))}
+  async function blob(bytes){const r=await req("/git/blobs","POST",{content:b64(bytes),encoding:"base64"});if(!git.test(r.sha))throw Error("Blob Git inválido");return r.sha}
+  async function publish(file,progress=()=>{}){
+   await check();const parent=await head();if(await readManifest(parent,true))throw Error("Ya existe una biblioteca central. No se sobrescribirá.");
+   if(file.size<5||file.size>MAX)throw Error("Tamaño de biblioteca fuera del límite");
+   const c=await req("/git/commits/"+parent);if(!git.test(c.tree?.sha))throw Error("Árbol Git inválido");
+   const m={schema:"SN-BDA-CENTRAL-1",bytes:file.size,bibles:10,documents:74,parts:[]},tree=[];
+   for(let i=0,offset=0;offset<file.size;i++,offset+=CHUNK){const bytes=new Uint8Array(await file.slice(offset,offset+CHUNK).arrayBuffer()),hash=await sha(bytes),id=await blob(bytes);m.parts.push({index:i,bytes:bytes.length,sha256:hash,blob:id});tree.push({path:"biblioteca/parte-"+String(i).padStart(3,"0")+".bin",mode:"100644",type:"blob",sha:id});progress(i+1,Math.ceil(file.size/CHUNK))}
+   manifest(m);tree.push({path:PATH,mode:"100644",type:"blob",sha:await blob(new TextEncoder().encode(JSON.stringify(m)))});
+   await check();if(await head()!==parent)throw Error("La rama cambió durante el proceso. No se publicará el manifiesto.");
+   const t=await req("/git/trees","POST",{base_tree:c.tree.sha,tree});if(!git.test(t.sha))throw Error("Árbol Git inválido");
+   const n=await req("/git/commits","POST",{message:"Inicializar biblioteca privada cifrada SN-BDA-03.2",tree:t.sha,parents:[parent]});if(!git.test(n.sha))throw Error("Commit inválido");
+   // The update is non-forced; never overwrite a concurrent update.
+   await req("/git/refs/heads/main","PATCH",{sha:n.sha,force:false});const actual=await head();if(actual!==n.sha)throw Error("No se pudo confirmar la publicación");const saved=await readManifest(actual);if(JSON.stringify(saved)!==JSON.stringify(m))throw Error("Manifiesto publicado distinto");
+   return {commit:actual,bytes:m.bytes,parts:m.parts.length};
+  }
+  async function download(progress=()=>{}){
+   await check();const commit=await head(),m=await readManifest(commit),parts=[];
+   for(const p of m.parts){const r=await req("/git/blobs/"+p.blob);if(r.sha!==p.blob||r.encoding!=="base64"||r.size!==p.bytes)throw Error("Fragmento remoto incoherente");const bytes=un64(r.content);if(bytes.length!==p.bytes||await sha(bytes)!==p.sha256)throw Error("Fragmento remoto alterado");parts.push(bytes);progress(parts.length,m.parts.length)}
+   return new Blob(parts,{type:"application/octet-stream"});
+  }
+  return {check,publish,download};
+ }
+ root.SNBDAcentral={REPO,client,manifest,CHUNK,sha,b64,un64};
+})(window);
