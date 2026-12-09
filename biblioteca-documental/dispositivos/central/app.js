@@ -17,7 +17,7 @@
  });
  $("activate").onclick=()=>run(async()=>{
   if(!$("permission").checked)throw Error("Confirma la autorización de almacenamiento privado.");
-  status("Comprobando acceso al repositorio privado de GitHub...");const client=G.client($("token").value.trim());await client.check();
+  status("Comprobando acceso al repositorio privado de GitHub...");const client=G.client($("token").value.trim());await client.check();const remote=await client.availability();if(remote.active)throw Error("La biblioteca central ya está activada. No se sobrescribirá.");
   const snaps=[];for(const s of stores){status("Verificando "+s.label+" locales...");await s.v.unlock($(s.pass).value,"unlock");snaps.push(await s.v.snapshot((id,b)=>validate(s,id,b)))}complete(snaps);
   const file=P.encode(snaps);const result=await client.publish(file,(n,total)=>status("Subiendo fragmentos cifrados "+n+"/"+total+"..."));
   status("Biblioteca privada activada: 10 Biblias y 74 documentos; "+(result.bytes/1024/1024).toFixed(1)+" MiB cifrados. Revoca la credencial de escritura y usa una de lectura para otros dispositivos.");$("links").hidden=false;

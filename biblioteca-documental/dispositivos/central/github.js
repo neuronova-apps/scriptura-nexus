@@ -14,7 +14,20 @@
   async function req(path,method="GET",body,allowMissing=false){
    const r=await transport(API+path,{method,headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28",...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined,cache:"no-store",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer"});
    if(r.status===404&&allowMissing)return null;
-   if(!r.ok)throw Error("GitHub respondió "+r.status+". Comprueba el repositorio, la credencial, permisos y conexión.");
+   if(!r.ok){
+    let msg="";try{const data=await r.json();msg=typeof data?.message==="string"?data.message.toLowerCase():""}catch{}
+    const header=name=>r.headers?.get?.(name)||"";
+    const op=path===""?"verificar repositorio":path.startsWith("/git/ref")?"acceder a rama main":path.startsWith("/contents/")?"consultar manifiesto":path==="/git/blobs"?"guardar fragmento cifrado":path==="/git/trees"?"crear árbol de archivos":path==="/git/commits"?"crear commit":path.startsWith("/git/blobs/")?"recuperar fragmento":path.startsWith("/git/commits/")?"leer commit":"operación de GitHub";
+    let reason="Comprueba que el token esté vigente y limitado al repositorio correcto.";
+    if(r.status===401)reason="Credencial inválida, revocada o caducada.";
+    else if(r.status===403||r.status===429){
+      if(/rate limit|secondary rate|abuse detection/.test(msg)||header("x-ratelimit-remaining")==="0"||r.status===429){reason="Límite de solicitudes de GitHub. No repitas la operación inmediatamente.";const retry=header("retry-after");if(/^\d{1,6}$/.test(retry))reason+=" GitHub indica esperar "+retry+" segundos."}
+      else if(/resource not accessible|permission|forbidden/.test(msg))reason="Permiso insuficiente. Selecciona este repositorio privado y Contents: "+(method==="GET"?"Read":"Read and write")+".";
+      else reason="Acceso denegado. Revisa repositorio seleccionado y Contents: "+(method==="GET"?"Read":"Read and write")+".";
+    }else if(r.status===404)reason="Repositorio o recurso no accesible con esta credencial.";
+    else if(r.status===422)reason="GitHub rechazó la estructura de la operación; no amplíes los permisos.";
+    throw Error("GitHub respondió "+r.status+" al "+op+" ("+method+"). "+reason);
+   }
    return r.json()
   }
   async function check(){const r=await req("");if(r.full_name?.toLowerCase()!==REPO||r.private!==true||r.visibility!=="private"||r.default_branch!=="main")throw Error("Se requiere el repositorio dedicado privado con rama main. No se enviarán datos.");return r}
