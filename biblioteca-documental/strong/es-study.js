@@ -41,10 +41,24 @@
   stepCache.set(prefix,Promise.all(files.map(async f=>{const r=await fetch("datos/"+f+"?v=065",{credentials:"omit"});if(!r.ok)throw Error("Fuente no disponible");const p=await r.json();if(p.sourceCommit!=="02843f07cbb5009e00999a7c0efead6430dbb6e7"||!p.entries)throw Error("Fuente no reconocida");return p.entries})).then(parts=>Object.assign({},...parts)).catch(e=>{stepCache.delete(prefix);throw e}))
  }return await stepCache.get(prefix)}
  async function step(code){return (await stepInventory(code[0]))[code]||[]}
+ // Compare consonants independently of vocalization; never reverse a string blindly.
+ function hebrewKey(value){const s=String(value||"").normalize("NFKD").replace(/[\p{M}\u200e\u200f\u202a-\u202e\u2066-\u2069\u061c]/gu,"").replace(/[\s\u05be\u05f3\u05f4]/gu,"");return /^[\u05d0-\u05ea]+$/u.test(s)?s:""}
+ function reviewHebrew(pack,lexical){const changes=[],pending=[],matched=[],already=[];let checked=0;
+  for(const k of root.SNStrongES.expectedCodes("H")){if(!pack.entries[k])continue;checked++;const rows=lexical[k]||[],forms=[...new Set(rows.map(r=>String(r.lemma||"").normalize("NFC")).filter(v=>hebrewKey(v)))];
+   let allMatch=true,changed=false,review=false,corrected=false;
+   pack.entries[k].forEach((v,index)=>{const raw=hebrewKey(v.lemma);if(raw&&forms.some(x=>hebrewKey(x)===raw)){if(v.lemmaCorrection?.kind==="step-reversed-consonants")corrected=true;return}
+    allMatch=false;const reverse=[...raw].reverse().join(""),candidates=forms.filter(x=>raw&&raw!==reverse&&hebrewKey(x)===reverse);
+    if(candidates.length===1&&!v.lemmaCorrection&&raw.length>=2){changes.push({code:k,index,original:v.lemma,lemma:candidates[0]});changed=true}else review=true;
+   });
+   if(review)pending.push(k);if(allMatch)matched.push(k);if(corrected)already.push(k);
+  }
+  return {checked,changes,pending,matched,already};
+ }
+ function applyHebrew(pack,lexical){const audit=reviewHebrew(pack,lexical);if(pack.status==="reviewed")throw Error("La colección revisada requiere autorización documental específica.");const entries={...pack.entries};for(const c of audit.changes){if(entries[c.code]===pack.entries[c.code])entries[c.code]=entries[c.code].slice();const v=entries[c.code][c.index];entries[c.code][c.index]={...v,lemma:c.lemma,lemmaOriginal:v.lemma,lemmaCorrection:{kind:"step-reversed-consonants",source:"STEP Bible TBESH",revision:"02843f07cbb5009e00999a7c0efead6430dbb6e7"}}}return {pack:root.SNStrongES.validate({...pack,entries}),audit};}
  function coverage(pack,prefix,lexical){const I=root.SNStrongImport;const expected=root.SNStrongES.expectedCodes(prefix);const entries=pack?.entries||{};const present=expected.filter(k=>Object.hasOwn(entries,k));const missing=expected.filter(k=>!Object.hasOwn(entries,k));const incomplete=present.filter(k=>!entries[k].some(v=>v.lemma.trim()&&v.text.trim()));const variants=present.filter(k=>entries[k].length>1);const extra=Object.keys(entries).filter(k=>k[0]===prefix&&!I.validCode(k));const noLexical=present.filter(k=>!lexical[k]?.length);const noGrammar=present.filter(k=>lexical[k]?.length&&!lexical[k].some(lexicalGrammar));return {expected:expected.length,present:present.length,missing,incomplete,variants,extra,noLexical,noGrammar,lexicalCount:Object.keys(lexical).length}}
  async function documents(vault,code,active){const D=root.SNBDADocs,info=await vault.inspect(),stored=new Map(info.entries.map(x=>[x.id,x.bytes]));let checked=0,failed=0;const matches=[];
   for(const r of D.cat.records.filter(r=>r.source&&stored.has(r.identity))){if(!active())return null;try{const b=await vault.get(r.identity,stored.get(r.identity));if(!b)throw Error("No disponible");const v=await D.validate(b,r.identity);if(!active())return null;checked++;matches.push(...rows(v.text,r,code))}catch{failed++}}
   return active()?{matches,checked,failed,available:stored.size}:null
  }
- root.SNStrongStudy={grammar,lexicalGrammar,related,rows,localRefs,step,stepInventory,coverage,stepRefs,documents};
+ root.SNStrongStudy={hebrewKey,reviewHebrew,applyHebrew,grammar,lexicalGrammar,related,rows,localRefs,step,stepInventory,coverage,stepRefs,documents};
 })(typeof window==="undefined"?globalThis:window);
