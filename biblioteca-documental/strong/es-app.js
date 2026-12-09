@@ -12,10 +12,10 @@
  function parse(b){if(b.byteLength>MAX)throw Error("Paquete demasiado grande.");return M.validate(JSON.parse(dec.decode(b)))}
  async function seal(bytes){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:AAD},V.sessionKey(),bytes));const out=new Uint8Array(12+c.length);out.set(iv);out.set(c,12);return out}
  async function unseal(bytes){if(bytes.byteLength<28||bytes.byteLength>MAX+28)throw Error("Copia cifrada no válida.");try{return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes.slice(0,12),additionalData:AAD},V.sessionKey(),bytes.slice(12)))}catch{throw Error("La copia no corresponde a la clave de tu biblioteca documental.")}}
- function sync(){const u=V.isUnlocked();$("esAccess").hidden=u;$("esActions").hidden=!u;$("esLookup").hidden=!u||!pack;$("esSetup").hidden=!u;for(const id of ["esUnlock","esFile","esImportLanguage","esImport","esPublish","esRetrieve","esSearch","esTerm","esLanguage","esToken"])$(id).disabled=busy; $("esPublish").disabled=busy||!pack;$("esLock").disabled=busy;$("esCoverage").disabled=busy||!pack;$("esRepair").disabled=busy||!pack;$("esHebrewReview").disabled=busy||!pack;$("esSelectiveReview").disabled=busy||!pack;}
+ function sync(){const u=V.isUnlocked();$("esAccess").hidden=u;$("esActions").hidden=!u;$("esLookup").hidden=!u||!pack;$("esSetup").hidden=!u;for(const id of ["esUnlock","esFile","esImportLanguage","esImport","esPublish","esRetrieve","esSearch","esTerm","esLanguage","esToken"])$(id).disabled=busy; $("esPublish").disabled=busy||!pack;$("esLock").disabled=busy;$("esCoverage").disabled=busy||!pack;$("esRepair").disabled=busy||!pack;$("esHebrewReview").disabled=busy||!pack;$("esSelectiveReview").disabled=!u;}
  function present(p){if(!V.isUnlocked())throw Error("Sesión cerrada.");pack=p;$("esCoverageResult").replaceChildren();$("esHebrewResult").replaceChildren();$("esSelectiveResult").replaceChildren();results=[];page=0;render();const h=M.editionCoverage(p,"H"),g=M.editionCoverage(p,"G");$("esEdition").textContent=p?h.present.toLocaleString("es-PE")+" de 8.672 entradas de hebreo/arameo y "+g.present.toLocaleString("es-PE")+" de 5.522 de griego. "+(h.complete&&g.complete?"Cobertura numérica completa de la edición disponible.":"Faltan "+(h.missing.length+g.missing.length).toLocaleString("es-PE")+" entradas de los originales verificados.")+(p.status==="partial-review"?" Cotejo textual pendiente.":""):"La edición española aún no está disponible en este navegador.";sync()}
  async function load(){const bytes=await read();present(bytes?parse(await unseal(new Uint8Array(bytes))):null);status(bytes?"Diccionario privado disponible.":"Importa tus archivos PDF, HTML o JSON, o recupera la copia privada.");if(pack)followLink()}
- function clear(){epoch++;if($("esRemoteStatus"))$("esRemoteStatus").textContent="";$("esCoverageResult").replaceChildren();$("esHebrewResult").replaceChildren();$("esSelectiveResult").replaceChildren();$("esImportResult").replaceChildren();V.lock();pack=null;results=[];page=0;render();$("esEdition").textContent="";$("esTerm").value="";$("esFile").value="";$("esToken").value="";sync();status("Biblioteca bloqueada.")}
+ function clear(){epoch++;$("esSelectiveStatus").textContent="";if($("esRemoteStatus"))$("esRemoteStatus").textContent="";$("esCoverageResult").replaceChildren();$("esHebrewResult").replaceChildren();$("esSelectiveResult").replaceChildren();$("esImportResult").replaceChildren();V.lock();pack=null;results=[];page=0;render();$("esEdition").textContent="";$("esTerm").value="";$("esFile").value="";$("esToken").value="";sync();status("Biblioteca bloqueada.")}
  async function run(fn,remoteOp=false){if(busy)return;busy=true;remoteBusy=remoteOp;try{sync();if(remoteOp){$("esSetup").open=true;status("Comprobando acceso privado…")}await fn()}catch(e){status("No completado: "+e.message)}finally{busy=false;remoteBusy=false;$("esPass").value="";if(remoteOp)$("esToken").value="";sync()}}
  function link(label,href){const a=el("a",label);a.href=href;return a}
  function concordance(card,code,body,active){
@@ -135,7 +135,23 @@
   }}
   filter.onchange=()=>{preferred="";list()};select.onchange=paint;prev.onclick=()=>{if(select.selectedIndex>0){select.selectedIndex--;paint()}};nextBtn.onclick=()=>{if(select.selectedIndex+1<shown.length){select.selectedIndex++;paint()}};list();
  }
- $("esSelectiveReview").onclick=()=>run(async()=>{const mark=epoch,snapshot=pack;if(!snapshot)return;status("Abriendo el inventario selectivo de lemas hebreos…");const lexical=await T.stepInventory("H");if(mark!==epoch||!V.isUnlocked()||pack!==snapshot)return;selectivePanel(snapshot,lexical);status("Revisión selectiva disponible. No se modificaron las entradas.");});
+ $("esSelectiveReview").onclick=()=>{
+  const message=$("esSelectiveStatus");
+  if(!V.isUnlocked()){message.textContent="Accede primero con tu frase documental.";return}
+  if(busy){message.textContent="Hay una operación en curso. No cierres la página si se están guardando datos; vuelve a pulsar cuando termine.";return}
+  return run(async()=>{
+   const mark=epoch;message.textContent="Abriendo revisión selectiva…";
+   try{
+    if(!pack){message.textContent="Comprobando el diccionario guardado en este navegador…";await load()}
+    if(mark!==epoch||!V.isUnlocked())return;
+    if(!pack)throw Error("No hay diccionario español cargado en este navegador. Comprueba primero el navegador original. No vuelvas a importar ni recuperes una copia anterior si tienes decisiones locales sin respaldar.");
+    const snapshot=pack;message.textContent="Consultando las formas hebreas de STEP Bible…";let timer;
+    const lexical=await Promise.race([T.stepInventory("H"),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("No se pudo completar la consulta de STEP. Comprueba tu conexión y vuelve a pulsar Abrir revisión selectiva.")),45000)})]).finally(()=>clearTimeout(timer));
+    if(mark!==epoch||!V.isUnlocked()||pack!==snapshot)return;
+    selectivePanel(snapshot,lexical);message.textContent="Revisión disponible. No se modificaron las entradas.";status("Revisión selectiva disponible. No se modificaron las entradas.");
+   }catch(e){if(mark===epoch&&V.isUnlocked())message.textContent="No completado: "+e.message;throw e}
+  })
+ };
  $("esCoverage").onclick=()=>run(async()=>{
  const mark=epoch,out=$("esCoverageResult"),snapshot=pack;out.replaceChildren();if(!snapshot)return;
  status("Comprobando el diccionario completo…");
