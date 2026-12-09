@@ -7,6 +7,9 @@
  function parse(line,prefix){
   const c=line.split("\t"),r=/^([1-3]?[A-Za-z]{2,3})\.(\d+)\.(\d+)([^#\t]*)#([^=\t]+)=(.+)$/.exec(c[0]);if(!r)return null;
   const book=r[1],chapter=+r[2],verse=+r[3],reference=c[0].split("#")[0],position=r[5],witness=r[6];
+  // An omitted Qere has no primary word; its Ketiv is retained in variant notes,
+  // not counted as a primary occurrence. Other empty/malformed rows remain errors.
+  if(prefix==="H"&&c.length>=10&&!c[1]&&c[2].trim()==="[ ]"&&c[3].trim()==="[ ]"&&witness==="Q(K)"&&c[6].startsWith("K=")&&!c[8].trim())return {omitted:true,book,reference,position,witness};
   if(!c[1]||c.length<(prefix==="H"?9:12))return {invalid:true,book};
   // The simple Strong column is the classical mapping; extended tags are retained independently.
   // Never treat affix tags, alternate Strong columns, or substring matches as classical occurrences.
@@ -17,6 +20,7 @@
  }
  function scanLine(line,prefix,code,state){
   const r=parse(line,prefix);if(!r)return;if(r.invalid){state.invalid++;return}
+  if(r.omitted){state.omitted=(state.omitted||0)+1;return}
   state.books.add(r.book);state.rows++;if(!r.ids.length)state.untagged++;
   if(r.ids.includes(code))state.hits.push(r);
  }
@@ -26,7 +30,7 @@
   for(const part of parts){
    if(!active())throw Error("Consulta cancelada.");
    progress(part.title,reports.length,parts.length);
-   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),180000),state={books:new Set(),rows:0,invalid:0,untagged:0,hits:[]};
+   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),180000),state={books:new Set(),rows:0,invalid:0,omitted:0,untagged:0,hits:[]};
    try{
     const res=await fetch(base+encodeURIComponent(part.name),{signal:ctrl.signal,credentials:"omit",referrerPolicy:"no-referrer",redirect:"error",cache:"force-cache"});
     if(!res.ok||!res.body)throw Error("No se pudo leer "+part.title+".");
@@ -34,8 +38,8 @@
     try{while(true){if(!active()){ctrl.abort();throw Error("Consulta cancelada.")}const {value,done}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>100*1024*1024)throw Error("La fuente excede el límite de lectura.");buffer+=decoder.decode(value,{stream:true});const lines=buffer.split("\n");buffer=lines.pop();for(const line of lines)scanLine(line.replace(/\r$/,""),prefix,code,state);if(buffer.length>1024*1024)throw Error("Línea de fuente inesperada.");}
     buffer+=decoder.decode();if(buffer)scanLine(buffer.replace(/\r$/,""),prefix,code,state);
     }finally{try{await reader.cancel()}catch{}}
-    if(state.rows<1000||part.books.some(k=>!state.books.has(k)))throw Error("Cobertura de libros no verificada en "+part.title+".");
-    hits.push(...state.hits);reports.push({title:part.title,rows:state.rows,invalid:state.invalid,untagged:state.untagged,books:[...state.books]});
+    if(state.invalid||state.rows<1000||part.books.some(k=>!state.books.has(k)))throw Error("Cobertura de libros no verificada en "+part.title+".");
+    hits.push(...state.hits);reports.push({title:part.title,rows:state.rows,invalid:state.invalid,omitted:state.omitted,untagged:state.untagged,books:[...state.books]});
    }finally{clearTimeout(timer)}
   }
   return {hits,reports,refs:new Set(hits.map(r=>r.reference)).size,revision};
