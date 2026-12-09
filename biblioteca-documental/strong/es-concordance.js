@@ -3,6 +3,19 @@
  const revision="02843f07cbb5009e00999a7c0efead6430dbb6e7",base="https://raw.githubusercontent.com/STEPBible/STEPBible-Data/"+revision+"/Translators%20Amalgamated%20OT%2BNT/";
  const groups={H:[["TAHOT Gen-Deu","Gen Exo Lev Num Deu"],["TAHOT Jos-Est","Jos Jdg Rut 1Sa 2Sa 1Ki 2Ki 1Ch 2Ch Ezr Neh Est"],["TAHOT Job-Sng","Job Psa Pro Ecc Sng"],["TAHOT Isa-Mal","Isa Jer Lam Ezk Dan Hos Jol Amo Oba Jon Mic Nam Hab Zep Hag Zec Mal"]],G:[["TAGNT Mat-Jhn","Mat Mrk Luk Jhn"],["TAGNT Act-Rev","Act Rom 1Co 2Co Gal Eph Php Col 1Th 2Th 1Ti 2Ti Tit Phm Heb Jas 1Pe 2Pe 1Jn 2Jn 3Jn Jud Rev"]]};
  const files=prefix=>(groups[prefix]||[]).map(([title,books])=>({title,books:books.split(" "),name:title+(prefix==="H"?" - Translators Amalgamated Hebrew OT - STEPBible.org CC BY.txt":" - Translators Amalgamated Greek NT - STEPBible.org CC-BY.txt")}));
+ const editionLabels={NA28:"Nestle-Aland 28",NA27:"Nestle-Aland 27",Tyn:"Tyndale House GNT",SBL:"SBL Greek New Testament",WH:"Westcott y Hort",Treg:"Tregelles",TR:"Textus Receptus (Scrivener 1894)",Byz:"Bizantino (Robinson-Pierpont 2005)"};
+ function editionTags(raw){
+  const out=[],seen=new Set();
+  for(const token of String(raw||"").split("+")){
+   const m=/^(NA28|NA27|Tyn|SBL|WH|Treg|TR|Byz)((?:[«»]\d+(?:\.\d+)?)*)$/.exec(token.trim());
+   if(!m||seen.has(m[1]))continue;seen.add(m[1]);out.push({edition:m[1],movement:m[2]});
+  }return out
+ }
+ function filter(hits,{book="",edition=""}={}){
+  if(edition&&!Object.hasOwn(editionLabels,edition))throw Error("Edición griega no reconocida.");
+  const rows=hits.filter(r=>(!book||r.book===book)&&(!edition||editionTags(r.editions).some(t=>t.edition===edition)));
+  return {hits:rows,refs:new Set(rows.map(r=>r.reference)).size}
+ }
  function tags(value,prefix){return [...new Set([...String(value||"").matchAll(/(?:^|[^A-Za-z0-9])([HG])0*(\d{1,4})(?:[A-Za-z]+)?(?=$|[^A-Za-z0-9])/g)].filter(m=>m[1]===prefix).map(m=>m[1]+Number(m[2])).filter(k=>root.SNStrongES.disposition(k)==="expected"))]}
  function parse(line,prefix){
   const c=line.split("\t"),r=/^([1-3]?[A-Za-z]{2,3})\.(\d+)\.(\d+)([^#\t]*)#([^=\t]+)=(.+)$/.exec(c[0]);if(!r)return null;
@@ -44,5 +57,5 @@
   }
   return {hits,reports,refs:new Set(hits.map(r=>r.reference)).size,revision};
  }
- root.SNStrongConcordance={files,tags,parse,scanLine,query,revision};
+ root.SNStrongConcordance={files,tags,parse,scanLine,query,revision,editionLabels,editionTags,filter};
 })(typeof window==="undefined"?globalThis:window);
