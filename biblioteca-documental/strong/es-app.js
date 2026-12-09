@@ -1,0 +1,47 @@
+"use strict";
+(()=>{
+ const $=id=>document.getElementById(id), M=window.SNStrongES,V=window.SNPBibleVault("documentos-locales-v1"),S=window.SNBDASession;
+ const MAX=16*1024*1024,AAD=new TextEncoder().encode("SN-BDA-STRONG-ES-1|Editorial Caribe 2002"),dec=new TextDecoder("utf-8",{fatal:true});
+ let pack=null,results=[],page=0,busy=false,epoch=0;
+ const status=s=>$("esStatus").textContent=s;
+ const el=(tag,t)=>{const n=document.createElement(tag);if(t!==undefined)n.textContent=t;return n};
+ const req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(Error("No se pudo acceder al diccionario local."))});
+ const db=()=>new Promise((ok,no)=>{const r=indexedDB.open("sn-bda-strong-es-private-v1",1);r.onupgradeneeded=()=>r.result.createObjectStore("data");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(Error("No se pudo abrir el almacenamiento."))});
+ async function read(){const d=await db();try{return await req(d.transaction("data").objectStore("data").get("edition"))}finally{d.close()}}
+ async function save(bytes){const d=await db();try{await new Promise((ok,no)=>{const t=d.transaction("data","readwrite");t.oncomplete=ok;t.onabort=()=>no(Error("No se guardó el diccionario."));t.objectStore("data").put(bytes,"edition")})}finally{d.close()}}
+ function parse(b){if(b.byteLength>MAX)throw Error("Paquete demasiado grande.");return M.validate(JSON.parse(dec.decode(b)))}
+ async function seal(bytes){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:AAD},V.sessionKey(),bytes));const out=new Uint8Array(12+c.length);out.set(iv);out.set(c,12);return out}
+ async function unseal(bytes){if(bytes.byteLength<28||bytes.byteLength>MAX+28)throw Error("Copia cifrada no válida.");try{return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes.slice(0,12),additionalData:AAD},V.sessionKey(),bytes.slice(12)))}catch{throw Error("La copia no corresponde a la clave de tu biblioteca documental.")}}
+ function sync(){const u=V.isUnlocked();$("esAccess").hidden=u;$("esActions").hidden=!u;$("esLookup").hidden=!u||!pack;$("esSetup").hidden=!u;for(const id of ["esUnlock","esFile","esImport","esPublish","esRetrieve","esSearch","esTerm","esLanguage","esToken"])$(id).disabled=busy; $("esPublish").disabled=busy||!pack;}
+ function present(p){pack=p;results=[];page=0;render();$("esEdition").textContent=p?p.counts.H.toLocaleString("es-PE")+" entradas de hebreo/arameo y "+p.counts.G.toLocaleString("es-PE")+" de griego. "+(p.status==="partial-review"?"Colección parcial: transcripción de los originales pendiente de revisión, especialmente las formas hebreas.":"Colección revisada según el paquete importado."):"La edición española aún no está disponible en este navegador.";sync()}
+ async function load(){const bytes=await read();present(bytes?parse(await unseal(new Uint8Array(bytes))):null);status(bytes?"Diccionario privado disponible.":"Importa tu paquete español o recupera la copia privada.")}
+ function clear(){epoch++;V.lock();pack=null;results=[];page=0;render();$("esEdition").textContent="";$("esTerm").value="";$("esFile").value="";$("esToken").value="";sync();status("Biblioteca bloqueada.")}
+ async function run(fn){if(busy)return;busy=true;sync();try{await fn()}catch(e){status("No completado: "+e.message)}finally{busy=false;$("esPass").value="";$("esToken").value="";sync()}}
+ function render(){const out=$("esResults");out.replaceChildren();for(const [code,vs] of results.slice(page*20,page*20+20)){
+  const card=el("article");card.className="lex-card";card.append(el("h3",code));
+  for(const v of vs){if(vs.length>1)card.append(el("p","Variante de la edición original"));if(v.lemma){const h=el("p",v.lemma);h.dir="auto";h.className="lex-meta";card.append(h)}const t=el("p",v.text);t.dir="auto";card.append(t)}
+  const a=el("a","Buscar este número en mis documentos");a.href="../libros/#buscar="+encodeURIComponent(code);card.append(a);out.append(card)
+ }$("esPages").hidden=results.length<=20;$("esPrev").disabled=page===0;$("esNext").disabled=(page+1)*20>=results.length;$("esPosition").textContent=results.length?(page*20+1)+"–"+Math.min((page+1)*20,results.length)+" de "+results.length:""}
+ function b64(bytes){let s="";for(let i=0;i<bytes.length;i+=32768)s+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(s)}
+ function un64(s){if(typeof s!=="string"||s.length>MAX*2)throw Error("Copia remota inválida.");return Uint8Array.from(atob(s.replace(/\s/g,"")),x=>x.charCodeAt(0))}
+ const repo="neuronova-apps/scriptura-nexus-biblioteca-privada",path="/contents/strong-es/coleccion.bin",api="https://api.github.com/repos/"+repo;
+ function remote(token){
+  if(!/^github_pat_[A-Za-z0-9_]+$/.test(token))throw Error("Usa una credencial limitada a tu repositorio privado.");
+  async function call(p,method="GET",body,missing=false){const r=await fetch(api+p,{method,headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined,cache:"no-store",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer"});if(r.status===404&&missing)return null;if(!r.ok)throw Error("GitHub respondió "+r.status+". Revisa los permisos de la credencial.");return r.json()}
+  async function check(){const r=await call("");if(r.full_name?.toLowerCase()!==repo||r.private!==true||r.visibility!=="private"||r.default_branch!=="main")throw Error("No se guardarán datos fuera del repositorio privado.")}
+  async function meta(){return call(path+"?ref=main","GET",undefined,true)}
+  async function get(m){if(!m||!/^[a-f0-9]{40}$/.test(m.sha)||m.size>MAX+28)throw Error("No hay una copia española válida.");const b=await call("/git/blobs/"+m.sha);if(b.sha!==m.sha||b.encoding!=="base64")throw Error("Copia remota inválida.");const bytes=un64(b.content);if(bytes.length!==m.size)throw Error("Tamaño de copia incoherente.");return bytes}
+  return {check,meta,get,put:(bytes,old)=>call(path,"PUT",{message:"Guardar diccionario español cifrado",content:b64(bytes),branch:"main",...(old?{sha:old.sha}:{})})}
+ }
+ function protects(old,next){if(old&&Object.keys(old.entries).some(k=>!next.entries[k]))throw Error("La nueva colección eliminaría entradas existentes.");if(old?.status==="reviewed"&&next.status!=="reviewed")throw Error("No se reemplaza una colección revisada por una parcial.")}
+ $("esUnlock").onclick=()=>run(async()=>{await V.unlock($("esPass").value,"unlock");await load()});
+ $("esLock").onclick=clear;
+ $("esImport").onclick=()=>run(async()=>{const file=$("esFile").files[0];if(!file||file.size>MAX)throw Error("Selecciona el paquete español.");const bytes=new Uint8Array(await file.arrayBuffer()),p=parse(bytes);protects(pack,p);if(!confirm("¿Conservar esta colección para tu consulta privada?"))return;const mark=epoch,cipher=await seal(bytes);if(mark!==epoch)throw Error("Sesión cerrada.");await save(cipher);present(p);$("esFile").value="";status("Colección guardada en este navegador.")});
+ $("esPublish").onclick=()=>run(async()=>{if(!pack)throw Error("Importa la colección primero.");if(!confirm("¿Guardar una copia cifrada de tu diccionario en el repositorio privado autorizado?"))return;const c=remote($("esToken").value.trim());await c.check();const old=await c.meta();if(old){const existing=parse(await unseal(await c.get(old)));protects(existing,pack)}const bytes=await read();if(!bytes)throw Error("No hay colección local.");await c.check();await c.put(new Uint8Array(bytes),old);status("Copia española cifrada guardada. Revoca el permiso de escritura cuando termines.")});
+ $("esRetrieve").onclick=()=>run(async()=>{const c=remote($("esToken").value.trim());await c.check();const m=await c.meta(),bytes=await c.get(m),p=parse(await unseal(bytes));protects(pack,p);await save(bytes);present(p);status("Diccionario español recuperado.")});
+ $("esLookup").addEventListener("submit",e=>{e.preventDefault();if(!pack)return;results=M.search(pack,$("esTerm").value,$("esLanguage").value);page=0;render();status(results.length?results.length+" resultados.":"No se encontró en esta colección. Puede faltar en el lote parcial.")});
+ $("esPrev").onclick=()=>{if(page>0){page--;render()}};$("esNext").onclick=()=>{if((page+1)*20<results.length){page++;render()}};
+ for(const id of ["esTerm","esLanguage"])$(id).addEventListener("input",()=>{results=[];page=0;render();status("Pulsa Consultar.")});
+ async function init(){try{const m=await S?.resume(V,"documentos-locales-v1");if(m){S.watch(clear);await load()}else status("Inicia sesión con la frase de tu biblioteca documental.")}catch(e){status(e.message)}finally{sync()}}
+ sync();init();
+})();
