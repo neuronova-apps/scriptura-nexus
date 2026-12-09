@@ -9,7 +9,23 @@
   for(const m of source.matchAll(re)){el.append(document.createTextNode(source.slice(at,m.index)));const s=m[0],n=s.startsWith("**")?2:1;el.append(make(s[0]==="\x60"?"code":n===2?"strong":"em",s.slice(n,-n)));at=m.index+s.length}
   el.append(document.createTextNode(source.slice(at)));return el;
  }
+ function technicalField(label){const key=String(label).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[*`]/g,"").trim().toLowerCase();return /^(?:ids?(?:\b|_)|identificadores?\b|codigo interno\b|codigo de registro\b|sha[- ]?256\b|huella (?:digital|sha)\b|trazabilidad\b|lineas? (?:de origen|originales|del archivo)\b|archivo (?:original|fuente)\b)/.test(key)}
+ function readableLines(lines){
+  const out=lines.slice();
+  const join=values=>"| "+values.map(v=>v.replace(/\|/g,"\\|")).join(" | ")+" |";
+  let fence=null;
+  for(let i=0;i<lines.length;i++){
+   const mark=/^ {0,3}(\x60{3,}|~{3,})/.exec(lines[i]);if(mark){if(!fence)fence=mark[1];else if(mark[1][0]===fence[0]&&mark[1].length>=fence.length)fence=null;continue}
+   if(fence||!isTable(lines[i],lines[i+1]))continue;
+   const head=cells(lines[i]),keep=head.map((v,k)=>technicalField(v)?-1:k).filter(k=>k>=0);
+   if(keep.length===head.length)continue;
+   const pick=line=>keep.length?join(keep.map(k=>cells(line)[k])):"";
+   out[i]=pick(lines[i]);out[i+1]=pick(lines[i+1]);
+   let j=i+2;for(;j<lines.length&&lines[j].trim()&&lines[j].includes("|")&&cells(lines[j]).length===head.length;j++)out[j]=pick(lines[j]);i=j-1;
+  }return out
+ }
  function render(target,lines){
+  lines=readableLines(lines);
   let i=0;while(i<lines.length){
    const line=lines[i];if(!line.trim()){i++;continue}
    const fence=/^ {0,3}(\x60{3,}|~{3,})/.exec(line);
@@ -28,5 +44,5 @@
    target.append(inline(make("p"),line));i++;
   }
  }
- root.SNBDAMarkdown={render,cells,isTable};
+ root.SNBDAMarkdown={render,cells,isTable,technicalField,readableLines};
 })(window);
