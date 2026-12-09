@@ -26,3 +26,13 @@ test("SN-BDA-07: catálogo temporal, procedencia, búsqueda y conciliación sin 
  assert.equal(E.search(rows,"termino","lexham").length,3);assert.equal(E.search(rows,"prueba","all","text").length,5);assert.equal(E.search(rows,"fragmento","all","title").length,0);assert.equal(E.search(rows,"fragmento","all","text").length,1);
  const d=E.diagnose(rows);assert.equal(d.lexham.sameTitleGroups,1);assert.equal(d.lexham.whitespaceOnlyPairs,1);assert.equal(d.lexham.wholeBlockPrefixPairs,2);assert.equal(d.lexham.unassignedContentFragments,1);assert.doesNotMatch(JSON.stringify(d),/Término|Contenido de prueba/)
 });
+
+require("../biblioteca-documental/diccionario/enlaces.js");const L=globalThis.SNBDA07Links;
+test("SN-BDA-07: vínculos explícitos ref.ly al lector, sin inferir destinos",()=>{
+ const r=L.reference("https://ref.ly/Nu17.3");assert.equal(r.state,"linked");assert.equal(r.book,"NUM");assert.equal(r.chapter,"17");assert.equal(r.first,"3");assert.match(r.href,/libro=NUM&capitulo=17&inicio=3/);
+ assert.equal(L.reference("https://ref.ly/Ex7.19-20").last,"20");assert.equal(L.reference("https://ref.ly/Ex33").first,"");assert.equal(L.reference("https://ref.ly/Ob1a").first,"1a");assert.equal(L.reference("https://ref.ly/Ob1").chapter,"1");assert.equal(L.reference("https://ref.ly/Phm8-21").last,"21");
+ assert.equal(L.reference("https://ref.ly/Nu5.1-6.21").state,"unsupported-range");assert.equal(L.reference("https://ref.ly/1Mac2.1").state,"outside-canon");assert.equal(L.reference("https://ref.ly/Ge0.1").state,"invalid");assert.equal(L.reference("https://ref.ly/Ge1.5-3").state,"invalid");
+ assert.equal(L.reference("https://ref.ly/logosres/lbdes?pos=MOSES"),null);assert.equal(L.reference("https://ref.ly.evil/Ge1.1"),null);assert.equal(L.reference("javascript:alert(1)"),null);
+ const record={blocks:[{links:[{text:"Referencia de prueba",href:"https://ref.ly/Nu17.3"},{text:"Otra etiqueta",href:"https://ref.ly/Nu17.3"},{text:"Rango",href:"https://ref.ly/Nu5.1-6.21"}]}]};
+ assert.equal(L.collect(record).length,2);assert.deepEqual(L.audit([record]),{linked:1,"outside-canon":0,"unsupported-range":1,invalid:0});assert.equal(L.searches("término & ejemplo")[0].href,"../strong/#buscar=t%C3%A9rmino+%26+ejemplo");assert.equal(L.searches("").length,0)
+});
