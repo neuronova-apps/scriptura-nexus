@@ -7,7 +7,7 @@
   const m=/^Diccionario Strong de Palabras Originales del Antiguo y Nuevo T(?:\s+(\d+))?\.pdf$/i.exec(name);
   if(!m)return "";const n=+(m[1]||1);return n>=1&&n<=22?([7,8,17,18,19,20,21,22].includes(n)?"G":"H"):""
  }
- function validCode(k){const m=/^([HG])([1-9]\d{0,3})$/.exec(k);if(!m)return false;const n=+m[2];return m[1]==="H"?n<=8674&&![3400,4187].includes(n):n<=5624&&![1685,2717].includes(n)&&!(n>=3203&&n<=3302)}
+ function validCode(k){return M.disposition(k)==="expected"}
  // Text items are grouped by baseline and separated by page column. Never use
  // the PDF's internal stream order to concatenate both columns.
  function pdfLines(items,width,height,tolerance=2.5){
