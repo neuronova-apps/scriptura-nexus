@@ -43,3 +43,14 @@ test("SN-BDA-07: etiquetas completas de referencias independientes, sin cambiar 
  assert.deepEqual(refs.map(r=>r.label),items.map(x=>x[2]));
  assert.equal(refs[0].href,L.reference(items[0][1]).href);assert.equal(refs[6].state,"unsupported-range")
 });
+
+require("../biblioteca-documental/diccionario/privado.js");const P=globalThis.SNBDA07Private;
+test("SN-BDA-07: inventario completo, sin pérdida ni inclusión de obra ajena",()=>{
+ const rows=Array.from({length:64},(_,i)=>({name:"fixture"+i+".html",work:i<60?"lexham":"thematic",sha256:i.toString(16).padStart(64,"0"),bytes:100}));
+ assert.equal(P.manifest(rows),6400);assert.throws(()=>P.manifest(rows.slice(0,63)));assert.throws(()=>P.manifest(rows.map((r,i)=>i===63?{...r,work:"lexham"}:r)));assert.throws(()=>P.manifest(rows.map((r,i)=>i===63?{...r,sha256:rows[0].sha256}:r)));
+});
+test("SN-BDA-07: cifrado autenticado y destino privado obligatorio",async()=>{
+ const key=await crypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]),plain=new TextEncoder().encode("contenido sintético");
+ const cipher=await P.seal(key,plain);assert.deepEqual(await P.unseal(key,cipher),plain);cipher[cipher.length-1]^=1;await assert.rejects(P.unseal(key,cipher));
+ let requests=0;const client=P.remote("github_pat_sintetico",async()=>{requests++;return {ok:true,json:async()=>({full_name:"neuronova-apps/scriptura-nexus-biblioteca-privada",private:false,visibility:"public",default_branch:"main"})}});await assert.rejects(client.publish(new Uint8Array(50)));assert.equal(requests,1);
+});
