@@ -1,9 +1,9 @@
 "use strict";
 (function(){
- const $=id=>document.getElementById(id),M=window.SNBDA07Inventory,E=window.SNBDA07Extraction,L=window.SNBDA07Links,P=window.SNBDA07Private,V=window.SNPBibleVault("documentos-locales-v1"),S=window.SNBDASession,C=window.SNBDA07Cache;
- let report=null,busy=false,records=[],matches=[],page=0,selectedFiles=[],stored=false,epoch=0;
+ const $=id=>document.getElementById(id),M=window.SNBDA07Inventory,E=window.SNBDA07Extraction,L=window.SNBDA07Links,P=window.SNBDA07Private,V=window.SNPBibleVault("documentos-locales-v1"),S=window.SNBDASession,C=window.SNBDA07Cache,Q=window.SNBDA07Verify;
+ let report=null,busy=false,records=[],matches=[],page=0,selectedFiles=[],stored=false,epoch=0,finalReport=null;
  const names={lexham:"Diccionario Bíblico Lexham",thematic:"Índice temático de Strong",unidentified:"Obra no identificada",ambiguous:"Identidad ambigua",error:"No examinado"};
- function reset(){$("sessionIntro").textContent="Preparando el diccionario…";$("download").disabled=true;report=null;selectedFiles=[];records=[];matches=[];page=0;$("lookup").hidden=true;$("searchStatus").textContent="";$("searchResults").replaceChildren();$("searchPages").hidden=true;$("results").replaceChildren()}
+ function reset(){finalReport=null;$("verifyDownload").disabled=true;$("verifyResult").replaceChildren();$("verifyStatus").textContent="";$("sessionIntro").textContent="Preparando el diccionario…";$("download").disabled=true;report=null;selectedFiles=[];records=[];matches=[];page=0;$("lookup").hidden=true;$("searchStatus").textContent="";$("searchResults").replaceChildren();$("searchPages").hidden=true;$("results").replaceChildren()}
  $("files").onchange=()=>{if(busy)return;reset();$("status").textContent=$("files").files.length+" archivos seleccionados.";syncPrivate()};
  async function prepare(files){
   if(busy)return;reset();if(!files.length){$("status").textContent="Selecciona los HTML originales.";return}
@@ -70,6 +70,7 @@
   $("privateSave").disabled=busy||!u||!allowed||!complete||stored;
   $("privatePublish").disabled=busy||!u||!allowed||!stored;
   $("privateRetrieve").disabled=busy||!u||!allowed||stored;
+  $("verifyDocuments").disabled=busy||!u||!stored||!report||!records.length;$("verifyDownload").disabled=busy||!u||!finalReport;
  }
  const message=s=>{$("privateStatus").textContent=s;$("privateManageStatus").textContent=s};
  function clearPrivate(){epoch++;V.lock();reset();$("files").value="";$("term").value="";$("privateToken").value="";$("privatePass").value=$("privateOtherPass").value="";$("privateRemember").checked=false;$("privatePermission").checked=false;message("Biblioteca bloqueada. Inicia sesión para consultar la copia guardada.");syncPrivate()}
@@ -119,6 +120,37 @@
   if(mark!==epoch||!V.isUnlocked())throw Error("Sesión cerrada.");await P.save(bytes);stored=true;return {pack,binding:await P.sha(bytes),mark}
  });await activate(pack)};
  async function init(){try{const result=await operation(async()=>{const bytes=await P.read();stored=!!bytes;if(stored)$("manage").open=false;const m=await S?.resume(V,"documentos-locales-v1");if(m){S.watch(clearPrivate);return afterUnlock(bytes)}else{$("sessionIntro").textContent=stored?"Inicia sesión para consultar tu diccionario guardado.":"Inicia sesión o prepara los diccionarios para esta consulta temporal.";message(stored?"Copia local disponible.":"La consulta temporal no requiere guardar datos.");return null}});await activate(result)}catch(e){message(e.message)}finally{syncPrivate()}}
+
+ $("verifyDocuments").onclick=()=>operation(async()=>{
+  finalReport=null;$("verifyResult").replaceChildren();$("verifyStatus").textContent="Comprobando los originales cifrados…";
+  const mark=epoch,active=()=>mark===epoch&&V.isUnlocked(),bytes=await P.read();
+  if(!bytes||!active()||!report)throw Error("Primero abre tu diccionario privado.");
+  const pack=await loadSaved(bytes),byName=new Map(report.files.map(r=>[r.name,r])),originalsMatch=pack.rows.every(r=>{const v=byName.get(r.name);return v&&v.sha256===r.sha256&&v.bytes===r.bytes&&v.work===r.work});
+  if(!originalsMatch)throw Error("La consulta actual no corresponde a los originales guardados. Recarga la página.");
+  const assets=Object.create(null);let images=0,otherImages=0,target=null;
+  for(const [i,f] of pack.files.entries()){
+   if(!active())return;$("verifyStatus").textContent="Examinando referencias y estructura "+(i+1)+" de "+pack.files.length+"…";
+   let text=new TextDecoder("utf-8").decode(await f.arrayBuffer());if(text.includes("\ufffd"))text=new TextDecoder("windows-1252").decode(await f.arrayBuffer());
+   if(!active())return;
+   const template=document.createElement("template");template.innerHTML=text;template.content.querySelectorAll("script,style,iframe,object,embed,link,meta,noscript").forEach(x=>x.remove());
+   const isTarget=/^diccionario b[ií]blico lexham60\.html$/i.test(f.name);
+   // Scan references in inert markup; only local PNG basenames are exported, not URLs or article text.
+   const footers=[...template.content.querySelectorAll("footer,[style]")].filter(e=>e.tagName==="FOOTER"||M.style(e.getAttribute("style"))["mso-element"]==="footer");
+   for(const im of template.content.querySelectorAll("img")){if(footers.some(x=>x.contains(im))||im.closest("template,script,style,noscript"))continue;images++;const name=Q.pngName(im.getAttribute("src"));if(!name){otherImages++;continue}if(!assets[name])assets[name]={name,references:0,files:[]};assets[name].references++;if(!assets[name].files.includes(f.name))assets[name].files.push(f.name)}
+   if(isTarget)target={name:f.name,sha256:byName.get(f.name).sha256,...Q.profile(template.content,"thematic")};
+  }
+  if(!active())return;
+  finalReport={schema:"SN-BDA-07-VERIFICACION-DOCUMENTAL-1",version:"099",originals:{count:pack.files.length,manifestMatches:originalsMatch,cipherSha256:await P.sha(bytes)},file60:target,images:{references:images,otherReferences:otherImages,distinctPngNames:Object.keys(assets).length,assets:Object.values(assets),pngBinaryStored:0},catalog:Q.catalogSummary(records),extraction:report.extraction,reconciliation:report.reconciliation,references:report.references};
+  if(!active()){finalReport=null;return}
+  const out=$("verifyResult"),p=s=>{const el=document.createElement("p");el.textContent=s;out.append(el)};
+  p("64 originales comprobados mediante sus huellas; coinciden con el catálogo de consulta.");
+  p(target?"Archivo 60: "+target.nonemptyParagraphs+" párrafos no vacíos · "+target.paragraphCharacters+" caracteres de párrafos · "+target.articles+" encabezados reconocidos · "+target.fragmentParagraphs+" párrafos sin asignar · "+target.links+" enlaces.":"Archivo 60: nombre esperado no localizado; no se presume su ausencia editorial.");
+  p(images+" referencias gráficas en los originales · "+Object.keys(assets).length+" nombres PNG distintos · "+otherImages+" referencias de otro tipo. Los binarios PNG todavía no forman parte de la copia.");
+  for(const x of Object.values(assets))p(x.name+" · "+x.references+" referencias en "+x.files.length+" archivos.");
+  p("El informe contiene recuentos, estilos, nombres de archivos y huellas; no contiene textos de artículos ni credenciales. No certifica identidad editorial exhaustiva.");
+  $("verifyStatus").textContent="Verificación local terminada. Descarga el informe final.";syncPrivate()
+ });
+ $("verifyDownload").onclick=()=>{if(!finalReport||!V.isUnlocked())return;const url=URL.createObjectURL(new Blob([JSON.stringify(finalReport,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_BDA_07_verificacion_documental.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
  syncPrivate();init();
  $("download").onclick=()=>{if(!report)return;const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_BDA_07_extraccion_diccionarios.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 })();

@@ -89,3 +89,16 @@ test("SN-BDA-07: navegación recíproca entre módulos sin invalidar catálogo 0
  }
  const html=read("diccionario/index.html");assert.match(html,/<a href="\.\/" aria-current="page">Diccionario bíblico<\/a>/);assert.ok(html.includes('<a href="../#comparar">Comparador</a>'));assert.ok(html.includes('<a href="../libros/#contexto">Contexto bíblico</a>'));assert.ok(html.includes('<a href="../strong/">Strong</a>'));assert.ok(html.includes('<a href="../dispositivos/central/">Acceso privado</a>'));assert.match(html,/catalogo-cache\.js\?v=097/)
 });
+
+require("../biblioteca-documental/diccionario/verificacion.js");const Q=globalThis.SNBDA07Verify;
+test("SN-BDA-07: verificación de recursos locales sin exportar URLs",()=>{
+ assert.equal(Q.pngName("documento_files/image001.png"),"image001.png");assert.equal(Q.pngName("dir\\figura%20uno.PNG"),"figura uno.PNG");
+ for(const s of ["https://example.org/fig.png","//example.org/fig.png","file:///private/a.png","data:image/png;base64,abc","/a.png","a.png?secret=1","x%2Fy.png","fig.jpg"])assert.equal(Q.pngName(s),null);
+ const rows=[{work:"lexham",kind:"article",title:"Sintético",sources:[{file:"a.html",ordinal:0}],blocks:[{kind:"heading",text:"Texto privado sintético",images:[{src:"a.png"}],links:[]}]},{work:"thematic",kind:"fragment",sources:[{file:"b.html",ordinal:1}],blocks:[{kind:"paragraph",text:"Fragmento de prueba",images:[],links:[]}]}];
+ const out=Q.catalogSummary(rows);assert.equal(out.lexham.articles,1);assert.equal(out.lexham.articleImages,1);assert.equal(out.thematic.fragmentWithContent,1);assert.doesNotMatch(JSON.stringify(out),/Texto privado|Fragmento de prueba/)
+});
+test("SN-BDA-07: revisión explícita no invalida caché ni modifica originales",()=>{
+ const fs=require("node:fs"),vm=require("node:vm"),app=fs.readFileSync("biblioteca-documental/diccionario/inventario-app.js","utf8"),html=fs.readFileSync("biblioteca-documental/diccionario/index.html","utf8");
+ const audit=app.slice(app.indexOf('$("verifyDocuments").onclick'),app.indexOf('$("verifyDownload").onclick'));
+ assert.match(audit,/await loadSaved\(bytes\)/);assert.match(audit,/Q\.profile/);assert.doesNotMatch(audit,/P\.save\(|P\.writeCache\(|\.publish\(/);assert.match(html,/catalogo-cache\.js\?v=097/);assert.doesNotThrow(()=>new vm.Script(app))
+});
