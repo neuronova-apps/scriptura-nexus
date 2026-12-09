@@ -3,7 +3,14 @@
  const fold=s=>String(s??"").normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[*\x60]/g,"").trim();
  const plain=s=>String(s??"").replace(/\x60([^ \x60][^\x60]*)\x60/g,"$1").replace(/\*\*([^*]+)\*\*/g,"$1").replace(/\b(?:[1-3]?[A-Z]{2,10})-[A-Z]{2,12}-\d{2,}\b/g,"").trim();
  const kinds={A:"Adjetivo",Adv:"Adverbio",Art:"Artículo",Cond:"Condicional",Conj:"Conjunción",Cor:"Correlativo",DemP:"Pronombre demostrativo",ImpP:"Pronombre impersonal",Intg:"Interrogativo",Intj:"Interjección",N:"Sustantivo",Neg:"Negación",Part:"Partícula",Prep:"Preposición",PerP:"Pronombre personal",PosP:"Pronombre posesivo",RefP:"Pronombre reflexivo",RelP:"Pronombre relativo",V:"Verbo"};
- function grammar(code){const m=/^G:([A-Za-z]+)(?:-([MFNC])([PS])?)?(?:-([A-Z]+))?$/.exec(code);if(!m||!kinds[m[1]])return null;const gender={M:"masculino",F:"femenino",N:"neutro",C:"común"}[m[2]];return [kinds[m[1]],gender,m[3]==="P"?"plural":m[3]==="S"?"singular":null].filter(Boolean).join(" · ")}
+ function grammar(code){
+  const decoded=[];for(const token of String(code||"").split(/\s*(?:\/(?=[GHANn]:)|\+)\s*/)){const m=/^([GHANn]):([A-Za-z]+)(?:-([MFNC](?:\/[MFNC])*(?:[PS])?|[PS]?))?(?:-([A-Z]+))?$/.exec(token.trim());if(!m)continue;
+   const k=Object.keys(kinds).find(k=>k.toLowerCase()===m[2].toLowerCase()),alias={INJ:"Interjección",PRT:"Partícula",P:"Pronombre",D:"Pronombre demostrativo",I:"Interrogativo"},type=k?kinds[k]:alias[m[2].toUpperCase()];if(!type)continue;
+   const name=m[1].toUpperCase()==="N",extra={P:"persona",L:"lugar",LG:"gentilicio",PG:"gentilicio",T:"título"}[m[4]],g=m[3]||"",genders=g.replace(/[PS]$/,"").split("/").map(x=>({M:"masculino",F:"femenino",N:"neutro",C:"común"}[x])).filter(Boolean);
+   decoded.push([name?"Nombre propio":type,name&&extra?extra:null,genders.join(" / "),g.endsWith("P")?"plural":g.endsWith("S")?"singular":null].filter(Boolean).join(" · "));
+  }return [...new Set(decoded)].join(" / ")||null
+ }
+ function stepRefs(rows){const books={Mat:"MAT",Mrk:"MRK",Mar:"MRK",Luk:"LUK",Joh:"JHN",Jhn:"JHN",Act:"ACT",Rom:"ROM","1Co":"1CO","2Co":"2CO",Gal:"GAL",Eph:"EPH",Php:"PHP",Phi:"PHP",Col:"COL","1Th":"1TH","2Th":"2TH","1Ti":"1TI","2Ti":"2TI",Tit:"TIT",Phm:"PHM",Heb:"HEB",Jas:"JAS","1Pe":"1PE","2Pe":"2PE","1Jo":"1JN","2Jo":"2JN","3Jo":"3JN","1Jn":"1JN","2Jn":"2JN","3Jn":"3JN",Jud:"JUD",Rev:"REV"};const names=new Map((root.SNBDADocsCatalog?.records||[]).map(r=>[r.readerCode,r.name])),out=new Map();for(const r of rows)for(const v of r.refs||[]){const m=/^([1-3]?[A-Za-z]+)\.(\d+)\.(\d+)$/.exec(v);if(!m||!books[m[1]])continue;const book=books[m[1]],label=(names.get(book)||book)+" "+m[2]+":"+m[3];out.set(book+"."+m[2]+"."+m[3],{book,chapter:m[2],first:m[3],last:"",label})}return [...out.values()]}
  function related(code,vs){const out=new Set();for(const v of vs){const m=/^(?:[^;]{1,100};\s*)?(?:de|del mismo que|de la base de|de una forma de)\s+((?:[HG]?\d{1,4})(?:\s*(?:,|y)\s*[HG]?\d{1,4})*)\s*(?:;|:|\.|$)/i.exec(v.text);if(!m)continue;for(const n of m[1].matchAll(/([HG])?(\d{1,4})/gi)){const k=(n[1]?.toUpperCase()||code[0])+Number(n[2]);if(k!==code&&+n[2]>0&&+n[2]<=(k[0]==="G"?5624:8674))out.add(k)}}return [...out]}
  function localRefs(raw,book){
   if(!book)return [];const val=plain(raw),parts=val.split(";"),out=[],seen=new Set();let chapter="";
@@ -22,11 +29,14 @@
    }i=j-1
   }return out
  }
- let stepPromise=null;
- async function step(code){if(!code.startsWith("G"))return [];if(!stepPromise)stepPromise=fetch("datos/step-gramatica-griega.json",{credentials:"omit"}).then(r=>{if(!r.ok)throw Error("Fuente no disponible");return r.json()}).then(p=>{if(p.sourceCommit!=="02843f07cbb5009e00999a7c0efead6430dbb6e7"||!p.entries)throw Error("Fuente no reconocida");return p.entries}).catch(e=>{stepPromise=null;throw e});return (await stepPromise)[code]||[]}
+ const stepCache=new Map();
+ async function step(code){const prefix=code[0];if(!["H","G"].includes(prefix))return [];if(!stepCache.has(prefix)){
+  const files=prefix==="G"?["step-gramatica-griega.json"]:Array.from({length:5},(_,i)=>"step-gramatica-hebrea-"+(i+1)+".json");
+  stepCache.set(prefix,Promise.all(files.map(async f=>{const r=await fetch("datos/"+f+"?v=065",{credentials:"omit"});if(!r.ok)throw Error("Fuente no disponible");const p=await r.json();if(p.sourceCommit!=="02843f07cbb5009e00999a7c0efead6430dbb6e7"||!p.entries)throw Error("Fuente no reconocida");return p.entries})).then(parts=>Object.assign({},...parts)).catch(e=>{stepCache.delete(prefix);throw e}))
+ }return (await stepCache.get(prefix))[code]||[]}
  async function documents(vault,code,active){const D=root.SNBDADocs,info=await vault.inspect(),stored=new Map(info.entries.map(x=>[x.id,x.bytes]));let checked=0,failed=0;const matches=[];
   for(const r of D.cat.records.filter(r=>r.source&&stored.has(r.identity))){if(!active())return null;try{const b=await vault.get(r.identity,stored.get(r.identity));if(!b)throw Error("No disponible");const v=await D.validate(b,r.identity);if(!active())return null;checked++;matches.push(...rows(v.text,r,code))}catch{failed++}}
   return active()?{matches,checked,failed,available:stored.size}:null
  }
- root.SNStrongStudy={grammar,related,rows,localRefs,step,documents};
+ root.SNStrongStudy={grammar,related,rows,localRefs,step,stepRefs,documents};
 })(typeof window==="undefined"?globalThis:window);
