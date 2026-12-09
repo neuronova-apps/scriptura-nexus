@@ -26,7 +26,7 @@
      rows.push(row)
     }catch{rows.push({name:file.name,bytes:file.size,work:"error"})}
    }
-   report=M.summarize(rows);report.schema="SN-BDA-07-EXTRACCION-1";report.version="093";report.extraction=E.reconcile(parsed);records=E.catalog(parsed);report.reconciliation=E.diagnose(records);report.references=L.audit(records);const out=$("results");
+   report=M.summarize(rows);report.schema="SN-BDA-07-EXTRACCION-1";report.version="094";report.extraction=E.reconcile(parsed);records=E.catalog(parsed);report.reconciliation=E.diagnose(records);report.references=L.audit(records);const out=$("results");
    function add(tag,text,parent=out){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
    add("h2","Resultado de la comprobación");
    add("p",report.counts.lexham+" de 60 HTML de Lexham · "+report.counts.thematic+" de 4 HTML temáticos (archivos únicos por huella).");

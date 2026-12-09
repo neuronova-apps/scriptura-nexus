@@ -36,3 +36,10 @@ test("SN-BDA-07: vínculos explícitos ref.ly al lector, sin inferir destinos",(
  const record={blocks:[{links:[{text:"Referencia de prueba",href:"https://ref.ly/Nu17.3"},{text:"Otra etiqueta",href:"https://ref.ly/Nu17.3"},{text:"Rango",href:"https://ref.ly/Nu5.1-6.21"}]}]};
  assert.equal(L.collect(record).length,2);assert.deepEqual(L.audit([record]),{linked:1,"outside-canon":0,"unsupported-range":1,invalid:0});assert.equal(L.searches("término & ejemplo")[0].href,"../strong/#buscar=t%C3%A9rmino+%26+ejemplo");assert.equal(L.searches("").length,0)
 });
+
+test("SN-BDA-07: etiquetas completas de referencias independientes, sin cambiar coordenadas",()=>{
+ const items=[["9","https://ref.ly/Ex16.9","Éxodo 16:9"],["19–20","https://ref.ly/Ex7.19-20","Éxodo 7:19–20"],["105:26","https://ref.ly/Ps105.26","Salmos 105:26"],["50","https://ref.ly/1Ch6.50","1 Crónicas 6:50"],["Éxo 33","https://ref.ly/Ex33","Éxodo 33"],["13a","https://ref.ly/Nu20.10-13a","Números 20:10–13a"],["Nm 5:1–6:21","https://ref.ly/Nu5.1-6.21","Nm 5:1–6:21"]];
+ const refs=L.collect({blocks:[{links:items.map(([text,href])=>({text,href}))}]});
+ assert.deepEqual(refs.map(r=>r.label),items.map(x=>x[2]));
+ assert.equal(refs[0].href,L.reference(items[0][1]).href);assert.equal(refs[6].state,"unsupported-range")
+});
