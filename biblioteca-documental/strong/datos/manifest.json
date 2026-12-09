@@ -1,0 +1,76 @@
+{
+  "edition": "Open Scriptures — Strong clásico",
+  "license": "CC BY-SA (según cabeceras originales)",
+  "definitionLanguage": "en",
+  "counts": {
+    "H": 8674,
+    "G": 5523
+  },
+  "files": [
+    {
+      "file": "h-1.json",
+      "prefix": "H",
+      "count": 1200
+    },
+    {
+      "file": "h-2.json",
+      "prefix": "H",
+      "count": 1200
+    },
+    {
+      "file": "h-3.json",
+      "prefix": "H",
+      "count": 1200
+    },
+    {
+      "file": "h-4.json",
+      "prefix": "H",
+      "count": 1200
+    },
+    {
+      "file": "h-5.json",
+      "prefix": "H",
+      "count": 1200
+    },
+    {
+      "file": "h-6.json",
+      "prefix": "H",
+      "count": 1200
+    },
+    {
+      "file": "h-7.json",
+      "prefix": "H",
+      "count": 1200
+    },
+    {
+      "file": "h-8.json",
+      "prefix": "H",
+      "count": 274
+    },
+    {
+      "file": "g-1.json",
+      "prefix": "G",
+      "count": 1200
+    },
+    {
+      "file": "g-2.json",
+      "prefix": "G",
+      "count": 1200
+    },
+    {
+      "file": "g-3.json",
+      "prefix": "G",
+      "count": 1200
+    },
+    {
+      "file": "g-4.json",
+      "prefix": "G",
+      "count": 1200
+    },
+    {
+      "file": "g-5.json",
+      "prefix": "G",
+      "count": 723
+    }
+  ]
+}
