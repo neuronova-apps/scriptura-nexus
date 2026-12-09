@@ -18,10 +18,10 @@ Fecha de corte: 9 de diciembre de 2026.
 | SN-BDA-03 | Consulta temática y navegación documental | Implementada; observaciones de búsqueda y persistencia entre dispositivos |
 | SN-BDA-03.1 | Correcciones de búsqueda y copia portátil cifrada | Implementada; no resolvió por sí sola el acceso sin transferencia manual |
 | SN-BDA-03.2 | Acceso privado centralizado entre navegadores y dispositivos | Completada según aceptación del propietario; activación y corrección r4 verificadas en GitHub |
-| SN-BDA-04 | Cronología y geografía bíblica | Implementada; aceptación funcional con originales pendiente |
-| SN-BDA-04.1 | Navegación bíblica y disponibilidad documental | Implementada; aceptación del propietario pendiente |
-| SN-BDA-04.2 | Sesión unificada y acceso recordado opcional | Implementada; pruebas automatizadas conformes; aceptación Android real pendiente |
-| SN-BDA-05 | Contexto bíblico | Pendiente |
+| SN-BDA-04 | Cronología y geografía bíblica | Aceptada por el propietario |
+| SN-BDA-04.1 | Navegación bíblica y disponibilidad documental | Aceptada por el propietario |
+| SN-BDA-04.2 | Sesión unificada y acceso recordado opcional | Aceptada por el propietario como parte del cierre de SN-BDA-04 |
+| SN-BDA-05 | Contexto bíblico | Implementación registrada; verificación y aceptación pendientes |
 | SN-BDA-06 | Strong | Pendiente |
 | SN-BDA-07 | Diccionario bíblico | Pendiente |
 | SN-BDA-08 | Biblia de estudio | Pendiente |
@@ -65,3 +65,6 @@ Estado de corte: SN-BDA-03.2 aceptada; SN-BDA-04, 04.1 y 04.2 implementadas, ace
 
 ## Ajuste de presentación solicitado el 9 de diciembre de 2026
 Eliminar de las vistas ordinarias los IDs internos, huellas SHA-256, líneas, nombres de archivo y paneles de trazabilidad; mantener los datos originales, validación y auditoría técnica en su ámbito. Conservar referencias bíblicas, reservas históricas, fechas y lugares. Limpiar resultados al cambiar filtros de cronología/geografía. Esta corrección no abre otra etapa ni autoriza SN-BDA-05; la aceptación funcional sigue pendiente.
+
+## Continuidad SN-BDA-05 — 9 de diciembre de 2026
+El propietario declaró conforme SN-BDA-04 y autorizó SN-BDA-05. Se conserva la preferencia de no mostrar IDs, trazabilidad ni detalles de auditoría. SN-BDA-05 ofrece una vista de contexto por libro, tema y búsqueda: autoría y composición, destinatarios, contexto histórico/social/cultural, arqueología, propósito, pactos y relaciones bíblicas. Usa los encabezados de los documentos privados existentes, cotejados en ejemplos de Génesis, Éxodo y Juan; no genera nuevos datos ni afirma cobertura semántica exhaustiva de todos los originales. Conserva citas, hipótesis y reservas. No modifica la biblioteca cifrada ni el acceso. Verificación y aceptación pendientes; SN-BDA-06 no iniciada. Este corte sustituye el estado de continuidad anterior, conservado como antecedente.
