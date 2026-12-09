@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'biblioteca-documental/libros/**'
+      - 'biblioteca-documental/strong/**'
       - 'biblioteca-documental/dispositivos/**'
       - 'biblioteca-documental/vault.js'
       - 'biblioteca-documental/session.js'
