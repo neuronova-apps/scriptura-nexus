@@ -102,3 +102,8 @@ test("SN-BDA-07: revisión explícita no invalida caché ni modifica originales"
  const audit=app.slice(app.indexOf('$("verifyDocuments").onclick'),app.indexOf('$("verifyDownload").onclick'));
  assert.match(audit,/await loadSaved\(bytes\)/);assert.match(audit,/Q\.profile/);assert.doesNotMatch(audit,/P\.save\(|P\.writeCache\(|\.publish\(/);assert.match(html,/catalogo-cache\.js\?v=097/);assert.doesNotThrow(()=>new vm.Script(app))
 });
+
+test("SN-BDA-07: interfaz de consulta final conserva fragmentos y plegado técnico sin tocar el catálogo",()=>{
+ const fs=require("node:fs"),vm=require("node:vm"),app=fs.readFileSync("biblioteca-documental/diccionario/inventario-app.js","utf8"),html=fs.readFileSync("biblioteca-documental/diccionario/index.html","utf8");
+ assert.match(html,/<option value="fragments">Fragmentos sin título<\/option>/);assert.match(html,/<details id="inventoryReview">/);assert.match(html,/<details id="documentReview">/);assert.match(html,/catalogo-cache\.js\?v=097/);assert.match(app,/\$\("importSetup"\)\.hidden=stored/);assert.match(app,/r\.kind==="fragment"&&\(work==="all"\|\|r\.work===work\)/);assert.match(app,/E\.search\(fragments,term,work,"text"\)/);assert.match(app,/no se atribuye a un artículo concreto/);assert.doesNotThrow(()=>new vm.Script(app))
+});

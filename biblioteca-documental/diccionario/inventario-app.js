@@ -53,19 +53,21 @@
   $("searchPages").hidden=matches.length<=20;$("prev").disabled=page===0;$("next").disabled=(page+1)*20>=matches.length;$("position").textContent=matches.length?(page*20+1)+"–"+Math.min((page+1)*20,matches.length)+" de "+matches.length:"";
   for(const r of slice){
    const card=document.createElement("article"),h=document.createElement("h3"),source=document.createElement("p"),detail=document.createElement("details"),summary=document.createElement("summary");
-   h.textContent=r.title||"Fragmento sin título asignado";source.textContent=names[r.work];summary.textContent="Leer contenido original";detail.append(summary);
+   h.textContent=r.title||"Fragmento sin título asignado";source.textContent=names[r.work];summary.textContent=r.kind==="fragment"?"Leer fragmento original":"Leer contenido original";detail.append(summary);if(r.kind==="fragment"){const origin=document.createElement("p");origin.textContent="Procedencia: "+[...new Set(r.sources.map(s=>s.file))].join(" · ")+"; no se atribuye a un artículo concreto.";card.append(h,source,origin);const q=E.searchFold($("term").value);if(q){const found=r.blocks.find(b=>E.searchFold(b.text).includes(q));if(found){const preview=document.createElement("p");preview.textContent=found.text;card.append(preview)}}}
    // Build plain text nodes only; never attach original markup, scripts or links.
    detail.addEventListener("toggle",()=>{if(!detail.open||detail.childNodes.length>1)return;for(const b of r.blocks){const p=document.createElement(b.kind==="subsection"?"h4":"p");p.textContent=b.text;p.dir="auto";detail.append(p);if(b.images.length){const note=document.createElement("p");note.textContent="Imagen referenciada en el original (no disponible en esta consulta).";detail.append(note)}}const refs=L.collect(r);if(refs.length){const d=document.createElement("details"),s=document.createElement("summary");s.textContent="Referencias bíblicas";d.append(s);for(const ref of refs){const p=document.createElement("p");if(ref.state==="linked")p.append(makeLink(ref.label,ref.href));else p.textContent=ref.label+" (conservada en el original; enlace local no disponible)";d.append(p)}detail.append(d)}const searches=L.searches(r.title);if(searches.length){const actions=document.createElement("div");actions.className="actions";for(const x of searches)actions.append(makeLink(x.label,x.href));detail.append(actions);const p=document.createElement("p");p.textContent="Estas opciones realizan búsquedas por el término; no establecen equivalencias léxicas.";detail.append(p)}});
-   card.append(h,source,detail);out.append(card)
+   if(r.kind!=="fragment")card.append(h,source);card.append(detail);out.append(card)
   }
  }
- $("lookup").onsubmit=e=>{e.preventDefault();if(busy)return;page=0;matches=E.search(records,$("term").value,$("work").value,$("mode").value);$("searchStatus").textContent=$("term").value.trim()?matches.length+" resultados en la colección de esta sesión.":"Escribe un término para buscar.";renderSearch()};
+ $("lookup").onsubmit=e=>{e.preventDefault();if(busy)return;page=0;const term=$("term").value,work=$("work").value,mode=$("mode").value;if(mode==="fragments"){const fragments=records.filter(r=>r.kind==="fragment"&&(work==="all"||r.work===work)&&r.blocks.some(b=>b.kind!=="separator"&&(b.text.trim()||b.images.length)));matches=term.trim()?E.search(fragments,term,work,"text"):fragments;$("searchStatus").textContent=matches.length+" fragmentos sin título asignado. No constituyen artículos identificados."}else{matches=E.search(records,term,work,mode);$("searchStatus").textContent=term.trim()?matches.length+" resultados."+(matches.length===0&&mode==="title"?" Prueba buscar en títulos y contenido o fragmentos sin título.":""):"Escribe un término para buscar."}renderSearch()};
  for(const id of ["term","work","mode"])$(id).addEventListener(id==="term"?"input":"change",()=>{matches=[];page=0;$("searchStatus").textContent="";renderSearch()});
  $("prev").onclick=()=>{if(page>0){page--;renderSearch()}};$("next").onclick=()=>{if((page+1)*20<matches.length){page++;renderSearch()}};
 
  function syncPrivate(){
   const u=V.isUnlocked(),allowed=$("privatePermission").checked,complete=report?.counts.lexham===60&&report?.counts.thematic===4&&report.selected===64&&report.unique===64;
   $("privateAccess").hidden=u;$("privateLock").hidden=!u;
+  $("importSetup").hidden=stored;$("privateSave").hidden=stored;$("privateRetrieve").hidden=stored;
+  $("inventoryReview").hidden=!report;$("documentReview").hidden=!stored||!u;
   for(const id of ["files","check","privateUnlock","privateLock","privatePass","privateOtherPass","privateRemember","privatePermission","privateToken"])$(id).disabled=busy;
   $("privateSave").disabled=busy||!u||!allowed||!complete||stored;
   $("privatePublish").disabled=busy||!u||!allowed||!stored;
@@ -97,7 +99,7 @@
   if(result.cached){reset();report=result.cached.report;records=result.cached.records;E.indexTitles(records,result.cached.titles);renderReport();$("download").disabled=false;$("lookup").hidden=!records.length;$("status").textContent="Catálogo local comprobado."}
   else{await prepare(result.pack.files);if(result.mark!==epoch||!V.isUnlocked())return}
   stored=true;if(report?.counts.lexham!==60||report?.counts.thematic!==4||report?.counts.error!==0){message("La copia está conservada, pero la preparación requiere revisión.");return}
-  selectedFiles=[];$("files").value="";message("Diccionario privado disponible. No necesitas volver a seleccionar los archivos.");$("sessionIntro").textContent="Diccionario privado disponible.";$("manage").open=false;syncPrivate();
+  selectedFiles=[];$("files").value="";message("");$("sessionIntro").textContent="Diccionario privado disponible.";$("manage").open=false;$("inventoryReview").open=false;$("documentReview").open=false;$("privateManage").open=false;syncPrivate();
   if(!result.cached)await cacheCurrent(result.binding,result.mark)
  }
  $("privatePermission").onchange=syncPrivate;
