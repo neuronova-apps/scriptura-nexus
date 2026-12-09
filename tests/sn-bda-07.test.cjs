@@ -1,3 +1,19 @@
 const test=require("node:test"),assert=require("node:assert/strict");require("../biblioteca-documental/diccionario/inventario.js");const M=globalThis.SNBDA07Inventory;
 test("SN-BDA-07: bibliografía, no nombre de archivo",()=>{assert.equal(M.classify("Barry, J. D., & Wentz, L. (Eds.). (2014). Diccionario Bíblico Lexham. Lexham Press."),"lexham");assert.equal(M.classify("Strong, J. (2002). Índice temático Completo de la Biblia. Editorial Caribe."),"thematic");assert.equal(M.classify("Diccionario Bíblico Lexham58.html"),"unidentified");assert.equal(M.classify("Strong (2002). Nueva concordancia Strong exhaustiva. Editorial Caribe."),"unidentified");assert.equal(M.classify("Barry Wentz (2014). Diccionario Bíblico Lexham. Lexham Press. Strong (2002). Índice temático Completo de la Biblia. Editorial Caribe."),"ambiguous")});
 test("SN-BDA-07: recuentos separados y duplicados físicos",()=>{const r=M.summarize([{name:"x.html",sha256:"a",work:"thematic"},{name:"renombrado.html",sha256:"a",work:"thematic"},{name:"y.html",sha256:"b",work:"lexham"},{name:"z.html",sha256:"c",work:"unidentified"},{name:"error.html",work:"error"}]);assert.equal(r.selected,5);assert.equal(r.unique,4);assert.deepEqual(r.counts,{lexham:1,thematic:1,unidentified:1,ambiguous:0,error:1});assert.deepEqual(r.duplicateFiles,["renombrado.html"]);assert.equal(r.expected.lexham,60);assert.equal(r.expected.thematic,4);assert.equal(M.style("margin-top:24pt; font-weight:bold")["margin-top"],"24pt")});
+
+require("../biblioteca-documental/diccionario/extraccion.js");const E=globalThis.SNBDA07Extraction;
+function fake(text,style,spans=[]){return {textContent:text,getAttribute:k=>k==="style"?style:null,querySelectorAll:q=>q==="span"?spans:[],closest:()=>null}}
+test("SN-BDA-07: perfil de títulos y subsecciones de muestra real, texto sintético",()=>{
+ const sp=fake("Título sintético","font-weight:bold; text-transform:uppercase; font-family:Open Sans;");
+ const p=fake("Título sintético definición de prueba","font-size:12pt; margin-top:24pt;",[sp]);assert.equal(E.primary(p,"lexham"),"Título sintético");
+ assert.equal(E.primary(fake("Texto con énfasis","margin-top:24pt;",[fake("énfasis","font-weight:bold;")]),"lexham"),"");
+ assert.equal(E.blockKind(fake("Apartado","font-weight:bold; font-family:Open Sans; font-size:11pt; margin-top:9pt;"),"lexham"),"subsection");
+ assert.equal(E.blockKind(fake("Autor","font-variant:small-caps; text-align:right;"),"lexham"),"author");
+ assert.equal(E.primary(fake("Tema sintético definición","font-size:12pt; margin-top:9pt; margin-left:27pt;",[fake("Tema sintético","font-weight:bold;")]),"thematic"),"Tema sintético")
+});
+test("SN-BDA-07: no fusionar homónimos; mantener fragmentos y no exportar texto",()=>{
+ const article=(text)=>({title:"Homónimo sintético",blocks:[{kind:"heading",text,links:[],images:[],ordinal:0}]});
+ const r=E.reconcile([{work:"lexham",articles:[article("Primero"),article("Segundo")],fragments:[[{text:"fragmento"}]],paragraphs:3},{work:"lexham",articles:[article("Primero")],fragments:[],paragraphs:1},{work:"thematic",articles:[],fragments:[[{text:"contenido no identificado"}]],paragraphs:1}]);
+ assert.equal(r.lexham.occurrences,3);assert.equal(r.lexham.distinctExact,2);assert.equal(r.lexham.exactRepeated,1);assert.equal(r.lexham.sharedTitles,1);assert.equal(r.lexham.unassignedParagraphs,1);assert.equal(r.thematic.filesWithoutHeadings,1);assert.doesNotMatch(JSON.stringify(r),/Homónimo|Primero|contenido no identificado/)
+});
