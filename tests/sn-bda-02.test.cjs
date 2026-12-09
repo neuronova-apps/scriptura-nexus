@@ -9,3 +9,9 @@ test("índice conserva líneas y omite encabezados dentro de bloques de código"
 test("búsqueda literal sin tildes",()=>{const r=M.search("Génesis\nTexto\nGENESIS","genesis");assert.equal(r.total,2);assert.equal(r.found[1].line,3)});
 test("scripts válidos y sin API remota",()=>{for(const f of ["catalog.js","model.js","app.js"]){const s=fs.readFileSync(dir+f,"utf8");assert.doesNotThrow(()=>new vm.Script(s));assert.doesNotMatch(s,/\bfetch\s*\(|https?:\/\//)}assert.match(fs.readFileSync(dir+"index.html","utf8"),/connect-src 'none'/)});
 test("manifiesto y catálogo concuerdan",()=>{const m=JSON.parse(fs.readFileSync(dir+"manifest.json","utf8"));assert.equal(m.expected.length,74);for(const r of m.expected)assert.equal(M.identify(r.sha256,r.bytes).identity,r.identity)});
+
+vm.runInContext(fs.readFileSync(dir+"personajes.js","utf8"),ctx);
+const P=ctx.SNBDACharacters;
+test("selecciona apartados y descendientes sin inferir ni incluir familias de leyes",()=>{const s=P.select("# Maestro\n## 6. Geografía\nLugar\n## 7. Personajes\n### David\nReferencia\n## 8. Genealogías y relaciones familiares\nReserva\n## 9. Familias de leyes\nOtra cosa","book");assert.equal(s.length,2);assert.equal(s[0].category,"personajes");assert.equal(s[0].start,3);assert.equal(s[0].end,6);assert.equal(s[1].category,"genealogias");assert.equal(s[1].end,8);assert.equal(P.match(s[0],"David").found[0].line,5)});
+test("bloque transversal con encabezado combinado y reservas",()=>{const s=P.select("# Bloque\n## 6. Entidades, parentescos y genealogías\n### Variante\nNo resuelta\n## 7. Arquitectura","block");assert.equal(s.length,1);assert.equal(s[0].end,4);assert.match(s[0].lines.join(" "),/No resuelta/)});
+test("tema sin apartados no genera registros",()=>{assert.equal(P.select("# Libro\n## 9. Familias de leyes\nTexto","book").length,0);assert.doesNotThrow(()=>new vm.Script(fs.readFileSync(dir+"app.js","utf8")))});

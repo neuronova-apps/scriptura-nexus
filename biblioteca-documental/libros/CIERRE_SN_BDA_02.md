@@ -1,0 +1,4 @@
+# Cierre de SN-BDA-02
+Evidencia del propietario: PDF de 8 páginas de la aplicación, 08/12/2026 20:53, SHA-256 bfca1bd2a7b8eb6aa463830ae72d00006aeac571f59262be128a16a785e28281. Página 1: 66/66 libros y 8/8 bloques importados; auditoría documental completada. Páginas 2–8: catálogo completo. No se publica el PDF. El resumen numérico de errores no era visible, por estar plegado; se registra cobertura completa y ejecución declarada, no cero errores verificados de forma independiente.
+Hechos y expansión cristiana permanece enlazado; Hebreos y relaciones sacerdotales no tiene maestro independiente identificado en RSP-05. Se preservan 74 originales privados y las diez Biblias en sus almacenes existentes.
+Continuidad: SN-BDA-03, consulta de apartados de personajes y genealogías mediante los originales importados. Sin nueva importación ni publicación de contenido privado. Se ajusta la interfaz para mostrar el resumen de auditoría y agrupar por colecciones.
