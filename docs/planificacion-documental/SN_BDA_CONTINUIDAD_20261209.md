@@ -1,12 +1,12 @@
 # Scriptura Nexus Web — expediente de continuidad SN-BDA
-Fecha de corte: 9 de diciembre de 2026. Versión funcional: 083. Etapa vigente: SN-BDA-06 (Strong). No autoriza reiniciar etapas ni abrir SN-BDA-07.
+Fecha de corte: 9 de diciembre de 2026. Versión funcional: 084 (Strong); 083 (coordenadas bíblicas). Etapa vigente: SN-BDA-06 (Strong). No autoriza reiniciar etapas ni abrir SN-BDA-07.
 
 ## Objetivo
 Construir una biblioteca bíblica y documental de estudio en español, con consulta desde móvil y escritorio mediante navegador, diez ediciones bíblicas privadas, 66 maestros y ocho bloques documentales, consulta contextual, cronología, geografía, léxicos, concordancia, morfología, interlineal y recursos de estudio. Reutilizar las fuentes originales y revisadas. Mantener cada fuente diferenciada y las reservas expresas; no inventar definiciones ni equiparar versificación o variantes sin evidencia. Interfaz clara, sin identificadores internos ni trazabilidad técnica en la lectura ordinaria. Conservar la numeración Strong y referencias bíblicas porque son contenido de estudio.
 
 ## Repositorios y rutas
 - Web pública: https://github.com/neuronova-apps/scriptura-nexus — main. Aplicación: https://neuronova-apps.github.io/scriptura-nexus/biblioteca-documental/
-- Strong: https://neuronova-apps.github.io/scriptura-nexus/biblioteca-documental/strong/?v=083
+- Strong: https://neuronova-apps.github.io/scriptura-nexus/biblioteca-documental/strong/?v=084
 - Biblioteca cifrada: https://github.com/neuronova-apps/scriptura-nexus-biblioteca-privada — main, visibilidad privada comprobada. Última copia Strong confirmada: 65f07dc1d0b05df50e0182d2a8649c58d622cf75. El contenido cifrado no se ha descifrado externamente.
 - Ruta permanente: docs/planificacion-documental/SN_BDA_RUTA_IMPLEMENTACION.md. Consultarla antes de cada intervención. Informe de corpus: SN_BDA_06_VERIFICACION_CORPUS_STEP.md (referenciado en la ruta permanente).
 - Android/Windows (SNP) y revisión RD de Antigravity son líneas independientes. No modificarlas ni confundir sus estados con SN-BDA Web.
@@ -21,7 +21,7 @@ Construir una biblioteca bíblica y documental de estudio en español, con consu
 | SN-BDA-03.2 Acceso privado centralizado | Aceptada por el propietario |
 | SN-BDA-04 Cronología y geografía, 04.1 navegación, 04.2 sesión | Aceptadas |
 | SN-BDA-05 Contexto bíblico | Implementada, pruebas conformes y continuidad autorizada |
-| SN-BDA-06 Strong | En verificación final, versión 083 |
+| SN-BDA-06 Strong | En verificación final, versión 084 |
 | SN-BDA-07 Diccionario bíblico | No iniciada |
 | SN-BDA-08 Biblia de estudio | Pendiente |
 | SN-BDA-09 Interlineal | Pendiente |
@@ -39,10 +39,13 @@ Corpus STEP: revisión 02843f07cbb5009e00999a7c0efead6430dbb6e7. 66 libros, 447.
 Versión 083: 31.272 referencias distintas, 29.126 simples y 2.146 alternativas. Se compara la etiqueta nativa de cada versión local y se distinguen exacta única, agrupada/fragmentada, múltiple, ausente y libro no disponible. Solo lectura de etiqueta exacta única; no se equiparan automáticamente versificaciones. Revisión integral local y exportación de informe sin texto bíblico. Pruebas automatizadas SN-BDA-02 y Simplified documentary workspace en a0ca81c86d1eebdb1882c05f2ad248e8f3ff52df: completadas con success (verificación GitHub 9 de diciembre). Último corte documental anterior a este expediente: daf042f77af1cc153ea7d5617f9cd5a5454c81ef. Las pruebas usan datos sintéticos; no constituyen aceptación física ni revisión de las diez Biblias reales.
 
 ## Siguiente paso exacto (no reiniciar)
-1. Verificar que la versión 083 esté desplegada y funcione en el navegador del propietario. En la biblioteca bíblica abrir Lectura bíblica > Correspondencia con los textos originales > Comprobar referencias en mis Biblias. Exportar el informe de verificación sin texto bíblico, revisar los resultados de las diez ediciones (29.126 referencias simples por edición; 291.260 comprobaciones si están disponibles las diez). No se requiere token ni importación para esta comprobación. Clasificar las divergencias; no resolverlas por similitud de numeración.
+1. Verificar que el corte 084 de Strong y el corte 083 de coordenadas estén desplegados y funcione en el navegador del propietario. En la biblioteca bíblica abrir Lectura bíblica > Correspondencia con los textos originales > Comprobar referencias en mis Biblias. Exportar el informe de verificación sin texto bíblico, revisar los resultados de las diez ediciones (29.126 referencias simples por edición; 291.260 comprobaciones si están disponibles las diez). No se requiere token ni importación para esta comprobación. Clasificar las divergencias; no resolverlas por similitud de numeración.
 2. En paralelo confirmar el resumen Strong 791/56/58 del JSON integral que el propietario comunicó haber aplicado. Guardar la copia privada solo si se confirma el estado local y aún no existe respaldo posterior. No recuperar una copia anterior ni borrar almacenamiento local. No solicitar token o clave en el chat.
 3. Revisar la cobertura y las reservas de la segmentación hebrea/aramea, las referencias alternativas y los límites de la concordancia. Para segmentación morfémica griega, utilizar una fuente explícita comprobada y autorizada, o conservarla como limitación documentada; no inferir morfemas de etiquetas flexivas. No convertir la falta de fuente en una cadena indefinida de subetapas.
 4. Consolidar aceptación integral de SN-BDA-06, con límites documentados y aceptación del propietario. Luego continuar SN-BDA-07 (diccionario bíblico) según la ruta, sin repetir lo ya concluido.
 
 ## Protocolo de protección
 Conservar historial Git, rutas y archivos existentes; no realizar force-push, borrados, sustituciones de archivos privados, publicación de material restringido ni cambios a Android/Windows o Antigravity. Separar implementación, pruebas, despliegue y aceptación real. Actualizar el expediente permanente al concluir cada etapa y recuperar el estado desde GitHub antes de trabajar en otro chat. Mantener las cifras previstas diferenciadas de las confirmadas. Cada instrucción al propietario debe incluir el enlace directo del módulo correspondiente. Los identificadores y huellas se conservan solo para auditoría, no en las vistas ordinarias.
+
+## SN-BDA-06 — presentación de lecturas (corte 084)
+El propietario informó que una consulta aleatoria mostraba «Lectura pendiente de cotejo». Se confirma que el corte 083 generaba el aviso por mera pluralidad de lecturas. En 084 se presentan las variantes sin inferir su estado documental; se reconocen decisiones válidas, y el aviso de reserva solo se emite para lecturas del inventario selectivo hebreo cuya comparación con STEP resulta pendiente según el criterio existente. Un fallo de consulta no equivale a discrepancia. Para griego y números fuera del inventario no se inventa un estado de revisión. Se conservan definiciones, variantes y respaldos; no se modifica la bóveda, no se requiere importar de nuevo. Se añade prueba unitaria y de navegador con datos sintéticos. El despliegue y pruebas del nuevo corte deben comprobarse; queda pendiente la prueba real de coordenadas, la confirmación y respaldo 791/56/58 y la aceptación del propietario. La segmentación morfémica griega se conserva como limitación documental, sin inferir morfemas de etiquetas flexivas. SN-BDA-07 no iniciada.

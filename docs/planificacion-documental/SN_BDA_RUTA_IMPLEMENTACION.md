@@ -22,7 +22,7 @@ Fecha de corte: 9 de diciembre de 2026.
 | SN-BDA-04.1 | Navegación bíblica y disponibilidad documental | Aceptada por el propietario |
 | SN-BDA-04.2 | Sesión unificada y acceso recordado opcional | Aceptada por el propietario como parte del cierre de SN-BDA-04 |
 | SN-BDA-05 | Contexto bíblico | Implementada y pruebas automatizadas conformes; continuidad autorizada por el propietario |
-| SN-BDA-06 | Strong | Corte 083; pruebas conformes; verificación con biblioteca real y aceptación pendientes |
+| SN-BDA-06 | Strong | Corte 084; corrección de presentación; verificación con biblioteca real y aceptación pendientes |
 | SN-BDA-07 | Diccionario bíblico | Pendiente |
 | SN-BDA-08 | Biblia de estudio | Pendiente |
 | SN-BDA-09 | Interlineal | Pendiente |
@@ -33,7 +33,7 @@ Fecha de corte: 9 de diciembre de 2026.
 Las denominaciones de las etapas futuras recuperan la ruta acordada; sus contratos técnicos particulares se definirán al autorizar cada etapa, sin alterar el orden ni introducir nuevas subetapas innecesarias.
 
 ## Punto exacto de continuación
-Punto vigente: SN-BDA-06, corte 083. Cobertura numérica española completa según inventario registrado; morfología y concordancia integradas; pruebas del corte 083 conformes. Pendiente comprobar el despliegue y ejecutar la revisión de coordenadas en las diez Biblias reales, confirmar y respaldar el lote integral de cotejo y documentar límites/aceptación. Consultar SN_BDA_CONTINUIDAD_20261209.md. SN-BDA-07 no iniciada. Los cortes posteriores de este expediente prevalecen sobre estados históricos.
+Punto vigente: SN-BDA-06, corte 084. Cobertura numérica española completa según inventario registrado; morfología y concordancia integradas; pruebas del corte 083 conformes. Pendiente comprobar el despliegue y ejecutar la revisión de coordenadas en las diez Biblias reales, confirmar y respaldar el lote integral de cotejo y documentar límites/aceptación. Consultar SN_BDA_CONTINUIDAD_20261209.md. SN-BDA-07 no iniciada. Los cortes posteriores de este expediente prevalecen sobre estados históricos.
 
 Cierre de SN-BDA-03.2 (8 de diciembre de 2026): el propietario comunica que la etapa está completada y solicita continuar. GitHub acredita repositorio dedicado privado con rama main, commit de inicialización de biblioteca cifrada 891456e794ef6704e5af10f3376a303815036b52, manifiesto y 27 fragmentos. El inventario comunicado por el propietario comprende 10 Biblias, 74 documentos y 105,6 MiB cifrados. La corrección r4 está registrada en 60e416948aac46fbfac27d71cb2d42d39adbdd7a. Se distingue aceptación del propietario de una prueba física independiente, que no se ejecutó desde este chat. No se afirma sincronización continua, contraseña única ni verificación de revocación de credenciales; mantener credencial de solo lectura para recuperación y revocar la de escritura tras activación. No publicar paquetes ni credenciales. No repetir SN-BDA-03.2 por falta de acceso a la pantalla del propietario.
 
@@ -61,7 +61,7 @@ Cierre de SN-BDA-03.2 (8 de diciembre de 2026): el propietario comunica que la e
 ## Continuidad permanente
 Antes de cualquier nueva instrucción, consultar este expediente, los commits y las evidencias de aceptación. Actualizar este mismo registro al cerrar una etapa o cambiar una decisión autorizada, conservando el historial Git. Distinguir código implementado, despliegue, prueba técnica y aceptación real. No declarar protección formal de rama ni respaldo íntegro de originales por la sola existencia de este documento.
 
-Estado de corte: SN-BDA-03.2 y SN-BDA-04 aceptadas; SN-BDA-05 implementada y con continuidad autorizada; SN-BDA-06 corte 083 en verificación final; SN-BDA-07 a SN-BDA-12 pendientes.
+Estado de corte: SN-BDA-03.2 y SN-BDA-04 aceptadas; SN-BDA-05 implementada y con continuidad autorizada; SN-BDA-06 corte 084 en verificación final; SN-BDA-07 a SN-BDA-12 pendientes.
 
 ## Ajuste de presentación solicitado el 9 de diciembre de 2026
 Eliminar de las vistas ordinarias los IDs internos, huellas SHA-256, líneas, nombres de archivo y paneles de trazabilidad; mantener los datos originales, validación y auditoría técnica en su ámbito. Conservar referencias bíblicas, reservas históricas, fechas y lugares. Limpiar resultados al cambiar filtros de cronología/geografía. Esta corrección fue aceptada posteriormente por el propietario al autorizar SN-BDA-05.
@@ -188,3 +188,6 @@ Se verifican las dos pruebas del corte 082 (f4f6434f799786d4bb1c2d492724f6db52a3
 
 ## Protección y continuidad — 9 de diciembre de 2026
 Se consolidó el expediente SN_BDA_CONTINUIDAD_20261209.md (commit 0233a33c7b4c7a6495d9acc595985a3564a8b060). Se comprobaron las pruebas SN-BDA-02 y Simplified documentary workspace del commit a0ca81c86d1eebdb1882c05f2ad248e8f3ff52df, ambas success. La prueba con las diez Biblias reales continúa pendiente. El respaldo cifrado más reciente comprobado sigue siendo 65f07dc1d0b05df50e0182d2a8649c58d622cf75; no se certifica que incluya el lote integral. Mantener separadas las líneas web, Android/Windows y Antigravity. El expediente registra las evidencias y ruta pendiente sin publicar datos privados. No se autoriza SN-BDA-07 todavía.
+
+## SN-BDA-06 — presentación de lecturas (corte 084)
+El propietario informó que una consulta aleatoria mostraba «Lectura pendiente de cotejo». Se confirma que el corte 083 generaba el aviso por mera pluralidad de lecturas. En 084 se presentan las variantes sin inferir su estado documental; se reconocen decisiones válidas, y el aviso de reserva solo se emite para lecturas del inventario selectivo hebreo cuya comparación con STEP resulta pendiente según el criterio existente. Un fallo de consulta no equivale a discrepancia. Para griego y números fuera del inventario no se inventa un estado de revisión. Se conservan definiciones, variantes y respaldos; no se modifica la bóveda, no se requiere importar de nuevo. Se añade prueba unitaria y de navegador con datos sintéticos. El despliegue y pruebas del nuevo corte deben comprobarse; queda pendiente la prueba real de coordenadas, la confirmación y respaldo 791/56/58 y la aceptación del propietario. La segmentación morfémica griega se conserva como limitación documental, sin inferir morfemas de etiquetas flexivas. SN-BDA-07 no iniciada.
