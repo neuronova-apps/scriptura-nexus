@@ -19,7 +19,7 @@ test("SN-BDA-08: referencias internas no equivalen a asignación y límites cons
 test("SN-BDA-08: deduplicación exacta conserva procedencia y variantes",()=>{
  const a=M.extract([block(0,"1. Ejemplo","https://ref.ly/Jdg1.1","1")],"AT","a.html"),b=M.extract([block(0,"1. Ejemplo","https://ref.ly/Jdg1.1","1"),block(1,"1. Otra lectura","https://ref.ly/Jdg1.1","1")],"AT","b.html"),c=M.catalog([...a,...b]);assert.equal(c.length,2);assert.equal(c[0].sources.length,2);assert.equal(M.audit([],c).counts.overlaps,1)
 });
-test("SN-BDA-08: página local sin transmisión y sintaxis",()=>{const fs=require("node:fs"),vm=require("node:vm"),html=fs.readFileSync("biblioteca-documental/estudio/index.html","utf8"),app=fs.readFileSync("biblioteca-documental/estudio/app.js","utf8");assert.match(html,/connect-src 'none'/);assert.match(app,/t\.innerHTML=text/);assert.doesNotMatch(app,/\bfetch\(/);assert.doesNotThrow(()=>new vm.Script(app))});
+test("SN-BDA-08: página local sin transmisión y sintaxis",()=>{const fs=require("node:fs"),vm=require("node:vm"),html=fs.readFileSync("biblioteca-documental/estudio/index.html","utf8"),app=fs.readFileSync("biblioteca-documental/estudio/app.js","utf8");assert.match(html,/connect-src https:\/\/api\.github\.com/);assert.match(app,/t\.innerHTML=text/);assert.doesNotMatch(app,/\bfetch\(/);assert.doesNotThrow(()=>new vm.Script(app))});
 
 test("SN-BDA-08: capítulos de Habacuc, Sofonías y Hageo",()=>{assert.equal(M.books.find(b=>b.code==="HAB").chapters,3);assert.equal(M.books.find(b=>b.code==="ZEP").chapters,3);assert.equal(M.books.find(b=>b.code==="HAG").chapters,2);assert.equal(M.coord("https://ref.ly/Hab4.1"),null);assert.equal(M.coord("https://ref.ly/Zep3.1").chapter,3);assert.equal(M.coord("https://ref.ly/Hag2.1").chapter,2);assert.equal(M.audit([],[]).missing.length,1189)});
 
@@ -38,4 +38,20 @@ test("SN-BDA-08: capítulo único, ambigüedad y cita ordinaria",()=>{
  const x=M.extract([block(0,"CAPITULO"),block(1,"Vers. 1–25.","https://ref.ly/Phm1-25","1–25","Vers.")],"NT","a.html");assert.equal(x[1].loc.book,"PHM");assert.equal(x[1].loc.chapter,1);
  const y=M.extract([block(0,"CAPITULO 1"),marked(1,"Texto",[["https://ref.ly/Mt1.1","1",true],["https://ref.ly/Lk1.1","1",true]])],"NT","a.html");assert.ok(y.every(r=>!r.loc));
  const z=M.extract([block(0,"CAPITULO 1"),marked(1,"Texto",[["https://ref.ly/Mt1.1","1",false]])],"NT","a.html");assert.ok(z.every(r=>!r.loc))
+});
+
+require("../biblioteca-documental/estudio/privado.js");require("../biblioteca-documental/estudio/cache.js");
+const P=globalThis.SNBDA08Private,C=globalThis.SNBDA08Cache;
+test("SN-BDA-08: paquete privado independiente, copia íntegra y autenticación",async()=>{
+ const files=Array.from({length:48},(_,i)=>new File(["synthetic "+i],"source-"+i+".html"));
+ const manifest=await Promise.all(files.map(async(f,i)=>({name:f.name,testament:i<26?"AT":"NT",bytes:f.size,sha256:await P.sha(await f.arrayBuffer())})));
+ assert.throws(()=>P.manifest(manifest.slice(0,47)));assert.throws(()=>P.manifest([...manifest.slice(0,47),{...manifest[47],name:manifest[0].name}]));
+ const key=await crypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+ const cipher=await P.seal(key,await P.pack(manifest,files)),unpacked=await P.unpack(await P.unseal(key,cipher));
+ assert.deepEqual(unpacked.rows,manifest);assert.equal(await unpacked.files[47].text(),"synthetic 47");const bad=cipher.slice();bad[bad.length-1]^=1;await assert.rejects(P.unseal(key,bad));
+ const records=M.catalog(M.extract([block(0,"1. Ejemplo","https://ref.ly/Ge1.1","1")],"AT",files[0].name)),report=M.audit(manifest,records),binding=await P.sha(cipher),saved=await C.encode(key,binding,report,records);assert.deepEqual((await C.decode(key,binding,saved)).rows,records);await assert.rejects(C.decode(key,"0".repeat(64),saved))
+});
+test("SN-BDA-08: destino privado separado y sin sobrescritura",async()=>{
+ const requests=[],transport=async(url,opts)=>{requests.push([url,opts.method]);return {ok:true,status:200,json:async()=>url.endsWith("scriptura-nexus-biblioteca-privada")?{full_name:"neuronova-apps/scriptura-nexus-biblioteca-privada",private:true,visibility:"private",default_branch:"main"}:{sha:"a".repeat(40),size:100}}};
+ const remote=P.remote("github_pat_synthetic",transport);await assert.rejects(remote.publish(new Uint8Array(100)),/sobrescribirá/);assert.ok(requests.some(([u])=>u.includes("/contents/biblia-estudio/coleccion.bin")));assert.ok(requests.every(([,m])=>m==="GET"))
 });
