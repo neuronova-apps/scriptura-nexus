@@ -81,3 +81,11 @@ test("SN-BDA-07: acceso rápido independiente de originales y recuperación cons
  const fs=require("node:fs"),vm=require("node:vm"),app=fs.readFileSync("biblioteca-documental/diccionario/inventario-app.js","utf8"),priv=fs.readFileSync("biblioteca-documental/diccionario/privado.js","utf8");
  assert.match(app,/P\.read\("catalogue"\)/);assert.match(app,/C\.decode\(V\.sessionKey\(\),binding,saved\)/);assert.match(app,/if\(result\.cached\)\{reset\(\);report=result\.cached\.report/);assert.match(app,/else\{await prepare\(result\.pack\.files\)/);assert.match(priv,/\.add\(bytes,"collection"\)/);assert.match(priv,/\.put\(bytes,"catalogue"\)/);assert.doesNotThrow(()=>new vm.Script(app))
 });
+
+test("SN-BDA-07: navegación recíproca entre módulos sin invalidar catálogo 097",()=>{
+ const fs=require("node:fs"),read=p=>fs.readFileSync("biblioteca-documental/"+p,"utf8");
+ for(const [path,href] of [["index.html","diccionario/"],["libros/index.html","../diccionario/"],["strong/index.html","../diccionario/"]]){
+  const nav=read(path).match(/<nav class="module-nav"[^>]*>[\s\S]*?<\/nav>/)?.[0];assert.ok(nav);assert.ok(nav.includes('<a href="'+href+'">Diccionario bíblico</a>'))
+ }
+ const html=read("diccionario/index.html");assert.match(html,/<a href="\.\/" aria-current="page">Diccionario bíblico<\/a>/);assert.ok(html.includes('<a href="../#comparar">Comparador</a>'));assert.ok(html.includes('<a href="../libros/#contexto">Contexto bíblico</a>'));assert.ok(html.includes('<a href="../strong/">Strong</a>'));assert.ok(html.includes('<a href="../dispositivos/central/">Acceso privado</a>'));assert.match(html,/catalogo-cache\.js\?v=097/)
+});
