@@ -17,7 +17,64 @@
  // G5209 is explicitly a form of G4771 in TBESG; the G5209 description and cited references are inconsistent with the pronoun. Do not use those references.
  function lexicalGrammar(row){return row?.variant==="G5209"&&row.morph==="G:"?"Pronombre personal · 2ª persona":grammar(row?.morph)}
  function stepRefs(rows){const books={Mat:"MAT",Mrk:"MRK",Mar:"MRK",Luk:"LUK",Joh:"JHN",Jhn:"JHN",Act:"ACT",Rom:"ROM","1Co":"1CO","2Co":"2CO",Gal:"GAL",Eph:"EPH",Php:"PHP",Phi:"PHP",Col:"COL","1Th":"1TH","2Th":"2TH","1Ti":"1TI","2Ti":"2TI",Tit:"TIT",Phm:"PHM",Heb:"HEB",Jas:"JAS","1Pe":"1PE","2Pe":"2PE","1Jo":"1JN","2Jo":"2JN","3Jo":"3JN","1Jn":"1JN","2Jn":"2JN","3Jn":"3JN",Jud:"JUD",Rev:"REV"};const names=new Map((root.SNBDADocsCatalog?.records||[]).map(r=>[r.readerCode,r.name])),out=new Map();for(const r of rows)for(const v of r.variant==="G5209"?[]:r.refs||[]){const m=/^([1-3]?[A-Za-z]+)\.(\d+)\.(\d+)$/.exec(v);if(!m||!books[m[1]])continue;const book=books[m[1]],label=(names.get(book)||book)+" "+m[2]+":"+m[3];out.set(book+"."+m[2]+"."+m[3],{book,chapter:m[2],first:m[3],last:"",label})}return [...out.values()]}
- function related(code,vs){const out=new Set();for(const v of vs){const m=/^(?:[^;]{1,100};\s*)?(?:de|del mismo que|de la base de|de una forma de)\s+((?:[HG]?\d{1,4})(?:\s*(?:,|y)\s*[HG]?\d{1,4})*)\s*(?:;|:|\.|$)/i.exec(v.text);if(!m)continue;for(const n of m[1].matchAll(/([HG])?(\d{1,4})/gi)){const k=(n[1]?.toUpperCase()||code[0])+Number(n[2]);if(k!==code&&+n[2]>0&&+n[2]<=(k[0]==="G"?5624:8674))out.add(k)}}return [...out]}
+ // Presentation only: do not alter the imported text or infer undocumented relationships.
+ const abbreviations=[
+  [/\bde\s+der\.\s*inc\./giu,"de derivación incierta"],
+  [/\bder\.\s*inc\./giu,"derivación incierta"],
+  [/\braíz\s+prim\./giu,"raíz primaria"],
+  [/\bde\s+un\s+der\./giu,"de un derivado"],
+  [/\bde\s+una\s+der\./giu,"de una derivación"],
+  [/\bi\.\s*e\./giu,"es decir,"],
+  [/\bfig\./giu,"en sentido figurado"],
+  [/\blit\./giu,"literalmente"],
+  [/\bprob\./giu,"probablemente"],
+  [/\bprop\./giu,"propiamente"],
+  [/\bespec\./giu,"especialmente"],
+  [/\bcald\./giu,"caldeo"],
+  [/\bheb\./giu,"hebreo"],
+  [/\bisr\./giu,"israelita"]
+ ];
+ function expandDefinition(text){let value=String(text??"");for(const [pattern,word] of abbreviations)value=value.replace(pattern,word);return value.replace(/es decir,\s*,/gi,"es decir,")}
+ const numberList=String.raw`(?:[HG]?\\s*\\d{1,4})(?:\\s*(?:,|y|e)\\s*[HG]?\\s*\\d{1,4})*`;
+ const directOrigin=new RegExp("^(?:(?:probablemente|propiamente)\\s+)?(?:de|del mismo que|de la base de|de una forma de|de un derivado de(?: la base de)?|de una derivación de)\\s+("+numberList+")\\s*\\.?$","i");
+ const explicitOrigin=new RegExp("^de origen (hebreo|arameo|caldeo|griego)\\s*\\(?\\s*("+numberList+")\\s*\\)?\\s*\\.?$","i");
+ function originClause(code,raw){
+  const text=expandDefinition(raw).trim(),m=directOrigin.exec(text),cross=explicitOrigin.exec(text);let ids=[],tokens=[];
+  if(m||cross){
+   const list=m?m[1]:cross[2],offset=text.lastIndexOf(list),prefix=cross?cross[1].toLowerCase()==="griego"?"G":"H":code[0];let cursor=0;
+   for(const n of list.matchAll(/([HG])?\s*(\d{1,4})/gi)){
+    const target=(n[1]?.toUpperCase()||prefix)+Number(n[2]),number=Number(n[2]);if(number<1||number>(target[0]==="G"?5624:8674))continue;
+    const position=offset+n.index;if(position>cursor)tokens.push({text:text.slice(cursor,position)});tokens.push({text:target,code:target});cursor=position+n[0].length;if(target!==code&&!ids.includes(target))ids.push(target);
+   }
+   if(cursor<text.length)tokens.push({text:text.slice(cursor)});
+   return {text,ids,tokens:tokens.length?tokens:[{text}]}
+  }
+  if(/^(?:(?:probablemente|propiamente)\s+)?(?:raíz primaria\b|de (?:una )?raíz\b|de derivación incierta\b|de origen (?:hebreo|arameo|caldeo|griego)\b|de un derivado\b|de una derivación\b|de una forma\b)/i.test(text))return {text,ids:[],tokens:[{text}]};
+  return null
+ }
+ function definition(code,raw){
+  const original=String(raw??""),expanded=expandDefinition(original),plain={kind:expanded===original?"plain":"expanded",original,expanded,transliteration:"",origin:null,meaning:"",translations:"",references:[]};
+  // A colon followed by a dash is the editorial boundary for translation terms.
+  const separators=[...original.matchAll(/:\s*[—–-]\s*/g)];if(separators.length>1)return plain;
+  const sep=separators[0],body=(sep?original.slice(0,sep.index):original).trim(),translations=sep?original.slice(sep.index+sep[0].length).trim():"";
+  if(sep&&(!body||!translations))return plain;
+  const parts=body.split(";").map(x=>x.trim());if(parts.some(x=>!x))return plain;
+  let transliteration="",origin=null,rest=parts.slice();
+  // Only label the initial token as transliteration when an explicit origin follows it.
+  if(parts.length>=3&&/^[\p{Script=Latin}\p{M}][\p{Script=Latin}\p{M}'’.-]*(?:\s+\((?:cald\.|heb\.|griego|hebreo|arameo|caldeo)\))?$/iu.test(parts[0])){
+   const o=originClause(code,parts[1]);if(o){transliteration=expandDefinition(parts[0]);origin=o;rest=parts.slice(2)}
+  }
+  if(!origin&&parts.length>=2){const o=originClause(code,parts[0]);if(o){origin=o;rest=parts.slice(1)}}
+  if(!origin&&!sep)return plain;
+  const meaning=expandDefinition(rest.join("; ")).trim();if(!meaning)return plain;
+  return {kind:"structured",original,expanded,transliteration,origin,meaning,translations:expandDefinition(translations),references:origin?.ids||[]}
+ }
+ function related(code,vs){return [...new Set(vs.flatMap(v=>definition(code,v.text).references))]}
+ function definitionAudit(pack){
+  const counts={entries:0,readings:0,structured:0,expanded:0,plain:0,relatedReadings:0,linksAvailable:0,linksUnavailable:0};
+  for(const [code,vs] of Object.entries(pack?.entries||{})){counts.entries++;for(const v of vs){counts.readings++;const d=definition(code,v.text);counts[d.kind]++;if(d.references.length)counts.relatedReadings++;for(const k of d.references)counts[Object.hasOwn(pack.entries,k)?"linksAvailable":"linksUnavailable"]++}}
+  return counts
+ }
  function localRefs(raw,book){
   if(!book)return [];const val=plain(raw),parts=val.split(";"),out=[],seen=new Set();let chapter="";
   function add(c,a,b){if(!Number(c)||!parseInt(a)||b&&parseInt(b)<parseInt(a))return;const k=[book,c,a,b].join("|");if(!seen.has(k)){seen.add(k);out.push({book,chapter:c,first:a,last:b||"",label:c+":"+a+(b?"–"+b:"")})}}
@@ -60,5 +117,5 @@
   for(const r of D.cat.records.filter(r=>r.source&&stored.has(r.identity))){if(!active())return null;try{const b=await vault.get(r.identity,stored.get(r.identity));if(!b)throw Error("No disponible");const v=await D.validate(b,r.identity);if(!active())return null;checked++;matches.push(...rows(v.text,r,code))}catch{failed++}}
   return active()?{matches,checked,failed,available:stored.size}:null
  }
- root.SNStrongStudy={hebrewKey,reviewHebrew,applyHebrew,grammar,lexicalGrammar,related,rows,localRefs,step,stepInventory,coverage,stepRefs,documents};
+ root.SNStrongStudy={hebrewKey,reviewHebrew,applyHebrew,grammar,lexicalGrammar,definition,definitionAudit,expandDefinition,related,rows,localRefs,step,stepInventory,coverage,stepRefs,documents};
 })(typeof window==="undefined"?globalThis:window);

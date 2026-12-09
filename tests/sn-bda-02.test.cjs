@@ -82,3 +82,20 @@ test("STEP: 66 libros, coordenadas simples y referencias alternativas separadas"
 test("STEP: etiqueta exacta, rangos, fragmentos, duplicados y ausencia",()=>{const T=ctx.SNBDAStepCheck,index={books:{GEN:{chapter_lookup:{"1":[0,1]},chapters:[{verses:{"1":[0],"2-3":[1],"4a":[2],"5":[3],"7":[4]}},{verses:{"5":[0],"7":[1]}}]}}};const check=v=>T.check(index,{kind:"simple",book:"GEN",chapter:"1",verse:v});assert.equal(check(1).status,"exacta");assert.equal(check(2).status,"agrupada");assert.equal(check(3).status,"agrupada");assert.equal(check(4).status,"agrupada");assert.equal(check(5).status,"multiple");assert.equal(check(6).status,"ausente");assert.equal(check(7).status,"multiple");assert.equal(T.check(index,{kind:"simple",book:"JHN",chapter:"1",verse:1}).status,"libroAusente");const result=T.audit(index,{books:{GEN:{"1":[1,2,3,4,5,6,7]},JHN:{"1":[1]}},total:8});assert.equal(result.total,8);assert.deepEqual(JSON.parse(JSON.stringify(result.counts)),{exacta:1,agrupada:3,multiple:2,ausente:1,libroAusente:1});});
 
  test("Strong 084: estado de lectura independiente de la cantidad de variantes",()=>{const R=ctx.SNStrongHebrewReview,lex={H10:[{lemma:"אָב",morph:"H:N-M"}]},matched={lemma:"אב",text:"Coincidencia sintética"},pending={lemma:"זז",text:"Reserva sintética"},documented={...pending,lemmaReview:{revision:R.revision,lemma:"זז",action:"retain",evidence:"Original sintético página 1"}};assert.equal(R.readingState("H10",documented,lex),"documented");assert.equal(R.readingState("H10",matched,lex),"matched");assert.equal(R.readingState("H10",pending,lex),"pending");assert.equal(R.readingState("H10",pending,null),"unverified");assert.equal(R.readingState("H10",pending,{}),"pending");assert.equal(R.readingState("G26",pending,lex),"unassessed");assert.equal(R.readingState("H950",pending,lex),"unassessed");assert.equal(R.readingState("H10",{...documented,lemmaReview:{...documented.lemmaReview,evidence:""}},lex),"pending");assert.equal(R.inspect({entries:{H10:[matched,pending,documented]}},lex,["H10"]).readings,1);});
+
+test("Strong 087: presentación conservadora y referencias explícitas",()=>{
+ const T=ctx.SNStrongStudy,raw="pruéba; de un der. de la base de 26; utilidad sintética, i.e. beneficio de prueba:—ayudar.",d=T.definition("G27",raw);
+ assert.equal(d.kind,"structured");assert.equal(d.original,raw);assert.equal(d.transliteration,"pruéba");assert.equal(d.meaning,"utilidad sintética, es decir, beneficio de prueba");assert.equal(d.translations,"ayudar.");assert.equal(d.origin.text,"de un derivado de la base de 26");assert.equal(d.references.join(","),"G26");assert.equal(d.origin.tokens.map(t=>t.text).join(""),"de un derivado de la base de G26");
+ const h=T.definition("H20","pruéba; de 10 y 15; sentido de prueba:—voz.");assert.equal(h.references.join(","),"H10,H15");
+ const cross=T.definition("G27","pruéba; de origen heb. (10); sentido de prueba:—voz.");assert.equal(cross.references.join(","),"H10");
+ const ex=T.definition("G27","pruéba; de H10 y G26; sentido de prueba:—voz.");assert.equal(ex.references.join(","),"H10,G26");
+ assert.equal(T.definition("G27","prueba; de 2024 años; sentido sintético").references.length,0);
+ assert.equal(T.definition("G27","Aparece en 575 y 1658").references.length,0);
+ assert.equal(T.definition("G27","prueba; de 9999; sentido").references.length,0);
+ assert.equal(T.definition("G27","prueba; de 27; sentido").references.length,0);
+ assert.equal(T.definition("G27","casa; hogar").kind,"plain");
+ assert.equal(T.definition("G27","frase fig. de prueba").kind,"expanded");
+ assert.equal(T.definition("G27","prueba:—una:—dos").kind,"plain");
+ const pack={entries:{G27:[{text:raw},{text:"prueba; de 99; sentido"}],G26:[{text:"sin estructura"}],H20:[{text:"frase fig. de prueba"}]}};
+ const before=JSON.stringify(pack),audit=T.definitionAudit(pack);assert.equal(audit.entries,3);assert.equal(audit.readings,4);assert.equal(audit.structured,2);assert.equal(audit.expanded,1);assert.equal(audit.plain,1);assert.equal(audit.linksAvailable,1);assert.equal(audit.linksUnavailable,1);assert.equal(JSON.stringify(pack),before)
+});

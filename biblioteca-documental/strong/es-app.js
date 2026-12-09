@@ -61,7 +61,7 @@
   const detail=el("details"),body=el("div");detail.className="lex-study";detail.append(el("summary","Ampliar estudio de la palabra"),body);card.append(detail);
   let started=false;detail.ontoggle=async()=>{if(!detail.open||started)return;started=true;const mark=epoch,active=()=>mark===epoch&&V.isUnlocked()&&card.isConnected;
    const rel=T.related(code,vs);
-   if(rel.length){body.append(el("h4","Origen etimológico y palabras relacionadas"));const links=el("div");links.className="lex-related";for(const k of rel){const b=el("button",k);b.type="button";b.onclick=()=>{if(!V.isUnlocked()||!pack)return;$("esTerm").value=k;$("esLanguage").value=k[0];results=M.search(pack,k,k[0]);page=0;render();status(results.length?"Entrada relacionada.":"Esta entrada aún no está en tu diccionario.");$("esResults").scrollIntoView({block:"start"})};links.append(b)}body.append(links)}
+   if(rel.length){body.append(el("h4","Origen etimológico y palabras relacionadas"));const links=el("div");links.className="lex-related";for(const k of rel){if(Object.hasOwn(pack.entries,k))links.append(relatedLink(k));else links.append(el("span",k+" (no disponible en esta colección)"))}body.append(links)}
    const gr=el("div");gr.append(el("h4","Lema y clasificación gramatical"),el("p","Consultando STEP Bible…"));body.append(gr);
    let lexical=[];
    try{lexical=await T.step(code);if(!active())return;gr.replaceChildren(el("h4","Lema y clasificación gramatical"));
@@ -75,6 +75,22 @@
    if(!active())return;concordance(card,code,body,active);if(!gr.childNodes.length)gr.remove();if(!d.childNodes.length)d.remove();if(!body.textContent.trim())body.append(el("p","No hay información complementaria disponible para esta palabra."));detail.dataset.state="ready"; 
   }
  }
+ function relatedLink(code){
+  const a=link(code,"#buscar="+encodeURIComponent(code));a.className="lex-number-link";
+  a.onclick=e=>{if(location.hash==="#buscar="+encodeURIComponent(code)){e.preventDefault();followLink();$("esResults").scrollIntoView({block:"start"})}};return a
+ }
+ function showDefinition(card,code,v){
+  const d=T.definition(code,v.text);
+  if(d.kind==="plain"){const p=el("p",v.text);p.dir="auto";card.append(p);return}
+  const block=el("div");block.className="lex-definition";
+  function field(label,value){if(!value)return;const p=el("p"),b=el("strong",label+": ");p.append(b,document.createTextNode(value));block.append(p)}
+  if(d.kind==="structured"){
+   field("Transliteración de Strong",d.transliteration);field("Significado",d.meaning);
+   if(d.origin){const p=el("p");p.append(el("strong","Origen según Strong: "));for(const t of d.origin.tokens){if(t.code&&t.code!==code&&Object.hasOwn(pack.entries,t.code))p.append(relatedLink(t.code));else p.append(document.createTextNode(t.text))}block.append(p)}
+   field("Términos de traducción registrados por Strong",d.translations)
+  }else{const p=el("p",d.expanded);p.dir="auto";block.append(p)}
+  const original=el("details"),text=el("p",v.text);text.dir="auto";original.className="lex-original";original.append(el("summary","Definición original de Strong"),text);block.append(original);card.append(block)
+ }
  function render(){const out=$("esResults");out.replaceChildren();for(const [code,vs] of results.slice(page*20,page*20+20)){
   const card=el("article");card.className="lex-card";card.append(el("h3",code));
   if(vs.length>1)card.append(el("p","Lecturas disponibles en la edición importada"));
@@ -83,7 +99,7 @@
    const state=R.readingState(code,v),reviewed=state==="documented",action=reviewed?v.lemmaReview.action:null,automatic=v.lemmaCorrection?.kind==="step-reversed-consonants";
    if(v.lemma){const h=el("p",(action==="normalize"||(!reviewed&&automatic)?"Lema según STEP Bible: ":"Lema: ")+v.lemma);h.dir="auto";h.className="lex-meta";card.append(h)}
    if(state==="unverified"){const note=el("p");note.hidden=true;card.append(note);checks.push({v,note})}
-   const t=el("p",v.text);t.dir="auto";card.append(t);
+   showDefinition(card,code,v);
 
   }
   const a=el("a","Buscar este número en mis documentos");a.href="../libros/#buscar="+encodeURIComponent(code);card.append(a);study(card,code,vs);out.append(card);
@@ -213,7 +229,7 @@ button.onclick=async()=>{if(!active())return;button.disabled=true;feedback.textC
   }
   if(c.missing.length)section.append(el("p","Faltan "+c.missing.length+" números. Puedes seleccionar los originales y pulsar Recuperar entradas faltantes."));if(edition.complete)section.append(el("p","100 % de cobertura numérica de la edición disponible. El cotejo textual es independiente."));out.append(section)
  }
- const h=M.editionCoverage(snapshot,"H"),g=M.editionCoverage(snapshot,"G");out.append(el("p","Total: "+(h.present+g.present).toLocaleString("es-PE")+" de 14.194 entradas acreditadas. "+(h.complete&&g.complete?"Inventario numérico completo.":"Pendientes de importar: "+(h.missing.length+g.missing.length)+".")+" Las tres ausencias editoriales documentadas y las numeraciones sin entrada léxica no se cuentan como faltantes."));status("Revisión de cobertura realizada en tu navegador. No se modificaron las entradas.")
+ const h=M.editionCoverage(snapshot,"H"),g=M.editionCoverage(snapshot,"G");out.append(el("p","Total: "+(h.present+g.present).toLocaleString("es-PE")+" de 14.194 entradas acreditadas. "+(h.complete&&g.complete?"Inventario numérico completo.":"Pendientes de importar: "+(h.missing.length+g.missing.length)+".")+" Las tres ausencias editoriales documentadas y las numeraciones sin entrada léxica no se cuentan como faltantes."));const audit=T.definitionAudit(snapshot),section=el("div");section.append(el("h3","Presentación de definiciones"),el("p",audit.readings.toLocaleString("es-PE")+" lecturas examinadas en "+audit.entries.toLocaleString("es-PE")+" números Strong."),el("p","Separadas en componentes: "+audit.structured+" · Abreviaturas desarrolladas sin separación: "+audit.expanded+" · Presentación original: "+audit.plain+"."),el("p","Referencias explícitas con destino disponible: "+audit.linksAvailable+" · Sin destino disponible: "+audit.linksUnavailable+". No equivale a una revisión semántica exhaustiva."));out.append(section);status("Revisión de cobertura realizada en tu navegador. No se modificaron las entradas.")
  });
  function lookup(){if(!pack||!V.isUnlocked())return;results=M.search(pack,$("esTerm").value,$("esLanguage").value);page=0;render();const m=/^([HG])\s*0*(\d+)$/i.exec($("esTerm").value.trim());const k=m?m[1].toUpperCase()+Number(m[2]):"",d=M.disposition(k);status(results.length?results.length+" resultados.":k&&d==="edition-absence"?"Número ausente en la edición española original (VER-01 y VER-05).":k&&(d==="unassigned"||d==="editorial-note")?"Número sin entrada léxica asignada en esta edición.":k&&d==="expected"?"Esta entrada figura en el inventario original, pero aún no está importada en esta biblioteca.":"No se encontró en esta colección.")}
  function followLink(){const q=new URLSearchParams(location.hash.slice(1)).get("buscar");if(!q||!pack||!V.isUnlocked())return;$("esTerm").value=q.slice(0,150);$("esLanguage").value="all";lookup()}
