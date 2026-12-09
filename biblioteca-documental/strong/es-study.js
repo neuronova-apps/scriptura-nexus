@@ -58,7 +58,10 @@
   const separators=[...original.matchAll(/:\s*[—–-]\s*/g)];if(separators.length>1)return plain;
   const sep=separators[0],body=(sep?original.slice(0,sep.index):original).trim(),translations=sep?original.slice(sep.index+sep[0].length).trim():"";
   if(sep&&(!body||!translations))return plain;
-  const parts=body.split(";").map(x=>x.trim());if(parts.some(x=>!x))return plain;
+  // The PDF/HTML importer preserves the semicolon separating the lemma from its definition.
+  // Ignore one leading delimiter for presentation only; preserve original verbatim.
+  const presentedBody=body.replace(/^;\s*/, "");
+  const parts=presentedBody.split(";").map(x=>x.trim());if(parts.some(x=>!x))return plain;
   let transliteration="",origin=null,rest=parts.slice();
   // Only label the initial token as transliteration when an explicit origin follows it.
   if(parts.length>=3&&/^[\p{Script=Latin}\p{M}][\p{Script=Latin}\p{M}'’.-]*(?:\s+\((?:cald\.|heb\.|griego|hebreo|arameo|caldeo)\))?$/iu.test(parts[0])){

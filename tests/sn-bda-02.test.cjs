@@ -99,3 +99,14 @@ test("Strong 087: presentación conservadora y referencias explícitas",()=>{
  const pack={entries:{G27:[{text:raw},{text:"prueba; de 99; sentido"}],G26:[{text:"sin estructura"}],H20:[{text:"frase fig. de prueba"}]}};
  const before=JSON.stringify(pack),audit=T.definitionAudit(pack);assert.equal(audit.entries,3);assert.equal(audit.readings,4);assert.equal(audit.structured,2);assert.equal(audit.expanded,1);assert.equal(audit.plain,1);assert.equal(audit.linksAvailable,1);assert.equal(audit.linksUnavailable,1);assert.equal(JSON.stringify(pack),before)
 });
+
+test("Strong 088: delimitador inicial real del importador; original intacto",()=>{
+ const T=ctx.SNStrongStudy,I=ctx.SNStrongImport;
+ const raw="pruéba; de un der. de la base de 26; sentido sintético, i.e. ayuda:—servir.";
+ const imported=I.parseLines([{text:"G27. ἀγαπητός; "+raw,header:true}],"G","sintetico.html");
+ const v=imported.entries.G27[0];assert.equal(v.text,"; "+raw);
+ const d=T.definition("G27",v.text);assert.equal(d.kind,"structured");assert.equal(d.original,v.text);assert.equal(d.transliteration,"pruéba");assert.equal(d.references.join(","),"G26");assert.equal(d.meaning,"sentido sintético, es decir, ayuda");assert.equal(d.translations,"servir.");
+ assert.equal(T.definition("G27","; ; "+raw).kind,"expanded");
+ assert.equal(T.definition("G27","; hogar; casa").kind,"plain");
+ assert.equal(imported.entries.G27[0].text,"; "+raw);
+});
