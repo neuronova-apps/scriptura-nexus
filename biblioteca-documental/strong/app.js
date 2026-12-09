@@ -42,5 +42,5 @@
  $("prev").onclick=()=>{if(page>0){page--;render();$("results").scrollIntoView({block:"start"})}};
  $("next").onclick=()=>{if((page+1)*20<results.length){page++;render();$("results").scrollIntoView({block:"start"})}};
  for(const id of ["term","language"])$(id).addEventListener("input",()=>{results=[];page=0;render();status("Pulsa Consultar para buscar.")});
- const q=new URLSearchParams(location.hash.slice(1)).get("buscar");if(q){$("term").value=q;run()}
+ const q=new URLSearchParams(location.hash.slice(1)).get("buscarIngles");if(q){$("englishEdition").open=true;$("term").value=q;run()}
 })();
