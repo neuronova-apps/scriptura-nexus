@@ -77,6 +77,33 @@ window.SNPBibleVault = function makeVault(owner){
     for(const s of ["profile","data","sizes"])tx.objectStore(s).clear();await done;lock();
   }
   async function inspect(){const d=await open(),tx=d.transaction(["profile","sizes"]),p=tx.objectStore("profile").get("v1"),r=tx.objectStore("sizes").getAll();const [stored,rows]=await Promise.all([request(p),request(r)]);return {configured:!!stored,bytes:rows.reduce((n,row)=>n+row.size,0),files:rows.length,entries:rows.map(row=>({id:row.id,bytes:row.size-28})),unlocked:!!key};}
+
+  // Portable backup contains the existing authenticated ciphertext, not decrypted contents.
+  async function snapshot(validate){
+    if(!key)throw Error("Desbloquea primero la biblioteca");
+    const k=key,g=generation,d=await open(),tx=d.transaction(["profile","data","sizes"]);
+    const [p,ids,records,rows]=await Promise.all([request(tx.objectStore("profile").get("v1")),request(tx.objectStore("data").getAllKeys()),request(tx.objectStore("data").getAll()),request(tx.objectStore("sizes").getAll())]);
+    if(g!==generation||!p||String(p.salt)!==String(profile.salt)||!ids.length||ids.length!==rows.length)throw Error("Biblioteca vacía o inconsistente");
+    const entries=[];
+    for(let i=0;i<ids.length;i++){const id=ids[i],r=records[i],size=rows.find(x=>x.id===id);if(!size||size.size!==r.iv.byteLength+r.cipher.byteLength)throw Error("Tamaño local inconsistente");
+      const bytes=await decrypt(k,r,id);await validate(id,bytes);entries.push({id,iv:r.iv,cipher:r.cipher});
+    }
+    if(g!==generation)throw Error("Biblioteca bloqueada");
+    return {owner,salt:p.salt,proof:p.proof,entries};
+  }
+  async function restore(snapshot,pass,validate){
+    if(snapshot.owner!==owner||typeof pass!=="string"||pass.length<14||pass.length>256)throw Error("Colección o frase incorrecta");
+    if((await inspect()).configured)throw Error("Ya existe una biblioteca en este navegador. No se sustituirá.");
+    const g=generation,d=await open(),p={salt:snapshot.salt,proof:snapshot.proof};
+    const base=await crypto.subtle.importKey("raw",encoder.encode(pass),"PBKDF2",false,["deriveKey"]);
+    const derived=await crypto.subtle.deriveKey({name:"PBKDF2",salt:p.salt,iterations:600000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+    try{if(new TextDecoder().decode(await decrypt(derived,p.proof,"proof"))!=="SNP-cache-v1")throw Error("proof")}catch{throw Error("Frase de origen incorrecta o copia dañada. No se guardó nada.")}
+    for(const r of snapshot.entries){if(r.cipher.byteLength>MAX+16)throw Error("Registro demasiado grande");await validate(r.id,await decrypt(derived,r,r.id))}
+    if(g!==generation)throw Error("Operación cancelada");
+    const tx=d.transaction(["profile","data","sizes"],"readwrite"),done=complete(tx),profiles=tx.objectStore("profile"),data=tx.objectStore("data"),sizes=tx.objectStore("sizes");
+    const check=profiles.get("v1");check.onsuccess=()=>{if(check.result||g!==generation){tx.abort();return}const count=data.count();count.onsuccess=()=>{if(count.result||g!==generation){tx.abort();return}const sc=sizes.count();sc.onsuccess=()=>{if(sc.result||g!==generation){tx.abort();return}profiles.add(p,"v1");for(const r of snapshot.entries){data.add({iv:r.iv,cipher:r.cipher},r.id);sizes.add({id:r.id,size:r.cipher.byteLength+r.iv.byteLength,at:Date.now()})}}}};
+    await done;lock();return snapshot.entries.length;
+  }
   async function size(){return (await inspect()).bytes}
-  return {unlock,lock,get,put,purge,size,inspect,isUnlocked:()=>!!key,max:MAX};
+  return {unlock,lock,get,put,purge,size,inspect,snapshot,restore,isUnlocked:()=>!!key,max:MAX};
 };
