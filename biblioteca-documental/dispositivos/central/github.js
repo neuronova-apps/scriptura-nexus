@@ -35,12 +35,13 @@
    await req("/git/refs/heads/main","PATCH",{sha:n.sha,force:false});const actual=await head();if(actual!==n.sha)throw Error("No se pudo confirmar la publicación");const saved=await readManifest(actual);if(JSON.stringify(saved)!==JSON.stringify(m))throw Error("Manifiesto publicado distinto");
    return {commit:actual,bytes:m.bytes,parts:m.parts.length};
   }
+  async function availability(){await check();const commit=await head(),m=await readManifest(commit,true);return m?{active:true,bibles:m.bibles,documents:m.documents,bytes:m.bytes,commit}:{active:false};}
   async function download(progress=()=>{}){
-   await check();const commit=await head(),m=await readManifest(commit),parts=[];
+   await check();const commit=await head(),m=await readManifest(commit,true),parts=[];if(!m)throw Error("La biblioteca central todavía no está activada. No hay archivos que recuperar. Actívala una sola vez en el navegador de origen (10 Biblias y 74 documentos).");
    for(const p of m.parts){const r=await req("/git/blobs/"+p.blob);if(r.sha!==p.blob||r.encoding!=="base64"||r.size!==p.bytes)throw Error("Fragmento remoto incoherente");const bytes=un64(r.content);if(bytes.length!==p.bytes||await sha(bytes)!==p.sha256)throw Error("Fragmento remoto alterado");parts.push(bytes);progress(parts.length,m.parts.length)}
    return new Blob(parts,{type:"application/octet-stream"});
   }
-  return {check,publish,download};
+  return {check,publish,download,availability};
  }
  root.SNBDAcentral={REPO,client,manifest,CHUNK,sha,b64,un64};
 })(window);
