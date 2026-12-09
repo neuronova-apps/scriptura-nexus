@@ -17,3 +17,12 @@ test("SN-BDA-07: no fusionar homónimos; mantener fragmentos y no exportar texto
  const r=E.reconcile([{work:"lexham",articles:[article("Primero"),article("Segundo")],fragments:[[{text:"fragmento"}]],paragraphs:3},{work:"lexham",articles:[article("Primero")],fragments:[],paragraphs:1},{work:"thematic",articles:[],fragments:[[{text:"contenido no identificado"}]],paragraphs:1}]);
  assert.equal(r.lexham.occurrences,3);assert.equal(r.lexham.distinctExact,2);assert.equal(r.lexham.exactRepeated,1);assert.equal(r.lexham.sharedTitles,1);assert.equal(r.lexham.unassignedParagraphs,1);assert.equal(r.thematic.filesWithoutHeadings,1);assert.doesNotMatch(JSON.stringify(r),/Homónimo|Primero|contenido no identificado/)
 });
+
+test("SN-BDA-07: catálogo temporal, procedencia, búsqueda y conciliación sin fusiones",()=>{
+ const block=text=>({kind:"heading",ordinal:0,text,links:[],images:[]});
+ const a={title:"Término sintético",start:0,blocks:[block("Término sintético"),block("Contenido de prueba")]},b={...a,blocks:[block("Término sintético"),block("Contenido   de prueba")]},c={...a,blocks:[...a.blocks,block("Continuación")]};
+ const rows=E.catalog([{work:"lexham",file:"uno",articles:[a,b,c],fragments:[[block("Fragmento sin título de prueba")]]},{work:"lexham",file:"dos",articles:[a],fragments:[]},{work:"thematic",file:"tres",articles:[a],fragments:[]}]);
+ assert.equal(rows.length,5);assert.equal(rows[0].sources.length,2);
+ assert.equal(E.search(rows,"termino","lexham").length,3);assert.equal(E.search(rows,"prueba","all","text").length,5);assert.equal(E.search(rows,"fragmento","all","title").length,0);assert.equal(E.search(rows,"fragmento","all","text").length,1);
+ const d=E.diagnose(rows);assert.equal(d.lexham.sameTitleGroups,1);assert.equal(d.lexham.whitespaceOnlyPairs,1);assert.equal(d.lexham.wholeBlockPrefixPairs,2);assert.equal(d.lexham.unassignedContentFragments,1);assert.doesNotMatch(JSON.stringify(d),/Término|Contenido de prueba/)
+});

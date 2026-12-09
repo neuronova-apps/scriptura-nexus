@@ -52,5 +52,53 @@
   }
   return totals
  }
- root.SNBDA07Extraction={primary,blockKind,parse,key,summarize,reconcile};
+
+ // Index separate editorial works; repeated exact records retain every source location.
+ function catalog(items){
+  const records=[],groups=new Map();
+  for(const p of items){
+   for(const a of p.articles){
+    const k=p.work+"\u0000"+key(a),source={file:p.file||"",ordinal:a.start};
+    if(groups.has(k)){groups.get(k).sources.push(source);continue}
+    const row={work:p.work,title:a.title,kind:"article",blocks:a.blocks,sources:[source]};groups.set(k,row);records.push(row)
+   }
+   for(const blocks of p.fragments)if(blocks.some(b=>norm(b.text)||b.images.length))records.push({work:p.work,title:"",kind:"fragment",blocks,sources:[{file:p.file||"",ordinal:blocks[0]?.ordinal}]})
+  }
+  return records
+ }
+ const searchFold=s=>norm(s).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+ function search(records,term,work="all",mode="title"){
+  const q=searchFold(term);if(!q)return [];
+  const out=[];
+  for(const r of records){
+   if(work!=="all"&&r.work!==work)continue;
+   const t=searchFold(r.title);let rank=t===q?0:t.startsWith(q)?1:t.includes(q)?2:3;
+   if(rank===3&&(mode!=="text"||!r.blocks.some(b=>searchFold(b.text).includes(q))))continue;
+   out.push({r,rank:r.kind==="fragment"?4:rank})
+  }
+  return out.sort((a,b)=>a.rank-b.rank||a.r.title.localeCompare(b.r.title,"es")).map(x=>x.r)
+ }
+ // Whitespace-only equality and strictly matching whole-block prefix are candidates,
+ // never grounds to discard content. Do not normalize accents or link destinations.
+ function normalizedBlocks(a){return a.blocks.map(b=>JSON.stringify([b.kind,norm(b.text).normalize("NFC"),b.links.map(l=>[norm(l.text).normalize("NFC"),l.href]),b.images]))}
+ function diagnose(records){
+  const out={};
+  for(const work of ["lexham","thematic"]){
+   const rows=records.filter(r=>r.work===work),groups=new Map(),stats={sameTitleGroups:0,whitespaceOnlyPairs:0,wholeBlockPrefixPairs:0,otherSameTitlePairs:0,fragments:0,separatorOnlyFragments:0,unassignedContentFragments:0,fragmentParagraphs:0,filesWithUnassignedContent:0};
+   const files=new Set();
+   for(const r of rows){
+    if(r.kind==="fragment"){stats.fragments++;stats.fragmentParagraphs+=r.blocks.length;const content=r.blocks.some(b=>b.kind!=="separator"&&(norm(b.text)||b.images.length));if(content){stats.unassignedContentFragments++;for(const s of r.sources)files.add(s.file)}else stats.separatorOnlyFragments++;continue}
+    const title=fold(r.title);if(!groups.has(title))groups.set(title,[]);groups.get(title).push(normalizedBlocks(r))
+   }
+   for(const g of groups.values())if(g.length>1){stats.sameTitleGroups++;for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++){
+    const a=g[i],b=g[j],short=a.length<=b.length?a:b,long=a.length<=b.length?b:a;
+    if(a.length===b.length&&a.every((v,k)=>v===b[k]))stats.whitespaceOnlyPairs++;
+    else if(short.length>=2&&short.length<long.length&&short.every((v,k)=>v===long[k]))stats.wholeBlockPrefixPairs++;
+    else stats.otherSameTitlePairs++
+   }}
+   stats.filesWithUnassignedContent=files.size;out[work]=stats
+  }
+  return out
+ }
+ root.SNBDA07Extraction={primary,blockKind,parse,key,summarize,reconcile,catalog,search,diagnose};
 })(typeof window==="undefined"?globalThis:window);
