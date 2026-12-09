@@ -67,7 +67,7 @@ function historySection(v,r,s,q,id){
  const item=el("details");item.className="person-section";item.append(el("summary",s.title));item.open=!!q;
  const result=H.rows(s,r,q,40);if(result.total)item.append(el("p",result.total+" filas documentales"+(result.total>40?" · se muestran las primeras 40 fichas":"")));
  const cards=el("div");cards.className="history-cards";
- for(const row of result.rows){const card=el("article");card.className="doc-card";const fields=row.fields.filter(f=>!window.SNBDAMarkdown.technicalField(f.label));const segment=fields.find(f=>/^segmento$/i.test(f.label));card.append(el("h3",segment?.value||row.title||row.heading));const dl=el("dl");for(const f of fields)dl.append(el("dt",f.label),el("dd",f.value));card.append(dl);
+ for(const row of result.rows){const card=el("article");card.className="doc-card";const fields=row.fields.filter(f=>!window.SNBDAMarkdown.technicalField(f.label));const segment=fields.find(f=>/^segmento$/i.test(f.label));card.append(el("h3",segment?.value||row.title||row.heading));const dl=el("dl");for(const f of fields)if(f!==segment)dl.append(el("dt",f.label),el("dd",f.value));card.append(dl);
   for(const ref of row.refs){const a=el("a","Leer "+ref.label);const params=new URLSearchParams(location.hash.slice(1).replace(/^(?:personajes|cronologia)&?/,""));const edition=params.get("edicion");a.href=window.SNBDAReferences.href(ref)+(edition?"&edicion="+encodeURIComponent(edition):"");card.append(a,el("span"," · "))}
   cards.append(card)
  }
