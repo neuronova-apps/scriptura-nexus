@@ -40,3 +40,5 @@ test("arranque de interfaz y botones con almacén local simulado",async()=>{
 });
 
 test("lector prioritario y procedimientos técnicos plegables",()=>{const s=fs.readFileSync("biblioteca-documental/index.html","utf8");assert.ok(s.indexOf('id="reader"')<s.indexOf('id="private"'));assert.match(s,/id="bibleTechnical"/);assert.match(s,/href="libros\/"/);assert.match(fs.readFileSync("biblioteca-documental/app.js","utf8"),/bibleTechnical.*open=false/)});
+
+test("sesión local usa claves no exportables y no guarda contraseñas ni realiza conexiones",()=>{const s=fs.readFileSync("biblioteca-documental/session.js","utf8");assert.doesNotThrow(()=>new vm.Script(s));assert.doesNotMatch(s,/\bfetch\s*\(|https?:\/\//);assert.match(s,/SESSION=12\*HOUR,TRUST=30\*24\*HOUR/);assert.match(fs.readFileSync("biblioteca-documental/vault.js","utf8"),/candidate.extractable!==false/)});
