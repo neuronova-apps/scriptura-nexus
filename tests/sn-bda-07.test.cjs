@@ -54,3 +54,14 @@ test("SN-BDA-07: cifrado autenticado y destino privado obligatorio",async()=>{
  const cipher=await P.seal(key,plain);assert.deepEqual(await P.unseal(key,cipher),plain);cipher[cipher.length-1]^=1;await assert.rejects(P.unseal(key,cipher));
  let requests=0;const client=P.remote("github_pat_sintetico",async()=>{requests++;return {ok:true,json:async()=>({full_name:"neuronova-apps/scriptura-nexus-biblioteca-privada",private:false,visibility:"public",default_branch:"main"})}});await assert.rejects(client.publish(new Uint8Array(50)));assert.equal(requests,1);
 });
+
+test("SN-BDA-07: integra la sesión común con recuerdo optativo",()=>{
+ const fs=require("node:fs"),vm=require("node:vm"),html=fs.readFileSync("biblioteca-documental/diccionario/index.html","utf8"),app=fs.readFileSync("biblioteca-documental/diccionario/inventario-app.js","utf8");
+ assert.match(html,/<input id="privateRemember" type="checkbox">/);
+ assert.match(html,/id="privateOtherPass" type="password"/);
+ assert.match(app,/S\.start\(V,"documentos-locales-v1",\$\("privatePass"\)\.value,\$\("privateOtherPass"\)\.value,\$\("privateRemember"\)\.checked,"unlock"\)/);
+ assert.match(app,/if\(m\.mode!=="manual"\)S\.watch\(clearPrivate\)/);
+ assert.match(app,/await S\?\.end\(\);clearPrivate\(\)/);
+ assert.match(app,/if\(stored\)\$\("manage"\)\.open=false/);
+ assert.doesNotThrow(()=>new vm.Script(app))
+});
