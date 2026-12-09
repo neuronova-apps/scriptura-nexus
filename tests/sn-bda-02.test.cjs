@@ -18,3 +18,7 @@ test("tema sin apartados no genera registros",()=>{assert.equal(P.select("# Libr
 
 vm.runInContext(fs.readFileSync(dir+"markdown.js","utf8"),ctx);
 test("tablas Markdown y contenido seguro",()=>{const M=ctx.SNBDAMarkdown;assert.equal(M.isTable("| Nombre | Función |","|---|---|"),true);assert.equal(M.isTable("| A | B |","|---|"),false);assert.deepEqual(Array.from(M.cells("| Nombre | Función |")),["Nombre","Función"]);assert.doesNotMatch(fs.readFileSync(dir+"markdown.js","utf8"),/innerHTML|insertAdjacentHTML|document\.write/)});
+
+vm.runInContext(fs.readFileSync(dir+"references.js","utf8"),ctx);
+test("referencias explícitas de capítulo y versículos",()=>{const R=ctx.SNBDAReferences;const r=R.refs("Ex 3:1–6; Jn 3:16; 1 Juan 2:1; 3:2; Ex 2–40");assert.equal(r.length,3);assert.equal(r[0].book,"EXO");assert.equal(r[0].last,"6");assert.equal(r[1].book,"JHN");assert.equal(r[2].book,"1JN");assert.equal(R.refs("Ex 3:1-4:2").length,0)});
+test("fichas nominales conservan referencias y reservas sin unir homónimos",()=>{const s={title:"Candidatos a faraón (hipótesis)",start:10,lines:["| Nombre | Función | Referencia |","|---|---|---|","| Jesús | Persona de prueba | Jn 3:16 |","| Jesús | Otro registro | Mt 1:1 |","| María | Otra | Jn 2:1 |"]};const r=P.fichas(s,"jesus");assert.equal(r.length,2);assert.equal(r[0].references[0].book,"JHN");assert.match(r[0].classification,/reserva/);assert.equal(r[0].line,13);assert.equal(P.fichas(s,"Moisés").length,0)});

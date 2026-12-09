@@ -2,3 +2,5 @@
 .doc-groups{display:grid;gap:.65rem;margin-top:1rem}.doc-group{border:1px solid var(--line);border-radius:9px;padding:.8rem}.doc-group>.doc-grid{margin-top:.7rem}.person-section{padding:.65rem 0;border-top:1px solid var(--line)}.person-section pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}.person-section p{overflow-wrap:anywhere}#personResults{display:grid;gap:.6rem}#docAuditSummary:empty{display:none}
 
 .doc-text p{margin:.5rem 0;line-height:1.65}.doc-table{overflow-x:auto;margin:.8rem 0}.doc-table table{min-width:440px}.doc-table th{background:var(--bg)}.doc-text blockquote{border-left:3px solid var(--accent);padding-left:1rem;margin-left:0}.doc-text code{overflow-wrap:anywhere}.doc-text h2,.doc-text h3,.doc-text h4{margin:1.1rem 0 .5rem}.person-section .doc-meta{margin:.5rem 0}.person-section .doc-meta summary{font-weight:400}
+
+#personCards{display:grid;gap:.8rem;margin:.8rem 0}#personCards:empty{display:none}#personCards dt{font-size:.85rem;font-weight:650;color:var(--muted)}#personCards dd{margin:0 0 .65rem;overflow-wrap:anywhere}#personCards .doc-card{padding:1rem}#personCards a{display:inline-block;margin-right:.4rem}
