@@ -2,7 +2,7 @@
 (function(root){
  const L=root.SNBDA07Links;
  const aliases="Ge Ex Le Nu Dt Jos Jdg Ru 1Sa 2Sa 1Ki 2Ki 1Ch 2Ch Ezr Ne Es Job Ps Pr Ec So Is Je La Eze Da Ho Joe Am Ob Jon Mic Na Hab Zep Hag Zec Mal Mt Mk Lk Jn Ac Ro 1Co 2Co Ga Eph Php Col 1Th 2Th 1Ti 2Ti Tt Phm Heb Jas 1Pe 2Pe 1Jn 2Jn 3Jn Jud Re".split(" ");
- const sizes=[50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,9,1,3,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
+ const sizes=[50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
  const books=aliases.map((alias,i)=>{const r=L.reference("https://ref.ly/"+alias+"1.1");return {code:r.book,alias,name:L.fullLabel({...r,chapter:"",first:"",last:""}).trim(),chapters:sizes[i],testament:i<39?"AT":"NT"}});
  const byCode=new Map(books.map(b=>[b.code,b])),byAlias=new Map(books.map(b=>[b.alias,b]));
  const norm=s=>String(s??"").replace(/\s+/gu," ").trim(),fold=s=>norm(s).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
@@ -56,7 +56,7 @@
   const byChapter=new Map(),unassigned=rows.filter(r=>!r.loc),direct=rows.filter(r=>r.reason==="referencia-inicial");
   for(const r of direct){const k=r.loc.book+":"+r.loc.chapter;if(!byChapter.has(k))byChapter.set(k,new Set());for(const s of r.sources)byChapter.get(k).add(s.file)}
   const missing=[];for(const b of books)for(let c=1;c<=b.chapters;c++)if(!byChapter.has(b.code+":"+c))missing.push(b.code+":"+c);
-  return {schema:"SN-BDA-08-INVENTARIO-1",version:"101",files,counts:{AT:files.filter(f=>f.testament==="AT").length,NT:files.filter(f=>f.testament==="NT").length,unknown:files.filter(f=>!["AT","NT","duplicate"].includes(f.testament)).length,duplicates:files.filter(f=>f.testament==="duplicate").length,chapters:byChapter.size,books:new Set([...byChapter.keys()].map(x=>x.split(":")[0])).size,overlaps:[...byChapter.values()].filter(s=>s.size>1).length,records:rows.length,unassigned:unassigned.length,exactRepeats:rows.reduce((n,r)=>n+r.sources.length-1,0)},missing}
+  return {schema:"SN-BDA-08-INVENTARIO-1",version:"102",files,counts:{AT:files.filter(f=>f.testament==="AT").length,NT:files.filter(f=>f.testament==="NT").length,unknown:files.filter(f=>!["AT","NT","duplicate"].includes(f.testament)).length,duplicates:files.filter(f=>f.testament==="duplicate").length,chapters:byChapter.size,books:new Set([...byChapter.keys()].map(x=>x.split(":")[0])).size,overlaps:[...byChapter.values()].filter(s=>s.size>1).length,records:rows.length,unassigned:unassigned.length,exactRepeats:rows.reduce((n,r)=>n+r.sources.length-1,0)},missing}
  }
  function query(rows,book,chapter){return rows.filter(r=>r.loc?.book===book&&r.loc.chapter<=chapter&&r.loc.endChapter>=chapter)}
  root.SNBDA08={books,classify,coord,leading,chapterHeading,extract,inspect,catalog,audit,query};
