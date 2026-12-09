@@ -22,7 +22,7 @@ Fecha de corte: 9 de diciembre de 2026.
 | SN-BDA-04.1 | Navegación bíblica y disponibilidad documental | Aceptada por el propietario |
 | SN-BDA-04.2 | Sesión unificada y acceso recordado opcional | Aceptada por el propietario como parte del cierre de SN-BDA-04 |
 | SN-BDA-05 | Contexto bíblico | Implementada y pruebas automatizadas conformes; continuidad autorizada por el propietario |
-| SN-BDA-06 | Strong | En curso: inventario VER-01/VER-05 acreditado; completar importación web y cotejo lingüístico |
+| SN-BDA-06 | Strong | Cobertura numérica 100 % verificada; cotejo e integración lingüística en curso |
 | SN-BDA-07 | Diccionario bíblico | Pendiente |
 | SN-BDA-08 | Biblia de estudio | Pendiente |
 | SN-BDA-09 | Interlineal | Pendiente |
@@ -119,3 +119,6 @@ Se localizaron 16 PDF originales en la biblioteca de archivos del propietario. S
 
 ## SN-BDA-06 — G1182 localizado y complemento de 147 claves
 El propietario aportó una captura que confirma G1182 inmediatamente después del texto de G1181; se cotejó visualmente el lema y la definición de G1182 y se incorporaron al complemento privado anterior. La página 30 de T 18.pdf procede de VER-01, no de una nueva inspección íntegra del PDF. El paquete SN_BDA_06_complemento_privado_147.json contiene 144 H y 3 G, 108953 bytes, SHA-256 34715d8f9f949b99f995d11b3f0e6c5c3ecd316af133ed1cbba7a3b9d94b7391, estado partial-review. Sustituye al complemento de 146 claves para futuras importaciones; no modifica los registros existentes en el navegador. Se mantiene la meta 14.194 claves y las tres ausencias editoriales documentadas. No se publican las definiciones privadas. Cobertura efectiva de la importación, respaldo y cotejo textual aún pendientes. SN-BDA-06 permanece abierta.
+
+## SN-BDA-06 — cobertura numérica aceptada y consulta de apariciones
+El navegador del propietario confirmó 8.672/8.672 H y 5.522/5.522 G (14.194/14.194, 100 % de la edición disponible), tras incorporar las 147 entradas del complemento. El respaldo cifrado fue guardado en d46a2e3ddb1dc7ea975af5683f57e8f106c10c79. Se da por completada la incorporación numérica; no se certifica el cotejo textual de las fichas. Se implementa una primera consulta de apariciones directamente desde los seis archivos públicos TAHOT/TAGNT de STEP Bible, revisión 02843f07cbb5009e00999a7c0efead6430dbb6e7. Se verificaron los seis nombres y encabezados, y las estructuras de filas de ambos corpus. El navegador consulta únicamente la fuente pública con credenciales omitidas, procesa en local las etiquetas Strong clásicas, muestra formas, códigos morfológicos, segmentos hebreos y testimonios/ediciones; no envía la consulta ni la biblioteca privada a la fuente. Se distingue recuento de registros de una frecuencia de edición; se rechaza el resultado incompleto si falla una descarga o falta un libro del tramo esperado. No se incorporan al repositorio los textos completos de la fuente. La validación de la lectura completa de los corpus y sus variantes, expansión de códigos en español, segmentación griega, conciliación de coordenadas y cotejo textual permanecen pendientes. No se inicia SN-BDA-07.
