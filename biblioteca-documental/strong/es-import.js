@@ -88,5 +88,5 @@
   const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await file.arrayBuffer())),x=>x.toString(16).padStart(2,"0")).join("");
   return {pack:build(res.entries,[{file:name,sha256:digest,count:Object.keys(res.entries).length}]),warnings:res.warnings}
  }
- root.SNStrongImport={pdfLines,parseLines,htmlLines,hint,merge,readFile,build};
+ root.SNStrongImport={validCode,pdfLines,parseLines,htmlLines,hint,merge,readFile,build};
 })(typeof window==="undefined"?globalThis:window);
