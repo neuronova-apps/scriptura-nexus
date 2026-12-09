@@ -3,6 +3,9 @@ on:
   push:
     paths:
       - 'biblioteca-documental/libros/**'
+      - 'biblioteca-documental/dispositivos/**'
+      - 'biblioteca-documental/vault.js'
+      - 'tests/sn-bda-portable.test.cjs'
       - 'tests/sn-bda-02.test.cjs'
       - 'tests/sn-bda-02-browser.cjs'
       - '.github/workflows/sn-bda-02.yml'
@@ -15,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/sn-bda-02.test.cjs
+      - run: node --test tests/sn-bda-02.test.cjs tests/sn-bda-portable.test.cjs
       - run: npm install --no-save --package-lock=false playwright@1.51.1
       - name: Browser smoke test
         run: |

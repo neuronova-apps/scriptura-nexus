@@ -89,7 +89,9 @@ window.SNPBibleVault = function makeVault(owner){
       const bytes=await decrypt(k,r,id);await validate(id,bytes);entries.push({id,iv:r.iv,cipher:r.cipher});
     }
     if(g!==generation)throw Error("Biblioteca bloqueada");
-    return {owner,salt:p.salt,proof:p.proof,entries};
+    const seal=await encrypt(k,encoder.encode(JSON.stringify(entries.map(r=>[r.id,r.cipher.byteLength]))),"portable-manifest-v1");
+    if(g!==generation)throw Error("Biblioteca bloqueada");
+    return {owner,salt:p.salt,proof:p.proof,seal,entries};
   }
   async function restore(snapshot,pass,validate){
     if(snapshot.owner!==owner||typeof pass!=="string"||pass.length<14||pass.length>256)throw Error("Colección o frase incorrecta");
@@ -98,6 +100,8 @@ window.SNPBibleVault = function makeVault(owner){
     const base=await crypto.subtle.importKey("raw",encoder.encode(pass),"PBKDF2",false,["deriveKey"]);
     const derived=await crypto.subtle.deriveKey({name:"PBKDF2",salt:p.salt,iterations:600000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
     try{if(new TextDecoder().decode(await decrypt(derived,p.proof,"proof"))!=="SNP-cache-v1")throw Error("proof")}catch{throw Error("Frase de origen incorrecta o copia dañada. No se guardó nada.")}
+    const expected=JSON.stringify(snapshot.entries.map(r=>[r.id,r.cipher.byteLength]));
+    if(new TextDecoder().decode(await decrypt(derived,snapshot.seal,"portable-manifest-v1"))!==expected)throw Error("Inventario de copia alterado");
     for(const r of snapshot.entries){if(r.cipher.byteLength>MAX+16)throw Error("Registro demasiado grande");await validate(r.id,await decrypt(derived,r,r.id))}
     if(g!==generation)throw Error("Operación cancelada");
     const tx=d.transaction(["profile","data","sizes"],"readwrite"),done=complete(tx),profiles=tx.objectStore("profile"),data=tx.objectStore("data"),sizes=tx.objectStore("sizes");
