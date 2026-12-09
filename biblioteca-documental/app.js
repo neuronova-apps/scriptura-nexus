@@ -17,7 +17,7 @@ function clearOutput(){$("output").replaceChildren();$("auditOutput").replaceChi
 function occurrences(v){const b=v.data.index.books[$("book").value];const pp=b.chapter_lookup[$("chapter").value]||[];options($("occ"),[["","Todas"],...pp.map((_,i)=>[String(i+1),"Aparición "+(i+1)])]);}
 function updateLinks(){const book=$("book").value,chapter=$("chapter").value,first=$("first").value.trim(),last=$("last").value.trim(),edition=$("edition").value;
  const ref="libro="+encodeURIComponent(book)+"&capitulo="+encodeURIComponent(chapter)+"&inicio="+encodeURIComponent(first)+"&fin="+encodeURIComponent(last)+"&edicion="+encodeURIComponent(edition)+"&aparicion="+encodeURIComponent($("occ").value);
- $("contextLink").href="libros/#"+ref;$("peopleLink").href="libros/#personajes&"+ref;$("historyLink").href="libros/#cronologia&"+ref;const q=encodeURIComponent($("term").value.trim());$("searchDocs").href="libros/#buscar="+q;$("searchPeople").href="libros/#personajes&buscar="+q;
+ $("contextLink").href="libros/#contexto&"+ref;$("peopleLink").href="libros/#personajes&"+ref;$("historyLink").href="libros/#cronologia&"+ref;const q=encodeURIComponent($("term").value.trim());$("searchDocs").href="libros/#buscar="+q;$("searchPeople").href="libros/#personajes&buscar="+q;
 }
 function chapters(v,preferred){const b=v.data.index.books[$("book").value];options($("chapter"),Object.keys(b.chapter_lookup).map(c=>[c,c]),preferred);occurrences(v)}
 async function selectEdition(){const v=await load($("edition").value);options($("book"),Object.keys(v.data.index.books).map(c=>[c,title(c)]),$("book").value||"GEN");chapters(v,$("chapter").value);return v}
