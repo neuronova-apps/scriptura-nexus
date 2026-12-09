@@ -35,14 +35,14 @@
   [/\bisr\./giu,"israelita"]
  ];
  function expandDefinition(text){let value=String(text??"");for(const [pattern,word] of abbreviations)value=value.replace(pattern,word);return value.replace(/es decir,\s*,/gi,"es decir,")}
- const numberList=String.raw`(?:[HG]?\\s*\\d{1,4})(?:\\s*(?:,|y|e)\\s*[HG]?\\s*\\d{1,4})*`;
+ const numberList=String.raw`(?:[HG]?\s*\d{1,4})(?:\s*(?:,|y|e)\s*[HG]?\s*\d{1,4})*`;
  const directOrigin=new RegExp("^(?:(?:probablemente|propiamente)\\s+)?(?:de|del mismo que|de la base de|de una forma de|de un derivado de(?: la base de)?|de una derivación de)\\s+("+numberList+")\\s*\\.?$","i");
  const explicitOrigin=new RegExp("^de origen (hebreo|arameo|caldeo|griego)\\s*\\(?\\s*("+numberList+")\\s*\\)?\\s*\\.?$","i");
  function originClause(code,raw){
   const text=expandDefinition(raw).trim(),m=directOrigin.exec(text),cross=explicitOrigin.exec(text);let ids=[],tokens=[];
   if(m||cross){
    const list=m?m[1]:cross[2],offset=text.lastIndexOf(list),prefix=cross?cross[1].toLowerCase()==="griego"?"G":"H":code[0];let cursor=0;
-   for(const n of list.matchAll(/([HG])?\s*(\d{1,4})/gi)){
+   for(const n of list.matchAll(/(?:([HG])\s*)?(\d{1,4})/gi)){
     const target=(n[1]?.toUpperCase()||prefix)+Number(n[2]),number=Number(n[2]);if(number<1||number>(target[0]==="G"?5624:8674))continue;
     const position=offset+n.index;if(position>cursor)tokens.push({text:text.slice(cursor,position)});tokens.push({text:target,code:target});cursor=position+n[0].length;if(target!==code&&!ids.includes(target))ids.push(target);
    }
