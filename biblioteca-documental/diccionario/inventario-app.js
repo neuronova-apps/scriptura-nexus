@@ -1,9 +1,9 @@
 "use strict";
 (function(){
- const $=id=>document.getElementById(id),M=window.SNBDA07Inventory,E=window.SNBDA07Extraction,L=window.SNBDA07Links,P=window.SNBDA07Private,V=window.SNPBibleVault("documentos-locales-v1"),S=window.SNBDASession;
+ const $=id=>document.getElementById(id),M=window.SNBDA07Inventory,E=window.SNBDA07Extraction,L=window.SNBDA07Links,P=window.SNBDA07Private,V=window.SNPBibleVault("documentos-locales-v1"),S=window.SNBDASession,C=window.SNBDA07Cache;
  let report=null,busy=false,records=[],matches=[],page=0,selectedFiles=[],stored=false,epoch=0;
  const names={lexham:"Diccionario Bíblico Lexham",thematic:"Índice temático de Strong",unidentified:"Obra no identificada",ambiguous:"Identidad ambigua",error:"No examinado"};
- function reset(){$("sessionIntro").textContent="Selecciona los diccionarios originales para iniciar la consulta de esta sesión.";$("download").disabled=true;report=null;selectedFiles=[];records=[];matches=[];page=0;$("lookup").hidden=true;$("searchStatus").textContent="";$("searchResults").replaceChildren();$("searchPages").hidden=true;$("results").replaceChildren()}
+ function reset(){$("sessionIntro").textContent="Preparando el diccionario…";$("download").disabled=true;report=null;selectedFiles=[];records=[];matches=[];page=0;$("lookup").hidden=true;$("searchStatus").textContent="";$("searchResults").replaceChildren();$("searchPages").hidden=true;$("results").replaceChildren()}
  $("files").onchange=()=>{if(busy)return;reset();$("status").textContent=$("files").files.length+" archivos seleccionados.";syncPrivate()};
  async function prepare(files){
   if(busy)return;reset();if(!files.length){$("status").textContent="Selecciona los HTML originales.";return}
@@ -12,6 +12,7 @@
   try{
    const rows=[],parsed=[],seen=new Set();
    for(const [i,file] of files.entries()){
+    if(mark!==epoch)return;
     $("status").textContent="Comprobando archivo "+(i+1)+" de "+files.length+"…";
     try{
      if(!/\.html?$/i.test(file.name)||file.size>32*1024*1024)throw Error("Formato o tamaño no admitido.");
@@ -27,7 +28,13 @@
     }catch{rows.push({name:file.name,bytes:file.size,work:"error"})}
    }
    if(mark!==epoch)return;
-   report=M.summarize(rows);report.schema="SN-BDA-07-EXTRACCION-1";report.version="096";report.extraction=E.reconcile(parsed);records=E.catalog(parsed);report.reconciliation=E.diagnose(records);report.references=L.audit(records);const out=$("results");
+   report=M.summarize(rows);report.schema="SN-BDA-07-EXTRACCION-1";report.version="097";report.extraction=E.reconcile(parsed);records=E.catalog(parsed);report.reconciliation=E.diagnose(records);report.references=L.audit(records);E.indexTitles(records);renderReport();
+   selectedFiles=files.slice();$("download").disabled=false;$("lookup").hidden=!records.length;if(records.length){$("manage").open=false;$("sessionIntro").textContent="Diccionarios preparados para esta sesión. Puedes consultar términos y referencias bíblicas."}$("status").textContent="Comprobación local terminada. Puedes consultar los registros de esta sesión y descargar el informe."
+  }finally{busy=false;syncPrivate()}
+ }
+ $("check").onclick=()=>prepare([...$("files").files]).catch(e=>{$("status").textContent="No completado: "+e.message});
+
+ function renderReport(){const out=$("results");
    function add(tag,text,parent=out){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
    add("h2","Resultado de la comprobación");
    add("p",report.counts.lexham+" de 60 HTML de Lexham · "+report.counts.thematic+" de 4 HTML temáticos (archivos únicos por huella).");
@@ -38,11 +45,7 @@
    const refs=add("details","");add("summary","Correspondencia de referencias bíblicas",refs);const rc=report.references;add("p",rc.linked+" referencias compatibles con el lector · "+rc["outside-canon"]+" de libros no incluidos en el mapa de 66 libros · "+rc["unsupported-range"]+" rangos no convertidos · "+rc.invalid+" referencias no válidas. Recuentos por destino distinto dentro de cada registro; no verifican equivalencia de versificación.",refs);
    const details=add("details","");add("summary","Archivos comprobados",details);
    for(const r of report.files)add("p",r.name+" · "+names[r.work]+(r.primaryCandidates===undefined?"":" · "+r.primaryCandidates+" encabezados candidatos"),details);
-   selectedFiles=files.slice();$("download").disabled=false;$("lookup").hidden=!records.length;if(records.length){$("manage").open=false;$("sessionIntro").textContent="Diccionarios preparados para esta sesión. Puedes consultar términos y referencias bíblicas."}$("status").textContent="Comprobación local terminada. Puedes consultar los registros de esta sesión y descargar el informe."
-  }finally{busy=false;syncPrivate()}
  }
- $("check").onclick=()=>prepare([...$("files").files]).catch(e=>{$("status").textContent="No completado: "+e.message});
-
  function makeLink(label,href){const a=document.createElement("a");a.textContent=label;a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a}
  function renderSearch(){
   const out=$("searchResults");out.replaceChildren();
@@ -72,19 +75,37 @@
  function clearPrivate(){epoch++;V.lock();reset();$("files").value="";$("term").value="";$("privateToken").value="";$("privatePass").value=$("privateOtherPass").value="";$("privateRemember").checked=false;$("privatePermission").checked=false;message("Biblioteca bloqueada. Inicia sesión para consultar la copia guardada.");syncPrivate()}
  async function operation(fn){if(busy)return;busy=true;syncPrivate();try{return await fn()}catch(e){message("No completado: "+e.message);return null}finally{busy=false;$("privateToken").value="";$("privatePass").value=$("privateOtherPass").value="";syncPrivate()}}
  async function loadSaved(bytes){const mark=epoch,pack=await P.unpack(await P.unseal(V.sessionKey(),bytes));if(mark!==epoch||!V.isUnlocked())throw Error("Sesión cerrada.");return pack}
- async function afterUnlock(){
-  const bytes=await P.read();stored=!!bytes;
+ async function afterUnlock(bytes){
+  const mark=epoch;if(bytes===undefined)bytes=await P.read();if(mark!==epoch||!V.isUnlocked())return null;stored=!!bytes;
   if(!bytes){message("No hay diccionarios guardados en este dispositivo. Puedes preparar la colección o recuperar tu copia privada.");$("manage").open=true;return null}
-  const pack=await loadSaved(bytes);message("Copia local cifrada comprobada. Preparando la consulta…");return pack
+  $("sessionIntro").textContent="Abriendo el diccionario privado…";
+  const binding=await P.sha(bytes);
+  try{const saved=await P.read("catalogue");if(saved){const cached=await C.decode(V.sessionKey(),binding,saved);if(mark!==epoch||!V.isUnlocked())return null;return {cached,binding,mark}}}catch{/* Derived cache is disposable; originals remain intact. */}
+  if(mark!==epoch||!V.isUnlocked())return null;
+  message("Preparando el catálogo por primera vez o después de una actualización…");
+  const pack=await loadSaved(bytes);return {pack,binding,mark}
  }
- async function activate(pack){if(!pack||!V.isUnlocked())return;await prepare(pack.files);if(!V.isUnlocked())return;stored=true;if(report?.counts.lexham!==60||report?.counts.thematic!==4||report?.counts.error!==0){message("La copia está conservada, pero la preparación requiere revisión.");return}message("Diccionario privado disponible. No necesitas volver a seleccionar los archivos.");$("sessionIntro").textContent="Diccionario privado disponible.";$("manage").open=false;syncPrivate()}
+ async function cacheCurrent(binding,mark){
+  if(mark!==epoch||!V.isUnlocked()||!report||report.counts.error!==0)return;
+  const r=report,rows=records;
+  try{const cipher=await C.encode(V.sessionKey(),binding,r,rows);if(mark!==epoch||!V.isUnlocked()||report!==r||records!==rows)return;await P.writeCache(cipher)}
+  catch{if(mark===epoch&&V.isUnlocked()&&report===r)message("Diccionario disponible. No se pudo guardar el catálogo rápido; se conservaron los originales.")}
+ }
+ async function activate(result){
+  if(!result||!V.isUnlocked()||result.mark!==epoch)return;
+  if(result.cached){reset();report=result.cached.report;records=result.cached.records;E.indexTitles(records,result.cached.titles);renderReport();$("download").disabled=false;$("lookup").hidden=!records.length;$("status").textContent="Catálogo local comprobado."}
+  else{await prepare(result.pack.files);if(result.mark!==epoch||!V.isUnlocked())return}
+  stored=true;if(report?.counts.lexham!==60||report?.counts.thematic!==4||report?.counts.error!==0){message("La copia está conservada, pero la preparación requiere revisión.");return}
+  selectedFiles=[];$("files").value="";message("Diccionario privado disponible. No necesitas volver a seleccionar los archivos.");$("sessionIntro").textContent="Diccionario privado disponible.";$("manage").open=false;syncPrivate();
+  if(!result.cached)await cacheCurrent(result.binding,result.mark)
+ }
  $("privatePermission").onchange=syncPrivate;
  $("privateUnlock").onclick=async()=>{const pack=await operation(async()=>{const m=await S.start(V,"documentos-locales-v1",$("privatePass").value,$("privateOtherPass").value,$("privateRemember").checked,"unlock");if(m.mode!=="manual")S.watch(clearPrivate);const p=await afterUnlock();if(m.mode==="manual")message("Acceso manual: este navegador no pudo conservar la sesión.");return p});await activate(pack)};
  $("privateLock").onclick=async()=>{await S?.end();clearPrivate()};
  $("privateSave").onclick=()=>operation(async()=>{
   if(!$("privatePermission").checked||!V.isUnlocked()||stored||!report)throw Error("Confirma los permisos de uso y prepara la colección completa.");
   const mark=epoch,rows=report.files,files=selectedFiles.slice();message("Comprimiendo y cifrando los originales…");const bytes=await P.seal(V.sessionKey(),await P.pack(rows,files));await loadSaved(bytes);
-  if(mark!==epoch||!V.isUnlocked())throw Error("Sesión cerrada.");await P.save(bytes);stored=true;selectedFiles=[];$("files").value="";message("Colección guardada y comprobada en este dispositivo. No necesitas volver a importar los originales.")
+  if(mark!==epoch||!V.isUnlocked())throw Error("Sesión cerrada.");await P.save(bytes);stored=true;selectedFiles=[];$("files").value="";message("Colección guardada y comprobada en este dispositivo. No necesitas volver a importar los originales.");await cacheCurrent(await P.sha(bytes),mark)
  });
  $("privatePublish").onclick=()=>operation(async()=>{
   if(!$("privatePermission").checked||!V.isUnlocked()||!stored)throw Error("Confirma permisos y guarda primero la colección local.");
@@ -94,10 +115,10 @@
  });
  $("privateRetrieve").onclick=async()=>{const pack=await operation(async()=>{
   if(!$("privatePermission").checked||!V.isUnlocked()||stored)throw Error("Confirma permisos e inicia sesión. No se sustituirá una copia local.");
-  const client=P.remote($("privateToken").value.trim());await client.check();message("Recuperando la copia cifrada…");const bytes=await client.get(await client.meta()),pack=await loadSaved(bytes);
-  if(!V.isUnlocked())throw Error("Sesión cerrada.");await P.save(bytes);stored=true;return pack
+  const client=P.remote($("privateToken").value.trim());await client.check();message("Recuperando la copia cifrada…");const mark=epoch,bytes=await client.get(await client.meta()),pack=await loadSaved(bytes);
+  if(mark!==epoch||!V.isUnlocked())throw Error("Sesión cerrada.");await P.save(bytes);stored=true;return {pack,binding:await P.sha(bytes),mark}
  });await activate(pack)};
- async function init(){try{stored=!!(await P.read());if(stored)$("manage").open=false;const m=await S?.resume(V,"documentos-locales-v1");if(m){S.watch(clearPrivate);const pack=await afterUnlock();await activate(pack)}else{$("sessionIntro").textContent=stored?"Inicia sesión para consultar tu diccionario guardado.":"Inicia sesión o prepara los diccionarios para esta consulta temporal.";message(stored?"Copia local disponible.":"La consulta temporal no requiere guardar datos.")}}catch(e){message(e.message)}finally{syncPrivate()}}
+ async function init(){try{const result=await operation(async()=>{const bytes=await P.read();stored=!!bytes;if(stored)$("manage").open=false;const m=await S?.resume(V,"documentos-locales-v1");if(m){S.watch(clearPrivate);return afterUnlock(bytes)}else{$("sessionIntro").textContent=stored?"Inicia sesión para consultar tu diccionario guardado.":"Inicia sesión o prepara los diccionarios para esta consulta temporal.";message(stored?"Copia local disponible.":"La consulta temporal no requiere guardar datos.");return null}});await activate(result)}catch(e){message(e.message)}finally{syncPrivate()}}
  syncPrivate();init();
  $("download").onclick=()=>{if(!report)return;const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_BDA_07_extraccion_diccionarios.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 })();

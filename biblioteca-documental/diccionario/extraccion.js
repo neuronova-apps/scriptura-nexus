@@ -67,13 +67,15 @@
   return records
  }
  const searchFold=s=>norm(s).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+ const normalizedTitles=new WeakMap(),normalizedBody=new WeakMap();
+ function indexTitles(records,titles=null){for(const [i,r] of records.entries())normalizedTitles.set(r,titles?titles[i]:searchFold(r.title))}
  function search(records,term,work="all",mode="title"){
   const q=searchFold(term);if(!q)return [];
   const out=[];
   for(const r of records){
    if(work!=="all"&&r.work!==work)continue;
-   const t=searchFold(r.title);let rank=t===q?0:t.startsWith(q)?1:t.includes(q)?2:3;
-   if(rank===3&&(mode!=="text"||!r.blocks.some(b=>searchFold(b.text).includes(q))))continue;
+   const t=normalizedTitles.get(r)??searchFold(r.title);let rank=t===q?0:t.startsWith(q)?1:t.includes(q)?2:3;
+   if(rank===3){if(mode!=="text")continue;let body=normalizedBody.get(r);if(!body){body=r.blocks.map(b=>searchFold(b.text));normalizedBody.set(r,body)}if(!body.some(text=>text.includes(q)))continue}
    out.push({r,rank:r.kind==="fragment"?4:rank})
   }
   return out.sort((a,b)=>a.rank-b.rank||a.r.title.localeCompare(b.r.title,"es")).map(x=>x.r)
@@ -100,5 +102,5 @@
   }
   return out
  }
- root.SNBDA07Extraction={primary,blockKind,parse,key,summarize,reconcile,catalog,search,diagnose};
+ root.SNBDA07Extraction={primary,blockKind,parse,key,summarize,reconcile,catalog,search,diagnose,searchFold,indexTitles};
 })(typeof window==="undefined"?globalThis:window);

@@ -65,3 +65,19 @@ test("SN-BDA-07: integra la sesión común con recuerdo optativo",()=>{
  assert.match(app,/if\(stored\)\$\("manage"\)\.open=false/);
  assert.doesNotThrow(()=>new vm.Script(app))
 });
+
+require("../biblioteca-documental/diccionario/catalogo-cache.js");const C=globalThis.SNBDA07Cache;
+test("SN-BDA-07: catálogo cifrado ligado a originales, revisión y clave; búsqueda equivalente",async()=>{
+ const files=Array.from({length:64},(_,i)=>({name:"s"+i+".html",work:i<60?"lexham":"thematic",sha256:i.toString(16).padStart(64,"0"),bytes:100}));
+ const record=(title,work,file)=>({title,work,kind:"article",sources:[{file,ordinal:0}],blocks:[{kind:"heading",ordinal:0,text:title+" contenido de prueba",links:[],images:[]}]});
+ const records=[record("Término sintético","lexham",files[0].name),record("Otro término","thematic",files[60].name)];
+ const report={schema:"SN-BDA-07-EXTRACCION-1",version:"097",selected:64,unique:64,counts:{lexham:60,thematic:4,error:0,unidentified:0,ambiguous:0},files,extraction:{lexham:{distinctExact:1},thematic:{distinctExact:1}},reconciliation:{lexham:{},thematic:{}},references:{linked:0,"outside-canon":0,"unsupported-range":0,invalid:0}};
+ const key=await crypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]),other=await crypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]),binding="a".repeat(64);
+ const cipher=await C.encode(key,binding,report,records),restored=await C.decode(key,binding,cipher);assert.deepEqual(restored.records,records);assert.deepEqual(restored.report,report);E.indexTitles(restored.records,restored.titles);
+ for(const [q,work,mode] of [["termino","all","title"],["contenido","all","text"],["otro","thematic","title"]])assert.deepEqual(E.search(restored.records,q,work,mode),E.search(records,q,work,mode));
+ await assert.rejects(C.decode(other,binding,cipher));await assert.rejects(C.decode(key,"b".repeat(64),cipher));assert.throws(()=>C.validate({...restored,version:"096"}));assert.throws(()=>C.validate({...restored,titles:["incorrecto","otro término"]}));cipher[cipher.length-1]^=1;await assert.rejects(C.decode(key,binding,cipher));
+});
+test("SN-BDA-07: acceso rápido independiente de originales y recuperación conservadora",()=>{
+ const fs=require("node:fs"),vm=require("node:vm"),app=fs.readFileSync("biblioteca-documental/diccionario/inventario-app.js","utf8"),priv=fs.readFileSync("biblioteca-documental/diccionario/privado.js","utf8");
+ assert.match(app,/P\.read\("catalogue"\)/);assert.match(app,/C\.decode\(V\.sessionKey\(\),binding,saved\)/);assert.match(app,/if\(result\.cached\)\{reset\(\);report=result\.cached\.report/);assert.match(app,/else\{await prepare\(result\.pack\.files\)/);assert.match(priv,/\.add\(bytes,"collection"\)/);assert.match(priv,/\.put\(bytes,"catalogue"\)/);assert.doesNotThrow(()=>new vm.Script(app))
+});

@@ -28,9 +28,10 @@
  async function seal(key,bytes){const iv=crypto.getRandomValues(new Uint8Array(12)),cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:aad},key,bytes);return new Blob([iv,cipher]).arrayBuffer().then(b=>new Uint8Array(b))}
  async function unseal(key,bytes){if(bytes.length<29||bytes.length>MAX)throw Error("Copia cifrada inválida.");try{return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes.slice(0,12),additionalData:aad},key,bytes.slice(12)))}catch{throw Error("La copia no corresponde a la clave de tu biblioteca documental o está dañada.")}}
  const open=()=>new Promise((ok,no)=>{const r=indexedDB.open("sn-bda-diccionario-privado-v1",1);r.onupgradeneeded=()=>r.result.createObjectStore("data");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(Error("Almacenamiento local no disponible."));r.onblocked=()=>no(Error("Cierra otras pestañas de la biblioteca."))});
- async function read(){const d=await open();try{return await new Promise((ok,no)=>{const r=d.transaction("data").objectStore("data").get("collection");r.onsuccess=()=>ok(r.result?new Uint8Array(r.result):null);r.onerror=()=>no(r.error)})}finally{d.close()}}
+ async function read(id="collection"){const d=await open();try{return await new Promise((ok,no)=>{const r=d.transaction("data").objectStore("data").get(id);r.onsuccess=()=>ok(r.result?new Uint8Array(r.result):null);r.onerror=()=>no(r.error)})}finally{d.close()}}
  // Immutable first copy; a concurrent tab or older recovery cannot overwrite it.
  async function save(bytes){const d=await open();try{await new Promise((ok,no)=>{const tx=d.transaction("data","readwrite");tx.oncomplete=ok;tx.onabort=()=>no(Error("Ya existe una colección guardada o no hay espacio. No se sustituyó."));tx.objectStore("data").add(bytes,"collection")})}finally{d.close()}}
+ async function writeCache(bytes){const d=await open();try{await new Promise((ok,no)=>{const tx=d.transaction("data","readwrite");tx.oncomplete=ok;tx.onabort=()=>no(Error("No se pudo guardar el catálogo derivado."));tx.objectStore("data").put(bytes,"catalogue")})}finally{d.close()}}
  const repo="neuronova-apps/scriptura-nexus-biblioteca-privada",api="https://api.github.com/repos/"+repo,path="/contents/diccionario-biblico/coleccion.bin";
  function base64(bytes){let s="";for(let i=0;i<bytes.length;i+=32768)s+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(s)}
  function remote(token,transport=fetch){
@@ -42,5 +43,5 @@
   async function publish(bytes){await check();if(await meta())throw Error("Ya existe una copia privada. No se sobrescribirá.");if(bytes.length<29||bytes.length>MAX)throw Error("Copia demasiado grande.");await check();await call(path,"PUT",{message:"Guardar diccionario bíblico cifrado SN-BDA-07",branch:"main",content:base64(bytes)});const saved=await get(await meta());if(await sha(saved)!==await sha(bytes))throw Error("No se pudo confirmar la huella remota.");return saved.length}
   return {check,meta,get,publish}
  }
- root.SNBDA07Private={manifest,pack,unpack,seal,unseal,read,save,remote,sha};
+ root.SNBDA07Private={manifest,pack,unpack,seal,unseal,read,save,writeCache,remote,sha};
 })(typeof window==="undefined"?globalThis:window);
