@@ -2,7 +2,7 @@
 (()=>{
  const $=id=>document.getElementById(id),P=window.SNBDAPortable,M=window.SNBDA,D=window.SNBDADocs,G=window.SNBDAcentral;
  const stores=P.owners.map((owner,i)=>({owner,v:window.SNPBibleVault(owner),label:i?"Documentos":"Biblias",pass:i?"docsPass":"biblePass",count:i?74:10}));
- let ready=false,busy=false,fullLocal=false;
+ let ready=false,busy=false,fullLocal=false;const destination=new URLSearchParams(location.search).get("destino");$("continueStudy").href=destination==="documentos"?"../../libros/":destination==="cronologia"?"../../libros/#cronologia":"../../";
  function status(s){$("status").textContent=s}
  function sync(){for(const id of ["retrieve","activate","checkRemote","token","biblePass","docsPass","permission"])$(id).disabled=!ready||busy;$("activate").disabled=!ready||busy||!fullLocal||!$("permission").checked}
  async function refresh(){const out=[],counts=[];for(const s of stores){const info=await s.v.inspect();counts.push(info.files===s.count);out.push(s.label+": "+info.files+"/"+s.count)}fullLocal=counts.every(Boolean);$("inventory").textContent=out.join(" | ");$("activationBox").hidden=!fullLocal;$("retrieve").hidden=fullLocal;$("readyLinks").hidden=!fullLocal;$("accessForm").open=!fullLocal;$("operationTitle").textContent=fullLocal?"Biblioteca disponible en este dispositivo":"Recuperar biblioteca en este dispositivo";$("operationHint").textContent=fullLocal?"Este dispositivo contiene las colecciones completas. Abre el lector o los documentos. La configuración de conexión se conserva plegada.":"Recupera la biblioteca central con tu token de lectura y las frases originales. Se completarán los recursos faltantes sin sobrescribir archivos locales.";sync()}
@@ -27,7 +27,7 @@
   if(!empty.length){status("Las dos bibliotecas ya están completas en este navegador. No necesitas descargarlas nuevamente.");$("links").hidden=false;return}
   status("Conectando a la biblioteca privada de GitHub...");const client=G.client($("token").value.trim());const file=await client.download((n,total)=>status("Recuperando fragmentos cifrados "+n+"/"+total+"..."));const snaps=await P.decode(file);complete(snaps);
   const out=[];for(const s of empty){try{status("Verificando y restaurando "+s.label+"...");const n=await s.v.recover(snaps.find(x=>x.owner===s.owner),$(s.pass).value,(id,b)=>validate(s,id,b));out.push(s.label+": "+n.added+" recuperados, "+n.preserved+" conservados ("+n.total+" disponibles)")}catch(e){out.push(s.label+": "+e.message)}}
-  const counts=await Promise.all(stores.map(s=>s.v.inspect()));const ok=counts.every((r,i)=>r.files===stores[i].count);status(out.join(" | ")+(ok?". Biblioteca disponible. Abre el lector y desbloquea con tu frase.":". Recuperación incompleta; revisa las frases y repite la conexión."));$("links").hidden=!ok;
+  const counts=await Promise.all(stores.map(s=>s.v.inspect()));const ok=counts.every((r,i)=>r.files===stores[i].count);status(out.join(" | ")+(ok?". Biblioteca disponible. Abre el lector y desbloquea con tu frase.":". Recuperación incompleta; revisa las frases y repite la conexión."));$("links").hidden=!ok;if(ok)$("readyLinks").hidden=false;
  });
  refresh().then(()=>{ready=true;sync();status(fullLocal?"Biblioteca local completa. Ya puedes consultar tus recursos.":"Biblioteca local incompleta o ausente. Introduce tus datos para recuperar los recursos faltantes.")}).catch(e=>{status("No se pudo iniciar el almacenamiento local: "+e.message+". Comprueba que el navegador permita almacenamiento del sitio; no borres los datos.");});sync();
 })();
