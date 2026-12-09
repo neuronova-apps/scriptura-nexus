@@ -1,0 +1,22 @@
+const test=require("node:test"),assert=require("node:assert/strict");
+require("../biblioteca-documental/diccionario/enlaces.js");require("../biblioteca-documental/estudio/modelo.js");const M=globalThis.SNBDA08;
+const block=(ordinal,text,href,label,prefix="",boundary=false)=>({ordinal,text,links:href?[{href,text:label,prefix}]:[],images:0,boundary});
+test("SN-BDA-08: identificación bibliográfica y referencia de 66 libros",()=>{
+ assert.equal(M.books.length,66);assert.equal(M.books.reduce((n,b)=>n+b.chapters,0),1189);
+ assert.equal(M.classify("Jamieson, R., Fausset, A. R., & Brown, D. (2003). Comentario exegético y explicativo de la Biblia - tomo 1: El Antiguo Testamento. Casa Bautista de Publicaciones."),"AT");
+ assert.equal(M.classify("Jamieson, R., Fausset, A. R., & Brown, D. (2002). Comentario exegético y explicativo de la Biblia - tomo 2: El Nuevo Testamento. Casa Bautista de Publicaciones."),"NT");assert.equal(M.classify("estudio-biblico-1.html"),"unknown")
+});
+test("SN-BDA-08: dos capítulos 9 en un archivo no se confunden",()=>{
+ const raw=[block(0,"CAPITULO 9"),block(1,"Vers. 1–8. Ejemplo.","https://ref.ly/Mt9.1-8","1–8","Vers."),block(2,"CAPITULO 9"),block(3,"Vers. 1–5. Ejemplo.","https://ref.ly/Heb9.1-5","1–5","Vers.")];
+ const rows=M.extract(raw,"NT","hebreos.html"),cat=M.catalog(rows);
+ assert.equal(M.query(cat,"MAT",9).length,2);assert.equal(M.query(cat,"HEB",9).length,2);assert.equal(M.audit([],cat).counts.chapters,2)
+});
+test("SN-BDA-08: referencias internas no equivalen a asignación y límites conservados",()=>{
+ const raw=[block(0,"Introducción con referencia 2.","https://ref.ly/Jdg1.2","2","Introducción con referencia"),block(1,"CAPITULO 1"),block(2,"Vers. 1–3.","https://ref.ly/Jdg1.1-3","1–3","Vers."),block(3,"Continuación con cita 3.","https://ref.ly/Mt2.3","3","Continuación con cita"),block(4,"CAPITULO 2"),block(5,"Vers. 1–3.","https://ref.ly/Jdg1.1-3","1–3","Vers.")];
+ const rows=M.extract(raw,"AT","jueces.html");assert.equal(rows[0].loc,null);assert.equal(rows.find(r=>r.ordinal===3).reason,"continuacion-contextual");assert.equal(rows.find(r=>r.ordinal===5).loc,null);
+ const cross=M.coord("https://ref.ly/Mt9.35-10.5");assert.deepEqual(cross,{book:"MAT",chapter:9,first:"35",last:"5",endChapter:10});assert.equal(M.coord("https://ref.ly/Mt99.1"),null)
+});
+test("SN-BDA-08: deduplicación exacta conserva procedencia y variantes",()=>{
+ const a=M.extract([block(0,"1. Ejemplo","https://ref.ly/Jdg1.1","1")],"AT","a.html"),b=M.extract([block(0,"1. Ejemplo","https://ref.ly/Jdg1.1","1"),block(1,"1. Otra lectura","https://ref.ly/Jdg1.1","1")],"AT","b.html"),c=M.catalog([...a,...b]);assert.equal(c.length,2);assert.equal(c[0].sources.length,2);assert.equal(M.audit([],c).counts.overlaps,1)
+});
+test("SN-BDA-08: página local sin transmisión y sintaxis",()=>{const fs=require("node:fs"),vm=require("node:vm"),html=fs.readFileSync("biblioteca-documental/estudio/index.html","utf8"),app=fs.readFileSync("biblioteca-documental/estudio/app.js","utf8");assert.match(html,/connect-src 'none'/);assert.match(app,/t\.innerHTML=text/);assert.doesNotMatch(app,/\bfetch\(/);assert.doesNotThrow(()=>new vm.Script(app))});
