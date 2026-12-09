@@ -22,3 +22,20 @@ test("SN-BDA-08: deduplicación exacta conserva procedencia y variantes",()=>{
 test("SN-BDA-08: página local sin transmisión y sintaxis",()=>{const fs=require("node:fs"),vm=require("node:vm"),html=fs.readFileSync("biblioteca-documental/estudio/index.html","utf8"),app=fs.readFileSync("biblioteca-documental/estudio/app.js","utf8");assert.match(html,/connect-src 'none'/);assert.match(app,/t\.innerHTML=text/);assert.doesNotMatch(app,/\bfetch\(/);assert.doesNotThrow(()=>new vm.Script(app))});
 
 test("SN-BDA-08: capítulos de Habacuc, Sofonías y Hageo",()=>{assert.equal(M.books.find(b=>b.code==="HAB").chapters,3);assert.equal(M.books.find(b=>b.code==="ZEP").chapters,3);assert.equal(M.books.find(b=>b.code==="HAG").chapters,2);assert.equal(M.coord("https://ref.ly/Hab4.1"),null);assert.equal(M.coord("https://ref.ly/Zep3.1").chapter,3);assert.equal(M.coord("https://ref.ly/Hag2.1").chapter,2);assert.equal(M.audit([],[]).missing.length,1189)});
+
+test("SN-BDA-08: UTF-8 con daño aislado no altera la bibliografía",()=>{
+ const text="Comentario exegético y explicativo de la Biblia",bytes=new Uint8Array([...new TextEncoder().encode(text),255,254]);const d=M.decode(bytes);assert.ok(d.text.startsWith(text));assert.equal(d.replacements,2)
+});
+test("SN-BDA-08: abreviatura Vv. y puntuación final",()=>{
+ const r=M.leading(block(0,"Vv. 1–49.","https://ref.ly/Da2.1-49","1–49.","Vv."));assert.equal(r.book,"DAN");assert.equal(r.chapter,2)
+});
+const marked=(ordinal,text,marks)=>({ordinal,text,images:0,links:marks.map(([href,text,bold])=>({href,text,bold,prefix:"Título o cita precedente"}))});
+test("SN-BDA-08: título temático y cita incidental antes de las marcas propias",()=>{
+ const rows=M.extract([block(0,"CAPITULO 16"),marked(1,"Título temático. Texto sintético.",[["https://ref.ly/Re8.5","8:5",false],["https://ref.ly/Re16.1","1",true],["https://ref.ly/Re16.2","2",true]])],"NT","a.html");
+ assert.equal(rows.length,2);assert.equal(rows[1].reason,"comentario-capitulo");assert.deepEqual(rows[1].loc,{book:"REV",chapter:16,endChapter:16,first:"",last:""});assert.equal(M.audit([],M.catalog(rows)).counts.chapters,1)
+});
+test("SN-BDA-08: capítulo único, ambigüedad y cita ordinaria",()=>{
+ const x=M.extract([block(0,"CAPITULO"),block(1,"Vers. 1–25.","https://ref.ly/Phm1-25","1–25","Vers.")],"NT","a.html");assert.equal(x[1].loc.book,"PHM");assert.equal(x[1].loc.chapter,1);
+ const y=M.extract([block(0,"CAPITULO 1"),marked(1,"Texto",[["https://ref.ly/Mt1.1","1",true],["https://ref.ly/Lk1.1","1",true]])],"NT","a.html");assert.ok(y.every(r=>!r.loc));
+ const z=M.extract([block(0,"CAPITULO 1"),marked(1,"Texto",[["https://ref.ly/Mt1.1","1",false]])],"NT","a.html");assert.ok(z.every(r=>!r.loc))
+});
