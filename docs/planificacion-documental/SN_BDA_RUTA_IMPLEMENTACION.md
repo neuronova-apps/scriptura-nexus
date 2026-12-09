@@ -1,6 +1,6 @@
 # Scriptura Nexus Web — ruta de implementación SN-BDA
 
-Fecha de corte: 8 de diciembre de 2026.
+Fecha de corte: 9 de diciembre de 2026.
 Ámbito: versión web, biblioteca documental autónoma. Este expediente conserva la ruta acordada y su punto de continuidad; no autoriza nuevas etapas ni sustituye los informes técnicos.
 
 ## Alcance y límites
@@ -18,7 +18,9 @@ Fecha de corte: 8 de diciembre de 2026.
 | SN-BDA-03 | Consulta temática y navegación documental | Implementada; observaciones de búsqueda y persistencia entre dispositivos |
 | SN-BDA-03.1 | Correcciones de búsqueda y copia portátil cifrada | Implementada; no resolvió por sí sola el acceso sin transferencia manual |
 | SN-BDA-03.2 | Acceso privado centralizado entre navegadores y dispositivos | Completada según aceptación del propietario; activación y corrección r4 verificadas en GitHub |
-| SN-BDA-04 | Cronología y geografía bíblica | Siguiente etapa; pendiente de ejecución |
+| SN-BDA-04 | Cronología y geografía bíblica | Implementada; aceptación funcional con originales pendiente |
+| SN-BDA-04.1 | Navegación bíblica y disponibilidad documental | Implementada; aceptación del propietario pendiente |
+| SN-BDA-04.2 | Sesión unificada y acceso recordado opcional | Implementada; pruebas automatizadas conformes; aceptación Android real pendiente |
 | SN-BDA-05 | Contexto bíblico | Pendiente |
 | SN-BDA-06 | Strong | Pendiente |
 | SN-BDA-07 | Diccionario bíblico | Pendiente |
@@ -31,9 +33,16 @@ Fecha de corte: 8 de diciembre de 2026.
 Las denominaciones de las etapas futuras recuperan la ruta acordada; sus contratos técnicos particulares se definirán al autorizar cada etapa, sin alterar el orden ni introducir nuevas subetapas innecesarias.
 
 ## Punto exacto de continuación
-SN-BDA-04: cronología y geografía bíblica. Siguiente etapa de la ruta; su ejecución debe mantener la biblioteca central y las etapas anteriores intactas.
+SN-BDA-04, SN-BDA-04.1 y SN-BDA-04.2 ya implementadas. El punto de continuidad es la aceptación funcional de lo implementado, sin repetir código ni crear subetapas. SN-BDA-05 (contexto bíblico) es la siguiente etapa del plan, no iniciada ni autorizada todavía.
 
 Cierre de SN-BDA-03.2 (8 de diciembre de 2026): el propietario comunica que la etapa está completada y solicita continuar. GitHub acredita repositorio dedicado privado con rama main, commit de inicialización de biblioteca cifrada 891456e794ef6704e5af10f3376a303815036b52, manifiesto y 27 fragmentos. El inventario comunicado por el propietario comprende 10 Biblias, 74 documentos y 105,6 MiB cifrados. La corrección r4 está registrada en 60e416948aac46fbfac27d71cb2d42d39adbdd7a. Se distingue aceptación del propietario de una prueba física independiente, que no se ejecutó desde este chat. No se afirma sincronización continua, contraseña única ni verificación de revocación de credenciales; mantener credencial de solo lectura para recuperación y revocar la de escritura tras activación. No publicar paquetes ni credenciales. No repetir SN-BDA-03.2 por falta de acceso a la pantalla del propietario.
+
+## Evidencia y alcance de SN-BDA-04 (9 de diciembre de 2026)
+- SN-BDA-04 reutiliza 66 maestros bíblicos y ocho transversales en la bóveda privada. Consulta apartados originales de periodo, geografía, acontecimientos y cronología, con filtros por libro, categoría y término, tablas, enlaces a coordenadas explícitas y trazabilidad. No constituye un mapa cartográfico interactivo, catálogo geográfico normalizado ni cronología universal ordenada. No se afirma cobertura efectiva de los 74 documentos sin consulta de los originales.
+- SN-BDA-04.1 prioriza lectura bíblica, comparación y navegación; muestra disponibilidad de colecciones antes de buscar, evita resultados negativos por bóvedas vacías y conserva recuperación central sin eliminar originales.
+- SN-BDA-04.2 conserva sesión de pestaña de 12 horas y opción voluntaria de recordar dispositivo personal por 30 días, con cierre y bloqueo entre pestañas. No requiere nueva descarga por vencimiento de sesión; si se pierde almacenamiento local o se cambia de perfil, procede recuperación central. No almacenar token GitHub en sesión. Las frases y los paquetes permanecen privados.
+- Los workflows SN-BDA-01 y SN-BDA-02 del commit 694382268b4920116a89a7ca221ff9d3f4cd8ab1 constan completados con éxito. Prueba de sesión y regresión documentada en https://github.com/neuronova-apps/scriptura-nexus/actions/runs/48227880690. No se realizó una prueba independiente en Android físico desde este chat ni se afirma aceptación global o despliegue verificado de ese último commit.
+- Para aceptación, verificar en el dispositivo ya recuperado: lectura y comparación, consulta geográfica (p. ej., Éxodo/Sinaí), consulta cronológica con referencias originales y navegación entre módulos sin repetir recuperación; verificar la opción de sesión recordada si se usa. No introducir datos nuevos ni volver a cargar la biblioteca si ya está completa.
 
 ## Evidencias de GitHub
 - SN-BDA-01, aceptación: https://github.com/neuronova-apps/scriptura-nexus/commit/905431fbae1cfbde3653a6bad7022a12c3bff8c8
@@ -42,10 +51,14 @@ Cierre de SN-BDA-03.2 (8 de diciembre de 2026): el propietario comunica que la e
 - SN-BDA-03.1: https://github.com/neuronova-apps/scriptura-nexus/commit/2de9358bf7fa86c566b7ff19c515deb64a7dbd06 y https://github.com/neuronova-apps/scriptura-nexus/commit/e2238be4979990e634b8907b107195faac667a47
 - SN-BDA-03.2: https://github.com/neuronova-apps/scriptura-nexus/commit/2b9197b38b49791440f77b94ad93578ab6b6df19
 - SN-BDA-03.2 r4: https://github.com/neuronova-apps/scriptura-nexus/commit/60e416948aac46fbfac27d71cb2d42d39adbdd7a
+- SN-BDA-04: https://github.com/neuronova-apps/scriptura-nexus/commit/9e638c91612c3f09bccbf31b9d0cbbb8896750ae
+- SN-BDA-04.1: https://github.com/neuronova-apps/scriptura-nexus/commit/1b96aa92a64c1aab988e65ed32f18b428bd08683
+- SN-BDA-04.2: https://github.com/neuronova-apps/scriptura-nexus/commit/694382268b4920116a89a7ca221ff9d3f4cd8ab1
+- Informes: biblioteca-documental/libros/SN_BDA_04.md, biblioteca-documental/libros/SN_BDA_04_1.md y biblioteca-documental/SN_BDA_04_2.md.
 - Contrato y limitaciones: biblioteca-documental/dispositivos/central/README.md.
 - Respaldo histórico W3.3F.9.3: rama backup/sn-w33f93-20261208. Los avances posteriores W3.3F.11 y SN-BDA no deben confundirse con ese punto histórico.
 
 ## Continuidad permanente
 Antes de cualquier nueva instrucción, consultar este expediente, los commits y las evidencias de aceptación. Actualizar este mismo registro al cerrar una etapa o cambiar una decisión autorizada, conservando el historial Git. Distinguir código implementado, despliegue, prueba técnica y aceptación real. No declarar protección formal de rama ni respaldo íntegro de originales por la sola existencia de este documento.
 
-Estado de corte: SN-BDA-03.2 completada según aceptación del propietario; SN-BDA-04 siguiente etapa, SN-BDA-05 a SN-BDA-12 pendientes.
+Estado de corte: SN-BDA-03.2 aceptada; SN-BDA-04, 04.1 y 04.2 implementadas, aceptación funcional pendiente; SN-BDA-05 siguiente etapa planificada y no iniciada; SN-BDA-06 a SN-BDA-12 pendientes.
