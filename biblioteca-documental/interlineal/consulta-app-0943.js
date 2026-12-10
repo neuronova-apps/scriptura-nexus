@@ -45,8 +45,8 @@
   for(const r of found){guard(mark);const raw=await P.original(V.sessionKey(),blob,opened,r.file);guard(mark);const parsed=E.capture(new TextDecoder("utf-8").decode(raw),document).slice(r.start,r.end+1),section=add(out,"article","");
    add(section,"h2",name+" "+coord.chapter+":"+coord.verse+(found.length>1?" · aparición "+(found.indexOf(r)+1):""));
    if(["context-label-text","boundary-label-text"].includes(r.state)){const n=add(section,"p","Correspondencia contextual; la redacción original puede diferir de LBLA.");n.className="il-note"}
-   const note=add(section,"p","Campos candidatos por marcador. Las formas y los códigos no certifican una alineación palabra por palabra.");note.className="il-note";
-   for(const p of parsed){const text=p.nodes.map(M.spanish).join("").replace(/\s+/g," ").trim();if(text){const line=add(section,"p",text);line.className="il-passage"}const groups=D.groups(p);if(groups.length){const grid=add(section,"div","");grid.className="il-groups";for(const x of groups){const classified=L.classify(x),matches=X.evaluate(classified,dictionary?.pack);U.renderGroup(document,grid,p.nodes[x.marker]?.text||"",classified,matches,dictionary?.pack,c,L.labels)}}}
+   const note=add(section,"p","Lectura interlineal por marcador. El español próximo procede del texto de la fuente; no es una traducción literal ni una alineación individual certificada.");note.className="il-note";
+   for(const p of parsed){const text=p.nodes.map(M.spanish).join("").replace(/\s+/g," ").trim();if(text){const line=add(section,"p",text);line.className="il-passage"}const groups=D.groups(p);if(groups.length){U.renderInterlinear(document,section,p,groups,M.spanish,L.classify,a=>X.evaluate(a,dictionary?.pack),dictionary?.pack,c,L.labels)}}
   }
   guard(mark);status(found.length+" aparición(es) · consulta local · campos candidatos.")
  }

@@ -1,6 +1,6 @@
 "use strict";
 (function(root){
- const VERSION="09.5-ui-1",codes=new Set("GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV".split(" "));
+ const VERSION="09.5-ui-2",codes=new Set("GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV".split(" "));
  function coordinate(c){const m=/^([A-Z0-9]{3})\.([1-9]\d{0,2})\.([1-9]\d{0,2}[a-z]?)$/.exec(String(c||""));return m&&codes.has(m[1])?{book:m[1],chapter:m[2],verse:m[3],id:m[0]}:null}
  function validStrong(c){const m=/^([HG])([1-9]\d{0,3})$/.exec(String(c||""));return !!m&&Number(m[2])<=(m[1]==="H"?8674:5624)}
  function hash(c){const p=coordinate(c);return p?"#"+new URLSearchParams({pasaje:p.id}).toString():""}
@@ -49,5 +49,51 @@
   if(!view.fields.length)node(doc,raw,"p","Marcador sin campos asociados en el perfil actual.");
   return card
  }
- const api={VERSION,coordinate,validStrong,hash,readerHref,strongHref,organize,renderGroup};if(typeof module==="object"&&module.exports)module.exports=api;else root.SNBDA09View=api;
+
+ // Presentation only: the source order and candidate classifications remain unchanged.
+ function nearby(row,groups,spanish){
+  function gap(i){
+   const g=groups[i],previous=groups[i-1],from=previous?Math.max(previous.marker,...previous.sourceOrdinals)+1:0;
+   const nodes=row.nodes.slice(from,g.marker),relations=nodes.filter(n=>n.role==="relation-marker").map(n=>n.text.trim());
+   // Superscript notes and linguistic fields do not become Spanish glosses.
+   const text=nodes.map(n=>n.role==="relation-marker"||n.role==="ordinal-marker"||n.role==="label-candidate"||n.role==="note-marker"||n.sup?.length?"":spanish(n)).join("").replace(/\s+/g," ").trim();
+   return {text:/\p{L}/u.test(text)?text:"",relations}
+  }
+  const gaps=groups.map((_,i)=>gap(i));
+  return gaps.map((g,i)=>{
+   const next=gaps[i+1],shared=!!next&&!next.text&&!next.relations.length;
+   return {text:g.relations.length||shared?"":g.text,nearby:g.text,relations:g.relations,shared}
+  })
+ }
+ const lines=[["surface","Forma original"],["translit","Transliteración"],["spanish","Español próximo"],["lemma","Lema"],["morph","Morfología"],["strong","Strong"],["louw","Louw-Nida"]];
+ function renderInterlinear(doc,parent,row,groups,spanish,classify,evaluate,pack,coord,fullLabels){
+  const refs=nearby(row,groups,spanish),items=groups.map((g,i)=>{const a=classify(g),marker=row.nodes[g.marker]?.text.trim()||String(i+1);return {g,a,marker,view:organize(a),matches:evaluate(a,pack),near:refs[i]}});
+  if(!items.length)return null;
+  const section=node(doc,parent,"section",undefined,"il-aligned");
+  node(doc,section,"p","Orden de la fuente · Desliza horizontalmente. Selecciona una forma o un marcador para ampliar.","il-note");
+  const wrap=node(doc,section,"div",undefined,"il-scroll");wrap.tabIndex=0;wrap.setAttribute("aria-label","Interlineal por columnas; desplazamiento horizontal");
+  const table=node(doc,wrap,"table",undefined,"il-matrix");table.dir="ltr";
+  const body=node(doc,table,"tbody"),details=node(doc,section,"div",undefined,"il-selection"),buttons=[];
+  function choose(i){for(const b of buttons)b.button.setAttribute("aria-pressed",String(b.index===i));details.replaceChildren();const x=items[i];node(doc,details,"h3","Detalle del marcador "+x.marker);renderGroup(doc,details,x.marker,x.a,x.matches,pack,coord,fullLabels);if(x.near.nearby&&!x.near.text)node(doc,details,"p","Texto próximo sin asociación individual confirmada: "+x.near.nearby,"il-note");if(x.near.relations.length)node(doc,details,"p","Relaciones de la fuente: "+x.near.relations.join(" "),"il-note");if(x.near.shared)node(doc,details,"p","Marcadores consecutivos: no se atribuye un segmento español individual.","il-note")}
+  for(const [kind,label] of [["marker","Marcador"],...lines]){
+   if(kind==="louw"&&!items.some(x=>x.view.buckets.some(b=>b.kind==="louw")))continue;
+   const tr=node(doc,body,"tr",undefined,"il-row-"+kind),th=node(doc,tr,"th",label);th.scope="row";
+   for(let i=0;i<items.length;i++){const x=items[i],td=node(doc,tr,"td"),bucket=x.view.buckets.find(b=>b.kind===kind);
+    if(kind==="marker"){const b=node(doc,td,"button",x.marker,"il-cell-button");b.type="button";b.setAttribute("aria-pressed","false");b.onclick=()=>choose(i);buttons.push({button:b,index:i});continue}
+    if(kind==="spanish"){if(x.near.text)node(doc,td,"span",x.near.text,"il-spanish");else node(doc,td,"span","—","il-empty");if(x.near.relations.length)node(doc,td,"small",x.near.relations.join(" "),"il-relation");continue}
+    if(kind==="surface"){const b=node(doc,td,"button",undefined,"il-word");b.type="button";b.setAttribute("aria-pressed","false");b.onclick=()=>choose(i);buttons.push({button:b,index:i});if(bucket){for(const field of bucket.fields)textField(doc,b,field)}else if(x.view.unassigned.length){for(const field of x.view.unassigned)textField(doc,b,field);node(doc,b,"small","Sin asignar","il-empty")}else node(doc,b,"span","—","il-empty");continue}
+    if(!bucket){node(doc,td,"span","—","il-empty");continue}
+    const seen=new Set();
+    for(const field of bucket.fields){
+     const k=field.lang+"|"+field.text;if(seen.has(k))continue;seen.add(k);
+     if(kind==="strong"&&validStrong(field.code)){const a=link(doc,td,field.code,strongHref(coord,field.code));a.className="il-code";const match=x.matches.find(m=>m.ordinal===field.ordinal);a.title=states[match?.state]||"Cotejo no disponible"}
+     else textField(doc,td,field)
+    }
+   }
+  }
+  // Move the detail below the full table rather than inserting expandable columns.
+  section.append(details);node(doc,details,"p","Selecciona una palabra original o su número para ver definición, cotejo y campos completos.","il-note");
+  return section
+ }
+ const api={VERSION,coordinate,validStrong,hash,readerHref,strongHref,organize,renderGroup,nearby,renderInterlinear};if(typeof module==="object"&&module.exports)module.exports=api;else root.SNBDA09View=api;
 })(globalThis);

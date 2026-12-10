@@ -172,3 +172,5 @@ SN-BDA-09.4.4: visualización de GEN.14.1 comprobada por captura; constancia por
 SN-BDA-09 cerrado funcionalmente por continuidad del propietario con evidencia móvil rev.3; constancia de recuperación independiente no recibida, pendiente en SN-BDA-12. SN-BDA-10.1 módulo Historia de la fe cristiana iniciado en biblioteca-documental/historia/; originales cifrados, inventario y consulta de HFC/HTML histórico, sin afirmar auditoría semántica. Ver SN_BDA_10_HISTORIA_CONTINUIDAD.md. SN-BDA-11 y 12 pendientes.
 
 SN-BDA-09.5: ajuste de interfaz y navegación solicitado antes de continuar HFC. Presentación 09.5-ui-1, definiciones Strong españolas locales y retorno por pasaje, lector LBLA enlazado; no cambia catálogo, originales ni respaldo. Pendiente aceptación funcional breve y despliegue. HFC iniciada técnicamente, incorporación en pausa hasta esa aceptación.
+
+SN-BDA-09.5 revisión 2: vista interlineal por columnas con español próximo conservador, scroll horizontal, selección de detalle y Strong; conserva datos y respaldo. Corrige retorno de consulta manual Strong tras recuperación. Pendiente CI/Pages y aceptación visual; HFC en pausa.
