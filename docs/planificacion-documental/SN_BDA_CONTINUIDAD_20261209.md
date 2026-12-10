@@ -168,3 +168,5 @@ SN-BDA-09.4: cotejo real 365082 candidatos, 307528 coincidencias, 57554 reservas
 SN-BDA-09.4.3 respaldo portátil confirmado: constancia saved y manifiesto privado concordantes, 4.486.196 bytes en dos fragmentos; originales intactos. Solo pendiente aceptación funcional y constancia recovered desde otro navegador. No repetir auditorías. Véase expediente interlineal.
 
 SN-BDA-09.4.4: visualización de GEN.14.1 comprobada por captura; constancia portátil persistente implementada (rev.3); aceptación entre navegadores pendiente. SN-BDA-11 incluirá gestión versionada de datos privados y simplificación visual. No repetir auditorías.
+
+SN-BDA-09 cerrado funcionalmente por continuidad del propietario con evidencia móvil rev.3; constancia de recuperación independiente no recibida, pendiente en SN-BDA-12. SN-BDA-10.1 módulo Historia de la fe cristiana iniciado en biblioteca-documental/historia/; originales cifrados, inventario y consulta de HFC/HTML histórico, sin afirmar auditoría semántica. Ver SN_BDA_10_HISTORIA_CONTINUIDAD.md. SN-BDA-11 y 12 pendientes.
