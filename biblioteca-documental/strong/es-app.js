@@ -117,7 +117,7 @@
   return {check,meta,get,put:(bytes,old)=>call(path,"PUT",{message:"Guardar diccionario español cifrado",content:b64(bytes),branch:"main",...(old?{sha:old.sha}:{})})}
  }
  function protects(old,next){if(old&&Object.entries(old.entries).some(([k,vs])=>vs.some(v=>window.SNStrongHebrewReview.accepted(v)&&!next.entries[k]?.some(n=>n.lemma===v.lemma&&n.text===v.text&&JSON.stringify(n.lemmaReview)===JSON.stringify(v.lemmaReview)))))throw Error("La copia perdería decisiones de cotejo conservadas.");if(old&&Object.keys(old.entries).some(k=>!next.entries[k]))throw Error("La nueva colección eliminaría entradas existentes.");if(old&&Object.entries(old.entries).some(([k,vs])=>vs.some(v=>v.lemmaCorrection?.kind==="step-reversed-consonants"&&!next.entries[k].some(n=>n.lemma===v.lemma&&n.lemmaOriginal===v.lemmaOriginal&&n.text===v.text&&n.lemmaCorrection?.kind===v.lemmaCorrection.kind))))throw Error("La copia perdería correcciones hebreas conservadas. Guarda primero la colección más completa.");if(old?.status==="reviewed"&&next.status!=="reviewed")throw Error("No se reemplaza una colección revisada por una parcial.")}
- $("esUnlock").onclick=()=>run(async()=>{await V.unlock($("esPass").value,"unlock");await load()});
+ $("esUnlock").onclick=()=>run(async()=>{if(!(await V.inspect()).configured){status("Este navegador aún no tiene la biblioteca documental. Pulsa Recuperar biblioteca privada antes de acceder a Strong.");return}await V.unlock($("esPass").value,"unlock");await load()});
  $("esLock").onclick=()=>run(async()=>{await S?.end();clear()});
  function importSelected(repair=false){return run(async()=>{
  const files=Array.from($("esFile").files),lang=$("esImportLanguage").value,out=$("esImportResult");out.replaceChildren();
