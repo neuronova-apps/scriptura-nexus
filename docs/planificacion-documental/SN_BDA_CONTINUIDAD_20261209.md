@@ -164,3 +164,5 @@ SN-BDA-09.3 index-3 aceptado con reservas: 31.005/31.103 (99,68 %), 98 pendiente
 SN-BDA-09.4 informe 09.4-ling-1: 677840 grupos, 2094 patrones, 365082 completos candidatos, 190140 parciales, 122618 sin asignación; sin validación semántica. Cotejo 09.4-cotejo-1 implementado en interlineal/consulta-0942.html, utiliza Strong privado y conserva originales; pruebas/despliegue y resultado real pendientes. Véase expediente interlineal.
 
 SN-BDA-09.4: cotejo real 365082 candidatos, 307528 coincidencias, 57554 reservas; nueva copia portátil en consulta-0943.html. Pendientes pruebas, despliegue, respaldo real y aceptación en otro navegador. No repetir auditorías para cierre funcional; revisión semántica sigue reservada. Véase expediente interlineal.
+
+SN-BDA-09.4.3 respaldo portátil confirmado: constancia saved y manifiesto privado concordantes, 4.486.196 bytes en dos fragmentos; originales intactos. Solo pendiente aceptación funcional y constancia recovered desde otro navegador. No repetir auditorías. Véase expediente interlineal.
