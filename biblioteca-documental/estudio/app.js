@@ -5,7 +5,8 @@
  const add=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
  const option=(select,value,label)=>{const e=add(select,"option",label);e.value=value;return e};
  const link=(parent,label,href)=>{const a=add(parent,"a",label);a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a};
- const coordHref=(book,chapter)=>"../#"+new URLSearchParams({libro:book,capitulo:String(chapter)}).toString();
+ const coordHref=(book,chapter,verse="")=>"../#"+new URLSearchParams({libro:book,capitulo:String(chapter),...(verse?{inicio:String(verse)}:{})}).toString();
+ function updateReader(){const v=$("verse").value; $("reader").href=coordHref($("book").value,Number($("chapter").value),v);$("reader").textContent=v?"Leer versículo bíblico":"Leer capítulo bíblico"}
  function sync(){
   const unlocked=V.isUnlocked(),allowed=$("permission").checked,complete=report?.files.length===48&&report.counts.AT===26&&report.counts.NT===22&&!report.counts.unknown&&!report.counts.duplicates;
   for(const id of ["files","prepare","unlock","lock","pass","otherPass","remember","permission","token"])$(id).disabled=busy;
@@ -15,8 +16,8 @@
   $("publish").disabled=busy||!unlocked||!allowed||!stored;
   $("recover").disabled=busy||!unlocked||!allowed||stored;
  }
- function clear(){rows=[];report=null;$("lookup").hidden=true;$("reserved").hidden=true;$("output").replaceChildren();$("fragmentOutput").replaceChildren();$("inventory").replaceChildren();$("queryStatus").textContent="";sync()}
- function chapters(){const b=M.books.find(b=>b.code===$("book").value);$("chapter").replaceChildren();if(!b)return;for(let c=1;c<=b.chapters;c++)option($("chapter"),String(c),String(c));$("reader").href=coordHref(b.code,1)}
+ function clear(){rows=[];report=null;$("verse").value="";$("lookup").hidden=true;$("reserved").hidden=true;$("output").replaceChildren();$("fragmentOutput").replaceChildren();$("inventory").replaceChildren();$("queryStatus").textContent="";sync()}
+ function chapters(){const b=M.books.find(b=>b.code===$("book").value);$("chapter").replaceChildren();$("verse").value="";if(!b)return;for(let c=1;c<=b.chapters;c++)option($("chapter"),String(c),String(c));updateReader()}
  function renderRecord(parent,r){
   const box=add(parent,"article","");if(r.loc&&r.reason==="referencia-inicial")add(box,"h3",L.fullLabel({book:r.loc.book,chapter:String(r.loc.chapter),first:r.loc.first,last:r.loc.endChapter===r.loc.chapter?r.loc.last:""})+(r.loc.endChapter!==r.loc.chapter?" – "+r.loc.endChapter+":"+r.loc.last:""));
   if(r.reason==="continuacion-contextual")add(box,"p","Continuación del comentario, sin versículo propio confirmado.");if(["comentario-capitulo","comentario-contextual-capitulo","comentario-por-encabezado"].includes(r.reason))add(box,"p","Comentario del capítulo; no se asigna un rango de versículos al párrafo completo.");
@@ -24,8 +25,17 @@
   if(r.images)add(box,"p","Recurso gráfico original no incorporado.");
   const refs=L.collect({blocks:[r]});if(refs.length){const d=add(box,"details","");add(d,"summary","Referencias bíblicas");for(const x of refs){const p=add(d,"p","");if(x.state==="linked")link(p,x.label,x.href);else p.textContent=x.label+" (sin enlace local confirmado)"}}
  }
- function read(){const book=$("book").value,c=Number($("chapter").value),found=M.query(rows,book,c),out=$("output");out.replaceChildren();$("reader").href=coordHref(book,c);$("queryStatus").textContent=found.length?found.length+" bloques de comentario conservados.":"No se localizaron comentarios con coordenada confirmada para este capítulo.";for(const r of found)renderRecord(out,r)}
- $("book").onchange=()=>{chapters();$("output").replaceChildren();$("queryStatus").textContent=""};$("chapter").onchange=()=>{$("reader").href=coordHref($("book").value,Number($("chapter").value));$("output").replaceChildren();$("queryStatus").textContent=""};$("lookup").onsubmit=e=>{e.preventDefault();read()};
+ function read(){
+  const book=$("book").value,c=Number($("chapter").value),verse=$("verse").value,out=$("output");
+  if(!$("verse").checkValidity())return;
+  const found=verse?M.queryVerse(rows,book,c,Number(verse)):M.query(rows,book,c);
+  out.replaceChildren();updateReader();
+  $("queryStatus").textContent=verse?(found.length?found.length+" bloques con referencia explícita que incluye el versículo "+verse+". Se conserva el comentario completo de cada rango.":"No se localizaron comentarios con referencia explícita para este versículo. Deja el campo vacío para consultar el capítulo completo."):(found.length?found.length+" bloques de comentario conservados.":"No se localizaron comentarios con coordenada confirmada para este capítulo.");
+  for(const r of found)renderRecord(out,r)
+ }
+ function clearQuery(){$("output").replaceChildren();$("queryStatus").textContent=""}
+ $("book").onchange=()=>{chapters();clearQuery()};$("chapter").onchange=()=>{$("verse").value="";updateReader();clearQuery()};$("verse").oninput=()=>{updateReader();clearQuery()};$("lookup").onsubmit=e=>{e.preventDefault();read()};
+
  $("files").onchange=()=>{if(busy||stored)return;clear();files=[...$("files").files];$("status").textContent=files.length+" archivos seleccionados."};
  async function prepare(source,mark){
   clear();const inventory=[],parsed=[],samples=[],seen=new Set();let total=0;
@@ -44,13 +54,13 @@
    for(const f of inventory){if(countsByFile.has(f.name))Object.assign(f,countsByFile.get(f.name))}
    const catalog=M.catalog(parsed),audit=M.audit(inventory,catalog);audit.reconciliation=reconciliation;activate(audit,catalog)
  }
- function readyText(){return report?report.counts.books+" libros · "+report.counts.chapters.toLocaleString("es-PE")+" capítulos reconocidos. Selecciona un libro y capítulo.":"Selecciona los originales para consultar esta colección localmente."}
+ function readyText(){return report?report.counts.books+" libros · "+report.counts.chapters.toLocaleString("es-PE")+" capítulos reconocidos. Selecciona un libro, capítulo y, si deseas, un versículo.":"Selecciona los originales para consultar esta colección localmente."}
  function activate(audit,catalog){rows=catalog;report=audit;const c=report.counts,out=$("inventory");out.replaceChildren();add(out,"p",c.AT+" de 26 HTML del AT · "+c.NT+" de 22 del NT · "+c.unknown+" no identificados o no examinados · "+c.duplicates+" duplicados físicos.");add(out,"p",c.books+" de 66 libros · "+c.chapters+" de 1.189 capítulos con comentario reconocido por referencias, marcas o encabezados documentales · "+c.overlaps+" capítulos con fuentes solapadas.");add(out,"p",c.records+" bloques conservados · "+c.unassigned+" sin coordenada confirmada · "+c.exactRepeats+" repeticiones exactas.");add(out,"p",c.chapterLevelRecords+" bloques reconocidos mediante marcas editoriales · "+c.encodingReplacements+" caracteres de sustitución detectados al leer UTF-8 (conservados como reserva).");add(out,"p",c.headingRecords+" bloques vinculados por encabezado explícito del libro o salmo, sin asignación de versículos.");add(out,"p","La cobertura indicada no garantiza que todos los versículos tengan comentario propio.");
    const d=add(out,"details","");add(d,"summary","Capítulos sin comentario reconocido ("+report.missing.length+")");for(const x of report.missing)add(d,"p",x);if(report.reconciliation){const review=add(out,"details","");add(review,"summary","Conciliación documental");add(review,"p",new Set(report.reconciliation.recovered.map(x=>x.chapter)).size+" capítulos recuperados por encabezado explícito. El informe incluye correcciones de contexto, candidatos y encabezados breves para resolver las reservas, sin párrafos de comentario.")}
    $("book").replaceChildren();for(const b of M.books)option($("book"),b.code,b.name);chapters();
    const fragments=[...new Set(rows.filter(r=>!r.loc).flatMap(r=>r.sources.map(s=>s.file)))];$("fragmentFile").replaceChildren();for(const f of fragments)option($("fragmentFile"),f,f);
    $("reserved").hidden=!fragments.length;$("lookup").hidden=!rows.some(r=>r.loc);$("intro").textContent=rows.length?readyText():"No se reconocieron comentarios de la edición esperada.";$("status").textContent="Preparación local terminada.";if(rows.some(r=>r.loc)){$("setup").open=false;if(stored){$("manage").open=false;$("privateManage").open=false}else{$("manage").open=true;$("privateManage").open=true}}
-   const q=new URLSearchParams(location.hash.slice(1));if(M.books.some(b=>b.code===q.get("libro"))){$("book").value=q.get("libro");chapters();if([...$("chapter").options].some(o=>o.value===q.get("capitulo")))$("chapter").value=q.get("capitulo");read()}
+   const q=new URLSearchParams(location.hash.slice(1));if(M.books.some(b=>b.code===q.get("libro"))){$("book").value=q.get("libro");chapters();if([...$("chapter").options].some(o=>o.value===q.get("capitulo"))){$("chapter").value=q.get("capitulo");const v=q.get("inicio");if(v&&/^[1-9]\d{0,2}$/.test(v)&&(!q.get("fin")||q.get("fin")===v))$("verse").value=v}read()}
   sync()
  }
  const message=s=>{$("privateStatus").textContent=s;$("manageStatus").textContent=s};

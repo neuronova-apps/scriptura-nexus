@@ -127,5 +127,18 @@
   return {schema:"SN-BDA-08-INVENTARIO-1",version:"107",files,counts:{AT:files.filter(f=>f.testament==="AT").length,NT:files.filter(f=>f.testament==="NT").length,unknown:files.filter(f=>!["AT","NT","duplicate"].includes(f.testament)).length,duplicates:files.filter(f=>f.testament==="duplicate").length,chapters:byChapter.size,books:new Set([...byChapter.keys()].map(x=>x.split(":")[0])).size,overlaps:[...byChapter.values()].filter(s=>s.size>1).length,chapterLevelRecords:rows.filter(r=>r.reason==="comentario-capitulo").length,headingRecords:rows.filter(r=>r.reason==="comentario-por-encabezado").length,encodingReplacements:files.reduce((n,f)=>n+(f.encodingReplacements||0),0),records:rows.length,unassigned:unassigned.length,exactRepeats:rows.reduce((n,r)=>n+r.sources.length-1,0)},missing}
  }
  function query(rows,book,chapter){return rows.filter(r=>r.loc?.book===book&&r.loc.chapter<=chapter&&r.loc.endChapter>=chapter)}
- root.SNBDA08={books,classify,decode,coord,leading,verseMarker,chapterHeading,extract,inspect,catalog,audit,query};
+ // Optional verse filter: use only explicit, already accepted source coordinates.
+ function queryVerse(rows,book,chapter,verse){
+  const v=Number(verse);if(!Number.isSafeInteger(v)||v<1||v>999)return [];
+  return query(rows,book,chapter).filter(r=>{
+   const l=r.loc;
+   if(r.reason!=="referencia-inicial"||!/^([1-9]\d{0,2})[a-z]?$/i.test(l.first))return false;
+   if(l.last&&!/^([1-9]\d{0,2})[a-z]?$/i.test(l.last))return false;
+   if(l.endChapter!==l.chapter&&!l.last)return false;
+   const first=parseInt(l.first,10),last=l.last?parseInt(l.last,10):first;
+   if(l.chapter===l.endChapter&&last<first)return false;
+   return (chapter>l.chapter||v>=first)&&(chapter<l.endChapter||v<=last)
+  })
+ }
+ root.SNBDA08={books,classify,decode,coord,leading,verseMarker,chapterHeading,extract,inspect,catalog,audit,query,queryVerse};
 })(typeof window==="undefined"?globalThis:window);

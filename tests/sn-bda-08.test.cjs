@@ -102,10 +102,20 @@ test("SN-BDA-08: Job 39 con desfase impreso, reserva y enlaces originales",()=>{
 
 test("SN-BDA-08: interfaz 108 conserva catálogo 107 y gestión plegable",()=>{
  const fs=require("node:fs"),vm=require("node:vm"),html=fs.readFileSync("biblioteca-documental/estudio/index.html","utf8"),app=fs.readFileSync("biblioteca-documental/estudio/app.js","utf8");
- assert.match(html,/modelo\.js\?v=107/);assert.match(html,/conciliacion\.js\?v=107/);assert.match(html,/cache\.js\?v=107/);assert.match(html,/app\.js\?v=108/);
+ assert.match(html,/modelo\.js\?v=108/);assert.match(html,/conciliacion\.js\?v=107/);assert.match(html,/cache\.js\?v=107/);assert.match(html,/app\.js\?v=109/);
  assert.match(html,/id="manage" open><summary>Gestionar mi Biblia de estudio<\/summary><details id="setup"/);
  assert.ok(html.indexOf("Fuentes y alcance")<html.indexOf('id="manage"'));assert.match(app,/\$\("manage"\)\.open=false/);
  assert.match(app,/\$\("setup"\)\.hidden=stored&&!report/);assert.match(app,/function readyText\(\)/);assert.doesNotThrow(()=>new vm.Script(app))
 });
 
 test("los fragmentos sin coordenada se conservan plegados dentro de la gestión técnica",()=>{const fs=require("node:fs"),html=fs.readFileSync("biblioteca-documental/estudio/index.html","utf8"),app=fs.readFileSync("biblioteca-documental/estudio/app.js","utf8");const main=html.slice(html.indexOf("<main>"),html.indexOf("</section>")),manage=html.slice(html.indexOf('<details id="manage"'),html.indexOf("</main>"));assert.doesNotMatch(main,/id="reserved"|id="fragmentFile"|id="showFragments"/);assert.match(manage,/<details id="reserved" hidden><summary>Fragmentos sin coordenada confirmada/);for(const id of ["reserved","fragmentFile","showFragments","fragmentOutput"])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1);assert.match(app,/\$\("showFragments"\)\.onclick/);assert.match(app,/rows\.filter\(r=>!r\.loc/);assert.match(app,/\$\("manage"\)\.open=false/)});
+
+test("consulta opcional por versículo utiliza rangos explícitos y no atribuye comentarios capitulares ni citas incidentales",()=>{
+ const make=(book,chapter,first,last="",endChapter=chapter,reason="referencia-inicial")=>({loc:{book,chapter,first,last,endChapter},reason,text:"sintético",links:[{href:"https://ref.ly/Ge1.3",text:"3"}]});
+ const single=make("GEN",1,"3"),range=make("GEN",1,"1","5"),part=make("GEN",1,"3b"),other=make("GEN",1,"6"),chapter=make("GEN",1,"","","1","comentario-capitulo");chapter.loc.endChapter=1;
+ const continuation=make("GEN",1,"","","1","continuacion-contextual");continuation.loc.endChapter=1;
+ const cross=make("GEN",1,"30","4",3),wrong=make("JHN",1,"3"),bad=make("GEN",1,"9","2"),unassigned={loc:null};
+ const rows=[single,range,part,other,chapter,continuation,cross,wrong,bad,unassigned],before=JSON.stringify(rows);
+ assert.deepEqual(M.queryVerse(rows,"GEN",1,3),[single,range,part]);assert.deepEqual(M.queryVerse(rows,"GEN",1,30),[cross]);assert.deepEqual(M.queryVerse(rows,"GEN",2,1),[cross]);assert.deepEqual(M.queryVerse(rows,"GEN",3,4),[cross]);assert.deepEqual(M.queryVerse(rows,"GEN",3,5),[]);assert.deepEqual(M.queryVerse(rows,"GEN",1,29),[]);assert.deepEqual(M.queryVerse(rows,"GEN",1,0),[]);assert.deepEqual(M.queryVerse(rows,"GEN",1,1.5),[]);assert.ok(M.query(rows,"GEN",1).includes(chapter));assert.ok(M.query(rows,"GEN",1).includes(continuation));assert.equal(JSON.stringify(rows),before);
+});
+test("selector opcional y enlace bíblico conservan consulta de capítulo sin cambiar la caché",()=>{const fs=require("node:fs"),vm=require("node:vm"),h=fs.readFileSync("biblioteca-documental/estudio/index.html","utf8"),a=fs.readFileSync("biblioteca-documental/estudio/app.js","utf8");assert.match(h,/id="verse" type="number" min="1" max="999" step="1"/);assert.doesNotMatch(h,/id="verse"[^>]*required/);assert.match(a,/verse\?M\.queryVerse\(rows,book,c,Number\(verse\)\):M\.query\(rows,book,c\)/);assert.match(h,/cache\.js\?v=107/);assert.match(a,/inicio:String\(verse\)/);assert.doesNotThrow(()=>new vm.Script(a))});
