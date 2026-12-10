@@ -110,3 +110,13 @@ test("Strong 088: delimitador inicial real del importador; original intacto",()=
  assert.equal(T.definition("G27","; hogar; casa").kind,"plain");
  assert.equal(imported.entries.G27[0].text,"; "+raw);
 });
+
+test("cabecera técnica delimitada se excluye de lectura y búsqueda sin alterar original ni offsets",()=>{
+ const U=ctx.SNBDAMarkdown,raw="---\nresource_id: SN-CTX-BLK-PENT-001\ncollection_id: PENTATEUCH\nresource_type: collection_context\nversion: 1.1.1\nreview_stage: RD-05.1\ncanonical_members: [GEN, EXO, LEV, NUM, DEU]\n---\n\n# Pentateuco\nContenido bíblico.\n## 02. Contexto\nReserva histórica: discutida.",p=M.sections(raw),before=p.lines.slice(),readable=U.readableLines(p.lines);
+ assert.deepEqual(Array.from(p.lines),Array.from(before));assert.equal(readable.length,p.lines.length);assert.doesNotMatch(readable.join("\n"),/resource_id|SN-CTX-BLK-PENT-001|review_stage|canonical_members/);assert.match(readable.join("\n"),/Contenido bíblico|Reserva histórica: discutida/);assert.equal(M.search(readable.join("\n"),"SN-CTX-BLK-PENT-001").total,0);
+ const sections=U.readerSections(p);assert.deepEqual(Array.from(sections,s=>s.title),["Pentateuco","02. Contexto"]);assert.equal(sections[0].start,p.sections[1].start);
+});
+test("no se ocultan prosa inicial, separadores normales, código ni metadatos sin delimitación",()=>{
+ const U=ctx.SNBDAMarkdown;for(const t of ["---\nJesús enseñó.\n---\n# Título","---\nversion: 1\nlanguage: es\n---\n# Título","---\nresource_id: X\nreview_stage: RD\n# Título\n---","~~~\nresource_id: X\n~~~","resource_id: X\nreview_stage: RD\n# Título"]){const lines=t.split("\n");assert.equal(U.metadataRange(lines),null);assert.deepEqual(Array.from(U.readableLines(lines)),lines)}
+ const p=M.sections("---\nresource_id: X\nversion: 1\n---\nIntroducción sustantiva.\n# Título\nTexto.");const s=U.readerSections(p);assert.equal(s[0].title,"Inicio");assert.equal(p.lines[s[0].start],"Introducción sustantiva.");assert.equal(s[1].title,"Título")
+});
