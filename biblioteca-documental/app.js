@@ -33,8 +33,9 @@ async function access(mode){let m;if(S)m=await S.start(vault,"biblioteca-local",
 const stepLabels={exacta:"Etiqueta exacta y única",agrupada:"Etiqueta agrupada o fragmentada",multiple:"Varias ubicaciones nativas",ausente:"Etiqueta no localizada",libroAusente:"Libro no disponible"};
 async function stepReference(raw){
  const T=window.SNBDAStepCheck,panel=$("stepCoordinatePanel"),out=$("stepCoordinateOutput");
- panel.open=true;out.replaceChildren();const ref=T.reference(raw);
+ $("bibleTechnical").open=true;panel.open=true;out.replaceChildren();const ref=T.reference(raw);
  out.append(node("h3",ref.kind==="simple"?(names[ref.book]||ref.book)+" "+ref.chapter+":"+ref.verse:"Referencia de STEP"));
+ panel.scrollIntoView({block:"start"});
  if(ref.kind!=="simple"){out.append(node("p",ref.kind==="marked"?"La referencia "+ref.source+" contiene una marca de versificación alternativa. No se asigna automáticamente a una Biblia española.":"La referencia no se reconoce en el inventario verificado de STEP."));status("Consulta sin equivalencia automática");return}
  out.append(node("p","Se comprueba la presencia de la misma etiqueta numérica en las Biblias locales. No certifica equivalencia textual ni de versificación."));
  let checked=0;
