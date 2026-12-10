@@ -99,3 +99,11 @@ test("SN-BDA-08: Job 39 con desfase impreso, reserva y enlaces originales",()=>{
  const b=[heading(0,"EL LIBRO DE JOB",true),heading(1,"CAPITULO 39"),marked(2,"Comentario sintético", [["https://ref.ly/Job38.39","39",true],...Array.from({length:8},(_,i)=>["https://ref.ly/Job39."+(i+1),String(i+4),true])]),heading(3,"CAPITULO 40")];const r=M.extract(b,"AT","a.html"),before=JSON.stringify(r.find(x=>x.ordinal===2).links),q=R.reconcile([{file:"a.html",testament:"AT",blocks:b}],r,["JOB:39"]);assert.equal(q.special.versificationReservations.length,1);assert.equal(r.find(x=>x.ordinal===2).loc.chapter,39);assert.equal(r.find(x=>x.ordinal===2).loc.first,"");assert.equal(JSON.stringify(r.find(x=>x.ordinal===2).links),before);
  const short=[b[0],b[1],marked(2,"Cita aislada",[["https://ref.ly/Job39.1","4",true]])],n=M.extract(short,"AT","a.html");assert.equal(R.reconcile([{file:"a.html",testament:"AT",blocks:short}],n,["JOB:39"]).special.decisions.length,0)
 });
+
+test("SN-BDA-08: interfaz 108 conserva catálogo 107 y gestión plegable",()=>{
+ const fs=require("node:fs"),vm=require("node:vm"),html=fs.readFileSync("biblioteca-documental/estudio/index.html","utf8"),app=fs.readFileSync("biblioteca-documental/estudio/app.js","utf8");
+ assert.match(html,/modelo\.js\?v=107/);assert.match(html,/conciliacion\.js\?v=107/);assert.match(html,/cache\.js\?v=107/);assert.match(html,/app\.js\?v=108/);
+ assert.match(html,/id="manage" open><summary>Gestionar mi Biblia de estudio<\/summary><details id="setup"/);
+ assert.ok(html.indexOf("Fuentes y alcance")<html.indexOf('id="manage"'));assert.match(app,/\$\("manage"\)\.open=false/);
+ assert.match(app,/\$\("setup"\)\.hidden=stored&&!report/);assert.match(app,/function readyText\(\)/);assert.doesNotThrow(()=>new vm.Script(app))
+});

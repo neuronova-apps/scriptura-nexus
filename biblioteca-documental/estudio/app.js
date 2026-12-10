@@ -10,7 +10,7 @@
   const unlocked=V.isUnlocked(),allowed=$("permission").checked,complete=report?.files.length===48&&report.counts.AT===26&&report.counts.NT===22&&!report.counts.unknown&&!report.counts.duplicates;
   for(const id of ["files","prepare","unlock","lock","pass","otherPass","remember","permission","token"])$(id).disabled=busy;
   $("download").disabled=busy||!report;$("access").hidden=unlocked;$("lock").hidden=!unlocked;
-  $("importFiles").hidden=stored;$("save").hidden=stored;$("recover").hidden=stored;
+  $("importFiles").hidden=stored;$("save").hidden=stored;$("recover").hidden=stored;$("setup").hidden=stored&&!report;
   $("save").disabled=busy||!unlocked||!allowed||!complete||stored||files.length!==48;
   $("publish").disabled=busy||!unlocked||!allowed||!stored;
   $("recover").disabled=busy||!unlocked||!allowed||stored;
@@ -44,11 +44,12 @@
    for(const f of inventory){if(countsByFile.has(f.name))Object.assign(f,countsByFile.get(f.name))}
    const catalog=M.catalog(parsed),audit=M.audit(inventory,catalog);audit.reconciliation=reconciliation;activate(audit,catalog)
  }
+ function readyText(){return report?report.counts.books+" libros · "+report.counts.chapters.toLocaleString("es-PE")+" capítulos reconocidos. Selecciona un libro y capítulo.":"Selecciona los originales para consultar esta colección localmente."}
  function activate(audit,catalog){rows=catalog;report=audit;const c=report.counts,out=$("inventory");out.replaceChildren();add(out,"p",c.AT+" de 26 HTML del AT · "+c.NT+" de 22 del NT · "+c.unknown+" no identificados o no examinados · "+c.duplicates+" duplicados físicos.");add(out,"p",c.books+" de 66 libros · "+c.chapters+" de 1.189 capítulos con comentario reconocido por referencias, marcas o encabezados documentales · "+c.overlaps+" capítulos con fuentes solapadas.");add(out,"p",c.records+" bloques conservados · "+c.unassigned+" sin coordenada confirmada · "+c.exactRepeats+" repeticiones exactas.");add(out,"p",c.chapterLevelRecords+" bloques reconocidos mediante marcas editoriales · "+c.encodingReplacements+" caracteres de sustitución detectados al leer UTF-8 (conservados como reserva).");add(out,"p",c.headingRecords+" bloques vinculados por encabezado explícito del libro o salmo, sin asignación de versículos.");add(out,"p","La cobertura indicada no garantiza que todos los versículos tengan comentario propio.");
    const d=add(out,"details","");add(d,"summary","Capítulos sin comentario reconocido ("+report.missing.length+")");for(const x of report.missing)add(d,"p",x);if(report.reconciliation){const review=add(out,"details","");add(review,"summary","Conciliación documental");add(review,"p",new Set(report.reconciliation.recovered.map(x=>x.chapter)).size+" capítulos recuperados por encabezado explícito. El informe incluye correcciones de contexto, candidatos y encabezados breves para resolver las reservas, sin párrafos de comentario.")}
    $("book").replaceChildren();for(const b of M.books)option($("book"),b.code,b.name);chapters();
    const fragments=[...new Set(rows.filter(r=>!r.loc).flatMap(r=>r.sources.map(s=>s.file)))];$("fragmentFile").replaceChildren();for(const f of fragments)option($("fragmentFile"),f,f);
-   $("reserved").hidden=!fragments.length;$("lookup").hidden=!rows.some(r=>r.loc);$("intro").textContent=rows.length?"Comentario preparado para esta sesión. Selecciona un libro y capítulo.":"No se reconocieron comentarios de la edición esperada.";$("status").textContent="Preparación local terminada.";if(rows.some(r=>r.loc))$("setup").open=false;
+   $("reserved").hidden=!fragments.length;$("lookup").hidden=!rows.some(r=>r.loc);$("intro").textContent=rows.length?readyText():"No se reconocieron comentarios de la edición esperada.";$("status").textContent="Preparación local terminada.";if(rows.some(r=>r.loc)){$("setup").open=false;if(stored){$("manage").open=false;$("privateManage").open=false}else{$("manage").open=true;$("privateManage").open=true}}
    const q=new URLSearchParams(location.hash.slice(1));if(M.books.some(b=>b.code===q.get("libro"))){$("book").value=q.get("libro");chapters();if([...$("chapter").options].some(o=>o.value===q.get("capitulo")))$("chapter").value=q.get("capitulo");read()}
   sync()
  }
@@ -60,11 +61,11 @@
  async function openSaved(bytes,mark){
   if(!bytes||!V.isUnlocked()||mark!==epoch)return;
   message("Preparando Biblia de estudio guardada…");const binding=await P.sha(bytes);
-  try{const saved=await P.read("catalogue");if(saved){const c=await C.decode(V.sessionKey(),binding,saved);if(mark!==epoch||!V.isUnlocked())return;activate(c.report,c.rows);$("intro").textContent="Biblia de estudio privada disponible.";message("");return}}catch{}
+  try{const saved=await P.read("catalogue");if(saved){const c=await C.decode(V.sessionKey(),binding,saved);if(mark!==epoch||!V.isUnlocked())return;activate(c.report,c.rows);$("intro").textContent=readyText();message("");return}}catch{}
   const original=await checkOriginal(bytes);if(mark!==epoch||!V.isUnlocked())return;
   await prepare(original.files,mark);if(mark!==epoch||!V.isUnlocked())return;
   const actual=new Map(report.files.map(x=>[x.name,x]));if(!original.rows.every(x=>{const y=actual.get(x.name);return y&&y.sha256===x.sha256&&y.bytes===x.bytes&&y.testament===x.testament})){message("Originales conservados; la extracción requiere revisión.");return}
-  $("intro").textContent="Biblia de estudio privada disponible.";message("");await cache(bytes,mark)
+  $("intro").textContent=readyText();message("");await cache(bytes,mark)
  }
  $("permission").onchange=sync;
  $("prepare").onclick=()=>operation(async mark=>{if(stored||!files.length||files.length>100)throw Error("Selecciona los HTML de la colección (máximo 100).");await prepare(files,mark)});
@@ -74,7 +75,7 @@
   if(stored||!V.isUnlocked()||!$("permission").checked||!report)throw Error("Inicia sesión, prepara los 48 HTML y confirma los permisos.");
   message("Comprimiendo y cifrando los originales…");const bytes=await P.seal(V.sessionKey(),await P.pack(report.files,files));
   await checkOriginal(bytes);if(mark!==epoch||!V.isUnlocked())throw Error("Sesión cerrada.");
-  await P.save(bytes);stored=true;files=[];$("files").value="";$("intro").textContent="Biblia de estudio privada disponible.";message("Colección guardada y comprobada en este dispositivo.");await cache(bytes,mark)
+  await P.save(bytes);stored=true;files=[];$("files").value="";$("setup").open=false;$("intro").textContent=readyText();message("Colección guardada y comprobada en este dispositivo.");await cache(bytes,mark)
  });
  $("publish").onclick=()=>operation(async mark=>{
   if(!stored||!V.isUnlocked()||!$("permission").checked)throw Error("Confirma los permisos y guarda primero en este dispositivo.");
@@ -85,7 +86,7 @@
   if(stored||!V.isUnlocked()||!$("permission").checked)throw Error("Inicia sesión y confirma los permisos; no se sustituye una copia existente.");
   const client=P.remote($("token").value.trim());await client.check();const bytes=await client.get(await client.meta());await checkOriginal(bytes);if(mark!==epoch||!V.isUnlocked())throw Error("Sesión cerrada.");await P.save(bytes);stored=true;await openSaved(bytes,mark)
  });
- async function init(){await operation(async mark=>{const bytes=await P.read();stored=!!bytes;if(stored)$("setup").open=false;const m=await S.resume(V,"documentos-locales-v1");if(m){S.watch(locked);if(stored)await openSaved(bytes,mark);else message("Sesión privada iniciada.")}else if(stored){$("intro").textContent="Inicia sesión para consultar tu Biblia de estudio guardada.";message("Copia local disponible.")}})}
+ async function init(){await operation(async mark=>{const bytes=await P.read();stored=!!bytes;if(stored){$("setup").open=false;$("manage").open=false;$("privateManage").open=false;}const m=await S.resume(V,"documentos-locales-v1");if(m){S.watch(locked);if(stored)await openSaved(bytes,mark);else {message("Sesión privada iniciada.");$("manage").open=true;}}else if(stored){$("intro").textContent="Inicia sesión para consultar tu Biblia de estudio guardada.";message("Copia local disponible.")}})}
 
  $("showFragments").onclick=()=>{const out=$("fragmentOutput");out.replaceChildren();for(const r of rows.filter(r=>!r.loc&&r.sources.some(s=>s.file===$("fragmentFile").value)))renderRecord(out,r)};
  $("download").onclick=()=>{if(!report)return;const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_BDA_08_inventario_comentarios.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
