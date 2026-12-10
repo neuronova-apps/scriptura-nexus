@@ -26,6 +26,7 @@
   [/\bde\s+una\s+der\./giu,"de una derivación"],
   [/\bi\.\s*e\./giu,"es decir,"],
   [/\bfig\./giu,"en sentido figurado"],
+  [/\brefl\./giu,"reflexivo"],
   [/\blit\./giu,"literalmente"],
   [/\bprob\./giu,"probablemente"],
   [/\bprop\./giu,"propiamente"],
@@ -39,7 +40,7 @@
  const directOrigin=new RegExp("^(?:(?:probablemente|propiamente)\\s+)?(?:de|del mismo que|de la base de|de una forma de|de un derivado de(?: la base de)?|de una derivación de)\\s+("+numberList+")\\s*\\.?$","i");
  const explicitOrigin=new RegExp("^de origen (hebreo|arameo|caldeo|griego)\\s*\\(?\\s*("+numberList+")\\s*\\)?\\s*\\.?$","i");
  function originClause(code,raw){
-  const text=expandDefinition(raw).trim(),m=directOrigin.exec(text),cross=explicitOrigin.exec(text);let ids=[],tokens=[];
+  const text=expandDefinition(raw).trim(),compound=new RegExp("^(?:reflexivo pasado de un compuesto de|de un compuesto de)\\s+("+numberList+")\\s*\\.?$","i").exec(text),m=directOrigin.exec(text)||compound,cross=explicitOrigin.exec(text);let ids=[],tokens=[];
   if(m||cross){
    const list=m?m[1]:cross[2],offset=text.lastIndexOf(list),prefix=cross?cross[1].toLowerCase()==="griego"?"G":"H":code[0];let cursor=0;
    for(const n of list.matchAll(/(?:([HG])\s*)?(\d{1,4})/gi)){
@@ -73,6 +74,22 @@
   return {kind:"structured",original,expanded,transliteration,origin,meaning,translations:expandDefinition(translations),references:origin?.ids||[]}
  }
  function related(code,vs){return [...new Set(vs.flatMap(v=>definition(code,v.text).references))]}
+
+ // A visual equivalence key deliberately preserves case, accents, spelling, numbers and all substantive punctuation.
+ function readingKey(v){
+  const lemma=String(v.lemma??"").normalize("NFC").trim().replace(/\s+/gu," ");
+  const text=expandDefinition(v.text).normalize("NFC").trim().replace(/\s+/gu," ").replace(/\s*:\s*[—–-]\s*/gu,":—").replace(/\s*;\s*/gu,"; ").replace(/\s+,/gu,",");
+  return JSON.stringify([lemma,text])
+ }
+ function presentationGroups(vs){
+  const groups=new Map();
+  for(const v of vs||[]){const k=readingKey(v);if(!groups.has(k))groups.set(k,{reading:v,originals:[]});groups.get(k).originals.push(v)}
+  return [...groups.values()]
+ }
+ function presentationAudit(pack){const counts={codes:0,readings:0,visible:0,duplicates:0,codesWithDuplicates:0,codesWithDistinctReadings:0};
+  for(const vs of Object.values(pack?.entries||{})){const groups=presentationGroups(vs);counts.codes++;counts.readings+=vs.length;counts.visible+=groups.length;counts.duplicates+=vs.length-groups.length;if(groups.length<vs.length)counts.codesWithDuplicates++;if(groups.length>1)counts.codesWithDistinctReadings++}
+  return counts
+ }
  function definitionAudit(pack){
   const counts={entries:0,readings:0,structured:0,expanded:0,plain:0,relatedReadings:0,linksAvailable:0,linksUnavailable:0};
   for(const [code,vs] of Object.entries(pack?.entries||{})){counts.entries++;for(const v of vs){counts.readings++;const d=definition(code,v.text);counts[d.kind]++;if(d.references.length)counts.relatedReadings++;for(const k of d.references)counts[Object.hasOwn(pack.entries,k)?"linksAvailable":"linksUnavailable"]++}}
@@ -120,5 +137,5 @@
   for(const r of D.cat.records.filter(r=>r.source&&stored.has(r.identity))){if(!active())return null;try{const b=await vault.get(r.identity,stored.get(r.identity));if(!b)throw Error("No disponible");const v=await D.validate(b,r.identity);if(!active())return null;checked++;matches.push(...rows(v.text,r,code))}catch{failed++}}
   return active()?{matches,checked,failed,available:stored.size}:null
  }
- root.SNStrongStudy={hebrewKey,reviewHebrew,applyHebrew,grammar,lexicalGrammar,definition,definitionAudit,expandDefinition,related,rows,localRefs,step,stepInventory,coverage,stepRefs,documents};
+ root.SNStrongStudy={hebrewKey,reviewHebrew,applyHebrew,grammar,lexicalGrammar,definition,definitionAudit,expandDefinition,readingKey,presentationGroups,presentationAudit,related,rows,localRefs,step,stepInventory,coverage,stepRefs,documents};
 })(typeof window==="undefined"?globalThis:window);
