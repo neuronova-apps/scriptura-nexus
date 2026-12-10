@@ -287,3 +287,5 @@ El propietario comunica «verificado y correctamente desplegado» tras las instr
 
 ## SN-BDA-09.1 — avance comprobado, no cierre
 Perfil estructural AT en biblioteca-documental/interlineal/perfil.js, 10/10 pruebas sintéticas locales y prueba Chromium sobre dos HTML reales; LBLA 89 verificada (66 libros, 1189 capítulos, 31115 segmentos, 31103 etiquetas únicas). Candidatos sin coordenadas semánticas resueltas. Falta una muestra original NT; solicitar únicamente esa muestra y continuar 09.1. No hay módulo desplegado ni importación integral. Ver SN_BDA_09_INTERLINEAL_CONTINUIDAD.md para evidencia y límites. No reiniciar SN-BDA-08.
+
+SN-BDA-09.1 sigue abierta: diagnóstico local de una muestra en https://neuronova-apps.github.io/scriptura-nexus/biblioteca-documental/interlineal/. Cotejo NT real pendiente; no es la biblioteca operativa. Véase expediente SN_BDA_09_INTERLINEAL_CONTINUIDAD.md.

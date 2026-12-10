@@ -1,0 +1,17 @@
+name: SN-BDA-09 diagnostic
+on:
+  push:
+    paths:
+      - 'biblioteca-documental/interlineal/**'
+      - 'tests/sn-bda-09*.test.cjs'
+      - '.github/workflows/sn-bda-09.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/sn-bda-09-profile.test.cjs tests/sn-bda-09-diagnostic.test.cjs

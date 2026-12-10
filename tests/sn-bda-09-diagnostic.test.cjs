@@ -1,0 +1,9 @@
+const test=require("node:test"),assert=require("node:assert/strict");
+const P=require("../biblioteca-documental/interlineal/perfil.js"),D=require("../biblioteca-documental/interlineal/diagnostico.js");
+const n=(text,lang=null,sub=[],sup=[],tag="span")=>({tag,text,lang,sub,sup,style:"font-size:10pt;",children:[]});
+const mark=x=>n(x,"en-US",[x]);
+const row=nodes=>P.classify({ordinal:0,lang:"es",style:"margin-left:45pt;",nodes});
+test("grupos consecutivos conservan orden sin atribuir semántica",()=>{const g=D.groups(row([mark("2"),n("α","el"),n("3","en-US"),mark("1"),n("ב","he"),n("P","en-US")]));assert.equal(g.length,2);assert.deepEqual(g.map(x=>x.marker),[0,3]);assert.equal(g[0].state,"unresolved");assert.deepEqual(g[0].fields.map(x=>x.shape),["greek-script","integer"])});
+test("no agrupar a través de flechas o texto español",()=>{const g=D.groups(row([mark("1"),n("α","el"),n("→","en-US"),n("β","el"),mark("2"),n("texto",null),n("γ","el")]));assert.equal(g[0].fields.length,1);assert.equal(g[1].fields.length,0)});
+test("reporte sin texto original ni identificadores arbitrarios",()=>{const s=D.summarize([row([mark("1"),n("α","el"),n("77.1","en-US"),n("CÓDIGO","en-US"),n("texto","secret")])]);assert.equal(s.report.counts.groupsWithGreek,1);assert.equal(s.report.counts.markers,1);assert.equal(s.report.languages.other,1);const j=JSON.stringify(s.report);for(const raw of ["α","77.1","CÓDIGO","secret","texto"])assert.ok(!j.includes(raw));assert.ok(s.examples.length)});
+test("página de diagnóstico sin conexiones de datos",()=>{const fs=require("node:fs"),vm=require("node:vm");const h=fs.readFileSync("biblioteca-documental/interlineal/index.html","utf8"),a=fs.readFileSync("biblioteca-documental/interlineal/diagnostico-app.js","utf8");assert.match(h,/connect-src 'none'/);assert.doesNotMatch(a,/\bfetch\(|localStorage|indexedDB|sessionStorage|innerHTML/);assert.doesNotThrow(()=>new vm.Script(a))});
