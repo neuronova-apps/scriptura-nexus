@@ -1,9 +1,9 @@
 "use strict";
 (function(){
  const $=id=>document.getElementById(id),M=window.SNBDA07Inventory,E=window.SNBDA07Extraction,L=window.SNBDA07Links,P=window.SNBDA07Private,V=window.SNPBibleVault("documentos-locales-v1"),S=window.SNBDASession,C=window.SNBDA07Cache,Q=window.SNBDA07Verify;
- let report=null,busy=false,records=[],matches=[],page=0,selectedFiles=[],stored=false,epoch=0,finalReport=null;
+ let report=null,busy=false,records=[],matches=[],page=0,selectedFiles=[],stored=false,epoch=0,finalReport=null,indexGroups=null,indexWork=null,indexLetter=null;
  const names={lexham:"Diccionario Bíblico Lexham",thematic:"Índice temático de Strong",unidentified:"Obra no identificada",ambiguous:"Identidad ambigua",error:"No examinado"};
- function reset(){finalReport=null;$("verifyDownload").disabled=true;$("verifyResult").replaceChildren();$("verifyStatus").textContent="";$("sessionIntro").textContent="Preparando el diccionario…";$("download").disabled=true;report=null;selectedFiles=[];records=[];matches=[];page=0;$("lookup").hidden=true;$("searchStatus").textContent="";$("searchResults").replaceChildren();$("searchPages").hidden=true;$("results").replaceChildren()}
+ function reset(){finalReport=null;$("verifyDownload").disabled=true;$("verifyResult").replaceChildren();$("verifyStatus").textContent="";$("sessionIntro").textContent="Preparando el diccionario…";$("download").disabled=true;report=null;selectedFiles=[];records=[];matches=[];page=0;$("lookup").hidden=true;indexGroups=null;indexWork=null;indexLetter=null;$("alphabetIndex").hidden=true;$("alphabetLetters").replaceChildren();$("alphabetCount").textContent="";$("searchStatus").textContent="";$("searchResults").replaceChildren();$("searchPages").hidden=true;$("results").replaceChildren()}
  $("files").onchange=()=>{if(busy)return;reset();$("status").textContent=$("files").files.length+" archivos seleccionados.";syncPrivate()};
  async function prepare(files){
   if(busy)return;reset();if(!files.length){$("status").textContent="Selecciona los HTML originales.";return}
@@ -29,7 +29,7 @@
    }
    if(mark!==epoch)return;
    report=M.summarize(rows);report.schema="SN-BDA-07-EXTRACCION-1";report.version="097";report.extraction=E.reconcile(parsed);records=E.catalog(parsed);report.reconciliation=E.diagnose(records);report.references=L.audit(records);E.indexTitles(records);renderReport();
-   selectedFiles=files.slice();$("download").disabled=false;$("lookup").hidden=!records.length;if(records.length){$("manage").open=false;$("sessionIntro").textContent="Diccionarios preparados para esta sesión. Puedes consultar términos y referencias bíblicas."}$("status").textContent="Comprobación local terminada. Puedes consultar los registros de esta sesión y descargar el informe."
+   selectedFiles=files.slice();$("download").disabled=false;$("lookup").hidden=!records.length;if(records.length){browse("A");$("manage").open=false;$("sessionIntro").textContent="Diccionarios preparados para esta sesión. Puedes consultar términos y referencias bíblicas."}$("status").textContent="Comprobación local terminada. Puedes consultar los registros de esta sesión y descargar el informe."
   }finally{busy=false;syncPrivate()}
  }
  $("check").onclick=()=>prepare([...$("files").files]).catch(e=>{$("status").textContent="No completado: "+e.message});
@@ -47,6 +47,31 @@
    for(const r of report.files)add("p",r.name+" · "+names[r.work]+(r.primaryCandidates===undefined?"":" · "+r.primaryCandidates+" encabezados candidatos"),details);
  }
  function makeLink(label,href){const a=document.createElement("a");a.textContent=label;a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a}
+
+ function updateAlphabet(){
+  const work=$("work").value;
+  if(!indexGroups||indexWork!==work){indexGroups=E.alphabetical(records,work);indexWork=work}
+  $("alphabetIndex").hidden=!records.length;
+  const letters=$("alphabetLetters"),counts=[...indexGroups.values()].reduce((n,v)=>n+v.length,0);
+  letters.replaceChildren();
+  for(const [letter,rows] of indexGroups){const b=document.createElement("button");b.type="button";b.textContent=letter;b.disabled=!rows.length;b.setAttribute("aria-pressed",String(indexLetter===letter));b.setAttribute("aria-label",(letter==="#"?"Otros títulos":letter)+" · "+rows.length+" registros");b.title=rows.length+" registros";b.onclick=()=>{if(busy)return;$("term").value="";$("mode").value="title";browse(letter)};letters.append(b)}
+  $("alphabetCount").textContent=counts.toLocaleString("es-PE")+" registros con título en la selección de obras.";
+ }
+ function browse(letter=indexLetter){
+  page=0;updateAlphabet();
+  indexLetter=indexGroups.get(letter)?.length?letter:[...indexGroups].find(([,rows])=>rows.length)?.[0]||null;
+  matches=indexLetter?indexGroups.get(indexLetter):[];updateAlphabet();
+  $("searchStatus").textContent=indexLetter?(indexLetter==="#"?"Otros títulos":"Letra "+indexLetter)+" · "+matches.length.toLocaleString("es-PE")+" registros.":"No hay títulos disponibles en esta selección.";
+  renderSearch()
+ }
+ function query(){
+  page=0;const term=$("term").value,work=$("work").value,mode=$("mode").value;
+  if(!term.trim()&&mode!=="fragments"){browse();return}
+  indexLetter=null;updateAlphabet();
+  if(mode==="fragments"){const fragments=records.filter(r=>r.kind==="fragment"&&(work==="all"||r.work===work)&&r.blocks.some(b=>b.kind!=="separator"&&(b.text.trim()||b.images.length)));matches=term.trim()?E.search(fragments,term,work,"text"):fragments;$("searchStatus").textContent=matches.length+" fragmentos sin título asignado. No constituyen artículos identificados."}
+  else{matches=E.search(records,term,work,mode);$("searchStatus").textContent=matches.length+" resultados."+(matches.length===0&&mode==="title"?" Prueba buscar en títulos y contenido o fragmentos sin título.":"")}
+  renderSearch()
+ }
  function renderSearch(){
   const out=$("searchResults");out.replaceChildren();
   const slice=matches.slice(page*20,page*20+20);
@@ -59,8 +84,9 @@
    if(r.kind!=="fragment")card.append(h,source);card.append(detail);out.append(card)
   }
  }
- $("lookup").onsubmit=e=>{e.preventDefault();if(busy)return;page=0;const term=$("term").value,work=$("work").value,mode=$("mode").value;if(mode==="fragments"){const fragments=records.filter(r=>r.kind==="fragment"&&(work==="all"||r.work===work)&&r.blocks.some(b=>b.kind!=="separator"&&(b.text.trim()||b.images.length)));matches=term.trim()?E.search(fragments,term,work,"text"):fragments;$("searchStatus").textContent=matches.length+" fragmentos sin título asignado. No constituyen artículos identificados."}else{matches=E.search(records,term,work,mode);$("searchStatus").textContent=term.trim()?matches.length+" resultados."+(matches.length===0&&mode==="title"?" Prueba buscar en títulos y contenido o fragmentos sin título.":""):"Escribe un término para buscar."}renderSearch()};
- for(const id of ["term","work","mode"])$(id).addEventListener(id==="term"?"input":"change",()=>{matches=[];page=0;$("searchStatus").textContent="";renderSearch()});
+ $("lookup").onsubmit=e=>{e.preventDefault();if(!busy)query()};
+ $("term").addEventListener("input",()=>{if(busy||!records.length)return;if(!$("term").value.trim()&&$("mode").value!=="fragments"){browse();return}indexLetter=null;updateAlphabet();matches=[];page=0;$("searchStatus").textContent="Pulsa Consultar para buscar el término.";renderSearch()});
+ for(const id of ["work","mode"])$(id).addEventListener("change",()=>{if(!busy&&records.length)query()});
  $("prev").onclick=()=>{if(page>0){page--;renderSearch()}};$("next").onclick=()=>{if((page+1)*20<matches.length){page++;renderSearch()}};
 
  function syncPrivate(){
@@ -96,7 +122,7 @@
  }
  async function activate(result){
   if(!result||!V.isUnlocked()||result.mark!==epoch)return;
-  if(result.cached){reset();report=result.cached.report;records=result.cached.records;E.indexTitles(records,result.cached.titles);renderReport();$("download").disabled=false;$("lookup").hidden=!records.length;$("status").textContent="Catálogo local comprobado."}
+  if(result.cached){reset();report=result.cached.report;records=result.cached.records;E.indexTitles(records,result.cached.titles);renderReport();$("download").disabled=false;$("lookup").hidden=!records.length;if(records.length)browse("A");$("status").textContent="Catálogo local comprobado."}
   else{await prepare(result.pack.files);if(result.mark!==epoch||!V.isUnlocked())return}
   stored=true;if(report?.counts.lexham!==60||report?.counts.thematic!==4||report?.counts.error!==0){message("La copia está conservada, pero la preparación requiere revisión.");return}
   selectedFiles=[];$("files").value="";message("");$("sessionIntro").textContent="Diccionario privado disponible.";$("manage").open=false;$("inventoryReview").open=false;$("documentReview").open=false;$("privateManage").open=false;syncPrivate();

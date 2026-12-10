@@ -102,5 +102,19 @@
   }
   return out
  }
- root.SNBDA07Extraction={primary,blockKind,parse,key,summarize,reconcile,catalog,search,diagnose,searchFold,indexTitles};
+
+ const alphabet=[..."ABCDEFGHIJKLMNÑOPQRSTUVWXYZ","#"];
+ function initial(title){
+  const ch=String(title??"").normalize("NFC").match(/[\p{L}\p{N}]/u)?.[0]||"";
+  if(ch.toLocaleUpperCase("es")==="Ñ")return "Ñ";
+  const folded=ch.normalize("NFD").replace(/\p{M}/gu,"").toLocaleUpperCase("es");
+  return /^[A-Z]$/.test(folded)?folded:"#"
+ }
+ function alphabetical(records,work="all"){
+  const groups=new Map(alphabet.map(l=>[l,[]])),collator=new Intl.Collator("es",{sensitivity:"base",numeric:true});
+  for(const r of records)if(r.kind==="article"&&r.title.trim()&&(work==="all"||r.work===work))groups.get(initial(r.title)).push(r);
+  for(const rows of groups.values())rows.sort((a,b)=>collator.compare(a.title,b.title));
+  return groups
+ }
+ root.SNBDA07Extraction={primary,blockKind,parse,key,summarize,reconcile,catalog,search,diagnose,searchFold,indexTitles,alphabet,initial,alphabetical};
 })(typeof window==="undefined"?globalThis:window);

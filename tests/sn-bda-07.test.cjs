@@ -107,3 +107,13 @@ test("SN-BDA-07: interfaz de consulta final conserva fragmentos y plegado técni
  const fs=require("node:fs"),vm=require("node:vm"),app=fs.readFileSync("biblioteca-documental/diccionario/inventario-app.js","utf8"),html=fs.readFileSync("biblioteca-documental/diccionario/index.html","utf8");
  assert.match(html,/<option value="fragments">Fragmentos sin título<\/option>/);assert.match(html,/<details id="inventoryReview">/);assert.match(html,/<details id="documentReview">/);assert.match(html,/catalogo-cache\.js\?v=097/);assert.match(app,/\$\("importSetup"\)\.hidden=stored/);assert.match(app,/r\.kind==="fragment"&&\(work==="all"\|\|r\.work===work\)/);assert.match(app,/E\.search\(fragments,term,work,"text"\)/);assert.match(app,/no se atribuye a un artículo concreto/);assert.doesNotThrow(()=>new vm.Script(app))
 });
+
+test("índice alfabético español conserva homónimos, obras, tildes y Ñ, sin incluir fragmentos",()=>{
+ const r=(title,work="lexham",kind="article")=>({title,work,kind,blocks:[]});
+ const rows=[r("Árbol"),r("Aarón"),r("Vara","thematic"),r("Vara"),r("Ñandú"),r("Nación"),r("1. Ejemplo"),r("«Éxodo»"),r("","lexham","fragment"),r("Aarón","thematic")],before=JSON.stringify(rows),g=E.alphabetical(rows);
+ assert.deepEqual(g.get("A").map(x=>x.title),["Aarón","Aarón","Árbol"]);assert.equal(g.get("V").length,2);assert.equal(g.get("Ñ")[0].title,"Ñandú");assert.equal(g.get("N")[0].title,"Nación");assert.equal(g.get("E")[0].title,"«Éxodo»");assert.equal(g.get("#")[0].title,"1. Ejemplo");assert.equal([...g.values()].flat().length,9);assert.deepEqual(E.alphabetical(rows,"thematic").get("A").map(x=>x.title),["Aarón"]);assert.equal(JSON.stringify(rows),before);
+});
+test("índice disponible desde preparación o caché, reinicia sesión y conserva búsqueda paginada",()=>{
+ const fs=require("node:fs"),vm=require("node:vm"),a=fs.readFileSync("biblioteca-documental/diccionario/inventario-app.js","utf8"),h=fs.readFileSync("biblioteca-documental/diccionario/index.html","utf8");
+ assert.match(h,/id="alphabetIndex"[^>]*hidden/);assert.equal((a.match(/browse\("A"\)/g)||[]).length,2);assert.match(a,/E\.alphabetical\(records,work\)/);assert.match(a,/indexGroups=null;indexWork=null;indexLetter=null/);assert.match(a,/matches\.slice\(page\*20,page\*20\+20\)/);assert.match(h,/catalogo-cache\.js\?v=097/);assert.doesNotThrow(()=>new vm.Script(a));
+});
