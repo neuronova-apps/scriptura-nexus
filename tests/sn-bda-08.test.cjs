@@ -84,3 +84,18 @@ test("SN-BDA-08: capítulo único explícito, no inferido del archivo",()=>{
  const blocks=[heading(0,"LA EPISTOLA GENERAL DE SAN JUDAS",true),heading(1,"CAPITULO UNICO"),block(2,"Comentario sintético.")],rows=M.extract(blocks,"NT","a.html");
  const q=R.reconcile([{file:"a.html",testament:"NT",blocks}],rows,["JUD:1"]);assert.equal(q.recovered[0].chapter,"JUD:1")
 });
+
+test("SN-BDA-08: libro único sin CAPITULO, título y marcas concordantes",()=>{
+ const b=[heading(0,"EL LIBRO DE ABDIAS",true),heading(1,"INTRODUCCION"),block(2,"Introducción sintética"),marked(3,"Comentario sintético",[[ "https://ref.ly/Ob1","1",true],["https://ref.ly/Ob2","2",true],["https://ref.ly/Ob3","3",true]]),heading(4,"LIBRO DE JONAS",true)];
+ const rows=M.extract(b,"AT","a.html"),q=R.reconcile([{file:"a.html",testament:"AT",blocks:b}],rows,["OBA:1"]);assert.equal(q.special.decisions.length,1);assert.equal(rows.find(r=>r.ordinal===3).loc.book,"OBA");assert.equal(rows.find(r=>r.ordinal===2).loc,null);
+ const negative=b.map(x=>({...x}));negative[0]=heading(0,"LIBRO DE JONAS",true);const n=M.extract(negative,"AT","a.html");assert.equal(R.reconcile([{file:"a.html",testament:"AT",blocks:negative}],n,["OBA:1"]).special.decisions.length,0)
+});
+test("SN-BDA-08: epístolas breves sin encabezado capitular",()=>{
+ for(const [name,code,alias] of [["LA SEGUNDA EPISTOLA DE JUAN","2JN","2Jn"],["LA TERCERA EPISTOLA DE JUAN","3JN","3Jn"],["EPISTOLA GENERAL DE JUDAS","JUD","Jud"]]){
+  const b=[heading(0,name,true),marked(1,"Comentario sintético",Array.from({length:4},(_,i)=>["https://ref.ly/"+alias+(i+1),String(i+1),true]))];const r=M.extract(b,"NT","a.html");const q=R.reconcile([{file:"a.html",testament:"NT",blocks:b}],r,[code+":1"]);assert.equal(q.special.decisions[0].chapter,code+":1");assert.equal(r[1].loc.first,"")
+ }
+});
+test("SN-BDA-08: Job 39 con desfase impreso, reserva y enlaces originales",()=>{
+ const b=[heading(0,"EL LIBRO DE JOB",true),heading(1,"CAPITULO 39"),marked(2,"Comentario sintético", [["https://ref.ly/Job38.39","39",true],...Array.from({length:8},(_,i)=>["https://ref.ly/Job39."+(i+1),String(i+4),true])]),heading(3,"CAPITULO 40")];const r=M.extract(b,"AT","a.html"),before=JSON.stringify(r.find(x=>x.ordinal===2).links),q=R.reconcile([{file:"a.html",testament:"AT",blocks:b}],r,["JOB:39"]);assert.equal(q.special.versificationReservations.length,1);assert.equal(r.find(x=>x.ordinal===2).loc.chapter,39);assert.equal(r.find(x=>x.ordinal===2).loc.first,"");assert.equal(JSON.stringify(r.find(x=>x.ordinal===2).links),before);
+ const short=[b[0],b[1],marked(2,"Cita aislada",[["https://ref.ly/Job39.1","4",true]])],n=M.extract(short,"AT","a.html");assert.equal(R.reconcile([{file:"a.html",testament:"AT",blocks:short}],n,["JOB:39"]).special.decisions.length,0)
+});

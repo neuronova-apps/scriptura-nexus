@@ -20,7 +20,7 @@
  function renderRecord(parent,r){
   const box=add(parent,"article","");if(r.loc&&r.reason==="referencia-inicial")add(box,"h3",L.fullLabel({book:r.loc.book,chapter:String(r.loc.chapter),first:r.loc.first,last:r.loc.endChapter===r.loc.chapter?r.loc.last:""})+(r.loc.endChapter!==r.loc.chapter?" – "+r.loc.endChapter+":"+r.loc.last:""));
   if(r.reason==="continuacion-contextual")add(box,"p","Continuación del comentario, sin versículo propio confirmado.");if(["comentario-capitulo","comentario-contextual-capitulo","comentario-por-encabezado"].includes(r.reason))add(box,"p","Comentario del capítulo; no se asigna un rango de versículos al párrafo completo.");
-  const p=add(box,r.reason==="encabezado-confirmado"?"h3":"p",r.text);p.dir="auto";
+  if(r.loc?.book==="JOB"&&r.loc.chapter===39&&r.reason==="comentario-por-encabezado")add(box,"p","Reserva de versificación: la numeración impresa y los enlaces originales difieren. Se confirma el capítulo, no la equivalencia de cada versículo.");const p=add(box,r.reason==="encabezado-confirmado"?"h3":"p",r.text);p.dir="auto";
   if(r.images)add(box,"p","Recurso gráfico original no incorporado.");
   const refs=L.collect({blocks:[r]});if(refs.length){const d=add(box,"details","");add(d,"summary","Referencias bíblicas");for(const x of refs){const p=add(d,"p","");if(x.state==="linked")link(p,x.label,x.href);else p.textContent=x.label+" (sin enlace local confirmado)"}}
  }

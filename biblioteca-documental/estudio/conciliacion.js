@@ -74,7 +74,55 @@
    }
    if(records.some(r=>r.reason==="comentario-por-encabezado"&&locMatches(r.loc,key)))recovered.push({chapter:key,file:info.file,ordinal:info.ordinal,bodyParagraphs:info.bodyParagraphs})
   }
-  return {schema:"SN-BDA-08-CONCILIACION-2",baselineMissing:[...missing],recovered,correctedContext,candidates,profiles:profiles(samples,missing)}
+  const special=resolveSpecial(samples,lookup,pending,recovered);
+  return {schema:"SN-BDA-08-CONCILIACION-3",baselineMissing:[...missing],recovered,correctedContext,candidates,special,profiles:profiles(samples,missing)}
+ }
+ function resolveSpecial(samples,lookup,pending,recovered){
+  const decisions=[],versificationReservations=[],single=new Set(["OBA","2JN","3JN","JUD"]);
+  const remaining=new Set([...pending].filter(k=>!recovered.some(r=>r.chapter===k)));
+  const record=(s,b)=>lookup.get(s.file+"\0"+b.ordinal);
+  const placement=(r,key)=>!r.loc||locMatches(r.loc,key)&&!r.loc.first&&!r.loc.last;
+  function promote(s,b,book,chapter,method,evidence){
+   const key=book+":"+chapter,r=record(s,b);
+   if(!remaining.has(key)||!r||!placement(r,key)||b.center||!norm(b.text)||books.get(book)?.testament!==s.testament)return false;
+   r.loc={book,chapter,endChapter:chapter,first:"",last:""};r.reason="comentario-por-encabezado";
+   decisions.push({chapter:key,file:s.file,ordinal:b.ordinal,method,evidence});recovered.push({chapter:key,file:s.file,ordinal:b.ordinal,bodyParagraphs:1});remaining.delete(key);return true
+  }
+  for(const s of samples){
+   // An explicit book title defines a scope ending at the next book title.
+   // Introductions are left untouched; only a paragraph with multiple own
+   // editorial verse markers is eligible. No filename is a coordinate.
+   let declared=null,titleOrdinal=null;
+   for(const b of s.blocks){
+    if(b.bookBoundary){declared=title(b);titleOrdinal=b.ordinal;continue}
+    if(!single.has(declared)||b.boundary||b.center||!remaining.has(declared+":1"))continue;
+    const marks=b.links.map(M.verseMarker).filter(Boolean);
+    if(marks.some(m=>m.book!==declared||m.chapter!==1||m.endChapter!==1))continue;
+    const own=marks.filter(m=>m.book===declared&&m.chapter===1),unique=[...new Set(own.map(m=>m.first))];
+    if(unique.length<3||!unique.every((x,i)=>i===0||parseInt(x)>parseInt(unique[i-1])))continue;
+    const lead=M.leading(b);if(lead&&(lead.book!==declared||lead.chapter!==1))continue;
+    promote(s,b,declared,1,"titulo-libro-unico-y-marcas", {titleOrdinal,markers:unique.slice(0,30)})
+   }
+   // Job 39 is explicitly titled in the edition. Its printed numeric
+   // markers differ from the linked verse numbers. Confirm a sustained
+   // +3 sequence within the same chapter, not isolated secondary citations.
+   if(!remaining.has("JOB:39")||s.testament!=="AT")continue;
+   for(const g of groups(s.blocks)){
+    if(g.book!=="JOB"||g.chapter!==39||g.kind!=="capitulo-numerado")continue;
+    const body=g.body.filter(p=>!p.center&&norm(p.text));if(body.length!==1)continue;
+    const b=body[0],r=record(s,b),h=record(s,g.header);
+    if(!r||!h||!placement(r,"JOB:39")||!placement(h,"JOB:39"))continue;
+    const matched=b.links.map(l=>{const x=M.coord(l.href),label=norm(l.text);return l.bold&&x?.book==="JOB"&&x.chapter===39&&x.endChapter===39&&!x.last&&/^\d+$/.test(label)&&/^\d+$/.test(x.first)&&Number(label)-Number(x.first)===3?{printed:Number(label),linked:Number(x.first),href:l.href}:null}).filter(Boolean);
+    let run=[],best=[];for(const x of matched){if(!run.length||x.linked===run.at(-1).linked+1)run.push(x);else run=[x];if(run.length>best.length)best=[...run]}
+    if(best.length<6)continue;
+    const exact=b.links.map(M.verseMarker).filter(Boolean);if(exact.some(m=>m.book!=="JOB"||![38,39].includes(m.chapter)))continue;
+    if(promote(s,b,"JOB",39,"encabezado-y-secuencia-editorial-desplazada",{titleOrdinal:g.header.ordinal,offset:3,consecutive:best.length,examples:best.slice(0,12)})){
+     h.loc={book:"JOB",chapter:39,endChapter:39,first:"",last:""};h.reason="encabezado-confirmado";
+     versificationReservations.push({chapter:"JOB:39",file:s.file,ordinal:b.ordinal,printedMinusLinked:3,status:"no-equivalencia-verso-a-verso-confirmada",linksPreserved:true})
+    }
+   }
+  }
+  return {decisions,versificationReservations}
  }
  function profiles(samples,missing){
   // Diagnostic only. Filenames select evidence for review, never coordinates.

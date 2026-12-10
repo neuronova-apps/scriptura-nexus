@@ -1,6 +1,6 @@
 "use strict";
 (function(root){
- const VERSION="106",SCHEMA="SN-BDA-08-CATALOGO-1",LIMIT=128*1024*1024,COMPRESSED=64*1024*1024,enc=new TextEncoder(),dec=new TextDecoder("utf-8",{fatal:true});
+ const VERSION="107",SCHEMA="SN-BDA-08-CATALOGO-1",LIMIT=128*1024*1024,COMPRESSED=64*1024*1024,enc=new TextEncoder(),dec=new TextDecoder("utf-8",{fatal:true});
  function aad(binding){if(!/^[a-f0-9]{64}$/.test(binding))throw Error("Huella de origen inválida.");return enc.encode(SCHEMA+"|"+VERSION+"|"+binding)}
  function validate(p){
   const M=root.SNBDA08,P=root.SNBDA08Private;
