@@ -38,3 +38,36 @@ Reutilizar la sesión privada y bóveda documental existentes si son compatibles
 ## Después de SN-BDA-09
 
 SN-BDA-10 Historia de la fe cristiana; SN-BDA-11 Integración global; SN-BDA-12 Verificación integral y cierre. No iniciar estas tres antes del cierre funcional de Interlineal salvo decisión expresa del propietario.
+
+## SN-BDA-09.1 — avance experimental comprobado (2026-12-09)
+
+Estado: **en curso; perfil estructural inicial AT comprobado; NT y asignación semántica pendientes.** No hay módulo operativo ni despliegue funcional de Interlineal. No iniciar carga de 188 HTML. Base main comprobada: 3e4e06e243b2e2f25f9ef125b2d772c9bb013715. Se revisaron los expedientes permanentes y se recuperaron de archivos del propietario dos HTML originales de la familia Logos, LBLA_vid_89.json, el informe VER-04 y la corroboración VER-05.1. Se trabajó con copias temporales locales, sin publicación de textos ni modificación de originales o bóvedas.
+
+### Evidencia de ejecución
+
+| Muestra | Bytes | Párrafos DOM | Etiqueta candidata | Párrafo lingüístico sin etiqueta candidata | Subíndices | Flechas y puntos |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| La Biblia de las Américas1.html | 3255943 | 629 | 206 | 39 | 4298 | 934 |
+| La Biblia de las Américas4.html | 3256652 | 632 | 204 | 26 | 4354 | 1089 |
+| Total | 6512595 | 1261 | 410 | 65 | 8652 | 2023 |
+
+SHA-256 muestra 1: 209311cc1e71bbeba5b7cc33b6e63e7e766e7f1756c7c7d29b8427fc8bafb18c.
+SHA-256 muestra 4: cca21ee399f75c4be8481c9d9053ec5545c8ead48af90e4f23fad939f58708d3.
+JSON de referencia (7165673 bytes): 19847fdb64e0c2b2b659802e910a6ba3c8b9c017115d2e94ea4369d2b3e2bef6. El inventario ejecutado sobre LBLA versión 89 confirmó 66 libros, 1189 capítulos, 31115 segmentos de tipo verse y 31103 etiquetas únicas chapter.usfm + verse_numbers. No se equiparan 12 segmentos adicionales a 12 versículos faltantes.
+
+Prueba local con Chromium sobre ambas muestras completas mediante el perfil JavaScript y sobre el JSON de referencia; Node 22: 10/10 pruebas sintéticas aprobadas. Los 410 candidatos NO son cobertura de versículos y todos los registros mantienen coordinate=null. No se afirma prueba real griega, aramea ni concordancia verso por verso. Se preservan únicamente código, pruebas sintéticas, cifras y huellas en GitHub público.
+
+### Perfil estructural implementado
+
+- biblioteca-documental/interlineal/perfil.js: captura de párrafos y nodos en template DOM separado, sin insertar el original en página activa. Conserva ordinal, texto DOM, idioma, estilo, dirección, sub/sup, hijos y enlaces; no es un archivo original reconstruible byte a byte. La custodia de bytes íntegros corresponde a 09.2.
+- La familia AT tiene párrafos con margen izquierdo 45pt o 54pt, etiquetas de tamaño 10pt y marcadores sub numéricos; existen encabezados, notas y continuaciones. Hay archivos que empiezan con capítulo y versículo sin indicar libro. No atribuir por nombre de archivo. Identidad y coordenadas solo después de contraste documentado con la referencia. 
+- Se comprobó uso de lang he y en-US, y x-tl en una muestra. Conservar secuencias de diacríticos, superíndices de transliteración, numerales homógrafos, varios subíndices contiguos, formas originales y estilos incluso de bajo contraste. Un campo en-US puede ser transliteración, índice léxico, morfología, Strong u otro. No clasificar por expresión numérica aislada. No identificar arameo solo por escritura hebrea.
+- Flechas, puntos y subíndices se preservan como evidencia, no como alineaciones demostradas. El contrato definitivo deberá representar múltiples miembros, cardinalidad, ordinal fuente, localizador, estado y causa de nulidad. No generar lema, morfología, Louw-Nida o transliteración ausentes. No unir fuentes por Strong. Las etiquetas sin coordenada y solapamientos se conciliarán sin descartar diferencias.
+- tests/sn-bda-09-profile.test.cjs: 10 pruebas sintéticas. La prueba griega sintética no es evidencia de formato real.
+- Se mantienen las excepciones de VER-04/05.1: Cantares 3:1 y 4:1 sin etiqueta impresa, 15 versículos críticos NT sin Louw-Nida, partículas AT sin Strong por diseño, 3184 solapamientos de etiqueta históricos. No buscar 149. No alterar estadísticas previas.
+
+### Bloqueo de salida y acción inmediata
+
+No se recuperó un HTML NT original en búsquedas de biblioteca (incluidos números 150, 151, 160, 176 y 186). Solicitar **un único HTML original LBLA interlineal del NT**, preferentemente con texto griego, transliteración, morfología, Strong y Louw-Nida (Juan o Mateo; cualquier archivo representativo sirve). Si contiene un versículo crítico, mejor, pero no es requisito de la primera muestra. No solicitar nuevamente muestras 1/4, JSON o informes VER. El arameo y las excepciones no presentes se validarán con muestras reales pertinentes cuando estén disponibles, sin bloquear el desarrollo estructural innecesariamente ni declarar conformidad anticipada. No exigir todos los archivos para el diagnóstico.
+
+El perfil semántico final de 09.1 deberá cotejar las capas, secuencia, coordenadas y asociaciones con muestras originales AT/NT. Después implementar persistencia cifrada de originales, catálogo y UI de 09.2 antes de importar la colección completa. No se ha verificado rendimiento de 188 archivos ni licencias externas. No se han modificado otras etapas, originales, repositorio privado o interfaz.

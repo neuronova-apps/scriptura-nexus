@@ -1,0 +1,15 @@
+const test=require("node:test"),assert=require("node:assert/strict");
+const P=require("../biblioteca-documental/interlineal/perfil.js");
+const n=(text,lang=null,style="font-size:10pt;",sub=[],sup=[])=>({tag:"span",text,lang,style,sub,sup,children:[]});
+const mark=(x="1")=>n(x,"en-US","font-size:10pt;",[x]);
+const row=(nodes,style="margin-left:45pt;")=>P.classify({ordinal:0,lang:"es",style,nodes});
+test("etiqueta explícita y contexto no inventado",()=>{const r=row([n("Gn 1:1 "),mark()]);assert.deepEqual(r.label,{raw:"Gn 1:1 ",bookRaw:"Gn",chapterRaw:"1",verseRaw:"1"});assert.equal(r.coordinate,null)});
+test("inicio sin libro y número aislado conservados",()=>{assert.equal(row([n("24:1"),mark()]).label.bookRaw,null);assert.equal(row([n("2"),mark()]).label.chapterRaw,null)});
+test("continuación sin etiqueta no se asigna",()=>{const r=row([n("→","en-US"),mark()],"margin-left:54pt;");assert.equal(r.kind,"unresolved-linguistic-paragraph");assert.equal(r.coordinate,null)});
+test("numeración de nota no equivale a etiqueta",()=>{assert.equal(row([n("2",null,"font-size:10pt;",[],["2"]),mark()]).label,null);assert.equal(row([n("2"),mark()],"margin-left:18pt;").label,null)});
+test("Unicode, orden, subíndices contiguos y estilo se conservan",()=>{const src=[mark("5"),n(" בּ","he"),mark("6"),n(" ַ","he")];const r=row(src);assert.deepEqual(r.nodes.map(x=>x.text),src.map(x=>x.text));assert.deepEqual(r.markers.map(x=>x.text),["5","6"]);assert.equal(r.nodes[3].lang,"he")});
+test("flechas y puntos son evidencia, no alineaciones inventadas",()=>{const r=row([n("→","en-US"),n("←","en-US"),n("•","en-US"),mark()]);assert.equal(r.markers.length,4);assert.equal(r.coordinate,null)});
+test("números lingüísticos ambiguos no son automáticamente Strong",()=>{assert.equal(P.role(n("1","en-US")),"linguistic-field-unresolved");assert.equal(P.role(n("7225","en-US")),"linguistic-field-unresolved");assert.equal(P.role(n("33.69","en-US")),"linguistic-field-unresolved")});
+test("texto español candidato y notas separados",()=>{assert.equal(P.role(n("ejemplo",null,"font-size:12pt;")),"spanish-candidate");assert.equal(P.role(n("a",null,"font-size:12pt;",[],["a"])),"note-marker")});
+test("griego sintético no acredita formato NT",()=>{assert.equal(P.role(n("λόγος","el")),"original-script-candidate");assert.equal(P.role(n("λόγος","desconocido")),"unclassified")});
+test("referencia LBLA conserva duplicados y rangos",()=>{const j={version_id:89,local_abbreviation:"LBLA",books:[{chapters:[{usfm:"GEN.1",items:[{type:"verse",verse_numbers:[1,2]},{type:"verse",verse_numbers:[2]},{type:"heading1",verse_numbers:[]}]}]}]};assert.deepEqual(P.referenceInventory(j),{books:1,chapters:1,segments:2,uniqueCoordinates:2});assert.throws(()=>P.referenceInventory({...j,version_id:88}))});
