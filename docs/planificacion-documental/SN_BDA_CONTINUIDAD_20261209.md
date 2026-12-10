@@ -158,3 +158,5 @@ Custodia real SN-BDA-09.2 conforme (188 originales; 508816232 bytes; 30199349 ci
 SN-BDA-09.3: catálogo real 09.2-index-1, 30.065/31.103 coordenadas, 66 libros, 1.189 capítulos, 1.038 pendientes; conciliación contextual acotada 09.3-index-2 implementada, resultados y despliegue pendientes. Actualizar desde originales guardados en consulta.html?v=0932. No repetir importación; ver expediente SN_BDA_09_INTERLINEAL_CONTINUIDAD.md.
 
 SN-BDA-09.3 index-2 real: 30.939/31.103, 164 pendientes, 3.154 solapamientos; segunda conciliación residual 09.3-index-3 en consulta-0933.html, reutiliza índice anterior y originales. Pruebas/despliegue y resultado real pendientes; semántica aún abierta. Véase expediente interlineal.
+
+SN-BDA-09.3 index-3 aceptado con reservas: 31.005/31.103 (99,68 %), 98 pendientes, 244 bloques no asignados. SN-BDA-09.4 abierta: consulta-0941.html, modelo de campos candidatos y auditoría lingüística integral local, sin reimportación; pruebas/despliegue y verificación real pendientes. Véase expediente interlineal.
