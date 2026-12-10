@@ -8,7 +8,7 @@
  const status=s=>$("status").textContent=s;
  function add(p,t,s){const e=document.createElement(t);e.textContent=s;p.append(e);return e}
  function guard(mark){if(mark!==epoch||!V.isUnlocked())throw Error("Sesión cerrada.")}
- function sync(){const on=V.isUnlocked();$("access").hidden=on;$("portable").hidden=!on;$("lock").hidden=!on;$("content").hidden=!on||!ref||!opened;$("lookup").hidden=!report;for(const e of document.querySelectorAll("button,input,select"))e.disabled=busy;$("report").disabled=busy||!report;$("lingAudit").disabled=busy||!report||!dictionary;$("lingReport").disabled=busy||!lingProof;$("build").disabled=busy||!opened||!ref;$("portableSave").disabled=busy||!report||!lingProof;$("portableRecover").disabled=busy||!on;$("portableReport").disabled=busy||!portableProof}
+ function sync(){const on=V.isUnlocked();$("access").hidden=on;$("portable").hidden=!on;$("lock").hidden=!on;$("content").hidden=!on||!ref||!opened;$("lookup").hidden=!report;for(const e of document.querySelectorAll("button,input,select"))e.disabled=busy;$("report").disabled=busy||!report;$("lingAudit").disabled=busy||!report||!dictionary;$("lingReport").disabled=busy||!lingProof;$("build").disabled=busy||!opened||!ref;$("portableSave").disabled=busy||!report||!lingProof;$("portableRecover").disabled=busy||!on;$("portableReport").disabled=busy||!portableProof;syncVerseNavigation()}
  function locked(){epoch++;V.lock();B.lock();blob=opened=ref=binding=report=null;portableProof=null;restoredCross=null;dictionary=null;lingProof=null;prior=null;rows=[];$("portableToken").value="";$("portableStatus").textContent="";byCoord.clear();$("lingSummary").textContent="";$("dictionaryStatus").textContent="";$("reserves").textContent="";$("result").replaceChildren();$("strongNotice").hidden=true;$("coverage").textContent="";$("pass").value=$("otherPass").value="";status("Biblioteca bloqueada.");sync()}
  async function op(fn){if(busy)return;busy=true;sync();const mark=epoch;try{await fn(mark)}catch(e){if(mark===epoch){status("No completado: "+e.message);if($("portable").open)$("portableStatus").textContent=e.message}}finally{busy=false;$("portableToken").value="";$("pass").value=$("otherPass").value="";sync()}}
  async function loadReference(mark,pass=""){
@@ -20,9 +20,25 @@
  function opts(id,vals){const s=$(id);s.replaceChildren();for(const [v,l] of vals){const o=add(s,"option",l);o.value=v}}
  function chapters(){const b=$("book").value;opts("chapter",[...ref.chapters].filter(x=>x.startsWith(b+".")).map(x=>[x,x.split(".")[1]]));verses()}
  function verses(){const c=$("chapter").value;opts("verse",[...ref.coords].filter(x=>x.startsWith(c+".")).map(x=>[x,x.split(".")[2]]));$("result").replaceChildren();reader()}
- function reader(){const c=$("verse").value;$("reader").href=U.readerHref(c);$("strongContext").href=U.strongHref(c);$("strongNotice").hidden=!!dictionary}
+ function reader(){const c=$("verse").value;$("reader").href=U.readerHref(c);$("strongContext").href=U.strongHref(c);$("strongNotice").hidden=!!dictionary;syncVerseNavigation()}
  function rememberPassage(){const h=U.hash($("verse").value);if(h&&location.hash!==h)history.replaceState(null,"",location.pathname+location.search+h);reader()}
- function selectPassage(){const target=U.coordinate(new URLSearchParams(location.hash.slice(1)).get("pasaje"));if(!target||!ref.coords.has(target.id))return false;$("book").value=target.book;chapters();$("chapter").value=target.book+"."+target.chapter;verses();$("verse").value=target.id;reader();return true}
+ function adjacentVerse(coords,current,delta){
+  if(!coords||![-1,1].includes(delta))return null;
+  const ordered=[...coords],i=ordered.indexOf(current);
+  return i<0?null:ordered[i+delta]||null
+ }
+ function syncVerseNavigation(){
+  const c=$("verse").value,ready=V.isUnlocked()&&!busy&&!!report&&!!ref;
+  $("previousVerse").disabled=!ready||!adjacentVerse(ref?.coords,c,-1);
+  $("nextVerse").disabled=!ready||!adjacentVerse(ref?.coords,c,1)
+ }
+ function selectPassage(id=new URLSearchParams(location.hash.slice(1)).get("pasaje")){const target=U.coordinate(id);if(!target||!ref?.coords.has(target.id))return false;$("book").value=target.book;chapters();$("chapter").value=target.book+"."+target.chapter;verses();$("verse").value=target.id;reader();return true}
+ async function stepVerse(delta){
+  if(busy||!report||!V.isUnlocked())return;
+  const target=adjacentVerse(ref?.coords,$("verse").value,delta);
+  if(!target)return;
+  await op(async mark=>{guard(mark);if(selectPassage(target))await showPassage(mark)})
+ }
  async function openRequested(mark){if(selectPassage())await showPassage(mark)}
  function validate(a){if(!Array.isArray(a)||a.length>150000)throw Error("Índice no válido.");for(const r of a)if(!Number.isSafeInteger(r.file)||r.file<0||r.file>=188||!Number.isSafeInteger(r.start)||!Number.isSafeInteger(r.end)||r.start<0||r.end<r.start||r.end>100000||!Number.isSafeInteger(r.groups)||r.groups<1||!Array.isArray(r.coords)||r.coords.some(c=>!ref.coords.has(c))||!["no-label-or-short","unknown-book-label","ambiguous","no-exact-match","normalized-text-and-label","context-label-text","boundary-label-text"].includes(r.state)||!!r.coords.length!==["normalized-text-and-label","context-label-text","boundary-label-text"].includes(r.state)||["context-label-text","boundary-label-text"].includes(r.state)&&(r.coords.length!==1||!r.evidence||!ref.coords.has(r.evidence.left)||!ref.coords.has(r.evidence.right)||!Number.isFinite(r.evidence.similarity)||r.evidence.similarity<(r.state==="boundary-label-text"?0.90:0.78)||r.evidence.similarity>1))throw Error("Registro de índice inválido.");return a}
  function activate(a){lingProof=null;rows=validate(a);report=M.audit(rows,ref,188);if(report.version!==EXPECTED||!Array.isArray(report.contextual)||!Array.isArray(report.unresolved)||!Array.isArray(report.boundary)){report=null;throw Error("Informe incompatible con la versión activa.");}byCoord.clear();for(const r of rows)for(const c of r.coords){const l=byCoord.get(c)||[];l.push(r);byCoord.set(c,l)}$("reserves").textContent=report.missing.join(" · ");const n=report.counts;$("coverage").textContent=n.covered.toLocaleString("es-PE")+" de 31.103 coordenadas reconocidas por texto, etiqueta y, cuando corresponde, contexto acotado · "+n.missing.toLocaleString("es-PE")+" pendientes · "+n.overlaps.toLocaleString("es-PE")+" con varias apariciones. No es una validación semántica.";opts("book",ref.books.map(x=>[x.code,x.name]));chapters();$("manage").open=false;sync()}
@@ -50,6 +66,7 @@
   }
   guard(mark);status(found.length+" aparición(es) · consulta local · campos candidatos.")
  }
+ $("previousVerse").onclick=()=>stepVerse(-1);$("nextVerse").onclick=()=>stepVerse(1);
  $("lookup").onsubmit=e=>{e.preventDefault();op(showPassage)};
  window.addEventListener("hashchange",()=>{if(!busy&&V.isUnlocked()&&report)op(openRequested)});
  $("report").onclick=()=>{if(!report||report.version!==EXPECTED||!V.isUnlocked())return;const u=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download="SN_BDA_09_3_catalogo_09.3-index-3.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};

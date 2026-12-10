@@ -105,3 +105,21 @@ test("navegador nuevo remite a recuperación central sin crear una clave indepen
 test("referencia española próxima no incorpora notas ni inventa equivalencias para partículas",()=>{const row={nodes:[{text:"texto inicial"},{role:"ordinal-marker",text:"1"},{lang:"he",text:"אב"},{role:"note-marker",text:"b",sup:["b"]},{text:" "},{role:"ordinal-marker",text:"2"},{lang:"he",text:"את"},{text:" otro"},{role:"ordinal-marker",text:"3"},{lang:"he",text:"אב"}]},groups=[{marker:1,sourceOrdinals:[1,2]},{marker:5,sourceOrdinals:[5,6]},{marker:8,sourceOrdinals:[8,9]}],r=UI.nearby(row,groups,n=>n.lang?"":n.text);assert.equal(r[0].display,"texto inicial");assert.equal(r[0].shared,true);assert.equal(r[1].text,"");assert.equal(r[1].display,"");assert.equal(r[2].display,"otro");assert.ok(!JSON.stringify(r).includes('"text":"b"'))});
 
 test("Strong ofrece recuperación visible cuando falta su colección sin crear otra ni perder el pasaje",()=>{const p="biblioteca-documental/strong/",h=fs.readFileSync(p+"index.html","utf8"),a=fs.readFileSync(p+"es-app.js","utf8");assert.match(h,/id="esRecoveryShortcut"[^>]*hidden/);assert.match(h,/id="esOpenRecovery"/);assert.match(a,/\$\("esRecoveryShortcut"\)\.hidden=!u\|\|!!pack/);assert.match(a,/\$\("esOpenRecovery"\)\.onclick=/);assert.match(a,/\$\("esToken"\)\.focus/);assert.match(a,/present\(p\);if\(\$\("esTerm"\)\.value\.trim\(\)\)lookup\(\);else followLink\(\)/);assert.doesNotThrow(()=>new vm.Script(a))});
+
+test("navegación adyacente respeta orden LBLA, límites y reservas sin saltarlas",()=>{
+ const a=fs.readFileSync("biblioteca-documental/interlineal/consulta-app-0943.js","utf8"),src=a.slice(a.indexOf(" function adjacentVerse("),a.indexOf(" function syncVerseNavigation(")),adj=vm.runInNewContext(src+"\nadjacentVerse");
+ const coords=new Set(["GEN.1.1","GEN.1.2","GEN.1.3","GEN.1.31","GEN.2.1","GEN.50.26","EXO.1.1","REV.22.21"]);
+ assert.equal(adj(coords,"GEN.1.2",-1),"GEN.1.1");assert.equal(adj(coords,"GEN.1.2",1),"GEN.1.3");assert.equal(adj(coords,"GEN.1.31",1),"GEN.2.1");assert.equal(adj(coords,"GEN.2.1",-1),"GEN.1.31");assert.equal(adj(coords,"GEN.50.26",1),"EXO.1.1");assert.equal(adj(coords,"EXO.1.1",-1),"GEN.50.26");assert.equal(adj(coords,"GEN.1.1",-1),null);assert.equal(adj(coords,"REV.22.21",1),null);assert.equal(adj(coords,"GEN.9.99",1),null);assert.equal(adj(coords,"GEN.1.1",2),null)
+});
+test("dos controles actualizan selectores y consultan pasaje con el flujo existente",async()=>{
+ const p="biblioteca-documental/interlineal/",a=fs.readFileSync(p+"consulta-app-0943.js","utf8"),h=fs.readFileSync(p+"consulta-0943.html","utf8");
+ const src=a.slice(a.indexOf(" function adjacentVerse("),a.indexOf(" async function openRequested("));
+ const el={book:{value:"GEN"},chapter:{value:"GEN.1"},verse:{value:"GEN.1.31"},previousVerse:{},nextVerse:{}},ref={coords:new Set(["GEN.1.31","GEN.2.1","GEN.2.2"])},calls=[];
+ const ctx={ref,busy:false,report:{},V:{isUnlocked:()=>true},U:UI,$:id=>el[id],chapters:()=>{},verses:()=>{},reader:()=>{},guard:()=>{},op:async fn=>fn(0),showPassage:async()=>calls.push(el.verse.value)};
+ const api=vm.runInNewContext(src+"\n({stepVerse,syncVerseNavigation})",ctx);
+ api.syncVerseNavigation();assert.equal(el.previousVerse.disabled,true);assert.equal(el.nextVerse.disabled,false);
+ await api.stepVerse(1);assert.equal(el.chapter.value,"GEN.2");assert.equal(el.verse.value,"GEN.2.1");assert.deepEqual(calls,["GEN.2.1"]);
+ await api.stepVerse(-1);assert.equal(el.verse.value,"GEN.1.31");await api.stepVerse(-1);assert.deepEqual(calls,["GEN.2.1","GEN.1.31"]);
+ ctx.busy=true;api.syncVerseNavigation();assert.equal(el.previousVerse.disabled,true);assert.equal(el.nextVerse.disabled,true);await api.stepVerse(1);assert.equal(calls.length,2);
+ assert.match(h,/id="previousVerse" type="button" disabled/);assert.match(h,/id="nextVerse" type="button" disabled/);assert.match(a,/stepVerse\(-1\)/);assert.match(a,/stepVerse\(1\)/);assert.doesNotThrow(()=>new vm.Script(a));
+});
