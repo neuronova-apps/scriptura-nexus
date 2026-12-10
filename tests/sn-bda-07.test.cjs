@@ -87,7 +87,7 @@ test("SN-BDA-07: navegación recíproca entre módulos sin invalidar catálogo 0
  for(const [path,href] of [["index.html","diccionario/"],["libros/index.html","../diccionario/"],["strong/index.html","../diccionario/"]]){
   const nav=read(path).match(/<nav class="module-nav"[^>]*>[\s\S]*?<\/nav>/)?.[0];assert.ok(nav);assert.ok(nav.includes('<a href="'+href+'">Diccionario bíblico</a>'))
  }
- const html=read("diccionario/index.html");assert.match(html,/<a href="\.\/" aria-current="page">Diccionario bíblico<\/a>/);assert.ok(html.includes('<a href="../#comparar">Comparador</a>'));assert.ok(html.includes('<a href="../libros/#contexto">Contexto bíblico</a>'));assert.ok(html.includes('<a href="../strong/">Strong</a>'));assert.ok(html.includes('<a href="../dispositivos/central/">Acceso privado</a>'));assert.match(html,/catalogo-cache\.js\?v=097/)
+ const html=read("diccionario/index.html");assert.match(html,/<a href="\.\/" aria-current="page">Diccionario bíblico<\/a>/);assert.ok(html.includes('<a href="../libros/">Documentos bíblicos</a>'));assert.ok(html.includes('<a href="../interlineal/consulta-0943.html?v=8">Interlineal LBLA</a>'));const nav=html.match(/<nav class="module-nav"[^>]*>[\s\S]*?<\/nav>/)[0];assert.doesNotMatch(nav,/#comparar|#contexto|#personajes|#cronologia/);assert.ok(html.includes('<a href="../strong/">Strong</a>'));assert.ok(html.includes('<a href="../dispositivos/central/">Acceso privado</a>'));assert.match(html,/catalogo-cache\.js\?v=097/)
 });
 
 require("../biblioteca-documental/diccionario/verificacion.js");const Q=globalThis.SNBDA07Verify;

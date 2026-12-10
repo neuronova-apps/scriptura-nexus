@@ -4,6 +4,9 @@ on:
     paths:
       - 'biblioteca-documental/**'
       - 'tests/sn-bda-01.test.cjs'
+      - 'tests/sn-bda-07.test.cjs'
+      - 'tests/sn-ui-navigation.test.cjs'
+      - 'tests/sn-ui-browser.cjs'
       - 'tests/sn-bda-browser.cjs'
       - '.github/workflows/sn-bda-01.yml'
   workflow_dispatch:
@@ -15,10 +18,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/sn-bda-01.test.cjs
+      - run: node --test tests/sn-bda-01.test.cjs tests/sn-bda-07.test.cjs tests/sn-ui-navigation.test.cjs
       - run: npm install --no-save --package-lock=false playwright@1.51.1
       - name: Run browser smoke test with installed Chrome
         run: |
           export SN_CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
           test -n "$SN_CHROME"
           node tests/sn-bda-browser.cjs
+          node tests/sn-ui-browser.cjs
