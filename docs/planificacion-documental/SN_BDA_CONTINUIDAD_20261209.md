@@ -160,3 +160,5 @@ SN-BDA-09.3: catálogo real 09.2-index-1, 30.065/31.103 coordenadas, 66 libros, 
 SN-BDA-09.3 index-2 real: 30.939/31.103, 164 pendientes, 3.154 solapamientos; segunda conciliación residual 09.3-index-3 en consulta-0933.html, reutiliza índice anterior y originales. Pruebas/despliegue y resultado real pendientes; semántica aún abierta. Véase expediente interlineal.
 
 SN-BDA-09.3 index-3 aceptado con reservas: 31.005/31.103 (99,68 %), 98 pendientes, 244 bloques no asignados. SN-BDA-09.4 abierta: consulta-0941.html, modelo de campos candidatos y auditoría lingüística integral local, sin reimportación; pruebas/despliegue y verificación real pendientes. Véase expediente interlineal.
+
+SN-BDA-09.4 informe 09.4-ling-1: 677840 grupos, 2094 patrones, 365082 completos candidatos, 190140 parciales, 122618 sin asignación; sin validación semántica. Cotejo 09.4-cotejo-1 implementado en interlineal/consulta-0942.html, utiliza Strong privado y conserva originales; pruebas/despliegue y resultado real pendientes. Véase expediente interlineal.
