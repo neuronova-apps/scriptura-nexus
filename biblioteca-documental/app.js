@@ -15,9 +15,9 @@ async function load(code){if(loaded?.code===code)return loaded;const row=rows.fi
 function resetClosure(){closureReport=null;$("closureOutput").replaceChildren();$("downloadClosure").hidden=true;for(const id of ["acceptReader","acceptPersistence","acceptOffline"])$(id).checked=false}
 function clearOutput(){stepReport=null;$("stepDownload").hidden=true;$("stepCoordinateOutput").replaceChildren();$("stepAuditOutput").replaceChildren();$("stepCoordinatePanel").open=false;$("output").replaceChildren();$("auditOutput").replaceChildren();resetClosure()}
 function occurrences(v){const b=v.data.index.books[$("book").value];const pp=b.chapter_lookup[$("chapter").value]||[];options($("occ"),[["","Todas"],...pp.map((_,i)=>[String(i+1),"Aparición "+(i+1)])]);}
-function updateLinks(){const book=$("book").value,chapter=$("chapter").value,first=$("first").value.trim(),last=$("last").value.trim(),edition=$("edition").value;
- const ref="libro="+encodeURIComponent(book)+"&capitulo="+encodeURIComponent(chapter)+"&inicio="+encodeURIComponent(first)+"&fin="+encodeURIComponent(last)+"&edicion="+encodeURIComponent(edition)+"&aparicion="+encodeURIComponent($("occ").value);
- $("contextLink").href="libros/#contexto&"+ref;$("peopleLink").href="libros/#personajes&"+ref;$("historyLink").href="libros/#cronologia&"+ref;const il=$("interlinearLink");if(il){const c=SNBDA09View.coordinate(book+"."+chapter+"."+(first||"1"));il.href="interlineal/consulta-0943.html?v=8"+(c?SNBDA09View.hash(c.id):"");il.textContent=first&&c?"Interlineal del versículo inicial":"Consultar interlineal LBLA";}const q=encodeURIComponent($("term").value.trim());$("searchDocs").href="libros/#buscar="+q;$("searchPeople").href="libros/#personajes&buscar="+q;
+function updateLinks(){const book=$("book").value,chapter=$("chapter").value,first=$("first").value.trim();
+ const il=$("interlinearLink");if(il){const c=SNBDA09View.coordinate(book+"."+chapter+"."+(first||"1"));il.href="interlineal/consulta-0943.html?v=8"+(c?SNBDA09View.hash(c.id):"");}
+ const q=encodeURIComponent($("term").value.trim());$("searchDocs").href="libros/#buscar="+q;$("searchPeople").href="libros/#personajes&buscar="+q;
 }
 function chapters(v,preferred){const b=v.data.index.books[$("book").value];options($("chapter"),Object.keys(b.chapter_lookup).map(c=>[c,c]),preferred);occurrences(v)}
 async function selectEdition(){const v=await load($("edition").value);options($("book"),Object.keys(v.data.index.books).map(c=>[c,title(c)]),$("book").value||"GEN");chapters(v,$("chapter").value);return v}
