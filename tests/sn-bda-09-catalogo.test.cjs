@@ -14,10 +14,12 @@ function contextFixture(){
  const ref={texts:new Map(),byCoordinate:new Map()};
  keys.forEach((key,i)=>{ref.texts.set(key,[{book:"GEN",chapter:"GEN.1",labels:[String(i+1)]}]);ref.byCoordinate.set("GEN.1."+(i+1),[{key,labels:[String(i+1)]}])});
  const blocks=keys.map((key,i)=>({text:key,label:{verseRaw:String(i+1)}}));
- blocks[1].text=M.norm("Texto sintético central muy largo");
+ blocks[1].text=M.norm("Texto sintético central bastante extensa");
  const rows=blocks.map((b,i)=>({file:0,start:i,end:i,groups:1,...M.match(b,ref)}));return {ref,blocks,rows};
 }
 test("conciliación acotada entre dos anclas exactas con similitud y etiqueta",()=>{const {ref,blocks,rows}=contextFixture();assert.equal(rows[1].state,"no-exact-match");M.reconcile(blocks,rows,ref);assert.equal(rows[1].state,"context-label-text");assert.deepEqual(rows[1].coords,["GEN.1.2"]);assert.equal(rows[1].evidence.left,"GEN.1.1");assert.ok(rows[1].evidence.similarity>=.78)});
 test("no atribuir por secuencia sola, etiqueta contradictoria o ancla ausente",()=>{for(const change of [x=>x.blocks[1].text="otro texto incompatible",x=>x.blocks[1].label.verseRaw="8",x=>x.rows[2].coords=[],x=>x.blocks[1].label.bookRaw="Mt"]){const x=contextFixture();change(x);M.reconcile(x.blocks,x.rows,x.ref);assert.equal(x.rows[1].coords.length,0)}});
 test("no cruzar capítulos ni usar coincidencia contextual como ancla",()=>{for(const change of [x=>x.rows[2].coords=["GEN.2.3"],x=>x.rows[0].state="context-label-text"]){const x=contextFixture();change(x);M.reconcile(x.blocks,x.rows,x.ref);assert.equal(x.rows[1].coords.length,0)}});
 test("reporte conserva evidencia contextual y localizadores sin texto",()=>{const {ref,blocks,rows}=contextFixture();ref.coords=new Set(["GEN.1.1","GEN.1.2","GEN.1.3"]);M.reconcile(blocks,rows,ref);const a=M.audit(rows,ref,1);assert.equal(a.contextual.length,1);assert.equal(a.unresolved.length,0);assert.equal(a.counts.covered,3);assert.ok(!JSON.stringify(a).includes("sintético"))});
+
+test("variante inferior al umbral permanece pendiente aun con anclas exactas",()=>{const {ref,blocks,rows}=contextFixture();blocks[1].text=M.norm("Texto sintético central muy largo");const key=ref.byCoordinate.get("GEN.1.2")[0].key;assert.ok(M.similarity(M.norm(blocks[1].text),key)<.78);M.reconcile(blocks,rows,ref);assert.equal(rows[1].state,"no-exact-match");assert.deepEqual(rows[1].coords,[])});
