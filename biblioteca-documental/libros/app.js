@@ -25,7 +25,33 @@ function renderCatalog(){
  for(const b of list.querySelectorAll("button"))b.disabled=busy||!u||b.dataset.available!=="yes";
 }
 async function access(mode){let m;if(S)m=await S.start(vault,"documentos-locales-v1",$("docPass").value,$("docsOtherPass").value,$("docsRemember").checked,mode);else await vault.unlock($("docPass").value,mode);$("docPass").value=$("docsOtherPass").value="";$("docsSessionStatus").textContent=sessionMessage(m);if(m&&m.mode!=="manual")S.watch(()=>{vault.lock();location.reload()});await opened()}
-async function opened(){configured=true;await refresh();const hash=location.hash.slice(1),q=new URLSearchParams(hash.replace(/^(?:personajes|cronologia|contexto)&?/,"")),record=M.cat.records.find(r=>r.readerCode===q.get("libro"));if(hash.startsWith("contexto")){contextMode=true;historyMode=false;personMode=false;if(record&&stored.has(record.identity))$("contextBook").value=record.identity;$("contextBible").href=bibleLink(record);$("contextQuery").value=q.get("buscar")||"";sync();if(record||q.get("buscar"))await searchContext();else if(!stored.size)text("contextStatus","Recupera tu biblioteca privada para consultar el contexto.")}else if(hash.startsWith("cronologia")){contextMode=false;historyMode=true;personMode=false;contextMode=false;if(!stored.size)text("historyStatus","Recupera los documentos privados para consultar cronología y lugares.");if(record&&stored.has(record.identity))$("historyBook").value=record.identity;$("historyBible").href=bibleLink(record);$("historyQuery").value=q.get("buscar")||"";sync();if(record||q.get("buscar"))await searchHistory()}else if(hash.startsWith("personajes")){historyMode=false;personMode=true;if(record&&stored.has(record.identity))$("personBook").value=record.identity;$("personBible").href=bibleLink(record);$("personQuery").value=q.get("buscar")||"";sync();if(record||q.get("buscar"))await searchPeople()}else if(record&&stored.has(record.identity)){await openDoc(record.identity)}else if(q.get("buscar")){$("docGlobalQuery").value=q.get("buscar");await searchDocs()}status(stored.size?"Biblioteca de documentos desbloqueada":"Biblioteca vacía. Pulsa Recuperar biblioteca privada.");}
+function requestedBook(records,code){return typeof code==="string"&&code.trim()?records.find(r=>r.kind==="book"&&r.readerCode===code)||null:null}
+function selectMode(mode){personMode=mode==="personajes";historyMode=mode==="cronologia";contextMode=mode==="contexto";current=null}
+function resetTopic(prefix){
+ $(""+prefix+"Book").value="";$(""+prefix+"Type").value="all";$(""+prefix+"Query").value="";$(""+prefix+"Bible").href="../";
+ $(""+prefix+"Results").replaceChildren();if(prefix==="person")$("personCards").replaceChildren();
+ text(prefix+"Status",stored.size?"Selecciona un libro o consulta todos los documentos.":"Recupera los documentos privados para realizar la consulta.");
+}
+function showCatalog(){if(busy)return;selectMode("");history.replaceState(null,"",location.pathname+location.search);$("docGroup").value="";$("docFilter").value="";$("docAvailable").value="all";renderCatalog();sync();$("docCatalogSection").scrollIntoView({block:"start"})}
+function enterTopic(mode,prefix){if(busy)return;selectMode(mode);resetTopic(prefix);history.replaceState(null,"",location.pathname+location.search+"#"+mode);sync();$(mode).scrollIntoView({block:"start"})}
+async function opened(){
+ configured=true;selectMode("");await refresh();
+ const hash=location.hash.slice(1),q=new URLSearchParams(hash.replace(/^(?:personajes|cronologia|contexto)&?/,"")),code=q.get("libro"),record=requestedBook(M.cat.records,code),available=record&&stored.has(record.identity);
+ let mode="",prefix="",search=null;
+ if(hash.startsWith("contexto")){mode="contexto";prefix="context";search=searchContext}
+ else if(hash.startsWith("cronologia")){mode="cronologia";prefix="history";search=searchHistory}
+ else if(hash.startsWith("personajes")){mode="personajes";prefix="person";search=searchPeople}
+ if(mode){
+  selectMode(mode);resetTopic(prefix);
+  if(available){$(prefix+"Book").value=record.identity;$(prefix+"Bible").href=bibleLink(record)}
+  $(prefix+"Query").value=q.get("buscar")||"";sync();
+  if(code&&!available){text(prefix+"Status","El libro solicitado no está disponible en este navegador. Selecciona otro libro o consulta todos los documentos.")}
+  else if(available||q.get("buscar"))await search();
+ }else if(available)await openDoc(record.identity);
+ else if(code) {sync();status("El libro solicitado no está disponible. Selecciona un documento del catálogo.");return}
+ else if(q.get("buscar")){$("docGlobalQuery").value=q.get("buscar");await searchDocs()}
+ status(stored.size?"Biblioteca de documentos desbloqueada":"Biblioteca vacía. Pulsa Recuperar biblioteca privada.");
+}
 $("docCreate").onclick=()=>run(()=>access("create"));$("docOpen").onclick=()=>run(()=>access("unlock"));
 $("docLock").onclick=()=>run(async()=>{if(S)await S.end();$("docsSessionStatus").textContent="";$("docsRemember").checked=false;vault.lock();stored.clear();current=null;personMode=false;historyMode=false;contextMode=false;$("contextResults").replaceChildren();$("contextQuery").value="";$("contextStatus").textContent="";$("historyResults").replaceChildren();$("historyQuery").value="";$("historyStatus").textContent="";$("personResults").replaceChildren();$("personCards").replaceChildren();$("personStatus").textContent="";$("personQuery").value="";$("docAuditSummary").textContent="";for(const id of ["docText","docImportResult","docAuditResult","docGlobalResult","docTitle","docProvenance","docSection"])$(id).replaceChildren();for(const id of ["docFiles","docFolder","docPass","docQuery","docGlobalQuery"])$(id).value="";renderCatalog();status("Biblioteca bloqueada")});
 async function getDoc(id){const size=stored.get(id);if(!size)throw Error("Documento no importado");const b=await vault.get(id,size);if(!b)throw Error("No se pudo descifrar el documento");return M.validate(b,id)}
@@ -45,10 +71,10 @@ $("docFull").onclick=()=>run(async()=>{if(current){$("docSection").value="all";r
 $("docSearch").onclick=()=>run(async()=>{if(!current)return;const r=M.search(window.SNBDAMarkdown.readableLines(current.lines).join("\n"),$("docQuery").value,60),out=$("docText");out.replaceChildren(el("h3",r.total+" líneas coincidentes (hasta 60)"));for(const hit of r.found){const b=el("div");b.className="doc-search-hit";b.append(el("p",hit.text));out.append(b)}});
 async function searchDocs(){if(!stored.size){$("docGlobalResult").replaceChildren(el("p","Recupera la biblioteca antes de buscar. No se consultó ningún documento."));return}const q=$("docGlobalQuery").value.trim();if(M.fold(q).length<2)throw Error("Escribe al menos dos caracteres");const out=$("docGlobalResult");out.replaceChildren();let total=0,found=0;for(const r of M.cat.records.filter(r=>stored.has(r.identity))){const v=await getDoc(r.identity),result=M.search(window.SNBDAMarkdown.readableLines(M.sections(v.text).lines).join("\n"),q,3);if(!result.total)continue;total+=result.total;found++;const b=el("article"),button=el("button",r.name+" · "+result.total+" líneas");button.onclick=()=>run(()=>openDoc(r.identity));b.append(button);for(const hit of result.found)b.append(el("p",hit.text));out.append(b)}out.prepend(el("h3",found+" documentos · "+total+" líneas coincidentes"));status("Búsqueda local completada")}
 $("docGlobalSearch").onclick=()=>run(searchDocs);$("docGlobalQuery").oninput=()=>{$("globalBible").href="../#buscar="+encodeURIComponent($("docGlobalQuery").value.trim())};
-function goPeople(q=""){if(!vault.isUnlocked()){status("Desbloquea la biblioteca de documentos.");return}personMode=true;historyMode=false;contextMode=false;$("personQuery").value=q;$("personBook").value="";$("personType").value="all";sync();$("personajes").scrollIntoView({block:"start"});if(q.trim().length>=2)run(searchPeople)}
+function goPeople(q=""){if(!vault.isUnlocked()){status("Desbloquea la biblioteca de documentos.");return}if(busy)return;enterTopic("personajes","person");$("personQuery").value=q;if(q.trim().length>=2)run(searchPeople)}
 $("globalPeople").onclick=()=>goPeople($("docGlobalQuery").value);
-$("personNav").onclick=e=>{e.preventDefault();if(!vault.isUnlocked()){location.hash="personajes";status("Desbloquea la biblioteca de documentos para consultar personajes.");$("docPass").focus();return}personMode=true;historyMode=false;contextMode=false;sync();$("personajes").scrollIntoView({block:"start"})};
-$("personBack").onclick=()=>{personMode=false;sync();$("docCatalogSection").scrollIntoView({block:"start"})};
+$("personNav").onclick=e=>{e.preventDefault();if(!vault.isUnlocked()){location.hash="personajes";status("Desbloquea la biblioteca de documentos para consultar personajes.");$("docPass").focus();return}enterTopic("personajes","person")};
+$("personBack").onclick=showCatalog;
 async function searchPeople(){
  if(!stored.size){text("personStatus","No hay documentos recuperados en este navegador. La búsqueda no se ejecutó.");$("personResults").replaceChildren();$("docsRecovery").hidden=false;return}
  const id=$("personBook").value; $("personBible").href=bibleLink(M.byId.get(id));const type=$("personType").value,q=$("personQuery").value.trim(),out=$("personResults");if(q&&M.fold(q).length<2)throw Error("Escribe al menos dos caracteres");out.replaceChildren();const cards=$("personCards");cards.replaceChildren();let examined=0,selected=0,matched=0,failed=0,cardCount=0;
@@ -85,8 +111,8 @@ async function searchHistory(){
  }catch(e){failed++;out.append(el("p",r.name+" · "+e.message))}}
  text("historyStatus",checked+"/"+candidates.length+" documentos consultados · "+found+" apartados · "+failed+" errores.");if(!found)out.append(el("p","No se encontraron apartados para esos criterios. No significa que el acontecimiento o lugar no exista en la Biblia."));status("Consulta histórica y geográfica completada")
 }
-$("historyNav").onclick=e=>{e.preventDefault();if(!vault.isUnlocked()){location.hash="cronologia";status("Desbloquea la biblioteca para consultar cronología.");$("docPass").focus();return}historyMode=true;personMode=false;contextMode=false;if(!stored.size)text("historyStatus","Recupera los documentos privados para consultar cronología y lugares.");sync();$("cronologia").scrollIntoView({block:"start"})};
-$("historyBack").onclick=()=>{historyMode=false;sync();$("docCatalogSection").scrollIntoView({block:"start"})};
+$("historyNav").onclick=e=>{e.preventDefault();if(!vault.isUnlocked()){location.hash="cronologia";status("Desbloquea la biblioteca para consultar cronología.");$("docPass").focus();return}enterTopic("cronologia","history")};
+$("historyBack").onclick=showCatalog;
 $("historySearch").onclick=()=>run(searchHistory);for(const id of ["historyBook","historyType","historyQuery"])$(id).addEventListener("input",()=>{$("historyResults").replaceChildren();text("historyStatus","Pulsa Consultar para ver los resultados de esta selección.")});
 async function searchContext(){
  const out=$("contextResults"),id=$("contextBook").value,type=$("contextType").value,q=$("contextQuery").value.trim();
@@ -104,10 +130,11 @@ async function searchContext(){
  text("contextStatus",count?count+" temas en "+docs+(docs===1?" documento.":" documentos."): "No se encontraron temas para esta selección.");
  if(failed)out.append(el("p","Algunos documentos no pudieron consultarse. Puedes volver a intentarlo."));
 }
-$("contextNav").onclick=e=>{e.preventDefault();if(!vault.isUnlocked()){location.hash="contexto";status("Inicia sesión para consultar el contexto bíblico.");$("docPass").focus();return}contextMode=true;historyMode=false;personMode=false;sync();$("contexto").scrollIntoView({block:"start"})};
-$("contextBack").onclick=()=>{contextMode=false;sync();$("docCatalogSection").scrollIntoView({block:"start"})};
+$("contextNav").onclick=e=>{e.preventDefault();if(!vault.isUnlocked()){location.hash="contexto";status("Inicia sesión para consultar el contexto bíblico.");$("docPass").focus();return}enterTopic("contexto","context")};
+$("contextBack").onclick=showCatalog;
 $("contextSearch").onclick=()=>run(searchContext);
 for(const id of ["contextBook","contextType","contextQuery"])$(id).addEventListener("input",()=>{$("contextResults").replaceChildren();text("contextStatus","Pulsa Consultar para ver los resultados.")});
+$("documentsNav").onclick=e=>{e.preventDefault();showCatalog()};
 $("docGroup").replaceChildren(opt("","Todos los grupos"),...M.cat.groups.map(g=>opt(g.id,g.name)));for(const id of ["docGroup","docFilter","docAvailable"])$(id).oninput=renderCatalog;
 renderCatalog();sync();vault.inspect().then(async info=>{configured=info.configured;localCount=info.entries.length;const m=configured&&S?await S.resume(vault,"documentos-locales-v1"):null;ready=true;sync();if(m){$("docsSessionStatus").textContent=sessionMessage(m);S.watch(()=>{vault.lock();location.reload()});await run(opened)}else status(configured?"Escribe tu frase y pulsa Iniciar sesión.":"Escribe una frase y crea la biblioteca de documentos.")}).catch(e=>{text("docBoot","No se pudo abrir IndexedDB: "+e.message);status("Biblioteca no disponible")});
 })();
