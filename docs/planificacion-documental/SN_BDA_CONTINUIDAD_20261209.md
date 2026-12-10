@@ -166,3 +166,5 @@ SN-BDA-09.4 informe 09.4-ling-1: 677840 grupos, 2094 patrones, 365082 completos 
 SN-BDA-09.4: cotejo real 365082 candidatos, 307528 coincidencias, 57554 reservas; nueva copia portátil en consulta-0943.html. Pendientes pruebas, despliegue, respaldo real y aceptación en otro navegador. No repetir auditorías para cierre funcional; revisión semántica sigue reservada. Véase expediente interlineal.
 
 SN-BDA-09.4.3 respaldo portátil confirmado: constancia saved y manifiesto privado concordantes, 4.486.196 bytes en dos fragmentos; originales intactos. Solo pendiente aceptación funcional y constancia recovered desde otro navegador. No repetir auditorías. Véase expediente interlineal.
+
+SN-BDA-09.4.4: visualización de GEN.14.1 comprobada por captura; constancia portátil persistente implementada (rev.3); aceptación entre navegadores pendiente. SN-BDA-11 incluirá gestión versionada de datos privados y simplificación visual. No repetir auditorías.

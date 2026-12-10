@@ -1,9 +1,9 @@
 "use strict";
 (function(){
- const $=x=>document.getElementById(x),V=SNPBibleVault("documentos-locales-v1"),B=SNPBibleVault("biblioteca-local"),S=SNBDASession,P=SNBDA09Custody,M=SNBDA09Final,C=SNBDA09IndexCache,D=SNBDA09Diagnostic,E=SNBDA09Profile,L=SNBDA09Ling,X=SNBDA09Cross,T=SNBDA09Portable,R=SNBDA09Remote,Q=SNBDA09PortableRemote;
+ const $=x=>document.getElementById(x),V=SNPBibleVault("documentos-locales-v1"),B=SNPBibleVault("biblioteca-local"),S=SNBDASession,P=SNBDA09Custody,M=SNBDA09Final,C=SNBDA09IndexCache,D=SNBDA09Diagnostic,E=SNBDA09Profile,L=SNBDA09Ling,X=SNBDA09Cross,T=SNBDA09Portable,R=SNBDA09Remote,Q=SNBDA09PortableRemote,F=SNBDA09Proof;
  const EXPECTED="09.3-index-3";
  if(M.VERSION!==EXPECTED){$("revision").textContent="Versión incompatible: "+M.VERSION+". Abre consulta-0933.html."; $("content").hidden=true;$("access").hidden=true;return;}
- $("revision").textContent="Catálogo: "+EXPECTED+" · Copia portátil: "+T.VERSION+" · revisión 2";
+ $("revision").textContent="Catálogo: "+EXPECTED+" · Copia portátil: "+T.VERSION+" · revisión 3";
  let portableProof=null,dictionary=null,lingProof=null,prior=null,blob=null,opened=null,ref=null,binding=null,rows=[],report=null,byCoord=new Map(),epoch=0,busy=false;
  const status=s=>$("status").textContent=s;
  function add(p,t,s){const e=document.createElement(t);e.textContent=s;p.append(e);return e}
@@ -23,7 +23,7 @@
  function reader(){const c=$("chapter").value.split(".");$("reader").href="../#"+new URLSearchParams({edicion:"LBLA",libro:c[0],capitulo:c[1],inicio:$("verse").value.split(".")[2]||""})}
  function validate(a){if(!Array.isArray(a)||a.length>150000)throw Error("Índice no válido.");for(const r of a)if(!Number.isSafeInteger(r.file)||r.file<0||r.file>=188||!Number.isSafeInteger(r.start)||!Number.isSafeInteger(r.end)||r.start<0||r.end<r.start||r.end>100000||!Number.isSafeInteger(r.groups)||r.groups<1||!Array.isArray(r.coords)||r.coords.some(c=>!ref.coords.has(c))||!["no-label-or-short","unknown-book-label","ambiguous","no-exact-match","normalized-text-and-label","context-label-text","boundary-label-text"].includes(r.state)||!!r.coords.length!==["normalized-text-and-label","context-label-text","boundary-label-text"].includes(r.state)||["context-label-text","boundary-label-text"].includes(r.state)&&(r.coords.length!==1||!r.evidence||!ref.coords.has(r.evidence.left)||!ref.coords.has(r.evidence.right)||!Number.isFinite(r.evidence.similarity)||r.evidence.similarity<(r.state==="boundary-label-text"?0.90:0.78)||r.evidence.similarity>1))throw Error("Registro de índice inválido.");return a}
  function activate(a){lingProof=null;rows=validate(a);report=M.audit(rows,ref,188);if(report.version!==EXPECTED||!Array.isArray(report.contextual)||!Array.isArray(report.unresolved)||!Array.isArray(report.boundary)){report=null;throw Error("Informe incompatible con la versión activa.");}byCoord.clear();for(const r of rows)for(const c of r.coords){const l=byCoord.get(c)||[];l.push(r);byCoord.set(c,l)}$("reserves").textContent=report.missing.join(" · ");const n=report.counts;$("coverage").textContent=n.covered.toLocaleString("es-PE")+" de 31.103 coordenadas reconocidas por texto, etiqueta y, cuando corresponde, contexto acotado · "+n.missing.toLocaleString("es-PE")+" pendientes · "+n.overlaps.toLocaleString("es-PE")+" con varias apariciones. No es una validación semántica.";opts("book",ref.books.map(x=>[x.code,x.name]));chapters();$("manage").open=false;sync()}
- async function load(mark,pass=""){blob=await P.read();guard(mark);if(!blob){$("portable").open=true;status("No hay originales locales. Abre Copia privada y acceso desde otros navegadores.");return}opened=await P.open(V.sessionKey(),blob);ref=await loadReference(mark,pass);binding=opened.m.id+"|"+M.VERSION;guard(mark);try{const c=await C.read(binding);if(c){const a=await C.unseal(V.sessionKey(),binding,c);guard(mark);activate(a);await loadDictionary(mark);status("Índice "+EXPECTED+" disponible. Puedes consultar el interlineal.");return}}catch{guard(mark)}prior=null;try{const oldBinding=opened.m.id+"|"+M.BASE,c=await C.read(oldBinding);if(c){const old=validate(await C.unseal(V.sessionKey(),oldBinding,c));guard(mark);if(old.some(r=>r.state==="boundary-label-text"))throw Error("Índice previo incompatible.");prior=old}}catch{guard(mark);prior=null}
+ async function load(mark,pass=""){blob=await P.read();guard(mark);if(!blob){$("portable").open=true;status("No hay originales locales. Abre Copia privada y acceso desde otros navegadores.");return}opened=await P.open(V.sessionKey(),blob);ref=await loadReference(mark,pass);binding=opened.m.id+"|"+M.VERSION;guard(mark);try{const c=await C.read(binding);if(c){const a=await C.unseal(V.sessionKey(),binding,c);guard(mark);activate(a);await loadDictionary(mark);await loadPortableProof(mark);status("Índice "+EXPECTED+" disponible. Puedes consultar el interlineal.");return}}catch{guard(mark)}prior=null;try{const oldBinding=opened.m.id+"|"+M.BASE,c=await C.read(oldBinding);if(c){const old=validate(await C.unseal(V.sessionKey(),oldBinding,c));guard(mark);if(old.some(r=>r.state==="boundary-label-text"))throw Error("Índice previo incompatible.");prior=old}}catch{guard(mark);prior=null}
  $("baseline").textContent=prior?"Índice anterior disponible. Se revisarán "+new Set(prior.filter(r=>!r.coords.length).map(r=>r.file)).size+" archivos con pendientes.":"Índice anterior no disponible en este dispositivo. Se reconstruirá desde los originales guardados, sin importarlos.";
  $("manage").open=true;status("Originales conservados. Pulsa Conciliar los registros pendientes.");sync()}
  $("unlock").onclick=()=>op(async mark=>{const pass=$("otherPass").value||$("pass").value;const m=await S.start(V,"documentos-locales-v1",$("pass").value,$("otherPass").value,$("remember").checked,"unlock");guard(mark);if(m.mode!=="manual")S.watch(locked);await load(mark,pass)});
@@ -57,9 +57,17 @@
 
  function remoteClient(module,mark){return module.client($("portableToken").value.trim(),(url,init)=>{guard(mark);return fetch(url,init)})}
  function progress(label){return (i,n)=>{$("portableStatus").textContent=label+" "+i+" de "+n+"…"}}
- function confirmPortable(p,action,remote){
-  portableProof={schema:"SN-BDA-09-PORTABLE-PROOF-1",action,collection:p.collection,catalogVersion:T.CAT,counts:M.audit(p.rows,ref,188).counts,linguisticVersion:p.linguistic.version,crossVersion:p.cross.version,dictionarySHA256:p.cross.dictionary.sha256,remoteCommit:remote.commit,encryptedBytes:remote.bytes,verified:true};
-  $("portableStatus").textContent=action==="saved"?"Copia del catálogo e informes guardada y comprobada. Puedes revocar el permiso de escritura.":"Interlineal preparado recuperado. No es necesario repetir el procesamiento ni las auditorías.";
+ async function confirmPortable(p,action,remote,mark){
+  const proof={schema:"SN-BDA-09-PORTABLE-PROOF-1",action,collection:p.collection,catalogVersion:T.CAT,counts:M.audit(p.rows,ref,188).counts,linguisticVersion:p.linguistic.version,crossVersion:p.cross.version,dictionarySHA256:p.cross.dictionary.sha256,remoteCommit:remote.commit,encryptedBytes:remote.bytes,verified:true};
+  portableProof=await F.save(C,V.sessionKey(),p.collection,report.counts,proof,()=>guard(mark));
+  showPortableProof();
+ }
+ function showPortableProof(){
+  $("portableStatus").textContent=portableProof.action==="saved"?"Copia del catálogo e informes guardada y comprobada. Puedes revocar el permiso de escritura.":"Interlineal preparado recuperado. No es necesario repetir el procesamiento ni las auditorías.";
+  sync()
+ }
+ async function loadPortableProof(mark){
+  portableProof=null;try{const p=await F.read(C,V.sessionKey(),opened.m.id,report.counts,()=>guard(mark));guard(mark);if(p){portableProof=p;showPortableProof()}}catch(e){guard(mark);$("portableStatus").textContent="Constancia local no disponible o incompatible; el catálogo sigue intacto."}
   sync()
  }
  $("portableSave").onclick=()=>op(async mark=>{
@@ -77,7 +85,7 @@
   const received=await c.download(progress("Verificando catálogo remoto"),remote.commit);guard(mark);
   const q=T.check(await C.unseal(V.sessionKey(),T.binding(id),received),id,M,ref,validate);guard(mark);
   if(JSON.stringify(q)!==JSON.stringify(p))throw Error("La copia remota difiere de esta versión local. No se sobrescribió.");
-  confirmPortable(q,"saved",remote)
+  await confirmPortable(q,"saved",remote,mark)
  });
  $("portableRecover").onclick=()=>op(async mark=>{
   guard(mark);const originalClient=remoteClient(R,mark),catalogClient=remoteClient(Q,mark);
@@ -90,7 +98,7 @@
   }else{const verified=await P.open(V.sessionKey(),local),rb=await catalogClient.download(progress("Recuperando catálogo cifrado"),remote.commit);guard(mark);const p=T.check(await C.unseal(V.sessionKey(),T.binding(verified.m.id),rb),verified.m.id,M,ref,validate);await restoreDerived(p,verified.m.id,mark)}
   guard(mark);await load(mark);guard(mark);try{navigator.storage?.persist?.().catch(()=>{})}catch{}
   if(!report)throw Error("No se pudo activar el catálogo recuperado.");
-  const p={collection:opened.m.id,rows,linguistic:{version:L.VERSION},cross:restoredCross};confirmPortable(p,"recovered",remote)
+  const p={collection:opened.m.id,rows,linguistic:{version:L.VERSION},cross:restoredCross};await confirmPortable(p,"recovered",remote,mark)
  });
  let restoredCross=null;
  async function restoreDerived(p,id,mark){
