@@ -6,7 +6,7 @@
  const option=(select,value,label)=>{const e=add(select,"option",label);e.value=value;return e};
  const link=(parent,label,href)=>{const a=add(parent,"a",label);a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a};
  const coordHref=(book,chapter,verse="")=>"../#"+new URLSearchParams({libro:book,capitulo:String(chapter),...(verse?{inicio:String(verse)}:{})}).toString();
- function updateReader(){const v=$("verse").value; $("reader").href=coordHref($("book").value,Number($("chapter").value),v);$("reader").textContent=v?"Leer versículo bíblico":"Leer capítulo bíblico"}
+ function updateReader(){const v=$("verse").value; $("reader").href=coordHref($("book").value,Number($("chapter").value),v)}
  function sync(){
   const unlocked=V.isUnlocked(),allowed=$("permission").checked,complete=report?.files.length===48&&report.counts.AT===26&&report.counts.NT===22&&!report.counts.unknown&&!report.counts.duplicates;
   for(const id of ["files","prepare","unlock","lock","pass","otherPass","remember","permission","token"])$(id).disabled=busy;
@@ -16,7 +16,7 @@
   $("publish").disabled=busy||!unlocked||!allowed||!stored;
   $("recover").disabled=busy||!unlocked||!allowed||stored;
  }
- function clear(){rows=[];report=null;$("verse").value="";$("lookup").hidden=true;$("reserved").hidden=true;$("output").replaceChildren();$("fragmentOutput").replaceChildren();$("inventory").replaceChildren();$("queryStatus").textContent="";sync()}
+ function clear(){rows=[];report=null;$("verse").value="";$("reader").href="../";$("lookup").hidden=true;$("reserved").hidden=true;$("output").replaceChildren();$("fragmentOutput").replaceChildren();$("inventory").replaceChildren();$("queryStatus").textContent="";sync()}
  function chapters(){const b=M.books.find(b=>b.code===$("book").value);$("chapter").replaceChildren();$("verse").value="";if(!b)return;for(let c=1;c<=b.chapters;c++)option($("chapter"),String(c),String(c));updateReader()}
  function renderRecord(parent,r){
   const box=add(parent,"article","");if(r.loc&&r.reason==="referencia-inicial")add(box,"h3",L.fullLabel({book:r.loc.book,chapter:String(r.loc.chapter),first:r.loc.first,last:r.loc.endChapter===r.loc.chapter?r.loc.last:""})+(r.loc.endChapter!==r.loc.chapter?" – "+r.loc.endChapter+":"+r.loc.last:""));
