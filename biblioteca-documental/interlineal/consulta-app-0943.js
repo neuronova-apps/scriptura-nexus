@@ -3,14 +3,14 @@
  const $=x=>document.getElementById(x),V=SNPBibleVault("documentos-locales-v1"),B=SNPBibleVault("biblioteca-local"),S=SNBDASession,P=SNBDA09Custody,M=SNBDA09Final,C=SNBDA09IndexCache,D=SNBDA09Diagnostic,E=SNBDA09Profile,L=SNBDA09Ling,X=SNBDA09Cross,T=SNBDA09Portable,R=SNBDA09Remote,Q=SNBDA09PortableRemote;
  const EXPECTED="09.3-index-3";
  if(M.VERSION!==EXPECTED){$("revision").textContent="Versión incompatible: "+M.VERSION+". Abre consulta-0933.html."; $("content").hidden=true;$("access").hidden=true;return;}
- $("revision").textContent="Catálogo: "+EXPECTED+" · Copia portátil: "+T.VERSION;
+ $("revision").textContent="Catálogo: "+EXPECTED+" · Copia portátil: "+T.VERSION+" · revisión 2";
  let portableProof=null,dictionary=null,lingProof=null,prior=null,blob=null,opened=null,ref=null,binding=null,rows=[],report=null,byCoord=new Map(),epoch=0,busy=false;
  const status=s=>$("status").textContent=s;
  function add(p,t,s){const e=document.createElement(t);e.textContent=s;p.append(e);return e}
  function guard(mark){if(mark!==epoch||!V.isUnlocked())throw Error("Sesión cerrada.")}
  function sync(){const on=V.isUnlocked();$("access").hidden=on;$("portable").hidden=!on;$("lock").hidden=!on;$("content").hidden=!on||!ref||!opened;$("lookup").hidden=!report;for(const e of document.querySelectorAll("button,input,select"))e.disabled=busy;$("report").disabled=busy||!report;$("lingAudit").disabled=busy||!report||!dictionary;$("lingReport").disabled=busy||!lingProof;$("build").disabled=busy||!opened||!ref;$("portableSave").disabled=busy||!report||!lingProof;$("portableRecover").disabled=busy||!on;$("portableReport").disabled=busy||!portableProof}
- function locked(){epoch++;V.lock();B.lock();blob=opened=ref=binding=report=null;portableProof=null;dictionary=null;lingProof=null;prior=null;rows=[];$("portableToken").value="";$("portableStatus").textContent="";byCoord.clear();$("lingSummary").textContent="";$("dictionaryStatus").textContent="";$("reserves").textContent="";$("result").replaceChildren();$("coverage").textContent="";$("pass").value=$("otherPass").value="";status("Biblioteca bloqueada.");sync()}
- async function op(fn){if(busy)return;busy=true;sync();const mark=epoch;try{await fn(mark)}catch(e){if(mark===epoch)status("No completado: "+e.message)}finally{busy=false;$("portableToken").value="";$("pass").value=$("otherPass").value="";sync()}}
+ function locked(){epoch++;V.lock();B.lock();blob=opened=ref=binding=report=null;portableProof=null;restoredCross=null;dictionary=null;lingProof=null;prior=null;rows=[];$("portableToken").value="";$("portableStatus").textContent="";byCoord.clear();$("lingSummary").textContent="";$("dictionaryStatus").textContent="";$("reserves").textContent="";$("result").replaceChildren();$("coverage").textContent="";$("pass").value=$("otherPass").value="";status("Biblioteca bloqueada.");sync()}
+ async function op(fn){if(busy)return;busy=true;sync();const mark=epoch;try{await fn(mark)}catch(e){if(mark===epoch){status("No completado: "+e.message);if($("portable").open)$("portableStatus").textContent=e.message}}finally{busy=false;$("portableToken").value="";$("pass").value=$("otherPass").value="";sync()}}
  async function loadReference(mark,pass=""){
   try{if(!B.isUnlocked()){const m=await S.resume(B,"biblioteca-local");if(!m){if(!pass)throw Error("Inicia sesión también en la biblioteca bíblica.");await B.unlock(pass,"unlock")}}guard(mark);
    const f=(await B.inspect()).entries.find(x=>x.id==="LBLA");if(!f)throw Error("Recupera primero la edición LBLA de la biblioteca bíblica.");const data=await B.get("LBLA",f.bytes);if(!data)throw Error("No se pudo abrir LBLA.");
@@ -67,9 +67,14 @@
   const id=opened.m.id,lingId=id+"|"+M.VERSION+"|"+L.VERSION,lb=await C.read(lingId);if(!lb)throw Error("Falta el informe lingüístico local de este navegador.");
   const linguistic=await C.unseal(V.sessionKey(),lingId,lb);guard(mark);
   const p=T.check({schema:T.VERSION,collection:id,catalogVersion:M.VERSION,rows,linguistic,cross:lingProof},id,M,ref,validate),c=remoteClient(Q,mark);
-  const b=await C.seal(V.sessionKey(),T.binding(id),p);guard(mark);
-  const previous=await c.availability();if(!previous.active)await c.publish(b,progress("Guardando catálogo cifrado"));
-  const remote=await c.availability(),received=await c.download(progress("Verificando catálogo remoto"));guard(mark);
+  portableProof=null;sync();
+  const staging=T.binding(id)+"|pending";let b=await C.read(staging);guard(mark);
+  if(b){const q=T.check(await C.unseal(V.sessionKey(),T.binding(id),b),id,M,ref,validate);if(JSON.stringify(q)!==JSON.stringify(p))throw Error("La copia local preparada difiere de los informes actuales; no se sobrescribirá.")}
+  else{b=await C.seal(V.sessionKey(),T.binding(id),p);guard(mark);await C.write(staging,b,()=>guard(mark))}
+  guard(mark);$("portableStatus").textContent="Paquete cifrado conservado en este navegador. Comprobando respaldo remoto…";
+  const previous=await c.availability();if(!previous.active)await c.publish(b,progress("Guardando catálogo cifrado"),s=>{$("portableStatus").textContent=s});
+  const remote=await c.availability();if(!remote.active)throw Error("El manifiesto aún no se confirmó.");
+  const received=await c.download(progress("Verificando catálogo remoto"),remote.commit);guard(mark);
   const q=T.check(await C.unseal(V.sessionKey(),T.binding(id),received),id,M,ref,validate);guard(mark);
   if(JSON.stringify(q)!==JSON.stringify(p))throw Error("La copia remota difiere de esta versión local. No se sobrescribió.");
   confirmPortable(q,"saved",remote)
@@ -80,9 +85,9 @@
   ref=await loadReference(mark);guard(mark);let local=await P.read();
   if(!local){const recovered=await originalClient.download(progress("Recuperando originales cifrados"));const verified=await P.verify(V.sessionKey(),recovered,progress("Comprobando huellas originales"),()=>guard(mark));guard(mark);
    // Validate the derived package against the original collection before committing any local data.
-   const rb=await catalogClient.download(progress("Recuperando catálogo cifrado")),p=T.check(await C.unseal(V.sessionKey(),T.binding(verified.m.id),rb),verified.m.id,M,ref,validate);guard(mark);
+   const rb=await catalogClient.download(progress("Recuperando catálogo cifrado"),remote.commit),p=T.check(await C.unseal(V.sessionKey(),T.binding(verified.m.id),rb),verified.m.id,M,ref,validate);guard(mark);
    await P.save(recovered,()=>guard(mark));local=recovered;await restoreDerived(p,verified.m.id,mark)
-  }else{const verified=await P.open(V.sessionKey(),local),rb=await catalogClient.download(progress("Recuperando catálogo cifrado"));guard(mark);const p=T.check(await C.unseal(V.sessionKey(),T.binding(verified.m.id),rb),verified.m.id,M,ref,validate);await restoreDerived(p,verified.m.id,mark)}
+  }else{const verified=await P.open(V.sessionKey(),local),rb=await catalogClient.download(progress("Recuperando catálogo cifrado"),remote.commit);guard(mark);const p=T.check(await C.unseal(V.sessionKey(),T.binding(verified.m.id),rb),verified.m.id,M,ref,validate);await restoreDerived(p,verified.m.id,mark)}
   guard(mark);await load(mark);guard(mark);try{navigator.storage?.persist?.().catch(()=>{})}catch{}
   if(!report)throw Error("No se pudo activar el catálogo recuperado.");
   const p={collection:opened.m.id,rows,linguistic:{version:L.VERSION},cross:restoredCross};confirmPortable(p,"recovered",remote)

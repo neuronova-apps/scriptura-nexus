@@ -58,3 +58,28 @@ test("cotejo local separado conserva índice, enlaza lector con inicio y no impo
 const T=require("../biblioteca-documental/interlineal/portatil-0943.js");
 test("copia portátil vinculada a originales y versiones",()=>{assert.notEqual(T.binding("a"),T.binding("b"));assert.throws(()=>T.check({schema:T.VERSION,collection:"b",catalogVersion:T.CAT,rows:[]},"a",null,null,()=>{}),/originales/)});
 test("copia derivada separa manifiesto y fragmentos de originales y no fuerza actualización",()=>{const p="biblioteca-documental/interlineal/",s=fs.readFileSync(p+"remoto-catalogo-0943.js","utf8"),a=fs.readFileSync(p+"consulta-app-0943.js","utf8"),h=fs.readFileSync(p+"consulta-0943.html","utf8");assert.match(s,/interlineal\/catalogo-0933\/manifest\.json/);assert.match(s,/interlineal\/catalogo-0933\/parte-/);assert.match(s,/force:false/);assert.match(a,/T\.check/);assert.match(a,/C\.seal/);assert.match(a,/P\.verify/);assert.match(a,/No se sobrescribirá/);assert.match(h,/connect-src https:\/\/api\.github\.com/);assert.doesNotMatch(h,/type="file"/);assert.doesNotThrow(()=>new vm.Script(a))});
+
+require("../biblioteca-documental/interlineal/remoto-catalogo-0943.js");
+const RR=globalThis.SNBDA09PortableRemote;
+function remoteFixture({failGet=false,losePatch=false}={}){
+ const parent="a".repeat(40),tree="b".repeat(40),next="c".repeat(40),nextTree="d".repeat(40);
+ let current=parent,seq=0,gets=0,patches=0,manifestId=null;const blobs=new Map(),stages=[];
+ const response=(status,body)=>({ok:status>=200&&status<300,status,json:async()=>body,headers:{get:()=>null}});
+ const transport=async(url,opts)=>{
+  const path=new URL(url).pathname.split("/repos/neuronova-apps/scriptura-nexus-biblioteca-privada")[1],method=opts.method,body=opts.body?JSON.parse(opts.body):null;
+  if(path===""){gets++;if(failGet&&gets===1)throw new TypeError("Failed to fetch");return response(200,{full_name:RR.REPO,private:true,visibility:"private",default_branch:"main"})}
+  if(path==="/git/ref/heads/main")return response(200,{object:{sha:current}});
+  if(path.startsWith("/contents/"))return current===parent?response(404,{}):response(200,{encoding:"base64",size:RR.un64(blobs.get(manifestId)).length,content:blobs.get(manifestId)});
+  if(path==="/git/commits/"+parent)return response(200,{tree:{sha:tree}});
+  if(path==="/git/blobs"&&method==="POST"){const sha=(++seq).toString(16).padStart(40,"0");blobs.set(sha,body.content);return response(201,{sha})}
+  if(path==="/git/trees"){assert.equal(body.base_tree,tree);manifestId=body.tree.find(x=>x.path.endsWith("/manifest.json")).sha;return response(201,{sha:nextTree})}
+  if(path==="/git/commits"){assert.deepEqual(body.parents,[parent]);return response(201,{sha:next})}
+  if(path==="/git/refs/heads/main"){patches++;assert.equal(body.force,false);current=next;if(losePatch&&patches===1)throw new TypeError("Failed to fetch");return response(200,{})}
+  if(path.startsWith("/git/blobs/")){const sha=path.split("/").at(-1),content=blobs.get(sha);return response(200,{sha,encoding:"base64",size:RR.un64(content).length,content})}
+  throw Error("Unexpected path "+path)
+ };
+ return {client:RR.client("github_pat_test",transport,async()=>{}),next,stages,stats:()=>({gets,patches})}
+}
+test("recupera fallo de red y confirma PATCH de respuesta perdida sin duplicar actualización",async()=>{const f=remoteFixture({failGet:true,losePatch:true}),b=new Blob(["encrypted synthetic bytes"]);const r=await f.client.publish(b,()=>{},s=>f.stages.push(s));assert.equal(r.commit,f.next);assert.equal(f.stats().patches,1);assert.ok(f.stats().gets>=2);assert.ok(f.stages.includes("Creando commit privado…"));const copy=await f.client.download(()=>{},r.commit);assert.equal(await copy.text(),await b.text());});
+test("red persistentemente interrumpida identifica operación y limita reintentos",async()=>{let n=0;const c=RR.client("github_pat_test",async()=>{n++;throw new TypeError("Failed to fetch")},async()=>{});await assert.rejects(()=>c.availability(),/Conexión interrumpida al verificar repositorio/);assert.equal(n,3)});
+test("publicación conserva paquete cifrado local para reintento y fija commit de verificación",()=>{const a=fs.readFileSync("biblioteca-documental/interlineal/consulta-app-0943.js","utf8");assert.match(a,/T\.binding\(id\)\+"\|pending"/);assert.match(a,/C\.write\(staging,b/);assert.match(a,/remote\.commit\)/);assert.doesNotThrow(()=>new vm.Script(a));});
