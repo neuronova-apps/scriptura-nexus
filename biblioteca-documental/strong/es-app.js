@@ -237,7 +237,7 @@ button.onclick=async()=>{if(!active())return;button.disabled=true;feedback.textC
  });
  function lookup(){if(!pack||!V.isUnlocked())return;results=M.search(pack,$("esTerm").value,$("esLanguage").value);page=0;render();const m=/^([HG])\s*0*(\d+)$/i.exec($("esTerm").value.trim());const k=m?m[1].toUpperCase()+Number(m[2]):"",d=M.disposition(k);status(results.length?results.length+" resultados.":k&&d==="edition-absence"?"Número ausente en la edición española original (VER-01 y VER-05).":k&&(d==="unassigned"||d==="editorial-note")?"Número sin entrada léxica asignada en esta edición.":k&&d==="expected"?"Esta entrada figura en el inventario original, pero aún no está importada en esta biblioteca.":"No se encontró en esta colección.")}
  function followLink(){const params=new URLSearchParams(location.hash.slice(1)),q=params.get("buscar"),p=SNBDA09View.coordinate(params.get("pasaje")),back=$("esInterlinealBack");
-  back.hidden=!p;if(p){back.href="../interlineal/consulta-0943.html?v=7"+SNBDA09View.hash(p.id);back.textContent="Volver al interlineal · "+p.id}
+  back.hidden=!p;if(p){back.href="../interlineal/consulta-0943.html?v=ui9-opt2"+SNBDA09View.hash(p.id);back.textContent="Volver al interlineal · "+p.id}
   if(q){$("esTerm").value=q.slice(0,150);$("esLanguage").value="all"}
   if(!V.isUnlocked())return;
   if(!pack&&p){$("esSetup").open=true;status("Recupera la copia privada de Strong español. El código y el pasaje se conservarán.");return}

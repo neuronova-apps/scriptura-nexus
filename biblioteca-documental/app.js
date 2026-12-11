@@ -17,7 +17,7 @@ function resetClosure(){closureReport=null;$("closureOutput").replaceChildren();
 function clearOutput(){stepReport=null;$("stepDownload").hidden=true;$("stepCoordinateOutput").replaceChildren();$("stepAuditOutput").replaceChildren();$("stepCoordinatePanel").open=false;$("output").replaceChildren();$("auditOutput").replaceChildren();resetClosure()}
 function occurrences(v){const b=v.data.index.books[$("book").value];const pp=b.chapter_lookup[$("chapter").value]||[];options($("occ"),[["","Todas"],...pp.map((_,i)=>[String(i+1),"Aparición "+(i+1)])]);$("occ").value="";$("occField").hidden=pp.length<2;}
 function updateLinks(){const book=$("book").value,chapter=$("chapter").value,first=$("first").value.trim();
- const il=$("interlinearLink");if(il){const c=SNBDA09View.coordinate(book+"."+chapter+"."+(first||"1"));il.href="interlineal/consulta-0943.html?v=8"+(c?SNBDA09View.hash(c.id):"");}
+ const il=$("interlinearLink");if(il){const c=SNBDA09View.coordinate(book+"."+chapter+"."+(first||"1"));il.href="interlineal/consulta-0943.html?v=ui9-opt2"+(c?SNBDA09View.hash(c.id):"");}
  const q=encodeURIComponent($("term").value.trim());$("searchDocs").href="libros/#buscar="+q;$("searchPeople").href="libros/#personajes&buscar="+q;
 }
 function chapters(v,preferred){const b=v.data.index.books[$("book").value];options($("chapter"),Object.keys(b.chapter_lookup).map(c=>[c,c]),preferred);occurrences(v)}
