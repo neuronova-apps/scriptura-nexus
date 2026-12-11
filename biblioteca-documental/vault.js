@@ -29,7 +29,7 @@ window.SNPBibleVault = function makeVault(owner){
     const g=generation,d=await open();
     let p=await request(d.transaction("profile").objectStore("profile").get("v1"));
     if(mode==="create"&&p)throw Error("Ya existe una frase local. Usa Desbloquear caché.");
-    if(mode==="unlock"&&!p)throw Error("No existe una caché configurada. Usa Crear y activar caché.");
+    if(mode==="unlock"&&!p)throw Error("No existe una caché configurada en este navegador. Si ya tienes respaldo privado, recupera la biblioteca con las frases originales; no crees otra caché.");
     const salt=p?.salt||crypto.getRandomValues(new Uint8Array(16));
     const base=await crypto.subtle.importKey("raw",encoder.encode(pass),"PBKDF2",false,["deriveKey"]);
     const derived=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:600000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
