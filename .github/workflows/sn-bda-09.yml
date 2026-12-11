@@ -4,6 +4,7 @@ on:
     paths:
       - 'biblioteca-documental/interlineal/**'
       - 'tests/sn-bda-09*.test.cjs'
+      - 'tests/sn-bda-110*.test.cjs'
       - '.github/workflows/sn-bda-09.yml'
   workflow_dispatch:
 jobs:
@@ -14,4 +15,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/sn-bda-09-profile.test.cjs tests/sn-bda-09-diagnostic.test.cjs tests/sn-bda-09-custodia.test.cjs tests/sn-bda-09-catalogo.test.cjs
+      - run: node --test tests/sn-bda-09-profile.test.cjs tests/sn-bda-09-diagnostic.test.cjs tests/sn-bda-09-custodia.test.cjs tests/sn-bda-09-catalogo.test.cjs tests/sn-bda-09-motor-0962.test.cjs tests/sn-bda-09-motor-09621.test.cjs tests/sn-bda-09-reproceso-0963.test.cjs tests/sn-bda-09-cotejo-0964.test.cjs tests/sn-bda-09-presentacion-0965.test.cjs tests/sn-bda-09-cierre-0966.test.cjs tests/sn-bda-110-recovery.test.cjs tests/sn-bda-110-route.test.cjs
