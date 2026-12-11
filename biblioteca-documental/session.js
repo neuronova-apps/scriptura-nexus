@@ -13,19 +13,21 @@
  async function current(){const d=await db();return req(d.transaction(STORE).objectStore(STORE).get("active"))}
  async function remove(expected){const d=await db(),tx=d.transaction(STORE,"readwrite"),finish=done(tx),s=tx.objectStore(STORE);if(expected){const r=s.get("active");r.onsuccess=()=>{if(r.result?.id===expected)s.delete("active")}}else s.delete("active");await finish}
  function valid(r,marker){const now=Date.now();return !!r&&!!marker&&r.id===marker&&/^[a-f0-9]{48}$/.test(marker)&&Number.isSafeInteger(r.created)&&Number.isSafeInteger(r.expires)&&r.created<=now&&now<r.expires&&r.expires-r.created===(r.trusted?TRUST:SESSION)&&r.keys&&typeof r.keys==="object"}
- async function start(vault,owner,pass,otherPass,remember,mode="unlock"){
+ async function start(vault,owner,pass,otherPass,remember,mode="unlock",independent=false){
   if(!OWNERS.includes(owner))throw Error("Colección no admitida");
-  const otherOwner=OWNERS.find(x=>x!==owner),other=root.SNPBibleVault(otherOwner),keys={};
+  const otherOwner=OWNERS.find(x=>x!==owner),other=root.SNPBibleVault(otherOwner),keys={};let warning="";
   try{
-   const info=await other.inspect();
-   if(info.configured&&info.files>0){try{await other.unlock(otherPass||pass,"unlock")}catch{throw Error("No se pudo desbloquear la otra biblioteca. Si usa una frase distinta, escríbela en el campo opcional.")}keys[otherOwner]=other.sessionKey()}
-   await vault.unlock(pass,mode);keys[owner]=vault.sessionKey();
+   if(independent){await vault.unlock(pass,mode);keys[owner]=vault.sessionKey()}
+   try{const info=await other.inspect();
+   if(info.configured&&info.files>0){try{await other.unlock(otherPass||pass,"unlock")}catch{throw Error("No se pudo desbloquear la otra biblioteca. Si usa una frase distinta, escríbela en el campo opcional.")}keys[otherOwner]=other.sessionKey()}}
+   catch(e){if(!independent)throw e;warning="La otra biblioteca permanece bloqueada. Puedes abrirla con su propia frase."}
+   if(!independent){await vault.unlock(pass,mode);keys[owner]=vault.sessionKey()}
    const created=Date.now(),id=random(),trusted=!!remember,r={id,created,expires:created+(trusted?TRUST:SESSION),trusted,keys};
    try{
     const d=await db(),tx=d.transaction(STORE,"readwrite"),finish=done(tx);tx.objectStore(STORE).put(r,"active");await finish;
     clearMarkers();if(trusted)localStorage.setItem(TKEY,id);else sessionStorage.setItem(SKEY,id);
-    active=r;notify();if(trusted)try{root.navigator.storage?.persist?.().catch(()=>{})}catch{}return {mode:trusted?"trusted":"tab",expires:r.expires}
-   }catch(e){try{await remove(id)}catch{}clearMarkers(id);active=null;return {mode:"manual"}}
+    active=r;notify();if(trusted)try{root.navigator.storage?.persist?.().catch(()=>{})}catch{}return {mode:trusted?"trusted":"tab",expires:r.expires,warning}
+   }catch(e){try{await remove(id)}catch{}clearMarkers(id);active=null;return {mode:"manual",warning}}
   }finally{other.lock()}
  }
  async function resume(vault,owner){
@@ -44,5 +46,5 @@
   const storage=e=>{if(e.key===SIGNAL||e.key===TKEY||e.key===null)check()},visible=()=>{if(!document.hidden)check()},pageshow=e=>{if(e.persisted)check()};
   root.addEventListener("storage",storage);document.addEventListener("visibilitychange",visible);root.addEventListener("pageshow",pageshow);disposeWatch=()=>{stopped=true;root.removeEventListener("storage",storage);document.removeEventListener("visibilitychange",visible);root.removeEventListener("pageshow",pageshow);if(timer)clearTimeout(timer)};schedule();
  }
- root.SNBDASession={start,resume,end,watch};
+ root.SNBDASession={start,startIndependent:(vault,owner,pass,otherPass,remember,mode="unlock")=>start(vault,owner,pass,otherPass,remember,mode,true),resume,end,watch};
 })(window);

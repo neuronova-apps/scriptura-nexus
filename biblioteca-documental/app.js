@@ -28,7 +28,7 @@ function render(v,book,ch,first,last,occ){
   for(const g of groups){box.append(node("small",g.ic.selector));for(const i of g.selected){const item=g.raw.items[i],p=node("p","");if(item.verse_numbers.length){const label=node("strong",item.verse_numbers.join(", ")+" ");p.append(label)}p.append(document.createTextNode(C.textOf(item)));box.append(p)}}return box
 }
 async function read(){updateLinks();const v=await load($("edition").value);$("output").replaceChildren(render(v,$("book").value,$("chapter").value,$("first").value.trim(),$("last").value.trim(),$("occ").value));status("Consulta local · "+v.code+" · "+(v.origin==="local"?"índice reconstruido":"índice importado"))}
-async function access(mode){let m;if(S)m=await S.start(vault,"biblioteca-local",$("pass").value,$("bibleOtherPass").value,$("bibleRemember").checked,mode);else await vault.unlock($("pass").value,mode);$("pass").value=$("bibleOtherPass").value="";$("bibleSessionStatus").textContent=sessionMessage(m);if(m&&m.mode!=="manual")S.watch(()=>{vault.lock();location.reload()});await opened()}
+async function access(mode){let m;if(S)m=await S.startIndependent(vault,"biblioteca-local",$("pass").value,$("bibleOtherPass").value,$("bibleRemember").checked,mode);else await vault.unlock($("pass").value,mode);$("pass").value=$("bibleOtherPass").value="";$("bibleSessionStatus").textContent=[sessionMessage(m),m?.warning].filter(Boolean).join(" ");if(m&&m.mode!=="manual")S.watch(()=>{vault.lock();location.reload()});await opened()}
 
 const stepLabels={exacta:"Etiqueta exacta y única",agrupada:"Etiqueta agrupada o fragmentada",multiple:"Varias ubicaciones nativas",ausente:"Etiqueta no localizada",libroAusente:"Libro no disponible"};
 async function stepReference(raw){
