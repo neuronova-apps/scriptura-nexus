@@ -6,3 +6,6 @@
 #personCards{display:grid;gap:.8rem;margin:.8rem 0}#personCards:empty{display:none}#personCards dt{font-size:.85rem;font-weight:650;color:var(--muted)}#personCards dd{margin:0 0 .65rem;overflow-wrap:anywhere}#personCards .doc-card{padding:1rem}#personCards a{display:inline-block;margin-right:.4rem}
 
 .history-cards{display:grid;gap:.65rem;margin:.6rem 0}.history-cards dt{font-weight:600;font-size:.86rem}.history-cards dd{margin:0 0 .55rem;overflow-wrap:anywhere}#historyResults{display:grid;gap:.7rem;margin:.6rem 0}
+
+/* SN-UI-07: controles de consulta documental, sin cambios a otros lectores. */
+.doc-search-scope{border:1px solid var(--line);border-radius:8px;padding:.55rem .8rem;margin:.7rem 0;min-width:0;display:flex;flex-wrap:wrap;gap:.4rem 1rem}.doc-search-scope legend{padding:0 .25rem;font-size:.88rem}.doc-search-scope label{display:flex;align-items:center;gap:.4rem;margin:0;font-size:.9rem}.doc-search-scope input[type=radio]{width:auto;margin:0}#docGlobalResult:not(:empty){margin-top:1.2rem;padding-top:.7rem;border-top:1px solid var(--line)}#docGlobalResult article{padding:.6rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#docSearchNotice{color:var(--muted);font-size:.9rem}
