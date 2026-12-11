@@ -1,0 +1,13 @@
+const test=require("node:test"),assert=require("node:assert/strict"),A=require("../biblioteca-documental/interlineal/motor-0962.js");
+const node=(text,lang,role="linguistic-field-unresolved",sub=[])=>({text,lang,role,sub,sup:[],tag:"span",style:""}),g=x=>node(x,"el","original-script-candidate"),l=x=>node(x,"en-US"),m=x=>node(String(x),"en-US","ordinal-marker",[String(x)]),sp=x=>node(x,null,"spanish-candidate"),h=x=>node(x,"he","original-script-candidate"),row=ns=>({ordinal:0,nodes:ns.map((n,i)=>({...n,ordinal:i}))});
+const sample=[sp("Dios"),g("ὁ"),m(5),g("θεὸς"),m(6),l("ho"),l("theos"),g("ὁ"),g("θεός"),l("ho"),l("theos"),g("ο"),g("θεος"),l("o"),l("theos"),l("DNSM"),l("NNSM"),l("3588"),l("2316"),l("92.24"),l("12.1"),sp("hablado"),g("λαλήσας"),m(7),l("lalēsas"),g("λαλέω"),l("laleō"),g("λαλεω"),l("laleō"),l("VAAP-SNM"),l("2980"),l("33.70")];
+const r=A.reconstruct(row(sample)),gs=r.clusters.flatMap(c=>c.groups);
+test("multigrupo 5/6",()=>assert.ok(gs[0].fields.find(f=>f.kind==='surface').text==='ὁ'&&gs[0].fields.find(f=>f.kind==='strong').code==='G3588'&&gs[1].fields.find(f=>f.kind==='strong').code==='G2316'));
+test("forma y lema",()=>assert.ok(gs[2].fields.find(f=>f.kind==='surface').text==='λαλήσας'&&gs[2].fields.find(f=>f.kind==='lemma').text==='λαλέω'));
+test("conservación",()=>assert.ok(r.conserved&&r.markerCount===3&&r.coverage.length===sample.length));
+test("Strong faltante",()=>assert.ok(A.reconstruct(row(sample.filter((_,i)=>i!==18))).clusters[0].groups.every(g=>!g.fields.some(f=>f.kind==='strong'))));
+test("hebreo reservado",()=>assert.ok(A.reconstruct(row([m(1),h('בָּרָא'),l('bara'),h('ברא'),l('bara'),h('ברא'),l('bara'),l('Vqp3ms'),l('1254')])).clusters[0].state==='reserved'));
+test("hebreo simple",()=>assert.ok(A.reconstruct(row([m(1),h('א'),l('aleph'),h('א'),l('aleph'),h('א'),l('aleph'),l('NCM'),l('1')])).clusters[0].groups[0].fields.find(f=>f.kind==='strong').code==='H1'));
+test("número ambiguo",()=>assert.ok(!A.reconstruct(row([m(1),h('א'),l('1')])).clusters[0].groups[0].fields.some(f=>f.kind==='strong')));
+test("orden documental",()=>assert.ok(A.reconstruct(row([g('α'),m(5),sp('y'),g('β'),m(1)])).clusters.map(c=>c.groups[0].marker).join(',')==='5,1'));
+test("relación gráfica",()=>assert.ok(A.reconstruct(row([g('α'),m(1),node('→','en-US','relation-marker'),l('12')])).clusters[0].state==='reserved'));
