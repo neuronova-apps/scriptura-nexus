@@ -135,3 +135,6 @@ test("interlineal conserva accesos contextuales superiores sin duplicar enlaces 
  vm.runInNewContext(fn+"\nreader()",ctx);assert.equal(el.reader.href,"../#edicion=LBLA&libro=GEN&capitulo=1&inicio=2&fin=2");assert.equal(el.strongContext.href,"../strong/#pasaje=GEN.1.2");assert.equal(el.strongNotice.hidden,false);
  assert.match(a,/\$\("reader"\)\.href="\.\.\/";\$\("strongContext"\)\.href="\.\.\/strong\/"/);assert.doesNotThrow(()=>new vm.Script(a))
 });
+
+
+test("copia privada se conserva dentro de preparación documental y fuera de consulta",()=>{const p="biblioteca-documental/interlineal/",h=fs.readFileSync(p+"consulta-0943.html","utf8"),a=fs.readFileSync(p+"consulta-app-0943.js","utf8");const pos=s=>h.indexOf(s);assert.ok(pos('id="lookup"')<pos('id="result"'));assert.ok(pos('id="result"')<pos('id="manage"'));assert.ok(pos('id="manage"')<pos('id="portable"'));assert.match(h,/<div id="result"><\/div><\/div><details id="manage" hidden><summary>Preparación y verificación documental<\/summary><details id="portable" hidden>/);for(const id of ["portableToken","portableSave","portableRecover","portableReport","portableStatus"])assert.equal((h.match(new RegExp('id="'+id+'"','g'))||[]).length,1);assert.match(a,/\$\("manage"\)\.hidden=!on/);assert.match(a,/\$\("manage"\)\.open=true;\$\("portable"\)\.open=true/);assert.doesNotThrow(()=>new vm.Script(a))});

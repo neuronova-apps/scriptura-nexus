@@ -1,0 +1,3 @@
+# SN-UI-03 — Reubicar copia privada del interlineal
+
+El panel Copia privada y acceso desde otros navegadores se traslada dentro de Preparación y verificación documental, después de la consulta y los resultados. Ambos paneles permanecen plegados en consulta normal. La gestión sigue disponible con sesión documental aunque falten originales o catálogo: se abre automáticamente cuando faltan originales. Al cerrar sesión se oculta y pliega. Se preservan los IDs, operaciones, constancias, navegación y almacenamiento; no se modifica ningún dato privado ni el lector candidato. Se añade prueba de estructura y recuperación accesible.
