@@ -1,0 +1,3 @@
+# SN-BDA-11.0.4 — acceso tras recuperación
+
+El propietario indica recuperación concluida; captura del lector muestra perfil documental ausente. No se ha demostrado pérdida de datos ni que la URL por sí sola sea la causa: los recursos de la misma origin comparten IndexedDB. Se versiona la redirección activada y los enlaces directos, se conserva modo histórico, se intenta almacenamiento persistente con consentimiento de recordar acceso, se muestra inventario local sin secretos y se verifica reapertura del perfil y ambos manifiestos desde una instancia nueva antes de declarar recuperación conforme. Sin sobrescribir datos o respaldo. La prueba efectiva en Brave Android queda pendiente.
