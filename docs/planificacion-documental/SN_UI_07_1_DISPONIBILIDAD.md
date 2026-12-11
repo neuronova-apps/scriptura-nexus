@@ -1,0 +1,3 @@
+# SN-UI-07.1 — Disponibilidad en gestión técnica
+
+Se retira el filtro de disponibilidad de Consulta documental y se traslada a Historial y gestión técnica > Estado de la biblioteca y sesión > Disponibilidad de documentos. El inventario técnico conserva Todos, Importados y Pendientes; los dos recursos de tratamiento separado se identifican en Todos y no se clasifican como pendientes de importación. El filtro opera sobre un inventario independiente, sin alterar los resultados de títulos, contenido ni grupo de la consulta principal. No se cambian otras funciones, documentos, datos privados, respaldo o sesión. Comprobaciones sintéticas de inventario y sintaxis realizadas; pruebas de navegador actualizadas.
