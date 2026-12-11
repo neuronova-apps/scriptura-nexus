@@ -1,0 +1,5 @@
+# SN-BDA-09.6.1 — Auditoría integral del interlineal LBLA
+
+Incidencia: HEB.1.1, asociación de marcadores y campos griegos. Base main e5fd508e54b834bd4cefe8ee4b21b76693ce0d42. El clasificador 09.4-ling-1 admite un solo patrón griego; el agrupador consume nodos posteriores al marcador. El acta SN-BDA-09 informa 677840 grupos y 312758 sin candidato Strong; no todos son errores.
+
+Herramienta independiente: biblioteca-documental/interlineal/auditoria-0961.html. Lee los 188 HTML cifrados de la custodia local, verifica sus huellas, usa el catálogo local existente solo para ubicaciones, compara el agrupador/clasificador vigente con nodos originales y realiza una inspección DOM adicional de subíndices y elementos de idioma. Exporta un JSON sin textos bíblicos. No escribe catálogo, originales o repositorio privado. No sustituye el cotejo semántico. Los números no asignados son candidatos, no necesariamente Strong; el orden descendente no es por sí mismo un error. La auditoría no está cerrada hasta recibir el JSON de la ejecución privada. No se modifica el lector ni se inicia SN-BDA-09.6.2.
