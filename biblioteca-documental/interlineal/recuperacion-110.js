@@ -42,7 +42,7 @@
   else{const rows=validateRows(await C.unseal(key,binding,existing),ref),c=M.audit(rows,ref,188).counts;if(c.covered!==31005||c.groups!==677840||c.blocks!==34411)throw Error("Catálogo local incompatible; no se sustituye.")}
   guard();if(!await P.read())await P.save(blob,guard);
   if(portable){const entries=[[binding,portable.rows],[binding+"|09.4-ling-1",portable.linguistic],[binding+"|09.4-cotejo-1|"+portable.cross.dictionary.sha256,portable.cross]];for(const [k,v] of entries){guard();const old=await C.read(k);if(old){if(JSON.stringify(await C.unseal(key,k,old))!==JSON.stringify(v))throw Error("Índice local diferente: no se sobrescribe.")}else await C.write(k,await C.seal(key,k,v),guard)}}
-  await strong(key,token,status,guard);guard();return true
+  status("Autenticando diccionario Strong local o recuperado…");try{await strong(key,token,status,guard)}catch(e){throw Error("Strong: "+(e?.message||e?.name||"fallo de autenticación"))}guard();return true
  }
  return {needs,passFor,validateRows,prepare}
 })(root);if(typeof module==="object"&&module.exports)module.exports=api;else root.SNBDA110=api})(globalThis);
