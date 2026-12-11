@@ -1,0 +1,3 @@
+# SN-UI-05 — Cierre de sesión en gestión inferior
+
+Se revisan los seis módulos y las dos versiones de interlineal. En Biblia, Documentos bíblicos, Strong, Diccionario bíblico, Biblia de estudio y lector candidato LBLA se traslada el botón existente a un apartado plegado Gestión de sesión, al final de su bloque de gestión. El histórico ya dispone de Información técnica y gestión de sesión al final de la consulta y se conserva. No se cambian IDs, controladores ni duración o alcance de las sesiones; no se agregan confirmaciones modales ni se modifican bases privadas. Las pruebas de navegador abren los apartados con interacción real antes de cerrar sesión y mantienen las comprobaciones de bloqueo y recuperación. Validación visual y CI pendientes.
