@@ -1,0 +1,13 @@
+"use strict";
+(function(root){const api=(function makeStore(){
+ const DB="sn-bda-interlineal-candidato-0963-v1",ENC=new TextEncoder(),DEC=new TextDecoder("utf-8",{fatal:true}),MAX=128*1024*1024;
+ const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,"0")).join("");
+ const hash=async b=>hex(await crypto.subtle.digest("SHA-256",b));
+ const aad=(id)=>ENC.encode("SN-BDA-09.6.3|"+id);
+ async function seal(key,id,obj){const raw=ENC.encode(JSON.stringify(obj));if(raw.length>MAX)throw Error("Fragmento candidato demasiado grande");const digest=await hash(raw),z=await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer(),iv=crypto.getRandomValues(new Uint8Array(12)),cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:aad(id)},key,z);return {blob:new Blob([iv,cipher]),digest,rawBytes:raw.length}}
+ async function unseal(key,id,rec){if(!rec?.blob||!Number.isSafeInteger(rec.rawBytes)||rec.rawBytes<1||rec.rawBytes>MAX||rec.blob.size<29)throw Error("Fragmento candidato incompatible");const b=rec.blob,z=await crypto.subtle.decrypt({name:"AES-GCM",iv:await b.slice(0,12).arrayBuffer(),additionalData:aad(id)},key,await b.slice(12).arrayBuffer());const reader=new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip")).getReader(),parts=[];let size=0;try{for(;;){const a=await reader.read();if(a.done)break;size+=a.value.byteLength;if(size>rec.rawBytes)throw Error("Fragmento fuera de límite");parts.push(a.value)}}finally{await reader.cancel().catch(()=>{})}const raw=await new Blob(parts).arrayBuffer();if(raw.byteLength!==rec.rawBytes||await hash(raw)!==rec.digest)throw Error("Huella candidata incorrecta");return JSON.parse(DEC.decode(raw))}
+ function db(){return new Promise((ok,no)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore("fragments");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(Error("Cierra otras pestañas del reprocesamiento"))})}
+ async function read(id){const d=await db();try{return await new Promise((ok,no)=>{const r=d.transaction("fragments").objectStore("fragments").get(id);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>no(r.error)})}finally{d.close()}}
+ async function add(id,rec,guard){const d=await db();try{guard();await new Promise((ok,no)=>{const tx=d.transaction("fragments","readwrite");tx.oncomplete=ok;tx.onabort=()=>no(tx.error||Error("No se guardó el fragmento: espacio insuficiente o registro existente"));tx.objectStore("fragments").add(rec,id)})}finally{d.close()}}
+ return {hash,seal,unseal,read,add};
+})();if(typeof module==="object"&&module.exports)module.exports=api;else root.SNBDA0963Store=api})(globalThis);

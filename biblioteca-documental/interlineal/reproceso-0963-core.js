@@ -1,0 +1,41 @@
+"use strict";
+(function(root){const api=(function makeCore(){
+ const VERSION="09.6.3-corpus-1",ENGINE="09.6.2.1-candidate-2",SCHEMA="SN-BDA-09.6.3-FILE-1",REPORT="SN-BDA-09.6.3-REPORT-1",N=188,BASE={bytes:508816232,paragraphs:119888,markers:677840,coordinates:31005,oldComplete:365082,oldPartial:190140,oldUnassigned:122618};
+ const original=n=>["he","arc","grc","el"].includes(n.lang)||(/\p{Script=Greek}|\p{Script=Hebrew}/u.test(n.text||"")&&["original-script-candidate","linguistic-field-unresolved"].includes(n.role));
+ const hist=()=>Object.create(null),inc=(o,k,v=1)=>{o[k]=(o[k]||0)+v};
+ const counters=()=>({paragraphs:0,linguisticParagraphs:0,markers:0,groups:0,complete:0,partial:0,noFields:0,oldGroups:0,oldComplete:0,oldPartial:0,oldUnassigned:0,v1Complete:0,v1CompleteNotPreserved:0,v1FieldsChanged:0,oldCompleteNotRecovered:0,oldHebrewCompleteNotRecovered:0,oldCandidateNodesNotRecovered:0,oldStrongChanged:0,oldStrongNotRecovered:0,oldStrongSame:0,newStrongGroups:0,assignedNodes:0,reservedLinguisticNodes:0,originalNodes:0,oldUncoveredOriginalNodes:0,newUncoveredOriginalNodes:0,recoveredOriginalNodes:0,newlyUncoveredOriginalNodes:0,conservationFailures:0,uncataloguedMarkers:0});
+ function tally(){return {counts:counters(),fields:hist(),languages:hist(),rules:hist(),issueTypes:hist(),reservePatterns:hist(),examples:hist()}}
+ function sample(t,k,x){const a=t.examples[k]||(t.examples[k]=[]);if(a.length<16)a.push(x)}
+ function combine(t,s){for(const [k,v] of Object.entries(s.counts))inc(t.counts,k,v);for(const k of ["fields","rules","issueTypes","reservePatterns"])for(const [a,b] of Object.entries(s[k]))inc(t[k],a,b);for(const [k,v] of Object.entries(s.languages)){const q=t.languages[k]||(t.languages[k]=hist());for(const [a,b] of Object.entries(v))inc(q,a,b)}for(const [k,arr] of Object.entries(s.examples))for(const x of arr)sample(t,k,x);return t}
+ function buildMap(rows,file,length){const m=new Map();for(const r of rows){if(r.file!==file||!Number.isInteger(r.start)||!Number.isInteger(r.end)||r.start<0||r.end<r.start||r.end>=length||!Array.isArray(r.coords))throw Error("Bloque de catálogo inválido");for(let i=r.start;i<=r.end;i++){const set=m.get(i)||new Set();for(const c of r.coords)set.add(c);m.set(i,set)}}return m}
+ function process(p,coords,file,A,B,D,L,t){
+  const n=t.counts;n.paragraphs++;const markers=p.nodes.filter(x=>x.role==="ordinal-marker");if(!markers.length){for(const x of p.nodes)if(original(x)){n.originalNodes++;n.oldUncoveredOriginalNodes++;n.newUncoveredOriginalNodes++}return null}
+  n.linguisticParagraphs++;
+  const prev=D.groups(p).map(g=>({marker:g.marker,...L.classify(g)})),prevMap=new Map(prev.map(g=>[g.marker,g])),v1=B.reconstruct(p),r=A.reconstruct(p),gs=r.clusters.flatMap(c=>c.groups),v1map=new Map(v1.clusters.flatMap(c=>c.groups).map(g=>[g.markerNode,g])),newmap=new Map(gs.map(g=>[g.markerNode,g])),nodes=new Map(p.nodes.map(x=>[x.ordinal,x])),assigned=new Set(),oldAssigned=new Set(prev.flatMap(g=>g.fields.map(f=>f.ordinal))),loc={file,paragraph:p.ordinal,coordinates:coords};
+  n.markers+=markers.length;n.groups+=gs.length;n.oldGroups+=prev.length;if(!coords.length)n.uncataloguedMarkers+=markers.length;
+  for(const old of prev)n[old.complete?"oldComplete":old.candidate?"oldPartial":"oldUnassigned"]++;
+  for(const g of gs){
+   n[g.complete?"complete":g.fields.length?"partial":"noFields"]++;const l=t.languages[g.language]||(t.languages[g.language]=hist());inc(l,"groups");inc(l,g.complete?"complete":g.fields.length?"partial":"noFields");if(g.legacyComplete)inc(l,"oldComplete");
+   const at={...loc,marker:g.marker,markerNode:g.markerNode};
+   const before=prevMap.get(g.markerNode),first=v1map.get(g.markerNode);
+   if(first?.state==="candidate"){n.v1Complete++;if(!g.complete){n.v1CompleteNotPreserved++;sample(t,"v1CompleteNotPreserved",at)}}
+   for(const f of first?.fields||[])if(!g.fields.some(x=>x.node===f.node&&x.kind===f.kind&&(x.code||"")===(f.code||""))){n.v1FieldsChanged++;sample(t,"v1FieldsChanged",at)}
+   if(before?.complete&&!g.complete){n.oldCompleteNotRecovered++;if(["he","arc"].includes(g.language))n.oldHebrewCompleteNotRecovered++;sample(t,"oldCompleteNotRecovered",at)}
+   n.oldCandidateNodesNotRecovered+=(g.legacyUnrecovered||[]).length;
+   const oldStrong=(before?.fields||[]).filter(f=>f.kind==="strong"),newStrong=g.fields.filter(f=>f.kind==="strong");if(newStrong.length)n.newStrongGroups++;
+   for(const f of oldStrong){if(newStrong.some(x=>x.node===f.ordinal&&x.code===f.code))n.oldStrongSame++;else if(newStrong.length){n.oldStrongChanged++;sample(t,"oldStrongChanged",at)}else{n.oldStrongNotRecovered++;sample(t,"oldStrongNotRecovered",at)}}
+   for(const f of g.fields){if(assigned.has(f.node)||!nodes.has(f.node)||nodes.get(f.node).text!==f.text||nodes.get(f.node).role==="ordinal-marker")throw Error("Asignación no conservativa en "+file+":"+p.ordinal);assigned.add(f.node);inc(t.fields,f.kind)}
+  }
+  for(const x of p.nodes)if(original(x)){n.originalNodes++;const a=oldAssigned.has(x.ordinal),b=assigned.has(x.ordinal);if(!a)n.oldUncoveredOriginalNodes++;if(!b)n.newUncoveredOriginalNodes++;if(!a&&b)n.recoveredOriginalNodes++;if(a&&!b)n.newlyUncoveredOriginalNodes++}
+  const reserved=r.coverage.filter(x=>x.disposition==="reserved_linguistic").map(x=>x.node);n.assignedNodes+=assigned.size;n.reservedLinguisticNodes+=reserved.length;
+  const conserved=r.conserved&&markers.length===gs.length&&newmap.size===markers.length&&markers.every(m=>newmap.has(m.ordinal))&&r.coverage.length===p.nodes.length&&reserved.every(i=>!assigned.has(i));
+  if(!conserved){n.conservationFailures++;sample(t,"conservationFailures",loc);throw Error("Pérdida de estructura en "+file+":"+p.ordinal)}
+  for(const c of r.clusters){inc(t.rules,c.rule,c.groups.length);if(c.reservedNodes.length){const pattern=c.language+":"+c.reservedNodes.map(i=>A.shape(nodes.get(i)).shape).join("|");inc(t.reservePatterns,pattern);sample(t,"reservedClusters",{...loc,markerNodes:c.groups.map(g=>g.markerNode),pattern})}}
+  for(const x of r.issues){inc(t.issueTypes,x.type);sample(t,x.type,{...loc,markerNodes:x.markers||[]})}
+  // All text remains in authenticated original HTML; fields carry exact source ordinal, role and optional normalized code.
+  return {paragraph:p.ordinal,nodeCount:p.nodes.length,coordinates:coords,clusters:r.clusters.map(c=>({rule:c.rule,language:c.language,state:c.state,start:c.start,end:c.end,reservedNodes:c.reservedNodes,groups:c.groups.map(g=>({markerNode:g.markerNode,marker:g.marker,language:g.language,state:g.state,complete:g.complete,fields:g.fields.map(f=>({node:f.node,kind:f.kind,lang:f.lang,...(f.code?{code:f.code}:{}),...(f.evidence?{evidence:f.evidence}:{})})),legacyCandidates:g.legacyCandidates,legacyUnrecovered:g.legacyUnrecovered}))})),reservedLinguisticNodes:reserved,issues:r.issues};
+ }
+ function hebControl(r){const gs=r.clusters.flatMap(c=>c.groups),check=(m,k,v)=>gs.filter(g=>g.marker===m).length===1&&gs.find(g=>g.marker===m).fields.some(f=>f.kind===k&&(f.code||f.text.trim()).normalize("NFC")===v.normalize("NFC"));return {articleSurface:check(5,"surface","ὁ"),articleStrong:check(5,"strong","G3588"),godSurface:check(6,"surface","θεὸς"),godStrong:check(6,"strong","G2316"),spokenSurface:check(7,"surface","λαλήσας"),spokenLemma:check(7,"lemma","λαλέω"),spokenStrong:check(7,"strong","G2980")}}
+ function verifyTotal(t,bytes,coords,files){const c=t.counts;return {files:files===N,bytes:bytes===BASE.bytes,paragraphs:c.paragraphs===BASE.paragraphs,markers:c.markers===BASE.markers,groups:c.groups===c.markers,oldGroups:c.oldGroups===BASE.markers,oldClassification:c.oldComplete===BASE.oldComplete&&c.oldPartial===BASE.oldPartial&&c.oldUnassigned===BASE.oldUnassigned,classification:c.complete+c.partial+c.noFields===c.groups,coordinates:coords===BASE.coordinates,conservation:c.conservationFailures===0,priorCandidatePreservation:c.v1CompleteNotPreserved===0&&c.v1FieldsChanged===0,originalNodeReconciliation:c.oldUncoveredOriginalNodes-c.recoveredOriginalNodes+c.newlyUncoveredOriginalNodes===c.newUncoveredOriginalNodes}}
+ return {VERSION,ENGINE,SCHEMA,REPORT,N,BASE,tally,combine,buildMap,process,hebControl,verifyTotal};
+})();if(typeof module==="object"&&module.exports)module.exports=api;else root.SNBDA0963=api})(globalThis);
