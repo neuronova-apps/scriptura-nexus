@@ -1,0 +1,1 @@
+"use strict";(function(){try{if(new URLSearchParams(location.search).get("historico")==="1")return;if(localStorage.getItem("sn-bda-interlineal-0966-active")==="1")location.replace("consulta-0965.html"+location.hash)}catch{}})();
