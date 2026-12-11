@@ -1,0 +1,3 @@
+# SN-UI-08.2 — Normalización visual del español interlineal
+
+Se colapsan las secuencias de espacios, tabulaciones y saltos de línea exclusivamente al crear los nodos de texto de la vista española. La regla CSS white-space:normal permite el ajuste natural al ancho disponible. Se mantienen el contenido no blanco, la secuencia de marcadores, signos y relaciones; sourceSequence y la inspección de nodos íntegros permanecen intactas. No se modifica la tabla, el motor, el catálogo, el cotejo, las fuentes privadas ni la sesión. Cuatro muestras sintéticas de renderizado y verificaciones CSS; no constituyen inspección del corpus privado ni validación visual física. Recursos CSS/JS versionados para evitar reutilizar caché anterior.

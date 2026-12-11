@@ -28,7 +28,7 @@
   const section=el(d,parent,"section",undefined,"il-aligned"),seq=el(d,section,"div",undefined,"il965-sequence");
   el(d,seq,"p","Español y marcadores en el orden del HTML (contexto, no alineación individual certificada).","il-note");
   const line=el(d,seq,"div",undefined,"il965-spanish");
-  for(const n of sourceSequence(p,M.spanish)){if(n.kind==="spanish")line.append(d.createTextNode(n.text));else el(d,line,"span",n.kind==="marker"?" ["+n.text+"] ": " "+n.text+" ",n.kind==="marker"?"il965-number":"il965-relation")}
+  for(const n of sourceSequence(p,M.spanish)){if(n.kind==="spanish")line.append(d.createTextNode(n.text.replace(/\s+/gu," ")));else el(d,line,"span",n.kind==="marker"?" ["+n.text+"] ": " "+n.text+" ",n.kind==="marker"?"il965-number":"il965-relation")}
   const items=order(view.items,mode);if(!items.length)return section;
   el(d,section,"p",mode==="numeric"?"Orden numérico de los marcadores; no equivale a una edición crítica en orden original.":"Orden documental de los marcadores, tal como aparecen en el HTML.","il-note");
   const wrap=el(d,section,"div",undefined,"il-scroll");wrap.tabIndex=0;const table=el(d,wrap,"table",undefined,"il-matrix");table.dir="ltr";const body=el(d,table,"tbody"),detail=el(d,section,"div",undefined,"il-selection"),buttons=[];

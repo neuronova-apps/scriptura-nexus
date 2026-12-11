@@ -147,3 +147,32 @@ test("interlineal actualizado inicia en Génesis sin texto y conserva enlaces ex
 
 
 test("selector de orden del interlineal permanece en validación y conserva ambos modos",()=>{const p="biblioteca-documental/interlineal/",h=fs.readFileSync(p+"consulta-0965.html","utf8"),a=fs.readFileSync(p+"consulta-0965-app.js","utf8");const form=h.match(/<form id="lookup">[\s\S]*?<\/form>/)[0],panel=h.slice(h.indexOf('<details id="reservePanel">'));assert.doesNotMatch(form,/id="order"/);assert.equal(h.split('id="order"').length,2);assert.match(panel,/<select id="order"><option value="document" selected>Documental<\/option><option value="numeric">Numérico de marcadores<\/option><\/select>/);assert.match(a,/\$\("order"\)\.onchange=\(\)=>\{if\(ctx&&last\)op\(m=>display\(m,last\)\)\}/);assert.match(a,/W.render\(document,a,p,view,\$\("order"\).value/);assert.match(a,/select\("GEN.1.1"\)\|\|select\(coords\[0\]\);return null/)});
+
+
+test("texto español compacto preserva nodos, marcadores y relaciones",()=>{
+ const p="biblioteca-documental/interlineal/",W=require("../"+p+"presentacion-0965.js"),M=require("../"+p+"catalogo-0932.js");
+ const css=fs.readFileSync(p+"presentacion-0965.css","utf8"),html=fs.readFileSync(p+"consulta-0965.html","utf8");
+ assert.match(css,/\.il965-spanish\{[^}]*white-space:normal;/);
+ assert.match(css,/\.il-raw li\{white-space:pre-wrap\}/);
+ assert.match(html,/presentacion-0965\.css\?v=ui8-2/);assert.match(html,/presentacion-0965\.js\?v=ui8-2/);
+ function element(tag){return {tag,children:[],append(...children){this.children.push(...children)},textContent:"",className:""}}
+ const d={createElement:element,createTextNode:text=>({textContent:text})};
+ const fixtures=[
+  [["spanish-candidate"," \n\tEn"],["ordinal-marker","1"],["spanish-candidate"," el "],["relation-marker","→"],["spanish-candidate","principio"],["ordinal-marker","2"],["spanish-candidate","\n\n\tcreó Dios\u00a0\u00a0"],["ordinal-marker","3"],["spanish-candidate","\n\t."]],
+  [["spanish-candidate","Y la tierra"],["ordinal-marker","1"],["spanish-candidate","\r\n\t sin orden"],["relation-marker","←"],["spanish-candidate","\u00a0vacía, y\n"],["ordinal-marker","2"],["spanish-candidate","\tlas aguas."]],
+  [["spanish-candidate","Y llamó"],["ordinal-marker","1"],["spanish-candidate","\n  Dios"],["relation-marker","•"],["spanish-candidate"," día: un día."]],
+  [["spanish-candidate","Entonces dijo Dios:"],["ordinal-marker","1"],["spanish-candidate","\n\n\tHaya expansión"],["relation-marker","→"],["spanish-candidate","\u00a0en medio de las aguas."]]
+ ];
+ for(const rows of fixtures){
+  const nodes=rows.map(([role,text],ordinal)=>({ordinal,role,text,tag:"#text"})),paragraph={nodes},snapshot=JSON.stringify(paragraph);
+  const before=W.sourceSequence(paragraph,M.spanish);
+  const section=W.render(d,element("root"),paragraph,{items:[]},"document","GEN.1.1",null,null,M);
+  const line=section.children[0].children[1];
+  assert.equal(line.className,"il965-spanish");
+  assert.deepEqual(line.children.map(n=>n.textContent),before.map(n=>n.kind==="spanish"?n.text.replace(/\s+/gu," "):n.kind==="marker"?" ["+n.text+"] ":" "+n.text+" "));
+  assert.equal(line.children.map(n=>n.textContent).join("").replace(/\s/gu,""),before.map(n=>n.kind==="marker"?"["+n.text+"]":n.text).join("").replace(/\s/gu,""));
+  assert.equal(JSON.stringify(paragraph),snapshot);
+  assert.deepEqual(W.sourceSequence(paragraph,M.spanish),before);
+  assert.ok(line.children.every(n=>!/[\r\n\t\u00a0]/u.test(n.textContent)));
+ }
+});
