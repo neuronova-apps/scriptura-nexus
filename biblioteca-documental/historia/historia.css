@@ -9,3 +9,5 @@
 #reader .hfc-reading p,#reader .hfc-reading li,#reader .hfc-complement p{max-width:none;text-align:justify;text-align-last:start;white-space:normal;hyphens:auto;overflow-wrap:break-word}
 #reader .hfc-table-scroll th,#reader .hfc-table-scroll td,#reader .hfc-reading h3,#reader .hfc-reading h4,#reader .hfc-reading h5,#reader .hfc-reading h6,#reader .hfc-study-section>summary{text-align:start;hyphens:manual}
 #reader .hfc-reading pre,#reader .hfc-complement pre{white-space:pre-wrap;text-align:start}
+
+#documentChoice,#browseMode{width:100%;max-width:100%}.hfc-document-group{display:grid;gap:.45rem;min-width:0}.hfc-document-group h3{font-size:1rem;margin:.65rem 0 .2rem}.hfc-document-group button{white-space:normal;overflow-wrap:anywhere}#indexHint{margin:.45rem 0 1rem;padding:.6rem;border-inline-start:2px solid var(--line)}#indexHint p{margin:0 0 .45rem;font-size:.9rem}#indexHelp{font-size:.9rem}@media(max-width:600px){#documentPanel .fields{grid-template-columns:1fr}.hfc-section-nav{display:grid;grid-template-columns:1fr;gap:.5rem}.hfc-section-nav button{justify-self:start}}

@@ -1,0 +1,3 @@
+# SN-BDA-10.2.5 · Consulta móvil y cabeceras de lectura
+
+Se reconocen las cabeceras administrativas de los documentos, también las etiquetas Markdown consecutivas y los saltos de línea explícitos. Se trasladan a Detalles técnicos sin alterar los originales. La selección de documento agrupa estudios doctrinales y bloques históricos y evita mostrar una lista extensa de entrada. Explorar por permanece disponible con el corpus local; los índices adicionales se habilitan tras recuperar su paquete independiente. No se inventan registros ni se modifica el cifrado. Se mantiene la justificación. Las pruebas de clasificación son sintéticas; el corpus real permanece privado.
