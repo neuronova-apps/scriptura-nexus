@@ -1,0 +1,3 @@
+# SN-BDA-10.2.6 · Catálogos funcionales
+
+Se agrupan las perspectivas con nombres de uso ordinario. Las entradas adicionales, el balance, las referencias sin título ni localizador y las reservas de control quedan en una opción técnica contraída. Las fichas muestran títulos registrados o recuperados mediante coincidencia inequívoca con referencias de los propios documentos. No se inventan autores, títulos ni estados de cotejo. Los localizadores HTTP(S) se pueden abrir, se advierte si no existe título identificado y se conserva el dato original. Se filtra por estudio y se enlazan fuentes y documentos en ambas direcciones. Lectores, custodia y recuperación global sin cambios. Pruebas sintéticas; falta comprobar el corpus cifrado real.
