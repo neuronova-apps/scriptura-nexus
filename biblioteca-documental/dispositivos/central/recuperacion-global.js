@@ -1,0 +1,50 @@
+"use strict";
+(function(root){
+ const OWNER="documentos-locales-v1",BIBLE="biblioteca-local",BHASH="19847fdb64e0c2b2b659802e910a6ba3c8b9c017115d2e94ea4369d2b3e2bef6";
+ const names=["Biblia","Documentos bíblicos","Strong","Diccionario bíblico","Biblia de estudio","Interlineal LBLA","Historia de la fe cristiana"];
+ const error=e=>String(e?.message||e?.name||"No se pudo autenticar la colección.");
+ function requireToken(t){if(!/^github_pat_[A-Za-z0-9_]+$/.test(t))throw Error("Faltan recursos locales. Introduce una credencial GitHub de solo lectura del repositorio privado.");return t}
+ async function collection(P,key,token,guard){let b=await P.read(),restored=false;if(!b){const c=P.remote(requireToken(token));await c.check();b=await c.get(await c.meta());await P.unpack(await P.unseal(key,b));guard();await P.save(b);restored=true}const reopened=await P.read();if(!reopened)throw Error("La colección no se conservó.");await P.unpack(await P.unseal(key,reopened));guard();return restored}
+ async function history(D,key,token,guard,status){const M=D.SNBDA10,I=D.SNBDA102,R=D.SNBDA10Remote;let h=await M.read(),i=await I.read(),p=h?await M.open(key,h,guard):null,q=i?await I.open(key,i,guard):null,newH=null,newI=null;
+  if(!p?.acceptance){status("Historia: recuperando estudios y bloques…");const c=R.client(requireToken(token)),a=await c.availability();if(!a.active)throw Error("No existe respaldo de Historia.");newH=await c.download(()=>guard(),a.commit);p=await M.open(key,newH,guard)}
+  if(!q){status("Historia: recuperando índices…");const c=R.indexClient(requireToken(token)),a=await c.availability();if(!a.active)throw Error("No existe respaldo de índices.");newI=await c.download(()=>guard(),a.commit);q=await I.open(key,newI,guard)}
+  if(!p?.acceptance||p.rows.length!==37||q.rows.length!==10)throw Error("Inventario de Historia incompatible.");guard();if(newH)await M.save(newH,guard,true);if(newI)await I.save(newI,guard);
+  p=await M.open(key,await M.read(),guard);q=await I.open(key,await I.read(),guard);if(!p.acceptance||p.rows.length!==37||q.rows.length!==10)throw Error("Historia no se conservó al reabrir.");
+ }
+ async function interlineal(D,V,token,pass,other,status,guard){
+  const P=D.SNBDA09Custody,C=D.SNBDA09IndexCache,X=D.SNBDA09Cross,R=D.SNBDA0963,T=D.SNBDA0963Store,Q=D.SNBDA0964,F=D.SNBDA0966,Compat=D.SNBDA110Compat,key=V.sessionKey();
+  await D.SNBDA110.prepare(V,token,pass,other,status,(n,m)=>status("Interlineal: "+n+" / "+m),guard);
+  const blob=await P.read(),o=await P.open(key,blob),r=await C.read(o.m.id+"|09.3-index-3"),rows=await C.unseal(key,o.m.id+"|09.3-index-3",r),ch=await T.hash(new TextEncoder().encode(JSON.stringify(rows))),dictionary=await X.readDictionary(key,D.SNStrongES.validate,guard);
+  if(o.m.files.length!==188||new Set(rows.flatMap(x=>x.coords)).size!==31005||rows.reduce((n,x)=>n+x.groups,0)!==677840)throw Error("Base de Interlineal incompatible.");
+  const c={key,collection:o.m.id,ch,prefix:o.m.id+"|"+ch+"|"+R.VERSION,dh:dictionary.identity.sha256,bhash:BHASH,sourceHashes:o.m.files.map(f=>f.sha256)};
+  const bind=()=>{c.outPrefix=c.prefix+"|"+Q.VERSION+"|"+c.mh+"|"+c.dh+"|"+BHASH};
+  const mr=await T.read(c.prefix+"|manifest"),alternate=await Compat.read(key,c.prefix,T);if(alternate)c.dh=alternate.identity.sha256;
+  let rs=null;if(mr){c.mh=mr.digest;bind();const ar=await T.read(c.outPrefix+"|manifest");if(ar){c.ah=ar.digest;const list=[];for(const k of F.keys(c)){guard();const x=await T.read(k);if(!x)break;list.push(x)}if(list.length===379)rs=list}}
+  let downloaded=false;
+  if(!rs){status("Interlineal: recuperando edición final y cotejo…");const remote=D.SNBDA0966Remote.client(requireToken(token)),a=await remote.availability();if(!a.active)throw Error("No existe respaldo final de Interlineal.");const p=await F.unpack(await remote.download((n,m)=>{guard();status("Interlineal: fragmento "+n+" / "+m)},a.commit));c.mh=p.header.manifestHash;c.ah=p.header.auditHash;c.dh=(await Compat.select(c,p.records,T,Q,token,a.commit,status,guard)).hash;bind();rs=p.records;downloaded=true}
+  status("Interlineal: verificando originales y registros…");for(let i=0;i<188;i++){guard();await P.original(key,blob,o,i);if(i%16===0)status("Interlineal: originales "+(i+1)+" / 188")}
+  await F.verify(rs,c,R,Q,T,guard,(n,m)=>status("Interlineal: pares verificados "+n+" / "+m));
+  if(downloaded){const ids=F.keys(c);for(let j=0;j<ids.length;j++){guard();const old=await T.read(ids[j]);if(old){if(old.digest!==rs[j].digest)throw Error("Interlineal local distinto: se conserva sin sobrescribir.");await T.unseal(key,ids[j],old)}}for(let j=0;j<ids.length;j++){guard();if(!await T.read(ids[j]))await T.add(ids[j],rs[j],guard);const back=await T.read(ids[j]);if(back?.digest!==rs[j].digest)throw Error("Registro no conservado.");await T.unseal(key,ids[j],back);if(j%16===0)status("Interlineal: guardando "+(j+1)+" / 379")}}
+  const m=await T.read(c.prefix+"|manifest"),a=await T.read(c.outPrefix+"|manifest");if(m?.digest!==c.mh||a?.digest!==c.ah)throw Error("Manifiestos no conservados.");await T.unseal(key,c.prefix+"|manifest",m);await T.unseal(key,c.outPrefix+"|manifest",a);guard();try{D.localStorage.setItem(F.FLAG,"1")}catch{} 
+ }
+ async function executeModules(tasks,status=()=>{}){const results=[];for(const [name,fn] of tasks){status("Comprobando "+name+"…");try{await fn();results.push({name,ok:true})}catch(e){results.push({name,ok:false,error:error(e)})}}return results}
+ async function restore({stores,token,biblePass,docsPass,remember,validate,status=()=>{}},D=root){
+  const S=D.SNBDASession,P=D.SNBDAPortable,missing=[];for(const s of stores){const x=await s.v.inspect();if(!x.configured||x.files!==s.count)missing.push(s)}
+  if(missing.length){status("Recuperando la biblioteca base…");const file=await D.SNBDAcentral.client(requireToken(token)).download((n,m)=>status("Biblioteca base: fragmento "+n+" / "+m)),snaps=await P.decode(file);if(snaps.length!==2||stores.some(s=>snaps.find(x=>x.owner===s.owner)?.entries.length!==s.count))throw Error("Inventario central incompatible.");for(const s of missing){const pass=s.owner===BIBLE?biblePass||docsPass:docsPass||biblePass;await s.v.recover(snaps.find(x=>x.owner===s.owner),pass,(id,b)=>validate(s,id,b))}}
+  const BV=stores.find(s=>s.owner===BIBLE).v,V=stores.find(s=>s.owner===OWNER).v,bp=biblePass||docsPass,dp=docsPass||biblePass;let session;
+  if(bp&&dp){session=await S.start(V,OWNER,dp,bp,remember,"unlock");await BV.unlock(bp,"unlock")}else{const doc=await S.resume(V,OWNER),bib=await S.resume(BV,BIBLE);if(!doc||!bib)throw Error("Introduce las frases originales de la biblioteca. No se han sustituido archivos.");session=doc}
+  const guard=()=>{if(!V.isUnlocked()||!BV.isUnlocked())throw Error("Sesión cerrada.")},key=V.sessionKey();guard();
+  // Verify the complete base; counts alone are not authentication.
+  for(const s of stores){const info=await s.v.inspect();if(info.files!==s.count)throw Error("Biblioteca base incompleta.");for(const e of info.entries){guard();const b=await s.v.get(e.id,e.bytes);if(!b)throw Error("No se pudo autenticar "+s.label+".");await validate(s,e.id,b)}}
+  const results=[{name:names[0],ok:true},{name:names[1],ok:true},...await executeModules([
+   [names[2],()=>D.SNBDA110.strong(key,token,status,guard)],
+   [names[3],()=>collection(D.SNBDA07Private,key,token,guard)],
+   [names[4],()=>collection(D.SNBDA08Private,key,token,guard)],
+   [names[5],()=>interlineal(D,V,token,dp,bp,status,guard)],
+   [names[6],()=>history(D,key,token,guard,status)]
+  ],status)];
+  let sessionVerified=false;if(session.mode!=="manual"){const freshV=D.SNPBibleVault(OWNER),freshB=D.SNPBibleVault(BIBLE);try{sessionVerified=!!(await S.resume(freshV,OWNER))&&!!(await S.resume(freshB,BIBLE))}finally{freshV.lock();freshB.lock()}}
+  return {results,complete:results.every(x=>x.ok)&&sessionVerified,sessionVerified};
+ }
+ const api={restore,executeModules,collection,history,interlineal,names};if(typeof module==="object"&&module.exports)module.exports=api;else root.SNBDAAllRecovery=api;
+})(globalThis);
