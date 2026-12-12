@@ -38,8 +38,8 @@
   for(const s of stores){const info=await s.v.inspect();if(info.files!==s.count)throw Error("Biblioteca base incompleta.");for(const e of info.entries){guard();const b=await s.v.get(e.id,e.bytes);if(!b)throw Error("No se pudo autenticar "+s.label+".");await validate(s,e.id,b)}}
   const results=[{name:names[0],ok:true},{name:names[1],ok:true},...await executeModules([
    [names[2],()=>D.SNBDA110.strong(key,token,status,guard)],
-   [names[3],()=>collection(D.SNBDA07Private,key,token,guard)],
-   [names[4],()=>collection(D.SNBDA08Private,key,token,guard)],
+   [names[3],async()=>{await collection(D.SNBDA07Private,key,token,guard);await D.SNBDACatalogBuild.ensure("dictionary",key,await D.SNBDA07Private.read(),status,guard,D)}],
+   [names[4],async()=>{await collection(D.SNBDA08Private,key,token,guard);await D.SNBDACatalogBuild.ensure("study",key,await D.SNBDA08Private.read(),status,guard,D)}],
    [names[5],()=>interlineal(D,V,token,dp,bp,status,guard)],
    [names[6],()=>history(D,key,token,guard,status)]
   ],status)];
