@@ -39,5 +39,6 @@
  const db=()=>new Promise((ok,no)=>{const r=indexedDB.open("sn-bda-hfc-indices-v1",1);r.onupgradeneeded=()=>r.result.createObjectStore("data");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(Error("Cierra otras pestañas."))});
  async function read(){const d=await db();try{return await new Promise((ok,no)=>{const r=d.transaction("data").objectStore("data").get("indices");r.onsuccess=()=>ok(r.result||null);r.onerror=()=>no(r.error)})}finally{d.close()}}
  async function save(b,guard=()=>{}){const d=await db();try{guard();await new Promise((ok,no)=>{const tx=d.transaction("data","readwrite");tx.oncomplete=ok;tx.onabort=()=>no(Error("No se guardaron los índices: ya existe una copia o falta espacio."));tx.objectStore("data").add(b,"indices")})}finally{d.close()}}
- const api={EXPECTED,SCHEMA,prepare,validate,audit,shape,seal,open,read,save};if(typeof module==="object"&&module.exports)module.exports=api;else root.SNBDA102=api;
+ function sources(p){if(p?.schema!==SCHEMA||p.rows.length!==names.length)throw Error("Colección de índices incompatible.");return new Map(p.rows.map(r=>[r.name,parse(bytes(r.data))]))}
+ const api={EXPECTED,SCHEMA,prepare,validate,audit,shape,seal,open,read,save,sources};if(typeof module==="object"&&module.exports)module.exports=api;else root.SNBDA102=api;
 })(globalThis);

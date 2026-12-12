@@ -14,3 +14,20 @@ test("ampliación conserva la clave original de IndexedDB",()=>{const s=fs.readF
 const I=require("../biblioteca-documental/historia/indices.js");
 test("diez índices admitidos por huella fija, no contiene fuentes",async()=>{assert.equal(Object.keys(I.EXPECTED).length,10);assert.ok(Object.values(I.EXPECTED).every(x=>/^[a-f0-9]{64}$/.test(x)));await assert.rejects(()=>I.prepare([]),/diez/);const files=Object.keys(I.EXPECTED).map(n=>new File(["{}"],n));await assert.rejects(()=>I.prepare(files),/Huella no coincidente/);assert.deepEqual(I.shape([{id:1,titulo:"privado"}]),{type:"array",count:1,fields:["id","titulo"]})});
 test("custodia de índices separada y tipo remoto estricto",()=>{const s=fs.readFileSync("biblioteca-documental/historia/indices.js","utf8"),r=fs.readFileSync("biblioteca-documental/historia/remoto.js","utf8");assert.match(s,/sn-bda-hfc-indices-v1/);assert.match(r,/historia-fe\/indices\/manifest\.json/);assert.match(r,/collectionType:type/);assert.doesNotThrow(()=>new vm.Script(s));const ctx={TextEncoder,TextDecoder};ctx.globalThis=ctx;vm.runInNewContext(r,ctx);const m={schema:"SN-BDA-10-REMOTE-1",bytes:29,collectionType:"HFC-INDICES",parts:[{index:0,bytes:29,blob:"a".repeat(40),sha256:"b".repeat(64)}]};assert.throws(()=>ctx.SNBDA10Remote.manifest(m),/incompatible/);assert.equal(ctx.SNBDA10Remote.manifest(m,"HFC-INDICES").collectionType,"HFC-INDICES")});
+
+const B=require("../biblioteca-documental/historia/consulta.js");
+test("consulta de índices: vínculos por identificador y huella, búsquedas y reservas",()=>{
+ const docs=[{id:"DOC-001",title:"Trinidad",sha256:"a"},{id:"HFC-BLOQ-01",title:"Iglesia apostólica",sha256:"b"}],data=new Map(Object.keys(I.EXPECTED).map(k=>[k,{}])),set=(k,v)=>data.set("SN_HFC_RD_"+k+".json",v);
+ set("04_CATALOGO_MAESTRO",{documentos:[{id:"DOC-001",sha256:"a",tradiciones_cristianas:["Tradición de prueba"],documentos_relacionados:["HFC-BLOQ-01"]},{id:"HFC-BLOQ-01",sha256:"errónea"}]});
+ set("04_INDICE_DOCTRINAL_CONFESIONAL",{doctrinas:[{titulo:"Trinidad",documento_principal:"DOC-001",bloques_historicos_vinculados:["HFC-BLOQ-01"],perspectiva_editorial:"Con reservas"}]});
+ set("04_INDICE_HISTORICO",{tradiciones_cristianas:[{tradicion:"Tradición de prueba"}],personajes_integrados:["Personaje"],concilios_integrados:[{nombre:"Concilio",docs:["DOC-001","DOC-999"]}]});
+ set("04_RELACIONES_DOCUMENTALES",{relaciones_internas:[{origen:"DOC-001",destino:"HFC-BLOQ-01",tipo:"contexto"}]});
+ set("05_CONCILIACION_FINAL_FUENTES",{obras_unicas_definitivas:7,rectificacion_src:[{titulo:"Fuente",estado_final_rd05:"parcial"}]});
+ const model=B.build(data,docs);assert.equal(model.stats.catalog,1);assert.equal(model.stats.documents,2);assert.ok(model.stats.issues.length);
+ assert.deepEqual(B.search(model.sections.get("doctrina"),"TRINIDAD reservas")[0].ids,["DOC-001","HFC-BLOQ-01"]);
+ assert.deepEqual(model.sections.get("tradiciones").entries[0].ids,["DOC-001"]);assert.deepEqual(model.sections.get("concilios").entries[0].ids,["DOC-001"]);
+ assert.deepEqual(B.related(model,"DOC-001").ids,["HFC-BLOQ-01"]);assert.equal(model.sections.get("balance").entries[0].details[0].value,"7");
+ assert.deepEqual(B.docIds("XDOC-001 DOC-0012 DOC-001A HFC-BLOQ-01",model.known),["HFC-BLOQ-01"]);
+ assert.deepEqual(model.sections.get("fuentesHistoricas").entries[0].details.map(d=>d.value),["Fuente","parcial"]);
+});
+test("consulta privada no persiste textos ni genera HTML de los índices",()=>{const s=fs.readFileSync("biblioteca-documental/historia/consulta.js","utf8"),a=fs.readFileSync("biblioteca-documental/historia/app.js","utf8"),h=fs.readFileSync("biblioteca-documental/historia/index.html","utf8");assert.doesNotMatch(s,/innerHTML|localStorage|indexedDB|fetch\(/);assert.match(a,/indexPack=indexStored=browseModel=null/);assert.match(a,/browseModel=B.build\(I.sources\(indexPack\),docs\)/);assert.match(h,/consulta\.js\?v=1021/);assert.doesNotThrow(()=>new vm.Script(s));assert.doesNotThrow(()=>new vm.Script(a))});
