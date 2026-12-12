@@ -9,6 +9,17 @@
  const blockLabel=/^(?:criterios de aceptacion|registro de versiones|historial de versiones|control de cambios|registro de cambios|siguiente recurso previsto|siguientes recursos previstos|siguiente paso del proyecto|estado de auditoria|estado de validacion tecnica|estado de aceptacion documental|integracion sqlite y pruebas de regresion|modelo de datos propuesto)\s*:/;
  const listLine=/^\s*(?:[-+*]|\d+[.)])\s+/;
  function administrativeTable(line){const a=line.trim().replace(/^\||\|$/g,"").split("|").map(normal);return a.length>=2&&((a.includes("version")&&a.includes("fecha")&&(a.includes("estado")||a.includes("alcance")||a.includes("cambios")))||(a.includes("entidad logica propuesta")&&a.includes("campos minimos")))}
+ // Fichas iniciales con etiquetas Markdown, no párrafos doctrinales.
+ const metadataLabels=new Set(["proyecto","modulo","area","codigo","version","estado","edicion biblica de referencia","archivo original intacto","archivo revisado","archivo","dependencias","alcance","sha-256","sha256","fecha","fecha de revision","titulo","documento","ruta","autor","responsable","fuente de referencia"]);
+ function metadataLine(line){
+  const x=line.trim(),matches=[...x.matchAll(/(?:\*\*|__)([^*\n_]+?)(?:\*\*|__)\s*:?/g)];
+  const names=matches.map(m=>normal(m[1]));
+  const first=/^(?:\*\*|__)([^*\n_]+?)(?:\*\*|__)\s*:?/.exec(x);
+  if(!first||!metadataLabels.has(normal(first[1])))return false;
+  // A single leading field must have an explicit colon; avoid emphasis in ordinary prose.
+  if(!/^(?:\*\*|__)[^*\n_]+?(?::(?:\*\*|__)|(?:\*\*|__)\s*:)/.test(x))return false;
+  return names.filter(n=>metadataLabels.has(n)).length>=2||/^(?:proyecto|modulo|area|codigo|version|estado|archivo(?: original intacto| revisado)?|dependencias|alcance|edicion biblica de referencia|sha-256|sha256|fecha(?: de revision)?|ruta|titulo|documento|responsable|autor|fuente de referencia)$/.test(normal(first[1]))
+ }
  const labelTechnical=new Set(["Referencias bíblicas registradas","Fuentes bibliográficas registradas","Estado de aceptación","Nivel registrado","Estado registrado","Estado final RD-05","Observación final RD-05","Cotejo sustantivo","Clasificación","Tipo de relación","Disponibilidad","Menciones registradas","Entradas brutas recibidas","Estados finales"]);
  const rawFlag=new Set(["Referencias bíblicas registradas","Fuentes bibliográficas registradas"]);
  function fields(details,title,accepted=false){
@@ -22,14 +33,15 @@
  }
  function sections(text,title){
   const s=String(text??"").replace(/^\uFEFF?---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/,""),lines=s.split(/\r?\n/);
-  const main=[],tech=[];let level=0,first=true,fence=null,block=false,follow=false,table=false;
+  const main=[],tech=[];let level=0,first=true,fence=null,block=false,follow=false,table=false,preamble=true,metadataContinuation=false;
   for(let i=0;i<lines.length;i++){
    const line=lines[i],trim=line.trim(),f=/^\s*(\x60{3,}|~{3,})/.exec(line);
    if(f){if(!fence)fence=f[1][0];else if(fence===f[1][0])fence=null;(level||block||table?tech:main).push(line);first=false;continue}
    const m=!fence&&/^(#{1,6})\s+(.+?)\s*$/.exec(line);
-   if(m){const n=m[1].length,heading=fold(m[2]);block=follow=table=false;if(first&&n===1&&heading===fold(title)){first=false;continue}if(level&&n<=level)level=0;if(!level&&technicalTitle(m[2]))level=n;(level?tech:main).push(m[1]+" "+plain(m[2]));first=false;continue}
+   if(m){const n=m[1].length,heading=fold(m[2]);block=follow=table=false;if(first&&n===1&&heading===fold(title)){first=false;continue}preamble=false;metadataContinuation=false;if(level&&n<=level)level=0;if(!level&&technicalTitle(m[2]))level=n;(level?tech:main).push(m[1]+" "+plain(m[2]));first=false;continue}
    if(fence||level){(level||block||table?tech:main).push(line);continue}
-   if(!trim){(block||follow||table?tech:main).push(line);block=table=false;continue}
+   if(!trim){(block||follow||table||metadataContinuation?tech:main).push(line);block=table=metadataContinuation=false;continue}
+   if(preamble&&(metadataLine(line)||metadataContinuation)){tech.push(line);metadataContinuation=/\\\s*$/.test(line)||/ {2,}$/.test(line);first=false;continue}
    const labeled=normal(trim.replace(/:\s*$/,"::")),label=blockLabel.test(labeled);
    if(label){block=true;follow=/^(?:registro|historial|control) de (?:versiones|cambios)\s*:/.test(labeled);tech.push(line);first=false;continue}
    if(follow&&listLine.test(line)){block=true;tech.push(line);first=false;continue}
