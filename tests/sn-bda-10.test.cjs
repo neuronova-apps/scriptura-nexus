@@ -63,3 +63,17 @@ test("ficha inicial con etiquetas y saltos Markdown se traslada sin perder alcan
  const z=L.sections("# Tema\n\n**Dios** es uno.\n\n## 1. Estudio\n\nContenido.","Tema");assert.match(z.main,/Dios/);
 });
 test("consulta base disponible sin índices y retorno explícito a lista",()=>{const a=fs.readFileSync("biblioteca-documental/historia/app.js","utf8"),h=fs.readFileSync("biblioteca-documental/historia/index.html","utf8");assert.match(a,/indexBrowse"\).hidden=!pack\|\|!V.isUnlocked/);assert.match(a,/doc-hfc/);assert.match(a,/doc-history/);assert.match(a,/populateModes\(\);query\(\)/);assert.match(a,/readerBack"\).onclick/);assert.match(h,/id="indexMissing"/);assert.match(h,/id="openIndexRecovery"/);assert.match(h,/id="filter"/);assert.doesNotThrow(()=>new vm.Script(a))});
+
+const HR=require("../biblioteca-documental/historia/recuperacion.js");
+test("recuperación de Historia conjunta, sin descargas si existen copias y sin sobrescritura",async()=>{
+ for(const missing of [true,false]){
+  let profile=!missing,body=missing?null:"h",ix=missing?null:"i",calls=[],unlocked=false;
+  const v={inspect:async()=>({configured:profile}),recover:async(s,p,validate)=>{calls.push("base");assert.equal(p,"frase");profile=true;await validate("d",1)},unlock:async(p,m)=>{assert.equal(m,"unlock");unlocked=true},isUnlocked:()=>unlocked,sessionKey:()=>1};
+  const M={read:async()=>body,open:async(k,b)=>{assert.equal(b,"h");return {acceptance:true,rows:Array(37)}},save:async(b,g,a)=>{g();assert.equal(a,true);assert.equal(body,null);calls.push("save-h");body=b}},I={read:async()=>ix,open:async(k,b)=>{assert.equal(b,"i");return {rows:Array(10)}},save:async(b,g)=>{g();assert.equal(ix,null);calls.push("save-i");ix=b}};
+  const remote=(type,b)=>()=>({availability:async()=>({active:true,commit:"c"}),download:async()=>{calls.push(type);return b}});
+  const deps={SNBDA10:M,SNBDA102:I,SNBDA10Remote:{client:remote("history","h"),indexClient:remote("indices","i")},SNBDAcentral:{client:()=>({download:async()=>{calls.push("central");return "backup"}})},SNBDAPortable:{decode:async()=>[{owner:"documentos-locales-v1",entries:Array(74)},{owner:"biblioteca-local",entries:Array(10)}]},SNBDADocs:{validate:async()=>{}},SNBDASession:{startIndependent:async()=>({mode:"trusted"})},SNPBibleVault:()=>({resumeSession:async()=>calls.push("reopen"),sessionKey:()=>1,lock(){}})};
+  const result=await HR.restore(v,missing?"token":"","frase","",true,()=>{},deps);
+  assert.equal(result.documents,37);assert.equal(result.indices,10);assert.deepEqual(calls,missing?["central","base","history","indices","save-h","save-i","reopen"]:["reopen"]);
+ }
+});
+test("acceso directo a recuperación y scripts locales sin guardar credencial",()=>{const h=fs.readFileSync("biblioteca-documental/historia/index.html","utf8"),c=fs.readFileSync("biblioteca-documental/dispositivos/central/index.html","utf8"),s=fs.readFileSync("biblioteca-documental/historia/recuperacion.js","utf8");assert.match(h,/destino=historia/);assert.match(c,/id="recoverHistory"/);assert.match(c,/recuperacion\.js\?v=1061/);assert.doesNotMatch(s,/localStorage|sessionStorage|\.purge\(|"create"/);assert.doesNotThrow(()=>new vm.Script(s))});

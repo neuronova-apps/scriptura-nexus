@@ -1,0 +1,3 @@
+# SN-BDA-10.6.1 · Recuperación conjunta de Historia
+
+Acceso directo desde Historia al formulario central. Una credencial de lectura, frase documental original, recuperación de configuración solo cuando falta, autenticación de los 37 documentos y diez índices y reapertura verificada desde otra instancia. Se solicita almacenamiento persistente y se informa si el navegador no lo concede. No se guardan credenciales, no se crean perfiles nuevos ni se sobrescriben colecciones. La conservación depende del navegador: no puede garantizarse frente a eliminación de datos. Se conserva el flujo central previo y no se declara recuperación de los demás módulos complementarios. Pruebas sintéticas, pendiente verificación real en el dispositivo.
