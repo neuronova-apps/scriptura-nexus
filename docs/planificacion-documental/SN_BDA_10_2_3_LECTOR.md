@@ -1,0 +1,3 @@
+# SN-BDA-10.2.3 · Lector estructurado
+
+Se sustituye el renderizado de párrafos planos por un lector seguro con secciones desplegables, selector de apartados, expansión y contracción global, subsecciones, listas semánticas, tablas con desplazamiento horizontal y columnas de ID opcionales, énfasis y enlaces HTTP(S). Se conservan las observaciones, reservas y bibliografía. La vista mueve los apartados administrativos explícitos de integración propuesta y auditoría a Detalles técnicos; no cambia Markdown, paquetes cifrados ni otros módulos. Las pruebas usan datos sintéticos y comprueban también filas de tabla irregulares sin descartarlas. La lectura real se verifica en la sesión del propietario.
