@@ -27,9 +27,9 @@ header>.library-nav-toggle[aria-expanded="false"]::before{content:"› "}
 body[data-library-nav-collapsed] header:has(>.library-nav-toggle)>.module-nav[data-library-nav="general"]{display:none}
 @media(max-width:760px){
  body:has(>header>.library-nav-toggle),body[data-library-nav-collapsed]:has(>header>.library-nav-toggle){--library-rail:0px;padding-inline-start:0}
- body:has(>header>.library-nav-toggle) > header{padding-inline-start:4.6rem}
+ body:has(>header>.library-nav-toggle) > header:has(>.library-nav-toggle){padding-inline-start:4.6rem}
  header:has(>.library-nav-toggle)::before{display:none}
  header:has(>.library-nav-toggle)>.module-nav[data-library-nav="general"]{top:0;width:min(15.5rem,85vw);box-shadow:5px 0 20px #0004}
  header>.library-nav-toggle[hidden] + .module-nav[data-library-nav="general"]{position:static;width:auto;padding:.4rem 0;box-shadow:none;border:0}
- body:has(>header>.library-nav-toggle[hidden]) > header{padding-inline-start:.75rem}
+ body:has(>header>.library-nav-toggle[hidden]) > header:has(>.library-nav-toggle){padding-inline-start:.75rem}
 }
