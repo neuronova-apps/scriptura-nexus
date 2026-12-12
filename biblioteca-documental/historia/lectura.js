@@ -20,9 +20,27 @@
    (labelTechnical.has(label)?tech:main).push({label,value});
   }return {main,tech}
  }
+
+ // Recognize explicit metadata labels in the introductory area only.
+ const metaLabels="proyecto|modulo|area|codigo|identificador|version|estado|edicion biblica de referencia|archivo original intacto|archivo original|archivo revisado|archivo|dependencias|huella sha-256|sha-256|fecha de revision|fecha de elaboracion|alcance";
+ const metaStart=new RegExp("^(?:"+metaLabels+")\\s*:");
+ const adminStart=/^(?:proyecto|modulo|codigo|identificador|version|estado|archivo(?: original intacto| original| revisado)?|huella sha-256|sha-256|fecha de revision|fecha de elaboracion)\s*:/;
+ function metadataLine(line){const x=normal(line.replace(/^\s*[-*]\s+/,""));return metaStart.test(x)}
+ function introductoryMetadata(lines){
+  const main=[],tech=[];let i=0,pre=true;
+  while(i<lines.length){const line=lines[i],trim=line.trim(),h=/^(#{1,6})\s+/.exec(line);
+   if(h){if(h[1].length>1||main.some(x=>/^#\s+/.test(x)))pre=false;main.push(line);i++;continue}
+   if(pre&&trim&&metadataLine(line)){
+    const block=[];let j=i;while(j<lines.length&&lines[j].trim()&&!/^#{1,6}\s+/.test(lines[j])){if(j>i&&!metadataLine(lines[j])&&!/\\\s*$/.test(lines[j-1]))break;block.push(lines[j++])}
+    const plain=normal(block.join(" ")),explicit=adminStart.test(plain)||block.some(x=>adminStart.test(normal(x.replace(/^\s*[-*]\s+/,""))))||/\b(?:archivo original|archivo revisado|sha-256|codigo|version)\s*:/.test(plain);
+    if(explicit){tech.push(...block,"");i=j;continue}
+   }
+   if(trim&&!metadataLine(line))pre=false;main.push(line);i++;
+  }return {main,tech}
+ }
  function sections(text,title){
-  const s=String(text??"").replace(/^\uFEFF?---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/,""),lines=s.split(/\r?\n/);
-  const main=[],tech=[];let level=0,first=true,fence=null,block=false,follow=false,table=false;
+  const s=String(text??"").replace(/^\uFEFF?---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/,""),intro=introductoryMetadata(s.split(/\r?\n/)),lines=intro.main;
+  const main=[],tech=[...intro.tech];let level=0,first=true,fence=null,block=false,follow=false,table=false;
   for(let i=0;i<lines.length;i++){
    const line=lines[i],trim=line.trim(),f=/^\s*(\x60{3,}|~{3,})/.exec(line);
    if(f){if(!fence)fence=f[1][0];else if(fence===f[1][0])fence=null;(level||block||table?tech:main).push(line);first=false;continue}
