@@ -129,7 +129,7 @@ test("interlineal conserva accesos contextuales superiores sin duplicar enlaces 
  assert.match(nav,/<a href="\.\.\/" id="reader">Biblia<\/a>/);assert.match(nav,/<a href="\.\.\/strong\/" id="strongContext">Strong<\/a>/);assert.doesNotMatch(form,/<a\b/);
  assert.deepEqual([...form.matchAll(/<button[^>]*>([^<]+)<\/button>/g)].map(x=>x[1]),["Consultar interlineal","← Anterior","Siguiente →"]);
  for(const id of ["reader","strongContext"])assert.equal((h.match(new RegExp('id="'+id+'"','g'))||[]).length,1);
- assert.match(h,/pestaña Strong del menú superior/);
+ assert.match(h,/pestaña Strong del menú lateral/);
  const el={verse:{value:"GEN.1.2"},reader:{},strongContext:{},strongNotice:{}},ctx={$:id=>el[id],U:require("../biblioteca-documental/interlineal/presentacion-095.js"),dictionary:null,syncVerseNavigation:()=>{}};
  const fn=a.slice(a.indexOf(" function reader(){"),a.indexOf(" function rememberPassage()"));
  vm.runInNewContext(fn+"\nreader()",ctx);assert.equal(el.reader.href,"../#edicion=LBLA&libro=GEN&capitulo=1&inicio=2&fin=2");assert.equal(el.strongContext.href,"../strong/#pasaje=GEN.1.2");assert.equal(el.strongNotice.hidden,false);
