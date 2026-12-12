@@ -44,5 +44,5 @@
   if(portable){const entries=[[binding,portable.rows],[binding+"|09.4-ling-1",portable.linguistic],[binding+"|09.4-cotejo-1|"+portable.cross.dictionary.sha256,portable.cross]];for(const [k,v] of entries){guard();const old=await C.read(k);if(old){if(JSON.stringify(await C.unseal(key,k,old))!==JSON.stringify(v))throw Error("Índice local diferente: no se sobrescribe.")}else await C.write(k,await C.seal(key,k,v),guard)}}
   status("Autenticando diccionario Strong local o recuperado…");try{await strong(key,token,status,guard)}catch(e){throw Error("Strong: "+(e?.message||e?.name||"fallo de autenticación"))}guard();return true
  }
- return {needs,passFor,validateRows,prepare}
+ return {needs,passFor,validateRows,prepare,strong}
 })(root);if(typeof module==="object"&&module.exports)module.exports=api;else root.SNBDA110=api})(globalThis);
