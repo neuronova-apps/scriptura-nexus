@@ -4,7 +4,7 @@ const navVisible=page=>page.locator('[data-library-nav="general"] a').first().wa
 assert.equal(await page.locator("#reservePanel #order").count(),1);assert.equal(await page.locator("#order").inputValue(),"document");
 for(const width of [390,1280]){
  await page.setViewportSize({width,height:900});
- const toggle=page.locator("header > .library-nav-toggle");if(await toggle.isVisible()){await page.waitForFunction(expected=>document.querySelector("header > .library-nav-toggle").getAttribute("aria-expanded")===expected,width===390?"false":"true");if(width===390)await toggle.click();await navVisible(page)}
+ const toggle=page.locator("header > .library-nav-toggle");if(await toggle.isVisible()){await page.locator('header > .library-nav-toggle[aria-expanded="'+(width===390?"false":"true")+'"]').waitFor({state:"visible"});if(width===390)await toggle.click();await navVisible(page)}
  const result=await page.evaluate(()=>{
   const nav=document.querySelector('[data-library-nav="general"]'),bounds=[...nav.querySelectorAll("a")].map(a=>{const r=a.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width}});
   const fixture=[["spanish-candidate"," \n\tEn"],["ordinal-marker","1"],["spanish-candidate","\n\nel principio "],["relation-marker","→"],["spanish-candidate","\tcreó." ]];
