@@ -1,0 +1,3 @@
+# SN-BDA-10.2.4 · Depuración de contenido administrativo en la lectura
+
+Amplía el filtro local de presentación para encabezados administrativos, criterios de aceptación, registros de versiones, siguiente recurso previsto y tablas de versiones o modelos de datos. Conserva el contenido original y lo traslada al panel técnico contraído. No clasifica como técnica una reserva bíblica, histórica, confesional o bibliográfica por contener palabras como revisión o evidencia. No se altera la custodia cifrada ni se publica ningún texto privado. Se validan variantes con ejemplos sintéticos; no se certifica cobertura de los 37 textos descifrados sin comprobación en el dispositivo propietario.
