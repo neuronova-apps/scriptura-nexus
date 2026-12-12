@@ -10,25 +10,7 @@
   if(files.length>150){$("status").textContent="Selecciona hasta 150 HTML.";return}
   busy=true;const mark=epoch;syncPrivate();
   try{
-   const rows=[],parsed=[],seen=new Set();
-   for(const [i,file] of files.entries()){
-    if(mark!==epoch)return;
-    $("status").textContent="Comprobando archivo "+(i+1)+" de "+files.length+"…";
-    try{
-     if(!/\.html?$/i.test(file.name)||file.size>32*1024*1024)throw Error("Formato o tamaño no admitido.");
-     const bytes=await file.arrayBuffer(),sha256=[...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(x=>x.toString(16).padStart(2,"0")).join("");
-     let text=new TextDecoder("utf-8").decode(bytes);
-     if(text.includes("\ufffd"))text=new TextDecoder("windows-1252").decode(bytes);
-     // Inert template: never attach imported content to the live document.
-     const template=document.createElement("template");template.innerHTML=text;
-     template.content.querySelectorAll("script,style,iframe,object,embed,link,meta,noscript").forEach(x=>x.remove());
-     const meta=M.inspectDocument(template.content),row={name:file.name,bytes:file.size,sha256,...meta};
-     if(["lexham","thematic"].includes(meta.work)&&!seen.has(sha256)){const result=E.parse(template.content,meta.work);row.extraction=E.summarize(result);result.file=file.name;parsed.push(result);seen.add(sha256)}
-     rows.push(row)
-    }catch{rows.push({name:file.name,bytes:file.size,work:"error"})}
-   }
-   if(mark!==epoch)return;
-   report=M.summarize(rows);report.schema="SN-BDA-07-EXTRACCION-1";report.version="097";report.extraction=E.reconcile(parsed);records=E.catalog(parsed);report.reconciliation=E.diagnose(records);report.references=L.audit(records);E.indexTitles(records);renderReport();
+   const built=await SNBDACatalogBuild.dictionary(files,s=>{$("status").textContent=s;message(s)},()=>{if(mark!==epoch)throw Error("Sesión cerrada.")});report=built.report;records=built.records;E.indexTitles(records);renderReport();
    selectedFiles=files.slice();$("download").disabled=false;$("lookup").hidden=!records.length;if(records.length){browse("A");$("manage").open=false;$("sessionIntro").textContent="Diccionarios preparados para esta sesión. Puedes consultar términos y referencias bíblicas."}$("status").textContent="Comprobación local terminada. Puedes consultar los registros de esta sesión y descargar el informe."
   }finally{busy=false;syncPrivate()}
  }
@@ -102,7 +84,7 @@
  }
  const message=s=>{$("privateStatus").textContent=s;$("privateManageStatus").textContent=s};
  function clearPrivate(){epoch++;V.lock();reset();$("files").value="";$("term").value="";$("privateToken").value="";$("privatePass").value=$("privateOtherPass").value="";$("privateRemember").checked=false;$("privatePermission").checked=false;message("Biblioteca bloqueada. Inicia sesión para consultar la copia guardada.");syncPrivate()}
- async function operation(fn){if(busy)return;busy=true;syncPrivate();try{return await fn()}catch(e){message("No completado: "+e.message);return null}finally{busy=false;$("privateToken").value="";$("privatePass").value=$("privateOtherPass").value="";syncPrivate()}}
+ async function operation(fn){if(busy)return;busy=true;syncPrivate();try{return await fn()}catch(e){if(stored&&!report)$("sessionIntro").textContent="Diccionario guardado; no se pudo abrir el catálogo." ;message("No completado: "+(e.message||e.name));return null}finally{busy=false;$("privateToken").value="";$("privatePass").value=$("privateOtherPass").value="";syncPrivate()}}
  async function loadSaved(bytes){const mark=epoch,pack=await P.unpack(await P.unseal(V.sessionKey(),bytes));if(mark!==epoch||!V.isUnlocked())throw Error("Sesión cerrada.");return pack}
  async function afterUnlock(bytes){
   const mark=epoch;if(bytes===undefined)bytes=await P.read();if(mark!==epoch||!V.isUnlocked())return null;stored=!!bytes;
@@ -112,7 +94,7 @@
   try{const saved=await P.read("catalogue");if(saved){const cached=await C.decode(V.sessionKey(),binding,saved);if(mark!==epoch||!V.isUnlocked())return null;return {cached,binding,mark}}}catch{/* Derived cache is disposable; originals remain intact. */}
   if(mark!==epoch||!V.isUnlocked())return null;
   message("Preparando el catálogo por primera vez o después de una actualización…");
-  const pack=await loadSaved(bytes);return {pack,binding,mark}
+  const cached=await SNBDACatalogBuild.ensure("dictionary",V.sessionKey(),bytes,message,()=>{if(mark!==epoch||!V.isUnlocked())throw Error("Sesión cerrada.")});return {cached,binding,mark}
  }
  async function cacheCurrent(binding,mark){
   if(mark!==epoch||!V.isUnlocked()||!report||report.counts.error!==0)return;

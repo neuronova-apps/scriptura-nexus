@@ -38,21 +38,7 @@
 
  $("files").onchange=()=>{if(busy||stored)return;clear();files=[...$("files").files];$("status").textContent=files.length+" archivos seleccionados."};
  async function prepare(source,mark){
-  clear();const inventory=[],parsed=[],samples=[],seen=new Set();let total=0;
-   for(const [i,f] of source.entries()){
-    if(mark!==epoch)throw Error("Sesión cerrada.");$("status").textContent="Preparando "+(i+1)+" de "+source.length+"…";
-    try{total+=f.size;if(total>256*1024*1024||f.size>32*1024*1024||!(/\.html?$/i.test(f.name)))throw Error("Formato o tamaño no admitido");
-     const bytes=await f.arrayBuffer(),sha256=[...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(x=>x.toString(16).padStart(2,"0")).join("");
-     if(seen.has(sha256)){inventory.push({name:f.name,bytes:f.size,sha256,testament:"duplicate"});continue}seen.add(sha256);
-     const decoded=M.decode(bytes),text=decoded.text;
-     const t=document.createElement("template");t.innerHTML=text;t.content.querySelectorAll("script,style,iframe,object,embed,link,meta,noscript").forEach(x=>x.remove());
-     const r=M.inspect(t.content,f.name);inventory.push({name:f.name,bytes:f.size,sha256,testament:r.testament,encodingReplacements:decoded.replacements,paragraphs:r.blocks.length,assigned:r.rows.filter(x=>x.loc).length,unassigned:r.rows.filter(x=>!x.loc).length});parsed.push(...r.rows);samples.push({file:f.name,testament:r.testament,blocks:r.blocks})
-    }catch{inventory.push({name:f.name,bytes:f.size,testament:"error"})}
-   }
-   if(mark!==epoch)throw Error("Sesión cerrada.");const baseline=M.audit(inventory,M.catalog(parsed)),reconciliation=R.reconcile(samples,parsed,baseline.missing);
-   const countsByFile=new Map();for(const r of parsed){if(!countsByFile.has(r.file))countsByFile.set(r.file,{assigned:0,unassigned:0});countsByFile.get(r.file)[r.loc?"assigned":"unassigned"]++}
-   for(const f of inventory){if(countsByFile.has(f.name))Object.assign(f,countsByFile.get(f.name))}
-   const catalog=M.catalog(parsed),audit=M.audit(inventory,catalog);audit.reconciliation=reconciliation;activate(audit,catalog)
+  clear();const built=await SNBDACatalogBuild.study(source,s=>{$("status").textContent=s;message(s)},()=>{if(mark!==epoch)throw Error("Sesión cerrada.")});activate(built.report,built.rows);
  }
  function readyText(){return report?report.counts.books+" libros · "+report.counts.chapters.toLocaleString("es-PE")+" capítulos reconocidos. Selecciona un libro, capítulo y, si deseas, un versículo.":"Selecciona los originales para consultar esta colección localmente."}
  function activate(audit,catalog){rows=catalog;report=audit;const c=report.counts,out=$("inventory");out.replaceChildren();add(out,"p",c.AT+" de 26 HTML del AT · "+c.NT+" de 22 del NT · "+c.unknown+" no identificados o no examinados · "+c.duplicates+" duplicados físicos.");add(out,"p",c.books+" de 66 libros · "+c.chapters+" de 1.189 capítulos con comentario reconocido por referencias, marcas o encabezados documentales · "+c.overlaps+" capítulos con fuentes solapadas.");add(out,"p",c.records+" bloques conservados · "+c.unassigned+" sin coordenada confirmada · "+c.exactRepeats+" repeticiones exactas.");add(out,"p",c.chapterLevelRecords+" bloques reconocidos mediante marcas editoriales · "+c.encodingReplacements+" caracteres de sustitución detectados al leer UTF-8 (conservados como reserva).");add(out,"p",c.headingRecords+" bloques vinculados por encabezado explícito del libro o salmo, sin asignación de versículos.");add(out,"p","La cobertura indicada no garantiza que todos los versículos tengan comentario propio.");
@@ -65,17 +51,14 @@
  }
  const message=s=>{$("privateStatus").textContent=s;$("manageStatus").textContent=s};
  function locked(){epoch++;V.lock();clear();files=[];$("files").value="";$("pass").value=$("otherPass").value=$("token").value="";$("permission").checked=$("remember").checked=false;$("intro").textContent=stored?"Inicia sesión para consultar tu Biblia de estudio guardada.":"Selecciona los originales para consultar esta colección localmente.";message("Biblioteca bloqueada.");sync()}
- async function operation(fn){if(busy)return;busy=true;sync();const mark=epoch;try{await fn(mark)}catch(e){if(mark===epoch)message("No completado: "+e.message)}finally{busy=false;$("token").value=$("pass").value=$("otherPass").value="";sync()}}
+ async function operation(fn){if(busy)return;busy=true;sync();const mark=epoch;try{await fn(mark)}catch(e){if(mark===epoch){if(stored&&!report)$("intro").textContent="Biblia de estudio guardada; no se pudo abrir el catálogo.";message("No completado: "+(e.message||e.name))}}finally{busy=false;$("token").value=$("pass").value=$("otherPass").value="";sync()}}
  async function checkOriginal(bytes){return P.unpack(await P.unseal(V.sessionKey(),bytes))}
  async function cache(bytes,mark){try{const binding=await P.sha(bytes),c=await C.encode(V.sessionKey(),binding,report,rows);if(mark===epoch&&V.isUnlocked())await P.writeCache(c)}catch{if(mark===epoch)message("Originales conservados. El catálogo rápido no pudo guardarse; se reconstruirá al ingresar.")}}
  async function openSaved(bytes,mark){
   if(!bytes||!V.isUnlocked()||mark!==epoch)return;
   message("Preparando Biblia de estudio guardada…");const binding=await P.sha(bytes);
   try{const saved=await P.read("catalogue");if(saved){const c=await C.decode(V.sessionKey(),binding,saved);if(mark!==epoch||!V.isUnlocked())return;activate(c.report,c.rows);$("intro").textContent=readyText();message("");return}}catch{}
-  const original=await checkOriginal(bytes);if(mark!==epoch||!V.isUnlocked())return;
-  await prepare(original.files,mark);if(mark!==epoch||!V.isUnlocked())return;
-  const actual=new Map(report.files.map(x=>[x.name,x]));if(!original.rows.every(x=>{const y=actual.get(x.name);return y&&y.sha256===x.sha256&&y.bytes===x.bytes&&y.testament===x.testament})){message("Originales conservados; la extracción requiere revisión.");return}
-  $("intro").textContent=readyText();message("");await cache(bytes,mark)
+  $("intro").textContent="Colección recuperada. Preparando el catálogo de consulta…";const c=await SNBDACatalogBuild.ensure("study",V.sessionKey(),bytes,message,()=>{if(mark!==epoch||!V.isUnlocked())throw Error("Sesión cerrada.")});if(mark!==epoch||!V.isUnlocked())return;activate(c.report,c.rows);$("intro").textContent=readyText();message("");
  }
  $("permission").onchange=sync;
  $("prepare").onclick=()=>operation(async mark=>{if(stored||!files.length||files.length>100)throw Error("Selecciona los HTML de la colección (máximo 100).");await prepare(files,mark)});
