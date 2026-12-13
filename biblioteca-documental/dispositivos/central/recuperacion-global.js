@@ -43,6 +43,7 @@
    [names[5],()=>interlineal(D,V,token,dp,bp,status,guard)],
    [names[6],()=>history(D,key,token,guard,status)]
   ],status)];
+  if(D.SNTO04Recovery){try{const t=await D.SNTO04Recovery.restore(key,token,guard,status,D);if(t.active)results.push({name:"Textos bíblicos originales",ok:true})}catch(e){results.push({name:"Textos bíblicos originales",ok:false,error:error(e)})}}
   let sessionVerified=false;if(session.mode!=="manual"){const freshV=D.SNPBibleVault(OWNER),freshB=D.SNPBibleVault(BIBLE);try{sessionVerified=!!(await S.resume(freshV,OWNER))&&!!(await S.resume(freshB,BIBLE))}finally{freshV.lock();freshB.lock()}}
   return {results,complete:results.every(x=>x.ok)&&sessionVerified,sessionVerified};
  }

@@ -4,13 +4,42 @@
  const stores=P.owners.map((owner,i)=>({owner,v:window.SNPBibleVault(owner),label:i?"Documentos":"Biblias",pass:i?"docsPass":"biblePass",count:i?74:10}));
  let ready=false,busy=false,fullLocal=false,failed=false;const destination=new URLSearchParams(location.search).get("destino");$("continueStudy").href=destination==="documentos"?"../../libros/":destination==="cronologia"?"../../libros/#cronologia":destination==="interlineal"?"../../interlineal/consulta-0965.html?v=ui9-opt2":destination==="strong"?"../../strong/":destination==="historia"?"../../historia/":"../../";
  function status(s){$("status").textContent=s}
- function sync(){for(const id of ["retrieve","activate","checkRemote","token","biblePass","docsPass","permission","rememberRecovery","localOpen"])$(id).disabled=!ready||busy;$("activate").disabled=!ready||busy||!fullLocal||!$("permission").checked;$("localOpen").disabled=!ready||busy||!fullLocal;$("recoverHistory").disabled=!ready||busy}
+ function sync(){for(const id of ["retrieve","activate","checkRemote","token","biblePass","docsPass","permission","rememberRecovery","localOpen"])$(id).disabled=!ready||busy;$("activate").disabled=!ready||busy||!fullLocal||!$("permission").checked;$("localOpen").disabled=!ready||busy||!fullLocal;$("recoverHistory").disabled=!ready||busy;toSync()}
  async function refresh(){const out=[],counts=[];for(const s of stores){const info=await s.v.inspect();counts.push(info.files===s.count);out.push(s.label+": "+info.files+"/"+s.count)}fullLocal=counts.every(Boolean);$("inventory").textContent=out.join(" | ");$("activationBox").hidden=!fullLocal;$("retrieve").hidden=false;$("readyLinks").hidden=!fullLocal;$("accessForm").open=true;$("operationTitle").textContent=fullLocal?"Acceso y verificación de toda la biblioteca":"Recuperar biblioteca en este dispositivo";$("operationHint").textContent=fullLocal?"Las Biblias y documentos base están presentes. Verifica todos los módulos con la operación global; no se descargarán colecciones complementarias ya disponibles.":"Recupera todos los módulos con una sola credencial de lectura y las frases originales. Se conservan los archivos locales válidos.";sync()}
  async function validate(s,id,bytes){if(s.owner===P.owners[0]){const p=M.unpack(bytes);if(p.code!==id||!M.codes.includes(id))throw Error("Edición no reconocida");const v=await M.validate(p.raw,p.bundle,p.origin);if(!window.SNBDAHistoricalCheck(id,v)||window.SNBDAIdentify(v.hash,p.raw.length)!==id)throw Error("Original bíblico no conforme")}else await D.validate(bytes,id)}
  function complete(snaps){if(snaps.length!==2||stores.some(s=>snaps.find(x=>x.owner===s.owner)?.entries.length!==s.count))throw Error("La biblioteca central requiere las 10 Biblias y 74 documentos completos.")}
  async function run(fn){if(busy||!ready)return;busy=true;failed=false;sync();$("links").hidden=true;status("Comprobando...");try{await fn()}catch(e){failed=true;status("No completado: "+e.message)}finally{for(const s of stores){s.v.lock();$(s.pass).value=""}$("token").value="";busy=false;sync();try{await refresh()}catch{}}}
+
+ // SN-TO-04: use the existing session and the document vault key; never ask for a new phrase.
+ const T=window.SNTO04,TR=window.SNTO04Recovery,TV=window.SNTO04Remote;
+ function toStatus(s){$("to04Status").textContent=s}
+ function toSync(){for(const id of ["to04Folder","to04Permission","to04Import","to04Save","to04Recover"])$(id).disabled=!ready||busy}
+ async function toSession(){const v=stores.find(s=>s.owner==="documentos-locales-v1").v;
+   if(!await window.SNBDASession.resume(v,"documentos-locales-v1"))throw Error("Inicia tu sesión común de la biblioteca; no necesitas una frase adicional.");
+   const guard=()=>{if(!v.isUnlocked())throw Error("Sesión cerrada.")};return {key:v.sessionKey(),guard}
+ }
+ function toRun(fn){return run(async()=>{toSync();try{const s=await toSession();await fn(s);status("Operación de textos originales finalizada.")}catch(e){toStatus("No completado: "+e.message);throw e}}).finally(()=>toSync())}
+ $("to04Import").onclick=()=>toRun(async({key,guard})=>{
+   if(!$("to04Permission").checked)throw Error("Confirma autorización de uso y almacenamiento privado.");
+   if(await T.read())throw Error("Ya hay una copia local; no se sustituirá.");
+   const bytes=await T.collect([...$("to04Folder").files],guard,(n,m)=>toStatus("Verificando archivos "+n+" / "+m));
+   await T.inspect(bytes,guard);const sealed=await T.seal(key,bytes);guard();await T.save(sealed);
+   const r=await T.verifyLocal(key,guard);$("to04Folder").value="";toStatus("Paquetes importados y cifrados: "+r.files+" archivos; 171 libros según inventario. Lectura pendiente de integración.")
+ });
+ $("to04Save").onclick=()=>toRun(async({key,guard})=>{
+   if(!$("to04Permission").checked)throw Error("Confirma autorización de almacenamiento privado.");
+   await T.verifyLocal(key,guard);const b=await T.read(),client=TV.client($("token").value.trim());
+   guard();await client.publish(new Blob([b]),(n,m)=>{guard();toStatus("Guardando fragmentos cifrados "+n+" / "+m)},s=>{guard();toStatus(s)});
+   const a=await client.availability(),remote=new Uint8Array(await (await client.download(()=>guard(),a.commit)).arrayBuffer());
+   if(await T.sha(remote)!==await T.sha(b))throw Error("La huella remota no coincide.");
+   await T.inspect(await T.unseal(key,remote),guard);toStatus("Copia privada guardada y huella confirmada. Revoca la credencial de escritura cuando termines.")
+ });
+ $("to04Recover").onclick=()=>toRun(async({key,guard})=>{
+   const r=await TR.restore(key,$("token").value.trim(),guard,toStatus);if(!r.active)throw Error("No existe una copia privada disponible.");
+   toStatus("Textos originales recuperados y verificados con la sesión común.")
+ });
  $("permission").onchange=sync;
- function recoverAll(){let persistence;try{persistence=navigator.storage?.persist?.()}catch{}return run(async()=>{const result=await window.SNBDAAllRecovery.restore({stores,token:$("token").value.trim(),biblePass:$("biblePass").value,docsPass:$("docsPass").value,remember:$("rememberRecovery").checked,validate,status});try{await persistence}catch{}let durable=false;try{durable=!!await navigator.storage?.persisted?.()}catch{}const out=$("moduleResults");out.replaceChildren();for(const x of result.results){const p=document.createElement("p");p.textContent=x.name+": "+(x.ok?"Verificado":x.error);out.append(p)}failed=!result.complete;$("links").hidden=!result.complete;status((result.complete?"Biblioteca completa: los siete módulos están verificados y la sesión se reabrió correctamente.":"Recuperación parcial: se conservaron las colecciones verificadas. Revisa los resultados.")+(durable?" Almacenamiento persistente concedido.":" El navegador no confirmó almacenamiento persistente.")+(!result.sessionVerified?" No se pudo conservar una sesión común: revisa la opción de recordar acceso.":""));})}
+ function recoverAll(){let persistence;try{persistence=navigator.storage?.persist?.()}catch{}return run(async()=>{const result=await window.SNBDAAllRecovery.restore({stores,token:$("token").value.trim(),biblePass:$("biblePass").value,docsPass:$("docsPass").value,remember:$("rememberRecovery").checked,validate,status});try{await persistence}catch{}let durable=false;try{durable=!!await navigator.storage?.persisted?.()}catch{}const out=$("moduleResults");out.replaceChildren();for(const x of result.results){const p=document.createElement("p");p.textContent=x.name+": "+(x.ok?"Verificado":x.error);out.append(p)}failed=!result.complete;$("links").hidden=!result.complete;status((result.complete?"Biblioteca completa: los módulos disponibles están verificados y la sesión se reabrió correctamente.":"Recuperación parcial: se conservaron las colecciones verificadas. Revisa los resultados.")+(durable?" Almacenamiento persistente concedido.":" El navegador no confirmó almacenamiento persistente.")+(!result.sessionVerified?" No se pudo conservar una sesión común: revisa la opción de recordar acceso.":""));})}
  $("recoverHistory").onclick=recoverAll;
  $("localOpen").onclick=recoverAll;
  $("checkRemote").onclick=()=>run(async()=>{
