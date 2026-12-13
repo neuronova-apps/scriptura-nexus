@@ -13,6 +13,11 @@
  const label=x=>typeof x==="string"||typeof x==="number"?String(x).trim():"";
  function edition(id){const e=editions.find(x=>x.id===id);need(e,"Edición original no reconocida");return e}
  function books(reader,e){const paths=new Set(reader.list().map(r=>r.path.replace(/\.gz$/,"")));const found=e.books.filter(b=>paths.has(e.dir+"/"+b+".json"));need(found.length===e.books.length,"Inventario de libros no conforme: "+e.id);return found}
+ // Una marca literal de omisión no es texto bíblico. No deducir una
+ // omisión solo por carecer de tokens, ni por una coordenada conocida.
+ function omissionMarker(value){
+  const s=label(value);return /^(?:OMIT|OMITTED|OMISSION|OMISION|OMISIÓN|OMITIDO|OMIT_MARKER|EDITORIAL_OMISSION|VERSE_OMITTED)$/i.test(s.replace(/^(?:\[|\(|<)\s*|\s*(?:\]|\)|>)$/g,""))
+ }
  function normalizeBook(data,book){
   need(OT.includes(book)||NT.includes(book),"Libro no reconocido");
   const chapters=new Map(),ids=new Set();let count=0;
@@ -26,8 +31,9 @@
     need(id&&ch&&v&&b.toUpperCase()===book,"Coordenada original no conforme en "+book);
     need(!ids.has(id),"Identificador repetido en "+book);ids.add(id);
     need(Array.isArray(x.tokens),"Registro sin tokens en "+book);
-    const state=label(x.status),omitted=/^(?:OMIT|OMITTED|OMISSION|OMISION|OMISIÓN|OMITIDO)$/i.test(state);
+    const state=label(x.status);
     let text=typeof x.text_nfc==="string"&&x.text_nfc.trim()?x.text_nfc:typeof x.text_original==="string"?x.text_original:"";
+    const omitted=omissionMarker(state)||(omissionMarker(text)&&!x.tokens.some(t=>/[\p{Script=Greek}\p{Script=Hebrew}]/u.test(label(t?.surface_nfc)||label(t?.surface_form))));
     // No reconstruir texto a partir de tokens ni convertir variantes en texto principal.
     need(typeof x.text_nfc==="string"||typeof x.text_original==="string"||omitted,"Campo de texto no reconocido en "+book);
     const row=Object.freeze({id,chapter:ch,verse:v,text,status:state,omitted,tokens:x.tokens});
@@ -49,6 +55,6 @@
   let j=-1;for(let k=i;k<rows.length;k++)if(rows[k].verse===last)j=k;
   need(j>=i,"El versículo final debe pertenecer al rango posterior");return rows.slice(i,j+1)
  }
- const api={editions,edition,books,normalizeBook,load,labels,select};
+ const api={editions,edition,books,normalizeBook,load,labels,select,omissionMarker};
  if(typeof module==="object"&&module.exports)module.exports=api;else root.SNTO05=api
 })(globalThis);

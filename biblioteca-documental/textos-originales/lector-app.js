@@ -126,7 +126,8 @@
     for(const result of report.editions){
      const ed=M.edition(result.id),section=document.createElement("section");section.append(node("h4",ed.label+" · "+(result.conform?"Conforme en lectura local":"Requiere revisión")));
      section.append(node("p",result.books+"/"+result.expected[0]+" libros · "+result.chapters+"/"+result.expected[1]+" capítulos · "+result.coordinates+"/"+result.expected[2]+" coordenadas"));
-     section.append(node("p","Versículos con Strong consultable: "+result.strongVerses+" · con morfología registrada: "+result.morphVerses+" · omisiones: "+result.omissions));
+     section.append(node("p","Versículos con Strong consultable: "+result.strongVerses+" · con morfología registrada: "+result.morphVerses+" · omisiones: "+result.omissions+(ed.id==="GRK_NT_WH_PLUS"?" / 16 esperadas":"")));
+     if(result.segmentedVerses)section.append(node("p","Versículos con segmentación comprobada: "+result.segmentedVerses));
      if(result.errors.length)section.append(node("p","Recursos con incidencia: "+result.errors.map(x=>x.book||x.stage).join(", ")));
      if(result.projectedVerses||result.unresolvedVerses||result.annotationConflicts)section.append(node("p","Versículos con anotación separada del texto: "+result.projectedVerses+" · no alineados: "+result.unresolvedVerses+" · conflictos: "+result.annotationConflicts));
      if(result.readingIncidences.length){const detail=document.createElement("details");detail.append(node("summary","Incidencias por referencia: "+result.readingIncidences.length));for(const item of result.readingIncidences.slice(0,30)){detail.append(node("p",title(item.book)+" "+item.chapter+":"+item.verse+" · "+item.codes.join(", ")))}if(result.readingIncidences.length>30)detail.append(node("p","El informe descargable incluye todas las referencias."));section.append(detail)}
@@ -145,7 +146,7 @@
   $("to07Download").onclick=()=>{
    if(!auditReport||!unlocked()||Date.now()>=expires)return;
    const url=URL.createObjectURL(new Blob([JSON.stringify(auditReport,null,2)],{type:"application/json"})),a=document.createElement("a");
-   a.href=url;a.download="SN_TO_07_VERIFICACION_LOCAL.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+   a.href=url;a.download="SN_TO_07_VERIFICACION_LOCAL_3.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
   };
   root.addEventListener("pagehide",reset);
   return {reset}

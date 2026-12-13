@@ -39,6 +39,28 @@
   if(offset<text.length)parts.push({text:text.slice(offset)});
   return {aligned:true,parts,tokens:ts}
  }
+ // Equivalencia canónica y segmentación comprobada de toda la secuencia.
+ // Se mantiene el texto original, sin añadir, quitar o reordenar letras.
+ function segmented(text,tokens){
+  const ts=(Array.isArray(tokens)?tokens:[]).filter(t=>surface(t)),parts=[];
+  if(!ts.length)return null;
+  const spans=[...text.matchAll(/\P{M}\p{M}*|\p{M}+/gu)].map(m=>({s:m[0],at:m.index,end:m.index+m[0].length,n:m[0].normalize("NFC")}));
+  let i=0,offset=0;
+  for(const t of ts){
+   const desired=[...surface(t).matchAll(/\P{M}\p{M}*|\p{M}+/gu)].map(m=>m[0].normalize("NFC"));
+   if(!desired.length||!letter.test(surface(t)))return null;
+   // Solo se saltan signos y separadores que están literalmente en la fuente.
+   while(i<spans.length&&spans[i].n!==desired[0]&&!letter.test(spans[i].s))i++;
+   const first=i;
+   for(const unit of desired){if(i>=spans.length||spans[i].n!==unit)return null;i++}
+   const start=spans[first].at,end=spans[i-1].end;
+   if(start>offset)parts.push({text:text.slice(offset,start)});
+   parts.push({text:text.slice(start,end),token:t});offset=end
+  }
+  if(spans.slice(i).some(x=>letter.test(x.s)))return null;
+  if(offset<text.length)parts.push({text:text.slice(offset)});
+  return {aligned:true,parts,tokens:ts,mode:"segmented"}
+ }
  const variantLabels={edition:"Edición",editions:"Ediciones",witness:"Testimonio",witnesses:"Testimonios",reading:"Lectura",text:"Texto",surface_form:"Forma",surface_nfc:"Forma",type:"Tipo",kind:"Tipo",status:"Estado",note:"Nota",description:"Descripción",qere:"Qere",ketiv:"Ketiv",position:"Posición",order:"Orden",movement:"Desplazamiento",displacement:"Desplazamiento",variant:"Variante",value:"Valor"};
  function variantRows(value){
   const out=[];let limited=false;
@@ -74,7 +96,7 @@
  const docx=new Set(["HEB_OT_PLUS","GRK_OT_PLUS","GRK_NT_WH_PLUS"]);
  function project(text,tokens,edition){
   const original=align(text,tokens),fallback=()=>({...original,mode:original.aligned?"literal":"separate"});
-  if(!docx.has(edition?.id))return fallback();
+  if(!docx.has(edition?.id))return original.aligned?fallback():segmented(text,tokens)||fallback();
   const he=edition.id==="HEB_OT_PLUS",prefix=he?"H":"G";
   const script=he?"\\p{Script=Hebrew}":"\\p{Script=Greek}";
   const word="(?:(?="+script+")\\p{L}|\\p{M})+";
@@ -138,6 +160,13 @@
   if(/\uFFFD/u.test(shown))issues.push("CARACTER_REEMPLAZO");
   return issues
  }
- const api={surface,tokenDetails,codeLinks,align,project,readingIssues,variantRows,morphology};
+ // Diagnóstico estructural sin exportar contenido de las fuentes privadas.
+ function diagnostic(text,tokens,edition,projection){
+  const source=String(text),ts=Array.isArray(tokens)?tokens:[];
+  // Categorías de caracteres, no letras, cifras, formas, glosas ni textos.
+  const shape=s=>String(s).slice(0,320).replace(/[\p{Script=Greek}\p{Script=Hebrew}\p{M}]+/gu,"Ω").replace(/\p{L}+/gu,"L").replace(/\p{N}+/gu,"#").replace(/\s+/g," ").replace(/[^ΩL# \[\](){}|.,:;·׳״־\-+\/\\<>!?]/gu,"?");
+  return {mode:projection.mode,tokenCount:ts.length,alignedTokens:projection.parts.filter(p=>p.token).length,sourceShape:shape(source),tokenShapes:ts.slice(0,8).map(t=>shape(surface(t))),structured:projection.structured??null}
+ }
+ const api={surface,tokenDetails,codeLinks,align,segmented,project,readingIssues,diagnostic,variantRows,morphology};
  if(typeof module==="object"&&module.exports)module.exports=api;else root.SNTO06=api
 })(globalThis);

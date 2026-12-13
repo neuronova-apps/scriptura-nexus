@@ -33,7 +33,7 @@ test("interfaz acotada al lector original, conserva sesión y enlace Strong exis
  const v=fs.readFileSync("biblioteca-documental/textos-originales/lector-app.js","utf8"),h=fs.readFileSync("biblioteca-documental/index.html","utf8");
  assert.match(v,/L\.project\(row\.text,row\.tokens,e\)/);assert.match(v,/strong\/#"\+new URLSearchParams\(\{buscar:code\}\)/);assert.match(v,/clearSelection\(\);reader\?\.close\(\)/);
  assert.match(v,/guard\(e\);closeWord\(\)/);assert.match(v,/if\(!row\.omitted&&row\.text\.trim\(\)\)/);assert.doesNotMatch(v,/innerHTML|localStorage|sessionStorage|fetch\(/);
- assert.match(h,/linguistica\.js\?v=4/);
+ assert.match(h,/linguistica\.js\?v=5/);
 });
 
 test("cambio entre las cinco ediciones y español: una apertura del lector por sesión, liberación al cerrar",async()=>{
@@ -130,4 +130,19 @@ test("diagnóstico de la salida detecta etiquetas y escritura inesperada",()=>{
  assert.ok(L.readingIssues("λόγοςG3056 UNKNOWN",[],ed).includes("ANOTACION_VISIBLE"));
  assert.ok(L.readingIssues("λόγος UNKNOWN",[],ed).includes("LETRAS_LATINAS_EN_LECTURA"));
  assert.ok(L.readingIssues("λόγος",[],{id:"HEB_OT_PLUS",language:"he"}).includes("SIN_ESCRITURA_ESPERADA"));
+});
+
+test("STEP: segmentación literal completa y equivalencia canónica, sin reconstruir ni invertir palabras",()=>{
+ const gr={id:"TAGNT",language:"gr"},he={id:"TAHOT",language:"he"};
+ const source="καὶ λόγος",tokens=[{surface_form:"καὶ"},{surface_form:"λό"},{surface_form:"γος"}];
+ const x=L.project(source,tokens,gr);assert.equal(x.mode,"segmented");assert.equal(x.parts.map(p=>p.text).join(""),source);
+ const s="α\u0301",y=L.project(s,[{surface_form:"ά"}],gr);assert.equal(y.mode,"segmented");assert.equal(y.parts[0].text,s);
+ const h=L.project("וְבַיִת",[{surface_form:"וְ"},{surface_form:"בַיִת"}],he);assert.equal(h.aligned,true);
+ assert.equal(L.project(source,[{surface_form:"λόγος"},{surface_form:"καὶ"}],gr).aligned,false);
+ assert.equal(L.project(source,[{surface_form:"καὶ"},{surface_form:"λό"}],gr).aligned,false);
+});
+test("diagnóstico no exporta texto, Strong, glosa o formas",()=>{
+ const source="λόγοςG3056 PRIVATE_SENTINEL",tokens=[{surface_form:"λόγος",gloss_es:"PRIVATE_SENTINEL"}],ed={id:"GRK_OT_PLUS",language:"gr"};
+ const d=L.diagnostic(source,tokens,ed,L.project(source,tokens,ed));
+ assert.doesNotMatch(JSON.stringify(d),/λόγος|PRIVATE_SENTINEL|3056/);assert.equal(d.tokenCount,1);
 });

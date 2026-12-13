@@ -5,7 +5,7 @@
  async function audit(reader,M,L,guard=()=>{},progress=()=>{}){
   const editions=[];let done=0;const total=M.editions.reduce((s,e)=>s+e.books.length,0);
   for(const ed of M.editions){
-   guard();const result={id:ed.id,expected:expected[ed.id],books:0,chapters:0,coordinates:0,omissions:0,annotatedVerses:0,strongVerses:0,morphVerses:0,missingText:0,projectedVerses:0,unresolvedVerses:0,annotationConflicts:0,visibleAnnotationVerses:0,readingIncidences:[],bookResults:[],errors:[],samples:[]};
+   guard();const result={id:ed.id,expected:expected[ed.id],books:0,chapters:0,coordinates:0,omissions:0,annotatedVerses:0,strongVerses:0,morphVerses:0,missingText:0,projectedVerses:0,unresolvedVerses:0,annotationConflicts:0,visibleAnnotationVerses:0,segmentedVerses:0,omissionReferences:[],unannotatedReferences:[],readingIncidences:[],bookResults:[],errors:[],samples:[]};
    let books=[];
    try{books=M.books(reader,ed)}catch{result.errors.push({stage:"inventory",code:"INVENTARIO_NO_CONFORME"})}
    for(const book of books){
@@ -15,17 +15,18 @@
      result.books++;result.chapters+=b.chapters.size;result.coordinates+=b.count;
      const br={book,chapters:b.chapters.size,coordinates:b.count,omissions:0,issues:0};result.bookResults.push(br);
      for(const rows of b.chapters.values())for(const row of rows){
-      if(row.omitted){result.omissions++;br.omissions++;continue}
+      if(row.omitted){result.omissions++;br.omissions++;result.omissionReferences.push({book,chapter:row.chapter,verse:row.verse});continue}
       if(!row.text.trim()){result.missingText++;br.issues++;result.readingIncidences.push({book,chapter:row.chapter,verse:row.verse,codes:["TEXTO_AUSENTE"]});continue}
       const projection=L.project(row.text,row.tokens,ed);
       if(projection.mode==="docx-annotated")result.projectedVerses++;
+      if(projection.mode==="segmented")result.segmentedVerses++;
       if(projection.mode==="separate"&&(/(?:[HG]\d+|[A-Z]{1,5}-[A-Z0-9]+|\b(?:PREP|CONJ|PRT)\b)/.test(row.text)||projection.tokens.length))result.unresolvedVerses++;
       result.annotationConflicts+=projection.conflicts||0;
       const issues=L.readingIssues(row.text,row.tokens,ed,projection);
-      if(issues.length){br.issues++;result.readingIncidences.push({book,chapter:row.chapter,verse:row.verse,codes:issues})}
+      if(issues.length){br.issues++;result.readingIncidences.push({book,chapter:row.chapter,verse:row.verse,codes:issues,diagnostic:L.diagnostic(row.text,row.tokens,ed,projection)})}
       if(issues.includes("ANOTACION_VISIBLE"))result.visibleAnnotationVerses++;
       const tokens=projection.tokens;
-      if(tokens.length)result.annotatedVerses++;
+      if(tokens.length)result.annotatedVerses++;else result.unannotatedReferences.push({book,chapter:row.chapter,verse:row.verse,diagnostic:L.diagnostic(row.text,row.tokens,ed,projection)});
       if(tokens.some(t=>L.codeLinks(t).length))result.strongVerses++;
       if(tokens.some(t=>L.tokenDetails(t).morph.length))result.morphVerses++;
      }
@@ -43,7 +44,7 @@
   }
   guard();
   const totals=Object.fromEntries(["books","chapters","coordinates","omissions","strongVerses"].map(k=>[k,editions.reduce((s,e)=>s+e[k],0)]));
-  return {schema:"SN-TO-07-LOCAL-2",generatedAt:new Date().toISOString(),scope:"integridad, lectura y proyección local; presentación visual y recuperación en otro dispositivo no certificadas",conform:editions.every(e=>e.conform),editions,totals}
+  return {schema:"SN-TO-07-LOCAL-3",generatedAt:new Date().toISOString(),scope:"integridad, lectura y proyección local; presentación visual y recuperación en otro dispositivo no certificadas",conform:editions.every(e=>e.conform),editions,totals}
  }
  const api={audit,expected,samples};
  if(typeof module==="object"&&module.exports)module.exports=api;else root.SNTO07=api
