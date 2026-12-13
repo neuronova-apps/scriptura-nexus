@@ -9,8 +9,9 @@
   if(m?.schema!=="SN-TO-04-REMOTE-1"||!Number.isSafeInteger(m.bytes)||m.bytes<5||m.bytes>MAX||!Array.isArray(m.parts)||m.parts.length!==Math.ceil(m.bytes/CHUNK)||m.parts.length>128||m.collectionType!==type)throw Error("Inventario central incompatible");
   let sum=0;for(let i=0;i<m.parts.length;i++){const p=m.parts[i],n=Math.min(CHUNK,m.bytes-sum);if(p.index!==i||p.bytes!==n||!git.test(p.blob)||!hex.test(p.sha256))throw Error("Fragmento remoto no válido");sum+=p.bytes}if(sum!==m.bytes)throw Error("Tamaño remoto inconsistente");return m;
  }
- function client(token,transport=fetch,wait=ms=>new Promise(ok=>setTimeout(ok,ms))){
-  const path=PATH,partPath="textos-originales/parte-",type="SN-TO-04";
+ function client(token,transport=fetch,wait=ms=>new Promise(ok=>setTimeout(ok,ms)),type="SN-TO-04"){
+  if(!["SN-TO-04","SN-TO-COR04-LXX-V3"].includes(type))throw Error("Colección no autorizada");
+  const lxx=type==="SN-TO-COR04-LXX-V3",path=lxx?"textos-originales-lxx-v3/manifest.json":PATH,partPath=lxx?"textos-originales-lxx-v3/parte-":"textos-originales/parte-";
   if(typeof token!=="string"||!/^github_pat_[A-Za-z0-9_]+$/.test(token))throw Error("Usa una credencial fine-grained de GitHub, limitada al repositorio privado.");
   async function req(path,method="GET",body,allowMissing=false){
    const op=path===""?"verificar repositorio":path.startsWith("/git/refs/")?"actualizar rama main":path.startsWith("/git/ref/")?"leer rama main":path.startsWith("/contents/")?"consultar manifiesto":path==="/git/blobs"?"guardar fragmento o manifiesto cifrado":path==="/git/trees"?"crear árbol":path==="/git/commits"?"crear commit":path.startsWith("/git/blobs/")?"recuperar fragmento":path.startsWith("/git/commits/")?"leer commit":"operación de GitHub";
@@ -54,7 +55,7 @@
    stage("Guardando manifiesto cifrado…");manifest(m,type);tree.push({path:path,mode:"100644",type:"blob",sha:await blob(new TextEncoder().encode(JSON.stringify(m)))});
    stage("Comprobando que la rama no cambió…");await check();if(await head()!==parent)throw Error("La rama cambió durante el proceso. No se publicará el manifiesto.");
    stage("Creando árbol privado…");const t=await req("/git/trees","POST",{base_tree:c.tree.sha,tree});if(!git.test(t.sha))throw Error("Árbol Git inválido");
-   stage("Creando commit privado…");const n=await req("/git/commits","POST",{message:"Guardar textos originales cifrados SN-TO-04",tree:t.sha,parents:[parent]});if(!git.test(n.sha))throw Error("Commit inválido");
+   stage("Creando commit privado…");const n=await req("/git/commits","POST",{message:lxx?"Guardar complemento LXX V3 cifrado":"Guardar textos originales cifrados SN-TO-04",tree:t.sha,parents:[parent]});if(!git.test(n.sha))throw Error("Commit inválido");
    // The update is non-forced; never overwrite a concurrent update.
    stage("Confirmando publicación privada…");
    try{await req("/git/refs/heads/main","PATCH",{sha:n.sha,force:false})}catch(e){
@@ -74,5 +75,5 @@
   }
   return {check,publish,download,availability};
  }
- root.SNTO04Remote={REPO,client,manifest,CHUNK,sha,b64,un64};
+ root.SNTO04Remote={REPO,client,lxxClient:(token,transport,wait)=>client(token,transport,wait,"SN-TO-COR04-LXX-V3"),manifest,CHUNK,sha,b64,un64};
 })(typeof window==="undefined"?globalThis:window);

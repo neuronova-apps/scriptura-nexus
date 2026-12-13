@@ -13,7 +13,7 @@
  // SN-TO-04: use the existing session and the document vault key; never ask for a new phrase.
  const T=window.SNTO04,TR=window.SNTO04Recovery,TV=window.SNTO04Remote;
  function toStatus(s){$("to04Status").textContent=s}
- function toSync(){for(const id of ["to04Folder","to04Permission","to04Import","to04Save","to04Recover"])$(id).disabled=!ready||busy}
+ function toSync(){for(const id of ["to04Folder","to04Permission","to04Import","to04Save","to04Recover","lxxFolder","lxxPermission","lxxImport","lxxSave","lxxRecover"])$(id).disabled=!ready||busy}
  async function toSession(){const v=stores.find(s=>s.owner==="documentos-locales-v1").v;
    if(!await window.SNBDASession.resume(v,"documentos-locales-v1"))throw Error("Inicia tu sesión común de la biblioteca; no necesitas una frase adicional.");
    window.SNBDASession.watch(()=>v.lock());const guard=()=>{if(!v.isUnlocked())throw Error("Sesión cerrada.")};return {key:v.sessionKey(),guard}
@@ -38,6 +38,26 @@
    const r=await TR.restore(key,$("token").value.trim(),guard,toStatus);if(!r.active)throw Error("No existe una copia privada disponible.");
    toStatus("Textos originales recuperados y verificados con la sesión común.")
  });
+ const X=window.SNTOCOR04LXX;
+ const ls=s=>$("lxxStatus").textContent=s;
+ const lrun=fn=>run(async()=>{try{await fn(await toSession());status("Operación del complemento LXX finalizada.")}catch(e){ls("No completado: "+e.message);throw e}});
+ const report=r=>"39 libros · "+r.matched+" ocurrencias vinculables · "+r.unmatched+" reservadas por falta de vínculo inequívoco.";
+ const verifyLxx=(key,guard,b)=>X.verify(key,T,window.SNTO05,window.SNTO06,guard,(n,m)=>ls("Contrastando libro "+n+" / "+m),b);
+ $("lxxImport").onclick=()=>lrun(async({key,guard})=>{
+  if(!$("lxxPermission").checked)throw Error("Confirma el uso privado.");
+  if(await X.read())throw Error("Ya existe un complemento LXX local. No se sustituirá.");
+  const bytes=await X.collect([...$("lxxFolder").files],T,guard,(n,m)=>ls("Validando libro "+n+" / "+m));
+  try{const sealed=await X.seal(key,bytes);const result=await verifyLxx(key,guard,sealed);guard();await X.save(sealed);$("lxxFolder").value="";ls("Complemento LXX importado y cifrado. "+report(result))}finally{bytes.fill(0)}
+ });
+ $("lxxSave").onclick=()=>lrun(async({key,guard})=>{
+  if(!$("lxxPermission").checked)throw Error("Confirma el uso privado.");
+  const result=await verifyLxx(key,guard),b=await X.read(),client=TV.lxxClient($("token").value.trim());guard();
+  await client.publish(new Blob([b]),(n,m)=>{guard();ls("Guardando fragmentos LXX cifrados "+n+" / "+m)},s=>{guard();ls(s)});
+  const a=await client.availability(),remote=new Uint8Array(await (await client.download(()=>guard(),a.commit)).arrayBuffer());
+  if(await X.sha(remote)!==await X.sha(b))throw Error("La huella remota LXX no coincide.");
+  guard();ls("Copia privada LXX guardada y huella confirmada. "+report(result)+" Revoca la credencial de escritura cuando termines.")
+ });
+ $("lxxRecover").onclick=()=>lrun(async({key,guard})=>{const r=await X.restore(key,$("token").value.trim(),guard,ls);if(!r.active)throw Error("No existe copia privada LXX.");ls("Complemento LXX recuperado. "+report(r))});
  $("permission").onchange=sync;
  function recoverAll(){let persistence;try{persistence=navigator.storage?.persist?.()}catch{}return run(async()=>{const result=await window.SNBDAAllRecovery.restore({stores,token:$("token").value.trim(),biblePass:$("biblePass").value,docsPass:$("docsPass").value,remember:$("rememberRecovery").checked,validate,status});try{await persistence}catch{}let durable=false;try{durable=!!await navigator.storage?.persisted?.()}catch{}const out=$("moduleResults");out.replaceChildren();for(const x of result.results){const p=document.createElement("p");p.textContent=x.name+": "+(x.ok?"Verificado":x.error);out.append(p)}failed=!result.complete;$("links").hidden=!result.complete;status((result.complete?"Biblioteca completa: los módulos disponibles están verificados y la sesión se reabrió correctamente.":"Recuperación parcial: se conservaron las colecciones verificadas. Revisa los resultados.")+(durable?" Almacenamiento persistente concedido.":" El navegador no confirmó almacenamiento persistente.")+(!result.sessionVerified?" No se pudo conservar una sesión común: revisa la opción de recordar acceso.":""));})}
  $("recoverHistory").onclick=recoverAll;
