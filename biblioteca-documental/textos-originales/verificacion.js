@@ -5,7 +5,7 @@
  async function audit(reader,M,L,guard=()=>{},progress=()=>{}){
   const editions=[];let done=0;const total=M.editions.reduce((s,e)=>s+e.books.length,0);
   for(const ed of M.editions){
-   guard();const result={id:ed.id,expected:expected[ed.id],books:0,chapters:0,coordinates:0,omissions:0,annotatedVerses:0,strongVerses:0,morphVerses:0,missingText:0,projectedVerses:0,unresolvedVerses:0,annotationConflicts:0,visibleAnnotationVerses:0,segmentedVerses:0,omissionReferences:[],unannotatedReferences:[],readingIncidences:[],bookResults:[],errors:[],samples:[]};
+   guard();const result={id:ed.id,expected:expected[ed.id],books:0,chapters:0,coordinates:0,omissions:0,annotatedVerses:0,strongVerses:0,morphVerses:0,missingText:0,projectedVerses:0,unresolvedVerses:0,annotationConflicts:0,visibleAnnotationVerses:0,segmentedVerses:0,editorialHeadings:0,multipleAnalysisVerses:0,omissionReferences:[],unannotatedReferences:[],readingIncidences:[],bookResults:[],errors:[],samples:[]};
    let books=[];
    try{books=M.books(reader,ed)}catch{result.errors.push({stage:"inventory",code:"INVENTARIO_NO_CONFORME"})}
    for(const book of books){
@@ -17,23 +17,26 @@
      for(const rows of b.chapters.values())for(const row of rows){
       if(row.omitted){result.omissions++;br.omissions++;result.omissionReferences.push({book,chapter:row.chapter,verse:row.verse});continue}
       if(!row.text.trim()){result.missingText++;br.issues++;result.readingIncidences.push({book,chapter:row.chapter,verse:row.verse,codes:["TEXTO_AUSENTE"]});continue}
-      const projection=L.project(row.text,row.tokens,ed);
+      const profile={...ed,book,chapter:row.chapter,verse:row.verse};
+      const projection=L.project(row.text,row.tokens,profile);
       if(projection.mode==="docx-annotated")result.projectedVerses++;
       if(projection.mode==="segmented")result.segmentedVerses++;
       if(projection.mode==="separate"&&(/(?:[HG]\d+|[A-Z]{1,5}-[A-Z0-9]+|\b(?:PREP|CONJ|PRT)\b)/.test(row.text)||projection.tokens.length))result.unresolvedVerses++;
       result.annotationConflicts+=projection.conflicts||0;
-      const issues=L.readingIssues(row.text,row.tokens,ed,projection);
+      const issues=L.readingIssues(row.text,row.tokens,profile,projection);
       if(issues.length){br.issues++;result.readingIncidences.push({book,chapter:row.chapter,verse:row.verse,codes:issues,diagnostic:L.diagnostic(row.text,row.tokens,ed,projection)})}
       if(issues.includes("ANOTACION_VISIBLE"))result.visibleAnnotationVerses++;
       const tokens=projection.tokens;
+      if(projection.editorialHeading)result.editorialHeadings++;
+      if(tokens.some(t=>Array.isArray(t.source_analyses)&&t.source_analyses.length>1))result.multipleAnalysisVerses++;
       if(tokens.length)result.annotatedVerses++;else result.unannotatedReferences.push({book,chapter:row.chapter,verse:row.verse,diagnostic:L.diagnostic(row.text,row.tokens,ed,projection)});
       if(tokens.some(t=>L.codeLinks(t).length))result.strongVerses++;
       if(tokens.some(t=>L.tokenDetails(t).morph.length))result.morphVerses++;
      }
      for(const [code,ch,v] of samples[ed.id].filter(x=>x[0]===book)){
       const rows=b.chapters.get(ch)||[],matches=rows.filter(r=>r.verse===v&&!r.omitted&&r.text.trim());
-      const annotated=matches.some(r=>L.project(r.text,r.tokens,ed).tokens.some(t=>L.surface(t)&&L.codeLinks(t).length));
-      result.samples.push({book:code,chapter:ch,verse:v,readable:matches.length>0,strong:annotated,inline:matches.some(r=>L.project(r.text,r.tokens,ed).aligned)});
+      const annotated=matches.some(r=>L.project(r.text,r.tokens,{...ed,book,chapter:r.chapter,verse:r.verse}).tokens.some(t=>L.surface(t)&&L.codeLinks(t).length));
+      result.samples.push({book:code,chapter:ch,verse:v,readable:matches.length>0,strong:annotated,inline:matches.some(r=>L.project(r.text,r.tokens,{...ed,book,chapter:r.chapter,verse:r.verse}).aligned)});
      }
     }catch{guard();result.errors.push({book,code:"LECTURA_NO_CONFORME"})}
     guard();progress(++done,total,ed.id,book);
@@ -44,7 +47,7 @@
   }
   guard();
   const totals=Object.fromEntries(["books","chapters","coordinates","omissions","strongVerses"].map(k=>[k,editions.reduce((s,e)=>s+e[k],0)]));
-  return {schema:"SN-TO-07-LOCAL-4",generatedAt:new Date().toISOString(),scope:"integridad, lectura y proyección local; presentación visual y recuperación en otro dispositivo no certificadas",conform:editions.every(e=>e.conform),editions,totals}
+  return {schema:"SN-TO-07-LOCAL-5.1",generatedAt:new Date().toISOString(),scope:"integridad, lectura y proyección local; presentación visual y recuperación en otro dispositivo no certificadas",conform:editions.every(e=>e.conform),editions,totals}
  }
  const api={audit,expected,samples};
  if(typeof module==="object"&&module.exports)module.exports=api;else root.SNTO07=api

@@ -18,7 +18,7 @@
  }
  function tokenDetails(token){
   const t=token&&typeof token==="object"?token:{};
-  return {surface:surface(t),position:string(t.pos),strong:list(t.strong_trad),extended:list(t.dStrong),original:list(t.strong_original),links:codeLinks(t),morph:list(t.morph),system:string(t.morph_system),transliteration:string(t.transliteration),glossEs:string(t.gloss_es),glossEn:string(t.gloss_en),wordType:string(t.word_type),variants:t.variants??null}
+  return {surface:surface(t),position:string(t.pos),strong:list(t.strong_trad),extended:list(t.dStrong),original:list(t.strong_original),links:codeLinks(t),morph:list(t.morph),system:string(t.morph_system),transliteration:string(t.transliteration),glossEs:string(t.gloss_es),glossEn:string(t.gloss_en),wordType:string(t.word_type),variants:t.variants??null,analyses:Array.isArray(t.source_analyses)?t.source_analyses.map(a=>({sourceCode:string(a.sourceCode),code:string(a.code),morph:string(a.morph)})):[]}
  }
  function align(text,tokens){
   // No cambiar el texto, no adivinar alineaciones ni normalizar la presentación.
@@ -94,6 +94,37 @@
  // Proyección de lectura de fuentes DOCX con anotaciones incrustadas.
  // La cadena custodiada no se altera. Solo se separan grupos reconocidos.
  const docx=new Set(["HEB_OT_PLUS","GRK_OT_PLUS","GRK_NT_WH_PLUS"]);
+ // Los localizadores editoriales no son palabras de la lectura. Admitir
+ // sufijo de hasta tres letras griegas/latinas y conservar todo el marcador.
+ function locatorPattern(ed,global=false){
+  const suffix="(?:[a-z]|(?=\\p{Script=Greek})\\p{L}){0,3}";
+  const base="\\d{1,3}:\\d{1,3}"+suffix;
+  if(ed.id==="GRK_OT_PLUS")return new RegExp("\\["+base+"\\]",global?"giu":"iu");
+  if(ed.id==="GRK_NT_WH_PLUS")return new RegExp("\\("+base+"\\)",global?"giu":"iu");
+  return null
+ }
+ // Incidencias documentadas de SN-TO-07.5: no aplicar estas excepciones
+ // a otros libros, coordenadas o ediciones.
+ const headingPattern=/\s+(?:A\s+Vision|The\s+|Call\s+|Judgment\s+|Idolatry\s+)[A-Za-z\s'’-]+$/u;
+ const isZec=ed=>ed?.id==="GRK_OT_PLUS"&&ed.book==="ZEC";
+ const isPsa5917=ed=>ed?.id==="HEB_OT_PLUS"&&ed.book==="PSA"&&String(ed.chapter)==="59"&&String(ed.verse)==="17";
+ const cleanRtf=(s,ed)=>isPsa5917(ed)?s.replace(/2'ec/gu,""):s;
+ function editorialHeading(text,ed){return isZec(ed)?(text.match(headingPattern)?.[0]||""):""}
+ function maskEditorialArtifacts(text,ed){
+  let out=text;
+  const pattern=locatorPattern(ed,true);
+  if(pattern)out=out.replace(pattern,s=>" ".repeat(s.length));
+  const heading=editorialHeading(text,ed);
+  if(heading)out=out.slice(0,-heading.length)+" ".repeat(heading.length);
+  if(isPsa5917(ed))out=out.replace(/2'ec/gu,s=>" ".repeat(s.length));
+  return out
+ }
+ function withoutLocators(text,ed){
+  const pattern=locatorPattern(ed,true);return pattern?text.replace(pattern,""):text
+ }
+ function isLocator(text,ed){
+  const pattern=locatorPattern(ed,false),m=pattern?.exec(text);return !!m&&m[0]===text
+ }
  function project(text,tokens,edition){
   const original=align(text,tokens),fallback=()=>({...original,mode:original.aligned?"literal":"separate"});
   if(!docx.has(edition?.id))return original.aligned?fallback():segmented(text,tokens)||fallback();
@@ -104,28 +135,42 @@
   const word=he?"(?:"+script+"|\\p{M})+":"(?:(?="+script+")\\p{L}|\\p{M})+";
   // Solo ampliar con códigos morfológicos explícitos y bien formados de
   // la misma fuente. No inferir un sistema o una glosa de texto libre.
-  const extra=unique((Array.isArray(tokens)?tokens:[]).flatMap(t=>list(t?.morph)).filter(s=>/^[A-Za-z0-9]{1,8}(?:[-:][A-Za-z0-9]{1,12}){1,8}$/.test(s))).sort((a,b)=>b.length-a.length);
-  const morph="(?:"+[...extra,"[A-Z]{1,5}(?:-[A-Z0-9]+)+","PREP|CONJ|PRT|ADV|INJ|INTERJ|ARAM|HEB|N|V|A|T|P|D|R|C|I|X"].join("|")+")";
+  const extra=unique((Array.isArray(tokens)?tokens:[]).flatMap(t=>list(t?.morph)).filter(s=>/^[A-Za-z0-9]{1,8}(?:[-:][A-Za-z0-9\u00F9]{1,12}){1,8}$/.test(s))).sort((a,b)=>b.length-a.length);
+  const morph="(?:"+[...extra,"[A-Z]{1,5}(?:-[A-Z0-9]+)+","V-ùMI-2P","V\\] PAPGP","VF FAI3P","PREP|CONJ|COND|PRT|ADV|INJ|INTERJ|ARAM|HEB|RI|GSM|N|V|A|T|P|D|R|C|I|X"].join("|")+")";
   // Strong y morfología son independientes y opcionales. La morfología puede
   // estar unida directamente a la palabra, incluso sin número Strong.
   const closingMarks=he?"(?:\\]|\\)|⟧|】)*":"(?:\\]|\\)|⟧|】|’|'|᾽|᾿|῾|·|·|[.,;:!?…])*";
-  const pattern=new RegExp("("+word+")("+closingMarks+")(?:([ \\t]*)(["+prefix+prefix.toLowerCase()+"]?)([0-9]{1,5})(?![0-9]))?(?:[ \\t]*("+morph+")(?![A-Za-z0-9-]))?","gu");
-  // Un localizador de versificación entre corchetes es metadato editorial,
-  // se conserva literalmente y no se confunde con una palabra anotada.
-  const gapOK=s=>!letter.test(edition.id==="GRK_OT_PLUS"?s.replace(/\[\d{1,3}:\d{1,3}[a-z]?\]/gi,""):s),matches=[];let offset=0,annotated=0;
-  for(const m of text.matchAll(pattern)){
-   const [raw,form,closing,space,mark,digits,grammar]=m;
-   if(digits&&(!mark&&(space||!grammar)))return fallback();
-   if(digits&&(Number(digits)<1||Number(digits)>(he?8674:5624)))return fallback();
+  const annotPair="(?:(?:[ \\t]*(["+prefix+prefix.toLowerCase()+"]?)([0-9]{1,5})(?![0-9])(?:[ \\t]*("+morph+")(?![A-Za-z0-9-]))?)|(?:[ \\t]*("+morph+")(?![A-Za-z0-9-])))";
+  const pattern=new RegExp("("+word+")("+closingMarks+")("+annotPair+"*)","gu");
+  const masked=maskEditorialArtifacts(text,edition),heading=editorialHeading(text,edition);
+  const gapOK=s=>!letter.test(withoutLocators(cleanRtf(s,edition),edition)),matches=[];let offset=0,annotated=0;
+  const pairRe=new RegExp(annotPair,"gu");
+  for(const m of masked.matchAll(pattern)){
+   const [matched,form,closing,annBlock]=m;
+   const raw=text.slice(m.index,m.index+matched.length);
+   // Nunca consumir un localizador como espacio entre una palabra y código.
+   if(raw!==matched)return fallback();
+   let mark="",digits="",grammar="";
+   const analyses=[];
+   for(const pm of annBlock.matchAll(pairRe)){
+    if(!pm[0])continue;
+    const pmMark=pm[1]||"",pmDigits=pm[2]||"",pmGram=pm[3]||pm[4]||"";
+    if(!digits&&pmDigits){mark=pmMark;digits=pmDigits}
+    if(!grammar&&pmGram)grammar=pmGram;
+    if(pmDigits&&!pmMark&&!pmGram)return fallback();
+    if(pmDigits&&(Number(pmDigits)<1||Number(pmDigits)>(he?8674:5624)))return fallback();
+    analyses.push({sourceCode:pmDigits?pmMark+pmDigits:"",code:pmMark?prefix+Number(pmDigits):"",morph:pmGram})
+   }
    if(!gapOK(text.slice(offset,m.index)))return fallback();
    if(digits||grammar)annotated++;
-   matches.push({raw,form,closing,code:mark?prefix+Number(digits):"",sourceCode:digits?(mark||"")+digits:"",digits:digits||"",grammar:grammar||"",gap:text.slice(offset,m.index)});
+   matches.push({raw,form,closing,code:mark?prefix+Number(digits):"",sourceCode:digits?(mark||"")+digits:"",digits:digits||"",grammar:grammar||"",analyses,gap:text.slice(offset,m.index)});
    offset=m.index+raw.length
   }
-  if(!annotated||!gapOK(text.slice(offset)))return fallback();
-  const norm=s=>s.normalize("NFC"),ts=(Array.isArray(tokens)?tokens:[]).filter(t=>surface(t)&&!(edition.id==="GRK_OT_PLUS"&&/^\[\d{1,3}:\d{1,3}[a-z]?\]$/i.test(surface(t))));
+  const tail=heading&&text.endsWith(heading)?text.slice(offset,text.length-heading.length):text.slice(offset);
+  if(!annotated||!gapOK(tail))return fallback();
+  const norm=s=>s.normalize("NFC"),ts=(Array.isArray(tokens)?tokens:[]).filter(t=>surface(t)&&!isLocator(surface(t),edition));
   const sameForm=(t,m)=>{
-   const s=norm(surface(t)),f=norm(m.form);
+   const s=norm(cleanRtf(surface(t),edition)),f=norm(m.form);
    return [f,f+m.closing,f+m.closing+m.sourceCode,f+m.closing+m.digits,f+m.digits,f+m.sourceCode,f+m.grammar,f+m.sourceCode+m.grammar,f+m.digits+m.grammar,norm(m.raw)].includes(s)
   };
   const ordered=ts.length===matches.length&&matches.every((m,i)=>sameForm(ts[i],m));
@@ -133,7 +178,8 @@
   for(let i=0;i<matches.length;i++){
    const m=matches[i],t=ordered?ts[i]:null,links=t?codeLinks(t):[];
    const expectedCode=m.digits?prefix+Number(m.digits):"";
-   const direct=t&&(!expectedCode||!links.length||(links.length===1&&links[0]===expectedCode));
+   const expectedCodes=unique(m.analyses.map(a=>a.code||(a.sourceCode?prefix+Number(a.sourceCode):"")).filter(Boolean));
+   const direct=t&&(!expectedCode||!links.length||links.every(c=>expectedCodes.includes(c)));
    if(t&&!direct)conflicts++;
    const token={...(direct?t:{}),surface_form:m.form,surface_nfc:m.form,raw:m.raw};
    if(m.code){
@@ -145,20 +191,32 @@
    }
    // Sin número en la fuente ni correspondencia estructurada, no se inventa.
    if(m.grammar){
-    const old=list(token.morph);if(old.length&&!old.includes(m.grammar)){conflicts++;delete token.morph_system}
+    const old=list(token.morph);if(old.length&&!old.some(c=>m.analyses.some(a=>a.morph===c))){conflicts++;delete token.morph_system}
     token.morph=m.grammar;
     if(!token.morph_system&&!he)token.morph_system=edition.id==="GRK_OT_PLUS"?"Greek_OT_Robinson_like":"Robinson_WH"
    }
-   if(m.gap)parts.push({text:m.gap});
+   // Conservar TODOS los pares, sin deducir prefijos en números desnudos.
+   if(m.analyses.length){
+    token.source_analyses=m.analyses;
+    const explicit=unique([...codeLinks(token),...m.analyses.map(a=>a.code).filter(Boolean)]);
+    const originalCodes=unique([...list(token.strong_original),...m.analyses.map(a=>a.sourceCode).filter(Boolean)]);
+    const morphs=unique([...list(token.morph),...m.analyses.map(a=>a.morph).filter(Boolean)]);
+    if(explicit.length>1)token.strong_trad=explicit;
+    else if(explicit.length===1&&!codeLinks(token).length)token.strong_trad=explicit[0];
+    if(originalCodes.length>1)token.strong_original=originalCodes;
+    if(morphs.length>1)token.morph=morphs;
+   }
+   const gapClean=cleanRtf(m.gap,edition);
+   if(gapClean)parts.push({text:gapClean});
    parts.push({text:m.form,token});if(m.closing)parts.push({text:m.closing})
   }
-  if(offset<text.length)parts.push({text:text.slice(offset)});
-  return {aligned:true,parts,tokens:parts.filter(p=>p.token).map(p=>p.token),mode:"docx-annotated",conflicts,structured:ordered}
+  if(tail)parts.push({text:tail});
+  return {aligned:true,parts,tokens:parts.filter(p=>p.token).map(p=>p.token),mode:"docx-annotated",conflicts,structured:ordered,editorialHeading:heading.trim()}
  }
  // Examinar la salida efectiva, no solo el éxito del analizador.
  function readingIssues(text,tokens,edition,projection=project(text,tokens,edition)){
   const rendered=projection.parts.map(p=>p.text).join("");
-  const shown=edition.id==="GRK_OT_PLUS"?rendered.replace(/\[\d{1,3}:\d{1,3}[a-z]?\]/gi,""):rendered;
+  const shown=withoutLocators(rendered,edition);
   const issues=[];
   if(/(?:[HG]\s*\d+|[A-Z]{1,5}(?:-[A-Z0-9]+)+|\b(?:PREP|CONJ|PRT|ADV|INJ|INTERJ)\b)/.test(shown))issues.push("ANOTACION_VISIBLE");
   if(/\p{Script=Latin}/u.test(shown))issues.push("LETRAS_LATINAS_EN_LECTURA");

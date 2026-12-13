@@ -32,7 +32,7 @@ test("auditoría local registra referencias y resultados por libro sin exportar 
   const book=path.split("/").pop().split(".")[0];return [{verse_id:book+".1.1",book,chapter_orig:1,verse_orig:1,text_nfc:"λόγοςG3056 PRIVATE_SENTINEL",status:"OK",tokens:[]}]
  }};
  const report=await A.audit(reader,M,L);
- assert.equal(report.schema,"SN-TO-07-LOCAL-4");assert.equal(report.conform,false);
+ assert.equal(report.schema,"SN-TO-07-LOCAL-5.1");assert.equal(report.conform,false);
  assert.ok(report.editions.every(e=>e.visibleAnnotationVerses===e.books&&e.readingIncidences.length===e.books&&e.bookResults.length===e.books));
  assert.ok(report.editions.every(e=>e.readingIncidences.every(r=>r.chapter==="1"&&r.verse==="1"&&r.codes.includes("ANOTACION_VISIBLE"))));
  assert.doesNotMatch(JSON.stringify(report),/PRIVATE_SENTINEL/);
