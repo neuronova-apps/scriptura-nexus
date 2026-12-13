@@ -171,3 +171,11 @@ test("diagnóstico separa escritura hebrea, griega y latina sin revelar formas",
  const ed={id:"HEB_OT_PLUS",language:"he"},raw="אֶרֶץH776";
  const d=L.diagnostic(raw,[],ed,L.project(raw,[],ed));assert.match(d.sourceShape,/^H+L#$/);assert.doesNotMatch(JSON.stringify(d),/776|אֶרֶץ/);
 });
+
+test("LXX: localizador con sufijo griego al inicio y entre palabras, no se interpreta como token",()=>{
+ const ed={id:"GRK_OT_PLUS",language:"gr"},raw="[28:23α] λόγοςG3056 N-NSM [28:24β] γῆG1093 N-NSF";
+ const tokens=[{surface_form:"[28:23α]"},{surface_form:"λόγος",strong_trad:"G3056"},{surface_form:"[28:24β]"},{surface_form:"γῆ",strong_trad:"G1093"}];
+ const r=L.project(raw,tokens,ed);
+ assert.equal(r.aligned,true);assert.equal(r.structured,true);assert.equal(r.tokens.length,2);
+ assert.equal(r.parts.map(p=>p.text).join(""),"[28:23α] λόγος [28:24β] γῆ");assert.deepEqual(L.readingIssues(raw,tokens,ed,r),[]);
+});
