@@ -51,3 +51,14 @@ test("inventario consolidado: 171 libros, cinco índices, cuatro recursos y doce
  assert.ok(plan.some(r=>r.path==="paquetes_restringidos/greek_ot_plus/ZEC.json.gz"));assert.ok(!plan.some(r=>r.path==="paquetes/tahot/GEN.json"));
  const p="paquetes_restringidos/greek_ot_plus/ZEC.json";rows.delete(p);rows.delete(p+".gz");assert.throws(()=>M.plan(rows),/Inventario incompleto/);
 });
+
+test("SN-TO-05: una sesión inválida bloquea el acceso antes de abrir IndexedDB",async()=>{
+ await assert.rejects(M.openReader({},()=>{throw Error("Sesión cerrada")}),/Sesión cerrada/);
+});
+test("SN-TO-05: lectura privada conserva validación y no crea otra bóveda",()=>{
+ const fs=require("node:fs"),s=fs.readFileSync("biblioteca-documental/textos-originales/importacion.js","utf8");
+ assert.equal(typeof M.openReader,"function");const start=s.indexOf("async function openReader"),end=s.indexOf("const api=",start),reader=s.slice(start,end);
+ assert.match(reader,/await unseal\(key,encrypted\)/);assert.match(reader,/await inspect\(bytes,guard,progress\)/);
+ assert.match(reader,/await verifyFile\(row,part\)/);assert.match(reader,/bytes\?\.fill\(0\)/);
+ assert.doesNotMatch(reader,/fetch\(|indexedDB\.open|\.save\(/);
+});
