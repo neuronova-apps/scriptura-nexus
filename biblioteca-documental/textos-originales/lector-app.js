@@ -95,13 +95,14 @@
    if(!f.grammar.length)notice(grammar,"No hay morfología disponible para esta ocurrencia.");
    // A single available analysis may show essential fields; never select
    // a preferred analysis from several alternatives.
-   const essential=new Set(["Descripción","Categoría","Categoría gramatical","Clase de palabra","Tipo de palabra","Parte del discurso","Patrón verbal","Raíz verbal","Conjugación","Tiempo","Voz","Modo","Persona","Género","Número","Caso","Estado","Aspecto","Forma verbal","Tipo de verbo"]);
+   const essential=new Set(["Descripción","Categoría","Categoría gramatical","Clase de palabra","Tipo de palabra","Parte del discurso","Patrón verbal","Raíz verbal","Conjugación","Tiempo","Voz","Modo","Persona","Género","Número","Caso","Estado","Aspecto","Forma verbal","Tipo de verbo","Forma","Acción orientativa","Voz orientativa","Tiempo orientativo","Modo orientativo","Tipo de nombre","Numeral"]);
    const more=[];
    for(const g of f.grammar){
     const main=f.grammar.length===1?g.rows.filter(r=>essential.has(r.label)&&r.items.every(i=>i.value.length<=140)):[];rows(grammar,main);
     const rest=g.rows.filter(r=>!main.includes(r));if(rest.length)more.push({code:g.code,rows:rest})
    }
    if(more.length){
+    if(f.grammar.length>1)notice(grammar,"Se conservan varios análisis registrados, sin seleccionar uno como definitivo.");
     const d=details(grammar,"Análisis gramatical detallado");
     for(const g of more){const block=document.createElement("div");if(f.grammar.length>1)block.append(node("h6",g.code));rows(block,g.rows);d.append(block)}
    }
