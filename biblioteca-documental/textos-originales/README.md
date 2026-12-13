@@ -25,3 +25,8 @@ El lector autenticado se reutiliza en la misma página mientras la sesión comú
 ## SN-TO-07: verificación local de lectura
 
 Dentro de la gestión técnica existente de Biblia se comprueban los 171 libros originales con el mismo lector autenticado y las huellas de cada recurso. Se contrastan 3305 capítulos y 85272 coordenadas con los recuentos documentales, se distinguen omisiones de registros sin texto y se contabiliza Strong y morfología disponibles. Las muestras permiten abrir Génesis 1:1, Éxodo 1:1 y Zacarías 1:1 (Greek OT+) y Juan 1:1, según edición. El informe no contiene textos, credenciales ni claves. La auditoría local no acredita presentación visual ni recuperación en otro dispositivo. No modifica las copias existentes.
+
+
+## SN-TO-07: rectificación de lectura de las ediciones DOCX
+
+La captura del usuario mostró Greek OT+ con etiquetas Strong y morfológicas anexas a la palabra. La presentación separa los grupos reconocidos de las tres ediciones DOCX sin alterar la cadena custodiada: palabra seleccionable en el texto, anotaciones en su análisis. Los números sin prefijo solo se separan si están unidos a una palabra y seguidos de una etiqueta morfológica explícita; no se inventa prefijo Strong. Se conserva la puntuación y no se asocian glosas de tokens incompatibles. Los formatos no reconocidos conservan el original y se contabilizan para revisión; no se declaran resueltos sin examinar los datos locales. La auditoría registra proyecciones, no alineados y conflictos. No se publican los textos restringidos ni se solicitan nuevos archivos.

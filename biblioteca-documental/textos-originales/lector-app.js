@@ -83,13 +83,13 @@
     if(row.omitted||!row.text.trim()){p.textContent=row.omitted?"Omisión editorial registrada.":"Texto no disponible en esta coordenada.";p.lang="es";p.dir="ltr"}
     item.append(marker,p);
     if(!row.omitted&&row.text.trim()){
-     const aligned=L.align(row.text,row.tokens);
+     const aligned=L.project(row.text,row.tokens,e);
      if(aligned.aligned){p.replaceChildren(...aligned.parts.map(part=>part.token?wordButton(part.token,part.text,item,row,e,book,ch):document.createTextNode(part.text)))}
      else if(aligned.tokens.length){
       const words=document.createElement("details");words.className="to06Unaligned";words.append(node("summary","Palabras anotadas del versículo"));
       const group=document.createElement("div");group.className="to06Tokens";group.dir=e.language==="he"?"rtl":"ltr";
       for(const token of aligned.tokens)group.append(wordButton(token,L.surface(token),item,row,e,book,ch));
-      words.append(node("p","Se conserva el texto de lectura; las anotaciones se consultan por separado cuando no se puede alinear cada palabra con certeza."),group);item.append(words)
+      words.append(node("p","La fuente contiene anotaciones que no se pueden separar con certeza; se conserva el original."),group);item.append(words)
      }
     }
     frag.append(item)
@@ -128,6 +128,7 @@
      section.append(node("p",result.books+"/"+result.expected[0]+" libros · "+result.chapters+"/"+result.expected[1]+" capítulos · "+result.coordinates+"/"+result.expected[2]+" coordenadas"));
      section.append(node("p","Versículos con Strong consultable: "+result.strongVerses+" · con morfología registrada: "+result.morphVerses+" · omisiones: "+result.omissions));
      if(result.errors.length)section.append(node("p","Recursos con incidencia: "+result.errors.map(x=>x.book||x.stage).join(", ")));
+     if(result.projectedVerses||result.unresolvedVerses||result.annotationConflicts)section.append(node("p","Versículos con anotación separada del texto: "+result.projectedVerses+" · no alineados: "+result.unresolvedVerses+" · conflictos: "+result.annotationConflicts));
      if(result.missingText)section.append(node("p","Registros sin texto no marcados como omisión: "+result.missingText));
      for(const sample of result.samples){
       const label=title(sample.book)+" "+sample.chapter+":"+sample.verse;
