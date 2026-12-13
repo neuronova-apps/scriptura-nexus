@@ -7,7 +7,7 @@
   const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el};
   function opts(id,values,preferred){const el=$(id);el.replaceChildren(...values.map(([v,t])=>new Option(t,v)));if(values.some(([v])=>v===preferred))el.value=preferred}
   function clearSelection(){closeWord();data=null;$("to05Output").replaceChildren();$("to05Status").textContent="";$("to05Recovery").hidden=true;for(const id of ["to05Edition","to05Book","to05Chapter","to05First","to05Last"])$(id).replaceChildren()}
-  function clear(){epoch++;resetAudit();resetCoverage();clearSelection();reader?.close();reader=null;morphCatalog=null;expires=0;docVault.lock()}
+  function clear(){epoch++;resetCoverage();resetAudit();clearSelection();reader?.close();reader=null;morphCatalog=null;expires=0;docVault.lock()}
   function reset(){clear();$("to05Language").value="es";$("to05Spanish").hidden=false;$("to05Original").hidden=true}
   function guard(e){if(e!==epoch||!unlocked()||!docVault.isUnlocked()||Date.now()>=expires)throw Error("La sesión común no está disponible")}
   async function ensure(e){
@@ -157,7 +157,7 @@
    try{
     $("toOpt01Status").textContent="Abriendo colección privada…";const r=await ensure(e);
     $("toOpt01Status").textContent="Comprobando recursos lingüísticos disponibles…";
-    const resources=await A.publicResources((p,o)=>fetch(p,o),()=>guard(e));
+    const resources=await A.publicResources(root.fetch.bind(root),()=>guard(e));
     try{resources.morphology=await r.json("paquetes/recursos_linguisticos/morphology_catalog.json");resources.status.morphology="available"}catch{guard(e);resources.status.morphology="not_available"}
     try{resources.spanish=await A.spanishResource(docVault.sessionKey(),root.SNStrongES.validate,()=>guard(e));resources.status.spanish="available"}catch{guard(e);resources.status.spanish="not_available"}
     const report=await A.audit(r,M,L,resources,()=>guard(e),(n,total,id,book)=>{$("toOpt01Status").textContent=n+" de "+total+" libros · "+id+" · "+title(book)});
@@ -166,9 +166,9 @@
     out.append(node("p",Object.entries(report.resources).map(([k,v])=>resourceLabels[k]+": "+(v==="available"?"disponible":"no disponible en esta comprobación")).join(" · ")));
     for(const ed of report.editions){
      const section=document.createElement("section");section.append(node("h4",M.edition(ed.id).label));
-     section.append(node("p",fmt(ed.books)+" libros · "+fmt(ed.coordinates)+" coordenadas · "+fmt(ed.source.tokens)+" registros de palabra originales · "+fmt(ed.projected.tokens)+" registros de palabra consultables."));
+     section.append(node("p",fmt(ed.books)+" libros · "+fmt(ed.coordinates)+" coordenadas · "+fmt(ed.source.tokens)+" registros de palabra originales · "+fmt(ed.projected.tokens)+" registros de palabra proyectados."));
      const table=document.createElement("table"),thead=document.createElement("thead"),tr=document.createElement("tr"),tbody=document.createElement("tbody");
-     for(const label of ["Campo","Fuente","Lector actual"])tr.append(node("th",label));thead.append(tr);table.append(thead,tbody);
+     for(const label of ["Campo","Fuente","Proyección lingüística"])tr.append(node("th",label));thead.append(tr);table.append(thead,tbody);
      for(const f of report.fields){const row=document.createElement("tr");row.append(node("th",f.label),node("td",fraction(ed.source.fields[f.id],ed.source.tokens)),node("td",fraction(ed.projected.fields[f.id],ed.projected.tokens)));tbody.append(row)}
      section.append(table);
      const candidates=document.createElement("details");candidates.append(node("summary","Posibilidades de complemento léxico"));

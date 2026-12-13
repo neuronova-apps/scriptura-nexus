@@ -39,6 +39,7 @@
  async function audit(reader,M,L,resources={},guard=()=>{},progress=()=>{}){
   const editions=[],total=M.editions.reduce((n,e)=>n+e.books.length,0);let done=0;
   const cache=new Map();
+  const inventoryExpected={TAHOT:[39,929,23261],HEB_OT_PLUS:[39,928,23191],GRK_OT_PLUS:[39,928,22905],TAGNT:[27,260,7958],GRK_NT_WH_PLUS:[27,260,7957]};
   function describe(system,code){const key=system+"\u0000"+code;if(!cache.has(key))cache.set(key,L.morphology(resources.morphology,system,code).length===1);return cache.get(key)}
   for(const ed of M.editions){
    guard();const result={id:ed.id,expectedBooks:ed.books.length,books:0,chapters:0,coordinates:0,omissions:0,missingText:0,source:aggregate(),projected:aggregate(),inlineTokens:0,separateTokens:0,unresolvedVerses:0,annotationConflicts:0,visibleAnnotationVerses:0,lexicalCandidates:lexicalEmpty(),missingFieldCandidates:{lemma:0,lexicalTransliteration:0,lexicalClassification:0,lexicalDefinitionEs:0,lexicalDefinitionEn:0},bookResults:[],errors:[]};
@@ -76,11 +77,12 @@
     }catch{guard();result.errors.push({book,code:"LECTURA_NO_CONFORME"})}
     progress(++done,total,ed.id,book);
    }
+   const expected=inventoryExpected[ed.id];result.inventoryMatches=!!expected&&result.books===expected[0]&&result.chapters===expected[1]&&result.coordinates===expected[2]&&result.omissions===(ed.id==="GRK_NT_WH_PLUS"?16:0);
    result.complete=result.errors.length===0&&result.books===result.expectedBooks&&result.missingText===0;
    editions.push(result)
   }
   guard();
-  return {schema:"SN-TO-OPT-01-LOCAL-1",generatedAt:new Date().toISOString(),scope:"Cobertura de registros lingüísticos originales y proyectados; no certifica equivalencia contextual, traducción, ni exactitud filológica. Recursos léxicos candidatos, no incorporados. Interlineal y cotejo entre ediciones reservados para OPT-03.",complete:editions.every(e=>e.complete),fields:fields.map(([id,label])=>({id,label})),resources:Object.fromEntries(["morphology","classic","step","spanish"].map(k=>[k,availability(resources,k)])),editions,totals:Object.fromEntries(["books","chapters","coordinates","omissions","missingText","inlineTokens","separateTokens","unresolvedVerses","annotationConflicts","visibleAnnotationVerses"].map(k=>[k,editions.reduce((n,e)=>n+e[k],0)]))};
+  return {schema:"SN-TO-OPT-01-LOCAL-1",generatedAt:new Date().toISOString(),scope:"Cobertura de registros lingüísticos originales y proyectados; no certifica equivalencia contextual, traducción, ni exactitud filológica. Recursos léxicos candidatos, no incorporados. Interlineal y cotejo entre ediciones reservados para OPT-03.",complete:editions.every(e=>e.complete),inventoryMatches:editions.length===5&&editions.every(e=>e.inventoryMatches),fields:fields.map(([id,label])=>({id,label})),resources:Object.fromEntries(["morphology","classic","step","spanish"].map(k=>[k,availability(resources,k)])),editions,totals:Object.fromEntries(["books","chapters","coordinates","omissions","missingText","inlineTokens","separateTokens","unresolvedVerses","annotationConflicts","visibleAnnotationVerses"].map(k=>[k,editions.reduce((n,e)=>n+e[k],0)]))};
  }
  // Fuentes públicas ya incluidas en la aplicación. Se cargan archivos completos
  // de rutas fijas; jamás se envían formas, coordenadas, consultas ni códigos.
