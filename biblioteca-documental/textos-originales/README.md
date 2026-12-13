@@ -30,3 +30,7 @@ Dentro de la gestión técnica existente de Biblia se comprueban los 171 libros 
 ## SN-TO-07: rectificación de lectura de las ediciones DOCX
 
 La captura del usuario mostró Greek OT+ con etiquetas Strong y morfológicas anexas a la palabra. La presentación separa los grupos reconocidos de las tres ediciones DOCX sin alterar la cadena custodiada: palabra seleccionable en el texto, anotaciones en su análisis. Los números sin prefijo solo se separan si están unidos a una palabra y seguidos de una etiqueta morfológica explícita; no se inventa prefijo Strong. Se conserva la puntuación y no se asocian glosas de tokens incompatibles. Los formatos no reconocidos conservan el original y se contabilizan para revisión; no se declaran resueltos sin examinar los datos locales. La auditoría registra proyecciones, no alineados y conflictos. No se publican los textos restringidos ni se solicitan nuevos archivos.
+
+
+### Rectificación de anotaciones mixtas
+La proyección admite palabras con Strong y morfología, solo Strong, solo morfología (adjunta o separada) y palabras sin anotaciones en el mismo versículo. No se deduce ningún número ausente. Se preservan los signos y el original cifrado. La aceptación de las tres ediciones DOCX exige cero versículos sin resolver y cero conflictos de anotación, no solamente muestras conformes.

@@ -33,7 +33,7 @@ test("interfaz acotada al lector original, conserva sesión y enlace Strong exis
  const v=fs.readFileSync("biblioteca-documental/textos-originales/lector-app.js","utf8"),h=fs.readFileSync("biblioteca-documental/index.html","utf8");
  assert.match(v,/L\.project\(row\.text,row\.tokens,e\)/);assert.match(v,/strong\/#"\+new URLSearchParams\(\{buscar:code\}\)/);assert.match(v,/clearSelection\(\);reader\?\.close\(\)/);
  assert.match(v,/guard\(e\);closeWord\(\)/);assert.match(v,/if\(!row\.omitted&&row\.text\.trim\(\)\)/);assert.doesNotMatch(v,/innerHTML|localStorage|sessionStorage|fetch\(/);
- assert.match(h,/linguistica\.js\?v=2/);
+ assert.match(h,/linguistica\.js\?v=3/);
 });
 
 test("cambio entre las cinco ediciones y español: una apertura del lector por sesión, liberación al cerrar",async()=>{
@@ -83,4 +83,30 @@ test("no quitar anotaciones desconocidas, números sin evidencia ni reasignar va
  const r=L.project("λόγοςG3056 N-NSM",[{surface_form:"λόγος",strong_trad:"G123",gloss_es:"incorrecto"}],{id:"GRK_OT_PLUS"});
  assert.equal(r.conflicts,1);assert.equal(L.tokenDetails(r.tokens[0]).glossEs,"");assert.deepEqual(L.codeLinks(r.tokens[0]),["G3056"]);
  const s=L.project("λόγοςG3056 N-NSM",[],{id:"TAGNT"});assert.equal(s.mode,"separate");
+});
+
+test("Greek OT+: mezcla de Strong y morfología sin Strong, incluso unida a la palabra",()=>{
+ const raw="καιG2532 CONJ διεχωρισενV-AAI-3S οG3588 T-NSM θεοςG2316 N-NSM";
+ const r=L.project(raw,[{surface_form:"και",strong_trad:"G2532"},{surface_form:"διεχωρισενV-AAI-3S",morph:"V-AAI-3S"},{surface_form:"ο",strong_trad:"G3588"},{surface_form:"θεος",strong_trad:"G2316"}],{id:"GRK_OT_PLUS"});
+ assert.equal(r.aligned,true);assert.equal(r.structured,true);
+ assert.equal(r.parts.map(p=>p.text).join(""),"και διεχωρισεν ο θεος");
+ assert.equal(r.tokens[1].morph,"V-AAI-3S");assert.deepEqual(L.codeLinks(r.tokens[1]),[]);
+});
+test("Greek OT+: adjetivo sin Strong y palabra verbal con morfología separada",()=>{
+ const r=L.project("ηG3588 T-NSF γηG1065 N-NSF ακατασκευαστοςA-NSM καιG2532 CONJ ειπεν V-AAI-3S",[],{id:"GRK_OT_PLUS"});
+ assert.equal(r.aligned,true);assert.equal(r.parts.map(p=>p.text).join(""),"η γη ακατασκευαστος και ειπεν");
+ assert.equal(r.tokens[2].morph,"A-NSM");assert.equal(r.tokens[4].morph,"V-AAI-3S");
+ assert.deepEqual(L.codeLinks(r.tokens[2]),[]);
+});
+test("palabras sin ninguna anotación, mezcla WH y hebreo; se conservan signos",()=>{
+ const g=L.project("και ειπενV-AAI-3S θεοςG2316 N-NSM.",[],{id:"GRK_NT_WH_PLUS"});
+ assert.equal(g.aligned,true);assert.equal(g.parts.map(p=>p.text).join(""),"και ειπεν θεος.");
+ assert.deepEqual(L.codeLinks(g.tokens[0]),[]);assert.equal(g.tokens[1].morph,"V-AAI-3S");
+ const h=L.project("אֶרֶץH776 וְ בַּיִתH1004׃",[],{id:"HEB_OT_PLUS"});
+ assert.equal(h.aligned,true);assert.equal(h.parts.map(p=>p.text).join(""),"אֶרֶץ וְ בַּיִת׃");
+});
+test("solo morfología sin Strong: no se inventa número; correspondencia estructurada se conserva",()=>{
+ const x=L.project("ειπενV-AAI-3S",[{surface_form:"ειπεν",strong_trad:"G2036",gloss_es:"decir"}],{id:"GRK_OT_PLUS"});
+ assert.equal(x.aligned,true);assert.deepEqual(L.codeLinks(x.tokens[0]),["G2036"]);assert.equal(x.tokens[0].gloss_es,"decir");
+ const y=L.project("ειπενV-AAI-3S",[],{id:"GRK_OT_PLUS"});assert.equal(y.aligned,true);assert.deepEqual(L.codeLinks(y.tokens[0]),[]);
 });

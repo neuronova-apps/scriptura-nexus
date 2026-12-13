@@ -18,7 +18,7 @@
       if(!row.text.trim()){result.missingText++;continue}
       const projection=L.project(row.text,row.tokens,ed);
       if(projection.mode==="docx-annotated")result.projectedVerses++;
-      if(projection.mode==="separate"&&projection.tokens.length)result.unresolvedVerses++;
+      if(projection.mode==="separate"&&(/(?:[HG]\d+|[A-Z]{1,5}-[A-Z0-9]+|\b(?:PREP|CONJ|PRT)\b)/.test(row.text)||projection.tokens.length))result.unresolvedVerses++;
       result.annotationConflicts+=projection.conflicts||0;
       const tokens=projection.tokens;
       if(tokens.length)result.annotatedVerses++;
@@ -34,7 +34,7 @@
     guard();progress(++done,total,ed.id,book);
    }
    const [nb,nc,nv]=result.expected;
-   result.conform=result.errors.length===0&&result.books===nb&&result.chapters===nc&&result.coordinates===nv&&result.missingText===0&&result.strongVerses>0&&result.samples.length===samples[ed.id].length&&result.samples.every(s=>s.readable&&s.strong&&s.inline)&&result.annotationConflicts===0&&(ed.id!=="GRK_NT_WH_PLUS"||result.omissions===16);
+   result.conform=result.errors.length===0&&result.books===nb&&result.chapters===nc&&result.coordinates===nv&&result.missingText===0&&result.strongVerses>0&&result.samples.length===samples[ed.id].length&&result.samples.every(s=>s.readable&&s.strong&&s.inline)&&result.annotationConflicts===0&&(!["HEB_OT_PLUS","GRK_OT_PLUS","GRK_NT_WH_PLUS"].includes(ed.id)||result.unresolvedVerses===0)&&(ed.id!=="GRK_NT_WH_PLUS"||result.omissions===16);
    editions.push(result)
   }
   guard();

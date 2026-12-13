@@ -73,42 +73,47 @@
  // La cadena custodiada no se altera. Solo se separan grupos reconocidos.
  const docx=new Set(["HEB_OT_PLUS","GRK_OT_PLUS","GRK_NT_WH_PLUS"]);
  function project(text,tokens,edition){
-  const original=align(text,tokens);
-  if(!docx.has(edition?.id))return {...original,mode:original.aligned?"literal":"separate"};
+  const original=align(text,tokens),fallback=()=>({...original,mode:original.aligned?"literal":"separate"});
+  if(!docx.has(edition?.id))return fallback();
   const he=edition.id==="HEB_OT_PLUS",prefix=he?"H":"G";
   const script=he?"\\p{Script=Hebrew}":"\\p{Script=Greek}";
   const word="(?:"+script+"|\\p{M})+";
   const morph="(?:[A-Z]{1,5}(?:-[A-Z0-9]+)+|PREP|CONJ|PRT|ADV|INJ|INTERJ|ARAM|HEB|N|V|A|T|P|D|R|C|I|X)";
-  const pattern=new RegExp("("+word+")([ \\t]*)(["+prefix+prefix.toLowerCase()+"]?)([0-9]{1,5})(?![0-9])(?:[ \\t]+("+morph+")(?![A-Za-z0-9-]))?","gu");
-  const gapOK=s=>!letter.test(s),matches=[];let offset=0;
+  // Strong y morfología son independientes y opcionales. La morfología puede
+  // estar unida directamente a la palabra, incluso sin número Strong.
+  const pattern=new RegExp("("+word+")(?:([ \\t]*)(["+prefix+prefix.toLowerCase()+"]?)([0-9]{1,5})(?![0-9]))?(?:[ \\t]*("+morph+")(?![A-Za-z0-9-]))?","gu");
+  const gapOK=s=>!letter.test(s),matches=[];let offset=0,annotated=0;
   for(const m of text.matchAll(pattern)){
    const [raw,form,space,mark,digits,grammar]=m;
-   if(!mark&&(space||!grammar))return {...original,mode:original.aligned?"literal":"separate"};
-   const n=Number(digits);if(n<1||n>(he?8674:5624)||!gapOK(text.slice(offset,m.index)))return {...original,mode:original.aligned?"literal":"separate"};
-   matches.push({raw,form,code:mark?prefix+n:"",sourceCode:mark+digits,digits,grammar:grammar||"",gap:text.slice(offset,m.index)});
+   if(digits&&(!mark&&(space||!grammar)))return fallback();
+   if(digits&&(Number(digits)<1||Number(digits)>(he?8674:5624)))return fallback();
+   if(!gapOK(text.slice(offset,m.index)))return fallback();
+   if(digits||grammar)annotated++;
+   matches.push({raw,form,code:mark?prefix+Number(digits):"",sourceCode:digits?(mark||"")+digits:"",digits:digits||"",grammar:grammar||"",gap:text.slice(offset,m.index)});
    offset=m.index+raw.length
   }
-  if(!matches.length||!gapOK(text.slice(offset)))return {...original,mode:original.aligned?"literal":"separate"};
-  const norm=s=>s.normalize("NFC");
-  const ts=(Array.isArray(tokens)?tokens:[]).filter(t=>surface(t));
+  if(!annotated||!gapOK(text.slice(offset)))return fallback();
+  const norm=s=>s.normalize("NFC"),ts=(Array.isArray(tokens)?tokens:[]).filter(t=>surface(t));
   const sameForm=(t,m)=>{
    const s=norm(surface(t)),f=norm(m.form);
-   return s===f||s===f+m.digits||s===f+m.sourceCode
+   return [f,f+m.digits,f+m.sourceCode,f+m.grammar,f+m.sourceCode+m.grammar,f+m.digits+m.grammar,norm(m.raw)].includes(s)
   };
   const ordered=ts.length===matches.length&&matches.every((m,i)=>sameForm(ts[i],m));
   const parts=[];let conflicts=0;
   for(let i=0;i<matches.length;i++){
    const m=matches[i],t=ordered?ts[i]:null,links=t?codeLinks(t):[];
-   const direct=t&&(!m.code||!links.length||(links.length===1&&links[0]===m.code));
+   const expectedCode=m.digits?prefix+Number(m.digits):"";
+   const direct=t&&(!expectedCode||!links.length||(links.length===1&&links[0]===expectedCode));
    if(t&&!direct)conflicts++;
    const token={...(direct?t:{}),surface_form:m.form,surface_nfc:m.form,raw:m.raw};
    if(m.code){
     token.strong_trad=m.code;
     if(!token.strong_original)token.strong_original=m.sourceCode
-   }else{
+   }else if(m.digits){
     token.strong_original=m.digits;
-    if(!(direct&&links.length===1&&links[0]===prefix+Number(m.digits)))token.strong_trad=""
+    if(!(direct&&links.length===1&&links[0]===expectedCode))token.strong_trad=""
    }
+   // Sin número en la fuente ni correspondencia estructurada, no se inventa.
    if(m.grammar){
     const old=list(token.morph);if(old.length&&!old.includes(m.grammar)){conflicts++;delete token.morph_system}
     token.morph=m.grammar;
