@@ -7,7 +7,7 @@
   const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el};
   function opts(id,values,preferred){const el=$(id);el.replaceChildren(...values.map(([v,t])=>new Option(t,v)));if(values.some(([v])=>v===preferred))el.value=preferred}
   function clearSelection(){closeWord();data=null;$("to05Output").replaceChildren();$("to05Status").textContent="";$("to05Recovery").hidden=true;for(const id of ["to05Edition","to05Book","to05Chapter","to05First","to05Last"])$(id).replaceChildren()}
-  function clear(){epoch++;resetGloss();resetTagnt();resetContext();resetCoverage();resetAudit();clearSelection();reader?.close();reader=null;contextBook=null;morphCatalog=null;lexicalResources=null;expires=0;docVault.lock()}
+  function clear(){epoch++;resetCor04();resetGloss();resetTagnt();resetContext();resetCoverage();resetAudit();clearSelection();reader?.close();reader=null;contextBook=null;morphCatalog=null;lexicalResources=null;expires=0;docVault.lock()}
   function reset(){clear();$("to05Language").value="es";$("to05Spanish").hidden=false;$("to05Original").hidden=true}
   function guard(e){if(e!==epoch||!unlocked()||!docVault.isUnlocked()||Date.now()>=expires)throw Error("La sesión común no está disponible")}
   async function ensure(e){
@@ -52,14 +52,20 @@
   }
   function renderFicha(container,f){
    container.replaceChildren();
-   const rows=(parent,values)=>{
+   const commonSource=values=>{
+    const items=values.flatMap(r=>r.items);
+    return items.length>1&&items[0].sources.length&&items.every(i=>JSON.stringify(i.sources)===JSON.stringify(items[0].sources))?items[0].sources.join(" · "):""
+   };
+   const sourceLine=(parent,text)=>{if(!text)return;const source=node("small",text);source.className="to04Source";parent.append(source)};
+   const rows=(parent,values,inherited="")=>{
     if(!values.length)return;
+    const shared=inherited||commonSource(values);
     const dl=document.createElement("dl");
     for(const row of values){
      dl.append(node("dt",row.label));const dd=document.createElement("dd");
-     for(const i of row.items){const line=document.createElement("div");line.className="to04Value";const value=node("span",i.value);value.dir="auto";line.append(value);if(i.sources.length){const source=node("small",i.sources.join(" · "));source.className="to04Source";line.append(source)}dd.append(line)}
+     for(const i of row.items){const line=document.createElement("div");line.className="to04Value";const value=node("span",i.value);value.dir="auto";line.append(value);if(i.sources.length&&!shared)sourceLine(line,i.sources.join(" · "));dd.append(line)}
      dl.append(dd)
-    }parent.append(dl)
+    }parent.append(dl);if(shared&&!inherited)sourceLine(parent,shared)
    };
    const heading=(label)=>{const s=document.createElement("section");s.className="to04Group";s.append(node("h5",label));container.append(s);return s};
    const details=(parent,label)=>{const d=document.createElement("details");d.className="to04Details";d.append(node("summary",label));parent.append(d);return d};
@@ -71,7 +77,7 @@
    const remaining=f.word.filter(r=>!primary.includes(r)&&!translit.includes(r)&&!registeredLemma.includes(r));
    const word=heading("Palabra y significado en el pasaje");
    rows(word,primary);rows(word,translit);
-   if(f.links.length){const line=document.createElement("div");line.className="to04Strong";line.append(node("span","Strong"));for(const code of f.links){const link=node("a",code);link.href="strong/#"+new URLSearchParams({buscar:code}).toString();line.append(link)}word.append(line)}
+   if(f.links.length){const line=document.createElement("div");line.className="to04Strong";line.append(node("span","Strong"));for(const code of f.links){const link=node("a",code);link.href="strong/#"+new URLSearchParams({buscar:code}).toString();line.append(link)}word.append(line)}else notice(word,"Strong no registrado en la anotación disponible.");
    rows(word,registeredLemma);
    const lex=heading("Información léxica de referencia");
    if(!f.lexical.length)notice(lex,"No hay una entrada léxica disponible para esta palabra.");
@@ -97,15 +103,38 @@
    // a preferred analysis from several alternatives.
    const essential=new Set(["Descripción","Categoría","Categoría gramatical","Clase de palabra","Tipo de palabra","Parte del discurso","Patrón verbal","Raíz verbal","Conjugación","Tiempo","Voz","Modo","Persona","Género","Número","Caso","Estado","Aspecto","Forma verbal","Tipo de verbo","Forma","Acción orientativa","Voz orientativa","Tiempo orientativo","Modo orientativo","Tipo de nombre","Numeral"]);
    const more=[];
+   const isEssential=r=>essential.has(r.label)&&r.items.every(i=>i.value.length<=140);
+   const grammarShared=commonSource(f.grammar.flatMap(g=>g.rows));
    for(const g of f.grammar){
-    const main=f.grammar.length===1?g.rows.filter(r=>essential.has(r.label)&&r.items.every(i=>i.value.length<=140)):[];rows(grammar,main);
-    const rest=g.rows.filter(r=>!main.includes(r));if(rest.length)more.push({code:g.code,rows:rest})
+    // STEP descriptions prefix fields of each decoded constituent with its code.
+    // Group only explicit composite records; independent alternative analyses stay folded.
+    const parts=new Map();let composite=f.grammar.length===1&&/\/|\s\+\s/.test(g.code)&&g.rows.length>0;
+    if(composite)for(const r of g.rows){
+     const sep=r.label.indexOf(" · ");if(sep<=0){composite=false;break}
+     const code=r.label.slice(0,sep),label=r.label.slice(sep+3);
+     if(!parts.has(code))parts.set(code,[]);
+     const group=parts.get(code);if(group.some(x=>x.label===label)){composite=false;break}
+     group.push({...r,label})
+    }
+    if(composite&&parts.size>1&&[...parts.values()].every(rs=>rs.some(isEssential))){
+     let n=0;
+     for(const [code,rs] of parts){
+      const block=document.createElement("div");block.className="to04Component";block.append(node("h6","Componente "+(++n)));
+      rows(block,rs.filter(isEssential),grammarShared);
+      const extra=rs.filter(r=>!isEssential(r));const d=details(block,"Datos del componente");
+      d.append(node("p","Código: "+code));rows(d,extra,grammarShared);grammar.append(block)
+     }
+    }else{
+     const main=f.grammar.length===1?g.rows.filter(isEssential):[];rows(grammar,main,grammarShared);
+     const rest=g.rows.filter(r=>!main.includes(r));if(rest.length)more.push({code:g.code,rows:rest})
+    }
    }
    if(more.length){
     if(f.grammar.length>1)notice(grammar,"Se conservan varios análisis registrados, sin seleccionar uno como definitivo.");
     const d=details(grammar,"Análisis gramatical detallado");
-    for(const g of more){const block=document.createElement("div");if(f.grammar.length>1)block.append(node("h6",g.code));rows(block,g.rows);d.append(block)}
+    for(const g of more){const block=document.createElement("div");if(f.grammar.length>1)block.append(node("h6",g.code));rows(block,g.rows,grammarShared);d.append(block)}
    }
+   if(grammarShared)sourceLine(grammar,grammarShared);
    if(remaining.length)rows(details(container,"Glosa inglesa y fuentes"),remaining);
    if(f.parallelNote)notice(details(container,"Correspondencia con la edición paralela"),f.parallelNote);
    if(f.technical.length)rows(details(container,"Códigos y datos de las fuentes"),f.technical);
@@ -286,6 +315,61 @@
   $("toCor01Download").onclick=()=>{
    if(!tagntReport||!unlocked()||Date.now()>=expires||!docVault.isUnlocked())return;
    const url=URL.createObjectURL(new Blob([JSON.stringify(tagntReport,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_TO_COR_01_TAGNT.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+  };
+  // Targeted local check of the two reported occurrences, without exporting text or glosses.
+  async function checkCor04(reader,M,L,C,guard=()=>{}){
+   const cases=[{id:"GRK_OT_PLUS",book:"HAB",chapter:"1",verse:"1",word:"λημμα"},{id:"GRK_NT_WH_PLUS",book:"1JN",chapter:"2",verse:"1",word:"τεκνια"}];
+   const key=s=>String(s||"").normalize("NFD").replace(/[\u0300\u0301\u0304\u0306\u0313\u0314\u0342]/gu,"").replace(/^[.,;:!?··]+|[.,;:!?··]+$/gu,"").toLowerCase().replace(/ς/gu,"σ").normalize("NFC");
+   const flags=t=>{const d=L.tokenDetails(t);return {strongRegistered:d.strong.length>0,strongSource:d.original.length>0,strongLinked:d.links.length>0,extended:d.extended.length>0,transliteration:!!d.transliteration,glossEs:!!d.glossEs,glossEn:!!d.glossEn,morphology:d.morph.length>0,analyses:d.analyses.length,variants:L.variantRows(d.variants).rows.length>0}};
+   const out=[];
+   for(const c of cases){
+    guard();const ed=M.edition(c.id),record={edition:c.id,book:c.book,chapter:c.chapter,verse:c.verse,complete:false};
+    try{
+     const b=await M.load(reader,c.id,c.book);guard();const rs=C.rowsAt(b,c.chapter,c.verse);record.coordinates=rs.length;
+     if(rs.length!==1){record.status="reference_ambiguous_or_unavailable";out.push(record);continue}
+     const row=rs[0],p=L.project(row.text,row.tokens,{...ed,book:c.book,chapter:c.chapter,verse:c.verse});
+     const raw=row.tokens.filter(t=>key(L.surface(t))===key(c.word)),indices=p.tokens.map((t,i)=>key(L.surface(t))===key(c.word)?i:-1).filter(i=>i>=0);
+     record.packageOccurrences=raw.length;record.packageAnnotations=raw.map(flags);
+     record.projectedOccurrences=indices.length;record.projectedAnnotations=indices.map(i=>flags(p.tokens[i]));
+     record.projection={aligned:!!p.aligned,mode:p.mode,structured:p.structured??null,conflicts:p.conflicts||0};
+     if(indices.length!==1){record.status="projected_occurrence_not_unique";out.push(record);continue}
+     const d=record.projectedAnnotations[0];
+     record.strongStatus=d.strongLinked?"available":d.strongSource||d.strongRegistered||d.extended?"code_present_not_linked":raw.length===1&&record.packageAnnotations[0].strongLinked?"package_link_not_projected":raw.length===1?"no_strong_in_package_occurrence":"package_occurrence_not_unique";
+     const did=C.donorId(c.id);
+     if(did){
+      const donor=M.edition(did),db=await M.load(reader,did,c.book);guard();const ds=C.rowsAt(db,c.chapter,c.verse);
+      record.parallel={edition:did,coordinates:ds.length};
+      if(ds.length===1){
+       const z=ds[0],q=L.project(z.text,z.tokens,{...donor,book:c.book,chapter:c.chapter,verse:c.verse});
+       const candidates=q.tokens.filter(t=>key(L.surface(t))===key(c.word));
+       record.parallel.candidates=candidates.length;record.parallel.annotations=candidates.map(flags);
+       record.parallel.aligned=!!q.aligned;record.parallel.projectionMode=q.mode;record.parallel.conflicts=q.conflicts||0;
+       const result=C.compare(row,z,ed,donor,c.book,L),m=result.matches[indices[0]];
+       record.parallel.comparison=result.status;record.parallel.match=m?.status||"not_matched";
+       record.parallel.method=m?.method||null;record.parallel.fields=Object.keys(m?.fields||{});
+       record.parallel.diagnostics=result.diagnostics||null
+      }else record.parallel.comparison="reference_ambiguous_or_unavailable"
+     }
+     record.status="inspected";record.complete=true
+    }catch{guard();record.status="read_error"}
+    out.push(record)
+   }
+   guard();return {schema:"SN-TO-COR-04-LOCAL-1",generatedAt:new Date().toISOString(),scope:"Dos ocurrencias informadas. Compara anotaciones del paquete cifrado y proyección, y el resultado de la correspondencia vigente. Sin exportar palabras, textos, códigos, glosas ni credenciales. No coteja DOCX externo ni asigna datos.",complete:out.every(r=>r.complete),cases:out}
+  }
+  let cor04Report=null;
+  function resetCor04(){cor04Report=null;$("toCor04Status").textContent="";$("toCor04Download").hidden=true}
+  $("toCor04Verify").onclick=()=>run(async()=>{
+   resetCor04();const e=epoch;
+   try{
+    const r=await ensure(e);$("toCor04Status").textContent="Comprobando Habacuc 1:1 y 1 Juan 2:1…";
+    const report=await checkCor04(r,M,L,root.SNTOOPT03,()=>guard(e));
+    guard(e);cor04Report=report;$("toCor04Status").textContent=(report.complete?"Comprobación local completada":"Comprobación parcial")+" · "+report.cases.filter(x=>x.complete).length+" de 2 casos examinados.";
+    $("toCor04Download").hidden=false
+   }catch(err){if(e!==epoch)return;resetCor04();$("toCor04Status").textContent="No completado: "+err.message}
+  });
+  $("toCor04Download").onclick=()=>{
+   if(!cor04Report||!unlocked()||Date.now()>=expires||!docVault.isUnlocked())return;
+   const url=URL.createObjectURL(new Blob([JSON.stringify(cor04Report,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_TO_COR_04_VERIFICACION_LOCAL.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
   };
   let glossReport=null;
   function resetGloss(){glossReport=null;$("toCor02Result").replaceChildren();$("toCor02Status").textContent="";$("toCor02Download").hidden=true;$("toCor021Download").hidden=true}
