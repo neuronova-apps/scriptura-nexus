@@ -39,7 +39,7 @@ test("integración del lector: cinco ediciones, ficha única, complemento autom�
   b.onclick();await pending;
   const panels=walk(out).filter(x=>x.className==="to06Analysis");assert.equal(panels.length,1,ed.id+" · "+get("to05Status").textContent);
   const p=panels[0],s=words(p);
-  for(const label of ["Palabra y significado en el pasaje","Información léxica de referencia","Análisis gramatical","Definición léxica en español","Códigos y datos de las fuentes"])assert.ok(s.includes(label),ed.id+" "+label);
+  for(const label of ["Palabra y significado en el pasaje","Información léxica de referencia","Análisis gramatical","Definición léxica en español","Fuentes y datos técnicos"])assert.ok(s.includes(label),ed.id+" "+label);
   assert.equal(b.attrs["aria-pressed"],"true");
   assert.equal(s.includes("edición paralela"),["HEB_OT_PLUS","GRK_NT_WH_PLUS"].includes(ed.id),ed.id);
   assert.equal(s.includes("Glosa contextual en español No registrada"),ed.id==="GRK_OT_PLUS",ed.id);
