@@ -3,11 +3,11 @@
  function mount({run,unlocked,title}){
   const $=id=>document.getElementById(id),M=root.SNTO05,L=root.SNTO06,store=root.SNTO04,S=root.SNBDASession;
   const docVault=root.SNPBibleVault("documentos-locales-v1");
-  let reader=null,data=null,contextBook=null,morphCatalog=null,wordPanel=null,selectedButton=null,expires=0,epoch=0;
+  let reader=null,data=null,contextBook=null,morphCatalog=null,lexicalResources=null,wordPanel=null,selectedButton=null,expires=0,epoch=0;
   const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el};
   function opts(id,values,preferred){const el=$(id);el.replaceChildren(...values.map(([v,t])=>new Option(t,v)));if(values.some(([v])=>v===preferred))el.value=preferred}
   function clearSelection(){closeWord();data=null;$("to05Output").replaceChildren();$("to05Status").textContent="";$("to05Recovery").hidden=true;for(const id of ["to05Edition","to05Book","to05Chapter","to05First","to05Last"])$(id).replaceChildren()}
-  function clear(){epoch++;resetContext();resetCoverage();resetAudit();clearSelection();reader?.close();reader=null;contextBook=null;morphCatalog=null;expires=0;docVault.lock()}
+  function clear(){epoch++;resetContext();resetCoverage();resetAudit();clearSelection();reader?.close();reader=null;contextBook=null;morphCatalog=null;lexicalResources=null;expires=0;docVault.lock()}
   function reset(){clear();$("to05Language").value="es";$("to05Spanish").hidden=false;$("to05Original").hidden=true}
   function guard(e){if(e!==epoch||!unlocked()||!docVault.isUnlocked()||Date.now()>=expires)throw Error("La sesión común no está disponible")}
   async function ensure(e){
@@ -21,6 +21,15 @@
     guard(e);
    }
    return reader
+  }
+  async function resources(e){
+   if(lexicalResources)return lexicalResources;
+   const A=root.SNTOOPT01,E=root.SNTOOPT02;
+   const r=await A.publicResources(root.fetch.bind(root),()=>guard(e));guard(e);
+   try{r.spanish=await A.spanishResource(docVault.sessionKey(),root.SNStrongES.validate,()=>guard(e));r.status.spanish="available"}catch{guard(e);r.status.spanish="not_available"}
+   try{r.morphology=await reader.json("paquetes/recursos_linguisticos/morphology_catalog.json");r.status.morphology="available"}catch{guard(e);r.status.morphology="not_available"}
+   r.enrichment=E;r.decoder=root.SNStrongMorphology;
+   guard(e);lexicalResources=r;return r
   }
   function chapterRows(){const rows=data?.chapters.get($("to05Chapter").value);if(!rows)throw Error("Capítulo no disponible");return rows}
   function verses(){const values=M.labels(chapterRows()).map(v=>[v,v]);opts("to05First",[["","Capítulo completo"],...values],"");opts("to05Last",[["","Sin rango"],...values],"")}
@@ -71,6 +80,31 @@
     if(variants.limited)details.append(node("p","La anotación contiene más campos de los que se muestran en esta vista."));
     panel.append(details)
    }else panel.append(node("p","Sin variantes registradas para esta palabra."));
+   if(root.SNTOOPT02){
+    const section=document.createElement("section"),head=node("h5","Información léxica complementaria"),status=node("p","Consultando recursos de referencia…");section.append(head,status);panel.append(section);
+    // Run after mounting the panel. The lexical lookup sends no word, code,
+    // verse, credential or private resource to the public static server.
+    const update=async()=>{
+     try{
+      const R=await resources(e);guard(e);if(wordPanel!==panel)return;
+      const E=root.SNTOOPT02,r=E.resolve(token,L,R,ed),descriptions=E.descriptions(d,ed,R,L,R.decoder);
+      status.textContent="Datos de diccionarios asociados por Strong; no son traducciones contextuales ni anotaciones propias de esta edición.";
+      const group=(parent,label,rows)=>{if(!rows.some(x=>x[1]))return;parent.append(node("h5",label));const dl=document.createElement("dl");for(const [k,v] of rows)if(v){dl.append(node("dt",k));const dd=node("dd",v);dd.dir="auto";dl.append(dd)}parent.append(dl)};
+      for(const entry of r.sections){
+       const block=document.createElement("div");block.append(node("h5",entry.code));
+       if(entry.step.length){const label=entry.variantStatus==="explicit_variant"?"STEP · variante explícita":"STEP · lecturas léxicas de referencia";for(const v of entry.step)group(block,label+(v.variant?" · "+v.variant:""),[["Lema",v.lemma],["Transliteración del lema",v.transliteration],["Clasificación léxica (código)",v.classification]])}
+       if(entry.classic)group(block,"Strong clásico · Open Scriptures",[["Lema de referencia",entry.classic.lemma],["Transliteración del lema",entry.classic.transliteration],["Definición en inglés",entry.classic.definition]]);
+       for(const v of entry.spanish)group(block,"Strong en español · edición privada",[["Lema de referencia",v.lemma],["Definición léxica en español",v.definition]]);
+       if(entry.step.length||entry.classic||entry.spanish.length)section.append(block)
+      }
+      for(const v of descriptions)group(section,v.source+" · "+v.code,v.fields);
+      if(!r.stats.classic&&!r.stats.step&&!r.stats.spanish&&!descriptions.length)section.append(node("p","No hay información complementaria verificable para este registro."));
+      if(Object.values(R.status).some(s=>s!=="available"))section.append(node("p","Algún recurso no está disponible en esta sesión. No se deducen sus datos."));
+     }catch{if(e===epoch&&wordPanel===panel)status.textContent="No fue posible cargar los recursos complementarios."}
+    };
+    // Called by showWord after the selected panel is mounted.
+    section._snLoad=update;
+   }
    const C=root.SNTOOPT03;
    if(C&&C.donorId(ed.id)&&index>=0){
     const context=document.createElement("div"),lookup=node("button","Consultar correspondencia en "+M.edition(C.donorId(ed.id)).label),message=node("p","");
@@ -92,7 +126,7 @@
      }catch{if(mark===epoch&&wordPanel===panel)message.textContent="No fue posible consultar la edición paralela."}finally{lookup.disabled=false}
     });panel.append(context)
    }
-   panel.append(close);item.after(panel);wordPanel=panel;selectedButton=b;b.setAttribute("aria-pressed","true")
+   panel.append(close);item.after(panel);wordPanel=panel;selectedButton=b;b.setAttribute("aria-pressed","true");for(const child of panel.children)if(child._snLoad)await child._snLoad()
   }
   function render(){
    closeWord();
@@ -178,12 +212,10 @@
    try{
     $("toOpt01Status").textContent="Abriendo colección privada…";const r=await ensure(e);
     $("toOpt01Status").textContent="Comprobando recursos lingüísticos disponibles…";
-    const resources=await A.publicResources(root.fetch.bind(root),()=>guard(e));
-    try{resources.morphology=await r.json("paquetes/recursos_linguisticos/morphology_catalog.json");resources.status.morphology="available"}catch{guard(e);resources.status.morphology="not_available"}
-    try{resources.spanish=await A.spanishResource(docVault.sessionKey(),root.SNStrongES.validate,()=>guard(e));resources.status.spanish="available"}catch{guard(e);resources.status.spanish="not_available"}
-    const report=await A.audit(r,M,L,resources,()=>guard(e),(n,total,id,book)=>{$("toOpt01Status").textContent=n+" de "+total+" libros · "+id+" · "+title(book)});
+    lexicalResources=null;const R=await resources(e);
+    const report=await A.audit(r,M,L,R,()=>guard(e),(n,total,id,book)=>{$("toOpt01Status").textContent=n+" de "+total+" libros · "+id+" · "+title(book)});
     guard(e);coverageReport=report;const out=$("toOpt01Result"),fmt=n=>n.toLocaleString("es-PE"),fraction=(n,d)=>fmt(n)+" / "+fmt(d)+(d?" ("+(100*n/d).toFixed(1)+" %)":"");
-    const resourceLabels={classic:"Strong clásico",step:"Léxicos STEP",spanish:"Strong español privado",morphology:"Catálogo morfológico privado"};
+    const resourceLabels={classic:"Strong clásico",step:"Léxicos STEP",spanish:"Strong español privado",morphology:"Catálogo morfológico privado",stepMorph:"Catálogo STEP en español"};
     out.append(node("p",Object.entries(report.resources).map(([k,v])=>resourceLabels[k]+": "+(v==="available"?"disponible":"no disponible en esta comprobación")).join(" · ")));
     for(const ed of report.editions){
      const section=document.createElement("section");section.append(node("h4",M.edition(ed.id).label));
@@ -192,19 +224,20 @@
      for(const label of ["Campo","Fuente","Proyección lingüística"])tr.append(node("th",label));thead.append(tr);table.append(thead,tbody);
      for(const f of report.fields){const row=document.createElement("tr");row.append(node("th",f.label),node("td",fraction(ed.source.fields[f.id],ed.source.tokens)),node("td",fraction(ed.projected.fields[f.id],ed.projected.tokens)));tbody.append(row)}
      section.append(table);
+     if(ed.enrichment){const e=ed.enrichment;section.append(node("p",fmt(e.withLexicalData)+" de "+fmt(e.records)+" registros con datos léxicos de referencia · "+fmt(e.morphDescriptions)+" con descripción morfológica disponible."));}
      const candidates=document.createElement("details");candidates.append(node("summary","Posibilidades de complemento léxico"));
      const names={lemma:"Lema candidato",lexicalTransliteration:"Transliteración del lema",lexicalClassification:"Clasificación léxica",lexicalDefinitionEs:"Definición española candidata",lexicalDefinitionEn:"Definición inglesa candidata"};
      for(const [key,label] of Object.entries(names))candidates.append(node("p",label+": "+fmt(ed.missingFieldCandidates[key])));
      candidates.append(node("p","Son coincidencias por Strong, no equivalencias de ocurrencia. No se asignó ningún campo."));
      section.append(candidates);if(ed.errors.length)section.append(node("p","Libros no evaluados: "+ed.errors.map(x=>x.book||x.stage).join(", ")));out.append(section)
     }
-    $("toOpt01Status").textContent=(report.complete?"Auditoría completada":"Auditoría parcial")+" · "+fmt(report.totals.books)+" libros · "+fmt(report.totals.coordinates)+" coordenadas. Los campos ausentes no se han rellenado.";
+    $("toOpt01Status").textContent=(report.complete?"Auditoría completada":"Auditoría parcial")+" · "+fmt(report.totals.books)+" libros · "+fmt(report.totals.coordinates)+" coordenadas. Los datos complementarios se consultan sin modificar las fuentes.";
     $("toOpt01Download").hidden=false
    }catch(err){if(e!==epoch)return;resetCoverage();$("toOpt01Status").textContent="No completado: "+err.message}
   });
   $("toOpt01Download").onclick=()=>{
    if(!coverageReport||!unlocked()||Date.now()>=expires||!docVault.isUnlocked())return;
-   const url=URL.createObjectURL(new Blob([JSON.stringify(coverageReport,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_TO_OPT_01_COBERTURA_LINGUISTICA.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+   const url=URL.createObjectURL(new Blob([JSON.stringify(coverageReport,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download=coverageReport.schema==="SN-TO-OPT-02-LOCAL-1"?"SN_TO_OPT_02_ENRIQUECIMIENTO.json":"SN_TO_OPT_01_COBERTURA_LINGUISTICA.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
   };
   let contextReport=null;
   function resetContext(){contextReport=null;$("toOpt03Result").replaceChildren();$("toOpt03Status").textContent="";$("toOpt03Download").hidden=true}

@@ -38,11 +38,12 @@
  function availability(resources,key){return resources.status?.[key]||(resources[key]?"available":"not_available")}
  async function audit(reader,M,L,resources={},guard=()=>{},progress=()=>{}){
   const editions=[],total=M.editions.reduce((n,e)=>n+e.books.length,0);let done=0;
-  const cache=new Map();
+  const cache=new Map(), lexicalCache=new Map();
   const inventoryExpected={TAHOT:[39,929,23261],HEB_OT_PLUS:[39,928,23191],GRK_OT_PLUS:[39,928,22905],TAGNT:[27,260,7958],GRK_NT_WH_PLUS:[27,260,7957]};
   function describe(system,code){const key=system+"\u0000"+code;if(!cache.has(key))cache.set(key,L.morphology(resources.morphology,system,code).length===1);return cache.get(key)}
   for(const ed of M.editions){
    guard();const result={id:ed.id,expectedBooks:ed.books.length,books:0,chapters:0,coordinates:0,omissions:0,missingText:0,source:aggregate(),projected:aggregate(),inlineTokens:0,separateTokens:0,unresolvedVerses:0,annotationConflicts:0,visibleAnnotationVerses:0,lexicalCandidates:lexicalEmpty(),missingFieldCandidates:{lemma:0,lexicalTransliteration:0,lexicalClassification:0,lexicalDefinitionEs:0,lexicalDefinitionEn:0},bookResults:[],errors:[]};
+   if(resources.enrichment)result.enrichment={records:0,withLexicalData:0,classic:0,step:0,spanish:0,lemma:0,transliteration:0,classification:0,definitionEs:0,definitionEn:0,ambiguousStep:0,ambiguousSpanish:0,morphDescriptions:0};
    let books=[];try{books=M.books(reader,ed)}catch{result.errors.push({stage:"inventory",code:"INVENTARIO_NO_CONFORME"})}
    for(const book of books){
     guard();
@@ -70,6 +71,7 @@
        if(x.stepLexicalClassUnique)result.missingFieldCandidates.lexicalClassification++;
        if(!d.glossEs&&x.spanishSingleReading)result.missingFieldCandidates.lexicalDefinitionEs++;
        if(!d.glossEn&&x.classicDefinitionEn)result.missingFieldCandidates.lexicalDefinitionEn++;
+       if(resources.enrichment){const d=L.tokenDetails(t),k=JSON.stringify([ed.language,d.links,d.extended]);let e=lexicalCache.get(k);if(!e){e=resources.enrichment.resolve(t,L,resources,ed).stats;lexicalCache.set(k,e)}const r=result.enrichment;r.records++;r.withLexicalData+=+(!!(e.classic||e.step||e.spanish));for(const key of ["classic","step","spanish","lemma","transliteration","classification","definitionEs","definitionEn","ambiguousStep","ambiguousSpanish"])r[key]+=e[key];const mk=JSON.stringify([ed.id,d.system,d.morph]);let described=cache.get(mk);if(described===undefined){described=resources.enrichment.descriptions(d,ed,resources,L,resources.decoder).length===d.morph.length&&d.morph.length>0;cache.set(mk,described)}r.morphDescriptions+=+described}
       }
      }
      result.books++;result.chapters+=br.chapters;result.coordinates+=br.coordinates;result.bookResults.push(br);
@@ -82,13 +84,13 @@
    editions.push(result)
   }
   guard();
-  return {schema:"SN-TO-OPT-01-LOCAL-1",generatedAt:new Date().toISOString(),scope:"Cobertura de registros lingüísticos originales y proyectados; no certifica equivalencia contextual, traducción, ni exactitud filológica. Recursos léxicos candidatos, no incorporados. Interlineal y cotejo entre ediciones reservados para OPT-03.",complete:editions.every(e=>e.complete),inventoryMatches:editions.length===5&&editions.every(e=>e.inventoryMatches),fields:fields.map(([id,label])=>({id,label})),resources:Object.fromEntries(["morphology","classic","step","spanish"].map(k=>[k,availability(resources,k)])),editions,totals:Object.fromEntries(["books","chapters","coordinates","omissions","missingText","inlineTokens","separateTokens","unresolvedVerses","annotationConflicts","visibleAnnotationVerses"].map(k=>[k,editions.reduce((n,e)=>n+e[k],0)]))};
+  return {schema:resources.enrichment?"SN-TO-OPT-02-LOCAL-1":"SN-TO-OPT-01-LOCAL-1",generatedAt:new Date().toISOString(),scope:"Cobertura de registros lingüísticos originales y proyectados; no certifica equivalencia contextual, traducción, ni exactitud filológica. Recursos léxicos candidatos, no incorporados. Interlineal y cotejo entre ediciones reservados para OPT-03.",complete:editions.every(e=>e.complete),inventoryMatches:editions.length===5&&editions.every(e=>e.inventoryMatches),fields:fields.map(([id,label])=>({id,label})),resources:Object.fromEntries(["morphology","classic","step","spanish",...(resources.enrichment?["stepMorph"]:[])].map(k=>[k,availability(resources,k)])),editions,totals:Object.fromEntries(["books","chapters","coordinates","omissions","missingText","inlineTokens","separateTokens","unresolvedVerses","annotationConflicts","visibleAnnotationVerses"].map(k=>[k,editions.reduce((n,e)=>n+e[k],0)]))};
  }
  // Fuentes públicas ya incluidas en la aplicación. Se cargan archivos completos
  // de rutas fijas; jamás se envían formas, coordenadas, consultas ni códigos.
  async function publicResources(fetcher,guard){
   const r={status:{}};
-  async function json(path){guard();const response=await fetcher("strong/datos/"+path,{credentials:"omit"});if(!response.ok)throw Error("Recurso no disponible");const value=await response.json();guard();return value}
+  async function json(path){guard();const response=await fetcher("strong/datos/"+path,{credentials:"omit",mode:"same-origin",redirect:"error",referrerPolicy:"no-referrer"});if(!response.ok)throw Error("Recurso no disponible");const value=await response.json();guard();return value}
   try{const manifest=await json("manifest.json"),entries={};const files=manifest.files;
    if(!Array.isArray(files)||files.length!==13)throw Error("Inventario");
    for(const f of files){if(!/^[hg]-[1-8]\.json$/.test(f.file))throw Error("Ruta");const p=await json(f.file);if(Object.keys(p).length!==f.count)throw Error("Recuento");Object.assign(entries,p)}
@@ -97,6 +99,7 @@
   try{const entries={};for(const name of ["step-gramatica-griega.json",...Array.from({length:5},(_,i)=>"step-gramatica-hebrea-"+(i+1)+".json")]){const p=await json(name);if(p.sourceCommit!=="02843f07cbb5009e00999a7c0efead6430dbb6e7"||!p.entries)throw Error("Revisión");Object.assign(entries,p.entries)}
    if(Object.keys(entries).length!==14197)throw Error("Inventario");r.step=entries;r.status.step="available"
   }catch{guard();r.status.step="not_available"}
+  try{const p=await json("step-morfologia-es.json");if(p.revision!=="02843f07cbb5009e00999a7c0efead6430dbb6e7"||Object.keys(p.entries?.H||{}).length!==921||Object.keys(p.entries?.G||{}).length!==1644)throw Error("Inventario morfológico");r.stepMorph=p.entries;r.status.stepMorph="available"}catch{guard();r.status.stepMorph="not_available"}
   return r
  }
  // Lectura de la bóveda Strong española existente, sin crear base ni cambiarla.
