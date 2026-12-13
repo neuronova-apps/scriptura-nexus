@@ -67,7 +67,7 @@
  async function verifyFile(row,b){
   need(b.length>0&&b.length<=RAW,"Tamaño inválido: "+row.path);
   need(await sha(b)===row.sha256,"Huella SHA-256 incorrecta: "+row.path);
-  if(/\.json(?:\.gz)?$/.test(row.path)){const j=await decodeJSON(b,row.path.endsWith(".gz"));need(j!==null&&typeof j==="object","JSON no estructurado: "+row.path)}
+  if(/\.json(?:\.gz)?$/.test(row.path)){const j=await decodeJSON(b,row.path.endsWith(".gz"));need(j!==null&&typeof j==="object","JSON no estructurado: "+row.path);return j}
  }
  async function collect(files,guard=()=>{},progress=()=>{}){
   const selected=new Map();for(const f of files){const p=canonical(f.webkitRelativePath||f.name);if(!p)continue;need(!selected.has(p),"Archivo seleccionado dos veces: "+p);selected.set(p,f)}
@@ -77,15 +77,22 @@
   for(let i=0;i<rows.length;i++){guard();const row=rows[i],f=selected.get(row.path);need(f,"Falta seleccionar: "+row.path);need(f.size>0&&f.size<=RAW&&total+f.size<=MAX-2*1024*1024,"Tamaño fuera del límite");const b=new Uint8Array(await f.arrayBuffer());await verifyFile(row,b);parts.push(b);total+=b.length;row.bytes=b.length;progress(i+1,rows.length)}
   guard();const h=enc.encode(JSON.stringify({schema:"SN-TO-04-PACK-1",rows})),p=new Uint8Array(4);new DataView(p.buffer).setUint32(0,h.length);return new Uint8Array(await new Blob([p,h,...parts]).arrayBuffer())
  }
- async function inspect(bytes,guard=()=>{},progress=()=>{}){
+ async function inspectLayout(bytes,guard=()=>{}){
+  guard();
   need(bytes.length>4&&bytes.length<=MAX,"Paquete inválido");
   const len=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength).getUint32(0);need(len>0&&len<=1024*1024&&4+len<bytes.length,"Cabecera inválida");
   const h=JSON.parse(dec.decode(bytes.subarray(4,4+len)));need(h.schema==="SN-TO-04-PACK-1"&&Array.isArray(h.rows)&&h.rows.length<=1000,"Inventario inválido");
   const first=h.rows[0];need(first?.path===manifestName&&first.sha256===pins[manifestName]&&Number.isSafeInteger(first.bytes)&&first.bytes>0&&4+len+first.bytes<=bytes.length,"Manifiesto inválido");
   const mb=bytes.subarray(4+len,4+len+first.bytes);need(await sha(mb)===pins[manifestName],"Manifiesto alterado");
   const want=plan(parseManifest(dec.decode(mb)));need(want.length===h.rows.length,"Inventario no coincide");
-  let offset=4+len;for(let i=0;i<want.length;i++){guard();const r=h.rows[i],w=want[i];need(r.path===w.path&&r.sha256===w.sha256&&hex.test(r.sha256)&&Number.isSafeInteger(r.bytes)&&r.bytes>0&&offset+r.bytes<=bytes.length,"Registro no conforme");await verifyFile(r,bytes.subarray(offset,offset+r.bytes));offset+=r.bytes;progress(i+1,want.length)}
-  need(offset===bytes.length,"Bytes sobrantes");return {files:want.length,books:171,bytes:bytes.length}
+  const locations=new Map();let offset=4+len;
+  for(let i=0;i<want.length;i++){guard();const r=h.rows[i],w=want[i];need(r.path===w.path&&r.sha256===w.sha256&&hex.test(r.sha256)&&Number.isSafeInteger(r.bytes)&&r.bytes>0&&r.bytes<=RAW&&offset+r.bytes<=bytes.length,"Registro no conforme");locations.set(r.path,{row:r,offset});offset+=r.bytes}
+  need(offset===bytes.length,"Bytes sobrantes");guard();return locations
+ }
+ async function inspect(bytes,guard=()=>{},progress=()=>{}){
+  const locations=await inspectLayout(bytes,guard);let i=0;
+  for(const {row,offset} of locations.values()){guard();await verifyFile(row,bytes.subarray(offset,offset+row.bytes));guard();progress(++i,locations.size)}
+  return {files:locations.size,books:171,bytes:bytes.length}
  }
  async function seal(key,bytes){need(bytes.length<=MAX,"Paquete demasiado grande");const iv=crypto.getRandomValues(new Uint8Array(12)),cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:AAD},key,bytes);return new Uint8Array(await new Blob([iv,cipher]).arrayBuffer())}
  async function unseal(key,b){need(b.length>=29&&b.length<=MAX+28,"Copia cifrada inválida");return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.subarray(0,12),additionalData:AAD},key,b.subarray(12)))}
@@ -96,15 +103,14 @@
 
  // Read-only, authenticated view of the already imported collection.
  // No plaintext persistence, no network, no second vault or phrase.
- async function openReader(key,guard=()=>{},progress=()=>{}){
+ async function openReader(key,guard=()=>{}){
   guard();const encrypted=await read();guard();need(encrypted,"No hay textos originales importados. Recupera la biblioteca privada.");
   let bytes=null;
   try{
-   bytes=await unseal(key,encrypted);guard();await inspect(bytes,guard,progress);guard();
-   const length=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength).getUint32(0);
-   const {rows}=JSON.parse(dec.decode(bytes.subarray(4,4+length)));
-   const locations=new Map();let offset=4+length;
-   for(const row of rows){locations.set(row.path,{row,offset});offset+=row.bytes}
+   bytes=await unseal(key,encrypted);guard();
+   // AES-GCM autentica todo el paquete; el manifiesto fija las huellas y el inventario.
+   // Cada JSON solicitado se comprueba y descomprime antes de mostrarlo.
+   const locations=await inspectLayout(bytes,guard);guard();
    let closed=false;
    function close(){if(closed)return;closed=true;bytes?.fill(0);bytes=null;locations.clear()}
    function check(){need(!closed,"Consulta de textos originales cerrada");try{guard()}catch(e){close();throw e}}
@@ -113,7 +119,7 @@
     check();const item=locations.get(path)||locations.get(path+".gz");
     need(item&&/\.json(?:\.gz)?$/.test(item.row.path),"Recurso JSON no disponible");
     const {row,offset}=item,part=bytes.slice(offset,offset+row.bytes);
-    try{await verifyFile(row,part);check();const value=await decodeJSON(part,row.path.endsWith(".gz"));check();return value}
+    try{const value=await verifyFile(row,part);check();return value}
     finally{part.fill(0)}
    }
    return Object.freeze({list,json,close})

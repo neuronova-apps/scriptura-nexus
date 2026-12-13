@@ -6,7 +6,8 @@
   let reader=null,data=null,morphCatalog=null,wordPanel=null,selectedButton=null,expires=0,epoch=0;
   const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el};
   function opts(id,values,preferred){const el=$(id);el.replaceChildren(...values.map(([v,t])=>new Option(t,v)));if(values.some(([v])=>v===preferred))el.value=preferred}
-  function clear(){epoch++;closeWord();reader?.close();reader=null;data=null;morphCatalog=null;expires=0;docVault.lock();$("to05Output").replaceChildren();$("to05Status").textContent="";$("to05Recovery").hidden=true;for(const id of ["to05Edition","to05Book","to05Chapter","to05First","to05Last"])$(id).replaceChildren()}
+  function clearSelection(){closeWord();data=null;$("to05Output").replaceChildren();$("to05Status").textContent="";$("to05Recovery").hidden=true;for(const id of ["to05Edition","to05Book","to05Chapter","to05First","to05Last"])$(id).replaceChildren()}
+  function clear(){epoch++;clearSelection();reader?.close();reader=null;morphCatalog=null;expires=0;docVault.lock()}
   function reset(){clear();$("to05Language").value="es";$("to05Spanish").hidden=false;$("to05Original").hidden=true}
   function guard(e){if(e!==epoch||!unlocked()||!docVault.isUnlocked()||Date.now()>=expires)throw Error("La sesión común no está disponible")}
   async function ensure(e){
@@ -16,7 +17,7 @@
    expires=session.expires;guard(e);
    if(!reader){
     $("to05Status").textContent="Comprobando la colección cifrada…";
-    reader=await store.openReader(docVault.sessionKey(),()=>guard(e),(n,total)=>{$("to05Status").textContent="Verificando "+n+" de "+total+" recursos…"});
+    reader=await store.openReader(docVault.sessionKey(),()=>guard(e));
     guard(e);
    }
    return reader
@@ -95,10 +96,10 @@
    }
    $("to05Output").replaceChildren(frag);$("to05Status").textContent=rows.length+" registros · Numeración original de la edición.";
   }
-  async function chooseBook(e,preferred){closeWord();data=null;$("to05Output").replaceChildren();const r=await ensure(e);const d=await M.load(r,$("to05Edition").value,$("to05Book").value);guard(e);data=d;opts("to05Chapter",[...d.chapters.keys()].map(c=>[c,c]),preferred);verses();render()}
+  async function chooseBook(e,preferred){closeWord();data=null;$("to05Output").replaceChildren();const r=await ensure(e);$("to05Status").textContent="Abriendo libro seleccionado…";const d=await M.load(r,$("to05Edition").value,$("to05Book").value);guard(e);data=d;opts("to05Chapter",[...d.chapters.keys()].map(c=>[c,c]),preferred);verses();render()}
   async function chooseEdition(e){const r=await ensure(e);const ed=M.edition($("to05Edition").value);const b=M.books(r,ed);opts("to05Book",b.map(c=>[c,title(c)]),b[0]);await chooseBook(e,"1")}
   function action(fn){return run(async()=>{const e=epoch;try{await fn(e)}catch(err){clear();$("to05Status").textContent="No completado: "+err.message;$("to05Recovery").hidden=false}})}
-  $("to05Language").onchange=()=>{const lang=$("to05Language").value;clear();$("to05Spanish").hidden=lang!=="es";$("to05Original").hidden=lang==="es";if(lang==="es")return;const list=M.editions.filter(e=>e.language===lang);opts("to05Edition",list.map(e=>[e.id,e.label]),list[0]?.id);action(e=>chooseEdition(e))};
+  $("to05Language").onchange=()=>{const lang=$("to05Language").value;clearSelection();$("to05Spanish").hidden=lang!=="es";$("to05Original").hidden=lang==="es";if(lang==="es")return;const list=M.editions.filter(e=>e.language===lang);opts("to05Edition",list.map(e=>[e.id,e.label]),list[0]?.id);action(e=>chooseEdition(e))};
   $("to05Edition").onchange=()=>action(chooseEdition);
   $("to05Book").onchange=()=>action(e=>chooseBook(e,"1"));
   $("to05Chapter").onchange=()=>action(async e=>{await ensure(e);verses();render()});
@@ -106,6 +107,7 @@
   $("to05First").onchange=()=>{$("to05Last").value=""};
   for(const [id,delta] of [["to05Prev",-1],["to05Next",1]])$(id).onclick=()=>action(async e=>{await ensure(e);const el=$("to05Chapter"),n=el.selectedIndex+delta;if(n>=0&&n<el.options.length){el.selectedIndex=n;verses();render()}});
   $("to05Retry").onclick=()=>{$("to05Language").onchange()};
+  root.addEventListener("pagehide",reset);
   return {reset}
  }
  root.SNTO05View={mount};

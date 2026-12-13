@@ -58,7 +58,7 @@ test("SN-TO-05: una sesión inválida bloquea el acceso antes de abrir IndexedDB
 test("SN-TO-05: lectura privada conserva validación y no crea otra bóveda",()=>{
  const fs=require("node:fs"),s=fs.readFileSync("biblioteca-documental/textos-originales/importacion.js","utf8");
  assert.equal(typeof M.openReader,"function");const start=s.indexOf("async function openReader"),end=s.indexOf("const api=",start),reader=s.slice(start,end);
- assert.match(reader,/await unseal\(key,encrypted\)/);assert.match(reader,/await inspect\(bytes,guard,progress\)/);
+ assert.match(reader,/await unseal\(key,encrypted\)/);assert.match(reader,/await inspectLayout\(bytes,guard\)/);assert.doesNotMatch(reader,/await inspect\(bytes/);assert.match(s,/for\(const \{row,offset\} of locations\.values\(\)\)\{guard\(\);await verifyFile/);
  assert.match(reader,/await verifyFile\(row,part\)/);assert.match(reader,/bytes\?\.fill\(0\)/);
  assert.doesNotMatch(reader,/fetch\(|indexedDB\.open|\.save\(/);
 });
