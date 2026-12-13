@@ -146,7 +146,7 @@
   $("to07Download").onclick=()=>{
    if(!auditReport||!unlocked()||Date.now()>=expires)return;
    const url=URL.createObjectURL(new Blob([JSON.stringify(auditReport,null,2)],{type:"application/json"})),a=document.createElement("a");
-   a.href=url;a.download="SN_TO_07_VERIFICACION_LOCAL_3.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+   a.href=url;a.download="SN_TO_07_VERIFICACION_LOCAL_4.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
   };
   root.addEventListener("pagehide",reset);
   return {reset}

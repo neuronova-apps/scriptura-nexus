@@ -99,12 +99,20 @@
   if(!docx.has(edition?.id))return original.aligned?fallback():segmented(text,tokens)||fallback();
   const he=edition.id==="HEB_OT_PLUS",prefix=he?"H":"G";
   const script=he?"\\p{Script=Hebrew}":"\\p{Script=Greek}";
-  const word="(?:(?="+script+")\\p{L}|\\p{M})+";
-  const morph="(?:[A-Z]{1,5}(?:-[A-Z0-9]+)+|PREP|CONJ|PRT|ADV|INJ|INTERJ|ARAM|HEB|N|V|A|T|P|D|R|C|I|X)";
+  // Hebrew OT+ utiliza signos de escritura hebrea dentro de la forma
+  // anotada. No aplicar a esta edición la restricción griega de letras.
+  const word=he?"(?:"+script+"|\\p{M})+":"(?:(?="+script+")\\p{L}|\\p{M})+";
+  // Solo ampliar con códigos morfológicos explícitos y bien formados de
+  // la misma fuente. No inferir un sistema o una glosa de texto libre.
+  const extra=unique((Array.isArray(tokens)?tokens:[]).flatMap(t=>list(t?.morph)).filter(s=>/^[A-Za-z0-9]{1,8}(?:[-:][A-Za-z0-9]{1,12}){1,8}$/.test(s))).sort((a,b)=>b.length-a.length);
+  const morph="(?:"+[...extra,"[A-Z]{1,5}(?:-[A-Z0-9]+)+","PREP|CONJ|PRT|ADV|INJ|INTERJ|ARAM|HEB|N|V|A|T|P|D|R|C|I|X"].join("|")+")";
   // Strong y morfología son independientes y opcionales. La morfología puede
   // estar unida directamente a la palabra, incluso sin número Strong.
-  const pattern=new RegExp("("+word+")((?:\\]|\\)|⟧|】)*)(?:([ \\t]*)(["+prefix+prefix.toLowerCase()+"]?)([0-9]{1,5})(?![0-9]))?(?:[ \\t]*("+morph+")(?![A-Za-z0-9-]))?","gu");
-  const gapOK=s=>!letter.test(s),matches=[];let offset=0,annotated=0;
+  const closingMarks=he?"(?:\\]|\\)|⟧|】)*":"(?:\\]|\\)|⟧|】|’|'|᾽|᾿|῾|·|·|[.,;:!?…])*";
+  const pattern=new RegExp("("+word+")("+closingMarks+")(?:([ \\t]*)(["+prefix+prefix.toLowerCase()+"]?)([0-9]{1,5})(?![0-9]))?(?:[ \\t]*("+morph+")(?![A-Za-z0-9-]))?","gu");
+  // Un localizador de versificación entre corchetes es metadato editorial,
+  // se conserva literalmente y no se confunde con una palabra anotada.
+  const gapOK=s=>!letter.test(edition.id==="GRK_OT_PLUS"?s.replace(/\[\d{1,3}:\d{1,3}[a-z]?\]/gi,""):s),matches=[];let offset=0,annotated=0;
   for(const m of text.matchAll(pattern)){
    const [raw,form,closing,space,mark,digits,grammar]=m;
    if(digits&&(!mark&&(space||!grammar)))return fallback();
@@ -115,7 +123,7 @@
    offset=m.index+raw.length
   }
   if(!annotated||!gapOK(text.slice(offset)))return fallback();
-  const norm=s=>s.normalize("NFC"),ts=(Array.isArray(tokens)?tokens:[]).filter(t=>surface(t));
+  const norm=s=>s.normalize("NFC"),ts=(Array.isArray(tokens)?tokens:[]).filter(t=>surface(t)&&!(edition.id==="GRK_OT_PLUS"&&/^\[\d{1,3}:\d{1,3}[a-z]?\]$/i.test(surface(t))));
   const sameForm=(t,m)=>{
    const s=norm(surface(t)),f=norm(m.form);
    return [f,f+m.closing,f+m.closing+m.sourceCode,f+m.closing+m.digits,f+m.digits,f+m.sourceCode,f+m.grammar,f+m.sourceCode+m.grammar,f+m.digits+m.grammar,norm(m.raw)].includes(s)
@@ -149,7 +157,8 @@
  }
  // Examinar la salida efectiva, no solo el éxito del analizador.
  function readingIssues(text,tokens,edition,projection=project(text,tokens,edition)){
-  const shown=projection.parts.map(p=>p.text).join("");
+  const rendered=projection.parts.map(p=>p.text).join("");
+  const shown=edition.id==="GRK_OT_PLUS"?rendered.replace(/\[\d{1,3}:\d{1,3}[a-z]?\]/gi,""):rendered;
   const issues=[];
   if(/(?:[HG]\s*\d+|[A-Z]{1,5}(?:-[A-Z0-9]+)+|\b(?:PREP|CONJ|PRT|ADV|INJ|INTERJ)\b)/.test(shown))issues.push("ANOTACION_VISIBLE");
   if(/\p{Script=Latin}/u.test(shown))issues.push("LETRAS_LATINAS_EN_LECTURA");
@@ -164,7 +173,9 @@
  function diagnostic(text,tokens,edition,projection){
   const source=String(text),ts=Array.isArray(tokens)?tokens:[];
   // Categorías de caracteres, no letras, cifras, formas, glosas ni textos.
-  const shape=s=>String(s).slice(0,320).replace(/[\p{Script=Greek}\p{Script=Hebrew}\p{M}]+/gu,"Ω").replace(/\p{L}+/gu,"L").replace(/\p{N}+/gu,"#").replace(/\s+/g," ").replace(/[^ΩL# \[\](){}|.,:;·׳״־\-+\/\\<>!?]/gu,"?");
+  const shape=s=>[...String(s).slice(0,320)].map(c=>/\p{Script=Hebrew}/u.test(c)?"H":/\p{Script=Greek}/u.test(c)?"G":/\p{M}/u.test(c)?"M":/\p{L}/u.test(c)?"L":/\p{N}/u.test(c)?"#":/\s/u.test(c)?" ":/[\[\](){}|.,:;·׳״־\-+\/\\<>!?]/u.test(c)?c:"?").join("").replace(/([HGLM# ])\1+/g,"$1");
+  // H/G son clases de escritura, L es letra de otro alfabeto; no son
+  // letras copiadas del texto ni prefijos Strong exportados.
   return {mode:projection.mode,tokenCount:ts.length,alignedTokens:projection.parts.filter(p=>p.token).length,sourceShape:shape(source),tokenShapes:ts.slice(0,8).map(t=>shape(surface(t))),structured:projection.structured??null}
  }
  const api={surface,tokenDetails,codeLinks,align,segmented,project,readingIssues,diagnostic,variantRows,morphology};

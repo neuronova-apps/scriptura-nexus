@@ -44,3 +44,8 @@ Se preservan los corchetes y barras editoriales, incluso cuando Strong aparece i
 ## SN-TO-07: revisión 3, omisiones y segmentación
 
 A partir del informe LOCAL-1 (171 libros, 3305 capítulos, 85272 coordenadas, 3805 registros no alineados; WH+ 0 omisiones reconocidas frente a 16 esperadas), se añade reconocimiento conservador de marcas literales de omisión y segmentación STEP solo cuando la secuencia completa coincide con la fuente, incluyendo equivalencia NFC. No se infieren omisiones por falta de Strong. El informe LOCAL-3 distingue referencias de omisión, referencias sin anotación, segmentaciones y diagnósticos enmascarados por categoría de caracteres, sin texto ni valores de códigos. Las referencias del informe LOCAL-1 no están disponibles; no se certifica la resolución de todas las incidencias hasta revisar la salida local nueva. Se conservan los paquetes, sus huellas y el resto de los módulos.
+
+
+## SN-TO-07: revisión 4, perfiles de idioma
+
+Evidencia LOCAL-3: 171 libros, 3305 capítulos, 85272 coordenadas; WH+ 16 omisiones reconocidas, 830 no alineados (antes 1552). Hebrew OT+ sufrió una regresión de 1 a 23183 no alineados tras restringir el grupo de caracteres de escritura a letras. Se restaura la expresión hebrea anterior, conservando los signos propios del alfabeto hebreo; el tratamiento griego de variantes permanece independiente. Se admiten signos de puntuación antes de Strong griego, localizadores de versificación de Greek OT+ y códigos morfológicos explícitos de la misma fuente que cumplan el formato limitado. Los diagnósticos separan las clases de escritura y no exportan los textos ni los números de Strong. No se certifica una disminución de incidencias sin la nueva auditoría privada.
