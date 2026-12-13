@@ -12,7 +12,7 @@ class Element{
  focus(){this.focused=true}
 }
 function walk(x){return [x,...(x.children||[]).flatMap(walk)]}
-function words(x){return walk(x).map(v=>v.textContent||v.text||"").join(" ")}
+function words(x){return walk(x).map(v=>v.textContent||v.text||"").filter(Boolean).join(" ")}
 function row(book,he,inline,tag){
  const surface=he?"ארץ":"λόγος",code=he?"H776":"G3056",morph=he?"HNcmsa":"N-NSM";
  const donor={surface_form:surface,strong_trad:code,transliteration:he?"erets":"logos",gloss_en:he?"land":"word",...(he?{}:{gloss_es:"palabra"}),morph,morph_system:he?"ETCBC_OSHB":"TAGNT_Tauber_Robinson"};
@@ -30,14 +30,14 @@ test("integración del lector: cinco ediciones, ficha única, complemento autom�
  const pack={list:()=>M.editions.flatMap(ed=>ed.books.map(book=>({path:ed.dir+"/"+book+".json.gz"}))),json:async p=>{if(p.includes("morphology_catalog"))return catalog;const ed=M.editions.find(x=>p.startsWith(x.dir+"/")),book=p.split("/").pop().split(".")[0];bookReads.push(ed.id);return [row(book,ed.language==="he",!["TAHOT","TAGNT"].includes(ed.id),["TAHOT","TAGNT"].includes(ed.id))]},close(){closed++}};
  const vault={lock(){locked=true},isUnlocked:()=>!locked,sessionKey:()=>({})};
  const root={SNTO05:M,SNTO06:L,SNTOOPT02:E,SNTOOPT03:C,SNTOOPT04:F,SNTOOPT01:{publicResources:async()=>{publicReads++;return {...R,status:{...R.status}}},spanishResource:async()=>{spanishReads++;return spanish}},SNStrongES:{validate:x=>x},SNTO04:{openReader:async()=>{opened++;return pack}},SNBDASession:{resume:async()=>{locked=false;return {expires:Date.now()+100000}}},SNPBibleVault:()=>vault,fetch(){throw Error("unexpected network")},addEventListener(){}};
- vm.runInNewContext(fs.readFileSync(dir+"lector-app.js","utf8"),{window:root,document:doc,Option:class{constructor(text,value){this.text=text;this.value=value}}});
+ vm.runInNewContext(fs.readFileSync(dir+"lector-app.js","utf8"),{window:root,document:doc,URLSearchParams,Option:class{constructor(text,value){this.text=text;this.value=value}}});
  const view=root.SNTO05View.mount({run:fn=>{pending=fn();return pending},unlocked:()=>true,title:x=>x});
  for(const ed of M.editions){
   get("to05Language").value=ed.language;get("to05Language").onchange();await pending;
   get("to05Edition").value=ed.id;get("to05Edition").onchange();await pending;
   const out=get("to05Output"),b=walk(out).find(x=>x.className==="to06Word");assert.ok(b,ed.id);
   b.onclick();await pending;
-  const panels=walk(out).filter(x=>x.className==="to06Analysis");assert.equal(panels.length,1,ed.id);
+  const panels=walk(out).filter(x=>x.className==="to06Analysis");assert.equal(panels.length,1,ed.id+" · "+get("to05Status").textContent);
   const p=panels[0],s=words(p);
   for(const label of ["Palabra y significado en el pasaje","Información léxica de referencia","Análisis gramatical","Definición léxica en español","Códigos y datos de las fuentes"])assert.ok(s.includes(label),ed.id+" "+label);
   assert.equal(b.attrs["aria-pressed"],"true");
