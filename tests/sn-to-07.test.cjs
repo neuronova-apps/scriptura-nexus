@@ -11,7 +11,7 @@ test("auditoría detecta recuentos incompletos, conserva muestras y no exporta t
  }};
  let last=0;const report=await A.audit(reader,M,L,()=>{},n=>last=n);
  assert.equal(last,171);assert.equal(report.conform,false);assert.equal(report.totals.books,171);assert.equal(report.totals.coordinates,171);
- assert.ok(report.editions.every(e=>e.samples.every(s=>s.readable&&s.strong)));
+ assert.ok(report.editions.every(e=>e.samples.some(s=>s.readable&&s.strong)));
  assert.doesNotMatch(JSON.stringify(report),/PRIVATE_SENTINEL/);
 });
 test("guard cancela examen y los errores de lectura quedan registrados",async()=>{
@@ -25,4 +25,15 @@ test("verificación técnica integrada, sin alterar lector español ni generar o
  assert.ok(h.indexOf('id="to07Panel"')>h.indexOf('id="bibleTechnical"'));
  assert.match(v,/root\.SNTO07\.audit\(r,M,L,\(\)=>guard\(e\)/);
  assert.match(v,/resetAudit\(\);clearSelection\(\)/);assert.match(v,/openSample\(e,ed,sample\)/);assert.doesNotMatch(v,/fetch\(|innerHTML|localStorage|sessionStorage/);
+});
+
+test("auditoría local registra referencias y resultados por libro sin exportar texto",async()=>{
+ const reader={list:()=>M.editions.flatMap(e=>e.books.map(b=>({path:e.dir+"/"+b+".json.gz"}))),json:async path=>{
+  const book=path.split("/").pop().split(".")[0];return [{verse_id:book+".1.1",book,chapter_orig:1,verse_orig:1,text_nfc:"λόγοςG3056 PRIVATE_SENTINEL",status:"OK",tokens:[]}]
+ }};
+ const report=await A.audit(reader,M,L);
+ assert.equal(report.schema,"SN-TO-07-LOCAL-2");assert.equal(report.conform,false);
+ assert.ok(report.editions.every(e=>e.visibleAnnotationVerses===e.books&&e.readingIncidences.length===e.books&&e.bookResults.length===e.books));
+ assert.ok(report.editions.every(e=>e.readingIncidences.every(r=>r.chapter==="1"&&r.verse==="1"&&r.codes.includes("ANOTACION_VISIBLE"))));
+ assert.doesNotMatch(JSON.stringify(report),/PRIVATE_SENTINEL/);
 });

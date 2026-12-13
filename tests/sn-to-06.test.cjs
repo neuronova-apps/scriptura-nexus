@@ -33,7 +33,7 @@ test("interfaz acotada al lector original, conserva sesión y enlace Strong exis
  const v=fs.readFileSync("biblioteca-documental/textos-originales/lector-app.js","utf8"),h=fs.readFileSync("biblioteca-documental/index.html","utf8");
  assert.match(v,/L\.project\(row\.text,row\.tokens,e\)/);assert.match(v,/strong\/#"\+new URLSearchParams\(\{buscar:code\}\)/);assert.match(v,/clearSelection\(\);reader\?\.close\(\)/);
  assert.match(v,/guard\(e\);closeWord\(\)/);assert.match(v,/if\(!row\.omitted&&row\.text\.trim\(\)\)/);assert.doesNotMatch(v,/innerHTML|localStorage|sessionStorage|fetch\(/);
- assert.match(h,/linguistica\.js\?v=3/);
+ assert.match(h,/linguistica\.js\?v=4/);
 });
 
 test("cambio entre las cinco ediciones y español: una apertura del lector por sesión, liberación al cerrar",async()=>{
@@ -109,4 +109,25 @@ test("solo morfología sin Strong: no se inventa número; correspondencia estruc
  const x=L.project("ειπενV-AAI-3S",[{surface_form:"ειπεν",strong_trad:"G2036",gloss_es:"decir"}],{id:"GRK_OT_PLUS"});
  assert.equal(x.aligned,true);assert.deepEqual(L.codeLinks(x.tokens[0]),["G2036"]);assert.equal(x.tokens[0].gloss_es,"decir");
  const y=L.project("ειπενV-AAI-3S",[],{id:"GRK_OT_PLUS"});assert.equal(y.aligned,true);assert.deepEqual(L.codeLinks(y.tokens[0]),[]);
+});
+
+test("WH: variantes con corchetes antes de Strong conservadas sin etiquetas",()=>{
+ const ed={id:"GRK_NT_WH_PLUS",language:"gr"};
+ const raw="καιG2532 CONJ | [ου]G3739 R-GSM | ουG3739 R-GSM | ετεκενG5088 V-2AAI-3S";
+ const r=L.project(raw,[],ed);
+ assert.equal(r.aligned,true);assert.equal(r.parts.map(p=>p.text).join(""),"και | [ου] | ου | ετεκεν");
+ assert.equal(r.tokens.length,4);assert.deepEqual(L.codeLinks(r.tokens[1]),["G3739"]);assert.deepEqual(L.readingIssues(raw,[],ed,r),[]);
+});
+test("WH: cierre de corchete y variantes múltiples",()=>{
+ const ed={id:"GRK_NT_WH_PLUS",language:"gr"};
+ const raw="| [ο]G3588 T-NSM | οG3588 T-NSM | ιωσηφG2501 N-PRI";
+ const r=L.project(raw,[{surface_form:"ο"},{surface_form:"ο"},{surface_form:"ιωσηφ"}],ed);
+ assert.equal(r.structured,true);assert.equal(r.parts.map(p=>p.text).join(""),"| [ο] | ο | ιωσηφ");
+ assert.deepEqual(L.readingIssues(raw,[],ed,r),[]);
+});
+test("diagnóstico de la salida detecta etiquetas y escritura inesperada",()=>{
+ const ed={id:"GRK_NT_WH_PLUS",language:"gr"};
+ assert.ok(L.readingIssues("λόγοςG3056 UNKNOWN",[],ed).includes("ANOTACION_VISIBLE"));
+ assert.ok(L.readingIssues("λόγος UNKNOWN",[],ed).includes("LETRAS_LATINAS_EN_LECTURA"));
+ assert.ok(L.readingIssues("λόγος",[],{id:"HEB_OT_PLUS",language:"he"}).includes("SIN_ESCRITURA_ESPERADA"));
 });
