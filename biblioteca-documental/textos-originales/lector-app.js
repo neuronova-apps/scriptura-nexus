@@ -266,7 +266,7 @@
    clearSelection();$("to05Language").value=ed.language;$("to05Spanish").hidden=true;$("to05Original").hidden=false;
    opts("to05Edition",M.editions.filter(x=>x.language===ed.language).map(x=>[x.id,x.label]),ed.id);
    await chooseEdition(e);$("to05Book").value=sample.book;await chooseBook(e,sample.chapter);
-   $("to05Chapter").value=sample.chapter;verses();$("to05First").value=sample.verse;render();
+   $("to05Chapter").value=sample.chapter;verses();$("to05First").value=sample.verse;await render();
    $("bibleTechnical").open=false;$("reader").scrollIntoView({block:"start"})
   }
   $("to07Verify").onclick=()=>run(async()=>{
