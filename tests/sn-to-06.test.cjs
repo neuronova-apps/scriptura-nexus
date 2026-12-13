@@ -31,7 +31,33 @@ test("morfología se resuelve solamente por sistema y código explícitos no amb
 });
 test("interfaz acotada al lector original, conserva sesión y enlace Strong existente",()=>{
  const v=fs.readFileSync("biblioteca-documental/textos-originales/lector-app.js","utf8"),h=fs.readFileSync("biblioteca-documental/index.html","utf8");
- assert.match(v,/L\.align\(row\.text,row\.tokens\)/);assert.match(v,/strong\/#"\+new URLSearchParams\(\{buscar:code\}\)/);assert.match(v,/closeWord\(\);reader\?\.close\(\)/);
+ assert.match(v,/L\.align\(row\.text,row\.tokens\)/);assert.match(v,/strong\/#"\+new URLSearchParams\(\{buscar:code\}\)/);assert.match(v,/clearSelection\(\);reader\?\.close\(\)/);
  assert.match(v,/guard\(e\);closeWord\(\)/);assert.match(v,/if\(!row\.omitted&&row\.text\.trim\(\)\)/);assert.doesNotMatch(v,/innerHTML|localStorage|sessionStorage|fetch\(/);
  assert.match(h,/linguistica\.js\?v=1/);
+});
+
+test("cambio entre las cinco ediciones y español: una apertura del lector por sesión, liberación al cerrar",async()=>{
+ const vm=require("node:vm"),M=require("../biblioteca-documental/textos-originales/lector.js");
+ class Element{
+  constructor(){this.value="";this.children=[];this.hidden=false;this.textContent=""}
+  replaceChildren(...xs){this.children=xs;this.value=xs[0]?.value??""}
+  append(...xs){this.children.push(...xs)}
+  setAttribute(){} remove(){} after(){} focus(){}
+ }
+ const els=new Map(),get=id=>{if(!els.has(id))els.set(id,new Element());return els.get(id)};
+ const doc={getElementById:get,createElement:()=>new Element(),createDocumentFragment:()=>new Element(),createTextNode:text=>({text})};
+ let opened=0,closed=0,unlocked=true,docUnlocked=false,reads=[],pending;
+ const vault={lock(){docUnlocked=false},isUnlocked:()=>docUnlocked,sessionKey:()=>({})};
+ const pack={list:()=>M.editions.flatMap(e=>e.books.map(b=>({path:e.dir+"/"+b+".json.gz"}))),json:async path=>{reads.push(path);const book=path.split("/").pop().split(".")[0];return [{verse_id:book+".1.1",book,chapter_orig:1,verse_orig:1,text_nfc:"λόγος",status:"OK",tokens:[{surface_form:"λόγος"}]}]},close(){closed++}};
+ const root={SNTO05:M,SNTO06:L,SNTO04:{openReader:async()=>{opened++;return pack}},SNBDASession:{resume:async()=>{docUnlocked=true;return {expires:Date.now()+100000}}},SNPBibleVault:()=>vault,addEventListener(){}};
+ vm.runInNewContext(fs.readFileSync("biblioteca-documental/textos-originales/lector-app.js","utf8"),{window:root,document:doc,Option:class{constructor(text,value){this.text=text;this.value=value}}});
+ const view=root.SNTO05View.mount({run:fn=>{pending=fn();return pending},unlocked:()=>unlocked,title:x=>x});
+ async function language(v){get("to05Language").value=v;get("to05Language").onchange();await pending}
+ async function edition(v){get("to05Edition").value=v;get("to05Edition").onchange();await pending}
+ await language("he");await edition("HEB_OT_PLUS");await language("gr");await edition("TAGNT");await edition("GRK_NT_WH_PLUS");await language("es");await language("he");
+ assert.equal(opened,1);assert.equal(closed,0);assert.ok(M.editions.every(ed=>reads.some(p=>p.startsWith(ed.dir+"/"))));
+ assert.equal(get("to05Original").hidden,false);
+ view.reset();assert.equal(closed,1);assert.equal(docUnlocked,false);assert.equal(get("to05Original").hidden,true);
+ await language("gr");assert.equal(opened,2);
+ unlocked=false;await edition("TAGNT");assert.equal(closed,2);assert.match(get("to05Status").textContent,/sesión común/);
 });

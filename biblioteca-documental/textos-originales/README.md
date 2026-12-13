@@ -15,3 +15,8 @@ La pestaña Biblia añade un selector de idioma. Las diez versiones españolas y
 ## SN-TO-06: consulta lingüística por palabra
 
 La vista de originales ofrece selección de palabras, consulta Strong tradicional mediante `strong/#buscar=`, dStrong sin reducción inferida, transliteración, glosas, morfología y variantes tal como estén registradas. La alineación exige coincidencia literal de toda la secuencia; si no se cumple, se mantiene el texto bíblico y se muestran las anotaciones en una lista separada. Las omisiones no se rellenan. El catálogo morfológico privado solo aporta descripciones cuando sistema y código coinciden explícitamente y sin ambigüedad; no se traducen ni inventan campos ausentes. Los datos y el panel se descartan al cambiar idioma, pasaje o cerrar sesión. No se modifican los paquetes ni el diccionario Strong existente. Las pruebas unitarias usan ejemplos sintéticos del esquema 1.0.0; falta comprobación con los datos cifrados reales.
+
+
+## SN-TO-06: optimización de cambio de idioma
+
+El lector autenticado se reutiliza en la misma página mientras la sesión común sigue activa, incluso al alternar español, hebreo y griego. Cambiar idioma descarta los resultados y el análisis anterior, no la colección autenticada en memoria. El lector valida el cifrado AES-GCM, el manifiesto fijado y la estructura completa del inventario al abrir; cada JSON consultado se verifica con su SHA-256 y se descomprime una sola vez. La importación, auditoría y recuperación conservan la comprobación completa de cada recurso. El cierre de sesión y la salida de la página eliminan la vista privada. No se modifica ninguna copia existente ni se requieren nuevos archivos.
