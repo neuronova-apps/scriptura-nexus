@@ -18,3 +18,19 @@
 #to05Output .to06Analysis dt{font-weight:650;color:var(--muted)}
 #to05Output .to06Analysis dd{margin:0;white-space:pre-wrap}
 @media(max-width:640px){#to05Output .to06Analysis dl{grid-template-columns:1fr;gap:.2rem}#to05Output .to06Analysis dd{margin-bottom:.5rem}}
+
+/* OPT-04: una ficha, mismos grupos y jerarquía en los cinco perfiles. */
+#to05Output .to04Ficha{display:grid;gap:.85rem;margin-bottom:1rem}
+#to05Output .to04Group{min-width:0;border-top:1px solid var(--line);padding-top:.65rem}
+#to05Output .to04Group h5{font-size:1rem;margin:0 0 .45rem;color:inherit}
+#to05Output .to04Group h6{font-size:.95rem;margin:.5rem 0;color:var(--muted)}
+#to05Output .to04Ficha dl{margin:.35rem 0;gap:.5rem .8rem}
+#to05Output .to04Value+.to04Value{margin-top:.4rem}
+#to05Output .to04Source{display:block;color:var(--muted);font-size:.76rem;line-height:1.35;overflow-wrap:anywhere}
+#to05Output .to04Notice,#to05Output .to04Group p{font-size:.85rem;color:var(--muted);line-height:1.5;margin:.3rem 0}
+#to05Output .to04Strong{display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem .8rem;margin-top:.5rem;font-size:.9rem}
+#to05Output .to04Strong span{font-weight:650;color:var(--muted)}
+#to05Output .to04Details{border-top:1px solid var(--line);padding-top:.45rem;margin-top:.2rem}
+#to05Output .to04Details summary{cursor:pointer;font-size:.9rem;font-weight:600}
+#to05Output .to04Lexical+.to04Lexical{border-top:1px solid var(--line);margin-top:.5rem}
+@media(max-width:640px){#to05Output .to04Ficha{gap:.65rem}#to05Output .to04Source{font-size:.78rem}}

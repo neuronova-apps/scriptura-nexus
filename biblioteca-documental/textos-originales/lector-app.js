@@ -27,7 +27,7 @@
    const A=root.SNTOOPT01,E=root.SNTOOPT02;
    const r=await A.publicResources(root.fetch.bind(root),()=>guard(e));guard(e);
    try{r.spanish=await A.spanishResource(docVault.sessionKey(),root.SNStrongES.validate,()=>guard(e));r.status.spanish="available"}catch{guard(e);r.status.spanish="not_available"}
-   try{r.morphology=await reader.json("paquetes/recursos_linguisticos/morphology_catalog.json");r.status.morphology="available"}catch{guard(e);r.status.morphology="not_available"}
+   try{r.morphology=morphCatalog||await reader.json("paquetes/recursos_linguisticos/morphology_catalog.json");morphCatalog=r.morphology;r.status.morphology="available"}catch{guard(e);r.status.morphology="not_available"}
    r.enrichment=E;r.decoder=root.SNStrongMorphology;
    guard(e);lexicalResources=r;return r
   }
@@ -40,93 +40,73 @@
    b.setAttribute("aria-label","Analizar palabra "+text);
    b.onclick=()=>action(async e=>{await ensure(e);await showWord(e,token,b,item,row,ed,book,ch,index)});return b
   }
+  async function parallelWord(e,row,ed,book,ch,index){
+   const C=root.SNTOOPT03,did=C?.donorId(ed.id);
+   if(!did||index<0)return {match:null,donor:null};
+   const donor=M.edition(did),key=did+"|"+book;
+   if(!contextBook||contextBook.key!==key){const value=await M.load(reader,did,book);guard(e);contextBook={key,value}}
+   const candidates=C.rowsAt(contextBook.value,ch,row.verse),current=C.rowsAt(data,ch,row.verse);
+   if(candidates.length!==1||current.length!==1)return {match:null,donor};
+   const result=C.compare(row,candidates[0],ed,donor,book,L);
+   return {match:result.status==="verified"?result.matches[index]||null:null,donor}
+  }
+  function renderFicha(container,f){
+   container.replaceChildren();
+   const rows=(parent,values)=>{
+    if(!values.length)return;
+    const dl=document.createElement("dl");
+    for(const row of values){
+     dl.append(node("dt",row.label));const dd=document.createElement("dd");
+     for(const i of row.items){const line=document.createElement("div");line.className="to04Value";const value=node("span",i.value);value.dir="auto";line.append(value);if(i.sources.length){const source=node("small",i.sources.join(" · "));source.className="to04Source";line.append(source)}dd.append(line)}
+     dl.append(dd)
+    }parent.append(dl)
+   };
+   const heading=(label)=>{const s=document.createElement("section");s.className="to04Group";s.append(node("h5",label));container.append(s);return s};
+   const details=(parent,label)=>{const d=document.createElement("details");d.className="to04Details";d.append(node("summary",label));parent.append(d);return d};
+   const word=heading("Palabra y significado en el pasaje");rows(word,f.word);
+   if(f.links.length){const line=document.createElement("div");line.className="to04Strong";line.append(node("span","Strong"));for(const code of f.links){const link=node("a",code);link.href="strong/#"+new URLSearchParams({buscar:code}).toString();line.append(link)}word.append(line)}
+   const lex=heading("Información léxica de referencia");
+   if(!f.lexical.length)lex.append(node("p","No hay una entrada léxica disponible para esta palabra."));
+   else for(const group of f.lexical){
+    const block=document.createElement("div");block.className="to04Lexical";if(f.lexical.length>1)block.append(node("h6",group.code));rows(block,group.rows);
+    if(group.alternatives)block.append(node("p","Se conservan las lecturas alternativas de las fuentes; no se elige una traducción contextual."));
+    if(group.extra.length)rows(details(block,"Más información del diccionario"),group.extra);
+    lex.append(block)
+   }
+   const grammar=heading("Análisis gramatical");
+   if(f.grammarSource)grammar.append(node("p","Análisis de "+f.grammarSource+"."));
+   if(!f.grammar.length)grammar.append(node("p","No hay morfología disponible para esta ocurrencia."));
+   for(const g of f.grammar){const block=document.createElement("div");if(f.grammar.length>1)block.append(node("h6",g.code));rows(block,g.rows);grammar.append(block)}
+   if(f.parallelNote){const p=node("p",f.parallelNote);p.className="to04Notice";container.append(p)}
+   if(f.technical.length)rows(details(container,"Códigos y datos de las fuentes"),f.technical);
+   if(f.variants.rows.length||f.variants.limited){
+    const d=details(container,"Variantes textuales registradas"),dl=document.createElement("dl");
+    for(const r of f.variants.rows){dl.append(node("dt",r.label));const dd=node("dd",r.value);dd.dir="auto";dl.append(dd)}
+    d.append(dl);if(f.variants.limited)d.append(node("p","La anotación contiene más campos de los que se muestran en esta vista."))
+   }
+   if(f.resourceNotice){const p=node("p",f.resourceNotice);p.className="to04Notice";container.append(p)}
+  }
   async function showWord(e,token,b,item,row,ed,book,ch,index=-1){
    if(selectedButton===b){closeWord();return}
-   const d=L.tokenDetails(token);
-   if(d.morph.length&&d.system&&morphCatalog===null){
-    try{morphCatalog=await reader.json("paquetes/recursos_linguisticos/morphology_catalog.json")}catch{morphCatalog={}}
-   }
    guard(e);closeWord();
    const panel=document.createElement("section");panel.className="to06Analysis";panel.setAttribute("aria-label","Análisis de palabra");
    const heading=node("h4","Análisis de palabra · "+title(book)+" "+ch+":"+row.verse);
-   const surface=node("p",d.surface);surface.className="to06Surface";surface.dir="auto";surface.lang=ed.language==="he"?"he":"grc";
+   const surface=node("p",L.surface(token));surface.className="to06Surface";surface.dir="auto";surface.lang=ed.language==="he"?"he":"grc";
+   const content=document.createElement("div");content.className="to04Ficha";
+   const status=node("p","Cargando información complementaria…");status.className="to04Notice";status.setAttribute("role","status");
    const close=node("button","Cerrar análisis");close.type="button";close.onclick=()=>{closeWord();b.focus()};
-   panel.append(heading,surface);
-   const dl=document.createElement("dl");
-   function field(label,value){if(!value)return;dl.append(node("dt",label));const dd=node("dd",value);dd.dir="auto";dl.append(dd)}
-   field("Transliteración",d.transliteration||"No registrada en esta fuente");
-   field("Significado en español",d.glossEs||"No registrado en esta fuente");
-   field("Glosa en inglés",d.glossEn);
-   field("Strong tradicional",d.strong.join(" · ")||"No registrado");
-   field("Strong extendido (dStrong)",d.extended.join(" · "));
-   field("Código Strong de la fuente",d.original.join(" · "));
-   field("Morfología",d.morph.join(" · ")||"No registrada en esta fuente");
-   field("Sistema morfológico",d.system);
-   if(d.analyses.length>1)field("Análisis registrados",d.analyses.map(x=>[x.sourceCode,x.morph].filter(Boolean).join(" · ")).join(" / "));
-   for(const code of d.morph){const meanings=L.morphology(morphCatalog,d.system,code);if(meanings.length)field("Descripción de "+code,meanings[0])}
-   field("Tipo de palabra registrado",d.wordType);
-   panel.append(dl);
-   if(d.links.length){
-    const links=document.createElement("div");links.className="actions";
-    for(const code of d.links){const link=node("a","Consultar "+code+" en Strong");link.href="strong/#"+new URLSearchParams({buscar:code}).toString();links.append(link)}
-    panel.append(links)
-   }
-   const variants=L.variantRows(d.variants);
-   if(variants.rows.length){
-    const details=document.createElement("details");details.append(node("summary","Variantes textuales registradas"));
-    const vd=document.createElement("dl");
-    for(const r of variants.rows){vd.append(node("dt",r.label));const dd=node("dd",r.value);dd.dir="auto";vd.append(dd)}
-    details.append(vd);
-    if(variants.limited)details.append(node("p","La anotación contiene más campos de los que se muestran en esta vista."));
-    panel.append(details)
-   }else panel.append(node("p","Sin variantes registradas para esta palabra."));
-   if(root.SNTOOPT02){
-    const section=document.createElement("section"),head=node("h5","Información léxica complementaria"),status=node("p","Consultando recursos de referencia…");section.append(head,status);panel.append(section);
-    // Run after mounting the panel. The lexical lookup sends no word, code,
-    // verse, credential or private resource to the public static server.
-    const update=async()=>{
-     try{
-      const R=await resources(e);guard(e);if(wordPanel!==panel)return;
-      const E=root.SNTOOPT02,r=E.resolve(token,L,R,ed),descriptions=E.descriptions(d,ed,R,L,R.decoder);
-      status.textContent="Datos de diccionarios asociados por Strong; no son traducciones contextuales ni anotaciones propias de esta edición.";
-      const group=(parent,label,rows)=>{if(!rows.some(x=>x[1]))return;parent.append(node("h5",label));const dl=document.createElement("dl");for(const [k,v] of rows)if(v){dl.append(node("dt",k));const dd=node("dd",v);dd.dir="auto";dl.append(dd)}parent.append(dl)};
-      for(const entry of r.sections){
-       const block=document.createElement("div");block.append(node("h5",entry.code));
-       if(entry.step.length){const label=entry.variantStatus==="explicit_variant"?"STEP · variante explícita":"STEP · lecturas léxicas de referencia";for(const v of entry.step)group(block,label+(v.variant?" · "+v.variant:""),[["Lema",v.lemma],["Transliteración del lema",v.transliteration],["Clasificación léxica (código)",v.classification]])}
-       if(entry.classic)group(block,"Strong clásico · Open Scriptures",[["Lema de referencia",entry.classic.lemma],["Transliteración del lema",entry.classic.transliteration],["Definición en inglés",entry.classic.definition]]);
-       for(const v of entry.spanish)group(block,"Strong en español · edición privada",[["Lema de referencia",v.lemma],["Definición léxica en español",v.definition]]);
-       if(entry.step.length||entry.classic||entry.spanish.length)section.append(block)
-      }
-      for(const v of descriptions)group(section,v.source+" · "+v.code,v.fields);
-      if(!r.stats.classic&&!r.stats.step&&!r.stats.spanish&&!descriptions.length)section.append(node("p","No hay información complementaria verificable para este registro."));
-      if(Object.values(R.status).some(s=>s!=="available"))section.append(node("p","Algún recurso no está disponible en esta sesión. No se deducen sus datos."));
-     }catch{if(e===epoch&&wordPanel===panel)status.textContent="No fue posible cargar los recursos complementarios."}
-    };
-    // Called by showWord after the selected panel is mounted.
-    section._snLoad=update;
-   }
-   const C=root.SNTOOPT03;
-   if(C&&C.donorId(ed.id)&&index>=0){
-    const context=document.createElement("div"),lookup=node("button","Consultar correspondencia en "+M.edition(C.donorId(ed.id)).label),message=node("p","");
-    lookup.type="button";context.append(lookup,message);
-    lookup.onclick=()=>run(async()=>{
-     const mark=epoch;lookup.disabled=true;message.textContent="Comprobando la ocurrencia…";
-     try{
-      const r=await ensure(mark),did=C.donorId(ed.id),key=did+"|"+book;
-      if(!contextBook||contextBook.key!==key){const value=await M.load(r,did,book);guard(mark);contextBook={key,value}}
-      const candidates=C.rowsAt(contextBook.value,ch,row.verse),current=C.rowsAt(data,ch,row.verse);
-      const result=candidates.length===1&&current.length===1?C.compare(row,candidates[0],ed,M.edition(did),book,L):{status:"reference_ambiguous",matches:[]};
-      guard(mark);if(wordPanel!==panel)return;
-      const match=result.matches[index];
-      if(result.status!=="verified"||match?.status!=="verified"){message.textContent="No hay complemento contextual verificable para esta palabra. Se conserva el análisis de su edición.";return}
-      const method={exact:"secuencia exacta",normalized:"secuencia normalizada y posición coincidente",local_context:"contexto local único de tres palabras"}[match.method];
-      message.textContent="Correspondencia por "+method+" y Strong en "+M.edition(did).label+". Datos de la edición paralela; no sustituyen el análisis de la fuente seleccionada.";
-      const names={transliteration:"Transliteración de la forma",glossEs:"Glosa en español",glossEn:"Glosa en inglés",morph:"Morfología de la edición paralela",system:"Sistema morfológico de la edición paralela",wordType:"Tipo de palabra",extended:"Strong extendido de la edición paralela"};
-      const list=document.createElement("dl");for(const [k,v] of Object.entries(match.fields)){list.append(node("dt",names[k]||k));const dd=node("dd",Array.isArray(v)?v.join(" · "):v);dd.dir="auto";list.append(dd)}context.append(list);lookup.hidden=true;
-     }catch{if(mark===epoch&&wordPanel===panel)message.textContent="No fue posible consultar la edición paralela."}finally{lookup.disabled=false}
-    });panel.append(context)
-   }
-   panel.append(close);item.after(panel);wordPanel=panel;selectedButton=b;b.setAttribute("aria-pressed","true");for(const child of panel.children)if(child._snLoad)await child._snLoad()
+   panel.append(heading,surface,status,content,close);item.after(panel);wordPanel=panel;selectedButton=b;b.setAttribute("aria-pressed","true");
+   const F=root.SNTOOPT04,E=root.SNTOOPT02;
+   const base=lexicalResources||{morphology:morphCatalog};
+   renderFicha(content,F.build(token,ed,L,E,base));
+   let R=base,match=null,donor=null,failures=[];
+   try{R=await resources(e)}catch{guard(e);failures.push("recursos léxicos")}
+   guard(e);if(wordPanel!==panel)return;
+   try{({match,donor}=await parallelWord(e,row,ed,book,ch,index))}catch{guard(e);failures.push("edición paralela")}
+   guard(e);if(wordPanel!==panel)return;
+   renderFicha(content,F.build(token,ed,L,E,R,match,donor));
+   status.textContent=failures.length?"No se pudo consultar: "+failures.join(", ")+". Se conserva la información disponible.":"";
+   status.hidden=!failures.length
   }
   function render(){
    closeWord();
