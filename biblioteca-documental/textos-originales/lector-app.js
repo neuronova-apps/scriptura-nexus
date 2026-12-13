@@ -3,11 +3,12 @@
  function mount({run,unlocked,title}){
   const $=id=>document.getElementById(id),M=root.SNTO05,L=root.SNTO06,store=root.SNTO04,S=root.SNBDASession;
   const docVault=root.SNPBibleVault("documentos-locales-v1");
+  let lxxReader=null,lxxBook=null;
   let reader=null,data=null,contextBook=null,morphCatalog=null,lexicalResources=null,wordPanel=null,selectedButton=null,expires=0,epoch=0;
   const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el};
   function opts(id,values,preferred){const el=$(id);el.replaceChildren(...values.map(([v,t])=>new Option(t,v)));if(values.some(([v])=>v===preferred))el.value=preferred}
   function clearSelection(){closeWord();data=null;$("to05Output").replaceChildren();$("to05Status").textContent="";$("to05Recovery").hidden=true;for(const id of ["to05Edition","to05Book","to05Chapter","to05First","to05Last"])$(id).replaceChildren()}
-  function clear(){epoch++;resetCor04();resetGloss();resetTagnt();resetContext();resetCoverage();resetAudit();clearSelection();reader?.close();reader=null;contextBook=null;morphCatalog=null;lexicalResources=null;expires=0;docVault.lock()}
+  function clear(){epoch++;resetCor04();resetGloss();resetTagnt();resetContext();resetCoverage();resetAudit();clearSelection();reader?.close();reader=null;lxxReader?.close();lxxReader=null;lxxBook=null;contextBook=null;morphCatalog=null;lexicalResources=null;expires=0;docVault.lock()}
   function reset(){clear();$("to05Language").value="es";$("to05Spanish").hidden=false;$("to05Original").hidden=true}
   function guard(e){if(e!==epoch||!unlocked()||!docVault.isUnlocked()||Date.now()>=expires)throw Error("La sesión común no está disponible")}
   async function ensure(e){
@@ -71,20 +72,21 @@
    const details=(parent,label)=>{const d=document.createElement("details");d.className="to04Details";d.append(node("summary",label));parent.append(d);return d};
    const notice=(parent,message)=>{const p=node("p",message);p.className="to04Notice";parent.append(p)};
    // Presentation only: partition existing rows, without rewriting any values.
-   const primary=f.word.filter(r=>r.label.startsWith("Glosa contextual en español")||r.label==="Glosa orientativa en español"||r.label==="Explicación gramatical");
+   const primary=f.word.filter(r=>r.label.startsWith("Glosa contextual en español")||r.label.startsWith("Glosa orientativa en español")||r.label==="Explicación gramatical");
    const translit=f.word.filter(r=>r.label.startsWith("Transliteración de la palabra"));
-   const registeredLemma=f.word.filter(r=>r.label==="Lema registrado");
+   const registeredLemma=f.word.filter(r=>r.label==="Lema registrado"||r.label==="Lema complementario");
    const remaining=f.word.filter(r=>!primary.includes(r)&&!translit.includes(r)&&!registeredLemma.includes(r));
    const word=heading("Palabra y significado en el pasaje");
    rows(word,primary);rows(word,translit);
-   if(f.links.length){const line=document.createElement("div");line.className="to04Strong";line.append(node("span","Strong"));for(const code of f.links){const link=node("a",code);link.href="strong/#"+new URLSearchParams({buscar:code}).toString();line.append(link)}word.append(line)}else notice(word,"Strong no registrado en la anotación disponible.");
+   if(f.lxxMismatch)notice(word,"Strong original: "+f.lxxMismatch+" · discrepancia con el lema recuperado; no se muestra su definición como significado de esta palabra.");
+   else if(f.links.length){const line=document.createElement("div");line.className="to04Strong";line.append(node("span","Strong"));for(const code of f.links){const link=node("a",code);link.href="strong/#"+new URLSearchParams({buscar:code}).toString();line.append(link)}word.append(line)}else notice(word,"Strong no registrado en la anotación disponible.");
    rows(word,registeredLemma);
    const lex=heading("Información léxica de referencia");
    if(!f.lexical.length)notice(lex,"No hay una entrada léxica disponible para esta palabra.");
    else for(const group of f.lexical){
     const block=document.createElement("div");block.className="to04Lexical";
     if(f.lexical.length>1)block.append(node("h6",group.code));
-    const mainRows=group.rows.filter(r=>r.label==="Lema de referencia"||r.label==="Transliteración del lema");
+    const mainRows=group.rows.filter(r=>r.label==="Lema de referencia"||r.label==="Transliteración del lema"||r.label==="Referencia léxica externa");
     // Show an entire short definition if unambiguous; never truncate or invent a summary.
     const shortDef=group.rows.filter(r=>r.label==="Definición léxica en español"&&!group.alternatives&&f.lexical.length===1&&r.items.length===1&&r.items[0].value.length<=120);
     rows(block,mainRows);rows(block,shortDef);
@@ -164,7 +166,22 @@
    guard(e);if(wordPanel!==panel)return;
    try{({match,donor}=await parallelWord(e,row,ed,book,ch,index))}catch{guard(e);failures.push("edición paralela")}
    guard(e);if(wordPanel!==panel)return;
-   renderFicha(content,F.build(token,ed,L,E,R,match,donor));
+   let f=F.build(token,ed,L,E,R,match,donor);
+   if(ed.id==="GRK_OT_PLUS"&&index>=0&&root.SNTOCOR04LXX){
+    try{
+     const X=root.SNTOCOR04LXX;
+     if(!lxxReader)lxxReader=await X.openReader(docVault.sessionKey(),store,()=>guard(e));
+     guard(e);
+     if(lxxReader){
+      if(!lxxBook||lxxBook.book!==book)lxxBook={book,value:await lxxReader.book(book)};
+      const p=L.project(row.text,row.tokens,{...ed,book,chapter:ch,verse:row.verse});
+      const records=chapterRows().filter(x=>x.verse===row.verse).length===1?X.bind(lxxBook.value,row,p,book):null;
+      if(records?.[index])f=X.enrich(f,records[index])
+     }
+    }catch{guard(e);failures.push("complemento LXX")}
+   }
+   guard(e);if(wordPanel!==panel)return;
+   renderFicha(content,f);
    status.textContent=failures.length?"No se pudo consultar: "+failures.join(", ")+". Se conserva la información disponible.":"";
    status.hidden=!failures.length
   }
