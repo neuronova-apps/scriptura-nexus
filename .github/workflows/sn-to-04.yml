@@ -23,4 +23,5 @@ jobs:
       - run: node --check biblioteca-documental/textos-originales/linguistica.js
       - run: node --check biblioteca-documental/textos-originales/verificacion.js && node --check scripts/sn-to-07-audit-local.cjs
       - run: node --check biblioteca-documental/textos-originales/cobertura.js
-      - run: node --test tests/sn-to-opt-01.test.cjs tests/sn-to-07.test.cjs tests/sn-to-06.test.cjs tests/sn-to-05.test.cjs tests/sn-to-04.test.cjs tests/sn-bda-central.test.cjs tests/sn-bda-110-recovery.test.cjs tests/sn-bda-110-route.test.cjs
+      - run: node --check biblioteca-documental/textos-originales/correspondencia.js
+      - run: node --test tests/sn-to-opt-03.test.cjs tests/sn-to-opt-01.test.cjs tests/sn-to-07.test.cjs tests/sn-to-06.test.cjs tests/sn-to-05.test.cjs tests/sn-to-04.test.cjs tests/sn-bda-central.test.cjs tests/sn-bda-110-recovery.test.cjs tests/sn-bda-110-route.test.cjs
