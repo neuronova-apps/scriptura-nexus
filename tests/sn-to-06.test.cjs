@@ -33,7 +33,7 @@ test("interfaz acotada al lector original, conserva sesión y enlace Strong exis
  const v=fs.readFileSync("biblioteca-documental/textos-originales/lector-app.js","utf8"),h=fs.readFileSync("biblioteca-documental/index.html","utf8");
  assert.match(v,/L\.project\(row\.text,row\.tokens,e\)/);assert.match(v,/strong\/#"\+new URLSearchParams\(\{buscar:code\}\)/);assert.match(v,/clearSelection\(\);reader\?\.close\(\)/);
  assert.match(v,/guard\(e\);closeWord\(\)/);assert.match(v,/if\(!row\.omitted&&row\.text\.trim\(\)\)/);assert.doesNotMatch(v,/innerHTML|localStorage|sessionStorage|fetch\(/);
- assert.match(h,/linguistica\.js\?v=5/);
+ assert.match(h,/linguistica\.js\?v=6/);
 });
 
 test("cambio entre las cinco ediciones y español: una apertura del lector por sesión, liberación al cerrar",async()=>{
@@ -145,4 +145,29 @@ test("diagnóstico no exporta texto, Strong, glosa o formas",()=>{
  const source="λόγοςG3056 PRIVATE_SENTINEL",tokens=[{surface_form:"λόγος",gloss_es:"PRIVATE_SENTINEL"}],ed={id:"GRK_OT_PLUS",language:"gr"};
  const d=L.diagnostic(source,tokens,ed,L.project(source,tokens,ed));
  assert.doesNotMatch(JSON.stringify(d),/λόγος|PRIVATE_SENTINEL|3056/);assert.equal(d.tokenCount,1);
+});
+
+test("Hebrew OT+: regresión de signos hebreos adyacentes a Strong",()=>{
+ const ed={id:"HEB_OT_PLUS",language:"he"},raw="אֶרֶץ־H776 בַּיִת׃H1004 אֵת׀H853";
+ const r=L.project(raw,[{surface_form:"אֶרֶץ־",strong_trad:"H776"},{surface_form:"בַּיִת׃",strong_trad:"H1004"},{surface_form:"אֵת׀",strong_trad:"H853"}],ed);
+ assert.equal(r.aligned,true);assert.equal(r.structured,true);
+ assert.equal(r.parts.map(p=>p.text).join(""),"אֶרֶץ־ בַּיִת׃ אֵת׀");
+ assert.deepEqual(L.readingIssues(raw,[],ed,r),[]);
+});
+test("Greek OT+: conserva localizador explícito de versificación y no lo toma como código",()=>{
+ const ed={id:"GRK_OT_PLUS",language:"gr"},raw="[28:23a] λόγοςG3056 N-NSM γῆG1093 N-NSF";
+ const r=L.project(raw,[{surface_form:"[28:23a]"},{surface_form:"λόγος",strong_trad:"G3056"},{surface_form:"γῆ",strong_trad:"G1093"}],ed);
+ assert.equal(r.aligned,true);assert.equal(r.structured,true);assert.equal(r.parts.map(p=>p.text).join(""),"[28:23a] λόγος γῆ");
+ assert.deepEqual(L.readingIssues(raw,[],ed,r),[]);
+});
+test("Greek WH+: puntuación antes de código, morfología explícita y anotación desconocida",()=>{
+ const ed={id:"GRK_NT_WH_PLUS",language:"gr"},raw="λόγος,G3056 N-NSM ἀπ’G575 PREP γῆG1093 N:NSF";
+ const r=L.project(raw,[{surface_form:"λόγος"},{surface_form:"ἀπ"},{surface_form:"γῆ",morph:"N:NSF"}],ed);
+ assert.equal(r.aligned,true);assert.equal(r.parts.map(p=>p.text).join(""),"λόγος, ἀπ’ γῆ");assert.equal(r.tokens[2].morph,"N:NSF");
+ assert.deepEqual(L.readingIssues(raw,[],ed,r),[]);
+ assert.equal(L.project("λόγοςG3056 UNKNOWN",[],ed).mode,"separate");
+});
+test("diagnóstico separa escritura hebrea, griega y latina sin revelar formas",()=>{
+ const ed={id:"HEB_OT_PLUS",language:"he"},raw="אֶרֶץH776";
+ const d=L.diagnostic(raw,[],ed,L.project(raw,[],ed));assert.match(d.sourceShape,/^H+L#$/);assert.doesNotMatch(JSON.stringify(d),/776|אֶרֶץ/);
 });

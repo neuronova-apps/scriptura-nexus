@@ -44,7 +44,7 @@
   }
   guard();
   const totals=Object.fromEntries(["books","chapters","coordinates","omissions","strongVerses"].map(k=>[k,editions.reduce((s,e)=>s+e[k],0)]));
-  return {schema:"SN-TO-07-LOCAL-3",generatedAt:new Date().toISOString(),scope:"integridad, lectura y proyección local; presentación visual y recuperación en otro dispositivo no certificadas",conform:editions.every(e=>e.conform),editions,totals}
+  return {schema:"SN-TO-07-LOCAL-4",generatedAt:new Date().toISOString(),scope:"integridad, lectura y proyección local; presentación visual y recuperación en otro dispositivo no certificadas",conform:editions.every(e=>e.conform),editions,totals}
  }
  const api={audit,expected,samples};
  if(typeof module==="object"&&module.exports)module.exports=api;else root.SNTO07=api
