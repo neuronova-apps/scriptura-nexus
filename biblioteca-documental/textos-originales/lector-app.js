@@ -7,7 +7,7 @@
   const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el};
   function opts(id,values,preferred){const el=$(id);el.replaceChildren(...values.map(([v,t])=>new Option(t,v)));if(values.some(([v])=>v===preferred))el.value=preferred}
   function clearSelection(){closeWord();data=null;$("to05Output").replaceChildren();$("to05Status").textContent="";$("to05Recovery").hidden=true;for(const id of ["to05Edition","to05Book","to05Chapter","to05First","to05Last"])$(id).replaceChildren()}
-  function clear(){epoch++;clearSelection();reader?.close();reader=null;morphCatalog=null;expires=0;docVault.lock()}
+  function clear(){epoch++;resetAudit();clearSelection();reader?.close();reader=null;morphCatalog=null;expires=0;docVault.lock()}
   function reset(){clear();$("to05Language").value="es";$("to05Spanish").hidden=false;$("to05Original").hidden=true}
   function guard(e){if(e!==epoch||!unlocked()||!docVault.isUnlocked()||Date.now()>=expires)throw Error("La sesión común no está disponible")}
   async function ensure(e){
@@ -107,6 +107,44 @@
   $("to05First").onchange=()=>{$("to05Last").value=""};
   for(const [id,delta] of [["to05Prev",-1],["to05Next",1]])$(id).onclick=()=>action(async e=>{await ensure(e);const el=$("to05Chapter"),n=el.selectedIndex+delta;if(n>=0&&n<el.options.length){el.selectedIndex=n;verses();render()}});
   $("to05Retry").onclick=()=>{$("to05Language").onchange()};
+
+  let auditReport=null;
+  function resetAudit(){auditReport=null;$("to07Result").replaceChildren();$("to07Status").textContent="";$("to07Download").hidden=true}
+  async function openSample(e,ed,sample){
+   clearSelection();$("to05Language").value=ed.language;$("to05Spanish").hidden=true;$("to05Original").hidden=false;
+   opts("to05Edition",M.editions.filter(x=>x.language===ed.language).map(x=>[x.id,x.label]),ed.id);
+   await chooseEdition(e);$("to05Book").value=sample.book;await chooseBook(e,sample.chapter);
+   $("to05Chapter").value=sample.chapter;verses();$("to05First").value=sample.verse;render();
+   $("bibleTechnical").open=false;$("reader").scrollIntoView({block:"start"})
+  }
+  $("to07Verify").onclick=()=>run(async()=>{
+   resetAudit();const e=epoch;const out=$("to07Result");
+   try{
+    const r=await ensure(e);$("to07Status").textContent="Verificando los libros de la colección privada…";
+    const report=await root.SNTO07.audit(r,M,L,()=>guard(e),(n,total,id,book)=>{$("to07Status").textContent=n+" de "+total+" libros · "+id+" · "+title(book)});
+    guard(e);auditReport=report;
+    for(const result of report.editions){
+     const ed=M.edition(result.id),section=document.createElement("section");section.append(node("h4",ed.label+" · "+(result.conform?"Conforme en lectura local":"Requiere revisión")));
+     section.append(node("p",result.books+"/"+result.expected[0]+" libros · "+result.chapters+"/"+result.expected[1]+" capítulos · "+result.coordinates+"/"+result.expected[2]+" coordenadas"));
+     section.append(node("p","Versículos con Strong consultable: "+result.strongVerses+" · con morfología registrada: "+result.morphVerses+" · omisiones: "+result.omissions));
+     if(result.errors.length)section.append(node("p","Recursos con incidencia: "+result.errors.map(x=>x.book||x.stage).join(", ")));
+     if(result.missingText)section.append(node("p","Registros sin texto no marcados como omisión: "+result.missingText));
+     for(const sample of result.samples){
+      const label=title(sample.book)+" "+sample.chapter+":"+sample.verse;
+      if(!sample.readable){section.append(node("p",label+" · coordenada no disponible"));continue}
+      const b=node("button","Abrir "+label+" · "+(sample.strong?"Strong disponible":"sin Strong consultable"));b.type="button";b.onclick=()=>action(e=>openSample(e,ed,sample));section.append(b)
+     }
+     out.append(section)
+    }
+    $("to07Status").textContent=(report.conform?"Verificación local conforme":"Verificación local con incidencias")+" · "+report.totals.books+" libros · "+report.totals.coordinates+" coordenadas. La revisión visual se realiza abriendo los pasajes.";
+    $("to07Download").hidden=false;
+   }catch(err){if(e!==epoch)return;resetAudit();$("to07Status").textContent="No completado: "+err.message}
+  });
+  $("to07Download").onclick=()=>{
+   if(!auditReport||!unlocked()||Date.now()>=expires)return;
+   const url=URL.createObjectURL(new Blob([JSON.stringify(auditReport,null,2)],{type:"application/json"})),a=document.createElement("a");
+   a.href=url;a.download="SN_TO_07_VERIFICACION_LOCAL.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+  };
   root.addEventListener("pagehide",reset);
   return {reset}
  }

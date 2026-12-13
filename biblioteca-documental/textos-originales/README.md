@@ -20,3 +20,8 @@ La vista de originales ofrece selección de palabras, consulta Strong tradiciona
 ## SN-TO-06: optimización de cambio de idioma
 
 El lector autenticado se reutiliza en la misma página mientras la sesión común sigue activa, incluso al alternar español, hebreo y griego. Cambiar idioma descarta los resultados y el análisis anterior, no la colección autenticada en memoria. El lector valida el cifrado AES-GCM, el manifiesto fijado y la estructura completa del inventario al abrir; cada JSON consultado se verifica con su SHA-256 y se descomprime una sola vez. La importación, auditoría y recuperación conservan la comprobación completa de cada recurso. El cierre de sesión y la salida de la página eliminan la vista privada. No se modifica ninguna copia existente ni se requieren nuevos archivos.
+
+
+## SN-TO-07: verificación local de lectura
+
+Dentro de la gestión técnica existente de Biblia se comprueban los 171 libros originales con el mismo lector autenticado y las huellas de cada recurso. Se contrastan 3305 capítulos y 85272 coordenadas con los recuentos documentales, se distinguen omisiones de registros sin texto y se contabiliza Strong y morfología disponibles. Las muestras permiten abrir Génesis 1:1, Éxodo 1:1 y Zacarías 1:1 (Greek OT+) y Juan 1:1, según edición. El informe no contiene textos, credenciales ni claves. La auditoría local no acredita presentación visual ni recuperación en otro dispositivo. No modifica las copias existentes.
