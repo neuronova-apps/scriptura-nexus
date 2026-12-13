@@ -35,3 +35,11 @@ test("integración dentro de Biblia, sesión común, liberación y texto seguro"
  assert.match(v,/resume\(docVault,"documentos-locales-v1"\)/);assert.match(v,/reader\?\.close\(\)/);assert.match(v,/p\.dir=e\.language==="he"\?"rtl":"ltr"/);
  assert.doesNotMatch(v,/innerHTML|localStorage|sessionStorage|fetch\(/);
 });
+
+test("omisión explícita en texto o estado, sin deducir a partir de ausencia de Strong",()=>{
+ const rows=[row("MAT",1,1,"[OMIT]"),row("MAT",1,2,"(OMIT)"),row("MAT",1,3,"","OMIT_MARKER"),row("MAT",1,4,"λόγος"),row("MAT",1,5,""),row("MAT",1,6,"OMIT λόγος")];
+ const result=M.normalizeBook(rows,"MAT").chapters.get("1");
+ assert.deepEqual(result.map(x=>x.omitted),[true,true,true,false,false,false]);
+ assert.equal(result[0].text,"[OMIT]");
+ const withText=row("MAT",1,7,"OMIT");withText.tokens=[{surface_form:"λόγος"}];assert.equal(M.normalizeBook([withText],"MAT").chapters.get("1")[0].omitted,false);
+});
