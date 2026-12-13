@@ -3,11 +3,11 @@
  function mount({run,unlocked,title}){
   const $=id=>document.getElementById(id),M=root.SNTO05,L=root.SNTO06,store=root.SNTO04,S=root.SNBDASession;
   const docVault=root.SNPBibleVault("documentos-locales-v1");
-  let reader=null,data=null,morphCatalog=null,wordPanel=null,selectedButton=null,expires=0,epoch=0;
+  let reader=null,data=null,contextBook=null,morphCatalog=null,wordPanel=null,selectedButton=null,expires=0,epoch=0;
   const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el};
   function opts(id,values,preferred){const el=$(id);el.replaceChildren(...values.map(([v,t])=>new Option(t,v)));if(values.some(([v])=>v===preferred))el.value=preferred}
   function clearSelection(){closeWord();data=null;$("to05Output").replaceChildren();$("to05Status").textContent="";$("to05Recovery").hidden=true;for(const id of ["to05Edition","to05Book","to05Chapter","to05First","to05Last"])$(id).replaceChildren()}
-  function clear(){epoch++;resetCoverage();resetAudit();clearSelection();reader?.close();reader=null;morphCatalog=null;expires=0;docVault.lock()}
+  function clear(){epoch++;resetContext();resetCoverage();resetAudit();clearSelection();reader?.close();reader=null;contextBook=null;morphCatalog=null;expires=0;docVault.lock()}
   function reset(){clear();$("to05Language").value="es";$("to05Spanish").hidden=false;$("to05Original").hidden=true}
   function guard(e){if(e!==epoch||!unlocked()||!docVault.isUnlocked()||Date.now()>=expires)throw Error("La sesión común no está disponible")}
   async function ensure(e){
@@ -26,12 +26,12 @@
   function verses(){const values=M.labels(chapterRows()).map(v=>[v,v]);opts("to05First",[["","Capítulo completo"],...values],"");opts("to05Last",[["","Sin rango"],...values],"")}
 
   function closeWord(){if(selectedButton)selectedButton.setAttribute("aria-pressed","false");selectedButton=null;wordPanel?.remove();wordPanel=null}
-  function wordButton(token,text,item,row,ed,book,ch){
+  function wordButton(token,text,item,row,ed,book,ch,index=-1){
    const b=node("button",text);b.type="button";b.className="to06Word";b.setAttribute("aria-pressed","false");
    b.setAttribute("aria-label","Analizar palabra "+text);
-   b.onclick=()=>action(async e=>{await ensure(e);await showWord(e,token,b,item,row,ed,book,ch)});return b
+   b.onclick=()=>action(async e=>{await ensure(e);await showWord(e,token,b,item,row,ed,book,ch,index)});return b
   }
-  async function showWord(e,token,b,item,row,ed,book,ch){
+  async function showWord(e,token,b,item,row,ed,book,ch,index=-1){
    if(selectedButton===b){closeWord();return}
    const d=L.tokenDetails(token);
    if(d.morph.length&&d.system&&morphCatalog===null){
@@ -71,6 +71,26 @@
     if(variants.limited)details.append(node("p","La anotación contiene más campos de los que se muestran en esta vista."));
     panel.append(details)
    }else panel.append(node("p","Sin variantes registradas para esta palabra."));
+   const C=root.SNTOOPT03;
+   if(C&&C.donorId(ed.id)&&index>=0){
+    const context=document.createElement("div"),lookup=node("button","Consultar correspondencia en "+M.edition(C.donorId(ed.id)).label),message=node("p","");
+    lookup.type="button";context.append(lookup,message);
+    lookup.onclick=()=>run(async()=>{
+     const mark=epoch;lookup.disabled=true;message.textContent="Comprobando la ocurrencia…";
+     try{
+      const r=await ensure(mark),did=C.donorId(ed.id),key=did+"|"+book;
+      if(!contextBook||contextBook.key!==key){const value=await M.load(r,did,book);guard(mark);contextBook={key,value}}
+      const candidates=C.rowsAt(contextBook.value,ch,row.verse),current=C.rowsAt(data,ch,row.verse);
+      const result=candidates.length===1&&current.length===1?C.compare(row,candidates[0],ed,M.edition(did),book,L):{status:"reference_ambiguous",matches:[]};
+      guard(mark);if(wordPanel!==panel)return;
+      const match=result.matches[index];
+      if(result.status!=="verified"||match?.status!=="verified"){message.textContent="No hay complemento contextual verificable para esta palabra. Se conserva el análisis de su edición.";return}
+      message.textContent="Correspondencia por pasaje, secuencia y Strong en "+M.edition(did).label+". Datos de la edición paralela, no de la fuente seleccionada.";
+      const names={transliteration:"Transliteración de la forma",glossEs:"Glosa en español",glossEn:"Glosa en inglés",morph:"Morfología de la edición paralela",system:"Sistema morfológico de la edición paralela",wordType:"Tipo de palabra",extended:"Strong extendido de la edición paralela"};
+      const list=document.createElement("dl");for(const [k,v] of Object.entries(match.fields)){list.append(node("dt",names[k]||k));const dd=node("dd",Array.isArray(v)?v.join(" · "):v);dd.dir="auto";list.append(dd)}context.append(list);lookup.hidden=true;
+     }catch{if(mark===epoch&&wordPanel===panel)message.textContent="No fue posible consultar la edición paralela."}finally{lookup.disabled=false}
+    });panel.append(context)
+   }
    panel.append(close);item.after(panel);wordPanel=panel;selectedButton=b;b.setAttribute("aria-pressed","true")
   }
   function render(){
@@ -85,7 +105,7 @@
     item.append(marker,p);
     if(!row.omitted&&row.text.trim()){
      const aligned=L.project(row.text,row.tokens,{...e,book,chapter:ch,verse:row.verse});
-     if(aligned.aligned){p.replaceChildren(...aligned.parts.map(part=>part.token?wordButton(part.token,part.text,item,row,e,book,ch):document.createTextNode(part.text)))}
+     if(aligned.aligned){p.replaceChildren(...aligned.parts.map(part=>part.token?wordButton(part.token,part.text,item,row,e,book,ch,aligned.tokens.indexOf(part.token)):document.createTextNode(part.text)))}
      if(aligned.editorialHeading){const heading=node("p",aligned.editorialHeading);heading.lang="en";heading.dir="ltr";item.append(heading)}
      else if(!aligned.aligned&&aligned.tokens.length){
       const words=document.createElement("details");words.className="to06Unaligned";words.append(node("summary","Palabras anotadas del versículo"));
@@ -184,6 +204,25 @@
   $("toOpt01Download").onclick=()=>{
    if(!coverageReport||!unlocked()||Date.now()>=expires||!docVault.isUnlocked())return;
    const url=URL.createObjectURL(new Blob([JSON.stringify(coverageReport,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_TO_OPT_01_COBERTURA_LINGUISTICA.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+  };
+  let contextReport=null;
+  function resetContext(){contextReport=null;$("toOpt03Result").replaceChildren();$("toOpt03Status").textContent="";$("toOpt03Download").hidden=true}
+  $("toOpt03Verify").onclick=()=>run(async()=>{
+   resetContext();const e=epoch;
+   try{
+    $("toOpt03Status").textContent="Comprobando corpus paralelos…";const r=await ensure(e);
+    const report=await root.SNTOOPT03.inspect(r,M,L,()=>guard(e),(n,total,id,book)=>{$("toOpt03Status").textContent=n+" de "+total+" pares de libros · "+id+" · "+title(book)});
+    guard(e);contextReport=report;const out=$("toOpt03Result"),fmt=n=>n.toLocaleString("es-PE");
+    for(const ed of report.editions){const section=document.createElement("section");section.append(node("h4",M.edition(ed.id).label+" / "+M.edition(ed.donor).label),node("p",fmt(ed.coordinates)+" coordenadas · "+fmt(ed.matchedVerses)+" con secuencia coincidente · "+fmt(ed.tokens.verified)+" registros con complemento verificable."));
+     const labels={transliteration:"Transliteración",glossEs:"Glosa española",glossEn:"Glosa inglesa",morph:"Morfología",wordType:"Tipo de palabra",extended:"Strong extendido"};
+     for(const [k,label] of Object.entries(labels))section.append(node("p",label+": "+fmt(ed.fields[k])));
+     section.append(node("p","No se asignan datos a variantes, omisiones o correspondencias ambiguas. El informe incluye los recuentos por estado."));if(ed.errors.length)section.append(node("p","Libros no evaluados: "+ed.errors.map(x=>x.book).join(", ")));out.append(section)}
+    $("toOpt03Status").textContent=report.complete?"Comprobación completada":"Comprobación parcial";$("toOpt03Download").hidden=false;
+   }catch(err){if(e!==epoch)return;resetContext();$("toOpt03Status").textContent="No completado: "+err.message}
+  });
+  $("toOpt03Download").onclick=()=>{
+   if(!contextReport||!unlocked()||Date.now()>=expires||!docVault.isUnlocked())return;
+   const url=URL.createObjectURL(new Blob([JSON.stringify(contextReport,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_TO_OPT_03_CORRESPONDENCIA.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
   };
   root.addEventListener("pagehide",reset);
   return {reset}
