@@ -6,3 +6,7 @@ Estado: importador candidato, pendiente de pruebas con los paquetes reales. No e
 ## SN-TO-05: base de lectura privada
 
 `SNTO04.openReader(key, guard, progress)` abre en memoria la colección ya importada, autentica el cifrado y valida el manifiesto y los archivos. `list()` devuelve el inventario de rutas y `json(path)` recupera un JSON sellado sin escribir en disco; `close()` libera el paquete en memoria. La interfaz deberá cerrar el lector y descartar los resultados al terminar la sesión compartida. La capa de adaptación de capítulos y versículos requiere comprobar el esquema documental SN-TO-03 real; no se presupone la estructura interna de los libros. Esta etapa no altera el lector español ni los datos privados.
+
+
+### Integración del lector (esquema documental 1.0.0)
+La pestaña Biblia añade un selector de idioma. Las diez versiones españolas y sus funciones permanecen en su vista original; las cinco colecciones originales se consultan en la misma sección. Se reutiliza la sesión documental, sin nuevas credenciales o almacenamiento. Se usan `verse_id`, `book`, `chapter_orig`, `verse_orig`, `text_nfc`, `text_original`, `status`, `tokens` tal como se declaran en SN_TO_03_ESQUEMA_IMPORTACION.json. Los contenedores pueden estar anidados; no se infieren coordenadas ni equivalencias, y no se reconstruye texto desde tokens. La prueba con libros cifrados reales en el navegador queda pendiente. La presentación de Strong y análisis de palabras pertenece a SN-TO-06.

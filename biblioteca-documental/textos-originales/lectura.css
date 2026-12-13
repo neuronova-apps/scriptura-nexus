@@ -1,0 +1,7 @@
+#to05LanguageField{margin:.7rem 0 1rem;max-width:25rem}
+#to05Original #to05Status{color:var(--muted);overflow-wrap:anywhere}
+#to05Output{margin-top:1rem;border-top:1px solid var(--line)}
+#to05Output .to05Verse{display:grid;grid-template-columns:minmax(2rem,auto) minmax(0,1fr);gap:.75rem;align-items:baseline;border-bottom:1px solid var(--line);padding:.55rem 0}
+#to05Output .to05VerseLabel{font-weight:700;color:var(--muted)}
+#to05Output .to05Verse p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:"Times New Roman",serif;font-size:1.35rem;line-height:1.9;text-align:start}
+#to05Output .to05Verse p[lang=es]{font-family:inherit;font-size:1rem;color:var(--muted)}
