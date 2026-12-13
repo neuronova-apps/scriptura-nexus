@@ -145,3 +145,7 @@ El expediente V3 aportado por el propietario contiene 474814 registros y 39 libr
 
 ### Vista de lectura de las fichas (COR-05)
 Cambio exclusivamente de presentación común a las cinco ediciones. Conserva el modelo lingüístico, fuentes, glosas y advertencias; agrupa los códigos, sistemas, clasificación técnica y método de correspondencia en un único apartado contraído «Fuentes y datos técnicos». Mantiene los análisis alternativos y las variantes accesibles, las discrepancias morfológicas visibles y evita repetir el lema idéntico ya presentado en una referencia inequívoca, conservándolo en la información léxica ampliada. No cambia los recursos cifrados, la importación, la sesión ni los datos lingüísticos.
+
+
+### SN-SES-02: continuidad del lector bíblico
+Se retiran las condiciones de caducidad heredadas del lector de originales, que ya no corresponden al acceso persistente. La instancia documental autenticada y el lector cifrado se reutilizan entre consultas; un error ordinario de lectura no cierra la sesión ni reinicia la selección. El cierre explícito continúa bloqueando y limpiando la memoria. La página bíblica termina de preparar su acceso local antes de habilitar los controles. Sin cambios en el formato de sesión persistente, las claves, recursos cifrados, importaciones o otras secciones. La incidencia real del navegador del propietario requiere comprobación funcional; los cambios corrigen rutas de reinicio identificadas en el código, no certifican su causa exclusiva.

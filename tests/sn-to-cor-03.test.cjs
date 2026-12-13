@@ -33,7 +33,7 @@ test("explicación gramatical independiente, definición corta íntegra y altern
 test("sin información no se fabrican datos; versiones de presentación actualizadas",()=>{
  const f={word:[row("Glosa contextual en español","No registrada","")],links:[],lexical:[],grammar:[],grammarSource:"",technical:[],variants:{rows:[],limited:false},parallelNote:"",resourceNotice:""};
  const el=new El("div");render(el,f);assert.ok(visible(el).includes("No registrada"));assert.ok(visible(el).includes("No hay morfología"));assert.ok(!find(el,x=>x.tag==="details"));assert.ok(!find(el,x=>x.tag==="a"));
- const h=fs.readFileSync("biblioteca-documental/index.html","utf8");assert.match(h,/lector-app\.js\?v=24/);assert.match(h,/lectura\.css\?v=5/);assert.match(h,/glosas-cor02-3\.js\?v=1/);
+ const h=fs.readFileSync("biblioteca-documental/index.html","utf8");assert.match(h,/lector-app\.js\?v=25/);assert.match(h,/lectura\.css\?v=5/);assert.match(h,/glosas-cor02-3\.js\?v=1/);
 });
 
 test("vista de lectura: una sección técnica, sin lemas repetidos y con reservas lingüísticas visibles",()=>{
