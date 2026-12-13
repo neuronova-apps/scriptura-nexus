@@ -57,7 +57,7 @@ test("SN-BDA-07: cifrado autenticado y destino privado obligatorio",async()=>{
 
 test("SN-BDA-07: integra la sesión común con recuerdo optativo",()=>{
  const fs=require("node:fs"),vm=require("node:vm"),html=fs.readFileSync("biblioteca-documental/diccionario/index.html","utf8"),app=fs.readFileSync("biblioteca-documental/diccionario/inventario-app.js","utf8");
- assert.match(html,/<input id="privateRemember" type="checkbox">/);
+ assert.match(html,/<input id="privateRemember" type="checkbox" checked>/);
  assert.match(html,/id="privateOtherPass" type="password"/);
  assert.match(app,/S\.start\(V,"documentos-locales-v1",\$\("privatePass"\)\.value,\$\("privateOtherPass"\)\.value,\$\("privateRemember"\)\.checked,"unlock"\)/);
  assert.match(app,/if\(m\.mode!=="manual"\)S\.watch\(clearPrivate\)/);
