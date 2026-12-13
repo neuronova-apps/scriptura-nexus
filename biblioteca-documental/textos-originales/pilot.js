@@ -72,9 +72,9 @@
    const wrap=node("div"),l=node("label"),i=node("input");i.type="checkbox";i.checked=true;l.append(i,document.createTextNode(" "+label));wrap.append(l);boxes[id]=i;
    if(choices){const s=node("select");s.setAttribute("aria-label",label);for(const c of choices)s.append(new Option(c==="DHH94I"?"DHH":c,c));wrap.append(s);selects[id]=s}controls.append(wrap)
   }
-  let index=null,loaded=false,ctx=null,generation=0;
+  let index=null,loaded=false,ctx=null,generation=0,cacheBook=null;const referenceCache=new Map();
   function clearContext(){generation++;ctx=null;controls.hidden=true}
-  function clear(){clearContext();index=null;loaded=false}
+  function clear(){clearContext();index=null;loaded=false;cacheBook=null;referenceCache.clear()}
   function paragraph(el,label,value,note){const block=node("div");block.className="to08Layer";block.append(node("small",label),node("p",value));if(note)block.append(node("small",note));el.append(block)}
   async function refresh(){
    const c=ctx,g=++generation;if(!c)return;const valid=()=>{guard();need(ctx===c&&g===generation,"Lectura sustituida")};
@@ -82,7 +82,8 @@
     valid();if(!loaded){const stored=await local(getKey(),valid);index=stored?validate(stored.package):null;loaded=true}
     valid();const list=index?.groups.get(c.edition+":"+c.book);controls.hidden=c.edition!=="TAHOT"&&!list;if(controls.hidden)return;
     let bound=null,problem=false;if(list)try{bound=bindBook(list,c.data)}catch{problem=true}
-    const selected={};for(const id of ["formal","context"])if(boxes[id].checked&&bound){try{selected[id]=await loadBible(selects[id].value)}catch{selected[id]=null}valid()}
+    if(cacheBook!==c.book){referenceCache.clear();cacheBook=c.book}
+    const selected={};for(const id of ["formal","context"])if(boxes[id].checked&&bound){const code=selects[id].value;try{if(!referenceCache.has(code)){const v=await loadBible(code);valid();const b=v.data.index.books[c.book];if(b)referenceCache.set(code,{data:{index:{books:{[c.book]:{...b,position:0}}},raw:{books:[v.data.raw.books[b.position]]}}})}selected[id]=referenceCache.get(code)||null}catch{selected[id]=null}valid()}
     for(let i=0;i<c.rows.length;i++){const row=c.rows[i],el=c.items[i];el.querySelector(".to08Layers")?.remove();const layer=node("div");layer.className="to08Layers";el.append(layer);const r=bound?.get(c.book+"."+row.chapter+"."+row.verse);
      if(boxes.literal.checked)paragraph(layer,"Traducción literal · Scriptura Nexus",r?.literal||"Traducción literal pendiente",r?.literal?"Traducción de trabajo pendiente de revisión especializada humana."+(r.reservation?" Reserva textual.":""):problem?"Correspondencia con el original pendiente de comprobación.":null);
      for(const [id,label] of [["formal","Referencia formal"],["context","Comprensión contextual"]])if(boxes[id].checked){const code=selects[id].value,m=r?.references[code],data=selected[id]?.data,t=m&&data?targetTexts(code,m,data,root.SNPBibleCore):null;let note=null;if(t)note=m.semantic_reviewed?"Correspondencia revisada":m.status==="EXACTA_DOCUMENTADA"?"Correspondencia estructural documentada; revisión semántica pendiente.":m.status==="AGRUPADA"||m.status==="DIVIDIDA"?"Segmento agrupado o dividido; revisión semántica pendiente.":"Correspondencia numérica pendiente de validación.";paragraph(layer,(code==="DHH94I"?"DHH":code)+" · "+label,t?t.join("\n"):"Referencia aún no comprobada",note)}
