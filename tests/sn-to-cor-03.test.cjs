@@ -33,5 +33,28 @@ test("explicación gramatical independiente, definición corta íntegra y altern
 test("sin información no se fabrican datos; versiones de presentación actualizadas",()=>{
  const f={word:[row("Glosa contextual en español","No registrada","")],links:[],lexical:[],grammar:[],grammarSource:"",technical:[],variants:{rows:[],limited:false},parallelNote:"",resourceNotice:""};
  const el=new El("div");render(el,f);assert.ok(visible(el).includes("No registrada"));assert.ok(visible(el).includes("No hay morfología"));assert.ok(!find(el,x=>x.tag==="details"));assert.ok(!find(el,x=>x.tag==="a"));
- const h=fs.readFileSync("biblioteca-documental/index.html","utf8");assert.match(h,/lector-app\.js\?v=23/);assert.match(h,/lectura\.css\?v=5/);assert.match(h,/glosas-cor02-3\.js\?v=1/);
+ const h=fs.readFileSync("biblioteca-documental/index.html","utf8");assert.match(h,/lector-app\.js\?v=24/);assert.match(h,/lectura\.css\?v=5/);assert.match(h,/glosas-cor02-3\.js\?v=1/);
+});
+
+test("vista de lectura: una sección técnica, sin lemas repetidos y con reservas lingüísticas visibles",()=>{
+ const f=fixture(row("Glosa orientativa en español (TAGNT; no cotejada en LXX)","sin forma"));
+ f.word.push(row("Lema complementario","ἀκατασκεύαστος","OpenScriptorium"));
+ f.lexical[0].rows=[row("Lema de referencia","ἀκατασκεύαστος","TFLSJ"),row("Definición léxica en español","sin preparar","TFLSJ")];
+ f.lexical[0].extra.push(row("Clasificación léxica (código)","INTERNAL-CLASS"));
+ f.technical.push(row("Sistema morfológico","INTERNAL-SYSTEM"),row("Estado de correspondencia LXX","INTERNAL-MATCH"),row("Observación morfológica","Concordancia femenina en el contexto"));
+ f.grammar.push({code:"OTHER",rows:[row("Código registrado (sin descripción)","RAW-CODE")]});
+ f.lxxMismatch="G1065";
+ const before=JSON.stringify(f),el=new El("div");render(el,f);const v=visible(el),all=full(el);
+ for(const s of ["sin forma","no cotejada en LXX","sin preparar","discrepancia con el lema","Concordancia femenina","Fuentes y datos técnicos"])assert.ok(v.includes(s),s);
+ assert.equal(v.split("ἀκατασκεύαστος").length-1,1);
+ assert.equal(v.split("Fuentes y datos técnicos").length-1,1);
+ for(const s of ["INTERNAL-CLASS","INTERNAL-SYSTEM","INTERNAL-MATCH","RAW-CODE","parallel evidence"]) {assert.ok(!v.includes(s),s);assert.ok(all.includes(s),s)}
+ assert.ok(!find(el,x=>x.tag==="a"));assert.ok(v.includes("Variantes textuales registradas"));assert.equal(JSON.stringify(f),before)
+});
+test("definiciones breves inequívocas de varias referencias quedan visibles sin fusionar fuentes",()=>{
+ const f=fixture(row("Glosa contextual en español","No registrada",""));
+ f.lexical[0].rows=[row("Definición léxica en español","primera acepción","Fuente A")];
+ f.lexical.push({code:"H1962",rows:[row("Definición léxica en español","segunda acepción","Fuente B")],extra:[],alternatives:false});
+ const el=new El("div");render(el,f);assert.ok(visible(el).includes("primera acepción"));assert.ok(visible(el).includes("segunda acepción"));assert.ok(visible(el).includes("Fuente A"));assert.ok(visible(el).includes("Fuente B"));
+ f.lexical[1].alternatives=true;render(el,f);assert.ok(!visible(el).includes("segunda acepción"));assert.ok(full(el).includes("segunda acepción"))
 });
