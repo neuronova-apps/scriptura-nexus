@@ -16,8 +16,9 @@
     // traditional codes and no selection by similar surface or lemma.
     const extended=d.extended.flatMap(s=>s.split(/[\s,;|/]+/)).map(normalizeExtended).filter(k=>k&&k.replace(/[A-Z]+$/,"")===code);
     const matched=extended.length?entries.filter(v=>extended.includes(normalizeExtended(v.variant))):[];
-    const selected=matched.length?matched:entries;
-    section.variantStatus=matched.length===1?"explicit_variant":matched.length>1?"multiple_explicit":extended.length?"variant_not_resolved":entries.length===1?"single_entry":"alternatives";
+    const allMatched=extended.length>0&&extended.every(k=>matched.some(v=>normalizeExtended(v.variant)===k));
+    const selected=allMatched?matched:entries;
+    section.variantStatus=allMatched&&matched.length===1?"explicit_variant":allMatched&&matched.length>1?"multiple_explicit":extended.length?"variant_not_resolved":entries.length===1?"single_entry":"alternatives";
     section.step=selected.map(v=>({variant:text(v.variant),lemma:text(v.lemma),transliteration:text(v.translit),classification:text(v.morph)}));
     stats.step=1;stats.ambiguousStep|=+(section.variantStatus==="alternatives"||section.variantStatus==="multiple_explicit"||section.variantStatus==="variant_not_resolved");
     stats.lemma|=+section.step.some(v=>v.lemma);stats.transliteration|=+section.step.some(v=>v.transliteration);stats.classification|=+section.step.some(v=>v.classification)
