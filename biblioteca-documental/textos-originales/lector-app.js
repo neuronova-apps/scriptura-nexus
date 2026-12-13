@@ -1,12 +1,12 @@
 "use strict";
 (function(root){
  function mount({run,unlocked,title}){
-  const $=id=>document.getElementById(id),M=root.SNTO05,store=root.SNTO04,S=root.SNBDASession;
+  const $=id=>document.getElementById(id),M=root.SNTO05,L=root.SNTO06,store=root.SNTO04,S=root.SNBDASession;
   const docVault=root.SNPBibleVault("documentos-locales-v1");
-  let reader=null,data=null,expires=0,epoch=0;
+  let reader=null,data=null,morphCatalog=null,wordPanel=null,selectedButton=null,expires=0,epoch=0;
   const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el};
   function opts(id,values,preferred){const el=$(id);el.replaceChildren(...values.map(([v,t])=>new Option(t,v)));if(values.some(([v])=>v===preferred))el.value=preferred}
-  function clear(){epoch++;reader?.close();reader=null;data=null;expires=0;docVault.lock();$("to05Output").replaceChildren();$("to05Status").textContent="";$("to05Recovery").hidden=true;for(const id of ["to05Edition","to05Book","to05Chapter","to05First","to05Last"])$(id).replaceChildren()}
+  function clear(){epoch++;closeWord();reader?.close();reader=null;data=null;morphCatalog=null;expires=0;docVault.lock();$("to05Output").replaceChildren();$("to05Status").textContent="";$("to05Recovery").hidden=true;for(const id of ["to05Edition","to05Book","to05Chapter","to05First","to05Last"])$(id).replaceChildren()}
   function reset(){clear();$("to05Language").value="es";$("to05Spanish").hidden=false;$("to05Original").hidden=true}
   function guard(e){if(e!==epoch||!unlocked()||!docVault.isUnlocked()||Date.now()>=expires)throw Error("La sesión común no está disponible")}
   async function ensure(e){
@@ -23,7 +23,56 @@
   }
   function chapterRows(){const rows=data?.chapters.get($("to05Chapter").value);if(!rows)throw Error("Capítulo no disponible");return rows}
   function verses(){const values=M.labels(chapterRows()).map(v=>[v,v]);opts("to05First",[["","Capítulo completo"],...values],"");opts("to05Last",[["","Sin rango"],...values],"")}
+
+  function closeWord(){if(selectedButton)selectedButton.setAttribute("aria-pressed","false");selectedButton=null;wordPanel?.remove();wordPanel=null}
+  function wordButton(token,text,item,row,ed,book,ch){
+   const b=node("button",text);b.type="button";b.className="to06Word";b.setAttribute("aria-pressed","false");
+   b.setAttribute("aria-label","Analizar palabra "+text);
+   b.onclick=()=>action(async e=>{await ensure(e);await showWord(e,token,b,item,row,ed,book,ch)});return b
+  }
+  async function showWord(e,token,b,item,row,ed,book,ch){
+   if(selectedButton===b){closeWord();return}
+   const d=L.tokenDetails(token);
+   if(d.morph.length&&d.system&&morphCatalog===null){
+    try{morphCatalog=await reader.json("paquetes/recursos_linguisticos/morphology_catalog.json")}catch{morphCatalog={}}
+   }
+   guard(e);closeWord();
+   const panel=document.createElement("section");panel.className="to06Analysis";panel.setAttribute("aria-label","Análisis de palabra");
+   const heading=node("h4","Análisis de palabra · "+title(book)+" "+ch+":"+row.verse);
+   const surface=node("p",d.surface);surface.className="to06Surface";surface.dir="auto";surface.lang=ed.language==="he"?"he":"grc";
+   const close=node("button","Cerrar análisis");close.type="button";close.onclick=()=>{closeWord();b.focus()};
+   panel.append(heading,surface);
+   const dl=document.createElement("dl");
+   function field(label,value){if(!value)return;dl.append(node("dt",label));const dd=node("dd",value);dd.dir="auto";dl.append(dd)}
+   field("Transliteración",d.transliteration||"No registrada en esta fuente");
+   field("Significado en español",d.glossEs||"No registrado en esta fuente");
+   field("Glosa en inglés",d.glossEn);
+   field("Strong tradicional",d.strong.join(" · ")||"No registrado");
+   field("Strong extendido (dStrong)",d.extended.join(" · "));
+   field("Código Strong de la fuente",d.original.join(" · "));
+   field("Morfología",d.morph.join(" · ")||"No registrada en esta fuente");
+   field("Sistema morfológico",d.system);
+   for(const code of d.morph){const meanings=L.morphology(morphCatalog,d.system,code);if(meanings.length)field("Descripción de "+code,meanings[0])}
+   field("Tipo de palabra registrado",d.wordType);
+   panel.append(dl);
+   if(d.links.length){
+    const links=document.createElement("div");links.className="actions";
+    for(const code of d.links){const link=node("a","Consultar "+code+" en Strong");link.href="strong/#"+new URLSearchParams({buscar:code}).toString();links.append(link)}
+    panel.append(links)
+   }
+   const variants=L.variantRows(d.variants);
+   if(variants.rows.length){
+    const details=document.createElement("details");details.append(node("summary","Variantes textuales registradas"));
+    const vd=document.createElement("dl");
+    for(const r of variants.rows){vd.append(node("dt",r.label));const dd=node("dd",r.value);dd.dir="auto";vd.append(dd)}
+    details.append(vd);
+    if(variants.limited)details.append(node("p","La anotación contiene más campos de los que se muestran en esta vista."));
+    panel.append(details)
+   }else panel.append(node("p","Sin variantes registradas para esta palabra."));
+   panel.append(close);item.after(panel);wordPanel=panel;selectedButton=b;b.setAttribute("aria-pressed","true")
+  }
   function render(){
+   closeWord();
    const e=M.edition($("to05Edition").value),book=$("to05Book").value,ch=$("to05Chapter").value,rows=M.select(chapterRows(),$("to05First").value,$("to05Last").value);
    const frag=document.createDocumentFragment();frag.append(node("h3",e.label+" · "+title(book)+" "+ch));
    for(const row of rows){
@@ -31,11 +80,22 @@
     const marker=node("span",row.verse);marker.className="to05VerseLabel";marker.dir="ltr";
     const p=node("p",row.omitted?"":row.text);p.dir=e.language==="he"?"rtl":"ltr";p.lang=e.language==="he"?"he":"grc";
     if(row.omitted||!row.text.trim()){p.textContent=row.omitted?"Omisión editorial registrada.":"Texto no disponible en esta coordenada.";p.lang="es";p.dir="ltr"}
-    item.append(marker,p);frag.append(item)
+    item.append(marker,p);
+    if(!row.omitted&&row.text.trim()){
+     const aligned=L.align(row.text,row.tokens);
+     if(aligned.aligned){p.replaceChildren(...aligned.parts.map(part=>part.token?wordButton(part.token,part.text,item,row,e,book,ch):document.createTextNode(part.text)))}
+     else if(aligned.tokens.length){
+      const words=document.createElement("details");words.className="to06Unaligned";words.append(node("summary","Palabras anotadas del versículo"));
+      const group=document.createElement("div");group.className="to06Tokens";group.dir=e.language==="he"?"rtl":"ltr";
+      for(const token of aligned.tokens)group.append(wordButton(token,L.surface(token),item,row,e,book,ch));
+      words.append(node("p","Se conserva el texto de lectura; las anotaciones se consultan por separado cuando no se puede alinear cada palabra con certeza."),group);item.append(words)
+     }
+    }
+    frag.append(item)
    }
    $("to05Output").replaceChildren(frag);$("to05Status").textContent=rows.length+" registros · Numeración original de la edición.";
   }
-  async function chooseBook(e,preferred){data=null;$("to05Output").replaceChildren();const r=await ensure(e);const d=await M.load(r,$("to05Edition").value,$("to05Book").value);guard(e);data=d;opts("to05Chapter",[...d.chapters.keys()].map(c=>[c,c]),preferred);verses();render()}
+  async function chooseBook(e,preferred){closeWord();data=null;$("to05Output").replaceChildren();const r=await ensure(e);const d=await M.load(r,$("to05Edition").value,$("to05Book").value);guard(e);data=d;opts("to05Chapter",[...d.chapters.keys()].map(c=>[c,c]),preferred);verses();render()}
   async function chooseEdition(e){const r=await ensure(e);const ed=M.edition($("to05Edition").value);const b=M.books(r,ed);opts("to05Book",b.map(c=>[c,title(c)]),b[0]);await chooseBook(e,"1")}
   function action(fn){return run(async()=>{const e=epoch;try{await fn(e)}catch(err){clear();$("to05Status").textContent="No completado: "+err.message;$("to05Recovery").hidden=false}})}
   $("to05Language").onchange=()=>{const lang=$("to05Language").value;clear();$("to05Spanish").hidden=lang!=="es";$("to05Original").hidden=lang==="es";if(lang==="es")return;const list=M.editions.filter(e=>e.language===lang);opts("to05Edition",list.map(e=>[e.id,e.label]),list[0]?.id);action(e=>chooseEdition(e))};
