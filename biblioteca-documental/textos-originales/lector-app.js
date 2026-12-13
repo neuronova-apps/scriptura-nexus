@@ -85,7 +85,8 @@
       guard(mark);if(wordPanel!==panel)return;
       const match=result.matches[index];
       if(result.status!=="verified"||match?.status!=="verified"){message.textContent="No hay complemento contextual verificable para esta palabra. Se conserva el análisis de su edición.";return}
-      message.textContent="Correspondencia por pasaje, secuencia y Strong en "+M.edition(did).label+". Datos de la edición paralela, no de la fuente seleccionada.";
+      const method={exact:"secuencia exacta",normalized:"secuencia normalizada y posición coincidente",local_context:"contexto local único de tres palabras"}[match.method];
+      message.textContent="Correspondencia por "+method+" y Strong en "+M.edition(did).label+". Datos de la edición paralela; no sustituyen el análisis de la fuente seleccionada.";
       const names={transliteration:"Transliteración de la forma",glossEs:"Glosa en español",glossEn:"Glosa en inglés",morph:"Morfología de la edición paralela",system:"Sistema morfológico de la edición paralela",wordType:"Tipo de palabra",extended:"Strong extendido de la edición paralela"};
       const list=document.createElement("dl");for(const [k,v] of Object.entries(match.fields)){list.append(node("dt",names[k]||k));const dd=node("dd",Array.isArray(v)?v.join(" · "):v);dd.dir="auto";list.append(dd)}context.append(list);lookup.hidden=true;
      }catch{if(mark===epoch&&wordPanel===panel)message.textContent="No fue posible consultar la edición paralela."}finally{lookup.disabled=false}
@@ -213,7 +214,8 @@
     $("toOpt03Status").textContent="Comprobando corpus paralelos…";const r=await ensure(e);
     const report=await root.SNTOOPT03.inspect(r,M,L,()=>guard(e),(n,total,id,book)=>{$("toOpt03Status").textContent=n+" de "+total+" pares de libros · "+id+" · "+title(book)});
     guard(e);contextReport=report;const out=$("toOpt03Result"),fmt=n=>n.toLocaleString("es-PE");
-    for(const ed of report.editions){const section=document.createElement("section");section.append(node("h4",M.edition(ed.id).label+" / "+M.edition(ed.donor).label),node("p",fmt(ed.coordinates)+" coordenadas · "+fmt(ed.matchedVerses)+" con secuencia coincidente · "+fmt(ed.tokens.verified)+" registros con complemento verificable."));
+    for(const ed of report.editions){const section=document.createElement("section");section.append(node("h4",M.edition(ed.id).label+" / "+M.edition(ed.donor).label),node("p",fmt(ed.coordinates)+" coordenadas · "+fmt(ed.matchedVerses)+" con posiciones candidatas · "+fmt(ed.tokens.verified)+" registros con complemento de la edición paralela."));
+     section.append(node("p","Complementos por método: exactos "+fmt(ed.methods.exact)+" · normalizados "+fmt(ed.methods.normalized)+" · contexto local "+fmt(ed.methods.local_context)+". Versículos con complemento: "+fmt(ed.complementedVerses)));
      const labels={transliteration:"Transliteración",glossEs:"Glosa española",glossEn:"Glosa inglesa",morph:"Morfología",wordType:"Tipo de palabra",extended:"Strong extendido"};
      for(const [k,label] of Object.entries(labels))section.append(node("p",label+": "+fmt(ed.fields[k])));
      section.append(node("p","No se asignan datos a variantes, omisiones o correspondencias ambiguas. El informe incluye los recuentos por estado."));if(ed.errors.length)section.append(node("p","Libros no evaluados: "+ed.errors.map(x=>x.book).join(", ")));out.append(section)}
@@ -222,7 +224,7 @@
   });
   $("toOpt03Download").onclick=()=>{
    if(!contextReport||!unlocked()||Date.now()>=expires||!docVault.isUnlocked())return;
-   const url=URL.createObjectURL(new Blob([JSON.stringify(contextReport,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_TO_OPT_03_CORRESPONDENCIA.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+   const url=URL.createObjectURL(new Blob([JSON.stringify(contextReport,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_TO_OPT_03_CORRESPONDENCIA_2.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
   };
   root.addEventListener("pagehide",reset);
   return {reset}
