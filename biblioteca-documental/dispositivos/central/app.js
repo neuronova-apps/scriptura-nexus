@@ -16,7 +16,7 @@
  function toSync(){for(const id of ["to04Folder","to04Permission","to04Import","to04Save","to04Recover"])$(id).disabled=!ready||busy}
  async function toSession(){const v=stores.find(s=>s.owner==="documentos-locales-v1").v;
    if(!await window.SNBDASession.resume(v,"documentos-locales-v1"))throw Error("Inicia tu sesión común de la biblioteca; no necesitas una frase adicional.");
-   const guard=()=>{if(!v.isUnlocked())throw Error("Sesión cerrada.")};return {key:v.sessionKey(),guard}
+   window.SNBDASession.watch(()=>v.lock());const guard=()=>{if(!v.isUnlocked())throw Error("Sesión cerrada.")};return {key:v.sessionKey(),guard}
  }
  function toRun(fn){return run(async()=>{toSync();try{const s=await toSession();await fn(s);status("Operación de textos originales finalizada.")}catch(e){toStatus("No completado: "+e.message);throw e}}).finally(()=>toSync())}
  $("to04Import").onclick=()=>toRun(async({key,guard})=>{
