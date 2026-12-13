@@ -35,3 +35,10 @@ test("ficha única con correspondencia automática y detalles contraídos, sin c
  assert.match(h,/ficha\.js\?v=1/);assert.match(a,/await parallelWord\(e,row,ed,book,ch,index\)/);assert.doesNotMatch(a,/Consultar correspondencia en|_snLoad/);assert.match(a,/if\(wordPanel!==panel\)return/);
  assert.match(a,/Códigos y datos de las fuentes/);assert.match(a,/SN_TO_OPT_02_ENRIQUECIMIENTO\.json/);assert.match(a,/SN_TO_OPT_03_CORRESPONDENCIA_2\.json/);assert.doesNotThrow(()=>new vm.Script(a))
 });
+
+test("las lecturas con varios lemas y definiciones conservan identificador de asociación",()=>{
+ const r={spanish:{G3056:[{lemma:"λόγος",text:"palabra"},{lemma:"λέξις",text:"discurso"}]}};
+ const f=F.build({surface_form:"λόγος",strong_trad:"G3056"},M.edition("TAGNT"),L,E,r);
+ const rows=f.lexical[0].rows,lemmas=rows.find(x=>x.label==="Lema de referencia"),defs=rows.find(x=>x.label==="Definición léxica en español");
+ assert.equal(lemmas.items.length,2);assert.equal(defs.items.length,2);assert.equal(lemmas.items[1].sources[0],defs.items[1].sources[0]);assert.notEqual(lemmas.items[0].sources[0],lemmas.items[1].sources[0])
+});

@@ -28,9 +28,9 @@
   const lexicalData=E.resolve(token,L,R,ed);
   for(const entry of lexicalData.sections){
    const rows=[],extra=[];
-   for(const v of entry.spanish){add(rows,"Lema de referencia",v.lemma,"Strong español");add(rows,"Definición léxica en español",v.definition,"Strong español")}
-   for(const v of entry.step){
-    const source="STEP"+(v.variant?" · "+v.variant:"");
+   for(const [i,v] of entry.spanish.entries()){const source="Strong español"+(entry.spanish.length>1?" · lectura "+(i+1):"");add(rows,"Lema de referencia",v.lemma,source);add(rows,"Definición léxica en español",v.definition,source)}
+   for(const [i,v] of entry.step.entries()){
+    const source="STEP"+(v.variant?" · "+v.variant:"")+(entry.step.length>1&&(!v.variant||entry.step.filter(x=>x.variant===v.variant).length>1)?" · lectura "+(i+1):"");
     add(rows,"Lema de referencia",v.lemma,source);add(rows,"Transliteración del lema",v.transliteration,source);add(extra,"Clasificación léxica (código)",v.classification,source)
    }
    if(entry.classic){add(rows,"Lema de referencia",entry.classic.lemma,"Strong clásico");add(rows,"Transliteración del lema",entry.classic.transliteration,"Strong clásico");add(extra,"Definición léxica en inglés",entry.classic.definition,"Strong clásico")}
