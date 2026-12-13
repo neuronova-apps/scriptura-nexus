@@ -27,6 +27,7 @@
   if(!d.glossEs&&!val(parallel.glossEs)){
    const hint=G?.resolve(d,ed,match,donor);
    if(hint?.spanish)add(word,"Glosa orientativa en español",hint.spanish,hint.source);
+   else if(hint?.note)add(word,"Explicación gramatical",hint.note,hint.source);
    else word.push(row("Glosa contextual en español",[{value:"No registrada",sources:[]}]))
   }
   // A lexical definition never fills the contextual gloss or the surface transliteration.

@@ -4,7 +4,7 @@
  // translation of the biblical occurrence or a dictionary definition.
  // No heuristic stemming, case-folding, translation API, or word-by-word
  // substitution. Alternatives deliberately retain lexical ambiguity.
- const version="SN-TO-COR-02-ES-1";
+ const version="SN-TO-COR-02-ES-2";
  const entries=[
  ["let it be","sea / haya"],["let there be","haya"],["[the] animal[s] of","[el] animal de / [los] animales de"],["[the] animal[s]","[el] animal / [los] animales"],["animal[s]","animal(es)"],["and it was","y fue / y sucedió"],["and there was","y hubo"],["it was","era / fue"],["there was","había / hubo"],["there is","hay"],["there were","había / hubo"],["there are","hay"],["to be","ser / estar"],["to become","llegar a ser"],["be","ser / estar"],["is","es / está"],["was","era / fue / estaba"],["were","eran / fueron / estaban"],["are","son / están"],["became","llegó a ser"],["will be","será / estará"],["let us make","hagamos"],["let us go","vayamos"],
  ["and","y"],["but","pero"],["or","o"],["if","si"],["because","porque"],["for","pues / para / por"],["so that","para que"],["in order that","para que"],["that","que / ese"],["when","cuando"],["where","donde"],["therefore","por tanto"],["thus","así"],["then","entonces"],["now","ahora"],["also","también"],["again","de nuevo"],["not","no"],["never","nunca"],["always","siempre"],["only","solo / solamente"],["even","incluso / aun"],["indeed","en efecto"],["behold","mira / he aquí"],["yes","sí"],["no","no"],["very","muy"],["much","mucho"],["many","muchos"],["all","todo / todos"],["every","cada / todo"],["each","cada uno"],["some","alguno(s)"],["none","ninguno"],["one","uno"],["two","dos"],["three","tres"],["four","cuatro"],["five","cinco"],["six","seis"],["seven","siete"],["eight","ocho"],["nine","nueve"],["ten","diez"],["twelve","doce"],["twenty","veinte"],["thirty","treinta"],["forty","cuarenta"],["fifty","cincuenta"],["hundred","cien / ciento"],["thousand","mil"],["first","primero"],["second","segundo"],["third","tercero"],["last","último"],
@@ -21,6 +21,25 @@
  const normalize=s=>typeof s==="string"?s.normalize("NFC").trim().replace(/\s+/gu," "):"";
  const table=new Map(entries);
  if(table.size!==entries.length)throw Error("Glosas duplicadas");
+ const initialCount=table.size;
+ const catalog=typeof module==="object"&&module.exports?require("./glosas-cor02-3.js"):root.SNTOCOR023CAT;
+ const expanded=new Map(),notes=new Map();
+ function loadCatalog(c){
+  if(!c||c.version!==version||!Array.isArray(c.translations)||c.translations.length!==5083||!Array.isArray(c.notes)||c.notes.length!==10)return false;
+  const seen=new Set(table.keys());
+  for(const [english,spanish,method] of c.translations){
+   if(!english||english!==normalize(english)||typeof spanish!=="string"||!spanish.trim()||!["directa","regla"].includes(method)||seen.has(english))return false;
+   seen.add(english)
+  }
+  for(const [english,note] of c.notes){
+   if(!english||english!==normalize(english)||typeof note!=="string"||!note.trim()||seen.has(english))return false;
+   seen.add(english)
+  }
+  for(const [english,spanish,method] of c.translations)expanded.set(english,{spanish,method});
+  for(const [english,note] of c.notes)notes.set(english,note);
+  return true
+ }
+ const catalogReady=loadCatalog(catalog);
  function translate(english){return table.get(normalize(english))||""}
  function resolve(d,ed,match,donor){
   if(d.glossEs)return {status:"original"};
@@ -30,19 +49,26 @@
   if(parallel.glossEs)return {status:"parallel"};
   const english=d.glossEn||parallel.glossEn||"";
   if(!english)return {status:"no_english"};
-  const spanish=translate(english);
+  const key=normalize(english);
+  // Expansion is derived from TAHOT only, never from a Greek lexical match.
+  const tahotSource=ed.id==="TAHOT"||(ed.id==="HEB_OT_PLUS"&&valid&&!d.glossEn);
+  const added=tahotSource?expanded.get(key):null;
+  const note=tahotSource?notes.get(key):null;
+  const spanish=translate(english)||added?.spanish||"";
 
   // Ambiguous multiple analyses and variants are not translated automatically.
   const variant=d.variants;
   const hasVariant=variant!=null&&variant!==""&&!(Array.isArray(variant)&&variant.length===0)&&!(typeof variant==="object"&&Object.keys(variant).length===0);
   const blocked=!!(d.analyses?.length>1||hasVariant);
-  if(!spanish)return {status:"unmapped",english:normalize(english),origin:d.glossEn?"original":"parallel",blocked};
+  if(!spanish&&!note)return {status:"unmapped",english:key,origin:d.glossEn?"original":"parallel",blocked};
   if(blocked)return {status:"reserved"};
   const source=d.glossEn?ed.label:donor.label+" · edición paralela";
-  return {status:d.glossEn?"oriented_original":"oriented_parallel",spanish,source:source+" · traducción orientativa de la glosa inglesa",english,version}
+  if(note)return {status:d.glossEn?"grammatical_original":"grammatical_parallel",note,source:source+" · explicación gramatical COR-02.2",english,version};
+  const provenance=added?" · COR-02.2 ("+(added.method==="regla"?"regla contrastada":"revisión directa")+")":"";
+  return {status:d.glossEn?"oriented_original":"oriented_parallel",spanish,source:source+" · traducción orientativa de la glosa inglesa"+provenance,english,version}
  }
  async function audit(reader,M,L,C,guard=()=>{},progress=()=>{},options={}){
-  const states=["original","parallel","oriented_original","oriented_parallel","no_english","unmapped","reserved"];
+  const states=["original","parallel","oriented_original","oriented_parallel","grammatical_original","grammatical_parallel","no_english","unmapped","reserved"];
   const inventory=options.inventory===true,groups=new Map();
   const editions=[],total=M.editions.reduce((n,e)=>n+e.books.length,0);let done=0;
   for(const ed of M.editions){
@@ -86,7 +112,7 @@
   }
   guard();
   const expected={TAHOT:[39,929,23261],HEB_OT_PLUS:[39,928,23191],GRK_OT_PLUS:[39,928,22905],TAGNT:[27,260,7958],GRK_NT_WH_PLUS:[27,260,7957]};
-  const report={schema:"SN-TO-COR-02-LOCAL-1",generatedAt:new Date().toISOString(),version,catalogEntries:table.size,scope:"Repertorio inicial de traducciones orientativas de glosas inglesas completas. Recuentos sobre registros anotados de la proyección existente (incluidas anotaciones separadas), no palabras distintas, traducciones del texto bíblico ni revisión filológica. No modifica fuentes ni exporta glosas, formas o códigos.",complete:editions.every(r=>!r.errors.length&&[r.books,r.chapters,r.coordinates].every((v,i)=>v===expected[r.id][i])&&Object.values(r.counts).reduce((a,b)=>a+b,0)===r.records),editions};
+  const report={schema:"SN-TO-COR-02-LOCAL-1",generatedAt:new Date().toISOString(),version,catalogEntries:initialCount+expanded.size,initialEntries:initialCount,expandedEntries:expanded.size,grammaticalEntries:notes.size,catalogReady,scope:"Repertorio parcial ampliado de traducciones orientativas de glosas inglesas completas y notas gramaticales separadas. Recuentos sobre registros anotados de la proyección existente (incluidas anotaciones separadas), no palabras distintas, traducciones del texto bíblico ni revisión filológica. No modifica fuentes ni exporta glosas, formas o códigos.",complete:catalogReady&&editions.every(r=>!r.errors.length&&[r.books,r.chapters,r.coordinates].every((v,i)=>v===expected[r.id][i])&&Object.values(r.counts).reduce((a,b)=>a+b,0)===r.records),editions};
   if(!inventory)return report;
   const expressions=[...groups.values()].sort((a,b)=>b.eligible-a.eligible||b.total-a.total||(a.english<b.english?-1:a.english>b.english?1:0));
   const totalPending=expressions.reduce((n,x)=>n+x.total,0),eligible=expressions.reduce((n,x)=>n+x.eligible,0),reserved=totalPending-eligible;
@@ -95,5 +121,5 @@
   const baseline=editions.map(ed=>({id:ed.id,previous:previous[ed.id],current:ed.counts.unmapped,delta:ed.counts.unmapped-previous[ed.id]}));
   return {...report,schema:"SN-TO-COR-02-1-LOCAL-1",scope:"Inventario local solicitado de glosas inglesas completas pendientes de traducción; NFC y espacios igual que el repertorio. Incluye únicamente expresiones inglesas y recuentos por edición/procedencia; no exporta versículos, formas originales, códigos, glosas españolas, claves ni credenciales. No traduce ni modifica la colección. Frecuencias son registros, incluidos complementos de la misma fuente en otra edición.",complete:report.complete&&reconciliation.every(r=>r.conform)&&totalPending===eligible+reserved,inventory:{uniqueExpressions:expressions.length,totalPending,eligible,reserved,sort:"eligible_desc,total_desc,english_asc",reconciliation,baseline,expressions}}
  }
- const api={version,count:table.size,translate,resolve,audit};if(typeof module==="object"&&module.exports)module.exports=api;else root.SNTOCOR02=api
+ const api={version,count:initialCount+expanded.size,initialCount,expandedCount:expanded.size,grammaticalCount:notes.size,catalogReady,translate,resolve,audit};if(typeof module==="object"&&module.exports)module.exports=api;else root.SNTOCOR02=api
 })(globalThis);
