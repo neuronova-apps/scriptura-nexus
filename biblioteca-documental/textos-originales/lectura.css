@@ -5,3 +5,16 @@
 #to05Output .to05VerseLabel{font-weight:700;color:var(--muted)}
 #to05Output .to05Verse p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:"Times New Roman",serif;font-size:1.35rem;line-height:1.9;text-align:start}
 #to05Output .to05Verse p[lang=es]{font-family:inherit;font-size:1rem;color:var(--muted)}
+
+#to05Output .to06Word{display:inline;padding:0 .04em;border:0;border-radius:3px;background:transparent;color:inherit;font:inherit;font-weight:inherit;white-space:pre-wrap;cursor:pointer;text-decoration:underline dotted;text-underline-offset:.22em}
+#to05Output .to06Word:hover,#to05Output .to06Word:focus-visible,#to05Output .to06Word[aria-pressed=true]{background:var(--line);outline:1px solid var(--accent)}
+#to05Output .to06Unaligned{grid-column:2;font-size:.9rem}
+#to05Output .to06Unaligned p{font:inherit}
+#to05Output .to06Tokens{display:flex;flex-wrap:wrap;gap:.7rem;font-family:"Times New Roman",serif;font-size:1.3rem}
+#to05Output .to06Analysis{padding:1rem;margin:.4rem 0 1rem;border:1px solid var(--line);border-radius:8px;background:var(--paper);overflow-wrap:anywhere}
+#to05Output .to06Analysis h4{margin:0 0 .5rem}
+#to05Output .to06Analysis .to06Surface{font:1.7rem/1.7 "Times New Roman",serif;margin:.2rem 0 .6rem;text-align:start}
+#to05Output .to06Analysis dl{display:grid;grid-template-columns:minmax(8rem,35%) minmax(0,1fr);gap:.4rem .8rem}
+#to05Output .to06Analysis dt{font-weight:650;color:var(--muted)}
+#to05Output .to06Analysis dd{margin:0;white-space:pre-wrap}
+@media(max-width:640px){#to05Output .to06Analysis dl{grid-template-columns:1fr;gap:.2rem}#to05Output .to06Analysis dd{margin-bottom:.5rem}}

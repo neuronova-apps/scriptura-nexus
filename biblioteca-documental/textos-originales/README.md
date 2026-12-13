@@ -10,3 +10,8 @@ Estado: importador candidato, pendiente de pruebas con los paquetes reales. No e
 
 ### Integración del lector (esquema documental 1.0.0)
 La pestaña Biblia añade un selector de idioma. Las diez versiones españolas y sus funciones permanecen en su vista original; las cinco colecciones originales se consultan en la misma sección. Se reutiliza la sesión documental, sin nuevas credenciales o almacenamiento. Se usan `verse_id`, `book`, `chapter_orig`, `verse_orig`, `text_nfc`, `text_original`, `status`, `tokens` tal como se declaran en SN_TO_03_ESQUEMA_IMPORTACION.json. Los contenedores pueden estar anidados; no se infieren coordenadas ni equivalencias, y no se reconstruye texto desde tokens. La prueba con libros cifrados reales en el navegador queda pendiente. La presentación de Strong y análisis de palabras pertenece a SN-TO-06.
+
+
+## SN-TO-06: consulta lingüística por palabra
+
+La vista de originales ofrece selección de palabras, consulta Strong tradicional mediante `strong/#buscar=`, dStrong sin reducción inferida, transliteración, glosas, morfología y variantes tal como estén registradas. La alineación exige coincidencia literal de toda la secuencia; si no se cumple, se mantiene el texto bíblico y se muestran las anotaciones en una lista separada. Las omisiones no se rellenan. El catálogo morfológico privado solo aporta descripciones cuando sistema y código coinciden explícitamente y sin ambigüedad; no se traducen ni inventan campos ausentes. Los datos y el panel se descartan al cambiar idioma, pasaje o cerrar sesión. No se modifican los paquetes ni el diccionario Strong existente. Las pruebas unitarias usan ejemplos sintéticos del esquema 1.0.0; falta comprobación con los datos cifrados reales.
