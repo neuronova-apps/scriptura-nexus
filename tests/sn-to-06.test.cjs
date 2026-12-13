@@ -33,7 +33,7 @@ test("interfaz acotada al lector original, conserva sesión y enlace Strong exis
  const v=fs.readFileSync("biblioteca-documental/textos-originales/lector-app.js","utf8"),h=fs.readFileSync("biblioteca-documental/index.html","utf8");
  assert.match(v,/L\.project\(row\.text,row\.tokens,e\)/);assert.match(v,/strong\/#"\+new URLSearchParams\(\{buscar:code\}\)/);assert.match(v,/clearSelection\(\);reader\?\.close\(\)/);
  assert.match(v,/guard\(e\);closeWord\(\)/);assert.match(v,/if\(!row\.omitted&&row\.text\.trim\(\)\)/);assert.doesNotMatch(v,/innerHTML|localStorage|sessionStorage|fetch\(/);
- assert.match(h,/linguistica\.js\?v=6/);
+ assert.match(h,/linguistica\.js\?v=7/);
 });
 
 test("cambio entre las cinco ediciones y español: una apertura del lector por sesión, liberación al cerrar",async()=>{
@@ -170,4 +170,21 @@ test("Greek WH+: puntuación antes de código, morfología explícita y anotaci�
 test("diagnóstico separa escritura hebrea, griega y latina sin revelar formas",()=>{
  const ed={id:"HEB_OT_PLUS",language:"he"},raw="אֶרֶץH776";
  const d=L.diagnostic(raw,[],ed,L.project(raw,[],ed));assert.match(d.sourceShape,/^H+L#$/);assert.doesNotMatch(JSON.stringify(d),/776|אֶרֶץ/);
+});
+
+test("Greek OT+: referencia con sufijo griego no se confunde con una palabra",()=>{
+ const ed={id:"GRK_OT_PLUS",language:"gr"},raw="[28:23α] λόγοςG3056 N-NSM [28:23β] γῆG1093 N-NSF";
+ const tokens=[{surface_form:"[28:23α]"},{surface_form:"λόγος",strong_trad:"G3056"},{surface_form:"[28:23β]"},{surface_form:"γῆ",strong_trad:"G1093"}];
+ const r=L.project(raw,tokens,ed);assert.equal(r.aligned,true);assert.equal(r.structured,true);
+ assert.equal(r.parts.map(p=>p.text).join(""),"[28:23α] λόγος [28:23β] γῆ");
+ assert.equal(r.tokens.length,2);assert.deepEqual(L.readingIssues(raw,tokens,ed,r),[]);
+});
+test("WH+: localizador parentético se mantiene; número aislado no se elimina",()=>{
+ const ed={id:"GRK_NT_WH_PLUS",language:"gr"},raw="(13:13) λόγοςG3056 N-NSM";
+ const r=L.project(raw,[],ed);assert.equal(r.aligned,true);assert.equal(r.parts.map(p=>p.text).join(""),"(13:13) λόγος");
+ assert.equal(L.project("λόγοςG3056 N-NSM 123",[],ed).aligned,false);
+});
+test("localizador no se consume entre palabra y anotación",()=>{
+ const ed={id:"GRK_OT_PLUS",language:"gr"},raw="λόγος[1:2α]G3056 N-NSM";
+ const r=L.project(raw,[],ed);assert.equal(r.aligned,false);assert.equal(r.parts.map(p=>p.text).join(""),raw);
 });
