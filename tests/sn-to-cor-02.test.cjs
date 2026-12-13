@@ -2,7 +2,7 @@
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs");
 const G=require("../biblioteca-documental/textos-originales/glosas.js"),L=require("../biblioteca-documental/textos-originales/linguistica.js"),E=require("../biblioteca-documental/textos-originales/enriquecimiento.js"),F=require("../biblioteca-documental/textos-originales/ficha.js"),M=require("../biblioteca-documental/textos-originales/lector.js"),C=require("../biblioteca-documental/textos-originales/correspondencia.js");
 test("repertorio de traducciones de glosas inglesas completas; no aproximaciones",()=>{
- assert.ok(G.count>400);assert.equal(G.translate("let it be"),"sea / haya");assert.equal(G.translate("[the] animal[s] of"),"[los] animales de");
+ assert.ok(G.count>400);assert.equal(G.translate("let it be"),"sea / haya");assert.equal(G.translate("[the] animal[s] of"),"[el] animal de / [los] animales de");
  assert.equal(G.translate("let it be something else"),"");assert.equal(G.translate("Lord"),"Señor");assert.equal(G.translate("LORD"),"SEÑOR");assert.equal(G.translate("unknown gloss"),"");assert.equal(G.translate("let us"),"")
 });
 test("ficha ofrece glosa orientativa en español con procedencia, sin sustituir fuente ni léxico",()=>{
