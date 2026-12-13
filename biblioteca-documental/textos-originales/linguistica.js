@@ -109,12 +109,15 @@
   // Strong y morfología son independientes y opcionales. La morfología puede
   // estar unida directamente a la palabra, incluso sin número Strong.
   const closingMarks=he?"(?:\\]|\\)|⟧|】)*":"(?:\\]|\\)|⟧|】|’|'|᾽|᾿|῾|·|·|[.,;:!?…])*";
-  const pattern=new RegExp("("+word+")("+closingMarks+")(?:([ \\t]*)(["+prefix+prefix.toLowerCase()+"]?)([0-9]{1,5})(?![0-9]))?(?:[ \\t]*("+morph+")(?![A-Za-z0-9-]))?","gu");
+  // Localizadores editoriales de LXX, incluso sufijos griegos: no son palabras.
+  const locator="\\[\\d{1,3}:\\d{1,3}(?:[a-zA-Z]|\\p{Script=Greek})?\\]";
+  const pattern=new RegExp((edition.id==="GRK_OT_PLUS"?"(?:"+locator+")|":"")+"("+word+")("+closingMarks+")(?:([ \\t]*)(["+prefix+prefix.toLowerCase()+"]?)([0-9]{1,5})(?![0-9]))?(?:[ \\t]*("+morph+")(?![A-Za-z0-9-]))?","gu");
   // Un localizador de versificación entre corchetes es metadato editorial,
   // se conserva literalmente y no se confunde con una palabra anotada.
-  const gapOK=s=>!letter.test(edition.id==="GRK_OT_PLUS"?s.replace(/\[\d{1,3}:\d{1,3}[a-z]?\]/gi,""):s),matches=[];let offset=0,annotated=0;
+  const gapOK=s=>!letter.test(edition.id==="GRK_OT_PLUS"?s.replace(new RegExp(locator,"gu"),""):s),matches=[];let offset=0,annotated=0;
   for(const m of text.matchAll(pattern)){
    const [raw,form,closing,space,mark,digits,grammar]=m;
+   if(!form)continue; // El localizador permanece intacto en el intervalo entre palabras.
    if(digits&&(!mark&&(space||!grammar)))return fallback();
    if(digits&&(Number(digits)<1||Number(digits)>(he?8674:5624)))return fallback();
    if(!gapOK(text.slice(offset,m.index)))return fallback();
@@ -123,7 +126,7 @@
    offset=m.index+raw.length
   }
   if(!annotated||!gapOK(text.slice(offset)))return fallback();
-  const norm=s=>s.normalize("NFC"),ts=(Array.isArray(tokens)?tokens:[]).filter(t=>surface(t)&&!(edition.id==="GRK_OT_PLUS"&&/^\[\d{1,3}:\d{1,3}[a-z]?\]$/i.test(surface(t))));
+  const norm=s=>s.normalize("NFC"),ts=(Array.isArray(tokens)?tokens:[]).filter(t=>surface(t)&&!(edition.id==="GRK_OT_PLUS"&&new RegExp("^"+locator+"$","u").test(surface(t))));
   const sameForm=(t,m)=>{
    const s=norm(surface(t)),f=norm(m.form);
    return [f,f+m.closing,f+m.closing+m.sourceCode,f+m.closing+m.digits,f+m.digits,f+m.sourceCode,f+m.grammar,f+m.sourceCode+m.grammar,f+m.digits+m.grammar,norm(m.raw)].includes(s)
@@ -158,7 +161,7 @@
  // Examinar la salida efectiva, no solo el éxito del analizador.
  function readingIssues(text,tokens,edition,projection=project(text,tokens,edition)){
   const rendered=projection.parts.map(p=>p.text).join("");
-  const shown=edition.id==="GRK_OT_PLUS"?rendered.replace(/\[\d{1,3}:\d{1,3}[a-z]?\]/gi,""):rendered;
+  const shown=edition.id==="GRK_OT_PLUS"?rendered.replace(/\[\d{1,3}:\d{1,3}(?:[a-zA-Z]|\p{Script=Greek})?\]/gu,""):rendered;
   const issues=[];
   if(/(?:[HG]\s*\d+|[A-Z]{1,5}(?:-[A-Z0-9]+)+|\b(?:PREP|CONJ|PRT|ADV|INJ|INTERJ)\b)/.test(shown))issues.push("ANOTACION_VISIBLE");
   if(/\p{Script=Latin}/u.test(shown))issues.push("LETRAS_LATINAS_EN_LECTURA");
