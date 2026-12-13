@@ -28,3 +28,26 @@ test("integración usa una sesión existente y mantiene políticas CSP",()=>{
  assert.match(h,/connect-src https:\/\/api.github.com/);
  assert.doesNotMatch(h,/id="to04Pass"/)
 });
+
+test("manifiesto consolidado SN-TO-03.1: ignora constancias originales y ausencias, valida ámbito de paquetes",()=>{
+ const hash="a".repeat(64),p="paquetes/tahot/GEN.json.gz";
+ const header="# MANIFIESTO SHA-256 - SN-TO-03 (CONSOLIDADO SN-TO-03.1)\r\n\r\n## AMBITO 1: ORIGINALES EN resources/\r\n";
+ const originals=hash+"  [INTACTO=True]  resources/(Ejemplo).docx\r\nAUSENTE_EN_RESOURCES  resources/(Ejemplo).txt\r\n"+hash+"  [NUEVO_DOCX]  resources/(Zac).docx\r\n";
+ const second="\r\n## AMBITO 2: ENTREGABLES Y PAQUETES EN SN-TO-03/\r\n";
+ const result=M.parseManifest(header+originals+second+hash+"  "+p+"\r\n"+hash+"  scripts/test.py");
+ assert.deepEqual([...result],[[p,hash]]);
+ assert.throws(()=>M.parseManifest(header+originals+second+"AUSENTE_EN_RESOURCES  "+p),/línea/);
+ assert.throws(()=>M.parseManifest(header+originals+second+"malformed "+p),/línea/);
+ assert.throws(()=>M.parseManifest(header+hash+"  "+p),/ámbito de originales/);
+});
+test("inventario consolidado: 171 libros, cinco índices, cuatro recursos y doce documentos",()=>{
+ const at="GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL".split(" ");
+ const nt="MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV".split(" ");
+ const rows=new Map(),hash="a".repeat(64);function add(p){rows.set(p,M.pins[p]||hash)}
+ for(const [dir,count] of Object.entries(M.sets))for(const book of [...(count===39?at:nt),"_index"]){add(dir+"/"+book+".json");add(dir+"/"+book+".json.gz")}
+ for(const n of ["morphology_catalog","strong_correspondences","versification_diffs","versification_summary"]){add("paquetes/recursos_linguisticos/"+n+".json");add("paquetes/recursos_linguisticos/"+n+".json.gz")}
+ for(const n of ["CATALOGO_DEFINITIVO.json","INVENTARIO_PAQUETES.json","LICENCIAS_ATRIBUCIONES.json","ESQUEMA_IMPORTACION.json","CONTRATO_INTEGRACION_WEB.md","REGISTRO_RESERVAS.json","VALIDACION_REORDENAMIENTO_TAGNT.json","MATRIZ_INTEGRIDAD_FINAL.json","INFORME_VALIDACION_FINAL.md","RESULTADOS_PRUEBAS.json","INFORME_CONTINUIDAD_GITHUB.md"])add("SN_TO_03_"+n);
+ const plan=M.plan(rows);assert.equal(plan.length,192);assert.equal(plan.filter(r=>r.path.endsWith(".gz")).length,180);
+ assert.ok(plan.some(r=>r.path==="paquetes_restringidos/greek_ot_plus/ZEC.json.gz"));assert.ok(!plan.some(r=>r.path==="paquetes/tahot/GEN.json"));
+ const p="paquetes_restringidos/greek_ot_plus/ZEC.json";rows.delete(p);rows.delete(p+".gz");assert.throws(()=>M.plan(rows),/Inventario incompleto/);
+});

@@ -27,11 +27,17 @@
   return null
  }
  function parseManifest(s){
-  const map=new Map();
+  const map=new Map();let scope=0,number=0;
   for(const line of s.replace(/^\uFEFF/,"").split(/\r?\n/)){
-   if(!line.trim()||line.trim().startsWith("#"))continue;
+   number++;const value=line.trim();
+   if(!value)continue;
+   if(/^##\s+AMBITO\s+1:\s+ORIGINALES EN resources\/$/i.test(value)){scope=1;continue}
+   if(/^##\s+AMBITO\s+2:\s+ENTREGABLES Y PAQUETES EN SN-TO-03\/$/i.test(value)){scope=2;continue}
+   if(value.startsWith("#"))continue;
+   if(scope===1&&/^(?:AUSENTE_EN_RESOURCES\s+resources\/.+|[a-fA-F0-9]{64}\s+\[(?:INTACTO=(?:True|False)|NUEVO_DOCX)\]\s+resources\/.+)$/.test(value))continue;
    const m=line.match(/^\s*([a-fA-F0-9]{64})\s+\*?(.+?)\s*$/);
-   need(m,"Formato de manifiesto SHA-256 no reconocido. No se importaron archivos.");
+   need(m,"Formato de manifiesto SHA-256 no reconocido en la línea "+number+". No se importaron archivos.");
+   if(scope===1){need(m[2].startsWith("resources/"),"Registro inesperado en ámbito de originales, línea "+number);continue}
    const path=canonical(m[2]);if(!path)continue;
    const h=m[1].toLowerCase();need(!map.has(path)||map.get(path)===h,"Huella duplicada y conflictiva: "+path);map.set(path,h)
   }return map
