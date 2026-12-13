@@ -43,3 +43,5 @@ test("omisión explícita en texto o estado, sin deducir a partir de ausencia de
  assert.equal(result[0].text,"[OMIT]");
  const withText=row("MAT",1,7,"OMIT");withText.tokens=[{surface_form:"λόγος"}];assert.equal(M.normalizeBook([withText],"MAT").chapters.get("1")[0].omitted,false);
 });
+
+require("./sn-to-08-pilot.test.cjs");
