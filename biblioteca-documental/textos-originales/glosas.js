@@ -31,23 +31,26 @@
   const english=d.glossEn||parallel.glossEn||"";
   if(!english)return {status:"no_english"};
   const spanish=translate(english);
-  if(!spanish)return {status:"unmapped"};
+
   // Ambiguous multiple analyses and variants are not translated automatically.
   const variant=d.variants;
   const hasVariant=variant!=null&&variant!==""&&!(Array.isArray(variant)&&variant.length===0)&&!(typeof variant==="object"&&Object.keys(variant).length===0);
-  if(d.analyses?.length>1||hasVariant)return {status:"reserved"};
+  const blocked=!!(d.analyses?.length>1||hasVariant);
+  if(!spanish)return {status:"unmapped",english:normalize(english),origin:d.glossEn?"original":"parallel",blocked};
+  if(blocked)return {status:"reserved"};
   const source=d.glossEn?ed.label:donor.label+" · edición paralela";
   return {status:d.glossEn?"oriented_original":"oriented_parallel",spanish,source:source+" · traducción orientativa de la glosa inglesa",english,version}
  }
- async function audit(reader,M,L,C,guard=()=>{},progress=()=>{}){
+ async function audit(reader,M,L,C,guard=()=>{},progress=()=>{},options={}){
   const states=["original","parallel","oriented_original","oriented_parallel","no_english","unmapped","reserved"];
+  const inventory=options.inventory===true,groups=new Map();
   const editions=[],total=M.editions.reduce((n,e)=>n+e.books.length,0);let done=0;
   for(const ed of M.editions){
    const r={id:ed.id,books:0,chapters:0,coordinates:0,records:0,counts:Object.fromEntries(states.map(s=>[s,0])),errors:[]},did=C.donorId(ed.id),donor=did?M.edition(did):null;
    for(const book of ed.books){
     guard();try{
      const b=await M.load(reader,ed.id,book),other=donor?await M.load(reader,did,book):null;guard();
-     const counts=Object.fromEntries(states.map(s=>[s,0]));let coordinates=0,records=0;
+     const counts=Object.fromEntries(states.map(s=>[s,0])),local=new Map();let coordinates=0,records=0;
      for(const rows of b.chapters.values())for(const row of rows){
       guard();coordinates++;
       if(row.omitted||!row.text.trim())continue;
@@ -59,11 +62,23 @@
       }
       for(let i=0;i<p.tokens.length;i++){
        const t=p.tokens[i];if(!L.surface(t)||!(ed.language==="he"?/\p{Script=Hebrew}/u:/\p{Script=Greek}/u).test(L.surface(t)))continue;
-       records++;counts[resolve(L.tokenDetails(t),ed,matches[i],donor).status]++
+       const resolved=resolve(L.tokenDetails(t),ed,matches[i],donor);
+       records++;counts[resolved.status]++;
+       if(inventory&&resolved.status==="unmapped"){
+        const key=resolved.english;
+        const entry=local.get(key)||{original:0,parallel:0,blocked:0};
+        entry[resolved.origin]++;entry.blocked+=+resolved.blocked;local.set(key,entry)
+       }
       }
      }
      r.books++;r.chapters+=b.chapters.size;r.coordinates+=coordinates;r.records+=records;
-     for(const s of states)r.counts[s]+=counts[s]
+     for(const s of states)r.counts[s]+=counts[s];
+     if(inventory)for(const [english,c] of local){
+      const entry=groups.get(english)||{english,total:0,eligible:0,reserved:0,byEdition:{}};
+      const row=entry.byEdition[ed.id]||{original:0,parallel:0,reserved:0};
+      row.original+=c.original;row.parallel+=c.parallel;row.reserved+=c.blocked;entry.byEdition[ed.id]=row;
+      entry.total+=c.original+c.parallel;entry.reserved+=c.blocked;entry.eligible+=c.original+c.parallel-c.blocked;groups.set(english,entry)
+     }
     }catch{guard();r.errors.push({book,code:"LECTURA_NO_DISPONIBLE"})}
     progress(++done,total,ed.id,book)
    }
@@ -71,7 +86,14 @@
   }
   guard();
   const expected={TAHOT:[39,929,23261],HEB_OT_PLUS:[39,928,23191],GRK_OT_PLUS:[39,928,22905],TAGNT:[27,260,7958],GRK_NT_WH_PLUS:[27,260,7957]};
-  return {schema:"SN-TO-COR-02-LOCAL-1",generatedAt:new Date().toISOString(),version,catalogEntries:table.size,scope:"Repertorio inicial de traducciones orientativas de glosas inglesas completas. Recuentos sobre registros anotados de la proyección existente (incluidas anotaciones separadas), no palabras distintas, traducciones del texto bíblico ni revisión filológica. No modifica fuentes ni exporta glosas, formas o códigos.",complete:editions.every(r=>!r.errors.length&&[r.books,r.chapters,r.coordinates].every((v,i)=>v===expected[r.id][i])&&Object.values(r.counts).reduce((a,b)=>a+b,0)===r.records),editions}
+  const report={schema:"SN-TO-COR-02-LOCAL-1",generatedAt:new Date().toISOString(),version,catalogEntries:table.size,scope:"Repertorio inicial de traducciones orientativas de glosas inglesas completas. Recuentos sobre registros anotados de la proyección existente (incluidas anotaciones separadas), no palabras distintas, traducciones del texto bíblico ni revisión filológica. No modifica fuentes ni exporta glosas, formas o códigos.",complete:editions.every(r=>!r.errors.length&&[r.books,r.chapters,r.coordinates].every((v,i)=>v===expected[r.id][i])&&Object.values(r.counts).reduce((a,b)=>a+b,0)===r.records),editions};
+  if(!inventory)return report;
+  const expressions=[...groups.values()].sort((a,b)=>b.eligible-a.eligible||b.total-a.total||(a.english<b.english?-1:a.english>b.english?1:0));
+  const totalPending=expressions.reduce((n,x)=>n+x.total,0),eligible=expressions.reduce((n,x)=>n+x.eligible,0),reserved=totalPending-eligible;
+  const reconciliation=editions.map(ed=>{const total=expressions.reduce((n,x)=>n+(x.byEdition[ed.id]?.original||0)+(x.byEdition[ed.id]?.parallel||0),0);return {id:ed.id,unmapped:ed.counts.unmapped,inventoried:total,conform:total===ed.counts.unmapped}});
+  const previous={TAHOT:264189,HEB_OT_PLUS:230480,GRK_OT_PLUS:0,TAGNT:0,GRK_NT_WH_PLUS:0};
+  const baseline=editions.map(ed=>({id:ed.id,previous:previous[ed.id],current:ed.counts.unmapped,delta:ed.counts.unmapped-previous[ed.id]}));
+  return {...report,schema:"SN-TO-COR-02-1-LOCAL-1",scope:"Inventario local solicitado de glosas inglesas completas pendientes de traducción; NFC y espacios igual que el repertorio. Incluye únicamente expresiones inglesas y recuentos por edición/procedencia; no exporta versículos, formas originales, códigos, glosas españolas, claves ni credenciales. No traduce ni modifica la colección. Frecuencias son registros, incluidos complementos de la misma fuente en otra edición.",complete:report.complete&&reconciliation.every(r=>r.conform)&&totalPending===eligible+reserved,inventory:{uniqueExpressions:expressions.length,totalPending,eligible,reserved,sort:"eligible_desc,total_desc,english_asc",reconciliation,baseline,expressions}}
  }
  const api={version,count:table.size,translate,resolve,audit};if(typeof module==="object"&&module.exports)module.exports=api;else root.SNTOCOR02=api
 })(globalThis);

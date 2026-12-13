@@ -34,5 +34,5 @@ test("auditoría agregada distingue fuente, repertorio y reservas; no exporta te
 });
 test("intervención limitada a glosas y ficha; exportación separada y carga local",()=>{
  const h=fs.readFileSync("biblioteca-documental/index.html","utf8"),a=fs.readFileSync("biblioteca-documental/textos-originales/lector-app.js","utf8");
- assert.match(h,/glosas\.js\?v=1/);assert.match(h,/id="toCor02Panel"/);assert.match(a,/SN_TO_COR_02_GLOSAS_ES\.json/);assert.match(a,/SN_TO_COR_01_TAGNT\.json/);assert.doesNotMatch(fs.readFileSync("biblioteca-documental/textos-originales/glosas.js","utf8"),/fetch\(|localStorage|sessionStorage|innerHTML/)
+ assert.match(h,/glosas\.js\?v=2/);assert.match(h,/id="toCor02Panel"/);assert.match(a,/SN_TO_COR_02_GLOSAS_ES\.json/);assert.match(a,/SN_TO_COR_01_TAGNT\.json/);assert.doesNotMatch(fs.readFileSync("biblioteca-documental/textos-originales/glosas.js","utf8"),/fetch\(|localStorage|sessionStorage|innerHTML/)
 });

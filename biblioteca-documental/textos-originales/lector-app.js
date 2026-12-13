@@ -257,12 +257,12 @@
    const url=URL.createObjectURL(new Blob([JSON.stringify(tagntReport,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_TO_COR_01_TAGNT.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
   };
   let glossReport=null;
-  function resetGloss(){glossReport=null;$("toCor02Result").replaceChildren();$("toCor02Status").textContent="";$("toCor02Download").hidden=true}
-  $("toCor02Verify").onclick=()=>run(async()=>{
+  function resetGloss(){glossReport=null;$("toCor02Result").replaceChildren();$("toCor02Status").textContent="";$("toCor02Download").hidden=true;$("toCor021Download").hidden=true}
+  function verifyGloss(inventory=false){return run(async()=>{
    resetGloss();const e=epoch;
    try{
-    const r=await ensure(e);$("toCor02Status").textContent="Comprobando cobertura de glosas orientativas…";
-    const report=await root.SNTOCOR02.audit(r,M,L,root.SNTOOPT03,()=>guard(e),(n,total,id,book)=>{$("toCor02Status").textContent=n+" de "+total+" libros · "+id+" · "+title(book)});
+    const r=await ensure(e);$("toCor02Status").textContent=inventory?"Inventariando expresiones inglesas pendientes…":"Comprobando cobertura de glosas orientativas…";
+    const report=await root.SNTOCOR02.audit(r,M,L,root.SNTOOPT03,()=>guard(e),(n,total,id,book)=>{$("toCor02Status").textContent=n+" de "+total+" libros · "+id+" · "+title(book)},{inventory});
     guard(e);glossReport=report;const out=$("toCor02Result"),fmt=n=>n.toLocaleString("es-PE");
     for(const r of report.editions){
      const s=document.createElement("section");s.append(node("h4",M.edition(r.id).label),node("p","Registros anotados: "+fmt(r.records)));
@@ -270,13 +270,25 @@
      out.append(s)
     }
     $("toCor02Status").textContent=(report.complete?"Comprobación local completada":"Comprobación parcial")+" · "+fmt(report.catalogEntries)+" equivalencias en el repertorio.";
-    $("toCor02Download").hidden=false
+    if(inventory){
+     const i=report.inventory;
+     out.append(node("h4","Inventario de glosas pendientes"),node("p",fmt(i.uniqueExpressions)+" expresiones distintas · "+fmt(i.totalPending)+" registros pendientes · "+fmt(i.eligible)+" candidatos · "+fmt(i.reserved)+" registros reservados."));
+     const list=document.createElement("ol");
+     for(const x of i.expressions.slice(0,20))list.append(node("li",x.english+" · "+fmt(x.eligible)+" candidatos / "+fmt(x.total)+" registros"));
+     out.append(node("p","Primeras 20 expresiones por frecuencia aprovechable. El archivo contiene el inventario completo."),list);
+     $("toCor021Download").hidden=false
+    }else $("toCor02Download").hidden=false
    }catch(err){if(e!==epoch)return;resetGloss();$("toCor02Status").textContent="No completado: "+err.message}
-  });
-  $("toCor02Download").onclick=()=>{
+  })}
+  $("toCor02Verify").onclick=()=>verifyGloss(false);
+  $("toCor021Verify").onclick=()=>verifyGloss(true);
+  function downloadGloss(inventory){
    if(!glossReport||!unlocked()||Date.now()>=expires||!docVault.isUnlocked())return;
-   const url=URL.createObjectURL(new Blob([JSON.stringify(glossReport,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_TO_COR_02_GLOSAS_ES.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
-  };
+   if(!!glossReport.inventory!==inventory)return;
+   const url=URL.createObjectURL(new Blob([JSON.stringify(glossReport,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download=inventory?"SN_TO_COR_02_1_INVENTARIO_GLOSAS.json":"SN_TO_COR_02_GLOSAS_ES.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+  }
+  $("toCor02Download").onclick=()=>downloadGloss(false);
+  $("toCor021Download").onclick=()=>downloadGloss(true);
   root.addEventListener("pagehide",reset);
   return {reset}
  }
