@@ -44,7 +44,7 @@
  function resolve(d,ed,match,donor){
   if(d.glossEs)return {status:"original"};
   const expected={HEB_OT_PLUS:"TAHOT",GRK_NT_WH_PLUS:"TAGNT"}[ed.id];
-  const valid=match?.status==="verified"&&!!donor&&!!expected&&donor.id===expected&&donor.id===match.donor&&donor.language===ed.language&&["exact","normalized","local_context"].includes(match.method);
+  const valid=match?.status==="verified"&&!!donor&&!!expected&&donor.id===expected&&donor.id===match.donor&&donor.language===ed.language&&["exact","normalized","local_context","documented_occurrence"].includes(match.method);
   const parallel=valid?match.fields||{}:{};
   if(parallel.glossEs)return {status:"parallel"};
   const english=d.glossEn||parallel.glossEn||"";

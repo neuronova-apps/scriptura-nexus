@@ -61,6 +61,14 @@
    // Crossing anchors imply competing order: discard the entire local mapping.
    if(candidates.every((p,i)=>i===0||p[1]>candidates[i-1][1]))for(const [i,j] of candidates){positions.set(i,j);methods.set(i,"local_context")}
   }
+  // COR-04: exclusively the occurrence documented against the DOCX and TAGNT
+  // source by the owner in 1 John 2:1. Do not relax the global matching rules.
+  if(ed.id==="GRK_NT_WH_PLUS"&&donor.id==="TAGNT"&&book==="1JN"&&target.chapter==="2"&&target.verse==="1"&&a.tokens.length===20&&b.tokens.length===20&&!positions.has(0)&&![...positions.values()].includes(0)&&ax[0]==="τεκνια"&&by[0]==="τεκνια"&&ax.filter(k=>k==="τεκνια").length===1&&by.filter(k=>k==="τεκνια").length===1){
+   const x=L.tokenDetails(a.tokens[0]),y=L.tokenDetails(b.tokens[0]);
+   if(x.links.length===1&&y.links.length===1&&x.links[0]==="G5040"&&y.links[0]==="G5040"&&x.morph.length===1&&y.morph.length===1&&x.morph[0]==="N-VPN"&&y.morph[0]==="N-VPN"&&x.analyses.length<=1&&y.analyses.length<=1&&!hasVariant(a.tokens[0],L)&&!hasVariant(b.tokens[0],L)){
+    positions.set(0,0);methods.set(0,"documented_occurrence")
+   }
+  }
   const diagnostics={targetTokens:a.tokens.length,donorTokens:b.tokens.length,equalTokenCount:a.tokens.length===b.tokens.length,normalizable:allKeys,normalizedSequence:sameStream,matchedSpans:positions.size};
   const matches=a.tokens.map((t,i)=>{
    const j=positions.get(i);if(j===undefined)return {status:"sequence_difference"};
@@ -72,6 +80,7 @@
    const fields={};
    if(!x.transliteration&&y.transliteration)fields.transliteration=y.transliteration;
    if(!x.glossEs&&y.glossEs)fields.glossEs=y.glossEs;
+   if(methods.get(i)==="documented_occurrence")return Object.keys(fields).length?{status:"verified",method:"documented_occurrence",donorIndex:j,fields,donor:donor.id,reference:{book,chapter:source.chapter,verse:source.verse}}:{status:"no_donor_data"};
    if(!x.glossEn&&y.glossEn)fields.glossEn=y.glossEn;
    if(!x.morph.length&&y.morph.length&&y.system){fields.morph=y.morph;fields.system=y.system}
    if(!x.wordType&&y.wordType)fields.wordType=y.wordType;
@@ -83,7 +92,7 @@
  async function inspect(reader,M,L,guard=()=>{},progress=()=>{}){
   const editions=[];let done=0;const total=Object.keys(pairs).reduce((n,id)=>n+M.edition(id).books.length,0);
   for(const [id,did] of Object.entries(pairs)){
-   const ed=M.edition(id),donor=M.edition(did),r={id,donor:did,books:0,coordinates:0,matchedVerses:0,complementedVerses:0,methods:{exact:0,normalized:0,local_context:0},diagnostics:{equalTokenCount:0,normalizable:0,normalizedSequence:0,matchedSpans:0},counts:Object.fromEntries(states.map(s=>[s,0])),tokens:Object.fromEntries(states.map(s=>[s,0])),fields:{transliteration:0,glossEs:0,glossEn:0,morph:0,wordType:0,extended:0},errors:[]};
+   const ed=M.edition(id),donor=M.edition(did),r={id,donor:did,books:0,coordinates:0,matchedVerses:0,complementedVerses:0,methods:{exact:0,normalized:0,local_context:0,documented_occurrence:0},diagnostics:{equalTokenCount:0,normalizable:0,normalizedSequence:0,matchedSpans:0},counts:Object.fromEntries(states.map(s=>[s,0])),tokens:Object.fromEntries(states.map(s=>[s,0])),fields:{transliteration:0,glossEs:0,glossEn:0,morph:0,wordType:0,extended:0},errors:[]};
    for(const book of ed.books){
     guard();
     try{
@@ -105,7 +114,7 @@
    editions.push(r)
   }
   guard();
-  return {schema:"SN-TO-OPT-03-LOCAL-2",generatedAt:new Date().toISOString(),scope:"Correspondencias de consulta por coordenada simple única, Strong explícito y forma: secuencia NFC, flujo normalizado con spans uno a uno o ancla contextual única de tres ocurrencias sin variantes. Las anotaciones pertenecen a la edición paralela, no certifican identidad filológica ni traducción definitiva. No modifica fuentes. Septuaginta e interlineal no son fuentes de transferencia automática.",complete:editions.every(e=>!e.errors.length&&e.books===M.edition(e.id).books.length),editions,noAutomaticDonor:["GRK_OT_PLUS","TAHOT","TAGNT"],interlinear:"consulta independiente; no se ha verificado un alineamiento de ocurrencias ni versificación LBLA"};
+  return {schema:"SN-TO-OPT-03-LOCAL-2",generatedAt:new Date().toISOString(),scope:"Correspondencias de consulta por coordenada simple única, Strong explícito y forma: secuencia NFC, flujo normalizado con spans uno a uno o ancla contextual única de tres ocurrencias sin variantes. Incluye únicamente la excepción documental COR-04 de 1JN 2:1, posición 1, para glosa española y transliteración. Las anotaciones pertenecen a la edición paralela, no certifican identidad filológica ni traducción definitiva. No modifica fuentes. Septuaginta e interlineal no son fuentes de transferencia automática.",complete:editions.every(e=>!e.errors.length&&e.books===M.edition(e.id).books.length),editions,noAutomaticDonor:["GRK_OT_PLUS","TAHOT","TAGNT"],interlinear:"consulta independiente; no se ha verificado un alineamiento de ocurrencias ni versificación LBLA"};
  }
  const api={donorId,rowsAt,compare,inspect};
  if(typeof module==="object"&&module.exports)module.exports=api;else root.SNTOOPT03=api
