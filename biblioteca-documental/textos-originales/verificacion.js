@@ -5,7 +5,7 @@
  async function audit(reader,M,L,guard=()=>{},progress=()=>{}){
   const editions=[];let done=0;const total=M.editions.reduce((s,e)=>s+e.books.length,0);
   for(const ed of M.editions){
-   guard();const result={id:ed.id,expected:expected[ed.id],books:0,chapters:0,coordinates:0,omissions:0,annotatedVerses:0,strongVerses:0,morphVerses:0,missingText:0,errors:[],samples:[]};
+   guard();const result={id:ed.id,expected:expected[ed.id],books:0,chapters:0,coordinates:0,omissions:0,annotatedVerses:0,strongVerses:0,morphVerses:0,missingText:0,projectedVerses:0,unresolvedVerses:0,annotationConflicts:0,errors:[],samples:[]};
    let books=[];
    try{books=M.books(reader,ed)}catch{result.errors.push({stage:"inventory",code:"INVENTARIO_NO_CONFORME"})}
    for(const book of books){
@@ -16,26 +16,30 @@
      for(const rows of b.chapters.values())for(const row of rows){
       if(row.omitted){result.omissions++;continue}
       if(!row.text.trim()){result.missingText++;continue}
-      const tokens=row.tokens.filter(t=>L.surface(t));
+      const projection=L.project(row.text,row.tokens,ed);
+      if(projection.mode==="docx-annotated")result.projectedVerses++;
+      if(projection.mode==="separate"&&projection.tokens.length)result.unresolvedVerses++;
+      result.annotationConflicts+=projection.conflicts||0;
+      const tokens=projection.tokens;
       if(tokens.length)result.annotatedVerses++;
       if(tokens.some(t=>L.codeLinks(t).length))result.strongVerses++;
       if(tokens.some(t=>L.tokenDetails(t).morph.length))result.morphVerses++;
      }
      for(const [code,ch,v] of samples[ed.id].filter(x=>x[0]===book)){
       const rows=b.chapters.get(ch)||[],matches=rows.filter(r=>r.verse===v&&!r.omitted&&r.text.trim());
-      const annotated=matches.some(r=>r.tokens.some(t=>L.surface(t)&&L.codeLinks(t).length));
-      result.samples.push({book:code,chapter:ch,verse:v,readable:matches.length>0,strong:annotated});
+      const annotated=matches.some(r=>L.project(r.text,r.tokens,ed).tokens.some(t=>L.surface(t)&&L.codeLinks(t).length));
+      result.samples.push({book:code,chapter:ch,verse:v,readable:matches.length>0,strong:annotated,inline:matches.some(r=>L.project(r.text,r.tokens,ed).aligned)});
      }
     }catch{guard();result.errors.push({book,code:"LECTURA_NO_CONFORME"})}
     guard();progress(++done,total,ed.id,book);
    }
    const [nb,nc,nv]=result.expected;
-   result.conform=result.errors.length===0&&result.books===nb&&result.chapters===nc&&result.coordinates===nv&&result.missingText===0&&result.strongVerses>0&&result.samples.length===samples[ed.id].length&&result.samples.every(s=>s.readable&&s.strong)&&(ed.id!=="GRK_NT_WH_PLUS"||result.omissions===16);
+   result.conform=result.errors.length===0&&result.books===nb&&result.chapters===nc&&result.coordinates===nv&&result.missingText===0&&result.strongVerses>0&&result.samples.length===samples[ed.id].length&&result.samples.every(s=>s.readable&&s.strong&&s.inline)&&result.annotationConflicts===0&&(ed.id!=="GRK_NT_WH_PLUS"||result.omissions===16);
    editions.push(result)
   }
   guard();
   const totals=Object.fromEntries(["books","chapters","coordinates","omissions","strongVerses"].map(k=>[k,editions.reduce((s,e)=>s+e[k],0)]));
-  return {schema:"SN-TO-07-LOCAL-1",generatedAt:new Date().toISOString(),scope:"integridad y lectura local; presentación visual y recuperación en otro dispositivo no certificadas",conform:editions.every(e=>e.conform),editions,totals}
+  return {schema:"SN-TO-07-LOCAL-1",generatedAt:new Date().toISOString(),scope:"integridad, lectura y proyección local; presentación visual y recuperación en otro dispositivo no certificadas",conform:editions.every(e=>e.conform),editions,totals}
  }
  const api={audit,expected,samples};
  if(typeof module==="object"&&module.exports)module.exports=api;else root.SNTO07=api

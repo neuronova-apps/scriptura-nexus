@@ -31,9 +31,9 @@ test("morfología se resuelve solamente por sistema y código explícitos no amb
 });
 test("interfaz acotada al lector original, conserva sesión y enlace Strong existente",()=>{
  const v=fs.readFileSync("biblioteca-documental/textos-originales/lector-app.js","utf8"),h=fs.readFileSync("biblioteca-documental/index.html","utf8");
- assert.match(v,/L\.align\(row\.text,row\.tokens\)/);assert.match(v,/strong\/#"\+new URLSearchParams\(\{buscar:code\}\)/);assert.match(v,/clearSelection\(\);reader\?\.close\(\)/);
+ assert.match(v,/L\.project\(row\.text,row\.tokens,e\)/);assert.match(v,/strong\/#"\+new URLSearchParams\(\{buscar:code\}\)/);assert.match(v,/clearSelection\(\);reader\?\.close\(\)/);
  assert.match(v,/guard\(e\);closeWord\(\)/);assert.match(v,/if\(!row\.omitted&&row\.text\.trim\(\)\)/);assert.doesNotMatch(v,/innerHTML|localStorage|sessionStorage|fetch\(/);
- assert.match(h,/linguistica\.js\?v=1/);
+ assert.match(h,/linguistica\.js\?v=2/);
 });
 
 test("cambio entre las cinco ediciones y español: una apertura del lector por sesión, liberación al cerrar",async()=>{
@@ -60,4 +60,27 @@ test("cambio entre las cinco ediciones y español: una apertura del lector por s
  view.reset();assert.equal(closed,1);assert.equal(docUnlocked,false);assert.equal(get("to05Original").hidden,true);
  await language("gr");assert.equal(opened,2);
  unlocked=false;await edition("TAGNT");assert.equal(closed,2);assert.match(get("to05Status").textContent,/sesión común/);
+});
+
+test("DOCX griego: separa anotaciones, incluso número sin prefijo",()=>{
+ const ed={id:"GRK_OT_PLUS"},raw="λογοςG3056 N-NSM καιG2532 CONJ την3588 T-ASF γηνG1065 N-ASF";
+ const tokens=[{surface_form:"λογος",strong_trad:"G3056",morph:"N-NSM"},{surface_form:"και",strong_trad:"G2532",morph:"CONJ"},{surface_form:"την3588",morph:"T-ASF"},{surface_form:"γην",strong_trad:"G1065",morph:"N-ASF"}];
+ const r=L.project(raw,tokens,ed);
+ assert.equal(r.mode,"docx-annotated");assert.equal(r.aligned,true);assert.equal(r.structured,true);
+ assert.equal(r.parts.map(p=>p.text).join(""),"λογος και την γην");
+ assert.deepEqual(L.codeLinks(r.tokens[0]),["G3056"]);assert.equal(r.tokens[2].strong_original,"3588");assert.deepEqual(L.codeLinks(r.tokens[2]),[]);
+ assert.equal(r.tokens[2].morph,"T-ASF");assert.equal(tokens[2].surface_form,"την3588");
+});
+test("DOCX hebreo y WH: Strong explícito y signos preservados",()=>{
+ const h=L.project("אֶרֶץH776 בַּיִתH1004׃",[],{id:"HEB_OT_PLUS"});
+ assert.equal(h.aligned,true);assert.equal(h.parts.map(p=>p.text).join(""),"אֶרֶץ בַּיִת׃");assert.deepEqual(L.codeLinks(h.tokens[1]),["H1004"]);
+ const w=L.project("λόγος G3056 N-NSM, γῆ G1093 N-NSF.",[],{id:"GRK_NT_WH_PLUS"});
+ assert.equal(w.parts.map(p=>p.text).join(""),"λόγος, γῆ.");assert.deepEqual(L.codeLinks(w.tokens[1]),["G1093"]);
+ assert.equal(w.tokens[0].morph_system,"Robinson_WH");
+});
+test("no quitar anotaciones desconocidas, números sin evidencia ni reasignar variantes",()=>{
+ for(const x of ["λόγος3588","λόγοςG3056 UNKNOWN","λόγοςG3056 N-NSM 123","λόγοςH3056 N-NSM"]){const r=L.project(x,[],{id:"GRK_OT_PLUS"});assert.equal(r.mode,"separate");assert.equal(r.parts[0].text,x)}
+ const r=L.project("λόγοςG3056 N-NSM",[{surface_form:"λόγος",strong_trad:"G123",gloss_es:"incorrecto"}],{id:"GRK_OT_PLUS"});
+ assert.equal(r.conflicts,1);assert.equal(L.tokenDetails(r.tokens[0]).glossEs,"");assert.deepEqual(L.codeLinks(r.tokens[0]),["G3056"]);
+ const s=L.project("λόγοςG3056 N-NSM",[],{id:"TAGNT"});assert.equal(s.mode,"separate");
 });
