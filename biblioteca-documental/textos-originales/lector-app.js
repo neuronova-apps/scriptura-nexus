@@ -129,6 +129,7 @@
      section.append(node("p","Versículos con Strong consultable: "+result.strongVerses+" · con morfología registrada: "+result.morphVerses+" · omisiones: "+result.omissions));
      if(result.errors.length)section.append(node("p","Recursos con incidencia: "+result.errors.map(x=>x.book||x.stage).join(", ")));
      if(result.projectedVerses||result.unresolvedVerses||result.annotationConflicts)section.append(node("p","Versículos con anotación separada del texto: "+result.projectedVerses+" · no alineados: "+result.unresolvedVerses+" · conflictos: "+result.annotationConflicts));
+     if(result.readingIncidences.length){const detail=document.createElement("details");detail.append(node("summary","Incidencias por referencia: "+result.readingIncidences.length));for(const item of result.readingIncidences.slice(0,30)){detail.append(node("p",title(item.book)+" "+item.chapter+":"+item.verse+" · "+item.codes.join(", ")))}if(result.readingIncidences.length>30)detail.append(node("p","El informe descargable incluye todas las referencias."));section.append(detail)}
      if(result.missingText)section.append(node("p","Registros sin texto no marcados como omisión: "+result.missingText));
      for(const sample of result.samples){
       const label=title(sample.book)+" "+sample.chapter+":"+sample.verse;

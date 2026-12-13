@@ -34,3 +34,8 @@ La captura del usuario mostró Greek OT+ con etiquetas Strong y morfológicas an
 
 ### Rectificación de anotaciones mixtas
 La proyección admite palabras con Strong y morfología, solo Strong, solo morfología (adjunta o separada) y palabras sin anotaciones en el mismo versículo. No se deduce ningún número ausente. Se preservan los signos y el original cifrado. La aceptación de las tres ediciones DOCX exige cero versículos sin resolver y cero conflictos de anotación, no solamente muestras conformes.
+
+
+## SN-TO-07: variantes y auditoría por coordenada
+
+Se preservan los corchetes y barras editoriales, incluso cuando Strong aparece inmediatamente después de un corchete de cierre. No se elige una lectura principal ni se eliminan alternativas. El informe local 2 examina la proyección que se muestra, registra referencias con códigos visibles, letras latinas, desalineaciones, conflictos, escritura inesperada o caracteres de reemplazo, y contiene recuentos por libro. Incluye muestras de Mateo 1:24–25 y Génesis 1:2–6. Los formatos desconocidos no se declaran corregidos; el informe de coordenadas no exporta texto ni credenciales. La auditoría de datos reales se ejecuta en el navegador del propietario.
