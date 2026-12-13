@@ -7,7 +7,7 @@
   const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el};
   function opts(id,values,preferred){const el=$(id);el.replaceChildren(...values.map(([v,t])=>new Option(t,v)));if(values.some(([v])=>v===preferred))el.value=preferred}
   function clearSelection(){closeWord();data=null;$("to05Output").replaceChildren();$("to05Status").textContent="";$("to05Recovery").hidden=true;for(const id of ["to05Edition","to05Book","to05Chapter","to05First","to05Last"])$(id).replaceChildren()}
-  function clear(){epoch++;resetContext();resetCoverage();resetAudit();clearSelection();reader?.close();reader=null;contextBook=null;morphCatalog=null;lexicalResources=null;expires=0;docVault.lock()}
+  function clear(){epoch++;resetTagnt();resetContext();resetCoverage();resetAudit();clearSelection();reader?.close();reader=null;contextBook=null;morphCatalog=null;lexicalResources=null;expires=0;docVault.lock()}
   function reset(){clear();$("to05Language").value="es";$("to05Spanish").hidden=false;$("to05Original").hidden=true}
   function guard(e){if(e!==epoch||!unlocked()||!docVault.isUnlocked()||Date.now()>=expires)throw Error("La sesión común no está disponible")}
   async function ensure(e){
@@ -120,13 +120,15 @@
     item.append(marker,p);
     if(!row.omitted&&row.text.trim()){
      const aligned=L.project(row.text,row.tokens,{...e,book,chapter:ch,verse:row.verse});
+     const recovered=root.SNTOCOR01?.presentation(row.text,row.tokens,e,L,aligned);
      if(aligned.aligned){p.replaceChildren(...aligned.parts.map(part=>part.token?wordButton(part.token,part.text,item,row,e,book,ch,aligned.tokens.indexOf(part.token)):document.createTextNode(part.text)))}
+     else if(recovered?.linked){p.replaceChildren(...recovered.parts.map(part=>part.token?wordButton(part.token,part.text,item,row,e,book,ch):document.createTextNode(part.text)))}
      if(aligned.editorialHeading){const heading=node("p",aligned.editorialHeading);heading.lang="en";heading.dir="ltr";item.append(heading)}
-     else if(!aligned.aligned&&aligned.tokens.length){
-      const words=document.createElement("details");words.className="to06Unaligned";words.append(node("summary","Palabras anotadas del versículo"));
+     else if(!aligned.aligned&&(recovered?recovered.unmatched.length:aligned.tokens.length)){
+      const words=document.createElement("details");words.className="to06Unaligned";words.append(node("summary",recovered?"Anotaciones adicionales o no vinculadas":"Palabras anotadas del versículo"));
       const group=document.createElement("div");group.className="to06Tokens";group.dir=e.language==="he"?"rtl":"ltr";
-      for(const token of aligned.tokens)group.append(wordButton(token,L.surface(token),item,row,e,book,ch));
-      words.append(node("p","La fuente contiene anotaciones que no se pueden separar con certeza; se conserva el original."),group);item.append(words)
+      for(const token of (recovered?recovered.unmatched:aligned.tokens))group.append(wordButton(token,L.surface(token),item,row,e,book,ch));
+      words.append(node("p",recovered?"Registros de TAGNT sin vínculo único con las palabras del texto conservado. No se incorporan como texto principal.":"La fuente contiene anotaciones que no se pueden separar con certeza; se conserva el original."),group);item.append(words)
      }
     }
     frag.append(item)
@@ -238,6 +240,21 @@
   $("toOpt03Download").onclick=()=>{
    if(!contextReport||!unlocked()||Date.now()>=expires||!docVault.isUnlocked())return;
    const url=URL.createObjectURL(new Blob([JSON.stringify(contextReport,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_TO_OPT_03_CORRESPONDENCIA_2.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+  };
+  let tagntReport=null;
+  function resetTagnt(){tagntReport=null;$("toCor01Result").replaceChildren();$("toCor01Status").textContent="";$("toCor01Download").hidden=true}
+  $("toCor01Verify").onclick=()=>run(async()=>{
+   resetTagnt();const e=epoch;
+   try{const r=await ensure(e);$("toCor01Status").textContent="Comprobando los 27 libros de TAGNT…";
+    const report=await root.SNTOCOR01.audit(r,M,L,()=>guard(e),(n,total,book)=>{$("toCor01Status").textContent=n+" de "+total+" libros · "+title(book)});
+    guard(e);tagntReport=report;const out=$("toCor01Result"),fmt=n=>n.toLocaleString("es-PE");
+    for(const [k,label] of [["coordinates","Coordenadas examinadas"],["originalUnaligned","Versículos anteriormente no alineados"],["fullyLinkedAfter","Versículos con todas sus palabras vinculadas"],["partiallyLinkedAfter","Versículos con recuperación parcial"],["unlinkedAfter","Versículos aún sin vínculo seguro"],["recoveredLinks","Palabras recuperadas para selección"],["unlinkedWords","Palabras sin vínculo"],["reservedAnnotations","Anotaciones adicionales o no vinculadas"],["changedText","Cambios en el texto presentado"]])out.append(node("p",label+": "+fmt(report[k])));
+    $("toCor01Status").textContent=report.complete?"Comprobación local completada":"Comprobación incompleta o con incidencias";$("toCor01Download").hidden=false
+   }catch(err){if(e!==epoch)return;resetTagnt();$("toCor01Status").textContent="No completado: "+err.message}
+  });
+  $("toCor01Download").onclick=()=>{
+   if(!tagntReport||!unlocked()||Date.now()>=expires||!docVault.isUnlocked())return;
+   const url=URL.createObjectURL(new Blob([JSON.stringify(tagntReport,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_TO_COR_01_TAGNT.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
   };
   root.addEventListener("pagehide",reset);
   return {reset}
