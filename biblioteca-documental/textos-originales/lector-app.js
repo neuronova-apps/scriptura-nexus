@@ -266,10 +266,10 @@
     guard(e);glossReport=report;const out=$("toCor02Result"),fmt=n=>n.toLocaleString("es-PE");
     for(const r of report.editions){
      const s=document.createElement("section");s.append(node("h4",M.edition(r.id).label),node("p","Registros anotados: "+fmt(r.records)));
-     for(const [k,label] of [["original","Glosa española propia"],["parallel","Glosa española de edición paralela"],["oriented_original","Traducción orientativa de glosa inglesa propia"],["oriented_parallel","Traducción orientativa de glosa inglesa paralela"],["no_english","Sin glosa inglesa o española"],["unmapped","Glosa inglesa fuera del repertorio"],["reserved","Variantes o análisis múltiples reservados"]])s.append(node("p",label+": "+fmt(r.counts[k])));
+     for(const [k,label] of [["original","Glosa española propia"],["parallel","Glosa española de edición paralela"],["oriented_original","Traducción orientativa de glosa inglesa propia"],["oriented_parallel","Traducción orientativa de glosa inglesa paralela"],["grammatical_original","Explicación gramatical propia"],["grammatical_parallel","Explicación gramatical de edición paralela"],["no_english","Sin glosa inglesa o española"],["unmapped","Glosa inglesa fuera del repertorio"],["reserved","Variantes o análisis múltiples reservados"]])s.append(node("p",label+": "+fmt(r.counts[k])));
      out.append(s)
     }
-    $("toCor02Status").textContent=(report.complete?"Comprobación local completada":"Comprobación parcial")+" · "+fmt(report.catalogEntries)+" equivalencias en el repertorio.";
+    $("toCor02Status").textContent=(report.complete?"Comprobación local completada":"Comprobación parcial")+" · "+fmt(report.catalogEntries)+" equivalencias en el repertorio · "+fmt(report.grammaticalEntries)+" notas gramaticales."+(report.catalogReady?"":" Repertorio ampliado no disponible.");
     if(inventory){
      const i=report.inventory;
      out.append(node("h4","Inventario de glosas pendientes"),node("p",fmt(i.uniqueExpressions)+" expresiones distintas · "+fmt(i.totalPending)+" registros pendientes · "+fmt(i.eligible)+" candidatos · "+fmt(i.reserved)+" registros reservados."));
