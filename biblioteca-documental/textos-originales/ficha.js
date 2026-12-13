@@ -4,7 +4,7 @@
  const str=x=>typeof x==="string"?x.trim():"";
  const val=x=>Array.isArray(x)?x.filter(Boolean).join(" · "):str(x);
  const canonical=s=>str(s).normalize("NFC").replace(/\s+/gu," ");
- const methods={exact:"secuencia exacta",normalized:"secuencia normalizada",local_context:"contexto local de tres palabras"};
+ const methods={exact:"secuencia exacta",normalized:"secuencia normalizada",local_context:"contexto local de tres palabras",documented_occurrence:"ocurrencia cotejada documentalmente (COR-04)"};
  const expectedDonors={HEB_OT_PLUS:"TAHOT",GRK_NT_WH_PLUS:"TAGNT"};
  function row(label,items){return {label,items}}
  function item(value,source){return {value,sources:[source]}}

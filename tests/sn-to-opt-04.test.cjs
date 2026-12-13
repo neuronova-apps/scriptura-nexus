@@ -32,7 +32,7 @@ test("variantes, códigos de origen, alternativas léxicas y fallos de recursos 
 });
 test("ficha única con correspondencia automática y detalles contraídos, sin cambiar lector ni auditorías",()=>{
  const h=fs.readFileSync("biblioteca-documental/index.html","utf8"),a=fs.readFileSync("biblioteca-documental/textos-originales/lector-app.js","utf8");
- assert.match(h,/ficha\.js\?v=3/);assert.match(a,/await parallelWord\(e,row,ed,book,ch,index\)/);assert.doesNotMatch(a,/Consultar correspondencia en|_snLoad/);assert.match(a,/if\(wordPanel!==panel\)return/);
+ assert.match(h,/ficha\.js\?v=4/);assert.match(a,/await parallelWord\(e,row,ed,book,ch,index\)/);assert.doesNotMatch(a,/Consultar correspondencia en|_snLoad/);assert.match(a,/if\(wordPanel!==panel\)return/);
  assert.match(a,/Códigos y datos de las fuentes/);assert.match(a,/SN_TO_OPT_02_ENRIQUECIMIENTO\.json/);assert.match(a,/SN_TO_OPT_03_CORRESPONDENCIA_2\.json/);assert.doesNotThrow(()=>new vm.Script(a))
 });
 

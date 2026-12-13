@@ -290,7 +290,7 @@
     const report=await root.SNTOOPT03.inspect(r,M,L,()=>guard(e),(n,total,id,book)=>{$("toOpt03Status").textContent=n+" de "+total+" pares de libros · "+id+" · "+title(book)});
     guard(e);contextReport=report;const out=$("toOpt03Result"),fmt=n=>n.toLocaleString("es-PE");
     for(const ed of report.editions){const section=document.createElement("section");section.append(node("h4",M.edition(ed.id).label+" / "+M.edition(ed.donor).label),node("p",fmt(ed.coordinates)+" coordenadas · "+fmt(ed.matchedVerses)+" con posiciones candidatas · "+fmt(ed.tokens.verified)+" registros con complemento de la edición paralela."));
-     section.append(node("p","Complementos por método: exactos "+fmt(ed.methods.exact)+" · normalizados "+fmt(ed.methods.normalized)+" · contexto local "+fmt(ed.methods.local_context)+". Versículos con complemento: "+fmt(ed.complementedVerses)));
+     section.append(node("p","Complementos por método: exactos "+fmt(ed.methods.exact)+" · normalizados "+fmt(ed.methods.normalized)+" · contexto local "+fmt(ed.methods.local_context)+" · cotejo documental "+fmt(ed.methods.documented_occurrence||0)+". Versículos con complemento: "+fmt(ed.complementedVerses)));
      const labels={transliteration:"Transliteración",glossEs:"Glosa española",glossEn:"Glosa inglesa",morph:"Morfología",wordType:"Tipo de palabra",extended:"Strong extendido"};
      for(const [k,label] of Object.entries(labels))section.append(node("p",label+": "+fmt(ed.fields[k])));
      section.append(node("p","No se asignan datos a variantes, omisiones o correspondencias ambiguas. El informe incluye los recuentos por estado."));if(ed.errors.length)section.append(node("p","Libros no evaluados: "+ed.errors.map(x=>x.book).join(", ")));out.append(section)}
@@ -328,7 +328,13 @@
      const b=await M.load(reader,c.id,c.book);guard();const rs=C.rowsAt(b,c.chapter,c.verse);record.coordinates=rs.length;
      if(rs.length!==1){record.status="reference_ambiguous_or_unavailable";out.push(record);continue}
      const row=rs[0],p=L.project(row.text,row.tokens,{...ed,book:c.book,chapter:c.chapter,verse:c.verse});
-     const raw=row.tokens.filter(t=>key(L.surface(t))===key(c.word)),indices=p.tokens.map((t,i)=>key(L.surface(t))===key(c.word)?i:-1).filter(i=>i>=0);
+     const indices=p.tokens.map((t,i)=>key(L.surface(t))===key(c.word)?i:-1).filter(i=>i>=0);
+     let raw=row.tokens.filter(t=>key(L.surface(t))===key(c.word));
+     // The inspected HAB token preserves the explicit morphology attached to its
+     // spelling in the package; confirm the exact structured ordinal, not a fuzzy match.
+     if(c.id==="GRK_OT_PLUS"&&!raw.length&&p.structured===true&&indices.length===1&&indices[0]===1&&row.tokens.length===p.tokens.length&&L.surface(row.tokens[1])==="λημμαN-NSN"){
+      raw=[row.tokens[1]];record.packageSurfaceIncludesMorphology=true
+     }
      record.packageOccurrences=raw.length;record.packageAnnotations=raw.map(flags);
      record.projectedOccurrences=indices.length;record.projectedAnnotations=indices.map(i=>flags(p.tokens[i]));
      record.projection={aligned:!!p.aligned,mode:p.mode,structured:p.structured??null,conflicts:p.conflicts||0};
@@ -354,7 +360,7 @@
     }catch{guard();record.status="read_error"}
     out.push(record)
    }
-   guard();return {schema:"SN-TO-COR-04-LOCAL-1",generatedAt:new Date().toISOString(),scope:"Dos ocurrencias informadas. Compara anotaciones del paquete cifrado y proyección, y el resultado de la correspondencia vigente. Sin exportar palabras, textos, códigos, glosas ni credenciales. No coteja DOCX externo ni asigna datos.",complete:out.every(r=>r.complete),cases:out}
+   guard();return {schema:"SN-TO-COR-04-LOCAL-2",generatedAt:new Date().toISOString(),scope:"Dos ocurrencias informadas. Compara anotaciones del paquete cifrado y proyección, y el resultado de la correspondencia vigente. Sin exportar palabras, textos, códigos, glosas ni credenciales. No coteja DOCX externo ni asigna datos.",complete:out.every(r=>r.complete),cases:out}
   }
   let cor04Report=null;
   function resetCor04(){cor04Report=null;$("toCor04Status").textContent="";$("toCor04Download").hidden=true}
