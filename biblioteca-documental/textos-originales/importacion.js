@@ -93,6 +93,32 @@
  async function read(){const d=await open();try{return await new Promise((ok,no)=>{const r=d.transaction("data").objectStore("data").get("collection");r.onsuccess=()=>ok(r.result?new Uint8Array(r.result):null);r.onerror=()=>no(r.error)})}finally{d.close()}}
  async function save(b){const d=await open();try{await new Promise((ok,no)=>{const t=d.transaction("data","readwrite");t.oncomplete=ok;t.onabort=()=>no(Error("No se guardó: ya existe una copia o falta espacio."));t.objectStore("data").add(b,"collection")})}finally{d.close()}}
  async function verifyLocal(key,guard=()=>{},progress=()=>{}){const b=await read();need(b,"No hay textos originales importados");return inspect(await unseal(key,b),guard,progress)}
- const api={canonical,parseManifest,plan,collect,inspect,seal,unseal,read,save,verifyLocal,sha,decodeJSON,pins,sets,expected};
+
+ // Read-only, authenticated view of the already imported collection.
+ // No plaintext persistence, no network, no second vault or phrase.
+ async function openReader(key,guard=()=>{},progress=()=>{}){
+  guard();const encrypted=await read();guard();need(encrypted,"No hay textos originales importados. Recupera la biblioteca privada.");
+  let bytes=null;
+  try{
+   bytes=await unseal(key,encrypted);guard();await inspect(bytes,guard,progress);guard();
+   const length=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength).getUint32(0);
+   const {rows}=JSON.parse(dec.decode(bytes.subarray(4,4+length)));
+   const locations=new Map();let offset=4+length;
+   for(const row of rows){locations.set(row.path,{row,offset});offset+=row.bytes}
+   let closed=false;
+   function close(){if(closed)return;closed=true;bytes?.fill(0);bytes=null;locations.clear()}
+   function check(){need(!closed,"Consulta de textos originales cerrada");try{guard()}catch(e){close();throw e}}
+   function list(){check();return [...locations.values()].map(({row})=>({path:row.path,bytes:row.bytes,sha256:row.sha256}))}
+   async function json(path){
+    check();const item=locations.get(path)||locations.get(path+".gz");
+    need(item&&/\.json(?:\.gz)?$/.test(item.row.path),"Recurso JSON no disponible");
+    const {row,offset}=item,part=bytes.slice(offset,offset+row.bytes);
+    try{await verifyFile(row,part);check();const value=await decodeJSON(part,row.path.endsWith(".gz"));check();return value}
+    finally{part.fill(0)}
+   }
+   return Object.freeze({list,json,close})
+  }catch(e){bytes?.fill(0);throw e}
+ }
+ const api={canonical,parseManifest,plan,collect,inspect,seal,unseal,read,save,verifyLocal,openReader,sha,decodeJSON,pins,sets,expected};
  if(typeof module==="object"&&module.exports)module.exports=api;else root.SNTO04=api
 })(globalThis);
