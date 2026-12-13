@@ -59,3 +59,8 @@ LOCAL-4: 3083 registros no alineados; 930 muestran anotaciones visibles (Hebrew 
 ## SN-TO-07.5: conciliación e integración
 
 La entrega local sobre el PR #42 acredita conformidad en las cinco ediciones, 171 libros, 3305 capítulos, 85272 coordenadas, 16 omisiones, cero anotaciones visibles y cero conflictos; quedan 36 reservas TAHOT y 2117 TAGNT de aparato textual. Se transfieren las correcciones sin alterar paquetes ni sesión. La integración conserva todos los pares Strong/morfología (el parche recibido retenía solo el primero), restringe los 18 encabezados a Zacarías y conserva su texto como encabezado separado; restringe el residuo RTF a Salmos 59:17. La auditoría 5.1 comprueba la salida real con el perfil de coordenada y cuenta encabezados y análisis múltiples. La evidencia de conformidad del corpus corresponde al parche local recibido, no a una ejecución independiente de esta integración; se requiere comprobar la salida web cifrada. No se publica el ZIP, textos ni informes privados.
+
+
+## Cierre funcional vigente — 2026-12-13
+
+SN-TO-03 a SN-TO-07 aceptadas con reservas en su alcance web implementado. Informe real LOCAL-5.1 conforme en las cinco ediciones (171 libros, 3305 capítulos, 85272 coordenadas, 16 omisiones, cero anotaciones visibles, cero conflictos). Acta: [SN_TO_07_CIERRE_20261213.md](../../docs/planificacion-documental/SN_TO_07_CIERRE_20261213.md). Este asiento prevalece sobre los estados pendientes históricos anteriores. No volver a importar, reprocesar ni iniciar otra etapa SN-TO por este cierre. Las reservas y límites de la aceptación se mantienen.
