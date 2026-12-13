@@ -42,7 +42,8 @@ test("integración del lector: cinco ediciones, ficha única, complemento autom�
   for(const label of ["Palabra y significado en el pasaje","Información léxica de referencia","Análisis gramatical","Definición léxica en español","Códigos y datos de las fuentes"])assert.ok(s.includes(label),ed.id+" "+label);
   assert.equal(b.attrs["aria-pressed"],"true");
   assert.equal(s.includes("edición paralela"),["HEB_OT_PLUS","GRK_NT_WH_PLUS"].includes(ed.id),ed.id);
-  assert.equal(s.includes("Glosa contextual en español No registrada"),ed.language==="he"||ed.id==="GRK_OT_PLUS",ed.id);
+  assert.equal(s.includes("Glosa contextual en español No registrada"),ed.id==="GRK_OT_PLUS",ed.id);
+  assert.equal(s.includes("Glosa orientativa en español"),ed.language==="he",ed.id);
   assert.doesNotMatch(s,/Cargando información complementaria/);
   assert.ok(walk(p).some(x=>x.tag==="a"&&x.href?.startsWith("strong/#buscar=")));
   const close=walk(p).find(x=>x.textContent==="Cerrar análisis");assert.ok(close);close.onclick();

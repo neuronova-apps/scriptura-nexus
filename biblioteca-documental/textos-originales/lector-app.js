@@ -7,7 +7,7 @@
   const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el};
   function opts(id,values,preferred){const el=$(id);el.replaceChildren(...values.map(([v,t])=>new Option(t,v)));if(values.some(([v])=>v===preferred))el.value=preferred}
   function clearSelection(){closeWord();data=null;$("to05Output").replaceChildren();$("to05Status").textContent="";$("to05Recovery").hidden=true;for(const id of ["to05Edition","to05Book","to05Chapter","to05First","to05Last"])$(id).replaceChildren()}
-  function clear(){epoch++;resetTagnt();resetContext();resetCoverage();resetAudit();clearSelection();reader?.close();reader=null;contextBook=null;morphCatalog=null;lexicalResources=null;expires=0;docVault.lock()}
+  function clear(){epoch++;resetGloss();resetTagnt();resetContext();resetCoverage();resetAudit();clearSelection();reader?.close();reader=null;contextBook=null;morphCatalog=null;lexicalResources=null;expires=0;docVault.lock()}
   function reset(){clear();$("to05Language").value="es";$("to05Spanish").hidden=false;$("to05Original").hidden=true}
   function guard(e){if(e!==epoch||!unlocked()||!docVault.isUnlocked()||Date.now()>=expires)throw Error("La sesión común no está disponible")}
   async function ensure(e){
@@ -255,6 +255,27 @@
   $("toCor01Download").onclick=()=>{
    if(!tagntReport||!unlocked()||Date.now()>=expires||!docVault.isUnlocked())return;
    const url=URL.createObjectURL(new Blob([JSON.stringify(tagntReport,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_TO_COR_01_TAGNT.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+  };
+  let glossReport=null;
+  function resetGloss(){glossReport=null;$("toCor02Result").replaceChildren();$("toCor02Status").textContent="";$("toCor02Download").hidden=true}
+  $("toCor02Verify").onclick=()=>run(async()=>{
+   resetGloss();const e=epoch;
+   try{
+    const r=await ensure(e);$("toCor02Status").textContent="Comprobando cobertura de glosas orientativas…";
+    const report=await root.SNTOCOR02.audit(r,M,L,root.SNTOOPT03,()=>guard(e),(n,total,id,book)=>{$("toCor02Status").textContent=n+" de "+total+" libros · "+id+" · "+title(book)});
+    guard(e);glossReport=report;const out=$("toCor02Result"),fmt=n=>n.toLocaleString("es-PE");
+    for(const r of report.editions){
+     const s=document.createElement("section");s.append(node("h4",M.edition(r.id).label),node("p","Registros anotados: "+fmt(r.records)));
+     for(const [k,label] of [["original","Glosa española propia"],["parallel","Glosa española de edición paralela"],["oriented_original","Traducción orientativa de glosa inglesa propia"],["oriented_parallel","Traducción orientativa de glosa inglesa paralela"],["no_english","Sin glosa inglesa o española"],["unmapped","Glosa inglesa fuera del repertorio"],["reserved","Variantes o análisis múltiples reservados"]])s.append(node("p",label+": "+fmt(r.counts[k])));
+     out.append(s)
+    }
+    $("toCor02Status").textContent=(report.complete?"Comprobación local completada":"Comprobación parcial")+" · "+fmt(report.catalogEntries)+" equivalencias en el repertorio.";
+    $("toCor02Download").hidden=false
+   }catch(err){if(e!==epoch)return;resetGloss();$("toCor02Status").textContent="No completado: "+err.message}
+  });
+  $("toCor02Download").onclick=()=>{
+   if(!glossReport||!unlocked()||Date.now()>=expires||!docVault.isUnlocked())return;
+   const url=URL.createObjectURL(new Blob([JSON.stringify(glossReport,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_TO_COR_02_GLOSAS_ES.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
   };
   root.addEventListener("pagehide",reset);
   return {reset}

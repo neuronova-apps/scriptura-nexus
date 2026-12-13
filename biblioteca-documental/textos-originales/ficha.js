@@ -1,5 +1,6 @@
 "use strict";
 (function(root){
+ const G=typeof module==="object"&&module.exports?require("./glosas.js"):root.SNTOCOR02;
  const str=x=>typeof x==="string"?x.trim():"";
  const val=x=>Array.isArray(x)?x.filter(Boolean).join(" · "):str(x);
  const canonical=s=>str(s).normalize("NFC").replace(/\s+/gu," ");
@@ -23,7 +24,11 @@
   sourceField("Transliteración de la palabra","transliteration",d.transliteration);
   sourceField("Glosa contextual en español","glossEs",d.glossEs);
   sourceField("Glosa contextual en inglés","glossEn",d.glossEn);
-  if(!d.glossEs&&!val(parallel.glossEs))word.push(row("Glosa contextual en español",[{value:"No registrada",sources:[]}]));
+  if(!d.glossEs&&!val(parallel.glossEs)){
+   const hint=G?.resolve(d,ed,match,donor);
+   if(hint?.spanish)add(word,"Glosa orientativa en español",hint.spanish,hint.source);
+   else word.push(row("Glosa contextual en español",[{value:"No registrada",sources:[]}]))
+  }
   // A lexical definition never fills the contextual gloss or the surface transliteration.
   const lexicalData=E.resolve(token,L,R,ed);
   for(const entry of lexicalData.sections){
