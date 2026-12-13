@@ -23,13 +23,13 @@ function row(book,he,inline,tag){
 test("integración del lector: cinco ediciones, ficha única, complemento automático y cierre de sesión",async()=>{
  const els=new Map(),get=id=>{if(!els.has(id))els.set(id,new Element(id));return els.get(id)};
  const doc={getElementById:get,createElement:tag=>new Element(tag),createDocumentFragment:()=>new Element("fragment"),createTextNode:text=>({text})};
- let opened=0,closed=0,locked=false,pending,publicReads=0,spanishReads=0,bookReads=[];
+ let opened=0,closed=0,locked=true,pending,publicReads=0,spanishReads=0,bookReads=[],resumes=0;
  const R={classic:{H776:{lemma:"ארץ",strongs_def:"land"},G3056:{lemma:"λόγος",strongs_def:"word"}},step:{},status:{classic:"available",step:"available",stepMorph:"available"}};
  const spanish={H776:[{lemma:"ארץ",text:"tierra"}],G3056:[{lemma:"λόγος",text:"palabra"}]};
  const catalog={ETCBC_OSHB:{"HNcmsa":{description_es:"Sustantivo"}},TAGNT_Tauber_Robinson:{"N-NSM":{description_es:"Sustantivo nominativo"}},Robinson_WH:{"N-NSM":{description_es:"Sustantivo nominativo"}},Greek_OT_Robinson_like:{"N-NSM":{description_es:"Sustantivo nominativo"}}};
  const pack={list:()=>M.editions.flatMap(ed=>ed.books.map(book=>({path:ed.dir+"/"+book+".json.gz"}))),json:async p=>{if(p.includes("morphology_catalog"))return catalog;const ed=M.editions.find(x=>p.startsWith(x.dir+"/")),book=p.split("/").pop().split(".")[0];bookReads.push(ed.id);return [row(book,ed.language==="he",!["TAHOT","TAGNT"].includes(ed.id),["TAHOT","TAGNT"].includes(ed.id))]},close(){closed++}};
  const vault={lock(){locked=true},isUnlocked:()=>!locked,sessionKey:()=>({})};
- const root={SNTO05:M,SNTO06:L,SNTOOPT02:E,SNTOOPT03:C,SNTOOPT04:F,SNTOOPT01:{publicResources:async()=>{publicReads++;return {...R,status:{...R.status}}},spanishResource:async()=>{spanishReads++;return spanish}},SNStrongES:{validate:x=>x},SNTO04:{openReader:async()=>{opened++;return pack}},SNBDASession:{resume:async()=>{locked=false;return {expires:Date.now()+100000}}},SNPBibleVault:()=>vault,fetch(){throw Error("unexpected network")},addEventListener(){}};
+ const root={SNTO05:M,SNTO06:L,SNTOOPT02:E,SNTOOPT03:C,SNTOOPT04:F,SNTOOPT01:{publicResources:async()=>{publicReads++;return {...R,status:{...R.status}}},spanishResource:async()=>{spanishReads++;return spanish}},SNStrongES:{validate:x=>x},SNTO04:{openReader:async()=>{opened++;return pack}},SNBDASession:{resume:async()=>{resumes++;if(resumes>1)throw Error("No debe volver a autenticar durante la lectura");locked=false;return {mode:"trusted"}}},SNPBibleVault:()=>vault,fetch(){throw Error("unexpected network")},addEventListener(){}};
  vm.runInNewContext(fs.readFileSync(dir+"lector-app.js","utf8"),{window:root,document:doc,URLSearchParams,Option:class{constructor(text,value){this.text=text;this.value=value}}});
  const view=root.SNTO05View.mount({run:fn=>{pending=fn();return pending},unlocked:()=>true,title:x=>x});
  for(const ed of M.editions){
@@ -49,7 +49,13 @@ test("integración del lector: cinco ediciones, ficha única, complemento autom�
   const close=walk(p).find(x=>x.textContent==="Cerrar análisis");assert.ok(close);close.onclick();
   assert.equal(walk(out).filter(x=>x.className==="to06Analysis").length,0);assert.equal(b.attrs["aria-pressed"],"false");
  }
- assert.equal(opened,1);assert.equal(publicReads,1);assert.equal(spanishReads,1);assert.ok(M.editions.every(ed=>bookReads.includes(ed.id)));
+ assert.equal(resumes,1);assert.equal(opened,1);assert.equal(publicReads,1);assert.equal(spanishReads,1);assert.ok(M.editions.every(ed=>bookReads.includes(ed.id)));
+ // An ordinary chapter failure must not close the reader or reset the edition.
+ const prior=get("to05Output").children.slice(),edition=get("to05Edition").value;
+ get("to05Chapter").value="no-existe";get("to05Chapter").onchange();await pending;
+ assert.equal(locked,false);assert.equal(closed,0);assert.equal(resumes,1);assert.equal(get("to05Edition").value,edition);
+ assert.deepEqual(get("to05Output").children,prior);assert.match(get("to05Status").textContent,/No completado/);
+ get("to05Chapter").value="1";get("to05Chapter").onchange();await pending;assert.equal(closed,0);assert.equal(resumes,1);
  view.reset();assert.equal(closed,1);assert.equal(locked,true);assert.equal(get("to05Output").children.length,0);
 });
 test("cierre: las anotaciones no se convierten en texto ni se transfieren entre corpus no homólogos",()=>{
@@ -57,3 +63,5 @@ test("cierre: las anotaciones no se convierten en texto ni se transfieren entre 
  const f=F.build(t,ed,L,E,{spanish:{G3056:[{lemma:"λόγος",text:"palabra"}]}},{status:"verified",donor:"TAGNT",method:"normalized",fields:{glossEs:"mensaje"}},M.edition("TAGNT"));
  assert.equal(JSON.stringify(t),before);assert.equal(f.parallelNote,"");assert.equal(f.word.find(x=>x.label==="Glosa contextual en español").items[0].value,"No registrada");assert.ok(f.variants.rows.length);
 });
+
+test("el lector persistente no mantiene condiciones de caducidad de la sesión anterior",()=>{const a=fs.readFileSync(dir+"lector-app.js","utf8");assert.doesNotMatch(a,/\bexpires\b|Date\.now\(/);assert.match(a,/if\(!docVault\.isUnlocked\(\)\)/)});

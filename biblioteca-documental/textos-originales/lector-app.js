@@ -4,23 +4,28 @@
   const $=id=>document.getElementById(id),M=root.SNTO05,L=root.SNTO06,store=root.SNTO04,S=root.SNBDASession;
   const docVault=root.SNPBibleVault("documentos-locales-v1");
   let lxxReader=null,lxxBook=null;
-  let reader=null,data=null,contextBook=null,morphCatalog=null,lexicalResources=null,wordPanel=null,selectedButton=null,expires=0,epoch=0;
+  let reader=null,data=null,contextBook=null,morphCatalog=null,lexicalResources=null,wordPanel=null,selectedButton=null,epoch=0;
   const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el};
   function opts(id,values,preferred){const el=$(id);el.replaceChildren(...values.map(([v,t])=>new Option(t,v)));if(values.some(([v])=>v===preferred))el.value=preferred}
   function clearSelection(){closeWord();data=null;$("to05Output").replaceChildren();$("to05Status").textContent="";$("to05Recovery").hidden=true;for(const id of ["to05Edition","to05Book","to05Chapter","to05First","to05Last"])$(id).replaceChildren()}
-  function clear(){epoch++;resetCor04();resetGloss();resetTagnt();resetContext();resetCoverage();resetAudit();clearSelection();reader?.close();reader=null;lxxReader?.close();lxxReader=null;lxxBook=null;contextBook=null;morphCatalog=null;lexicalResources=null;expires=0;docVault.lock()}
+  function clear(){epoch++;resetCor04();resetGloss();resetTagnt();resetContext();resetCoverage();resetAudit();clearSelection();reader?.close();reader=null;lxxReader?.close();lxxReader=null;lxxBook=null;contextBook=null;morphCatalog=null;lexicalResources=null;docVault.lock()}
   function reset(){clear();$("to05Language").value="es";$("to05Spanish").hidden=false;$("to05Original").hidden=true}
-  function guard(e){if(e!==epoch||!unlocked()||!docVault.isUnlocked()||Date.now()>=expires)throw Error("La sesión común no está disponible")}
+  function guard(e){if(e!==epoch||!unlocked()||!docVault.isUnlocked())throw Error("La sesión común no está disponible")}
   async function ensure(e){
    if(!unlocked()||e!==epoch)throw Error("La sesión común no está disponible");
-   const session=await S?.resume(docVault,"documentos-locales-v1");
-   if(!session){clear();$("to05Recovery").hidden=false;throw Error("La sesión documental no está disponible. Utiliza Acceso privado para recuperar la sesión común.")}
-   expires=session.expires;guard(e);
-   if(!reader){
-    $("to05Status").textContent="Comprobando la colección cifrada…";
-    reader=await store.openReader(docVault.sessionKey(),()=>guard(e));
-    guard(e);
+   // The persistent device authorization has no expiry. Once authenticated,
+   // reuse the document vault and reader until explicit logout or actual lock.
+   if(!docVault.isUnlocked()){
+    const session=await S?.resume(docVault,"documentos-locales-v1");
+    if(!session)throw Error("No se pudo abrir el acceso documental local. Reintenta la lectura; si continúa, utiliza Acceso privado.");
    }
+   guard(e);
+   if(!reader){
+    $("to05Status").textContent="Abriendo la colección local…";
+    const opened=await store.openReader(docVault.sessionKey(),()=>guard(e));
+    try{guard(e);reader=opened}catch(err){opened.close();throw err}
+   }
+   $("to05Recovery").hidden=true;
    return reader
   }
   async function resources(e){
@@ -237,7 +242,14 @@
   }
   async function chooseBook(e,preferred){closeWord();data=null;$("to05Output").replaceChildren();const r=await ensure(e);$("to05Status").textContent="Abriendo libro seleccionado…";const d=await M.load(r,$("to05Edition").value,$("to05Book").value);guard(e);data=d;opts("to05Chapter",[...d.chapters.keys()].map(c=>[c,c]),preferred);verses();render()}
   async function chooseEdition(e){const r=await ensure(e);const ed=M.edition($("to05Edition").value);const b=M.books(r,ed);opts("to05Book",b.map(c=>[c,title(c)]),b[0]);await chooseBook(e,"1")}
-  function action(fn){return run(async()=>{const e=epoch;try{await fn(e)}catch(err){clear();$("to05Status").textContent="No completado: "+err.message;$("to05Recovery").hidden=false}})}
+  function action(fn){return run(async()=>{const e=epoch;try{await fn(e)}catch(err){
+   if(e!==epoch)return;
+   // A failed resource or passage is not an explicit logout. Keep the active
+   // authorization, decrypted reader and current selection whenever still open.
+   if(!unlocked()||!docVault.isUnlocked())clear();
+   $("to05Status").textContent="No completado: "+err.message;
+   $("to05Recovery").hidden=false
+  }})}
   $("to05Language").onchange=()=>{const lang=$("to05Language").value;clearSelection();$("to05Spanish").hidden=lang!=="es";$("to05Original").hidden=lang==="es";if(lang==="es")return;const list=M.editions.filter(e=>e.language===lang);opts("to05Edition",list.map(e=>[e.id,e.label]),list[0]?.id);action(e=>chooseEdition(e))};
   $("to05Edition").onchange=()=>action(chooseEdition);
   $("to05Book").onchange=()=>action(e=>chooseBook(e,"1"));
@@ -245,7 +257,7 @@
   $("to05Read").onclick=()=>action(async e=>{await ensure(e);render()});
   $("to05First").onchange=()=>{$("to05Last").value=""};
   for(const [id,delta] of [["to05Prev",-1],["to05Next",1]])$(id).onclick=()=>action(async e=>{await ensure(e);const el=$("to05Chapter"),n=el.selectedIndex+delta;if(n>=0&&n<el.options.length){el.selectedIndex=n;verses();render()}});
-  $("to05Retry").onclick=()=>{$("to05Language").onchange()};
+  $("to05Retry").onclick=()=>{if($("to05Edition").value&&$("to05Book").value){action(e=>chooseBook(e,$("to05Chapter").value||"1"))}else $("to05Language").onchange()};
 
   let auditReport=null;
   function resetAudit(){auditReport=null;$("to07Result").replaceChildren();$("to07Status").textContent="";$("to07Download").hidden=true}
@@ -283,7 +295,7 @@
    }catch(err){if(e!==epoch)return;resetAudit();$("to07Status").textContent="No completado: "+err.message}
   });
   $("to07Download").onclick=()=>{
-   if(!auditReport||!unlocked()||Date.now()>=expires)return;
+   if(!auditReport||!unlocked())return;
    const url=URL.createObjectURL(new Blob([JSON.stringify(auditReport,null,2)],{type:"application/json"})),a=document.createElement("a");
    a.href=url;a.download="SN_TO_07_VERIFICACION_LOCAL_5_1.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
   };
@@ -318,7 +330,7 @@
    }catch(err){if(e!==epoch)return;resetCoverage();$("toOpt01Status").textContent="No completado: "+err.message}
   });
   $("toOpt01Download").onclick=()=>{
-   if(!coverageReport||!unlocked()||Date.now()>=expires||!docVault.isUnlocked())return;
+   if(!coverageReport||!unlocked()||!docVault.isUnlocked())return;
    const url=URL.createObjectURL(new Blob([JSON.stringify(coverageReport,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download=coverageReport.schema==="SN-TO-OPT-02-LOCAL-1"?"SN_TO_OPT_02_ENRIQUECIMIENTO.json":"SN_TO_OPT_01_COBERTURA_LINGUISTICA.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
   };
   let contextReport=null;
@@ -338,7 +350,7 @@
    }catch(err){if(e!==epoch)return;resetContext();$("toOpt03Status").textContent="No completado: "+err.message}
   });
   $("toOpt03Download").onclick=()=>{
-   if(!contextReport||!unlocked()||Date.now()>=expires||!docVault.isUnlocked())return;
+   if(!contextReport||!unlocked()||!docVault.isUnlocked())return;
    const url=URL.createObjectURL(new Blob([JSON.stringify(contextReport,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_TO_OPT_03_CORRESPONDENCIA_2.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
   };
   let tagntReport=null;
@@ -353,7 +365,7 @@
    }catch(err){if(e!==epoch)return;resetTagnt();$("toCor01Status").textContent="No completado: "+err.message}
   });
   $("toCor01Download").onclick=()=>{
-   if(!tagntReport||!unlocked()||Date.now()>=expires||!docVault.isUnlocked())return;
+   if(!tagntReport||!unlocked()||!docVault.isUnlocked())return;
    const url=URL.createObjectURL(new Blob([JSON.stringify(tagntReport,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_TO_COR_01_TAGNT.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
   };
   // Targeted local check of the two reported occurrences, without exporting text or glosses.
@@ -414,7 +426,7 @@
    }catch(err){if(e!==epoch)return;resetCor04();$("toCor04Status").textContent="No completado: "+err.message}
   });
   $("toCor04Download").onclick=()=>{
-   if(!cor04Report||!unlocked()||Date.now()>=expires||!docVault.isUnlocked())return;
+   if(!cor04Report||!unlocked()||!docVault.isUnlocked())return;
    const url=URL.createObjectURL(new Blob([JSON.stringify(cor04Report,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_TO_COR_04_VERIFICACION_LOCAL.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
   };
   let glossReport=null;
@@ -444,7 +456,7 @@
   $("toCor02Verify").onclick=()=>verifyGloss(false);
   $("toCor021Verify").onclick=()=>verifyGloss(true);
   function downloadGloss(inventory){
-   if(!glossReport||!unlocked()||Date.now()>=expires||!docVault.isUnlocked())return;
+   if(!glossReport||!unlocked()||!docVault.isUnlocked())return;
    if(!!glossReport.inventory!==inventory)return;
    const url=URL.createObjectURL(new Blob([JSON.stringify(glossReport,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download=inventory?"SN_TO_COR_02_1_INVENTARIO_GLOSAS.json":"SN_TO_COR_02_GLOSAS_ES.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
   }
