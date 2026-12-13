@@ -1,0 +1,18 @@
+# SN-TO-OPT-05 — verificación integral y cierre funcional web
+
+Fecha: 2026-12-13. Línea base de aplicación: `aa3e5b641f5085410d9c00693bc4400e9e14f083` (PR #50). Despliegue Pages 49125531162: satisfactorio. Alcance: cinco ediciones originales y sus fichas en la biblioteca bíblica de Scriptura Nexus Web. No se autoriza intervención sobre los corpus, almacenamiento privado, otros módulos ni aplicaciones EXE/APK.
+
+## Evidencias locales aportadas por el propietario y contrastadas
+
+- SN_TO_07_VERIFICACION_LOCAL_5_1 (1).json, 2026-12-13 14:48:44 UTC, SHA-256 `7e34bbf11d591f493a7a856c7faf05bc52ae882185bf704ad7e24c288a7613c4`: conforme; 171 libros, 3305 capítulos, 85272 coordenadas, 16 omisiones editoriales, 85235 versículos con Strong. No certifica revisión visual exhaustiva ni otro dispositivo.
+- SN_TO_OPT_02_ENRIQUECIMIENTO.json, 2026-12-13 15:00:43 UTC, SHA-256 `ab359decdd8e32caf9ff16f2a4bde82f02d145aee8ae1374a943ae65c971638d`: completo e inventario conforme; cinco recursos disponibles, 1366326 registros proyectados, 1309260 con información léxica, 1309175 con definición española de referencia y 1020993 con descripción morfológica de referencia. 2153 versículos no alineados conservados, cero texto faltante, conflictos de anotación y anotaciones visibles.
+- SN_TO_OPT_03_CORRESPONDENCIA_2.json, 2026-12-13 14:50:09 UTC, SHA-256 `7519abdc81a01bc8fb0fb4dae2691a859f948e8dc7b8c005e1df16087887f3b7`: completo, 66 pares de libros y 31148 coordenadas. 345874 registros complementados en 26901 versículos (Hebrew OT+ 268221/21131; Greek NT WH+ 77653/5770). Todos por normalización o contexto local; cero coincidencias exactas. Estos conteos pueden solaparse con los léxicos de OPT-02 y no se suman como cobertura única.
+- Cinco capturas aportadas por el propietario y aceptadas visualmente: TAHOT Génesis 1:3 (H1961); Hebrew OT+ Génesis 1:25 (H2416); Greek OT+ Génesis 1:4 (G3754); TAGNT Mateo 1:5 (G1080); Greek NT WH+ Mateo 1:20 (G1135). Las últimas dos son de Mateo, no Génesis. Confirman la estructura común, glosas propias o de edición paralela identificadas, definiciones de diccionario diferenciadas, análisis gramatical y secciones contraídas visibles. Son muestras, no validación palabra por palabra. No se publican las capturas ni los JSON privados.
+
+## Comprobación técnica
+
+Se incorpora tests/sn-to-opt-05.test.cjs a las pruebas de regresión: recorrido del controlador de lectura y selección de palabra en las cinco ediciones mediante DOM de ensayo y paquetes simulados, consulta automática de correspondencia, separación de información contextual/léxica, enlace Strong, cierre de ficha, reutilización de recursos por sesión y cierre de sesión. El ensayo no equivale a ejecución real de IndexedDB cifrado en otro navegador. Se conservan las pruebas específicas de inventario, correspondencias, recursos estáticos reales, variantes, presentación y sesión; la fusión queda condicionada a su resultado satisfactorio.
+
+## Dictamen
+
+Cierre funcional con reservas documentales, sustentado en informes locales anteriores, muestras reales de OPT-04 y regresión de la línea base integrada. OPT-01 a OPT-05 quedan aceptadas en el alcance implementado tras las pruebas satisfactorias. No se declara equivalencia filológica definitiva, traducción española contextual universal, correspondencia con LBLA interlineal, revisión visual exhaustiva, recuperación en otros dispositivos ni paridad EXE/APK. Se conservan omisiones y diferencias editoriales, variantes, datos ausentes y las anotaciones no alineadas, sin generar contenido por deducción. No procede repetir importación ni auditorías previas ni iniciar nuevas etapas de optimización por este cierre.
