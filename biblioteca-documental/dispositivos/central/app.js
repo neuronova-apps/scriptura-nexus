@@ -13,7 +13,7 @@
  // SN-TO-04: use the existing session and the document vault key; never ask for a new phrase.
  const T=window.SNTO04,TR=window.SNTO04Recovery,TV=window.SNTO04Remote;
  function toStatus(s){$("to04Status").textContent=s}
- function toSync(){for(const id of ["to04Folder","to04Permission","to04Import","to04Save","to04Recover","lxxFolder","lxxPermission","lxxImport","lxxSave","lxxRecover"])$(id).disabled=!ready||busy}
+ function toSync(){for(const id of ["to04Folder","to04Permission","to04Import","to04Save","to04Recover","lxxFolder","lxxPermission","lxxImport","lxxSave","lxxRecover","pilotFile","pilotPermission","pilotImport","pilotSave","pilotRecover"])$(id).disabled=!ready||busy}
  async function toSession(){const v=stores.find(s=>s.owner==="documentos-locales-v1").v;
    if(!await window.SNBDASession.resume(v,"documentos-locales-v1"))throw Error("Inicia tu sesión común de la biblioteca; no necesitas una frase adicional.");
    window.SNBDASession.watch(()=>v.lock());const guard=()=>{if(!v.isUnlocked())throw Error("Sesión cerrada.")};return {key:v.sessionKey(),guard}
@@ -58,6 +58,11 @@
   guard();ls("Copia privada LXX guardada y huella confirmada. "+report(result)+" Revoca la credencial de escritura cuando termines.")
  });
  $("lxxRecover").onclick=()=>lrun(async({key,guard})=>{const r=await X.restore(key,$("token").value.trim(),guard,ls);if(!r.active)throw Error("No existe copia privada LXX.");ls("Complemento LXX recuperado. "+report(r))});
+ const Y=window.SNTO08Pilot,ps=s=>$("pilotStatus").textContent=s;
+ const prun=fn=>run(async()=>{try{const result=await fn(await toSession());if(!result.active){ps("No existe una copia privada de traducciones.");return}ps("Traducciones disponibles: "+result.translated+" de "+result.total+" registros."+(result.commit?" Copia privada cifrada confirmada.":""));status("Operación de traducciones finalizada.")}catch(e){ps("No completado: "+e.message);throw e}});
+ $("pilotImport").onclick=()=>prun(async({key,guard})=>{if(!$("pilotPermission").checked)throw Error("Confirma el uso privado.");const r=await Y.importFile($("pilotFile").files[0],key,guard);$("pilotFile").value="";return r});
+ $("pilotSave").onclick=()=>prun(async({key,guard})=>{if(!$("pilotPermission").checked)throw Error("Confirma el uso privado.");return Y.publish(key,$("token").value.trim(),guard,ps)});
+ $("pilotRecover").onclick=()=>prun(({key,guard})=>Y.recoverLatest(key,$("token").value.trim(),guard,ps));
  $("permission").onchange=sync;
  function recoverAll(){let persistence;try{persistence=navigator.storage?.persist?.()}catch{}return run(async()=>{const result=await window.SNBDAAllRecovery.restore({stores,token:$("token").value.trim(),biblePass:$("biblePass").value,docsPass:$("docsPass").value,remember:$("rememberRecovery").checked,validate,status});try{await persistence}catch{}let durable=false;try{durable=!!await navigator.storage?.persisted?.()}catch{}const out=$("moduleResults");out.replaceChildren();for(const x of result.results){const p=document.createElement("p");p.textContent=x.name+": "+(x.ok?"Verificado":x.error);out.append(p)}failed=!result.complete;$("links").hidden=!result.complete;status((result.complete?"Biblioteca completa: los módulos disponibles están verificados y la sesión se reabrió correctamente.":"Recuperación parcial: se conservaron las colecciones verificadas. Revisa los resultados.")+(durable?" Almacenamiento persistente concedido.":" El navegador no confirmó almacenamiento persistente.")+(!result.sessionVerified?" No se pudo conservar una sesión común: revisa la opción de recordar acceso.":""));})}
  $("recoverHistory").onclick=recoverAll;

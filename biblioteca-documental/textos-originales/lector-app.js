@@ -1,14 +1,15 @@
 "use strict";
 (function(root){
- function mount({run,unlocked,title}){
+ function mount({run,unlocked,title,loadBible}){
   const $=id=>document.getElementById(id),M=root.SNTO05,L=root.SNTO06,store=root.SNTO04,S=root.SNBDASession;
   const docVault=root.SNPBibleVault("documentos-locales-v1");
   let lxxReader=null,lxxBook=null;
   let reader=null,data=null,contextBook=null,morphCatalog=null,lexicalResources=null,wordPanel=null,selectedButton=null,epoch=0;
   const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el};
   function opts(id,values,preferred){const el=$(id);el.replaceChildren(...values.map(([v,t])=>new Option(t,v)));if(values.some(([v])=>v===preferred))el.value=preferred}
-  function clearSelection(){closeWord();data=null;$("to05Output").replaceChildren();$("to05Status").textContent="";$("to05Recovery").hidden=true;for(const id of ["to05Edition","to05Book","to05Chapter","to05First","to05Last"])$(id).replaceChildren()}
-  function clear(){epoch++;resetCor04();resetGloss();resetTagnt();resetContext();resetCoverage();resetAudit();clearSelection();reader?.close();reader=null;lxxReader?.close();lxxReader=null;lxxBook=null;contextBook=null;morphCatalog=null;lexicalResources=null;docVault.lock()}
+  const pilot=root.SNTO08Pilot?.createView({run,getKey:()=>docVault.sessionKey(),guard:()=>guard(epoch),loadBible});
+  function clearSelection(){pilot?.clearContext();closeWord();data=null;$("to05Output").replaceChildren();$("to05Status").textContent="";$("to05Recovery").hidden=true;for(const id of ["to05Edition","to05Book","to05Chapter","to05First","to05Last"])$(id).replaceChildren()}
+  function clear(){epoch++;pilot?.clear();resetCor04();resetGloss();resetTagnt();resetContext();resetCoverage();resetAudit();clearSelection();reader?.close();reader=null;lxxReader?.close();lxxReader=null;lxxBook=null;contextBook=null;morphCatalog=null;lexicalResources=null;docVault.lock()}
   function reset(){clear();$("to05Language").value="es";$("to05Spanish").hidden=false;$("to05Original").hidden=true}
   function guard(e){if(e!==epoch||!unlocked()||!docVault.isUnlocked())throw Error("La sesión común no está disponible")}
   async function ensure(e){
@@ -213,10 +214,10 @@
    status.textContent=failures.length?"No se pudo consultar: "+failures.join(", ")+". Se conserva la información disponible.":"";
    status.hidden=!failures.length
   }
-  function render(){
+  async function render(){
    closeWord();
    const e=M.edition($("to05Edition").value),book=$("to05Book").value,ch=$("to05Chapter").value,rows=M.select(chapterRows(),$("to05First").value,$("to05Last").value);
-   const frag=document.createDocumentFragment();frag.append(node("h3",e.label+" · "+title(book)+" "+ch));
+   const frag=document.createDocumentFragment(),items=[];frag.append(node("h3",e.label+" · "+title(book)+" "+ch));
    for(const row of rows){
     const item=document.createElement("div");item.className="to05Verse";
     const marker=node("span",row.verse);marker.className="to05VerseLabel";marker.dir="ltr";
@@ -236,11 +237,11 @@
       words.append(node("p",recovered?"Registros de TAGNT sin vínculo único con las palabras del texto conservado. No se incorporan como texto principal.":"La fuente contiene anotaciones que no se pueden separar con certeza; se conserva el original."),group);item.append(words)
      }
     }
-    frag.append(item)
+    items.push(item);frag.append(item)
    }
-   $("to05Output").replaceChildren(frag);$("to05Status").textContent=rows.length+" registros · Numeración original de la edición.";
+   $("to05Output").replaceChildren(frag);$("to05Status").textContent=rows.length+" registros · Numeración original de la edición.";await pilot?.show({edition:e.id,book,data,rows,items});
   }
-  async function chooseBook(e,preferred){closeWord();data=null;$("to05Output").replaceChildren();const r=await ensure(e);$("to05Status").textContent="Abriendo libro seleccionado…";const d=await M.load(r,$("to05Edition").value,$("to05Book").value);guard(e);data=d;opts("to05Chapter",[...d.chapters.keys()].map(c=>[c,c]),preferred);verses();render()}
+  async function chooseBook(e,preferred){closeWord();data=null;$("to05Output").replaceChildren();const r=await ensure(e);$("to05Status").textContent="Abriendo libro seleccionado…";const d=await M.load(r,$("to05Edition").value,$("to05Book").value);guard(e);data=d;opts("to05Chapter",[...d.chapters.keys()].map(c=>[c,c]),preferred);verses();await render()}
   async function chooseEdition(e){const r=await ensure(e);const ed=M.edition($("to05Edition").value);const b=M.books(r,ed);opts("to05Book",b.map(c=>[c,title(c)]),b[0]);await chooseBook(e,"1")}
   function action(fn){return run(async()=>{const e=epoch;try{await fn(e)}catch(err){
    if(e!==epoch)return;
@@ -253,10 +254,10 @@
   $("to05Language").onchange=()=>{const lang=$("to05Language").value;clearSelection();$("to05Spanish").hidden=lang!=="es";$("to05Original").hidden=lang==="es";if(lang==="es")return;const list=M.editions.filter(e=>e.language===lang);opts("to05Edition",list.map(e=>[e.id,e.label]),list[0]?.id);action(e=>chooseEdition(e))};
   $("to05Edition").onchange=()=>action(chooseEdition);
   $("to05Book").onchange=()=>action(e=>chooseBook(e,"1"));
-  $("to05Chapter").onchange=()=>action(async e=>{await ensure(e);verses();render()});
-  $("to05Read").onclick=()=>action(async e=>{await ensure(e);render()});
+  $("to05Chapter").onchange=()=>action(async e=>{await ensure(e);verses();await render()});
+  $("to05Read").onclick=()=>action(async e=>{await ensure(e);await render()});
   $("to05First").onchange=()=>{$("to05Last").value=""};
-  for(const [id,delta] of [["to05Prev",-1],["to05Next",1]])$(id).onclick=()=>action(async e=>{await ensure(e);const el=$("to05Chapter"),n=el.selectedIndex+delta;if(n>=0&&n<el.options.length){el.selectedIndex=n;verses();render()}});
+  for(const [id,delta] of [["to05Prev",-1],["to05Next",1]])$(id).onclick=()=>action(async e=>{await ensure(e);const el=$("to05Chapter"),n=el.selectedIndex+delta;if(n>=0&&n<el.options.length){el.selectedIndex=n;verses();await render()}});
   $("to05Retry").onclick=()=>{if($("to05Edition").value&&$("to05Book").value){action(e=>chooseBook(e,$("to05Chapter").value||"1"))}else $("to05Language").onchange()};
 
   let auditReport=null;
@@ -265,7 +266,7 @@
    clearSelection();$("to05Language").value=ed.language;$("to05Spanish").hidden=true;$("to05Original").hidden=false;
    opts("to05Edition",M.editions.filter(x=>x.language===ed.language).map(x=>[x.id,x.label]),ed.id);
    await chooseEdition(e);$("to05Book").value=sample.book;await chooseBook(e,sample.chapter);
-   $("to05Chapter").value=sample.chapter;verses();$("to05First").value=sample.verse;render();
+   $("to05Chapter").value=sample.chapter;verses();$("to05First").value=sample.verse;await render();
    $("bibleTechnical").open=false;$("reader").scrollIntoView({block:"start"})
   }
   $("to07Verify").onclick=()=>run(async()=>{

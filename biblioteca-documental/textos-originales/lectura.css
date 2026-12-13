@@ -48,3 +48,6 @@
 #to05Output .to04Component{border-left:2px solid var(--line);padding-left:.65rem;margin:.45rem 0}
 #to05Output .to04Component h6{margin:.2rem 0 .35rem}
 #to05Output .to04Component .to04Details{margin-bottom:.35rem}
+
+/* SN-TO-08 */
+.to08Controls[hidden]{display:none}.to08Controls{margin:.75rem 0}.to08Controls label{display:flex;align-items:center;gap:.35rem}.to08Controls input[type=checkbox]{width:auto}.to08Layers{direction:ltr;text-align:left;margin:.5rem 0 .25rem}.to08Layer{border-top:1px solid currentColor;padding:.4rem 0;overflow-wrap:anywhere}.to08Layer small{display:block;font-size:.78rem;opacity:.8}.to08Layer p{margin:.25rem 0;white-space:pre-line;font-size:1rem;line-height:1.55}
