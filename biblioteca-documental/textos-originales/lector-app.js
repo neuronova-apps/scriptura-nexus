@@ -53,6 +53,7 @@
    field("Código Strong de la fuente",d.original.join(" · "));
    field("Morfología",d.morph.join(" · ")||"No registrada en esta fuente");
    field("Sistema morfológico",d.system);
+   if(d.analyses.length>1)field("Análisis registrados",d.analyses.map(x=>[x.sourceCode,x.morph].filter(Boolean).join(" · ")).join(" / "));
    for(const code of d.morph){const meanings=L.morphology(morphCatalog,d.system,code);if(meanings.length)field("Descripción de "+code,meanings[0])}
    field("Tipo de palabra registrado",d.wordType);
    panel.append(dl);
@@ -83,9 +84,10 @@
     if(row.omitted||!row.text.trim()){p.textContent=row.omitted?"Omisión editorial registrada.":"Texto no disponible en esta coordenada.";p.lang="es";p.dir="ltr"}
     item.append(marker,p);
     if(!row.omitted&&row.text.trim()){
-     const aligned=L.project(row.text,row.tokens,e);
+     const aligned=L.project(row.text,row.tokens,{...e,book,chapter:ch,verse:row.verse});
      if(aligned.aligned){p.replaceChildren(...aligned.parts.map(part=>part.token?wordButton(part.token,part.text,item,row,e,book,ch):document.createTextNode(part.text)))}
-     else if(aligned.tokens.length){
+     if(aligned.editorialHeading){const heading=node("p",aligned.editorialHeading);heading.lang="en";heading.dir="ltr";item.append(heading)}
+     else if(!aligned.aligned&&aligned.tokens.length){
       const words=document.createElement("details");words.className="to06Unaligned";words.append(node("summary","Palabras anotadas del versículo"));
       const group=document.createElement("div");group.className="to06Tokens";group.dir=e.language==="he"?"rtl":"ltr";
       for(const token of aligned.tokens)group.append(wordButton(token,L.surface(token),item,row,e,book,ch));
@@ -146,7 +148,7 @@
   $("to07Download").onclick=()=>{
    if(!auditReport||!unlocked()||Date.now()>=expires)return;
    const url=URL.createObjectURL(new Blob([JSON.stringify(auditReport,null,2)],{type:"application/json"})),a=document.createElement("a");
-   a.href=url;a.download="SN_TO_07_VERIFICACION_LOCAL_4.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+   a.href=url;a.download="SN_TO_07_VERIFICACION_LOCAL_5_1.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
   };
   root.addEventListener("pagehide",reset);
   return {reset}

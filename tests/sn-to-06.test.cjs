@@ -31,9 +31,9 @@ test("morfología se resuelve solamente por sistema y código explícitos no amb
 });
 test("interfaz acotada al lector original, conserva sesión y enlace Strong existente",()=>{
  const v=fs.readFileSync("biblioteca-documental/textos-originales/lector-app.js","utf8"),h=fs.readFileSync("biblioteca-documental/index.html","utf8");
- assert.match(v,/L\.project\(row\.text,row\.tokens,e\)/);assert.match(v,/strong\/#"\+new URLSearchParams\(\{buscar:code\}\)/);assert.match(v,/clearSelection\(\);reader\?\.close\(\)/);
+ assert.match(v,/L\.project\(row\.text,row\.tokens,\{\.\.\.e,book,chapter:ch,verse:row\.verse\}\)/);assert.match(v,/strong\/#"\+new URLSearchParams\(\{buscar:code\}\)/);assert.match(v,/clearSelection\(\);reader\?\.close\(\)/);
  assert.match(v,/guard\(e\);closeWord\(\)/);assert.match(v,/if\(!row\.omitted&&row\.text\.trim\(\)\)/);assert.doesNotMatch(v,/innerHTML|localStorage|sessionStorage|fetch\(/);
- assert.match(h,/linguistica\.js\?v=6/);
+ assert.match(h,/linguistica\.js\?v=8/);
 });
 
 test("cambio entre las cinco ediciones y español: una apertura del lector por sesión, liberación al cerrar",async()=>{
@@ -170,4 +170,46 @@ test("Greek WH+: puntuación antes de código, morfología explícita y anotaci�
 test("diagnóstico separa escritura hebrea, griega y latina sin revelar formas",()=>{
  const ed={id:"HEB_OT_PLUS",language:"he"},raw="אֶרֶץH776";
  const d=L.diagnostic(raw,[],ed,L.project(raw,[],ed));assert.match(d.sourceShape,/^H+L#$/);assert.doesNotMatch(JSON.stringify(d),/776|אֶרֶץ/);
+});
+
+test("Greek OT+: referencia con sufijo griego no se confunde con una palabra",()=>{
+ const ed={id:"GRK_OT_PLUS",language:"gr"},raw="[28:23α] λόγοςG3056 N-NSM [28:23β] γῆG1093 N-NSF";
+ const tokens=[{surface_form:"[28:23α]"},{surface_form:"λόγος",strong_trad:"G3056"},{surface_form:"[28:23β]"},{surface_form:"γῆ",strong_trad:"G1093"}];
+ const r=L.project(raw,tokens,ed);assert.equal(r.aligned,true);assert.equal(r.structured,true);
+ assert.equal(r.parts.map(p=>p.text).join(""),"[28:23α] λόγος [28:23β] γῆ");
+ assert.equal(r.tokens.length,2);assert.deepEqual(L.readingIssues(raw,tokens,ed,r),[]);
+});
+test("WH+: localizador parentético se mantiene; número aislado no se elimina",()=>{
+ const ed={id:"GRK_NT_WH_PLUS",language:"gr"},raw="(13:13) λόγοςG3056 N-NSM";
+ const r=L.project(raw,[],ed);assert.equal(r.aligned,true);assert.equal(r.parts.map(p=>p.text).join(""),"(13:13) λόγος");
+ assert.equal(L.project("λόγοςG3056 N-NSM 123",[],ed).aligned,false);
+});
+test("localizador no se consume entre palabra y anotación",()=>{
+ const ed={id:"GRK_OT_PLUS",language:"gr"},raw="λόγος[1:2α]G3056 N-NSM";
+ const r=L.project(raw,[],ed);assert.equal(r.aligned,false);assert.equal(r.parts.map(p=>p.text).join(""),raw);
+});
+
+test("SN-TO-07.5: varios análisis de una palabra preservan cada código y morfología",()=>{
+ const ed={id:"GRK_NT_WH_PLUS",language:"gr"};
+ const r=L.project("λόγοςG3056 N-NSM G3057 N-ASM καιG2532 COND",[],ed);
+ assert.equal(r.aligned,true);assert.equal(r.parts.map(p=>p.text).join(""),"λόγος και");
+ assert.deepEqual(L.codeLinks(r.tokens[0]),["G3056","G3057"]);
+ assert.deepEqual(L.tokenDetails(r.tokens[0]).morph,["N-NSM","N-ASM"]);
+ assert.deepEqual(L.tokenDetails(r.tokens[0]).analyses,[{sourceCode:"G3056",code:"G3056",morph:"N-NSM"},{sourceCode:"G3057",code:"G3057",morph:"N-ASM"}]);
+});
+test("SN-TO-07.5: Zacarías conserva encabezado editorial separado y no generaliza la excepción",()=>{
+ const raw="λόγοςG3056 N-NSM The Vision of the Lord",ed={id:"GRK_OT_PLUS",language:"gr",book:"ZEC"};
+ const r=L.project(raw,[],ed);assert.equal(r.aligned,true);assert.equal(r.parts.map(p=>p.text).join(""),"λόγος");assert.equal(r.editorialHeading,"The Vision of the Lord");assert.deepEqual(L.readingIssues(raw,[],ed,r),[]);
+ assert.equal(L.project(raw,[],{...ed,book:"GEN"}).aligned,false);
+});
+test("SN-TO-07.5: residuo RTF solo en la coordenada documentada",()=>{
+ const raw="2'ecבקרH1242",ed={id:"HEB_OT_PLUS",language:"he",book:"PSA",chapter:"59",verse:"17"};
+ const r=L.project(raw,[],ed);assert.equal(r.aligned,true);assert.equal(r.parts.map(p=>p.text).join(""),"בקר");assert.deepEqual(L.codeLinks(r.tokens[0]),["H1242"]);
+ assert.equal(L.project(raw,[],{...ed,verse:"18"}).aligned,false);
+});
+test("SN-TO-07.5: formas morfológicas de la fuente conservadas literalmente",()=>{
+ for(const morph of ["V-ùMI-2P","V] PAPGP","VF FAI3P","RI","GSM","COND"]){
+  const r=L.project("λόγοςG3056 "+morph,[],{id:"GRK_OT_PLUS",language:"gr"});
+  assert.equal(r.aligned,true);assert.equal(r.tokens[0].morph,morph);
+ }
 });
