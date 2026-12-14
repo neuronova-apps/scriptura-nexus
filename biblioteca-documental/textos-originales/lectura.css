@@ -62,3 +62,11 @@
 #to05Output .to08Layer small{color:var(--muted);font-size:.83rem;line-height:1.45}
 #to05Output .to05Verse .to08Layer p{font-family:inherit;font-size:1rem;line-height:1.7;white-space:pre-line;text-align:start;overflow-wrap:anywhere;margin:.2rem 0}
 @media(max-width:640px){#to05Output .to05Verse{column-gap:.45rem}#to05Output .to05Verse>.to05VerseLabel{min-width:1.5rem}#to05Output .to05Verse>.to08Layers{grid-column:1/-1}}
+
+/* SN-TO-09.3: contraste textual privado, dos fuentes, adaptable a móvil. */
+#to05Output .to09Pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+#to05Output .to09Source{min-width:0;border:1px solid var(--line);padding:.75rem;border-radius:7px}
+#to05Output .to09Source p[lang=he],#to05Output .to09Source p[lang=grc]{font-family:"Times New Roman",serif;font-size:1.25rem;line-height:1.8;text-align:start}
+#to05Output .to09Source p[dir=rtl]{text-align:right}
+#to05Output .to08Layers details p{font-family:inherit;font-size:.95rem;line-height:1.65}
+@media(max-width:640px){#to05Output .to09Pair{grid-template-columns:1fr}}
