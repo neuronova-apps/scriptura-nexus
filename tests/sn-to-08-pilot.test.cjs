@@ -33,3 +33,18 @@ test("ausencia del complemento local se distingue de traducción pendiente",()=>
  assert.match(src,/if\(!loaded\|\|!index\)/);
  assert.match(src,/Recuperar traducciones/);
 });
+
+test("muestra dual: vínculo de fuentes y fusión sin pérdida",async()=>{
+ const a=mk(1,1,"GEN.1.1","A"), b={...a,edition:"HEB_OT_PLUS",source_id:"HEB_OT_PLUS:GEN.1.1@1#s1",literal:"B",scope:"pilot_sample"}, c={...a,edition:"GRK_OT_PLUS",source_id:"GRK_OT_PLUS:GEN.1.1@1#s1",literal:"C",scope:"pilot_sample"};
+ const sources=[a,b,c].map((r,i)=>({source_id:r.source_id,witness:"original"+i}));
+ const analyses=[[0,1],[0,2],[1,2]].map(([i,j])=>({id:"pair"+i+j,source_ids:[sources[i].source_id,sources[j].source_id],type:"diferencia",explanation:"Contraste"}));
+ const p={schema:P.DUAL,rows:[a,b,c],contrasts:[{coordinate:"GEN.1.1",sources,analyses,detail:{specific_observation:"Observación",spanish_reference_note:"Referencia",interpretation_limits:"Pendiente"},lxx_warning:"Contraste, no traducción LXX"}]};
+ const v=P.validate(p);assert.equal(v.translated,3);assert.equal(v.bySource.size,3);
+ const actual={book:"GEN",chapters:new Map([["1",[{verse:"1",text:"original1"},{verse:"2",text:"otro"}]]])};
+ assert.equal(P.boundGroup([b],actual,v).get("GEN.1.1").literal,"B");
+ actual.chapters.get("1")[0].text="otro";assert.throws(()=>P.boundGroup([b],actual,v),/Testimonio/);
+ assert.deepEqual(P.merge(pack([a]),p),p);assert.deepEqual(P.merge(p,pack([a])),p);
+ const bad=structuredClone(p);bad.contrasts[0].analyses[0].source_ids[0]="missing";assert.throws(()=>P.validate(bad));
+ const missing=structuredClone(p);missing.contrasts=[];assert.throws(()=>P.validate(missing),/Muestra sin testimonio/);
+ const k=await crypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]);assert.deepEqual(await P.unseal(k,await P.seal(k,p)),p);
+});

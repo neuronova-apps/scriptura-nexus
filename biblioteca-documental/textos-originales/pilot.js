@@ -1,6 +1,6 @@
 "use strict";
 (function(root){const api=(function factory(root){
- const SCHEMA="SN-TO-08-PILOT-1",MAX=64*1024*1024,encoder=()=>new TextEncoder(),decoder=()=>new TextDecoder("utf-8",{fatal:true}),aad=()=>encoder().encode("SN-TO-08-PILOT-PRIVATE-1");
+ const SCHEMA="SN-TO-08-PILOT-1",DUAL="SN-TO-09-PILOT-1",MAX=64*1024*1024,encoder=()=>new TextEncoder(),decoder=()=>new TextDecoder("utf-8",{fatal:true}),aad=()=>encoder().encode("SN-TO-08-PILOT-PRIVATE-1");
  const codes=["NBLA","LBLA","NTV","NVI","DHH94I","TLA"],editions=["TAHOT","HEB_OT_PLUS","GRK_OT_PLUS","TAGNT","GRK_NT_WH_PLUS"],states=["EXACTA_DOCUMENTADA","COINCIDENCIA_NATIVA_PENDIENTE_DE_VALIDACION","AGRUPADA","DIVIDIDA"];
  const need=(v,m)=>{if(!v)throw Error(m)},coord=r=>[r.book,r.chapter,r.verse].join("."),id=r=>r.edition+":"+coord(r),guardNone=()=>{},refPattern=/^[A-Z0-9]{3}\.[1-9]\d*\.[1-9]\d*[a-z]?$/i;
  function validReference(code,book,x,y){
@@ -9,11 +9,13 @@
   return !!m&&m[1]===code&&m[2]===book&&y===m[2]+"."+m[3]+"."+m[5]&&/^[0-9]+[a-z]?(?:[-–][0-9]+[a-z]?)?(?:,[0-9]+[a-z]?(?:[-–][0-9]+[a-z]?)?)*$/i.test(m[5])
  }
  function validate(p){
-  need(p?.schema===SCHEMA&&Array.isArray(p.rows)&&p.rows.length>0&&p.rows.length<=130000,"Formato de traducciones incompatible");
-  const ids=new Set(),keys=new Set(),groups=new Map();let translated=0;
+  need([SCHEMA,DUAL].includes(p?.schema)&&Array.isArray(p.rows)&&p.rows.length>0&&p.rows.length<=130000,"Formato de traducciones incompatible");
+  const ids=new Set(),keys=new Set(),groups=new Map(),byId=new Map();let translated=0;
   for(const r of p.rows){
    need(r&&editions.includes(r.edition)&&typeof r.book==="string"&&typeof r.chapter==="string"&&typeof r.verse==="string"&&refPattern.test(coord(r))&&typeof r.source_id==="string"&&r.source_id.startsWith(id(r)+"@")&&/^\d+#s\d+$/.test(r.source_id.slice(id(r).length+1)),"Identidad no válida");
-   need(!ids.has(r.source_id)&&!keys.has(id(r)),"Ocurrencia repetida");ids.add(r.source_id);keys.add(id(r));
+   need(!ids.has(r.source_id)&&!keys.has(id(r)),"Ocurrencia repetida");ids.add(r.source_id);keys.add(id(r));byId.set(r.source_id,r);
+   need(r.scope===undefined||(p.schema===DUAL&&r.scope==="pilot_sample"&&r.edition!=="TAHOT"&&r.literal!==null),"Alcance de muestra inválido");
+   need(r.notes===undefined||(Array.isArray(r.notes)&&r.notes.length<=20&&r.notes.every(s=>typeof s==="string"&&s.length<=4000)),"Notas inválidas");
    need(typeof r.hebrew_coordinate==="string"&&refPattern.test(r.hebrew_coordinate)&&r.hebrew_coordinate.startsWith(r.book+"."),"Coordenada comparativa inválida");
    need(r.literal===null||(typeof r.literal==="string"&&r.literal.trim()&&r.literal.length<=20000),"Traducción no válida");
    need(r.review===(r.literal===null?"pendiente_traduccion":"pendiente_revision_humana")&&typeof r.reservation==="boolean","Estado de revisión incompatible");
@@ -24,7 +26,28 @@
    }
    if(r.literal)translated++;const b=r.edition+":"+r.book;if(!groups.has(b))groups.set(b,[]);groups.get(b).push(r)
   }
-  return {groups,translated}
+  const contrasts=new Map(),bySource=new Map(),witnesses=new Map();
+  const str=(s,max=20000)=>typeof s==="string"&&s.trim()&&s.length<=max;
+  const input=p.schema===DUAL?p.contrasts:[];
+  need(Array.isArray(input)&&input.length<=30000&&(p.schema===DUAL||p.contrasts===undefined),"Colección comparativa inválida");
+  for(const x of input){
+   need(x&&refPattern.test(x.coordinate)&&!contrasts.has(x.coordinate)&&Array.isArray(x.sources)&&x.sources.length===3&&Array.isArray(x.analyses)&&x.analyses.length===3,"Unidad comparativa inválida");
+   const eds=new Set(),si=new Set();
+   for(const s of x.sources){const r=byId.get(s?.source_id);need(r&&r.literal&&["TAHOT","HEB_OT_PLUS","GRK_OT_PLUS"].includes(r.edition)&&!eds.has(r.edition)&&!bySource.has(s.source_id)&&r.book===x.coordinate.split(".")[0]&&str(s.witness),"Fuente de contraste no válida");if(r.edition==="TAHOT")need(coord(r)===x.coordinate,"Ancla TAHOT incorrecta");eds.add(r.edition);si.add(s.source_id);bySource.set(s.source_id,x);witnesses.set(s.source_id,s.witness)}
+   const pairs=new Set(),aid=new Set();for(const m of x.analyses){need(m&&str(m.id,300)&&!aid.has(m.id)&&Array.isArray(m.source_ids)&&m.source_ids.length===2&&new Set(m.source_ids).size===2&&m.source_ids.every(s=>si.has(s))&&str(m.type,200)&&str(m.explanation),"Análisis comparativo inválido");const k=[...m.source_ids].sort().join("|");need(!pairs.has(k),"Par comparativo repetido");pairs.add(k);aid.add(m.id)}
+   need(x.detail&&["specific_observation","spanish_reference_note","interpretation_limits"].every(k=>str(x.detail[k]))&&str(x.lxx_warning),"Detalles explicativos inválidos");contrasts.set(x.coordinate,x)
+  }
+  for(const r of byId.values())if(r.scope==="pilot_sample")need(bySource.has(r.source_id),"Muestra sin testimonio ni contraste");
+  return {groups,translated,byId,contrasts,bySource,witnesses}
+ }
+ const norm=s=>String(s??"").normalize("NFC").replace(/\s+/gu," ").trim();
+ function boundGroup(rows,actual,index){
+  if(rows.every(r=>r.scope==="pilot_sample")){
+   const found=new Map();for(const r of rows){const a=(actual.chapters.get(r.chapter)||[]).filter(x=>x.verse===r.verse&&!x.omitted);need(a.length===1&&norm(a[0].text)===norm(index.witnesses.get(r.source_id)),"Testimonio de muestra no coincide con el original: "+r.source_id);found.set(coord(r),r)}return found
+  }
+  const bound=bindBook(rows,actual);
+  for(const [k,r] of bound){const w=index.witnesses.get(r.source_id);if(w){const [,ch,v]=k.split("."),a=(actual.chapters.get(ch)||[]).filter(x=>x.verse===v&&!x.omitted);need(a.length===1&&norm(a[0].text)===norm(w),"Testimonio no coincide con el original: "+r.source_id)}}
+  return bound
  }
  function bindBook(rows,actual){
   const original=new Set();for(const [ch,rr] of actual.chapters)for(const row of rr){const k=actual.book+"."+ch+"."+row.verse;need(!original.has(k),"Numeración original ambigua");original.add(k)}
@@ -40,7 +63,8 @@
    const refs={...old.references};for(const [c,m] of Object.entries(r.references)){need(!refs[c]||JSON.stringify(refs[c])===JSON.stringify(m),"Correspondencia distinta; requiere revisión");refs[c]=m}
    map.set(k,{...(old.literal?old:r),references:refs,reservation:old.reservation||r.reservation})
   }
-  const result={schema:SCHEMA,rows:[...map.values()]};validate(result);return result
+  const cm=new Map((left.contrasts||[]).map(x=>[x.coordinate,x]));for(const x of right.contrasts||[]){need(!cm.has(x.coordinate)||JSON.stringify(cm.get(x.coordinate))===JSON.stringify(x),"Contraste distinto; requiere revisión");cm.set(x.coordinate,x)}
+  const result=left.schema===DUAL||right.schema===DUAL?{schema:DUAL,rows:[...map.values()],contrasts:[...cm.values()]}:{schema:SCHEMA,rows:[...map.values()]};validate(result);return result
  }
  function targetTexts(code,m,data,C){
   const result=[];for(let i=0;i<m.occurrence_ids.length;i++){
@@ -53,7 +77,7 @@
   }
   return result.length?result:null
  }
- async function verifyBooks(p,key,guard,D){const index=validate(p),r=await D.SNTO04.openReader(key,guard);try{for(const [k,rows] of index.groups){guard();const [ed,b]=k.split(":");bindBook(rows,await D.SNTO05.load(r,ed,b))}guard();return index}finally{r.close()}}
+ async function verifyBooks(p,key,guard,D){const index=validate(p),r=await D.SNTO04.openReader(key,guard);try{for(const [k,rows] of index.groups){guard();const [ed,b]=k.split(":");boundGroup(rows,await D.SNTO05.load(r,ed,b),index)}guard();return index}finally{r.close()}}
  async function seal(key,p){const b=encoder().encode(JSON.stringify(p));need(b.length<=MAX,"Paquete demasiado grande");const iv=crypto.getRandomValues(new Uint8Array(12));try{return new Uint8Array(await new Blob([iv,await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:aad()},key,b)]).arrayBuffer())}finally{b.fill(0)}}
  async function unseal(key,b){need(b instanceof Uint8Array&&b.length>=29&&b.length<=MAX+28,"Copia cifrada incompatible");const raw=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.subarray(0,12),additionalData:aad()},key,b.subarray(12)));try{const p=JSON.parse(decoder().decode(raw));validate(p);return p}finally{raw.fill(0)}}
  function db(){return new Promise((ok,no)=>{const r=indexedDB.open("sn-to-08-pilot-private-v1",1);r.onupgradeneeded=()=>r.result.createObjectStore("data");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(Error("Almacenamiento de traducciones ocupado"))})}
@@ -71,34 +95,45 @@
   guard();await c.publish(new Blob([stored.bytes]),(n,m)=>{guard();status("Guardando traducciones cifradas "+n+" / "+m)},status,a.active?a.commit:null);
   const current=await c.availability(),b=new Uint8Array(await(await c.download(()=>guard(),current.commit)).arrayBuffer());need(await D.SNTO04.sha(b)===await D.SNTO04.sha(stored.bytes),"Huella remota distinta");await unseal(key,b);guard();return {...stored,active:true,commit:current.commit}
  }
- function createView({run,getKey,guard,loadBible}){
+ function createView({run,getKey,guard,loadBible,loadOriginal}){
   const node=(tag,t)=>{const x=document.createElement(tag);if(t!==undefined)x.textContent=t;return x},controls=node("div");controls.className="to08Controls fields";controls.hidden=true;const notice=node("p");notice.className="session-note";notice.hidden=true;document.getElementById("to05Output").before(controls,notice);
-  const boxes={},selects={};for(const [id,label,choices] of [["literal","Traducción literal",null],["formal","Referencia formal",["NBLA","LBLA"]],["context","Comprensión contextual",["NTV","NVI","DHH94I","TLA"]]]){
-   const wrap=node("div"),l=node("label"),i=node("input");i.type="checkbox";i.checked=true;l.append(i,document.createTextNode(" "+label));wrap.append(l);boxes[id]=i;
-   if(choices){const s=node("select");s.setAttribute("aria-label",label);for(const c of choices)s.append(new Option(c==="DHH94I"?"DHH":c,c));wrap.append(s);selects[id]=s}controls.append(wrap)
+  const mode=node("select");mode.setAttribute("aria-label","Modalidad de consulta");mode.append(new Option("Lectura bilingüe","reading"),new Option("Contraste textual","contrast"));const target=node("select");target.setAttribute("aria-label","Edición de contraste");const modeWrap=node("label");modeWrap.append(node("span","Modalidad de consulta"),mode);const targetWrap=node("label");targetWrap.append(node("span","Comparar con"),target);targetWrap.hidden=true;controls.append(modeWrap,targetWrap);
+  const details=node("input");details.type="checkbox";const detailLabel=node("label");detailLabel.append(details,document.createTextNode(" Detalles explicativos"));controls.append(detailLabel);
+  const boxes={},selects={},wrappers=[];for(const [id,label,choices] of [["literal","Traducción literal",null],["formal","Referencia formal",["NBLA","LBLA"]],["context","Comprensión contextual",["NTV","NVI","DHH94I","TLA"]]]){
+   const wrap=node("div"),l=node("label"),i=node("input");i.type="checkbox";i.checked=id!=="context";l.append(i,document.createTextNode(" "+label));wrap.append(l);boxes[id]=i;
+   if(choices){const s=node("select");s.setAttribute("aria-label",label);for(const c of choices)s.append(new Option(c==="DHH94I"?"DHH":c,c));wrap.append(s);selects[id]=s}controls.append(wrap);wrappers.push(wrap)
   }
-  let index=null,loaded=false,ctx=null,generation=0,cacheBook=null;const referenceCache=new Map();
+  let index=null,loaded=false,ctx=null,generation=0,cacheBook=null;const referenceCache=new Map(),originalCache=new Map();
   function clearContext(){generation++;ctx=null;controls.hidden=true;notice.hidden=true;notice.replaceChildren()}
-  function clear(){clearContext();index=null;loaded=false;cacheBook=null;referenceCache.clear()}
+  function clear(){clearContext();index=null;loaded=false;cacheBook=null;referenceCache.clear();originalCache.clear()}
   function paragraph(el,label,value,note){const block=node("div");block.className="to08Layer";block.append(node("small",label),node("p",value));if(note)block.append(node("small",note));el.append(block)}
+  const names={TAHOT:"TAHOT · Hebreo",HEB_OT_PLUS:"Hebrew OT+",GRK_OT_PLUS:"Greek OT+ · Septuaginta"};
+  function noteDetails(layer,label,values){const d=node("details");d.append(node("summary",label));for(const s of values.filter(Boolean))d.append(node("p",s));layer.append(d)}
+  async function alternate(r,valid){const k=r.edition+":"+r.book;if(!originalCache.has(k)){const data=await loadOriginal(r.edition,r.book);valid();const bound=boundGroup(index.groups.get(k),data,index);originalCache.set(k,{data,bound})}const {data,bound}=originalCache.get(k),matches=[...bound].filter(([,x])=>x.source_id===r.source_id);need(matches.length===1,"Correspondencia no comprobada");const [,ch,v]=matches[0][0].split(".");const row=(data.chapters.get(ch)||[]).find(x=>x.verse===v);need(row&&!row.omitted,"Original no disponible");const ed=root.SNTO05.edition(r.edition),projection=root.SNTO06.project(row.text,row.tokens,{...ed,book:r.book,chapter:ch,verse:v});return {row,ed,text:projection.aligned?projection.parts.map(x=>x.text).join(""):row.text}}
+  async function renderContrast(layer,r,valid){const unit=r&&index.bySource.get(r.source_id);if(!unit){paragraph(layer,"Contraste textual","Pasaje fuera de la muestra de contraste.");return}const other=unit.sources.map(s=>index.byId.get(s.source_id)).find(x=>x.edition===target.value);const analysis=unit.analyses.find(x=>x.source_ids.includes(r.source_id)&&x.source_ids.includes(other?.source_id));if(!other||!analysis){paragraph(layer,"Contraste textual","Correspondencia no disponible.");return}
+   const grid=node("div");grid.className="to09Pair";for(const x of [r,other]){const cell=node("div");cell.className="to09Source";const a=await alternate(x,valid);valid();cell.append(node("strong",names[x.edition]+" · "+x.book+" "+a.row.chapter+":"+a.row.verse));const text=node("p",a.text);text.dir=a.ed.language==="he"?"rtl":"ltr";text.lang=a.ed.language==="he"?"he":"grc";cell.append(text,node("p",x.literal));if(x.reservation||x.notes?.length)noteDetails(cell,"Reservas de la fuente",[(x.reservation?"Reserva textual documentada.":""),...(x.notes||[])]);grid.append(cell)}layer.append(grid);paragraph(layer,"Análisis comparativo",analysis.explanation,"Análisis de trabajo pendiente de revisión especializada humana.");noteDetails(layer,"Detalles del pasaje",Object.values(unit.detail));
+  }
   async function refresh(){
    const c=ctx,g=++generation;if(!c)return;const valid=()=>{guard();need(ctx===c&&g===generation,"Lectura sustituida")};
    try{
     valid();if(!loaded||!index){const stored=await local(getKey(),valid);index=stored?validate(stored.package):null;loaded=true}
     valid();notice.hidden=true;notice.replaceChildren();const list=index?.groups.get(c.edition+":"+c.book);controls.hidden=c.edition!=="TAHOT"&&!list;if(controls.hidden)return;
     if(!index){notice.hidden=false;const link=node("a","Recuperar traducciones");link.href="dispositivos/central/?destino=biblia#pilotPanel";notice.replaceChildren(document.createTextNode("El complemento español no está instalado en este dispositivo. "),link);return}
-    let bound=null,problem=false;if(list)try{bound=bindBook(list,c.data)}catch{problem=true}
-    if(cacheBook!==c.book){referenceCache.clear();cacheBook=c.book}
+    let bound=null,problem=false;if(list)try{bound=boundGroup(list,c.data,index)}catch{problem=true}
+    const available=Object.keys(names).filter(e=>e!==c.edition);modeWrap.hidden=!index.contrasts.size||!names[c.edition];if(modeWrap.hidden)mode.value="reading";const compare=mode.value==="contrast";const previous=target.value;target.replaceChildren(...available.map(e=>new Option(names[e],e)));if(available.includes(previous))target.value=previous;else if(available.includes("GRK_OT_PLUS"))target.value="GRK_OT_PLUS";targetWrap.hidden=!compare;for(const w of wrappers)w.hidden=compare;detailLabel.hidden=compare;
+    if(compare){for(let i=0;i<c.rows.length;i++){const row=c.rows[i],el=c.items[i];el.querySelector(".to08Layers")?.remove();const layer=node("div");layer.className="to08Layers";el.append(layer);try{await renderContrast(layer,bound?.get(c.book+"."+row.chapter+"."+row.verse),valid)}catch(e){valid();layer.replaceChildren();paragraph(layer,"Contraste textual","No se pudo comprobar la fuente: "+e.message)}}return}
+    if(cacheBook!==c.book){referenceCache.clear();originalCache.clear();cacheBook=c.book}
     const selected={};for(const id of ["formal","context"])if(boxes[id].checked&&bound){const code=selects[id].value;try{if(!referenceCache.has(code)){const v=await loadBible(code);valid();const b=v.data.index.books[c.book];if(b)referenceCache.set(code,{data:{index:{books:{[c.book]:{...b,position:0}}},raw:{books:[v.data.raw.books[b.position]]}}})}selected[id]=referenceCache.get(code)||null}catch{selected[id]=null}valid()}
     for(let i=0;i<c.rows.length;i++){const row=c.rows[i],el=c.items[i];el.querySelector(".to08Layers")?.remove();const layer=node("div");layer.className="to08Layers";el.append(layer);const r=bound?.get(c.book+"."+row.chapter+"."+row.verse);
-     if(boxes.literal.checked)paragraph(layer,"Traducción literal · Scriptura Nexus",r?.literal||(problem?"Correspondencia pendiente de comprobación":list?"Traducción literal pendiente":"Libro aún no incorporado al complemento"),r?.literal?"Traducción de trabajo pendiente de revisión especializada humana."+(r.reservation?" Reserva textual.":""):problem?"Correspondencia con el original pendiente de comprobación.":null);
-     for(const [id,label] of [["formal","Referencia formal"],["context","Comprensión contextual"]])if(boxes[id].checked){const code=selects[id].value,m=r?.references[code],data=selected[id]?.data,t=m&&data?targetTexts(code,m,data,root.SNPBibleCore):null;let note=null;if(t)note=m.semantic_reviewed?"Correspondencia revisada":m.status==="EXACTA_DOCUMENTADA"?"Correspondencia estructural documentada; revisión semántica pendiente.":m.status==="AGRUPADA"||m.status==="DIVIDIDA"?"Segmento agrupado o dividido; revisión semántica pendiente.":"Correspondencia numérica pendiente de validación.";paragraph(layer,(code==="DHH94I"?"DHH":code)+" · "+label,t?t.join("\n"):"Referencia aún no comprobada",note)}
+     if(boxes.literal.checked)paragraph(layer,"Traducción literal · Scriptura Nexus",r?.literal||(problem?"Correspondencia pendiente de comprobación":list?.every(x=>x.scope==="pilot_sample")?"Pasaje fuera de la muestra de traducción":list?"Traducción literal pendiente":"Libro aún no incorporado al complemento"),r?.literal?"Traducción de trabajo pendiente de revisión especializada humana."+(r.reservation?" Reserva textual.":""):problem?"Correspondencia con el original pendiente de comprobación.":null);
+     for(const [id,label] of [["formal","Referencia formal"],["context","Comprensión contextual"]])if(boxes[id].checked){const code=selects[id].value,m=r?.references[code],data=selected[id]?.data,t=m&&data?targetTexts(code,m,data,root.SNPBibleCore):null;let note=null;if(t)note=m.semantic_reviewed?"Correspondencia revisada":m.status==="EXACTA_DOCUMENTADA"?"Correspondencia estructural documentada; revisión semántica pendiente.":m.status==="AGRUPADA"||m.status==="DIVIDIDA"?"Segmento agrupado o dividido; revisión semántica pendiente.":"Correspondencia numérica pendiente de validación.";paragraph(layer,(code==="DHH94I"?"DHH":code)+" · "+label,t?t.join("\n"):r?"Referencia aún no comprobada":"Sin referencia en la muestra",note)}
+     const unit=r&&index.bySource.get(r.source_id);if(unit){if(r.edition==="GRK_OT_PLUS")layer.append(node("small",unit.lxx_warning));if(details.checked)noteDetails(layer,"Detalles explicativos",[...Object.values(unit.detail),...(r.notes||[])])}
     }
    }catch(e){if(ctx===c&&g===generation&&c.edition==="TAHOT"){controls.hidden=false;for(const el of c.items){el.querySelector(".to08Layers")?.remove();const l=node("div");l.className="to08Layers";paragraph(l,"Traducción literal","No disponible en este dispositivo");el.append(l)}}}
   }
-  for(const e of [...Object.values(boxes),...Object.values(selects)])e.onchange=()=>run(refresh);
+  for(const e of [...Object.values(boxes),...Object.values(selects),mode,target,details])e.onchange=()=>run(refresh);
   async function show(c){clearContext();ctx=c;await refresh()}
   return {show,clear,clearContext}
  }
- return {SCHEMA,validate,bindBook,merge,targetTexts,seal,unseal,importFile,restore,recoverLatest,publish,createView};
+ return {SCHEMA,DUAL,validate,bindBook,boundGroup,merge,targetTexts,seal,unseal,importFile,restore,recoverLatest,publish,createView};
 })(root);if(typeof module==="object"&&module.exports)module.exports=api;else root.SNTO08Pilot=api})(globalThis);

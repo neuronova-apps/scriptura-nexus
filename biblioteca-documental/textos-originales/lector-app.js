@@ -7,7 +7,7 @@
   let reader=null,data=null,contextBook=null,morphCatalog=null,lexicalResources=null,wordPanel=null,selectedButton=null,epoch=0;
   const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el};
   function opts(id,values,preferred){const el=$(id);el.replaceChildren(...values.map(([v,t])=>new Option(t,v)));if(values.some(([v])=>v===preferred))el.value=preferred}
-  const pilot=root.SNTO08Pilot?.createView({run,getKey:()=>docVault.sessionKey(),guard:()=>guard(epoch),loadBible});
+  const pilot=root.SNTO08Pilot?.createView({run,getKey:()=>docVault.sessionKey(),guard:()=>guard(epoch),loadBible,loadOriginal:async(ed,book)=>{const e=epoch,r=await ensure(e);const data=await M.load(r,ed,book);guard(e);return data}});
   function clearSelection(){pilot?.clearContext();closeWord();data=null;$("to05Output").replaceChildren();$("to05Status").textContent="";$("to05Recovery").hidden=true;for(const id of ["to05Edition","to05Book","to05Chapter","to05First","to05Last"])$(id).replaceChildren()}
   function clear(){epoch++;pilot?.clear();resetCor04();resetGloss();resetTagnt();resetContext();resetCoverage();resetAudit();clearSelection();reader?.close();reader=null;lxxReader?.close();lxxReader=null;lxxBook=null;contextBook=null;morphCatalog=null;lexicalResources=null;docVault.lock()}
   function reset(){clear();$("to05Language").value="es";$("to05Spanish").hidden=false;$("to05Original").hidden=true}
