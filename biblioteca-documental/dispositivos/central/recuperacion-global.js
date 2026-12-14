@@ -28,6 +28,19 @@
   const m=await T.read(c.prefix+"|manifest"),a=await T.read(c.outPrefix+"|manifest");if(m?.digest!==c.mh||a?.digest!==c.ah)throw Error("Manifiestos no conservados.");await T.unseal(key,c.prefix+"|manifest",m);await T.unseal(key,c.outPrefix+"|manifest",a);guard();try{D.localStorage.setItem(F.FLAG,"1")}catch{} 
  }
  async function executeModules(tasks,status=()=>{}){const results=[];for(const [name,fn] of tasks){status("Comprobando "+name+"…");try{await fn();results.push({name,ok:true})}catch(e){results.push({name,ok:false,error:error(e)})}}return results}
+ // Opening an existing local library is not a recovery or a collection audit.
+ async function openLocal({stores,biblePass,docsPass,remember},D=root){
+  const S=D.SNBDASession,BV=stores.find(s=>s.owner===BIBLE).v,V=stores.find(s=>s.owner===OWNER).v;
+  const bp=biblePass||docsPass,dp=docsPass||biblePass;
+  if(bp||dp){
+   if(!remember)throw Error("Para continuar a otra página sin repetir las frases, activa Mantener el acceso. Si prefieres una sesión manual, abre directamente el lector.");
+   const session=await S.start(V,OWNER,dp,bp,true,"unlock");
+   if(session.mode!=="trusted")throw Error(session.warning||"Este navegador no conservó la autorización local.");
+  }
+  const doc=await S.resume(V,OWNER),bib=await S.resume(BV,BIBLE);
+  if(!doc||!bib)throw Error("No se pudo reabrir la autorización guardada. Introduce las frases originales y conserva el acceso en este dispositivo.");
+  return {sessionVerified:true};
+ }
  async function restore({stores,token,biblePass,docsPass,remember,validate,status=()=>{}},D=root){
   const S=D.SNBDASession,P=D.SNBDAPortable,missing=[];for(const s of stores){const x=await s.v.inspect();if(!x.configured||x.files!==s.count)missing.push(s)}
   if(missing.length){status("Recuperando la biblioteca base…");const file=await D.SNBDAcentral.client(requireToken(token)).download((n,m)=>status("Biblioteca base: fragmento "+n+" / "+m)),snaps=await P.decode(file);if(snaps.length!==2||stores.some(s=>snaps.find(x=>x.owner===s.owner)?.entries.length!==s.count))throw Error("Inventario central incompatible.");for(const s of missing){const pass=s.owner===BIBLE?biblePass||docsPass:docsPass||biblePass;await s.v.recover(snaps.find(x=>x.owner===s.owner),pass,(id,b)=>validate(s,id,b))}}
@@ -45,9 +58,9 @@
   ],status)];
   if(D.SNTO04Recovery){try{const t=await D.SNTO04Recovery.restore(key,token,guard,status,D);if(t.active)results.push({name:"Textos bíblicos originales",ok:true})}catch(e){results.push({name:"Textos bíblicos originales",ok:false,error:error(e)})}}
   if(D.SNTOCOR04LXX){try{const x=await D.SNTOCOR04LXX.restore(key,token,guard,status,D);if(x.active)results.push({name:"Complemento lingüístico de la Septuaginta",ok:true})}catch(e){results.push({name:"Complemento lingüístico de la Septuaginta",ok:false,error:error(e)})}}
-  if(D.SNTO08Pilot){try{const p=await D.SNTO08Pilot.restore(key,token,guard,status,D);if(p.active)results.push({name:"Traducciones de textos originales",ok:true})}catch(e){results.push({name:"Traducciones de textos originales",ok:false,error:error(e)})}}
+  if(D.SNTO08Pilot){try{const p=await D.SNTO08Pilot.restore(key,token,guard,status,D);if(p.active)results.push({name:"Traducciones de textos originales",ok:true});else results.push({name:"Traducciones de textos originales (complemento opcional aún no disponible)",ok:true})}catch(e){results.push({name:"Traducciones de textos originales",ok:false,error:error(e)})}}
   let sessionVerified=false;if(session.mode!=="manual"){const freshV=D.SNPBibleVault(OWNER),freshB=D.SNPBibleVault(BIBLE);try{sessionVerified=!!(await S.resume(freshV,OWNER))&&!!(await S.resume(freshB,BIBLE))}finally{freshV.lock();freshB.lock()}}
   return {results,complete:results.every(x=>x.ok)&&sessionVerified,sessionVerified};
  }
- const api={restore,executeModules,collection,history,interlineal,names};if(typeof module==="object"&&module.exports)module.exports=api;else root.SNBDAAllRecovery=api;
+ const api={restore,openLocal,executeModules,collection,history,interlineal,names};if(typeof module==="object"&&module.exports)module.exports=api;else root.SNBDAAllRecovery=api;
 })(globalThis);

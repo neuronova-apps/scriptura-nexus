@@ -26,3 +26,10 @@ test("la traducción nunca amplía la columna del número del versículo",()=>{
  assert.match(css,/\.to05Verse>\.to08Layers\{grid-column:2;min-width:0;max-width:100%/);
  assert.match(css,/@media\(max-width:640px\)[^\n]*\.to05Verse>\.to08Layers\{grid-column:1\/-1\}/);
 });
+
+test("ausencia del complemento local se distingue de traducción pendiente",()=>{
+ const src=require("node:fs").readFileSync("biblioteca-documental/textos-originales/pilot.js","utf8");
+ assert.match(src,/El complemento español no está instalado en este dispositivo/);
+ assert.match(src,/if\(!loaded\|\|!index\)/);
+ assert.match(src,/Recuperar traducciones/);
+});
