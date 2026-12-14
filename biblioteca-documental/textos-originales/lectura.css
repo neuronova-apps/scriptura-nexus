@@ -95,3 +95,7 @@
 #to05Output .to08Layers details summary{cursor:pointer}
 #to05Output .to08Layers details p{font-family:inherit;font-size:.9rem;line-height:1.55;margin:.3rem 0}
 @media(max-width:640px){#to05Original .to08Controls,#to05Original .to08Controls.to09Comparing{grid-template-columns:1fr}#to05Output .to05Verse.to09Compared>.to08Layers{grid-column:1/-1;grid-row:2}#to05Output .to09Pair{grid-template-columns:1fr}}
+
+/* SN-TO-09.3.9: fragmentos literales cotejados, sin alterar textos ni botones. */
+#to05Output .to09Segment{background:#eed58a;color:#251c06;border-radius:2px;padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#to05Output .to09Translation details{overflow-wrap:anywhere}
