@@ -58,3 +58,18 @@ test("SN-TO-09.3.7: contraste sin duplicación y fichas en ambas fuentes",()=>{
  assert.match(l,/C.rowsAt\(sourceData,ch,row.verse\)/);
  assert.match(l,/sourceData.chapters.get\(ch\)/);
 });
+
+test("SN-TO-09.3.9: segmentos exactos, contraste por par y conservación de copias previas",()=>{
+ const a=mk(1,9,"GEN.1.9","A"),b={...a,edition:"HEB_OT_PLUS",source_id:"HEB_OT_PLUS:GEN.1.9@1#s1",literal:"B",scope:"pilot_sample"},c={...a,edition:"GRK_OT_PLUS",source_id:"GRK_OT_PLUS:GEN.1.9@1#s1",literal:"inicio fragmento final",scope:"pilot_sample"};
+ const sources=[a,b,c].map((r,i)=>({source_id:r.source_id,witness:i===2?"texto original comprobable":"original"+i}));
+ const analyses=[[0,1],[0,2],[1,2]].map(([i,j])=>({id:"pair"+i+j,source_ids:[sources[i].source_id,sources[j].source_id],type:"diferencia",explanation:"Contraste"}));
+ const old={schema:P.DUAL,rows:[a,b,c],contrasts:[{coordinate:"GEN.1.9",sources,analyses,detail:{specific_observation:"Observación",spanish_reference_note:"Referencia",interpretation_limits:"Pendiente"},lxx_warning:"Contraste"}]};
+ const s={source_id:c.source_id,against_source_id:a.source_id,original_expression:"original comprobable",literal_segment:"fragmento",type:"adicion_lxx"},p={...old,segments:[s]};
+ const idx=P.validate(p);assert.deepEqual(idx.segments.get(c.source_id+"|"+a.source_id),[s]);assert.equal(idx.segments.get(c.source_id+"|"+b.source_id),undefined);
+ assert.deepEqual(P.merge(old,p),p);assert.deepEqual(P.merge(p,old),p);assert.deepEqual(P.markedParts(c.literal,[s]),[{text:"inicio ",marked:false},{text:"fragmento",marked:true},{text:" final",marked:false}]);assert.equal(P.markedParts(c.literal,[s]).map(x=>x.text).join(""),c.literal);
+ assert.throws(()=>P.validate({...p,segments:[{...s,literal_segment:"inexistente"}]}),/Segmento no localizado/);
+ assert.throws(()=>P.validate({...p,segments:[{...s,original_expression:"inexistente"}]}),/Segmento no localizado/);
+ assert.throws(()=>P.validate({...p,segments:[{...s,against_source_id:"no existe"}]}),/Vínculo/);
+ assert.throws(()=>P.validate({...p,segments:[s,s]}),/repetido/);
+ assert.equal(P.uniqueFragment("a a","a"),false);
+});
