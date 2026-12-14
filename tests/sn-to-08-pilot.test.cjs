@@ -107,3 +107,13 @@ test("SN-TO-09.4.2-W: ausencia de numeración y testimonios nativos sin alineaci
  const actual={book:"GEN",chapters:new Map([["1",[{verse:"1",text:"testigo griego"}]]])};
  assert.equal(P.boundGroup([c],actual,idx).size,1);actual.chapters.get("1")[0].text="otro";assert.throws(()=>P.boundGroup([c],actual,idx),/Testimonio no coincide/);
 });
+
+test("SN-TO-SYNC-01: revisión local, invalidación del índice y acceso directo sin tocar sesión",()=>{
+ const fs=require("node:fs"),p=fs.readFileSync("biblioteca-documental/textos-originales/pilot.js","utf8"),a=fs.readFileSync("biblioteca-documental/dispositivos/central/app.js","utf8"),h=fs.readFileSync("biblioteca-documental/dispositivos/central/index.html","utf8");
+ assert.match(p,/s.put\(\{rev,bytes\},"collection"\);s.put\(rev,"revision"\)/);
+ assert.match(p,/currentRevision===null\|\|currentRevision!==loadedRevision\)invalidate/);
+ assert.match(p,/No se pudo abrir el complemento español/);
+ assert.match(p,/async function inspectLocal/);assert.match(p,/if\(!token\)return old\?/);
+ assert.match(a,/Y.inspectLocal\(session.key,session.guard\)/);assert.match(a,/showPilotLocal\(local\)/);
+ assert.match(h,/id="pilotCheck"/);assert.match(h,/id="pilotOpen" hidden/);assert.match(h,/pilot.js\?v=9/);
+});
