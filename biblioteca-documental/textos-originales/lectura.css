@@ -70,3 +70,28 @@
 #to05Output .to09Source p[dir=rtl]{text-align:right}
 #to05Output .to08Layers details p{font-family:inherit;font-size:.95rem;line-height:1.65}
 @media(max-width:640px){#to05Output .to09Pair{grid-template-columns:1fr}}
+
+/* SN-TO-09.3.7 · Controles y lectura de contraste. */
+#to05Original .to08Controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));align-items:start;gap:.65rem .85rem}
+#to05Original .to08Controls[hidden],#to05Original .to08Controls [hidden]{display:none!important}
+#to05Original .to08Controls .to09Selector{display:flex;flex-direction:column;align-items:stretch;gap:.3rem;min-width:0}
+#to05Original .to08Controls .to09Selector select{width:100%;min-width:0;max-width:100%}
+#to05Original .to08Controls .to09Option{display:grid;align-content:start;gap:.3rem;min-width:0}
+#to05Original .to08Controls .to09Option select{width:100%;max-width:100%}
+#to05Original .to08Controls .to09DetailsToggle{align-self:center}
+#to05Original .to08Controls.to09Comparing{grid-template-columns:repeat(2,minmax(0,1fr))}
+#to05Output .to05Verse.to09Compared>p,#to05Output .to05Verse.to09Compared>.to06Unaligned{display:none}
+#to05Output .to05Verse.to09Compared>.to08Layers{grid-row:1;grid-column:2}
+#to05Output .to09Pair{align-items:start;gap:.7rem}
+#to05Output .to09Source{display:grid;gap:.45rem}
+#to05Output .to09Original p[lang=he],#to05Output .to09Original p[lang=grc]{font:1.2rem/1.65 "Times New Roman",serif;margin:0}
+#to05Output .to09Original p[dir=rtl]{text-align:right}
+#to05Output .to05Verse .to09Translation{border-top:1px solid var(--line);padding-top:.45rem}
+#to05Output .to05Verse .to09Translation small{display:block;font-size:.83rem;color:var(--muted);margin-bottom:.25rem}
+#to05Output .to05Verse .to09Translation p{font-family:inherit;font-size:1rem;line-height:1.6;white-space:pre-line;margin:0}
+#to05Output .to09ComparisonNote{border-inline-start:2px solid var(--accent);padding-inline-start:.65rem}
+#to05Output .to09ComparisonNote .to08Layer{border-top:0}
+#to05Output .to08Layers details{font-size:.85rem;margin:.25rem 0}
+#to05Output .to08Layers details summary{cursor:pointer}
+#to05Output .to08Layers details p{font-family:inherit;font-size:.9rem;line-height:1.55;margin:.3rem 0}
+@media(max-width:640px){#to05Original .to08Controls,#to05Original .to08Controls.to09Comparing{grid-template-columns:1fr}#to05Output .to05Verse.to09Compared>.to08Layers{grid-column:1/-1;grid-row:2}#to05Output .to09Pair{grid-template-columns:1fr}}
