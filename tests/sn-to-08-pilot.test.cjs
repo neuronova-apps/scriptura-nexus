@@ -48,3 +48,13 @@ test("muestra dual: vínculo de fuentes y fusión sin pérdida",async()=>{
  const missing=structuredClone(p);missing.contrasts=[];assert.throws(()=>P.validate(missing),/Muestra sin testimonio/);
  const k=await crypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]);assert.deepEqual(await P.unseal(k,await P.seal(k,p)),p);
 });
+
+test("SN-TO-09.3.7: contraste sin duplicación y fichas en ambas fuentes",()=>{
+ const fs=require("node:fs"),p=fs.readFileSync("biblioteca-documental/textos-originales/pilot.js","utf8"),l=fs.readFileSync("biblioteca-documental/textos-originales/lector-app.js","utf8"),css=fs.readFileSync("biblioteca-documental/textos-originales/lectura.css","utf8");
+ assert.match(p,/renderOriginal\(original,item,a.row,a.ed,x.book,a.row.chapter,a.data\)/);
+ assert.match(p,/el.classList.add\("to09Compared"\)/);assert.match(p,/el.classList.remove\("to09Compared"\)/);
+ assert.match(css,/\.to09Compared>p[^\n]*display:none/);
+ assert.match(p,/Traducción literal · Scriptura Nexus/);assert.match(p,/noteDetails\(block,note.includes/);
+ assert.match(l,/C.rowsAt\(sourceData,ch,row.verse\)/);
+ assert.match(l,/sourceData.chapters.get\(ch\)/);
+});

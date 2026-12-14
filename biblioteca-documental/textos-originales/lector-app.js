@@ -7,7 +7,7 @@
   let reader=null,data=null,contextBook=null,morphCatalog=null,lexicalResources=null,wordPanel=null,selectedButton=null,epoch=0;
   const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el};
   function opts(id,values,preferred){const el=$(id);el.replaceChildren(...values.map(([v,t])=>new Option(t,v)));if(values.some(([v])=>v===preferred))el.value=preferred}
-  const pilot=root.SNTO08Pilot?.createView({run,getKey:()=>docVault.sessionKey(),guard:()=>guard(epoch),loadBible,loadOriginal:async(ed,book)=>{const e=epoch,r=await ensure(e);const data=await M.load(r,ed,book);guard(e);return data}});
+  const pilot=root.SNTO08Pilot?.createView({run,getKey:()=>docVault.sessionKey(),guard:()=>guard(epoch),loadBible,renderOriginal,closeWord,loadOriginal:async(ed,book)=>{const e=epoch,r=await ensure(e);const data=await M.load(r,ed,book);guard(e);return data}});
   function clearSelection(){pilot?.clearContext();closeWord();data=null;$("to05Output").replaceChildren();$("to05Status").textContent="";$("to05Recovery").hidden=true;for(const id of ["to05Edition","to05Book","to05Chapter","to05First","to05Last"])$(id).replaceChildren()}
   function clear(){epoch++;pilot?.clear();resetCor04();resetGloss();resetTagnt();resetContext();resetCoverage();resetAudit();clearSelection();reader?.close();reader=null;lxxReader?.close();lxxReader=null;lxxBook=null;contextBook=null;morphCatalog=null;lexicalResources=null;docVault.lock()}
   function reset(){clear();$("to05Language").value="es";$("to05Spanish").hidden=false;$("to05Original").hidden=true}
@@ -42,17 +42,17 @@
   function verses(){const values=M.labels(chapterRows()).map(v=>[v,v]);opts("to05First",[["","Capítulo completo"],...values],"");opts("to05Last",[["","Sin rango"],...values],"")}
 
   function closeWord(){if(selectedButton)selectedButton.setAttribute("aria-pressed","false");selectedButton=null;wordPanel?.remove();wordPanel=null}
-  function wordButton(token,text,item,row,ed,book,ch,index=-1){
+  function wordButton(token,text,item,row,ed,book,ch,index=-1,sourceData=data){
    const b=node("button",text);b.type="button";b.className="to06Word";b.setAttribute("aria-pressed","false");
    b.setAttribute("aria-label","Analizar palabra "+text);
-   b.onclick=()=>action(async e=>{await ensure(e);await showWord(e,token,b,item,row,ed,book,ch,index)});return b
+   b.onclick=()=>action(async e=>{await ensure(e);await showWord(e,token,b,item,row,ed,book,ch,index,sourceData)});return b
   }
-  async function parallelWord(e,row,ed,book,ch,index){
+  async function parallelWord(e,row,ed,book,ch,index,sourceData=data){
    const C=root.SNTOOPT03,did=C?.donorId(ed.id);
    if(!did||index<0)return {match:null,donor:null};
    const donor=M.edition(did),key=did+"|"+book;
    if(!contextBook||contextBook.key!==key){const value=await M.load(reader,did,book);guard(e);contextBook={key,value}}
-   const candidates=C.rowsAt(contextBook.value,ch,row.verse),current=C.rowsAt(data,ch,row.verse);
+   const candidates=C.rowsAt(contextBook.value,ch,row.verse),current=C.rowsAt(sourceData,ch,row.verse);
    if(candidates.length!==1||current.length!==1)return {match:null,donor};
    const result=C.compare(row,candidates[0],ed,donor,book,L);
    return {match:result.status==="verified"?result.matches[index]||null:null,donor}
@@ -176,7 +176,7 @@
     if(f.parallelNote)notice(d,f.parallelNote)
    }
   }
-  async function showWord(e,token,b,item,row,ed,book,ch,index=-1){
+  async function showWord(e,token,b,item,row,ed,book,ch,index=-1,sourceData=data){
    if(selectedButton===b){closeWord();return}
    guard(e);closeWord();
    const panel=document.createElement("section");panel.className="to06Analysis";panel.setAttribute("aria-label","Análisis de palabra");
@@ -193,7 +193,7 @@
    let R=base,match=null,donor=null,failures=[];
    try{R=await resources(e)}catch{guard(e);failures.push("recursos léxicos")}
    guard(e);if(wordPanel!==panel)return;
-   try{({match,donor}=await parallelWord(e,row,ed,book,ch,index))}catch{guard(e);failures.push("edición paralela")}
+   try{({match,donor}=await parallelWord(e,row,ed,book,ch,index,sourceData))}catch{guard(e);failures.push("edición paralela")}
    guard(e);if(wordPanel!==panel)return;
    let f=F.build(token,ed,L,E,R,match,donor);
    if(ed.id==="GRK_OT_PLUS"&&index>=0&&root.SNTOCOR04LXX){
@@ -204,7 +204,7 @@
      if(lxxReader){
       if(!lxxBook||lxxBook.book!==book)lxxBook={book,value:await lxxReader.book(book)};
       const p=L.project(row.text,row.tokens,{...ed,book,chapter:ch,verse:row.verse});
-      const records=chapterRows().filter(x=>x.verse===row.verse).length===1?X.bind(lxxBook.value,row,p,book):null;
+      const records=(sourceData.chapters.get(ch)||[]).filter(x=>x.verse===row.verse).length===1?X.bind(lxxBook.value,row,p,book):null;
       if(records?.[index])f=X.enrich(f,records[index])
      }
     }catch{guard(e);failures.push("complemento LXX")}
@@ -214,6 +214,24 @@
    status.textContent=failures.length?"No se pudo consultar: "+failures.join(", ")+". Se conserva la información disponible.":"";
    status.hidden=!failures.length
   }
+  function renderOriginal(container,item,row,e,book,ch,sourceData){
+    const p=node("p",row.omitted?"":row.text);p.dir=e.language==="he"?"rtl":"ltr";p.lang=e.language==="he"?"he":"grc";
+    if(row.omitted||!row.text.trim()){p.textContent=row.omitted?"Omisión editorial registrada.":"Texto no disponible en esta coordenada.";p.lang="es";p.dir="ltr"}
+    container.append(p);
+    if(!row.omitted&&row.text.trim()){
+     const aligned=L.project(row.text,row.tokens,{...e,book,chapter:ch,verse:row.verse});
+     const recovered=root.SNTOCOR01?.presentation(row.text,row.tokens,e,L,aligned);
+     if(aligned.aligned){p.replaceChildren(...aligned.parts.map(part=>part.token?wordButton(part.token,part.text,item,row,e,book,ch,aligned.tokens.indexOf(part.token),sourceData):document.createTextNode(part.text)))}
+     else if(recovered?.linked){p.replaceChildren(...recovered.parts.map(part=>part.token?wordButton(part.token,part.text,item,row,e,book,ch,-1,sourceData):document.createTextNode(part.text)))}
+     if(aligned.editorialHeading){const heading=node("p",aligned.editorialHeading);heading.lang="en";heading.dir="ltr";container.append(heading)}
+     else if(!aligned.aligned&&(recovered?recovered.unmatched.length:aligned.tokens.length)){
+      const words=document.createElement("details");words.className="to06Unaligned";words.append(node("summary",recovered?"Anotaciones adicionales o no vinculadas":"Palabras anotadas del versículo"));
+      const group=document.createElement("div");group.className="to06Tokens";group.dir=e.language==="he"?"rtl":"ltr";
+      for(const token of (recovered?recovered.unmatched:aligned.tokens))group.append(wordButton(token,L.surface(token),item,row,e,book,ch,-1,sourceData));
+      words.append(node("p",recovered?"Registros de TAGNT sin vínculo único con las palabras del texto conservado. No se incorporan como texto principal.":"La fuente contiene anotaciones que no se pueden separar con certeza; se conserva el original."),group);container.append(words)
+     }
+    }
+  }
   async function render(){
    closeWord();
    const e=M.edition($("to05Edition").value),book=$("to05Book").value,ch=$("to05Chapter").value,rows=M.select(chapterRows(),$("to05First").value,$("to05Last").value);
@@ -221,22 +239,7 @@
    for(const row of rows){
     const item=document.createElement("div");item.className="to05Verse";
     const marker=node("span",row.verse);marker.className="to05VerseLabel";marker.dir="ltr";
-    const p=node("p",row.omitted?"":row.text);p.dir=e.language==="he"?"rtl":"ltr";p.lang=e.language==="he"?"he":"grc";
-    if(row.omitted||!row.text.trim()){p.textContent=row.omitted?"Omisión editorial registrada.":"Texto no disponible en esta coordenada.";p.lang="es";p.dir="ltr"}
-    item.append(marker,p);
-    if(!row.omitted&&row.text.trim()){
-     const aligned=L.project(row.text,row.tokens,{...e,book,chapter:ch,verse:row.verse});
-     const recovered=root.SNTOCOR01?.presentation(row.text,row.tokens,e,L,aligned);
-     if(aligned.aligned){p.replaceChildren(...aligned.parts.map(part=>part.token?wordButton(part.token,part.text,item,row,e,book,ch,aligned.tokens.indexOf(part.token)):document.createTextNode(part.text)))}
-     else if(recovered?.linked){p.replaceChildren(...recovered.parts.map(part=>part.token?wordButton(part.token,part.text,item,row,e,book,ch):document.createTextNode(part.text)))}
-     if(aligned.editorialHeading){const heading=node("p",aligned.editorialHeading);heading.lang="en";heading.dir="ltr";item.append(heading)}
-     else if(!aligned.aligned&&(recovered?recovered.unmatched.length:aligned.tokens.length)){
-      const words=document.createElement("details");words.className="to06Unaligned";words.append(node("summary",recovered?"Anotaciones adicionales o no vinculadas":"Palabras anotadas del versículo"));
-      const group=document.createElement("div");group.className="to06Tokens";group.dir=e.language==="he"?"rtl":"ltr";
-      for(const token of (recovered?recovered.unmatched:aligned.tokens))group.append(wordButton(token,L.surface(token),item,row,e,book,ch));
-      words.append(node("p",recovered?"Registros de TAGNT sin vínculo único con las palabras del texto conservado. No se incorporan como texto principal.":"La fuente contiene anotaciones que no se pueden separar con certeza; se conserva el original."),group);item.append(words)
-     }
-    }
+    item.append(marker);renderOriginal(item,item,row,e,book,ch,data);
     items.push(item);frag.append(item)
    }
    $("to05Output").replaceChildren(frag);$("to05Status").textContent=rows.length+" registros · Numeración original de la edición.";await pilot?.show({edition:e.id,book,data,rows,items});
