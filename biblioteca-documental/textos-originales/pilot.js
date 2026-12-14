@@ -3,6 +3,11 @@
  const SCHEMA="SN-TO-08-PILOT-1",MAX=64*1024*1024,encoder=()=>new TextEncoder(),decoder=()=>new TextDecoder("utf-8",{fatal:true}),aad=()=>encoder().encode("SN-TO-08-PILOT-PRIVATE-1");
  const codes=["NBLA","LBLA","NTV","NVI","DHH94I","TLA"],editions=["TAHOT","HEB_OT_PLUS","GRK_OT_PLUS","TAGNT","GRK_NT_WH_PLUS"],states=["EXACTA_DOCUMENTADA","COINCIDENCIA_NATIVA_PENDIENTE_DE_VALIDACION","AGRUPADA","DIVIDIDA"];
  const need=(v,m)=>{if(!v)throw Error(m)},coord=r=>[r.book,r.chapter,r.verse].join("."),id=r=>r.edition+":"+coord(r),guardNone=()=>{},refPattern=/^[A-Z0-9]{3}\.[1-9]\d*\.[1-9]\d*[a-z]?$/i;
+ function validReference(code,book,x,y){
+  if(typeof x!=="string"||typeof y!=="string"||x.length>8192||y.length>8192)return false;
+  const m=/^([^:]+):([A-Z0-9]{3})\.([1-9]\d*)@([1-9]\d*)\.([^@]+)@([1-9]\d*)#s([1-9]\d*)$/.exec(x);
+  return !!m&&m[1]===code&&m[2]===book&&y===m[2]+"."+m[3]+"."+m[5]&&/^[0-9]+[a-z]?(?:[-–][0-9]+[a-z]?)?(?:,[0-9]+[a-z]?(?:[-–][0-9]+[a-z]?)?)*$/i.test(m[5])
+ }
  function validate(p){
   need(p?.schema===SCHEMA&&Array.isArray(p.rows)&&p.rows.length>0&&p.rows.length<=130000,"Formato de traducciones incompatible");
   const ids=new Set(),keys=new Set(),groups=new Map();let translated=0;
@@ -15,7 +20,7 @@
    need(r.references&&typeof r.references==="object"&&!Array.isArray(r.references),"Referencias inválidas");
    for(const [c,m] of Object.entries(r.references)){
     need(codes.includes(c)&&m&&states.includes(m.status)&&typeof m.semantic_reviewed==="boolean"&&Array.isArray(m.occurrence_ids)&&Array.isArray(m.coordinates)&&m.occurrence_ids.length>0&&m.occurrence_ids.length===m.coordinates.length&&m.occurrence_ids.length<=20,"Correspondencia no válida");
-    for(let i=0;i<m.occurrence_ids.length;i++){const x=m.occurrence_ids[i],y=m.coordinates[i];need(typeof x==="string"&&x.startsWith(c+":")&&x.length<=180&&typeof y==="string"&&y.startsWith(r.book+".")&&y.length<=80,"Referencia fuera del libro")}
+    for(let i=0;i<m.occurrence_ids.length;i++){const x=m.occurrence_ids[i],y=m.coordinates[i];need(validReference(c,r.book,x,y),"Referencia incompatible con edición, libro o segmento: "+r.source_id+" · "+c)}
    }
    if(r.literal)translated++;const b=r.edition+":"+r.book;if(!groups.has(b))groups.set(b,[]);groups.get(b).push(r)
   }
