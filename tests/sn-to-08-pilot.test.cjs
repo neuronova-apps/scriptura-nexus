@@ -73,3 +73,23 @@ test("SN-TO-09.3.9: segmentos exactos, contraste por par y conservación de copi
  assert.throws(()=>P.validate({...p,segments:[s,s]}),/repetido/);
  assert.equal(P.uniqueFragment("a a","a"),false);
 });
+
+test("SN-TO-09.4.1-W: promoción de muestra y ausencia con paralelo sin duplicar la fuente",()=>{
+ const a=mk(1,1,"GEN.1.1","A"),d=mk(1,2,"GEN.1.2","D");
+ const b={...a,edition:"HEB_OT_PLUS",source_id:"HEB_OT_PLUS:GEN.1.1@1#s1",scope:"pilot_sample"},c={...a,edition:"GRK_OT_PLUS",source_id:"GRK_OT_PLUS:GEN.1.1@1#s1",scope:"pilot_sample"},e={...d,edition:"HEB_OT_PLUS",source_id:"HEB_OT_PLUS:GEN.1.2@1#s1"};
+ const sources=[a,b,c].map(r=>({source_id:r.source_id,witness:"testimonio "+r.source_id})),detail={specific_observation:"Observación",spanish_reference_note:"Referencia",interpretation_limits:"Pendiente"};
+ const analyses=[[0,1],[0,2],[1,2]].map(([i,j])=>({id:"pair"+i+j,source_ids:[sources[i].source_id,sources[j].source_id],type:"diferencia",explanation:"Contraste"}));
+ const unit={coordinate:"GEN.1.1",sources,analyses,detail,lxx_warning:"Comparación"};
+ const old={schema:P.DUAL,rows:[a,d,b,c],contrasts:[unit]};
+ const fullRows=[a,d,b,c,e].map(r=>{const x={...r};delete x.scope;return x});
+ const absent={coordinate:"GEN.1.2",sources:[d,e].map(r=>({source_id:r.source_id,witness:"testimonio "+r.source_id})),analyses:[{id:"hebrew",source_ids:[d.source_id,e.source_id],type:"par",explanation:"Contraste hebreo"}],detail,lxx_warning:"Comparación",related:{source_id:c.source_id,explanation:"Paralelo transpuesto"}};
+ const full={schema:P.DUAL,rows:fullRows,contrasts:[unit,absent]};
+ assert.equal(P.validate(full).translated,5);assert.equal(P.validate(full).bySource.size,5);
+ for(const combined of [P.merge(old,full),P.merge(full,old)]){assert.equal(combined.rows.length,5);assert.ok(combined.rows.every(r=>r.scope===undefined));assert.equal(combined.contrasts.length,2);assert.deepEqual(combined.contrasts[1],absent)}
+ assert.throws(()=>P.validate({...full,contrasts:[unit,{...absent,related:{...absent.related,source_id:b.source_id}}]}),/Paralelo griego/);
+ assert.throws(()=>P.validate({...full,contrasts:[unit,{...absent,related:undefined}]}),/Unidad comparativa/);
+ assert.throws(()=>P.validate({...full,rows:[a,d,b,{...c,scope:undefined},e]}),/Alcances mezclados/);
+ const actual={book:"GEN",chapters:new Map([["1",[{verse:"1",text:sources[1].witness},{verse:"2",text:absent.sources[1].witness}]]])};
+ assert.equal(P.boundGroup(fullRows.filter(r=>r.edition==="HEB_OT_PLUS"),actual,P.validate(full)).size,2);
+ actual.chapters.get("1").pop();assert.throws(()=>P.boundGroup(fullRows.filter(r=>r.edition==="HEB_OT_PLUS"),actual,P.validate(full)),/inventario completo/);
+});
