@@ -93,3 +93,17 @@ test("SN-TO-09.4.1-W: promoción de muestra y ausencia con paralelo sin duplicar
  assert.equal(P.boundGroup(fullRows.filter(r=>r.edition==="HEB_OT_PLUS"),actual,P.validate(full)).size,2);
  actual.chapters.get("1").pop();assert.throws(()=>P.boundGroup(fullRows.filter(r=>r.edition==="HEB_OT_PLUS"),actual,P.validate(full)),/inventario completo/);
 });
+
+test("SN-TO-09.4.2-W: ausencia de numeración y testimonios nativos sin alineación",()=>{
+ const a=mk(1,1,"GEN.1.1","A"),d=mk(1,2,"GEN.1.2","D");
+ const b={...a,edition:"HEB_OT_PLUS",source_id:"HEB_OT_PLUS:GEN.1.1@1#s1"},e={...d,edition:"HEB_OT_PLUS",source_id:"HEB_OT_PLUS:GEN.1.2@1#s1"},c={...a,edition:"GRK_OT_PLUS",source_id:"GRK_OT_PLUS:GEN.1.1@1#s1"};
+ const detail={specific_observation:"Observación",spanish_reference_note:"Referencia",interpretation_limits:"Pendiente"};
+ const unit=(r,h,status)=>({coordinate:"GEN.1."+r.verse,sources:[r,h].map(x=>({source_id:x.source_id,witness:"texto "+x.source_id})),analyses:[{id:"par",source_ids:[r.source_id,h.source_id],type:"hebreo",explanation:"Contraste hebreo"}],detail,lxx_warning:"Sin equivalencia griega comprobada",unresolved:{status,native_coordinate:"GEN.1."+r.verse,explanation:"No implica ausencia de contenido"}});
+ const p={schema:P.DUAL,rows:[a,b,c,d,e],contrasts:[unit(a,b,"alignment_pending"),unit(d,e,"native_coordinate_absent")],unpaired:[{source_id:c.source_id,witness:"testigo griego",explanation:"Alineación pendiente"}]};
+ const idx=P.validate(p);assert.equal(idx.translated,5);assert.equal(idx.unpaired.size,1);assert.equal(idx.witnesses.get(c.source_id),"testigo griego");assert.equal(idx.bySource.has(c.source_id),false);
+ assert.deepEqual(P.merge(p,p),p);
+ assert.throws(()=>P.validate({...p,contrasts:[unit(a,b,"native_coordinate_absent"),p.contrasts[1]]}),/coordenada griega existe/);
+ assert.throws(()=>P.validate({...p,unpaired:[{...p.unpaired[0],source_id:b.source_id}]}),/Testimonio sin contraste/);
+ const actual={book:"GEN",chapters:new Map([["1",[{verse:"1",text:"testigo griego"}]]])};
+ assert.equal(P.boundGroup([c],actual,idx).size,1);actual.chapters.get("1")[0].text="otro";assert.throws(()=>P.boundGroup([c],actual,idx),/Testimonio no coincide/);
+});
