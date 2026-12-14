@@ -115,5 +115,17 @@ test("SN-TO-SYNC-01: revisión local, invalidación del índice y acceso directo
  assert.match(p,/No se pudo abrir el complemento español/);
  assert.match(p,/async function inspectLocal/);assert.match(p,/if\(!token\)return old\?/);
  assert.match(a,/Y.inspectLocal\(session.key,session.guard\)/);assert.match(a,/showPilotLocal\(local\)/);
- assert.match(h,/id="pilotCheck"/);assert.match(h,/id="pilotOpen" hidden/);assert.match(h,/pilot.js\?v=9/);
+ assert.match(h,/id="pilotCheck"/);assert.match(h,/id="pilotOpen" hidden/);assert.match(h,/pilot.js\?v=10/);
+});
+
+test("SN-TO-SYNC-02: comprobación exacta de copia cifrada y sincronización con credencial capturada",()=>{
+ const fs=require("node:fs"),p=fs.readFileSync("biblioteca-documental/textos-originales/pilot.js","utf8"),a=fs.readFileSync("biblioteca-documental/dispositivos/central/app.js","utf8"),h=fs.readFileSync("biblioteca-documental/dispositivos/central/index.html","utf8");
+ assert.equal(P.sameBytes(new Uint8Array([1,2]),new Uint8Array([1,2])),true);
+ assert.equal(P.sameBytes(new Uint8Array([1,2]),new Uint8Array([1,3])),false);
+ assert.equal(P.sameBytes(new Uint8Array([1]),new Uint8Array([1,2])),false);
+ assert.match(p,/back&&sameBytes\(back.bytes,bytes\)/);assert.match(p,/durability:"strict"/);
+ assert.match(a,/file=\$\("pilotFile"\).files\[0\],token=pilotToken\(\),allowed=/);
+ assert.match(a,/await Y.importFile\(file,key,guard,window,ps\)/);
+ assert.match(a,/return await Y.publish\(key,token,guard,ps\)/);
+ assert.match(a,/\$\("pilotToken"\).value=""/);assert.match(h,/id="pilotToken"/);assert.match(h,/Guardar y sincronizar/);
 });
