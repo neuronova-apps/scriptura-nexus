@@ -72,25 +72,26 @@
   const current=await c.availability(),b=new Uint8Array(await(await c.download(()=>guard(),current.commit)).arrayBuffer());need(await D.SNTO04.sha(b)===await D.SNTO04.sha(stored.bytes),"Huella remota distinta");await unseal(key,b);guard();return {...stored,active:true,commit:current.commit}
  }
  function createView({run,getKey,guard,loadBible}){
-  const node=(tag,t)=>{const x=document.createElement(tag);if(t!==undefined)x.textContent=t;return x},controls=node("div");controls.className="to08Controls fields";controls.hidden=true;document.getElementById("to05Output").before(controls);
+  const node=(tag,t)=>{const x=document.createElement(tag);if(t!==undefined)x.textContent=t;return x},controls=node("div");controls.className="to08Controls fields";controls.hidden=true;const notice=node("p");notice.className="session-note";notice.hidden=true;document.getElementById("to05Output").before(controls,notice);
   const boxes={},selects={};for(const [id,label,choices] of [["literal","Traducción literal",null],["formal","Referencia formal",["NBLA","LBLA"]],["context","Comprensión contextual",["NTV","NVI","DHH94I","TLA"]]]){
    const wrap=node("div"),l=node("label"),i=node("input");i.type="checkbox";i.checked=true;l.append(i,document.createTextNode(" "+label));wrap.append(l);boxes[id]=i;
    if(choices){const s=node("select");s.setAttribute("aria-label",label);for(const c of choices)s.append(new Option(c==="DHH94I"?"DHH":c,c));wrap.append(s);selects[id]=s}controls.append(wrap)
   }
   let index=null,loaded=false,ctx=null,generation=0,cacheBook=null;const referenceCache=new Map();
-  function clearContext(){generation++;ctx=null;controls.hidden=true}
+  function clearContext(){generation++;ctx=null;controls.hidden=true;notice.hidden=true;notice.replaceChildren()}
   function clear(){clearContext();index=null;loaded=false;cacheBook=null;referenceCache.clear()}
   function paragraph(el,label,value,note){const block=node("div");block.className="to08Layer";block.append(node("small",label),node("p",value));if(note)block.append(node("small",note));el.append(block)}
   async function refresh(){
    const c=ctx,g=++generation;if(!c)return;const valid=()=>{guard();need(ctx===c&&g===generation,"Lectura sustituida")};
    try{
-    valid();if(!loaded){const stored=await local(getKey(),valid);index=stored?validate(stored.package):null;loaded=true}
-    valid();const list=index?.groups.get(c.edition+":"+c.book);controls.hidden=c.edition!=="TAHOT"&&!list;if(controls.hidden)return;
+    valid();if(!loaded||!index){const stored=await local(getKey(),valid);index=stored?validate(stored.package):null;loaded=true}
+    valid();notice.hidden=true;notice.replaceChildren();const list=index?.groups.get(c.edition+":"+c.book);controls.hidden=c.edition!=="TAHOT"&&!list;if(controls.hidden)return;
+    if(!index){notice.hidden=false;const link=node("a","Recuperar traducciones");link.href="dispositivos/central/?destino=biblia#pilotPanel";notice.replaceChildren(document.createTextNode("El complemento español no está instalado en este dispositivo. "),link);return}
     let bound=null,problem=false;if(list)try{bound=bindBook(list,c.data)}catch{problem=true}
     if(cacheBook!==c.book){referenceCache.clear();cacheBook=c.book}
     const selected={};for(const id of ["formal","context"])if(boxes[id].checked&&bound){const code=selects[id].value;try{if(!referenceCache.has(code)){const v=await loadBible(code);valid();const b=v.data.index.books[c.book];if(b)referenceCache.set(code,{data:{index:{books:{[c.book]:{...b,position:0}}},raw:{books:[v.data.raw.books[b.position]]}}})}selected[id]=referenceCache.get(code)||null}catch{selected[id]=null}valid()}
     for(let i=0;i<c.rows.length;i++){const row=c.rows[i],el=c.items[i];el.querySelector(".to08Layers")?.remove();const layer=node("div");layer.className="to08Layers";el.append(layer);const r=bound?.get(c.book+"."+row.chapter+"."+row.verse);
-     if(boxes.literal.checked)paragraph(layer,"Traducción literal · Scriptura Nexus",r?.literal||"Traducción literal pendiente",r?.literal?"Traducción de trabajo pendiente de revisión especializada humana."+(r.reservation?" Reserva textual.":""):problem?"Correspondencia con el original pendiente de comprobación.":null);
+     if(boxes.literal.checked)paragraph(layer,"Traducción literal · Scriptura Nexus",r?.literal||(problem?"Correspondencia pendiente de comprobación":list?"Traducción literal pendiente":"Libro aún no incorporado al complemento"),r?.literal?"Traducción de trabajo pendiente de revisión especializada humana."+(r.reservation?" Reserva textual.":""):problem?"Correspondencia con el original pendiente de comprobación.":null);
      for(const [id,label] of [["formal","Referencia formal"],["context","Comprensión contextual"]])if(boxes[id].checked){const code=selects[id].value,m=r?.references[code],data=selected[id]?.data,t=m&&data?targetTexts(code,m,data,root.SNPBibleCore):null;let note=null;if(t)note=m.semantic_reviewed?"Correspondencia revisada":m.status==="EXACTA_DOCUMENTADA"?"Correspondencia estructural documentada; revisión semántica pendiente.":m.status==="AGRUPADA"||m.status==="DIVIDIDA"?"Segmento agrupado o dividido; revisión semántica pendiente.":"Correspondencia numérica pendiente de validación.";paragraph(layer,(code==="DHH94I"?"DHH":code)+" · "+label,t?t.join("\n"):"Referencia aún no comprobada",note)}
     }
    }catch(e){if(ctx===c&&g===generation&&c.edition==="TAHOT"){controls.hidden=false;for(const el of c.items){el.querySelector(".to08Layers")?.remove();const l=node("div");l.className="to08Layers";paragraph(l,"Traducción literal","No disponible en este dispositivo");el.append(l)}}}
