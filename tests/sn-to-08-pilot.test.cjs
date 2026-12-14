@@ -17,3 +17,12 @@ test("TLA: agrupaciones largas legítimas y rechazo de referencias cruzadas",()=
   r.references.TLA=altered;assert.throws(()=>P.validate(pack([r])),/Referencia incompatible/);
  }
 });
+
+test("la traducción nunca amplía la columna del número del versículo",()=>{
+ const css=require("node:fs").readFileSync("biblioteca-documental/textos-originales/lectura.css","utf8");
+ assert.match(css,/#to05Output \.to05Verse\{grid-template-columns:max-content minmax\(0,1fr\);align-items:start\}/);
+ assert.match(css,/\.to05Verse>\.to05VerseLabel\{grid-column:1;grid-row:1/);
+ assert.match(css,/\.to05Verse>p:first-of-type\{grid-column:2;grid-row:1;min-width:0/);
+ assert.match(css,/\.to05Verse>\.to08Layers\{grid-column:2;min-width:0;max-width:100%/);
+ assert.match(css,/@media\(max-width:640px\)[^\n]*\.to05Verse>\.to08Layers\{grid-column:1\/-1\}/);
+});
