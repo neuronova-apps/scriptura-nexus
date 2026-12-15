@@ -91,17 +91,24 @@
   need(n||a,"Coordenadas incompatibles con el original local");need(!(n&&a&&native.some((k,i)=>k!==alt[i])),"Dos versificaciones posibles sin vínculo inequívoco");
   return new Map(rows.map((r,i)=>[(n?native:alt)[i],r]))
  }
+ // Compare JSON values, not object-property insertion order. Array order remains meaningful.
+ function equalJSON(a,b){
+  if(a===b)return true;
+  if(!a||!b||typeof a!=="object"||typeof b!=="object")return false;
+  if(Array.isArray(a)||Array.isArray(b))return Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((v,i)=>equalJSON(v,b[i]));
+  const keys=Object.keys(a);return keys.length===Object.keys(b).length&&keys.every(k=>Object.prototype.hasOwnProperty.call(b,k)&&equalJSON(a[k],b[k]))
+ }
  function merge(left,right){
   validate(right);if(!left)return right;validate(left);const map=new Map(left.rows.map(r=>[id(r),r]));
   for(const r of right.rows){const k=id(r),old=map.get(k);if(!old){map.set(k,r);continue}
    need(old.source_id===r.source_id&&old.hebrew_coordinate===r.hebrew_coordinate,"Coordenada distinta");need(!old.literal||!r.literal||old.literal===r.literal,"Traducciones distintas; no se sobrescribirá");
-   const refs={...old.references};for(const [c,m] of Object.entries(r.references)){need(!refs[c]||JSON.stringify(refs[c])===JSON.stringify(m),"Correspondencia distinta; requiere revisión");refs[c]=m}
+   const refs={...old.references};for(const [c,m] of Object.entries(r.references)){need(!refs[c]||equalJSON(refs[c],m),"Correspondencia distinta; requiere revisión");if(!refs[c])refs[c]=m}
    const merged={...(old.literal?old:r),references:refs,reservation:old.reservation||r.reservation};if(old.scope===undefined||r.scope===undefined)delete merged.scope;map.set(k,merged)
   }
-  const cm=new Map((left.contrasts||[]).map(x=>[x.coordinate,x]));for(const x of right.contrasts||[]){need(!cm.has(x.coordinate)||JSON.stringify(cm.get(x.coordinate))===JSON.stringify(x),"Contraste distinto; requiere revisión");cm.set(x.coordinate,x)}
-  const sm=new Map((left.segments||[]).map(s=>[segmentKey(s),s]));for(const s of right.segments||[]){const k=segmentKey(s);need(!sm.has(k)||JSON.stringify(sm.get(k))===JSON.stringify(s),"Segmento distinto; requiere revisión");sm.set(k,s)}
-  const um=new Map((left.unpaired||[]).map(u=>[u.source_id,u]));for(const u of right.unpaired||[]){need(!um.has(u.source_id)||JSON.stringify(um.get(u.source_id))===JSON.stringify(u),"Testimonio sin contraste distinto");um.set(u.source_id,u)}
-  const result=left.schema===DUAL||right.schema===DUAL?{schema:DUAL,rows:[...map.values()],contrasts:[...cm.values()]}:{schema:SCHEMA,rows:[...map.values()]};if(sm.size)result.segments=[...sm.values()];if(um.size)result.unpaired=[...um.values()];const lc=left.alignmentCorrection,rc=right.alignmentCorrection;need(!lc||!rc||JSON.stringify(lc)===JSON.stringify(rc),"Rectificaciones distintas; requiere revisión");if(lc||rc)result.alignmentCorrection=lc||rc;validate(result);return result
+  const cm=new Map((left.contrasts||[]).map(x=>[x.coordinate,x]));for(const x of right.contrasts||[]){need(!cm.has(x.coordinate)||equalJSON(cm.get(x.coordinate),x),"Contraste distinto; requiere revisión");if(!cm.has(x.coordinate))cm.set(x.coordinate,x)}
+  const sm=new Map((left.segments||[]).map(s=>[segmentKey(s),s]));for(const s of right.segments||[]){const k=segmentKey(s);need(!sm.has(k)||equalJSON(sm.get(k),s),"Segmento distinto; requiere revisión");if(!sm.has(k))sm.set(k,s)}
+  const um=new Map((left.unpaired||[]).map(u=>[u.source_id,u]));for(const u of right.unpaired||[]){need(!um.has(u.source_id)||equalJSON(um.get(u.source_id),u),"Testimonio sin contraste distinto");if(!um.has(u.source_id))um.set(u.source_id,u)}
+  const result=left.schema===DUAL||right.schema===DUAL?{schema:DUAL,rows:[...map.values()],contrasts:[...cm.values()]}:{schema:SCHEMA,rows:[...map.values()]};if(sm.size)result.segments=[...sm.values()];if(um.size)result.unpaired=[...um.values()];const lc=left.alignmentCorrection,rc=right.alignmentCorrection;need(!lc||!rc||equalJSON(lc,rc),"Rectificaciones distintas; requiere revisión");if(lc||rc)result.alignmentCorrection=lc||rc;validate(result);return result
  }
  function targetTexts(code,m,data,C){
   const result=[];for(let i=0;i<m.occurrence_ids.length;i++){

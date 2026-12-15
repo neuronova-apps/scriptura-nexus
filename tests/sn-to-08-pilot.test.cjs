@@ -115,7 +115,7 @@ test("SN-TO-SYNC-01: revisión local, invalidación del índice y acceso directo
  assert.match(p,/No se pudo abrir el complemento español/);
  assert.match(p,/async function inspectLocal/);assert.match(p,/if\(!token\)return old\?/);
  assert.match(a,/Y.inspectLocal\(session.key,session.guard\)/);assert.match(a,/showPilotLocal\(local\)/);
- assert.match(h,/id="pilotCheck"/);assert.match(h,/id="pilotOpen" hidden/);assert.match(h,/pilot.js\?v=12/);
+ assert.match(h,/id="pilotCheck"/);assert.match(h,/id="pilotOpen" hidden/);assert.match(h,/pilot.js\?v=13/);
 });
 
 test("SN-TO-SYNC-02: comprobación exacta de copia cifrada y sincronización con credencial capturada",()=>{
@@ -162,4 +162,23 @@ test("SN-TO-09.4.4-W: fuente adicional en unidad agrupada, sin duplicar traducci
  assert.throws(()=>P.validate({...p,contrasts:[{...unit,additionalSources:[sources[1]]}]}),/Fuente adicional/);
  assert.throws(()=>P.validate({...p,contrasts:[{...unit,group_note:undefined}]}),/Agrupación/);
  assert.throws(()=>P.validate({...p,contrasts:[{...unit,additionalSources:undefined,group_note:undefined}]}),/Muestra sin testimonio/);
+});
+
+test("SN-TO-09.4.5-W-COR-01: mismo contenido con orden JSON distinto no bloquea la fusión",()=>{
+ const a=mk(1,1,"GEN.1.1","A"),b=mk(1,2,"GEN.1.2","B");
+ const m={status:"COINCIDENCIA_NATIVA_PENDIENTE_DE_VALIDACION",occurrence_ids:["NBLA:GEN.1@1.1@1#s2"],coordinates:["GEN.1.1"],semantic_reviewed:false};
+ a.references.NBLA=m;
+ const reordered={semantic_reviewed:false,coordinates:[...m.coordinates],occurrence_ids:[...m.occurrence_ids],status:m.status};
+ const incoming={...a,references:{NBLA:reordered}};
+ assert.notEqual(JSON.stringify(m),JSON.stringify(reordered));
+ const merged=P.merge(pack([a]),pack([incoming,b]));
+ assert.equal(P.validate(merged).translated,2);assert.deepEqual(merged.rows[0].references.NBLA,m);
+ assert.equal(JSON.stringify(merged.rows[0].references.NBLA),JSON.stringify(m));
+ assert.equal(P.validate(P.merge(pack([incoming,b]),pack([a]))).translated,2);
+ for(const altered of [{...reordered,semantic_reviewed:true},{...reordered,status:"EXACTA_DOCUMENTADA"},{...reordered,occurrence_ids:["NBLA:GEN.1@1.1@1#s3"]}]){
+  assert.throws(()=>P.merge(pack([a]),pack([{...incoming,references:{NBLA:altered}}])),/Correspondencia distinta/);
+ }
+ const grouped={status:"AGRUPADA",semantic_reviewed:false,occurrence_ids:["NBLA:GEN.1@1.1@1#s2","NBLA:GEN.1@1.2@1#s3"],coordinates:["GEN.1.1","GEN.1.2"]};
+ const reversed={...grouped,occurrence_ids:[...grouped.occurrence_ids].reverse(),coordinates:[...grouped.coordinates].reverse()};
+ assert.throws(()=>P.merge(pack([{...a,references:{NBLA:grouped}}]),pack([{...a,references:{NBLA:reversed}}])),/Correspondencia distinta/);
 });
