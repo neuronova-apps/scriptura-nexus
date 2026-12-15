@@ -1,0 +1,8 @@
+/* SN-TO-09.4.6.6-COR-01 · Estilos de lectura optimizada */
+.to09ScopeNote, .to09ExodusBlocks { margin: .75rem 0; padding: .65rem .9rem; border: 1px solid #d0d7de; border-radius: 8px; background: #f6f8fa; font-size: .92rem; }
+.to09ScopeNote summary, .to09ExodusBlocks summary { cursor: pointer; font-weight: 600; }
+.to09BlockCard { margin: .5rem 0; padding: .4rem 0; border-top: 1px solid #e5e7eb; }
+.to09BlockLinks { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .25rem; }
+.to09CoordBtn { font-size: .78rem; padding: .15rem .45rem; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff; cursor: pointer; }
+.to09ClsBadge { display: inline-block; font-size: .76rem; padding: .12rem .45rem; border-radius: 999px; background: #eef2f7; border: 1px solid #cfd8e3; margin-bottom: .35rem; }
+@media (max-width: 640px) { .to09Pair { display: block; } .to09Source { margin-bottom: .75rem; } }

@@ -115,7 +115,7 @@ test("SN-TO-SYNC-01: revisión local, invalidación del índice y acceso directo
  assert.match(p,/No se pudo abrir el complemento español/);
  assert.match(p,/async function inspectLocal/);assert.match(p,/if\(!token\)return old\?/);
  assert.match(a,/Y.inspectLocal\(session.key,session.guard\)/);assert.match(a,/showPilotLocal\(local\)/);
- assert.match(h,/id="pilotCheck"/);assert.match(h,/id="pilotOpen" hidden/);assert.match(h,/pilot.js\?v=13/);
+ assert.match(h,/id="pilotCheck"/);assert.match(h,/id="pilotOpen" hidden/);assert.match(h,/pilot\.js\?v=09466-cor01-w/);
 });
 
 test("SN-TO-SYNC-02: comprobación exacta de copia cifrada y sincronización con credencial capturada",()=>{
@@ -182,3 +182,6 @@ test("SN-TO-09.4.5-W-COR-01: mismo contenido con orden JSON distinto no bloquea 
  const reversed={...grouped,occurrence_ids:[...grouped.occurrence_ids].reverse(),coordinates:[...grouped.coordinates].reverse()};
  assert.throws(()=>P.merge(pack([{...a,references:{NBLA:grouped}}]),pack([{...a,references:{NBLA:reversed}}])),/Correspondencia distinta/);
 });
+
+ test("SN-TO-09466: declarar una revisión no autoriza contenido arbitrario",()=>{const p={...pack([mk(1,1,"GEN.1.1","texto sintético de prueba")]),packageRevision:{id:"SN-TO-09.4.6.6-COR-01"}};assert.throws(()=>P.merge(null,p),/Actualización no autorizada/);assert.throws(()=>P.verifyAuthorizedUpgrade(p),/Actualización no autorizada/);});
+ test("SN-TO-09466: ambos accesos cargan el mismo lector y la navegación de bloques está conectada",()=>{const fs=require("node:fs"),h=fs.readFileSync("biblioteca-documental/index.html","utf8"),c=fs.readFileSync("biblioteca-documental/dispositivos/central/index.html","utf8"),l=fs.readFileSync("biblioteca-documental/textos-originales/lector-app.js","utf8"),p=fs.readFileSync("biblioteca-documental/textos-originales/pilot.js","utf8");assert.match(h,/pilot\.js\?v=09466-cor01-w/);assert.match(c,/pilot\.js\?v=09466-cor01-w/);assert.match(h,/pilot_09466\.css\?v=09466-cor01-w/);assert.match(l,/navigateCoord:\(edition,coord\)=>action/);assert.match(p,/verifyPrevious\(remotePkg\)/);assert.match(p,/verifyPrevious\(left\)/);});
