@@ -115,7 +115,7 @@ test("SN-TO-SYNC-01: revisión local, invalidación del índice y acceso directo
  assert.match(p,/No se pudo abrir el complemento español/);
  assert.match(p,/async function inspectLocal/);assert.match(p,/if\(!token\)return old\?/);
  assert.match(a,/Y.inspectLocal\(session.key,session.guard\)/);assert.match(a,/showPilotLocal\(local\)/);
- assert.match(h,/id="pilotCheck"/);assert.match(h,/id="pilotOpen" hidden/);assert.match(h,/pilot.js\?v=11/);
+ assert.match(h,/id="pilotCheck"/);assert.match(h,/id="pilotOpen" hidden/);assert.match(h,/pilot.js\?v=12/);
 });
 
 test("SN-TO-SYNC-02: comprobación exacta de copia cifrada y sincronización con credencial capturada",()=>{
@@ -144,4 +144,22 @@ test("COR-01: rectificación aditiva de reservas de Éxodo, fusión bidirecciona
  const wrong=structuredClone(next);wrong.alignmentCorrection.promotions[0].source_id=b.source_id;assert.throws(()=>P.validate(wrong),/Testimonio griego/);
  const duplicate=structuredClone(next);duplicate.alignmentCorrection.pending.push({coordinate:"EXO.1.1",observation:"Duplicada"});assert.throws(()=>P.validate(duplicate),/reservas originales/);
  assert.equal(old.contrasts[0].sources.length,2);
+});
+
+test("SN-TO-09.4.4-W: fuente adicional en unidad agrupada, sin duplicar traducciones",()=>{
+ const a={...mk(26,1,"NUM.25.19","Texto conjunto"),book:"NUM",source_id:"TAHOT:NUM.26.1@1#s1",references:{}};
+ const b={...a,edition:"HEB_OT_PLUS",hebrew_coordinate:"NUM.26.1",source_id:"HEB_OT_PLUS:NUM.26.1@1#s1",literal:"Segunda cláusula"};
+ const g={...a,edition:"GRK_OT_PLUS",hebrew_coordinate:"NUM.26.1",source_id:"GRK_OT_PLUS:NUM.26.1@1#s1"};
+ const d={...b,chapter:"25",verse:"19",hebrew_coordinate:"NUM.25.19",source_id:"HEB_OT_PLUS:NUM.25.19@1#s1",literal:"Primera cláusula"};
+ const sources=[a,b,g].map(r=>({source_id:r.source_id,witness:"texto "+r.source_id}));
+ const additionalSources=[{source_id:d.source_id,witness:"testimonio adicional"}];
+ const analyses=[[0,1],[0,2],[1,2]].map(([i,j])=>({id:"par"+i+j,source_ids:[sources[i].source_id,sources[j].source_id],type:"grupo",explanation:"Comparación agrupada"}));
+ const unit={coordinate:"NUM.26.1",sources,additionalSources,group_note:"Hebreo 25:19 y 26:1 corresponden juntos a 26:1.",analyses,detail:{specific_observation:"Grupo",spanish_reference_note:"Referencia",interpretation_limits:"Pendiente"},lxx_warning:"Cotejo"};
+ const p={schema:P.DUAL,rows:[a,b,g,d],contrasts:[unit]},v=P.validate(p);
+ assert.equal(v.translated,4);assert.equal(v.bySource.get(d.source_id),unit);assert.equal(v.witnesses.get(d.source_id),"testimonio adicional");assert.deepEqual(P.members(unit,b,v.byId),[d,b]);assert.deepEqual(P.members(unit,a,v.byId),[a]);assert.deepEqual(P.merge(p,p),p);
+ const actual={book:"NUM",chapters:new Map([["25",[{verse:"19",text:"testimonio adicional"}]],["26",[{verse:"1",text:sources[1].witness}]]])};
+ assert.equal(P.boundGroup([b,d],actual,v).size,2);actual.chapters.get("25")[0].text="otro";assert.throws(()=>P.boundGroup([b,d],actual,v),/Testimonio no coincide/);
+ assert.throws(()=>P.validate({...p,contrasts:[{...unit,additionalSources:[sources[1]]}]}),/Fuente adicional/);
+ assert.throws(()=>P.validate({...p,contrasts:[{...unit,group_note:undefined}]}),/Agrupación/);
+ assert.throws(()=>P.validate({...p,contrasts:[{...unit,additionalSources:undefined,group_note:undefined}]}),/Muestra sin testimonio/);
 });
