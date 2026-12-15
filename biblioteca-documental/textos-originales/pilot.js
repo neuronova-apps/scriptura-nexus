@@ -8,6 +8,23 @@
   const m=/^([^:]+):([A-Z0-9]{3})\.([1-9]\d*)@([1-9]\d*)\.([^@]+)@([1-9]\d*)#s([1-9]\d*)$/.exec(x);
   return !!m&&m[1]===code&&m[2]===book&&y===m[2]+"."+m[3]+"."+m[5]&&/^[0-9]+[a-z]?(?:[-–][0-9]+[a-z]?)?(?:,[0-9]+[a-z]?(?:[-–][0-9]+[a-z]?)?)*$/i.test(m[5])
  }
+ // Additive, scoped reconciliation: baseline analyses remain immutable; only reserved units can gain a Greek witness.
+ function effectiveAlignment(p){
+  const contrasts=p.schema===DUAL?p.contrasts:[],unpaired=p.unpaired===undefined?[]:p.unpaired,c=p.alignmentCorrection;
+  if(c===undefined)return {contrasts,unpaired};
+  need(p.schema===DUAL&&c&&c.id==="SN-TO-09.4.2-COR-01"&&Array.isArray(contrasts)&&Array.isArray(unpaired)&&Array.isArray(c.promotions)&&Array.isArray(c.pending)&&c.promotions.length<=1213&&c.pending.length<=1213,"Rectificación de Éxodo inválida");
+  const units=new Map(contrasts.map(x=>[x.coordinate,x])),independent=new Map(unpaired.map(x=>[x.source_id,x])),seen=new Set(),used=new Set();
+  need(units.size===contrasts.length&&independent.size===unpaired.length,"Inventario de rectificación repetido");
+  function original(q){const x=units.get(q?.coordinate);need(x&&/^EXO\./.test(q.coordinate)&&!seen.has(q.coordinate)&&x.sources?.length===2&&x.analyses?.length===1&&x.unresolved&&!x.related&&typeof q.observation==="string"&&q.observation.trim()&&q.observation.length<=4000,"Solo se rectifican reservas originales de Éxodo");seen.add(q.coordinate);return x}
+  for(const q of c.promotions){
+   const x=original(q),g=independent.get(q.source_id);
+   need(g&&/^GRK_OT_PLUS:EXO\./.test(q.source_id)&&!used.has(q.source_id)&&Array.isArray(q.analyses)&&q.analyses.length===2&&q.analyses.every(a=>Array.isArray(a.source_ids)&&a.source_ids.includes(q.source_id)),"Testimonio griego de rectificación no válido");
+   used.add(q.source_id);const {unresolved,...rest}=x;
+   units.set(q.coordinate,{...rest,sources:[...x.sources,{source_id:g.source_id,witness:g.witness}],analyses:[...x.analyses,...q.analyses],detail:{...x.detail,specific_observation:q.observation,spanish_reference_note:"Referencias españolas conservadas; el vínculo semántico de la fuente griega requiere cotejo."},lxx_warning:q.observation})
+  }
+  for(const q of c.pending){const x=original(q);units.set(q.coordinate,{...x,unresolved:{...x.unresolved,status:"alignment_pending",explanation:q.observation},detail:{...x.detail,specific_observation:q.observation},lxx_warning:q.observation})}
+  return {contrasts:[...units.values()],unpaired:unpaired.filter(u=>!used.has(u.source_id))}
+ }
  function validate(p){
   need([SCHEMA,DUAL].includes(p?.schema)&&Array.isArray(p.rows)&&p.rows.length>0&&p.rows.length<=130000,"Formato de traducciones incompatible");
   const ids=new Set(),keys=new Set(),groups=new Map(),byId=new Map();let translated=0;
@@ -28,7 +45,7 @@
   }
   const contrasts=new Map(),bySource=new Map(),witnesses=new Map();
   const str=(s,max=20000)=>typeof s==="string"&&s.trim()&&s.length<=max;
-  const input=p.schema===DUAL?p.contrasts:[];
+  const effective=effectiveAlignment(p),input=effective.contrasts;
   need(Array.isArray(input)&&input.length<=30000&&(p.schema===DUAL||p.contrasts===undefined),"Colección comparativa inválida");
   for(const x of input){
    need(x&&refPattern.test(x.coordinate)&&!contrasts.has(x.coordinate)&&Array.isArray(x.sources)&&((x.sources.length===3&&x.related===undefined&&x.unresolved===undefined)||(x.sources.length===2&&((!!x.related)!=(!!x.unresolved))))&&Array.isArray(x.analyses)&&x.analyses.length===(x.sources.length===3?3:1),"Unidad comparativa inválida");
@@ -40,7 +57,7 @@
    need(x.detail&&["specific_observation","spanish_reference_note","interpretation_limits"].every(k=>str(x.detail[k]))&&str(x.lxx_warning),"Detalles explicativos inválidos");contrasts.set(x.coordinate,x)
   }
   for(const x of contrasts.values())if(x.related){const r=byId.get(x.related.source_id),other=bySource.get(x.related.source_id);need(r?.edition==="GRK_OT_PLUS"&&r.book===x.coordinate.split(".")[0]&&other&&other!==x&&r.literal,"Paralelo griego no localizado")}
-  const unpaired=new Map(),independent=p.unpaired===undefined?[]:p.unpaired;
+  const unpaired=new Map(),independent=effective.unpaired;
   need(Array.isArray(independent)&&independent.length<=30000&&(p.schema===DUAL||!independent.length),"Testimonios sin contraste inválidos");
   for(const u of independent){const r=byId.get(u?.source_id);need(r?.edition==="GRK_OT_PLUS"&&r.scope===undefined&&r.literal&&!bySource.has(r.source_id)&&!unpaired.has(r.source_id)&&str(u.witness)&&str(u.explanation),"Testimonio sin contraste inválido");need([...contrasts.values()].some(x=>x.coordinate.startsWith(r.book+".")&&x.unresolved?.status==="alignment_pending"),"No existe reserva de alineación en el libro");unpaired.set(r.source_id,u);witnesses.set(r.source_id,u.witness)}
   for(const rows of groups.values()){const partial=rows.some(r=>r.scope==="pilot_sample");need(!partial||rows.every(r=>r.scope==="pilot_sample"),"Alcances mezclados en un libro");if(partial||rows[0].edition!=="TAHOT"&&rows.some(r=>bySource.has(r.source_id)||unpaired.has(r.source_id)))for(const r of rows)need(bySource.has(r.source_id)||!partial&&unpaired.has(r.source_id),"Muestra sin testimonio ni contraste")}
@@ -80,7 +97,7 @@
   const cm=new Map((left.contrasts||[]).map(x=>[x.coordinate,x]));for(const x of right.contrasts||[]){need(!cm.has(x.coordinate)||JSON.stringify(cm.get(x.coordinate))===JSON.stringify(x),"Contraste distinto; requiere revisión");cm.set(x.coordinate,x)}
   const sm=new Map((left.segments||[]).map(s=>[segmentKey(s),s]));for(const s of right.segments||[]){const k=segmentKey(s);need(!sm.has(k)||JSON.stringify(sm.get(k))===JSON.stringify(s),"Segmento distinto; requiere revisión");sm.set(k,s)}
   const um=new Map((left.unpaired||[]).map(u=>[u.source_id,u]));for(const u of right.unpaired||[]){need(!um.has(u.source_id)||JSON.stringify(um.get(u.source_id))===JSON.stringify(u),"Testimonio sin contraste distinto");um.set(u.source_id,u)}
-  const result=left.schema===DUAL||right.schema===DUAL?{schema:DUAL,rows:[...map.values()],contrasts:[...cm.values()]}:{schema:SCHEMA,rows:[...map.values()]};if(sm.size)result.segments=[...sm.values()];if(um.size)result.unpaired=[...um.values()];validate(result);return result
+  const result=left.schema===DUAL||right.schema===DUAL?{schema:DUAL,rows:[...map.values()],contrasts:[...cm.values()]}:{schema:SCHEMA,rows:[...map.values()]};if(sm.size)result.segments=[...sm.values()];if(um.size)result.unpaired=[...um.values()];const lc=left.alignmentCorrection,rc=right.alignmentCorrection;need(!lc||!rc||JSON.stringify(lc)===JSON.stringify(rc),"Rectificaciones distintas; requiere revisión");if(lc||rc)result.alignmentCorrection=lc||rc;validate(result);return result
  }
  function targetTexts(code,m,data,C){
   const result=[];for(let i=0;i<m.occurrence_ids.length;i++){
@@ -158,5 +175,5 @@
   async function show(c){clearContext();ctx=c;await refresh()}
   return {show,clear,clearContext}
  }
- return {SCHEMA,DUAL,validate,bindBook,boundGroup,merge,targetTexts,uniqueFragment,markedParts,seal,unseal,importFile,inspectLocal,inspectCopies,restore,recoverLatest,publish,sameBytes,createView};
+ return {SCHEMA,DUAL,validate,bindBook,boundGroup,merge,targetTexts,uniqueFragment,markedParts,seal,unseal,importFile,inspectLocal,inspectCopies,restore,recoverLatest,publish,sameBytes,effectiveAlignment,createView};
 })(root);if(typeof module==="object"&&module.exports)module.exports=api;else root.SNTO08Pilot=api})(globalThis);
