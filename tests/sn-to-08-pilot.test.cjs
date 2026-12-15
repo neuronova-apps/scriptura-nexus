@@ -115,7 +115,7 @@ test("SN-TO-SYNC-01: revisión local, invalidación del índice y acceso directo
  assert.match(p,/No se pudo abrir el complemento español/);
  assert.match(p,/async function inspectLocal/);assert.match(p,/if\(!token\)return old\?/);
  assert.match(a,/Y.inspectLocal\(session.key,session.guard\)/);assert.match(a,/showPilotLocal\(local\)/);
- assert.match(h,/id="pilotCheck"/);assert.match(h,/id="pilotOpen" hidden/);assert.match(h,/pilot.js\?v=10/);
+ assert.match(h,/id="pilotCheck"/);assert.match(h,/id="pilotOpen" hidden/);assert.match(h,/pilot.js\?v=11/);
 });
 
 test("SN-TO-SYNC-02: comprobación exacta de copia cifrada y sincronización con credencial capturada",()=>{
@@ -128,4 +128,20 @@ test("SN-TO-SYNC-02: comprobación exacta de copia cifrada y sincronización con
  assert.match(a,/await Y.importFile\(file,key,guard,window,ps\)/);
  assert.match(a,/return await Y.publish\(key,token,guard,ps\)/);
  assert.match(a,/\$\("pilotToken"\).value=""/);assert.match(h,/id="pilotToken"/);assert.match(h,/Guardar y sincronizar/);
+});
+
+test("COR-01: rectificación aditiva de reservas de Éxodo, fusión bidireccional y preservación del contraste hebreo",()=>{
+ const a={...mk(1,1,"EXO.1.1","A"),book:"EXO",source_id:"TAHOT:EXO.1.1@1#s1",references:{}},d={...a,verse:"2",hebrew_coordinate:"EXO.1.2",source_id:"TAHOT:EXO.1.2@1#s1"};
+ const b={...a,edition:"HEB_OT_PLUS",source_id:"HEB_OT_PLUS:EXO.1.1@1#s1"},e={...d,edition:"HEB_OT_PLUS",source_id:"HEB_OT_PLUS:EXO.1.2@1#s1"},g={...a,edition:"GRK_OT_PLUS",source_id:"GRK_OT_PLUS:EXO.1.1@1#s1",literal:"fragmento"};
+ const detail={specific_observation:"Observación anterior",spanish_reference_note:"Referencia",interpretation_limits:"Pendiente"};
+ const unit=(r,h,status)=>({coordinate:"EXO.1."+r.verse,sources:[r,h].map(x=>({source_id:x.source_id,witness:"texto "+x.source_id})),analyses:[{id:"hebreo",source_ids:[r.source_id,h.source_id],type:"hebreo",explanation:"Contraste hebreo anterior"}],detail,lxx_warning:"Sin equivalencia griega comprobada",unresolved:{status,native_coordinate:"EXO.1."+r.verse,explanation:"No implica ausencia de contenido"}});
+ const old={schema:P.DUAL,rows:[a,b,g,d,e],contrasts:[unit(a,b,"alignment_pending"),unit(d,e,"native_coordinate_absent")],unpaired:[{source_id:g.source_id,witness:"testimonio griego",explanation:"Pendiente"}]};
+ const patch={id:"SN-TO-09.4.2-COR-01",promotions:[{coordinate:"EXO.1.1",source_id:g.source_id,observation:"Paralelo preliminar",analyses:[a,b].map((r,i)=>({id:"nuevo"+i,source_ids:[r.source_id,g.source_id],type:"paralelo",explanation:"Paralelo preliminar"}))}],pending:[{coordinate:"EXO.1.2",observation:"Sección agrupada pendiente"}]};
+ const next={...old,alignmentCorrection:patch,segments:[{source_id:g.source_id,against_source_id:a.source_id,original_expression:"testimonio",literal_segment:"fragmento",type:"diferencia"}]};
+ const index=P.validate(next);assert.equal(index.translated,5);assert.equal(index.unpaired.size,0);assert.equal(index.contrasts.get("EXO.1.1").sources.length,3);assert.deepEqual(index.contrasts.get("EXO.1.1").analyses[0],old.contrasts[0].analyses[0]);assert.equal(index.contrasts.get("EXO.1.2").unresolved.status,"alignment_pending");assert.equal(index.witnesses.get(g.source_id),"testimonio griego");
+ assert.deepEqual(P.merge(old,next),next);assert.deepEqual(P.merge(next,old),next);assert.deepEqual(P.merge(next,next),next);
+ const changed=structuredClone(next);changed.alignmentCorrection.promotions[0].observation="Otra rectificación";assert.throws(()=>P.merge(next,changed),/Rectificaciones distintas/);
+ const wrong=structuredClone(next);wrong.alignmentCorrection.promotions[0].source_id=b.source_id;assert.throws(()=>P.validate(wrong),/Testimonio griego/);
+ const duplicate=structuredClone(next);duplicate.alignmentCorrection.pending.push({coordinate:"EXO.1.1",observation:"Duplicada"});assert.throws(()=>P.validate(duplicate),/reservas originales/);
+ assert.equal(old.contrasts[0].sources.length,2);
 });
