@@ -357,12 +357,11 @@ export const references = [
       "chapter": 14,
       "verse": 1,
       "chapterVerses": 29,
-      "label": "Deuteronomio 14:1-2",
+      "label": "Deuteronomio 14:1",
       "chapterUrl": "https://ebible.org/spaRV1909/DEU14.htm",
-      "role": "complementary",
-      "endVerse": 2
+      "role": "complementary"
     },
-    "reason": "Deuteronomio 14:1-2 prohíbe expresamente incisiones y calvicie por el muerto y fundamenta la separación en la identidad de Israel como pueblo santo y elegido. El paralelo con Levítico 19:28 es temático; las raíces hebreas de la sajadura son distintas.",
+    "reason": "Deuteronomio 14:1 prohíbe incisiones y calvicie por el muerto; el versículo 2, registrado como contexto analizado, fundamenta la separación en la identidad de Israel como pueblo santo y elegido. El paralelo directo con Levítico 19:28 es temático; las raíces hebreas de la sajadura son distintas.",
     "limit": "Deuteronomio 14:1 usa גדד, mientras Levítico 19:28 usa שרט y añade כתבת קעקע. El pasaje confirma el contexto de duelo de las prácticas descritas en Deuteronomio, pero no define por sí solo la marca de Levítico 19:28 ni los tatuajes contemporáneos.",
     "section": "biblical",
     "nature": "Paralelismo temático sobre prácticas corporales de duelo y santidad"
@@ -581,7 +580,7 @@ export const references = [
       "chapterVerses": 29,
       "label": "Deuteronomio 14:1",
       "chapterUrl": "https://ebible.org/spaRV1909/DEU14.htm",
-      "role": "principal"
+      "role": "complementary"
     },
     "to": {
       "book": "1 R",
