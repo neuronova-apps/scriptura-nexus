@@ -371,7 +371,7 @@ export const references = [
     "id": "SN-001-R02",
     "study": "SN-001",
     "type": "indirect",
-    "status": "preliminary",
+    "status": "analyzed",
     "from": {
       "book": "Lv",
       "chapter": 19,
@@ -391,16 +391,16 @@ export const references = [
       "role": "complementary",
       "endVerse": 20
     },
-    "reason": "Relación de Jesús con la Ley.",
-    "limit": "No determina por sí solo la continuidad de cada precepto.",
+    "reason": "Jesús contrapone abolir y cumplir la Ley y los Profetas; afirma su autoridad y exige justicia.",
+    "limit": "No determina por sí solo la vigencia jurídica de cada disposición mosaica.",
     "section": "hermeneutics",
-    "nature": "Relación doctrinal entre pactos"
+    "nature": "Relación entre Ley mosaica, nuevo pacto y responsabilidad moral"
   },
   {
     "id": "SN-001-R03",
     "study": "SN-001",
     "type": "indirect",
-    "status": "preliminary",
+    "status": "analyzed",
     "from": {
       "book": "Lv",
       "chapter": 19,
@@ -413,17 +413,17 @@ export const references = [
     "to": {
       "book": "Hch",
       "chapter": 15,
-      "verse": 19,
+      "verse": 1,
       "chapterVerses": 41,
-      "label": "Hechos 15:19-29",
+      "label": "Hechos 15:1-29",
       "chapterUrl": "https://ebible.org/spaRV1909/ACT15.htm",
       "role": "complementary",
       "endVerse": 29
     },
-    "reason": "Decisiones relativas a creyentes gentiles.",
-    "limit": "No constituye un inventario exhaustivo de toda conducta moral.",
+    "reason": "La controversia sobre circuncisión y observancia mosaica para salvarse se resuelve sin imponer la totalidad de la Ley a los gentiles.",
+    "limit": "Las abstenciones apostólicas no agotan la moral cristiana ni autorizan automáticamente los tatuajes.",
     "section": "hermeneutics",
-    "nature": "Contexto apostólico y aplicación de la Ley"
+    "nature": "Relación entre Ley mosaica, nuevo pacto y responsabilidad moral"
   },
   {
     "id": "SN-001-R04",
@@ -709,6 +709,323 @@ export const references = [
     "limit": "La condición irreprensible no equivale a ausencia de marcas físicas.",
     "section": "hermeneutics",
     "nature": "Principio teológico complementario"
+  },
+  {
+    "id": "SN-001-R14",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Ro",
+      "chapter": 6,
+      "verse": 14,
+      "chapterVerses": 23,
+      "label": "Romanos 6:14-15",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM06.htm",
+      "role": "complementary",
+      "endVerse": 15
+    },
+    "reason": "El creyente no está bajo la Ley sino bajo la gracia, que no autoriza pecar.",
+    "limit": "Debe demostrarse independientemente que tatuarse constituye pecado.",
+    "section": "hermeneutics",
+    "nature": "Relación entre Ley mosaica, nuevo pacto y responsabilidad moral"
+  },
+  {
+    "id": "SN-001-R15",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Ro",
+      "chapter": 7,
+      "verse": 4,
+      "chapterVerses": 25,
+      "label": "Romanos 7:4-6",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM07.htm",
+      "role": "complementary",
+      "endVerse": 6
+    },
+    "reason": "Muerte a la Ley mediante Cristo, liberación y servicio en la novedad del Espíritu.",
+    "limit": "No afirma que la Ley sea mala ni que desaparezca toda responsabilidad moral.",
+    "section": "hermeneutics",
+    "nature": "Relación entre Ley mosaica, nuevo pacto y responsabilidad moral"
+  },
+  {
+    "id": "SN-001-R16",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Ro",
+      "chapter": 10,
+      "verse": 4,
+      "chapterVerses": 21,
+      "label": "Romanos 10:4",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM10.htm",
+      "role": "complementary"
+    },
+    "reason": "Cristo como τέλος de la Ley para justicia del creyente.",
+    "limit": "El contexto de justificación no determina por sí solo la aplicación de cada precepto.",
+    "section": "hermeneutics",
+    "nature": "Relación entre Ley mosaica, nuevo pacto y responsabilidad moral"
+  },
+  {
+    "id": "SN-001-R17",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Gá",
+      "chapter": 3,
+      "verse": 23,
+      "chapterVerses": 29,
+      "label": "Gálatas 3:23-25",
+      "chapterUrl": "https://ebible.org/spaRV1909/GAL03.htm",
+      "role": "complementary",
+      "endVerse": 25
+    },
+    "reason": "La Ley cumple una función de custodia hasta Cristo; llegada la fe, ya no se permanece bajo el tutor.",
+    "limit": "La metáfora no clasifica Levítico 19:28.",
+    "section": "hermeneutics",
+    "nature": "Relación entre Ley mosaica, nuevo pacto y responsabilidad moral"
+  },
+  {
+    "id": "SN-001-R18",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Gá",
+      "chapter": 5,
+      "verse": 1,
+      "chapterVerses": 26,
+      "label": "Gálatas 5:1-6",
+      "chapterUrl": "https://ebible.org/spaRV1909/GAL05.htm",
+      "role": "complementary",
+      "endVerse": 6
+    },
+    "reason": "La búsqueda de justificación mediante la circuncisión compromete con toda la Ley; la fe actúa mediante el amor.",
+    "limit": "No condena por sí misma toda modificación corporal ni toda obligación moral.",
+    "section": "hermeneutics",
+    "nature": "Relación entre Ley mosaica, nuevo pacto y responsabilidad moral"
+  },
+  {
+    "id": "SN-001-R19",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Col",
+      "chapter": 2,
+      "verse": 14,
+      "chapterVerses": 23,
+      "label": "Colosenses 2:14-17",
+      "chapterUrl": "https://ebible.org/spaRV1909/COL02.htm",
+      "role": "complementary",
+      "endVerse": 17
+    },
+    "reason": "Cancelación de deuda y rechazo del juicio por alimentos y calendario religioso; sombra y realidad en Cristo.",
+    "limit": "No identifica expresamente Levítico 19:28 con las disposiciones enumeradas.",
+    "section": "hermeneutics",
+    "nature": "Relación entre Ley mosaica, nuevo pacto y responsabilidad moral"
+  },
+  {
+    "id": "SN-001-R20",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Heb",
+      "chapter": 8,
+      "verse": 6,
+      "chapterVerses": 13,
+      "label": "Hebreos 8:6-13",
+      "chapterUrl": "https://ebible.org/spaRV1909/HEB08.htm",
+      "role": "complementary",
+      "endVerse": 13
+    },
+    "reason": "Cristo media un pacto mejor; el primero se hace anticuado y las leyes divinas se interiorizan.",
+    "limit": "No clasifica ni deroga expresamente la prohibición particular de marcas corporales.",
+    "section": "hermeneutics",
+    "nature": "Relación entre Ley mosaica, nuevo pacto y responsabilidad moral"
+  },
+  {
+    "id": "SN-001-R21",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Ro",
+      "chapter": 3,
+      "verse": 31,
+      "chapterVerses": 31,
+      "label": "Romanos 3:31",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM03.htm",
+      "role": "complementary"
+    },
+    "reason": "Pablo rechaza invalidar la Ley mediante la fe.",
+    "limit": "Confirmar la Ley no establece continuidad jurídica idéntica de cada mandamiento.",
+    "section": "hermeneutics",
+    "nature": "Relación entre Ley mosaica, nuevo pacto y responsabilidad moral"
+  },
+  {
+    "id": "SN-001-R22",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Ro",
+      "chapter": 13,
+      "verse": 8,
+      "chapterVerses": 14,
+      "label": "Romanos 13:8-10",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM13.htm",
+      "role": "complementary",
+      "endVerse": 10
+    },
+    "reason": "El amor cumple la Ley y recapitula mandamientos morales.",
+    "limit": "El amor al prójimo no agota toda la santidad personal ni autoriza automáticamente una práctica.",
+    "section": "hermeneutics",
+    "nature": "Relación entre Ley mosaica, nuevo pacto y responsabilidad moral"
+  },
+  {
+    "id": "SN-001-R23",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "1 Co",
+      "chapter": 9,
+      "verse": 20,
+      "chapterVerses": 27,
+      "label": "1 Corintios 9:20-21",
+      "chapterUrl": "https://ebible.org/spaRV1909/1CO09.htm",
+      "role": "complementary",
+      "endVerse": 21
+    },
+    "reason": "Pablo distingue estar bajo la Ley mosaica de estar sujeto a Cristo, sin quedar sin ley de Dios.",
+    "limit": "La relación con Cristo orienta la evaluación, sin mencionar los tatuajes.",
+    "section": "hermeneutics",
+    "nature": "Relación entre Ley mosaica, nuevo pacto y responsabilidad moral"
+  },
+  {
+    "id": "SN-001-R24",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Heb",
+      "chapter": 7,
+      "verse": 11,
+      "chapterVerses": 28,
+      "label": "Hebreos 7:11-19",
+      "chapterUrl": "https://ebible.org/spaRV1909/HEB07.htm",
+      "role": "complementary",
+      "endVerse": 19
+    },
+    "reason": "El cambio de sacerdocio exige cambio de ley y anulación de un mandamiento anterior en ese contexto.",
+    "limit": "No extiende la anulación a todos los mandamientos.",
+    "section": "hermeneutics",
+    "nature": "Relación entre Ley mosaica, nuevo pacto y responsabilidad moral"
   }
 ];
 
@@ -825,5 +1142,148 @@ export const verseCoverage = [
     "status": "analyzed",
     "section": "exegesis",
     "reason": "Análisis lingüístico y exegético provisional con expediente del Interlineal LBLA 09.6.5 de SN; aplicación a los tatuajes evaluada con límites. Contexto circundante no contado."
+  },
+  {
+    "study": "SN-001",
+    "book": "Mt",
+    "chapter": 5,
+    "verse": 17,
+    "endVerse": 20,
+    "chapterVerses": 48,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.03. Análisis contextual del rango y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español de SN: Jesús contrapone abolir y cumplir la Ley y los Profetas; afirma su autoridad y exige justicia. Conclusión provisional y reservas lingüísticas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Hch",
+    "chapter": 15,
+    "verse": 1,
+    "endVerse": 29,
+    "chapterVerses": 41,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.03. Análisis contextual del rango y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español de SN: La controversia sobre circuncisión y observancia mosaica para salvarse se resuelve sin imponer la totalidad de la Ley a los gentiles. Conclusión provisional y reservas lingüísticas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Ro",
+    "chapter": 6,
+    "verse": 14,
+    "endVerse": 15,
+    "chapterVerses": 23,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.03. Análisis contextual del rango y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español de SN: El creyente no está bajo la Ley sino bajo la gracia, que no autoriza pecar. Conclusión provisional y reservas lingüísticas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Ro",
+    "chapter": 7,
+    "verse": 4,
+    "endVerse": 6,
+    "chapterVerses": 25,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.03. Análisis contextual del rango y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español de SN: Muerte a la Ley mediante Cristo, liberación y servicio en la novedad del Espíritu. Conclusión provisional y reservas lingüísticas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Ro",
+    "chapter": 10,
+    "verse": 4,
+    "endVerse": 4,
+    "chapterVerses": 21,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.03. Análisis contextual del rango y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español de SN: Cristo como τέλος de la Ley para justicia del creyente. Conclusión provisional y reservas lingüísticas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Gá",
+    "chapter": 3,
+    "verse": 23,
+    "endVerse": 25,
+    "chapterVerses": 29,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.03. Análisis contextual del rango y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español de SN: La Ley cumple una función de custodia hasta Cristo; llegada la fe, ya no se permanece bajo el tutor. Conclusión provisional y reservas lingüísticas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Gá",
+    "chapter": 5,
+    "verse": 1,
+    "endVerse": 6,
+    "chapterVerses": 26,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.03. Análisis contextual del rango y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español de SN: La búsqueda de justificación mediante la circuncisión compromete con toda la Ley; la fe actúa mediante el amor. Conclusión provisional y reservas lingüísticas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Col",
+    "chapter": 2,
+    "verse": 14,
+    "endVerse": 17,
+    "chapterVerses": 23,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.03. Análisis contextual del rango y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español de SN: Cancelación de deuda y rechazo del juicio por alimentos y calendario religioso; sombra y realidad en Cristo. Conclusión provisional y reservas lingüísticas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Heb",
+    "chapter": 8,
+    "verse": 6,
+    "endVerse": 13,
+    "chapterVerses": 13,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.03. Análisis contextual del rango y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español de SN: Cristo media un pacto mejor; el primero se hace anticuado y las leyes divinas se interiorizan. Conclusión provisional y reservas lingüísticas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Ro",
+    "chapter": 3,
+    "verse": 31,
+    "endVerse": 31,
+    "chapterVerses": 31,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.03. Análisis contextual del rango y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español de SN: Pablo rechaza invalidar la Ley mediante la fe. Conclusión provisional y reservas lingüísticas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Ro",
+    "chapter": 13,
+    "verse": 8,
+    "endVerse": 10,
+    "chapterVerses": 14,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.03. Análisis contextual del rango y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español de SN: El amor cumple la Ley y recapitula mandamientos morales. Conclusión provisional y reservas lingüísticas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "1 Co",
+    "chapter": 9,
+    "verse": 20,
+    "endVerse": 21,
+    "chapterVerses": 27,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.03. Análisis contextual del rango y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español de SN: Pablo distingue estar bajo la Ley mosaica de estar sujeto a Cristo, sin quedar sin ley de Dios. Conclusión provisional y reservas lingüísticas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Heb",
+    "chapter": 7,
+    "verse": 11,
+    "endVerse": 19,
+    "chapterVerses": 28,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.03. Análisis contextual del rango y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español de SN: El cambio de sacerdocio exige cambio de ley y anulación de un mandamiento anterior en ese contexto. Conclusión provisional y reservas lingüísticas registradas."
   }
 ];
