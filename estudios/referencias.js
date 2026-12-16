@@ -2161,6 +2161,468 @@ export const references = [
     "limit": "No explican expresamente la finalidad de 22:5 ni constituyen mandatos idénticos.",
     "section": "exegesis",
     "nature": "Contraste literario y temático"
+  },
+  {
+    "id": "SN-002-R12",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Mt",
+      "chapter": 5,
+      "verse": 17,
+      "chapterVerses": 48,
+      "label": "Mateo 5:17-20",
+      "chapterUrl": "https://ebible.org/spaRV1909/MAT05.htm",
+      "role": "complementary",
+      "endVerse": 20
+    },
+    "reason": "Cumplimiento de la Ley y los Profetas, autoridad y exigencia de justicia.",
+    "limit": "No determina la vigencia jurídica particular de Dt 22:5.",
+    "section": "hermeneutics",
+    "nature": "Relación con la Ley y el nuevo pacto"
+  },
+  {
+    "id": "SN-002-R13",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Hch",
+      "chapter": 15,
+      "verse": 1,
+      "chapterVerses": 41,
+      "label": "Hechos 15:1",
+      "chapterUrl": "https://ebible.org/spaRV1909/ACT15.htm",
+      "role": "complementary"
+    },
+    "reason": "Plantea la exigencia de circuncisión para la salvación.",
+    "limit": "No se refiere directamente a la vestimenta.",
+    "section": "hermeneutics",
+    "nature": "Relación con la Ley y el nuevo pacto"
+  },
+  {
+    "id": "SN-002-R14",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Hch",
+      "chapter": 15,
+      "verse": 5,
+      "chapterVerses": 41,
+      "label": "Hechos 15:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/ACT15.htm",
+      "role": "complementary"
+    },
+    "reason": "Expresa la exigencia de guardar la Ley de Moisés en el debate sobre los gentiles.",
+    "limit": "Es la postura debatida, no el dictamen apostólico.",
+    "section": "hermeneutics",
+    "nature": "Relación con la Ley y el nuevo pacto"
+  },
+  {
+    "id": "SN-002-R15",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Hch",
+      "chapter": 15,
+      "verse": 10,
+      "chapterVerses": 41,
+      "label": "Hechos 15:10-11",
+      "chapterUrl": "https://ebible.org/spaRV1909/ACT15.htm",
+      "role": "complementary",
+      "endVerse": 11
+    },
+    "reason": "Pedro contrapone la imposición del yugo y la salvación por gracia.",
+    "limit": "No identifica cada norma mosaica como inaplicable.",
+    "section": "hermeneutics",
+    "nature": "Relación con la Ley y el nuevo pacto"
+  },
+  {
+    "id": "SN-002-R16",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Hch",
+      "chapter": 15,
+      "verse": 19,
+      "chapterVerses": 41,
+      "label": "Hechos 15:19-21",
+      "chapterUrl": "https://ebible.org/spaRV1909/ACT15.htm",
+      "role": "complementary",
+      "endVerse": 21
+    },
+    "reason": "Santiago propone abstenciones y menciona la lectura sabática de Moisés.",
+    "limit": "No ordena expresamente una observancia mosaica progresiva.",
+    "section": "hermeneutics",
+    "nature": "Relación con la Ley y el nuevo pacto"
+  },
+  {
+    "id": "SN-002-R17",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Hch",
+      "chapter": 15,
+      "verse": 28,
+      "chapterVerses": 41,
+      "label": "Hechos 15:28-29",
+      "chapterUrl": "https://ebible.org/spaRV1909/ACT15.htm",
+      "role": "complementary",
+      "endVerse": 29
+    },
+    "reason": "La carta apostólica limita la carga sobre los gentiles a exigencias indicadas.",
+    "limit": "No constituye una lista exhaustiva de moral ni deroga expresamente Dt 22:5.",
+    "section": "hermeneutics",
+    "nature": "Relación con la Ley y el nuevo pacto"
+  },
+  {
+    "id": "SN-002-R18",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Ro",
+      "chapter": 3,
+      "verse": 31,
+      "chapterVerses": 31,
+      "label": "Romanos 3:31",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM03.htm",
+      "role": "complementary"
+    },
+    "reason": "La fe no invalida la Ley.",
+    "limit": "No demuestra identidad de régimen jurídico.",
+    "section": "hermeneutics",
+    "nature": "Relación con la Ley y el nuevo pacto"
+  },
+  {
+    "id": "SN-002-R19",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Ro",
+      "chapter": 6,
+      "verse": 14,
+      "chapterVerses": 23,
+      "label": "Romanos 6:14-15",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM06.htm",
+      "role": "complementary",
+      "endVerse": 15
+    },
+    "reason": "La condición bajo la gracia no autoriza el pecado.",
+    "limit": "No define una prenda particular como pecado.",
+    "section": "hermeneutics",
+    "nature": "Relación con la Ley y el nuevo pacto"
+  },
+  {
+    "id": "SN-002-R20",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Ro",
+      "chapter": 7,
+      "verse": 4,
+      "chapterVerses": 25,
+      "label": "Romanos 7:4-6",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM07.htm",
+      "role": "complementary",
+      "endVerse": 6
+    },
+    "reason": "Cambio de relación con la Ley mediante Cristo y servicio en el Espíritu.",
+    "limit": "No clasifica cada norma mosaica.",
+    "section": "hermeneutics",
+    "nature": "Relación con la Ley y el nuevo pacto"
+  },
+  {
+    "id": "SN-002-R21",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Gá",
+      "chapter": 3,
+      "verse": 23,
+      "chapterVerses": 29,
+      "label": "Gálatas 3:23-25",
+      "chapterUrl": "https://ebible.org/spaRV1909/GAL03.htm",
+      "role": "complementary",
+      "endVerse": 25
+    },
+    "reason": "Tutela de la Ley y justificación por la fe.",
+    "limit": "No declara una derogación particular de Dt 22:5.",
+    "section": "hermeneutics",
+    "nature": "Relación con la Ley y el nuevo pacto"
+  },
+  {
+    "id": "SN-002-R22",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Gá",
+      "chapter": 5,
+      "verse": 1,
+      "chapterVerses": 26,
+      "label": "Gálatas 5:1-6",
+      "chapterUrl": "https://ebible.org/spaRV1909/GAL05.htm",
+      "role": "complementary",
+      "endVerse": 6
+    },
+    "reason": "Libertad, circuncisión y obligación de toda la Ley en la controversia de justificación.",
+    "limit": "No autoriza toda elección de vestimenta.",
+    "section": "hermeneutics",
+    "nature": "Relación con la Ley y el nuevo pacto"
+  },
+  {
+    "id": "SN-002-R23",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Col",
+      "chapter": 2,
+      "verse": 14,
+      "chapterVerses": 23,
+      "label": "Colosenses 2:14-17",
+      "chapterUrl": "https://ebible.org/spaRV1909/COL02.htm",
+      "role": "complementary",
+      "endVerse": 17
+    },
+    "reason": "Cancelación de deuda y rechazo de juicios por alimentos y días religiosos.",
+    "limit": "No clasifica automáticamente toda disposición como sombra.",
+    "section": "hermeneutics",
+    "nature": "Relación con la Ley y el nuevo pacto"
+  },
+  {
+    "id": "SN-002-R24",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "He",
+      "chapter": 8,
+      "verse": 6,
+      "chapterVerses": 13,
+      "label": "Hebreos 8:6-13",
+      "chapterUrl": "https://ebible.org/spaRV1909/HEB08.htm",
+      "role": "complementary",
+      "endVerse": 13
+    },
+    "reason": "Nuevo pacto y declaración de antigüedad del primero.",
+    "limit": "No enumera los preceptos aplicables bajo Cristo.",
+    "section": "hermeneutics",
+    "nature": "Relación con la Ley y el nuevo pacto"
+  },
+  {
+    "id": "SN-002-R25",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "1 Co",
+      "chapter": 9,
+      "verse": 20,
+      "chapterVerses": 27,
+      "label": "1 Corintios 9:20-21",
+      "chapterUrl": "https://ebible.org/spaRV1909/1CO09.htm",
+      "role": "complementary",
+      "endVerse": 21
+    },
+    "reason": "Pablo distingue estar bajo la Ley y estar sujeto a Cristo.",
+    "limit": "No implica ausencia de responsabilidad moral.",
+    "section": "hermeneutics",
+    "nature": "Relación con la Ley y el nuevo pacto"
+  },
+  {
+    "id": "SN-002-R26",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Ro",
+      "chapter": 13,
+      "verse": 8,
+      "chapterVerses": 14,
+      "label": "Romanos 13:8-10",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM13.htm",
+      "role": "complementary",
+      "endVerse": 10
+    },
+    "reason": "El amor cumple la Ley en relación con exigencias morales concretas.",
+    "limit": "No determina por sí solo la licitud de una práctica particular.",
+    "section": "hermeneutics",
+    "nature": "Relación con la Ley y el nuevo pacto"
+  },
+  {
+    "id": "SN-002-R27",
+    "study": "SN-002",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "He",
+      "chapter": 8,
+      "verse": 8,
+      "chapterVerses": 13,
+      "label": "Hebreos 8:8-12",
+      "chapterUrl": "https://ebible.org/spaRV1909/HEB08.htm",
+      "role": "complementary",
+      "endVerse": 12
+    },
+    "to": {
+      "book": "Jer",
+      "chapter": 31,
+      "verse": 31,
+      "chapterVerses": 40,
+      "label": "Jeremías 31:31-34",
+      "chapterUrl": "https://ebible.org/spaRV1909/JER31.htm",
+      "role": "complementary",
+      "endVerse": 34
+    },
+    "reason": "Hebreos 8:8-12 cita la promesa de Jeremías 31:31-34 sobre el nuevo pacto, ley interiorizada y perdón.",
+    "limit": "La relación directa es entre ambos pasajes complementarios, no con Dt 22:5. Se mantiene pendiente cotejar la Septuaginta privada de SN (38:31-34).",
+    "section": "hermeneutics",
+    "nature": "Cita explícita del nuevo pacto"
   }
 ];
 
@@ -2816,5 +3278,181 @@ export const verseCoverage = [
     "status": "analyzed",
     "section": "exegesis",
     "reason": "Las disposiciones sobre semillas, animales de tiro y tejidos permiten evaluar la hipótesis de separación de categorías en el contexto del capítulo."
+  },
+  {
+    "study": "SN-002",
+    "book": "Mt",
+    "chapter": 5,
+    "verse": 17,
+    "endVerse": 20,
+    "chapterVerses": 48,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Cumplimiento de la Ley y los Profetas, autoridad y exigencia de justicia."
+  },
+  {
+    "study": "SN-002",
+    "book": "Hch",
+    "chapter": 15,
+    "verse": 1,
+    "endVerse": 1,
+    "chapterVerses": 41,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Plantea la exigencia de circuncisión para la salvación."
+  },
+  {
+    "study": "SN-002",
+    "book": "Hch",
+    "chapter": 15,
+    "verse": 5,
+    "endVerse": 5,
+    "chapterVerses": 41,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Expresa la exigencia de guardar la Ley de Moisés en el debate sobre los gentiles."
+  },
+  {
+    "study": "SN-002",
+    "book": "Hch",
+    "chapter": 15,
+    "verse": 10,
+    "endVerse": 11,
+    "chapterVerses": 41,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Pedro contrapone la imposición del yugo y la salvación por gracia."
+  },
+  {
+    "study": "SN-002",
+    "book": "Hch",
+    "chapter": 15,
+    "verse": 19,
+    "endVerse": 21,
+    "chapterVerses": 41,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Santiago propone abstenciones y menciona la lectura sabática de Moisés."
+  },
+  {
+    "study": "SN-002",
+    "book": "Hch",
+    "chapter": 15,
+    "verse": 28,
+    "endVerse": 29,
+    "chapterVerses": 41,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "La carta apostólica limita la carga sobre los gentiles a exigencias indicadas."
+  },
+  {
+    "study": "SN-002",
+    "book": "Ro",
+    "chapter": 3,
+    "verse": 31,
+    "endVerse": 31,
+    "chapterVerses": 31,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "La fe no invalida la Ley."
+  },
+  {
+    "study": "SN-002",
+    "book": "Ro",
+    "chapter": 6,
+    "verse": 14,
+    "endVerse": 15,
+    "chapterVerses": 23,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "La condición bajo la gracia no autoriza el pecado."
+  },
+  {
+    "study": "SN-002",
+    "book": "Ro",
+    "chapter": 7,
+    "verse": 4,
+    "endVerse": 6,
+    "chapterVerses": 25,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Cambio de relación con la Ley mediante Cristo y servicio en el Espíritu."
+  },
+  {
+    "study": "SN-002",
+    "book": "Gá",
+    "chapter": 3,
+    "verse": 23,
+    "endVerse": 25,
+    "chapterVerses": 29,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Tutela de la Ley y justificación por la fe."
+  },
+  {
+    "study": "SN-002",
+    "book": "Gá",
+    "chapter": 5,
+    "verse": 1,
+    "endVerse": 6,
+    "chapterVerses": 26,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Libertad, circuncisión y obligación de toda la Ley en la controversia de justificación."
+  },
+  {
+    "study": "SN-002",
+    "book": "Col",
+    "chapter": 2,
+    "verse": 14,
+    "endVerse": 17,
+    "chapterVerses": 23,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Cancelación de deuda y rechazo de juicios por alimentos y días religiosos."
+  },
+  {
+    "study": "SN-002",
+    "book": "He",
+    "chapter": 8,
+    "verse": 6,
+    "endVerse": 13,
+    "chapterVerses": 13,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Nuevo pacto y declaración de antigüedad del primero."
+  },
+  {
+    "study": "SN-002",
+    "book": "1 Co",
+    "chapter": 9,
+    "verse": 20,
+    "endVerse": 21,
+    "chapterVerses": 27,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Pablo distingue estar bajo la Ley y estar sujeto a Cristo."
+  },
+  {
+    "study": "SN-002",
+    "book": "Ro",
+    "chapter": 13,
+    "verse": 8,
+    "endVerse": 10,
+    "chapterVerses": 14,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "El amor cumple la Ley en relación con exigencias morales concretas."
+  },
+  {
+    "study": "SN-002",
+    "book": "Jer",
+    "chapter": 31,
+    "verse": 31,
+    "endVerse": 34,
+    "chapterVerses": 40,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Promesa del nuevo pacto examinada en seis Biblias españolas recuperadas y texto hebreo público; contraste con Hebreos 8:8-12."
   }
 ];
