@@ -1852,6 +1852,62 @@ export const references = [
     "limit": "No prohíbe la tristeza, no regula incisiones o tatuajes y no es un paralelo léxico. Se conserva como contraste pastoral ya examinado.",
     "section": "hermeneutics",
     "nature": "Contraste hermenéutico sobre el duelo"
+  },
+  {
+    "id": "SN-002-R01",
+    "study": "SN-002",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Dt",
+      "chapter": 1,
+      "verse": 41,
+      "chapterVerses": 46,
+      "label": "Deuteronomio 1:41",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU01.htm",
+      "role": "complementary"
+    },
+    "reason": "Uso de כְּלִי en la expresión de equipo de guerra. Ilustra una acepción del término de Deuteronomio 22:5.",
+    "limit": "El contexto de guerra de 1:41 no se explicita en 22:5; no determina el sentido exclusivo del precepto.",
+    "section": "linguistic",
+    "nature": "Paralelo léxico de כְּלִי"
+  },
+  {
+    "id": "SN-002-R02",
+    "study": "SN-002",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 17,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:17",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "complementary"
+    },
+    "reason": "El sustantivo שִׂמְלָה designa una tela en la disposición sobre una controversia matrimonial.",
+    "limit": "La coincidencia léxica no implica equivalencia jurídica ni identifica un diseño de ropa femenino o masculino.",
+    "section": "linguistic",
+    "nature": "Paralelo léxico de שִׂמְלָה"
   }
 ];
 
@@ -2375,5 +2431,38 @@ export const verseCoverage = [
     "status": "analyzed",
     "section": "exegesis",
     "reason": "SN-001.06. Lectura contextual y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Jesús exige juicio justo en lugar de juicio por apariencia. Conclusión provisional y reservas documentadas."
+  },
+  {
+    "study": "SN-002",
+    "book": "Dt",
+    "chapter": 22,
+    "verse": 5,
+    "endVerse": 5,
+    "chapterVerses": 30,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Análisis de las dos prohibiciones, su estructura hebrea y comparación de traducciones."
+  },
+  {
+    "study": "SN-002",
+    "book": "Dt",
+    "chapter": 1,
+    "verse": 41,
+    "endVerse": 41,
+    "chapterVerses": 46,
+    "status": "analyzed",
+    "section": "linguistic",
+    "reason": "Cotejo selectivo del uso de kelí con especificación de guerra; contexto y límite de la comparación."
+  },
+  {
+    "study": "SN-002",
+    "book": "Dt",
+    "chapter": 22,
+    "verse": 17,
+    "endVerse": 17,
+    "chapterVerses": 30,
+    "status": "analyzed",
+    "section": "linguistic",
+    "reason": "Cotejo selectivo de simlá como cobertura textil; contexto y límite de la comparación."
   }
 ];
