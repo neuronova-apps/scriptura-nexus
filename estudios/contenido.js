@@ -36,6 +36,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Libertad cristiana, conciencia y responsabilidad: resultado de SN-001.05",
           "text": "La libertad cristiana está subordinada al señorío de Cristo, la santidad, el amor y el bien del prójimo. En asuntos legítimamente discutibles, la conciencia ante Dios y la edificación orientan decisiones distintas sin desprecio ni juicio indebido. Los siete pasajes no califican todo tatuaje como pecado ni autorizan indistintamente todos los tatuajes. Una práctica objetivamente contraria a la voluntad de Dios no se legitima por convicción personal; la mera desaprobación ajena tampoco demuestra pecado."
+        },
+        {
+          "kind": "text",
+          "label": "Apariencia, modestia e identidad: resultado de SN-001.06",
+          "text": "Las Escrituras dan prioridad al carácter, la coherencia moral y el juicio justo, sin negar la responsabilidad de la conducta externa. Los seis pasajes no identifican la presencia de tatuajes como prueba de falta de santidad ni la ausencia de marcas como evidencia de piedad. La modestia, la sobriedad y las buenas obras orientan el examen de decisiones estéticas concretas, pero no suministran por sí solas una prohibición universal del tatuaje."
         }
       ],
       "concepts": [
@@ -400,6 +405,40 @@ window.SN_STUDIES = {
             [
               "Santiago 4:17",
               "Responsabilidad ante el bien conocido"
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.06: apariencia, modestia e identidad, seis pasajes",
+          "headers": [
+            "Pasaje",
+            "Enseñanza central"
+          ],
+          "rows": [
+            [
+              "1 Samuel 16:7",
+              "Apariencia y corazón"
+            ],
+            [
+              "1 Timoteo 2:9-10",
+              "Decoro, modestia y buenas obras"
+            ],
+            [
+              "1 Pedro 3:3-4",
+              "Adorno exterior y carácter interior"
+            ],
+            [
+              "Mateo 23:25-28",
+              "Pureza interior y coherencia exterior"
+            ],
+            [
+              "Colosenses 2:20-23",
+              "Preceptos humanos y trato severo del cuerpo"
+            ],
+            [
+              "Juan 7:24",
+              "Juicio justo y no superficial"
             ]
           ]
         }
@@ -1593,6 +1632,134 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-001.05: reservas textuales y técnicas",
           "text": "Los 48 marcadores parciales se conservan sin completar automáticamente: 15 en Ro 14:1-20, 17 en el segundo expediente, 15 en el tercero y uno en el cuarto. Entre ellos figuran εἰς en Ro 14:1 y 1 Co 10:31, expresiones de negación en 1 Co 8:13 y Gá 5:16, y el artículo Ὁ en Gá 5:22. Las cuatro apariciones de ἔξεστιν en 1 Co 6:12 y 10:23 tienen código G1832 y cotejo diferente; el código y la forma se conservan, sin certificar la correspondencia léxica. En 1 Co 6:20 la secuencia española incluye una cláusula adicional sobre el espíritu, sin marcadores griegos correspondientes; en 1 Co 10:28 incluye una repetición sobre la tierra y su plenitud, tampoco acompañada por marcadores griegos en el expediente. Se registra la discrepancia, no se atribuye a una edición determinada ni se corrige el texto fuente. En Ro 14:21 se observan las expresiones griegas adicionales ἢ σκανδαλίζεται ἢ ἀσθενεῖ; la secuencia española no las traduce separadamente. Se requiere cotejo independiente de ediciones y originales para explicar esas diferencias."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.06: cotejo documental",
+          "text": "Un expediente privado SN-IA-01-INTERLINEAL-1 del 16 de diciembre de 2026, Interlineal LBLA 09.6.5 y Strong español. Se verificaron por lectura programática del archivo completo 14 coordenadas distintas, una aparición por coordenada y 246 marcadores (229 completos y 17 parciales; 93,09 % completos). Los cotejos Strong exportados son 190 exactos, 12 normalizados, 14 diferentes y 13 múltiples. Los 14 versículos amplían la cobertura registrada de 188 a 202 coordenadas únicas. Los estados técnicos no constituyen certificación semántica ni de todas las alineaciones."
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.06: formas y campos cotejados",
+          "headers": [
+            "Pasaje",
+            "Forma",
+            "Strong",
+            "Etiqueta exportada",
+            "Sentido contextual"
+          ],
+          "rows": [
+            [
+              "1 S 16:7",
+              "מַרְאֵ֛ / לֵּבָֽב",
+              "H4758 / H3824",
+              "NC-SC / NC-SA",
+              "Apariencia / corazón."
+            ],
+            [
+              "1 S 16:7",
+              "יִרְאֶ֣ה / יִרְאֶ֥ה",
+              "H7200",
+              "VaI3MS",
+              "Mira; raíz ראה."
+            ],
+            [
+              "1 Ti 2:9",
+              "καταστολῇ / κοσμίῳ",
+              "G2689 / G2887",
+              "NDSF / JDSF",
+              "Vestimenta o presentación / decorosa."
+            ],
+            [
+              "1 Ti 2:9",
+              "αἰδοῦς / σωφροσύνης",
+              "G127 / G4997",
+              "NGSF / NGSF",
+              "Recato / moderación o sensatez."
+            ],
+            [
+              "1 Ti 2:9-10",
+              "κοσμεῖν / θεοσέβειαν",
+              "G2885 / G2317",
+              "VPAN / NASF",
+              "Adornar / piedad."
+            ],
+            [
+              "1 P 3:3-4",
+              "κόσμος / καρδίας",
+              "G2889 / G2588",
+              "NNSM / NGSF",
+              "Adorno / del corazón."
+            ],
+            [
+              "1 P 3:4",
+              "κρυπτὸς / ἀφθάρτῳ",
+              "G2927 / G862",
+              "JNSM / JDSN",
+              "Oculto / incorruptible."
+            ],
+            [
+              "1 P 3:4",
+              "πραέως / ἡσυχίου",
+              "G4239 / G2272",
+              "JGSN / JGSN",
+              "Manso / sereno."
+            ],
+            [
+              "Mt 23:25-28",
+              "ἔξωθεν / ἔσωθεν",
+              "G1855 / sin código asignado en estos marcadores",
+              "BP / parcial",
+              "Por fuera / por dentro."
+            ],
+            [
+              "Mt 23:26",
+              "ἐντὸς / ἐκτὸς",
+              "G1787 / G1622",
+              "BP / BP",
+              "Interior / exterior."
+            ],
+            [
+              "Mt 23:28",
+              "ὑποκρίσεως / ἀνομίας",
+              "G5272 / G458",
+              "NGSF / NGSF",
+              "Hipocresía / iniquidad."
+            ],
+            [
+              "Col 2:20",
+              "δογματίζεσθε",
+              "G1379",
+              "VPPI2P",
+              "Someterse a preceptos."
+            ],
+            [
+              "Col 2:23",
+              "ἐθελοθρησκίᾳ / ἀφειδίᾳ",
+              "G1479 / G857",
+              "NDSF / NDSF",
+              "Religiosidad autoimpuesta / trato severo."
+            ],
+            [
+              "Col 2:23",
+              "σώματος / σαρκός",
+              "G4983 / G4561",
+              "NGSN / NGSF",
+              "Del cuerpo / de la carne."
+            ],
+            [
+              "Jn 7:24",
+              "ὄψιν / δικαίαν / κρίσιν",
+              "G3799 / G1342 / G2920",
+              "NASF / JASF / NASF",
+              "Apariencia / justo / juicio."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.06: reservas de alineación",
+          "text": "En 1 S 16:7 hay 13 marcadores parciales (1,11,13,15,21,23,26,29,30,31,32,35,36), incluidos prefijos, artículos, sufijo y componentes de una expresión compuesta. El grupo relativo a los ojos contiene H5869 entre los nodos reservados, no como Strong asignado al marcador; no se reconstruye la alineación. En Mt 23:25,27,28 los marcadores parciales contienen ἔσωθεν; en Col 2:22 contienen εἰς. Se preservan las 17 incidencias sin completar automáticamente. αἰδοῦς y ἀνομίας tienen cotejo múltiple; ἐθελοθρησκίᾳ tiene cotejo diferente. Se conserva la forma y el código exportados, sin considerar las diferencias prueba automática de error. No se realizó cotejo independiente de manuscritos ni ediciones."
         }
       ],
       "historical": [
@@ -2088,6 +2255,36 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-001.05 · Santiago 4:17: Responsabilidad ante el bien conocido",
           "text": "εἰδότι (G1492) expresa al que sabe; καλὸν ποιεῖν se refiere a hacer el bien, y ἁμαρτία (G266) califica la omisión. En el contexto de 4:13-16, no contabilizado en esta unidad, se cuestiona la autosuficiencia en los planes humanos. El principio de responsabilidad no autoriza convertir una mera preferencia o inquietud en un mandato divino: se requiere identificar el bien que corresponde hacer. Aplicación: si una persona reconoce que debe abstenerse por razones bíblicas o por una obligación concreta, no debe ignorarlas. La abstención no convierte automáticamente esa decisión en norma universal."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.06 · 1 Samuel 16:7: Apariencia y corazón",
+          "text": "En el contexto narrativo de la elección del sucesor de Saúl, Dios corrige el criterio de Samuel respecto de Eliab. מַרְאֶה (H4758) designa la apariencia y לֵבָב (H3824) el corazón, sede de la vida interior; ראה (H7200) expresa mirar o ver. El contraste con la mirada humana no significa que los actos externos carezcan de valor moral, sino que la apariencia y estatura no bastan para conocer lo que Dios conoce. En el expediente la expresión relativa a los ojos (marcadores 29-31) está segmentada y reservada; no se atribuye una etiqueta completa al conjunto. Aplicación: la presencia o ausencia de tatuajes no permite determinar por sí sola la fidelidad, carácter o condición espiritual de una persona."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.06 · 1 Timoteo 2:9-10: Decoro, modestia y buenas obras",
+          "text": "La exhortación a las mujeres contrapone la ostentación de peinados, oro, perlas y vestidos costosos al adorno apropiado, la modestia y las buenas obras. καταστολῇ κοσμίῳ (G2689, G2887) alude a presentación o vestimenta decorosa; αἰδοῦς (G127) y σωφροσύνης (G4997) expresan recato y sensatez o moderación. κοσμεῖν (G2885) significa adornar; θεοσέβειαν (G2317) designa piedad. El alcance de las restricciones sobre los adornos enumerados debe discutirse en su contexto; el texto no menciona tatuajes. Su principio permite evaluar exhibicionismo, gastos desproporcionados y presentación incompatible con el decoro, sin asumir que todo adorno o tatuaje tiene esos rasgos."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.06 · 1 Pedro 3:3-4: Adorno exterior y carácter interior",
+          "text": "En el contexto de las exhortaciones a esposas, el contraste οὐχ ... ἀλλʼ dirige la atención del κόσμος (G2889, adorno en este contexto) hacia el κρυπτὸς τῆς καρδίας ἄνθρωπος, la persona interior del corazón. ἀφθάρτῳ (G862) describe lo incorruptible, y πραέως e ἡσυχίου (G4239, G2272) la mansedumbre y serenidad del espíritu. La prioridad del carácter interior no es una licencia para cualquier presentación externa ni una prohibición expresa de toda ornamentación. El texto incluye la acción de vestirse entre las expresiones de adorno exterior; las lecturas que convierten el contraste en prohibición absoluta de todo adorno deben explicar ese contexto. Aplicación: la identidad cristiana no se determina por el tatuaje, aunque la motivación y el modo de presentarse merecen discernimiento."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.06 · Mateo 23:25-28: Pureza interior y coherencia exterior",
+          "text": "Jesús denuncia la hipocresía de escribas y fariseos mediante las imágenes del vaso y plato (25-26) y de los sepulcros blanqueados (27-28). ἔξωθεν (G1855) significa por fuera; ἔσωθεν, por dentro, aparece con campos parciales en tres versículos. En 26, ἐντὸς (G1787) y ἐκτὸς (G1622) distinguen interior y exterior. En 28, ὑποκρίσεως (G5272) y ἀνομίας (G458) identifican hipocresía e iniquidad detrás de una imagen de justicia. La limpieza interior debe expresarse también exteriormente; el texto no condena la belleza ni considera toda característica física evidencia de hipocresía. Aplicación: una apariencia sin tatuajes no acredita santidad, y una apariencia tatuada no prueba iniquidad."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.06 · Colosenses 2:20-23: Preceptos humanos y trato severo del cuerpo",
+          "text": "La muerte con Cristo a los στοιχεῖα (G4747, elementos o principios) introduce la pregunta por someterse a preceptos (δογματίζεσθε, G1379). Los versículos 21-22 enumeran restricciones de tocar y gustar vinculadas con cosas perecederas y enseñanzas humanas. En 23, ἐθελοθρησκίᾳ (G1479, religiosidad autoimpuesta), ἀφειδίᾳ σώματος (G857 y G4983, trato severo del cuerpo) y πλησμονὴν τῆς σαρκός (G4140 y G4561, satisfacción de la carne) forman parte de una crítica a la apariencia de sabiduría de esas reglas. La sintaxis final de 2:23 admite debate; la secuencia española de SN la interpreta como insuficiencia frente a los apetitos de la carne. El texto no rechaza todo autocontrol, abstención ni mandato divino. Tampoco identifica el tatuaje con el ascetismo denunciado; sirve para examinar si una regla impuesta tiene fundamento bíblico o es mera exigencia humana."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.06 · Juan 7:24: Juicio justo y no superficial",
+          "text": "En el contexto de la controversia sobre sanar en sábado y circuncidar (7:21-23, contexto no contabilizado), Jesús contrapone juzgar κατʼ ὄψιν (G3799, según apariencia) a emitir δικαίαν κρίσιν (G1342 y G2920, juicio justo). No elimina la evaluación moral: exige que sea justa, fundada y coherente. Aplicación: juzgar el pecado de un tatuaje requiere evidencia bíblica sobre la acción y sus circunstancias; no debe inferirse la condición espiritual de la persona por su aspecto."
         }
       ],
       "hermeneutics": [
@@ -2099,7 +2296,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Referencias de trabajo pendientes",
-          "text": "Las unidades sobre Ley y nuevo pacto, santidad y libertad cristiana ya incluyen Mateo 5:17-20, Hechos 15:1-29, Romanos 14, 1 Corintios 6:12-20, 8:1-13 y 10:23-33, y Gálatas 5:13-26. Queda por desarrollar la unidad sobre apariencia, modestia e identidad, seguida de la contrastación integral."
+          "text": "Las seis unidades temáticas incluyen los pasajes inicialmente seleccionados. Quedan la contrastación integral de posiciones (SN-001.07) y la revisión de evidencias y conclusión definitiva (SN-001.08), con atención a las reservas históricas, textuales y de aplicación."
         },
         {
           "kind": "text",
@@ -2124,7 +2321,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Secuencia de análisis complementario",
-          "text": "Se completaron provisionalmente las unidades sobre cuerpo, Ley y nuevo pacto, santidad y separación, y libertad, conciencia y responsabilidad. Queda por examinar apariencia, modestia e identidad cristiana y realizar la contrastación integral y revisión final. No se incorporarán textos remotos únicamente para justificar una posición."
+          "text": "Se desarrollaron provisionalmente las unidades sobre marcas e incisiones, cuerpo, Ley y nuevo pacto, santidad, libertad y conciencia, y apariencia e identidad. Corresponde contrastar integralmente las posiciones y revisar evidencias antes del cierre. No se incorporarán textos remotos únicamente para justificar una posición."
         },
         {
           "kind": "text",
@@ -2145,6 +2342,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-001.05: aplicación de libertad y conciencia",
           "text": "Primero determinar si la conducta está prohibida o contradice principios morales bíblicos; solo si no se demuestra tal incompatibilidad procede evaluar su posible carácter discutible. Distinguir conciencia ante Dios de mera preferencia o presión social; edificación de aprobación estética; tropiezo de simple desacuerdo. Considerar el contenido, la motivación, el significado contextual, la salud, el autodominio y los efectos previsibles. Respetar la abstención voluntaria sin convertirla en mandato universal. La buena intención no legitima el mal ni toda inquietud subjetiva prueba una prohibición divina."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.06: criterio de aplicación",
+          "text": "Distinguir apariencia externa, conducta observable y condición interior. No identificar ausencia de tatuajes con santidad ni presencia de tatuajes con pecado. Tampoco separar la piedad de las acciones: la modestia y el juicio justo permiten evaluar motivos, contenido, contexto, consecuencias y responsabilidad. La crítica de preceptos humanos en Colosenses no permite declarar humana una norma divina sin demostrar su alcance bajo el nuevo pacto."
         }
       ],
       "positions": [
@@ -2430,6 +2632,42 @@ window.SN_STUDIES = {
               "Gá 5:13-26 y 1 P 2:16 rechazan usarla para la carne o la maldad."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.06: contrastación de argumentos",
+          "headers": [
+            "Argumento",
+            "Fundamento válido",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Dios mira el corazón; por tanto toda decisión estética es lícita.",
+              "1 S 16:7 privilegia el criterio divino frente al aspecto.",
+              "No elimina la responsabilidad por las acciones."
+            ],
+            [
+              "Toda ornamentación o tatuaje contradice la modestia.",
+              "1 Ti 2:9-10 y 1 P 3:3-4 priorizan decoro y carácter.",
+              "No mencionan tatuajes; debe demostrarse la ostentación o incompatibilidad concreta."
+            ],
+            [
+              "Una apariencia sin tatuajes acredita santidad.",
+              "La conducta exterior puede expresar convicciones.",
+              "Mt 23:25-28 denuncia la apariencia de justicia sin coherencia interior."
+            ],
+            [
+              "Abstenerse de tatuajes es necesariamente legalismo.",
+              "Col 2:20-23 critica preceptos humanos y ascetismo.",
+              "No condena toda abstención voluntaria ni mandamientos de Dios."
+            ],
+            [
+              "No se puede evaluar moralmente ningún tatuaje porque Jesús prohíbe juzgar.",
+              "Jn 7:24 rechaza el juicio por apariencia.",
+              "Ordena un juicio justo; no prohíbe discernir actos."
+            ]
+          ]
         }
       ],
       "evidence": [
@@ -2708,6 +2946,42 @@ window.SN_STUDIES = {
               "No hay mención explícita del tatuaje en estos pasajes."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.06: evaluación de evidencias",
+          "headers": [
+            "Afirmación",
+            "Evaluación",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "La apariencia no basta para conocer el corazón.",
+              "Sustentada en 1 S 16:7; Mt 23:25-28.",
+              "No afirma irrelevancia de toda conducta externa."
+            ],
+            [
+              "La modestia, el carácter y las buenas obras deben orientar la presentación personal.",
+              "Sustentada en 1 Ti 2:9-10; 1 P 3:3-4.",
+              "No identifica toda ornamentación con pecado."
+            ],
+            [
+              "Las restricciones humanas no garantizan transformación moral.",
+              "Sustentada en Col 2:20-23, con reserva sintáctica en 2:23.",
+              "No rechaza las normas divinas ni la disciplina legítima."
+            ],
+            [
+              "Todo tatuaje demuestra falta de identidad cristiana.",
+              "No demostrado.",
+              "No se juzga la condición espiritual por apariencia."
+            ],
+            [
+              "Todo tatuaje está permitido porque Dios mira el corazón.",
+              "No demostrado.",
+              "Debe evaluarse la acción concreta."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -2858,6 +3132,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Conclusión provisional de SN-001.05",
           "text": "Los siete pasajes proporcionan criterios para el discernimiento de prácticas cuya prohibición general no se ha establecido: conciencia informada por las Escrituras, autodominio, provecho, amor, edificación y gloria de Dios. La libertad no convierte una conducta pecaminosa en lícita ni la abstención personal crea por sí misma una obligación universal. La decisión de tatuarse requiere valorar el acto concreto y sus efectos, sin declarar por anticipado que todos los casos son indiferentes. La conclusión integral de SN-001 permanece abierta."
+        },
+        {
+          "kind": "text",
+          "label": "Conclusión provisional de SN-001.06",
+          "text": "La apariencia externa no basta para determinar la santidad ni la identidad cristiana. Los seis pasajes aportan criterios de modestia, carácter, coherencia y juicio justo, pero no establecen que todo tatuaje sea intrínsecamente pecaminoso ni que toda elección estética sea aceptable. La evaluación debe fundarse en el significado y las circunstancias de la conducta, sin atribuir intenciones o condición espiritual únicamente por la apariencia. Se mantienen abiertas las reservas de la investigación hasta SN-001.07 y SN-001.08."
         }
       ],
       "sources": [
@@ -3402,6 +3681,41 @@ window.SN_STUDIES = {
             {
               "title": "Santiago 4",
               "url": "https://ebible.org/spaRV1909/JAS04.htm"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.06: fuente y alcance",
+          "text": "Expediente privado SN-IA-01-INTERLINEAL-1, Interlineal LBLA 09.6.5 y Strong español; lectura completa de 14 coordenadas y cotejo selectivo de formas, etiquetas y códigos. No se publican JSON, definiciones privadas ni huellas. Los contextos narrativos y argumentativos sirven como marco interpretativo y no se contabilizan como versículos adicionales; la comparación independiente de ediciones queda pendiente."
+        },
+        {
+          "kind": "links",
+          "label": "SN-001.06: capítulos de consulta",
+          "items": [
+            {
+              "title": "1 Samuel 16",
+              "url": "https://ebible.org/spaRV1909/1SA16.htm"
+            },
+            {
+              "title": "1 Timoteo 2",
+              "url": "https://ebible.org/spaRV1909/1TI02.htm"
+            },
+            {
+              "title": "1 Pedro 3",
+              "url": "https://ebible.org/spaRV1909/1PE03.htm"
+            },
+            {
+              "title": "Mateo 23",
+              "url": "https://ebible.org/spaRV1909/MAT23.htm"
+            },
+            {
+              "title": "Colosenses 2",
+              "url": "https://ebible.org/spaRV1909/COL02.htm"
+            },
+            {
+              "title": "Juan 7",
+              "url": "https://ebible.org/spaRV1909/JHN07.htm"
             }
           ]
         }
