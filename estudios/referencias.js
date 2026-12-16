@@ -2620,7 +2620,7 @@ export const references = [
       "endVerse": 34
     },
     "reason": "Hebreos 8:8-12 cita la promesa de Jeremías 31:31-34 sobre el nuevo pacto, ley interiorizada y perdón.",
-    "limit": "La relación directa es entre ambos pasajes complementarios, no con Dt 22:5. Se mantiene pendiente cotejar la Septuaginta privada de SN (38:31-34).",
+    "limit": "La relación directa es entre ambos pasajes complementarios, no con Dt 22:5. El informe local SN-002.04.1 confirma la correspondencia con Greek OT+ Jeremías 38:31-34; se conservan las variantes y las reservas de la edición.",
     "section": "hermeneutics",
     "nature": "Cita explícita del nuevo pacto"
   }
