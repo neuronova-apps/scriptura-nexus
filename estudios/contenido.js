@@ -170,50 +170,72 @@ window.SN_STUDIES = {
       ],
       "biblical": [
         {
-          "kind": "text",
-          "label": "Pasaje principal",
-          "text": "Levítico 19:28 es el único versículo que constituye el objeto directo de esta primera unidad. Sus dos cláusulas se examinan por separado para no atribuir automáticamente a la segunda todos los elementos expresados en la primera."
-        },
-        {
           "kind": "table",
-          "label": "Delimitación bíblica de la unidad",
+          "label": "Pasajes principales y relaciones directas",
           "headers": [
-            "Texto",
-            "Función en la investigación",
-            "Estado"
+            "Pasaje",
+            "Relación con Levítico 19:28",
+            "Aporte y límite"
           ],
           "rows": [
             [
               "Levítico 19:28",
-              "Pasaje principal: sajaduras por un muerto y marcas o inscripciones corporales.",
-              "Analizado de forma textual y lingüística preliminar."
-            ],
-            [
-              "Levítico 19:26-27 y 29-31",
-              "Contexto literario inmediato consultado para observar la secuencia de disposiciones del capítulo.",
-              "Contexto de lectura; estos versículos no se presentan como análisis exegéticos individuales."
+              "Principal",
+              "Contiene las dos prohibiciones estudiadas: incisiones por un muerto y marcas corporales. Es el único pasaje principal de esta investigación."
             ],
             [
               "Levítico 21:5",
-              "Paralelo sacerdotal de la prohibición de sajaduras; comparte la familia léxica שרט con Levítico 19:28.",
-              "Analizado en esta unidad comparativa. No incluye la cláusula sobre כתבת קעקע."
+              "Directa, léxica y temática",
+              "Reitera la prohibición de incisiones para los sacerdotes; no reproduce la prohibición de inscripciones."
             ],
             [
-              "Deuteronomio 14:1-2",
-              "Prohibiciones de duelo y fundamento en la santidad de Israel.",
-              "Analizado."
+              "Deuteronomio 14:1",
+              "Directa, temática",
+              "Prohíbe incisiones y rasurado por un muerto. Utiliza otra raíz para las incisiones y no menciona la expresión sobre marcas."
+            ],
+            [
+              "Deuteronomio 14:2",
+              "Contexto de un paralelo directo",
+              "Explica la identidad santa de Israel; no formula una prohibición adicional de tatuajes."
             ],
             [
               "1 Reyes 18:28",
-              "Incisiones en un acto de culto a Baal; paralelo léxico con Deuteronomio 14:1.",
-              "Analizado."
+              "Indirecta respecto del principal; directa respecto de Deuteronomio 14:1",
+              "Comparte la raíz hebrea de las incisiones con Deuteronomio, pero describe culto a Baal. No prueba la finalidad de las inscripciones de Levítico."
             ]
           ]
         },
         {
           "kind": "text",
-          "label": "Referencias cruzadas del mapa",
-          "text": "Cobertura final registrada: 202 versículos únicos, 42 relaciones cruzadas analizadas. Se corrigieron los identificadores de Hebreos en dos relaciones y dos rangos. Los pasajes consultados únicamente como contexto no se suman al total."
+          "label": "Cobertura y función de los textos",
+          "text": "Se registran 202 versículos distintos: un pasaje principal, dos versículos de relación directa inmediata, un versículo de contexto de esos paralelos, un versículo de relación secundaria (1 Reyes 18:28) y 197 versículos de los rangos complementarios. Estos rangos incluyen tanto fundamentos indirectos como versículos necesarios para entenderlos en su contexto. No se presentan como 202 pruebas independientes ni se exige que cada versículo aislado tenga una concordancia léxica con Levítico 19:28. El mapa conserva 42 relaciones entre pasajes, incluidas tres conexiones directas: una de ellas une Deuteronomio 14:1 con 1 Reyes 18:28, no a este último directamente con el texto principal."
+        },
+        {
+          "kind": "text",
+          "label": "Cómo interpretar los fundamentos indirectos",
+          "text": "Se distingue entre fundamentos indirectos relevantes para el problema interpretativo (relación con la Ley, responsabilidad corporal y libertad), principios complementarios de discernimiento (santidad, conciencia, modestia) y apoyos contextuales de alcance más general. Una relación temática no convierte un texto en prohibición o autorización del tatuaje. Se examinan pasajes que apoyan, limitan u objetan las interpretaciones, sin sumar versículos como votos a favor o en contra. Los textos de alcance general tienen valor ilustrativo o correctivo, no decisivo."
+        },
+        {
+          "kind": "links",
+          "label": "Leer el pasaje principal y sus paralelos",
+          "items": [
+            {
+              "title": "Levítico 19:28 y su contexto",
+              "url": "https://ebible.org/spaRV1909/LEV19.htm"
+            },
+            {
+              "title": "Levítico 21:5 y su contexto",
+              "url": "https://ebible.org/spaRV1909/LEV21.htm"
+            },
+            {
+              "title": "Deuteronomio 14:1-2 y su contexto",
+              "url": "https://ebible.org/spaRV1909/DEU14.htm"
+            },
+            {
+              "title": "1 Reyes 18:28 y su contexto",
+              "url": "https://ebible.org/spaRV1909/1KI18.htm"
+            }
+          ]
         },
         {
           "kind": "text",
@@ -278,220 +300,270 @@ window.SN_STUDIES = {
         },
         {
           "kind": "table",
-          "label": "El cuerpo como templo: seis pasajes complementarios",
+          "label": "Fundamentos indirectos: el cuerpo y la consagración",
           "headers": [
             "Pasaje",
             "Contexto inmediato",
-            "Enseñanza y límite"
+            "Enseñanza y límite",
+            "Pertinencia y alcance"
           ],
           "rows": [
             [
               "1 Corintios 6:19-20",
               "6:12-20: conducta sexual, pertenencia a Cristo y responsabilidad corporal.",
-              "El cuerpo es santuario del Espíritu; glorificar a Dios con él es obligatorio. No se menciona el tatuaje."
+              "El cuerpo es santuario del Espíritu; glorificar a Dios con él es obligatorio. No se menciona el tatuaje.",
+              "Relevante: responsabilidad corporal; no prohíbe tatuajes."
             ],
             [
               "1 Corintios 3:16-17",
               "3:1-23: divisiones y edificación de la iglesia.",
-              "El templo se refiere principalmente a la comunidad. No equipara inscripción corporal con destrucción."
+              "El templo se refiere principalmente a la comunidad. No equipara inscripción corporal con destrucción.",
+              "Complementario: templo comunitario; no es argumento corporal directo."
             ],
             [
               "Romanos 12:1",
               "12:1-2: entrega de la vida y renovación del entendimiento.",
-              "Consagración corporal; no exige una piel físicamente inalterada."
+              "Consagración corporal; no exige una piel físicamente inalterada.",
+              "Relevante: consagración corporal, sin exigencia estética."
             ],
             [
               "2 Corintios 6:16",
               "6:14-7:1: incompatibilidad entre fidelidad a Dios e idolatría.",
-              "Permite evaluar la adhesión idolátrica expresada por un tatuaje, no inferirla de cualquier imagen."
+              "Permite evaluar la adhesión idolátrica expresada por un tatuaje, no inferirla de cualquier imagen.",
+              "Complementario: idolatría; se incluye también en santidad."
             ],
             [
               "1 Corintios 6:13",
               "6:12-20: finalidad del cuerpo y rechazo de la inmoralidad sexual.",
-              "El cuerpo es para el Señor. La inmoralidad sexual no designa modificaciones corporales en general."
+              "El cuerpo es para el Señor. La inmoralidad sexual no designa modificaciones corporales en general.",
+              "Relevante: finalidad del cuerpo, en contexto de inmoralidad sexual; incluido también en libertad."
             ],
             [
               "1 Tesalonicenses 5:23",
               "5:12-24: exhortaciones y petición de santificación.",
-              "La integridad moral y espiritual no equivale a ausencia de marcas físicas."
+              "La integridad moral y espiritual no equivale a ausencia de marcas físicas.",
+              "Complementario general: santificación integral, no condición física de la piel."
             ]
           ]
         },
         {
           "kind": "table",
-          "label": "SN-001.03: fundamentos bíblicos sobre Ley y nuevo pacto",
+          "label": "Fundamentos indirectos: Ley mosaica y nuevo pacto",
           "headers": [
             "Pasaje",
-            "Función en la investigación"
+            "Función en la investigación",
+            "Pertinencia y alcance"
           ],
           "rows": [
             [
               "Mateo 5:17-20",
-              "Autoridad y cumplimiento de la Ley y los Profetas"
+              "Autoridad y cumplimiento de la Ley y los Profetas",
+              "Relevante: objeción a invalidar la Ley."
             ],
             [
               "Hechos 15:1-29",
-              "Controversia sobre salvación, circuncisión y Ley de Moisés"
+              "Controversia sobre salvación, circuncisión y Ley de Moisés",
+              "Relevante: aplicación de la Ley a gentiles; el rango incluye contexto narrativo."
             ],
             [
               "Romanos 6:14-15",
-              "Gracia y dominio del pecado"
+              "Gracia y dominio del pecado",
+              "Relevante: gracia y límites morales."
             ],
             [
               "Romanos 7:4-6",
-              "Muerte a la Ley y novedad del Espíritu"
+              "Muerte a la Ley y novedad del Espíritu",
+              "Relevante: cambio de relación con la Ley."
             ],
             [
               "Romanos 10:4",
-              "Cristo, Ley y justicia por la fe"
+              "Cristo, Ley y justicia por la fe",
+              "Complementario: justicia por la fe."
             ],
             [
               "Gálatas 3:23-25",
-              "Función histórico-redentora de la Ley"
+              "Función histórico-redentora de la Ley",
+              "Relevante: función de la Ley en la historia de salvación."
             ],
             [
               "Gálatas 5:1-6",
-              "Libertad, circuncisión y justificación"
+              "Libertad, circuncisión y justificación",
+              "Relevante: circuncisión y obligación de la Ley en contexto de justificación."
             ],
             [
               "Colosenses 2:14-17",
-              "Cancelación de deuda y disposiciones religiosas"
+              "Cancelación de deuda y disposiciones religiosas",
+              "Complementario: disposiciones religiosas concretas, no marcas."
             ],
             [
               "Hebreos 8:6-13",
-              "Nuevo pacto y leyes interiorizadas"
+              "Nuevo pacto y leyes interiorizadas",
+              "Relevante: nuevo pacto; no derogación específica."
             ],
             [
               "Romanos 3:31",
-              "La fe confirma la Ley"
+              "La fe confirma la Ley",
+              "Relevante: contra una lectura que invalide la Ley."
             ],
             [
               "Romanos 13:8-10",
-              "Amor como cumplimiento de la Ley"
+              "Amor como cumplimiento de la Ley",
+              "Complementario: amor y mandamientos morales."
             ],
             [
               "1 Corintios 9:20-21",
-              "Distinción entre Ley mosaica y sujeción a Cristo"
+              "Distinción entre Ley mosaica y sujeción a Cristo",
+              "Relevante: sujeción a Cristo, no mención del tatuaje."
             ],
             [
               "Hebreos 7:11-19",
-              "Cambio de sacerdocio y disposición legal"
+              "Cambio de sacerdocio y disposición legal",
+              "Complementario: cambio de sacerdocio, no de todas las normas."
             ]
           ]
         },
         {
           "kind": "table",
-          "label": "SN-001.04: santidad y separación, ocho pasajes",
+          "label": "Fundamentos indirectos: santidad y separación",
           "headers": [
             "Pasaje",
-            "Enseñanza central"
+            "Enseñanza central",
+            "Pertinencia y alcance"
           ],
           "rows": [
             [
               "Romanos 12:2",
-              "Renovación del entendimiento"
+              "Renovación del entendimiento",
+              "Relevante para discernimiento, no prohibición de toda práctica cultural."
             ],
             [
               "1 Juan 2:15-17",
-              "Amor al mundo y deseos"
+              "Amor al mundo y deseos",
+              "Complementario: deseos y valores del mundo."
             ],
             [
               "1 Pedro 1:14-16",
-              "Santidad y relación con Levítico"
+              "Santidad y relación con Levítico",
+              "Relevante: santidad bajo Cristo; no reafirma la prohibición específica."
             ],
             [
               "2 Corintios 6:14-7:1",
-              "Separación, idolatría y contaminación"
+              "Separación, idolatría y contaminación",
+              "Complementario: separación de idolatría; incluye 6:16, ya citado."
             ],
             [
               "Santiago 4:4",
-              "Amistad con el mundo"
+              "Amistad con el mundo",
+              "Complementario: fidelidad a Dios, no mera semejanza cultural."
             ],
             [
               "Efesios 4:17-24",
-              "Abandono de la conducta anterior"
+              "Abandono de la conducta anterior",
+              "Apoyo general: renovación de conducta, no marcas corporales."
             ],
             [
               "Efesios 5:8-11",
-              "Hijos de luz y discernimiento"
+              "Hijos de luz y discernimiento",
+              "Apoyo general: discernimiento de obras malas."
             ],
             [
               "Colosenses 3:5-10",
-              "Muerte a las conductas pecaminosas"
+              "Muerte a las conductas pecaminosas",
+              "Complementario: vicios e idolatría; exige demostrar su relación con el caso."
             ]
           ]
         },
         {
           "kind": "table",
-          "label": "SN-001.05: libertad, conciencia y responsabilidad, siete pasajes",
+          "label": "Fundamentos indirectos: libertad y conciencia",
           "headers": [
             "Pasaje",
-            "Enseñanza central"
+            "Enseñanza central",
+            "Pertinencia y alcance"
           ],
           "rows": [
             [
               "Romanos 14:1-23",
-              "Convicciones, acogida y edificación"
+              "Convicciones, acogida y edificación",
+              "Relevante: asuntos discutibles, convicción y amor; incluye ejemplos alimentarios de contexto."
             ],
             [
               "1 Corintios 6:12-20",
-              "Conveniencia, dominio y pertenencia a Cristo"
+              "Conveniencia, dominio y pertenencia a Cristo",
+              "Relevante: provecho y dominio propio; incluye el argumento sobre el cuerpo y su contexto sexual."
             ],
             [
               "1 Corintios 8:1-13",
-              "Conocimiento, amor y conciencia ajena"
+              "Conocimiento, amor y conciencia ajena",
+              "Relevante: conciencia y tropiezo en el contexto de alimentos e ídolos."
             ],
             [
               "1 Corintios 10:23-33",
-              "Edificación, conciencia y gloria de Dios"
+              "Edificación, conciencia y gloria de Dios",
+              "Relevante: edificación y gloria de Dios, con ejemplos alimentarios."
             ],
             [
               "Gálatas 5:13-26",
-              "Libertad al servicio del amor y vida en el Espíritu"
+              "Libertad al servicio del amor y vida en el Espíritu",
+              "Relevante: límites morales de la libertad; no identifica piel con carne en sentido ético."
             ],
             [
               "1 Pedro 2:16",
-              "Libertad sin encubrimiento del mal"
+              "Libertad sin encubrimiento del mal",
+              "Complementario: libertad no encubre maldad."
             ],
             [
               "Santiago 4:17",
-              "Responsabilidad ante el bien conocido"
+              "Responsabilidad ante el bien conocido",
+              "Apoyo general: responsabilidad ante el bien conocido, no norma estética."
             ]
           ]
         },
         {
           "kind": "table",
-          "label": "SN-001.06: apariencia, modestia e identidad, seis pasajes",
+          "label": "Fundamentos indirectos: apariencia y modestia",
           "headers": [
             "Pasaje",
-            "Enseñanza central"
+            "Enseñanza central",
+            "Pertinencia y alcance"
           ],
           "rows": [
             [
               "1 Samuel 16:7",
-              "Apariencia y corazón"
+              "Apariencia y corazón",
+              "Apoyo general: no juzgar el corazón por aspecto; contexto de elección de un rey."
             ],
             [
               "1 Timoteo 2:9-10",
-              "Decoro, modestia y buenas obras"
+              "Decoro, modestia y buenas obras",
+              "Complementario: decoro y moderación; no menciona tatuajes."
             ],
             [
               "1 Pedro 3:3-4",
-              "Adorno exterior y carácter interior"
+              "Adorno exterior y carácter interior",
+              "Complementario: carácter y adorno; no prohíbe toda ornamentación."
             ],
             [
               "Mateo 23:25-28",
-              "Pureza interior y coherencia exterior"
+              "Pureza interior y coherencia exterior",
+              "Apoyo general: hipocresía religiosa, no regulación corporal."
             ],
             [
               "Colosenses 2:20-23",
-              "Preceptos humanos y trato severo del cuerpo"
+              "Preceptos humanos y trato severo del cuerpo",
+              "Complementario: preceptos humanos; no clasifica automáticamente Levítico 19:28."
             ],
             [
               "Juan 7:24",
-              "Juicio justo y no superficial"
+              "Juicio justo y no superficial",
+              "Apoyo general: juicio justo; contexto de controversia sobre sábado."
             ]
           ]
+        },
+        {
+          "kind": "text",
+          "label": "Lecturas de contexto y paralelos no contabilizados",
+          "text": "Además del inventario analizado, se consultaron Levítico 19:1-2,26-27,29-31; 21:1-4,6; Deuteronomio 14:3-21; 21:10-14; Jeremías 16:6; 41:5; 47:5; 1 Reyes 18:20-27,29; 1 Corintios 3:1-15,18-23; 10:14-22; 1 Tesalonicenses 5:12-22,24; 1 Pedro 2:11-15,17; Santiago 4:13-16; Juan 7:21-23, entre otros contextos señalados en los análisis. No se atribuye a estos textos un análisis individual ni se los añade a la cifra de 202. La presencia de pasajes de contexto dentro de rangos analizados (por ejemplo, la narración de Hechos 15 y los ejemplos alimentarios de Romanos 14) tampoco les otorga automáticamente fuerza probatoria independiente."
         }
       ],
       "linguistic": [
