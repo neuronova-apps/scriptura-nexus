@@ -45,5 +45,49 @@ for(const [id,step] of [["prev",-1],["next",1]])$(id).onclick=()=>{if(!ctx)retur
 $("openReserve").onclick=()=>{if(ctx)op(m=>display(m,{reserve:Number($("reserve").value)}))};
 $("validate").onclick=()=>op(async m=>{report=null;$("download").disabled=true;$("validation").textContent="";const hits=[];for(const c of controls){const rs=ctx.byCoord.get(c)||[];let count=0,fields=0,ordered=true,heb=null;for(const r of rs){for(const {view} of await getBlock(m,r)){count+=view.items.length;fields+=view.items.reduce((n,g)=>n+g.fields.length,0);const numeric=W.order(view.items,"numeric"),doc=W.order(view.items,"document");ordered=ordered&&numeric.every((x,i)=>!i||numeric[i-1].marker<=x.marker)&&doc.every((x,i)=>!i||doc[i-1].markerNode<x.markerNode);if(c==="HEB.1.1"){const x=(marker,kind,val)=>view.items.filter(g=>g.marker===marker).length===1&&view.items.find(g=>g.marker===marker).fields.some(f=>f.kind===kind&&(f.code||f.text.trim()).normalize("NFC")===val.normalize("NFC"));heb={article:x(5,"surface","ὁ")&&x(5,"strong","G3588"),god:x(6,"surface","θεὸς")&&x(6,"strong","G2316"),spoken:x(7,"surface","λαλήσας")&&x(7,"lemma","λαλέω")&&x(7,"strong","G2980")}}}}hits.push({coordinate:c,appearances:rs.length,markers:count,fields,ordersPreserved:ordered,hebrews:heb});status("Controles: "+hits.length+" / 12");await new Promise(ok=>setTimeout(ok,0))}guard(m);report={schema:"SN-BDA-09.6.5-UI-1",version:W.VERSION,createdAt:new Date().toISOString(),manifestHash:ctx.manifestHash,auditHash:ctx.auditHash,hits,allFound:hits.every(x=>x.appearances>0&&x.markers>0),allOrdersPreserved:hits.every(x=>x.ordersPreserved),hebrewsPassed:hits.some(x=>x.hebrews&&Object.values(x.hebrews).every(Boolean)),noCorpusWrites:true,limitations:["Comprobación de datos y órdenes; no certifica visualización física ni alineación individual."]};if(report.allFound&&report.allOrdersPreserved&&report.hebrewsPassed){const id=ctx.prefix+"|09.6.5-validation",old=await T.read(id);guard(m);if(old){const prev=await T.unseal(V.sessionKey(),id,old);if(prev.manifestHash!==report.manifestHash||prev.auditHash!==report.auditHash||!prev.allFound||!prev.allOrdersPreserved||!prev.hebrewsPassed)throw Error("Validación previa incompatible.")}else{const rec=await T.seal(V.sessionKey(),id,report);guard(m);await T.add(id,rec,()=>guard(m))}}$("validation").textContent="Pasajes: "+hits.filter(x=>x.markers>0).length+"/12\nÓrdenes: "+(report.allOrdersPreserved?"conservados":"discrepancias")+"\nHebreos 1:1: "+(report.hebrewsPassed?"coincide":"pendiente");$("download").disabled=false;status("Controles terminados. Revisa visualmente los pasajes.");});
 $("download").onclick=()=>{if(!report||!V.isUnlocked())return;const u=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download="SN_BDA_09_6_5_VALIDACION_CONSULTA.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+function parseResearchCoordinates(raw,selected,known){
+ const value=raw.trim()||selected;
+ const codes=[...new Set(value.split(/[\s,;]+/u).filter(Boolean).map(s=>s.toUpperCase()))];
+ if(!codes.length||codes.length>20)throw Error("Selecciona entre 1 y 20 versículos por expediente.");
+ if(codes.some(c=>!known.has(c)))throw Error("Coordenada no catalogada: "+codes.find(c=>!known.has(c)));
+ return codes;
+}
+function researchBlock(r,blocks,pack,spanishSequence){
+ return {coordinates:r.coords,source:{file:r.file,start:r.start,end:r.end,state:r.state},paragraphs:blocks.map(({p,view})=>({paragraph:p.ordinal,sourceSequence:spanishSequence(p),issues:view.issues,reserves:view.reserves.map(n=>({node:n.ordinal,role:n.role,language:n.lang,text:n.text})),markers:view.items.map(item=>({marker:item.marker,language:item.language,complete:item.complete,fields:item.fields.map(f=>({kind:f.kind,node:f.node,language:f.lang,text:f.text,...(f.code?{code:f.code}:{})})),strongChecks:item.checks,definitions:[...new Set(item.fields.filter(f=>f.kind==="strong").map(f=>f.code))].map(code=>({code,entries:(pack?.entries?.[code]||[]).map(e=>({lemma:e.lemma,text:e.text}))})),cluster:{markers:item.cluster.markers,rule:item.cluster.rule}}))}))};
+}
+function installResearchExport(){
+ const panel=add($("content"),"details","");panel.id="snIa01Export";
+ $("lookup").after(panel);
+ add(panel,"summary","Exportar pasajes para investigación");
+ add(panel,"p","Genera un JSON local del interlineal y Strong. No se envía automáticamente a ChatGPT ni a GitHub. El archivo contiene texto descifrado: compártelo solo si tienes autorización para hacerlo.");
+ const label=add(panel,"label","Coordenadas (opcional; vacío = versículo seleccionado)");
+ const input=add(label,"textarea","");input.rows=3;input.maxLength=300;input.placeholder="1CO.6.19, 1CO.6.20";input.autocomplete="off";
+ const example=add(panel,"button","Preparar selección SN-001 (seis pasajes)");example.type="button";
+ example.onclick=()=>{input.value="1CO.6.19, 1CO.6.20, 1CO.3.16, 1CO.3.17, ROM.12.1, 2CO.6.16, 1CO.6.13, 1TH.5.23"};
+ const button=add(panel,"button","Descargar expediente de investigación");button.type="button";
+ const notice=add(panel,"p","");notice.setAttribute("role","status");
+ button.onclick=()=>{
+  if(busy||!ctx||!V.isUnlocked()||$("content").hidden)return;
+  if(!window.confirm("Se descargará un archivo sin cifrar de los versículos seleccionados. Confirma que estás autorizado a exportar estos recursos para tu investigación privada."))return;
+  button.disabled=true;
+  op(async m=>{
+   try{
+    guard(m);const codes=parseResearchCoordinates(input.value,$("verse").value,ctx.byCoord);
+    const passages=[];
+    for(const coordinate of codes){
+     const appearances=[];
+     for(const r of ctx.byCoord.get(coordinate)){const blocks=await getBlock(m,r);guard(m);appearances.push(researchBlock(r,blocks,ctx.dictionary.pack,p=>W.sourceSequence(p,M.spanish)))}
+     passages.push({coordinate,appearances});
+    }
+    guard(m);
+    const data={schema:"SN-IA-01-INTERLINEAL-1",source:"Scriptura Nexus / Interlineal LBLA 09.6.5 / Strong español",createdAt:new Date().toISOString(),manifestSha256:ctx.manifestHash,auditSha256:ctx.auditHash,limitations:["Campos lingüísticos candidatos; alineación individual no certificada.","Una aparición puede corresponder a varias coordenadas; no se separa artificialmente.","Las definiciones léxicas no determinan el significado contextual."],passages};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+    try{const a=document.createElement("a");a.href=url;a.download="SN_IA_01_INTERLINEAL_"+codes.length+"_versiculos.json";a.click()}finally{setTimeout(()=>URL.revokeObjectURL(url),1000)}
+    notice.textContent="Expediente generado: "+codes.length+" versículo(s). Adjunta el JSON en el chat de investigación si deseas compartirlo.";
+   }catch(e){notice.textContent="No completado: "+SNBDA110Compat.error(e)}finally{button.disabled=false}
+  });
+ };
+}
+installResearchExport();
 op(async m=>{await storageInfo();if(await S.resume(V,"documentos-locales-v1")){S.watch(locked);await load(m)}else status("Abre la colección privada existente.")});
 })();
