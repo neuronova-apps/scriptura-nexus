@@ -74,7 +74,7 @@
   }
   for(let j=0;j<groups.length;j++){
    const g=groups[j];if(!["he","arc","grc"].includes(g.language))continue;
-   if(g.language!=="grc"&&g.cluster.rule==="H-SURFACE-ONLY"){const gs=[g];for(let k=j+1;k<groups.length&&gs.length<12;k++){const x=groups[k];if(x.language!==g.language||x.markerNode!==gs.at(-1).markerNode+2)break;if(x.cluster.rule==="H-SURFACE-ONLY"){gs.push(x);continue}if(x.cluster.rule==="H-COMPOUND-RESERVED"){gs.push(x);if(gs.some(t=>missing(t).length||t.cluster.reserved.length))commit(gs,parse(p.nodes.slice(x.markerNode+2,x.cluster.end+1).filter(n=>tx(n)),gs,compare),"COR03-ANCHORED-LAYERS");}break}continue}
+   if(g.language!=="grc"&&g.cluster.rule==="H-SURFACE-ONLY"){if(groups[j-1]?.cluster.rule==="H-SURFACE-ONLY"&&groups[j-1].language===g.language&&groups[j-1].markerNode===g.markerNode-2)continue;const gs=[g];for(let k=j+1;k<groups.length&&gs.length<12;k++){const x=groups[k];if(x.language!==g.language||x.markerNode!==gs.at(-1).markerNode+2)break;if(x.cluster.rule==="H-SURFACE-ONLY"){gs.push(x);continue}if(x.cluster.rule==="H-COMPOUND-RESERVED"){gs.push(x);if(gs.some(t=>missing(t).length||t.cluster.reserved.length))commit(gs,parse(p.nodes.slice(x.markerNode+2,x.cluster.end+1).filter(n=>tx(n)),gs,compare),"COR03-ANCHORED-LAYERS");}break}continue}
    if(g.language!=="grc"&&["H-COMPOUND-RESERVED","H-OPTIONAL-SINGLE"].includes(g.cluster.rule)&&!(groups[j-1]?.cluster.rule==="H-SURFACE-ONLY"&&groups[j-1].markerNode===g.markerNode-2)){
     if(missing(g).length||g.cluster.reserved.length)commit([g],parse(p.nodes.slice(g.markerNode+2,g.cluster.end+1).filter(n=>tx(n)),[g],compare),"COR03-SINGLE-LAYERS");
     // Explicit final morphology/Strong in an isolated source group.
