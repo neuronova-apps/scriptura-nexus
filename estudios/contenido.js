@@ -4355,6 +4355,341 @@ window.SN_STUDIES = {
       }
     },
     "publishedAt": "2026-12-16"
+  },
+  "SN-002": {
+    "status": "draft",
+    "revisedAt": "2026-12-16",
+    "blocks": {
+      "answer": [
+        {
+          "kind": "text",
+          "label": "Resultado inicial del análisis",
+          "text": "Deuteronomio 22:5 contiene una prohibición explícita de portar objetos vinculados al varón por parte de una mujer y de que un varón vista la prenda de una mujer. La expresión de la primera cláusula admite un alcance más amplio que la ropa. El texto no identifica pantalones, faldas ni un diseño particular como exclusivo de uno de los sexos. Determinar la intención histórica y el alcance cristiano contemporáneo requiere las unidades siguientes; no se concluye todavía que usar pantalones sea pecado ni que toda elección de vestimenta sea aceptable."
+        }
+      ],
+      "concepts": [
+        {
+          "kind": "table",
+          "label": "Distinciones necesarias",
+          "headers": [
+            "Concepto",
+            "Alcance"
+          ],
+          "rows": [
+            [
+              "Vestimenta",
+              "Prendas, coberturas y accesorios; su uso y significado deben estudiarse en el contexto correspondiente."
+            ],
+            [
+              "Objeto asociado al varón",
+              "Expresión hebrea de alcance potencialmente más amplio que la ropa; el sentido exacto depende del contexto."
+            ],
+            [
+              "Pantalones contemporáneos",
+              "Tipo de prenda cuya clasificación cultural y diseño no se deducen de una palabra hebrea antigua."
+            ],
+            [
+              "Uso, intención y contexto",
+              "Distinguir una prenda ordinaria de un acto de representación, engaño, ritual u otra finalidad; no atribuir automáticamente una motivación."
+            ]
+          ]
+        }
+      ],
+      "biblical": [
+        {
+          "kind": "table",
+          "label": "Pasaje principal y paralelos directos",
+          "headers": [
+            "Pasaje",
+            "Relación",
+            "Aporte y límite"
+          ],
+          "rows": [
+            [
+              "Deuteronomio 22:5",
+              "Principal",
+              "Prohibición explícita; no especifica pantalones ni enumera prendas."
+            ],
+            [
+              "Deuteronomio 1:41",
+              "Directa léxica con כְּלִי",
+              "El sustantivo en plural con la especificación de guerra designa armas o equipo militar; no demuestra que ese sea el sentido exclusivo en 22:5."
+            ],
+            [
+              "Deuteronomio 22:17",
+              "Directa léxica con שִׂמְלָה",
+              "Designa la tela extendida ante los ancianos; confirma que el término puede nombrar una cobertura textil, no un diseño moderno ni una categoría sexual por sí mismo."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Lecturas de contexto",
+          "text": "Deuteronomio 22:1-4 y 6-12 sitúan el versículo entre disposiciones diversas sobre bienes del prójimo, animales, seguridad y otras normas. Se consultan para interpretar su ubicación, no como pruebas independientes ni como versículos analizados individualmente. El contexto de Deuteronomio 22:13-21 permite entender el uso de la tela en el versículo 17. No se incorporan todavía fundamentos indirectos no examinados."
+        },
+        {
+          "kind": "links",
+          "label": "Leer los pasajes examinados",
+          "items": [
+            {
+              "title": "Deuteronomio 22:5 y 22:17",
+              "url": "https://ebible.org/spaRV1909/DEU22.htm"
+            },
+            {
+              "title": "Deuteronomio 1:41",
+              "url": "https://ebible.org/spaRV1909/DEU01.htm"
+            }
+          ]
+        }
+      ],
+      "linguistic": [
+        {
+          "kind": "text",
+          "label": "Texto hebreo y traducción de trabajo",
+          "text": "לֹא־יִהְיֶה כְלִי־גֶבֶר עַל־אִשָּׁה וְלֹא־יִלְבַּשׁ גֶּבֶר שִׂמְלַת אִשָּׁה כִּי תוֹעֲבַת יְהוָה אֱלֹהֶיךָ כָּל־עֹשֵׂה אֵלֶּה׃ Traducción de trabajo: No habrá sobre una mujer un objeto o equipo de varón, ni vestirá un varón la prenda de una mujer, porque quien hace estas cosas es abominación para YHWH tu Dios. La amplitud de objeto o equipo es deliberada y no decide de antemano su referente concreto."
+        },
+        {
+          "kind": "table",
+          "label": "Palabras y expresiones relevantes",
+          "headers": [
+            "Forma",
+            "Strong",
+            "Transliteración",
+            "Sentido"
+          ],
+          "rows": [
+            [
+              "כְלִי",
+              "H3627",
+              "kelí",
+              "Sustantivo masculino en constructo: objeto, utensilio o equipo; el contexto decide su sentido."
+            ],
+            [
+              "גֶּבֶר",
+              "H1397",
+              "géver",
+              "Varón; no equivale necesariamente a soldado."
+            ],
+            [
+              "אִשָּׁה",
+              "H802",
+              "ishá",
+              "Mujer."
+            ],
+            [
+              "יִהְיֶה",
+              "H1961",
+              "yihyéh",
+              "Verbo ser o estar, forma qal imperfecta, tercera persona masculina singular."
+            ],
+            [
+              "יִלְבַּשׁ",
+              "H3847",
+              "yilbásh",
+              "Verbo vestir, forma qal imperfecta, tercera persona masculina singular."
+            ],
+            [
+              "שִׂמְלַת",
+              "H8071",
+              "simlát",
+              "Forma constructa de un sustantivo femenino referido a prenda o cobertura textil."
+            ],
+            [
+              "תוֹעֲבַת",
+              "H8441",
+              "toavát",
+              "Abominación; la valoración expresa no determina por sí sola la finalidad histórica del precepto."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Comparación de traducciones",
+          "headers": [
+            "Testimonio",
+            "Primera cláusula",
+            "Segunda cláusula"
+          ],
+          "rows": [
+            [
+              "Hebreo masorético",
+              "Objeto o equipo del varón sobre la mujer",
+              "Vestir la prenda de una mujer"
+            ],
+            [
+              "Septuaginta, texto consultado",
+              "σκεύη ἀνδρός: objetos o equipo de varón",
+              "στολὴν γυναικείαν: vestidura femenina"
+            ],
+            [
+              "Vulgata, texto consultado",
+              "veste virili: vestimenta masculina",
+              "veste feminea: vestimenta femenina"
+            ],
+            [
+              "NBLA, RVR1960 y NVI",
+              "Ropa o traje de hombre",
+              "Ropa de mujer"
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Resultado lingüístico",
+          "text": "La primera cláusula emplea un verbo de existencia y un sustantivo de sentido amplio; la segunda emplea un verbo de vestir y una palabra textil. Deuteronomio 1:41 confirma el uso militar de kelí cuando el contexto lo especifica. Deuteronomio 22:17 confirma el uso de simlá para una tela. La Septuaginta conserva la diferencia de vocabulario; la Vulgata y traducciones españolas tienden a expresar ambas cláusulas en términos de ropa. No se puede decidir el alcance preciso del precepto contando acepciones de Strong ni convertir una posibilidad léxica en su significado exclusivo."
+        }
+      ],
+      "historical": [
+        {
+          "kind": "text",
+          "label": "Contexto literario y problema histórico",
+          "text": "El versículo se encuentra entre disposiciones variadas de Deuteronomio 22. Su ubicación no explica expresamente si la finalidad concreta era evitar una práctica ritual, una confusión de roles, el uso de equipo militar u otra conducta. Harold T. Vedeler (2008) propone un contexto cultual a partir de la comparación con el antiguo Cercano Oriente. Se registra como hipótesis académica, no como hecho demostrado ni como interpretación única. La documentación de prácticas antiguas y de la recepción del precepto se desarrollará antes de establecer su aplicación contemporánea."
+        }
+      ],
+      "exegesis": [
+        {
+          "kind": "table",
+          "label": "Estructura del precepto",
+          "headers": [
+            "Cláusula",
+            "Resultado",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "No habrá objeto de varón sobre una mujer",
+              "Prohibición expresa; el objeto no se define en el versículo.",
+              "No equivale a una lista de prendas o a un mandato exclusivo sobre armas."
+            ],
+            [
+              "Ni vestirá un varón la prenda de una mujer",
+              "Prohibición expresa relacionada con vestimenta femenina.",
+              "No especifica corte, largo, tejido o diseño."
+            ],
+            [
+              "Porque quien hace estas cosas es abominación",
+              "Valoración negativa expresa de las acciones descritas.",
+              "No enuncia la razón histórica concreta ni define qué ropa moderna pertenece a cada categoría."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Significado original y aplicación",
+          "text": "Las dos cláusulas están unidas por una valoración común, pero no usan exactamente el mismo vocabulario. No se incorpora una condición de intención de engaño o de culto como si fuera explícita en el hebreo. Tampoco se convierte la ausencia de una mención de pantalones en permiso automático. Se debe examinar la relación entre la norma, la cultura y el nuevo pacto antes de responder a la pregunta general."
+        }
+      ],
+      "positions": [
+        {
+          "kind": "table",
+          "label": "Interpretaciones que requieren contrastación",
+          "headers": [
+            "Lectura",
+            "Fundamento inicial",
+            "Reserva"
+          ],
+          "rows": [
+            [
+              "Distinción en vestimenta y objetos asociados a varón y mujer",
+              "Contraste expreso de ambas categorías en las dos cláusulas.",
+              "No determina qué diseños actuales corresponden a cada categoría."
+            ],
+            [
+              "Restricción relacionada con armas o equipo masculino",
+              "Amplitud de kelí y uso militar en Deuteronomio 1:41.",
+              "No se especifica guerra en 22:5; no explica por sí sola la segunda cláusula."
+            ],
+            [
+              "Restricción de una práctica ritual",
+              "Hipótesis de Vedeler sobre el contexto cultural antiguo.",
+              "No se expresa un rito en el versículo. Requiere evidencia histórica y contraste de interpretaciones."
+            ]
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "table",
+          "label": "Resultados de la primera unidad",
+          "headers": [
+            "Afirmación",
+            "Respaldo y límite"
+          ],
+          "rows": [
+            [
+              "El texto contiene dos prohibiciones expresas dirigidas a Israel",
+              "C02, 5/5 para la existencia de las prohibiciones; no para su traslado automático a la actualidad."
+            ],
+            [
+              "Las expresiones hebreas no son idénticas",
+              "Respaldo textual directo: kelí y simlát, y dos verbos distintos."
+            ],
+            [
+              "El texto identifica los pantalones como prenda masculina",
+              "No sustentado por el vocabulario del versículo; no equivale a una conclusión general de permiso."
+            ]
+          ]
+        }
+      ],
+      "conclusions": [
+        {
+          "kind": "text",
+          "label": "Conclusión de la primera unidad",
+          "text": "La norma contiene prohibiciones explícitas y términos que requieren interpretación contextual. El pasaje no identifica los pantalones modernos ni determina por sí solo su clasificación moral. La finalidad concreta del precepto y la relación entre el antiguo pacto, las convenciones culturales y los principios cristianos permanecen por examinar."
+        }
+      ],
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Alcance de las fuentes",
+          "text": "Se cotejaron recursos públicos de texto hebreo, traducciones y un estudio académico de acceso web. No se utilizó un expediente privado de Scriptura Nexus ni se realizó una colación de manuscritos. La lectura de la Septuaginta se verificó mediante el texto mostrado en los resultados de consulta; el acceso directo a BiblIndex no respondió. Las propuestas históricas requieren revisión posterior."
+        },
+        {
+          "kind": "links",
+          "label": "Textos y análisis lingüístico",
+          "items": [
+            {
+              "title": "Deuteronomio 22:5, interlineal hebreo",
+              "url": "https://biblehub.com/interlinear/deuteronomy/22-5.htm"
+            },
+            {
+              "title": "Deuteronomio 1:41, interlineal hebreo",
+              "url": "https://biblehub.com/interlinear/deuteronomy/1-41.htm"
+            },
+            {
+              "title": "Deuteronomio 22:17, interlineal hebreo",
+              "url": "https://biblehub.com/interlinear/deuteronomy/22-17.htm"
+            },
+            {
+              "title": "Comparación española NBLA, LBLA, NVI y RVR1960",
+              "url": "https://www.biblegateway.com/passage/?search=Deuteronomio+22&version=LBLA%3BNBLA%3BNVI%3BRVR1960"
+            },
+            {
+              "title": "Septuaginta, Deuteronomio 22",
+              "url": "https://deepbible.org/texts/septuagint/deuteronomy/22"
+            },
+            {
+              "title": "Vulgata, Deuteronomio 22:5",
+              "url": "https://www.biblegateway.com/passage/?search=Deuteronomium+22%3A5&version=VULGATE"
+            },
+            {
+              "title": "Vedeler, H. T. (2008). Reconstructing Meaning in Deuteronomy 22:5. Journal of Biblical Literature, 127(3), 459–476.",
+              "url": "https://www.academia.edu/11341742/Reconstructing_Meaning_in_Deuteronomy_22_5_Gender_Society_and_Transvestitism_in_Israel_and_the_Ancient_Near_East"
+            }
+          ]
+        }
+      ]
+    },
+    "subquestions": {
+      "Q01": {
+        "passages": "Deuteronomio 22:5; 1:41; 22:17.",
+        "evidence": "Diferencia entre kelí y simlát, los verbos ser/estar y vestir, y valoración negativa expresa. Los paralelos léxicos delimitan sentidos posibles sin establecer equivalencia automática.",
+        "answer": "El texto prohíbe portar un objeto asociado al varón por parte de una mujer y vestir una prenda femenina por parte de un varón. No especifica prendas contemporáneas ni determina inequívocamente la finalidad histórica.",
+        "criteria": "C02 · Prohibición explícita",
+        "support": 5,
+        "supportReason": "Para la existencia textual de las prohibiciones, no para su alcance histórico exacto ni para la aplicación contemporánea."
+      }
+    }
   }
 };
 
