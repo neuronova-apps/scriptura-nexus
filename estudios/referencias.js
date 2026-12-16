@@ -2623,6 +2623,209 @@ export const references = [
     "limit": "La relación directa es entre ambos pasajes complementarios, no con Dt 22:5. El informe local SN-002.04.1 confirma la correspondencia con Greek OT+ Jeremías 38:31-34; se conservan las variantes y las reservas de la edición.",
     "section": "hermeneutics",
     "nature": "Cita explícita del nuevo pacto"
+  },
+  {
+    "id": "SN-002-R28",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "1 Ti",
+      "chapter": 2,
+      "verse": 9,
+      "chapterVerses": 15,
+      "label": "1 Timoteo 2:9-10",
+      "chapterUrl": "https://ebible.org/spaRV1909/1TI02.htm",
+      "role": "complementary",
+      "endVerse": 10
+    },
+    "reason": "Exhortación sobre atuendo decoroso, pudor, moderación y buenas obras.",
+    "limit": "No especifica corte o tipo de prenda moderna.",
+    "section": "hermeneutics",
+    "nature": "Modestia, presentación y conducta cristiana"
+  },
+  {
+    "id": "SN-002-R29",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "1 P",
+      "chapter": 3,
+      "verse": 3,
+      "chapterVerses": 22,
+      "label": "1 Pedro 3:3-4",
+      "chapterUrl": "https://ebible.org/spaRV1909/1PE03.htm",
+      "role": "complementary",
+      "endVerse": 4
+    },
+    "reason": "Contraste entre adorno exterior y carácter interior en la exhortación a esposas.",
+    "limit": "No elimina la responsabilidad de presentación ni prohíbe ponerse ropa.",
+    "section": "hermeneutics",
+    "nature": "Modestia, presentación y conducta cristiana"
+  },
+  {
+    "id": "SN-002-R30",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "1 Co",
+      "chapter": 11,
+      "verse": 2,
+      "chapterVerses": 34,
+      "label": "1 Corintios 11:2-16",
+      "chapterUrl": "https://ebible.org/spaRV1909/1CO11.htm",
+      "role": "complementary",
+      "endVerse": 16
+    },
+    "reason": "Presentación diferenciada de varón y mujer en oración y profecía; argumentos de creación, reciprocidad, naturaleza y práctica eclesial.",
+    "limit": "No cita Dt 22:5 ni prescribe pantalones o faldas; la cubierta y su alcance se discuten.",
+    "section": "hermeneutics",
+    "nature": "Modestia, presentación y conducta cristiana"
+  },
+  {
+    "id": "SN-002-R31",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Ro",
+      "chapter": 12,
+      "verse": 1,
+      "chapterVerses": 21,
+      "label": "Romanos 12:1-2",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM12.htm",
+      "role": "complementary",
+      "endVerse": 2
+    },
+    "reason": "Consagración corporal y renovación del entendimiento.",
+    "limit": "No prescribe una estética ni identifica automáticamente una costumbre cultural con el mundo.",
+    "section": "hermeneutics",
+    "nature": "Modestia, presentación y conducta cristiana"
+  },
+  {
+    "id": "SN-002-R32",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "1 Co",
+      "chapter": 10,
+      "verse": 23,
+      "chapterVerses": 33,
+      "label": "1 Corintios 10:23-24",
+      "chapterUrl": "https://ebible.org/spaRV1909/1CO10.htm",
+      "role": "complementary",
+      "endVerse": 24
+    },
+    "reason": "Conveniencia, edificación y búsqueda del bien ajeno.",
+    "limit": "El contexto de alimentos e idolatría no convierte toda elección de ropa en asunto indiferente.",
+    "section": "hermeneutics",
+    "nature": "Modestia, presentación y conducta cristiana"
+  },
+  {
+    "id": "SN-002-R33",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "1 Co",
+      "chapter": 10,
+      "verse": 31,
+      "chapterVerses": 33,
+      "label": "1 Corintios 10:31",
+      "chapterUrl": "https://ebible.org/spaRV1909/1CO10.htm",
+      "role": "complementary"
+    },
+    "reason": "Hacer todo para gloria de Dios.",
+    "limit": "Principio general, no norma de corte o tipo de prenda.",
+    "section": "hermeneutics",
+    "nature": "Modestia, presentación y conducta cristiana"
+  },
+  {
+    "id": "SN-002-R34",
+    "study": "SN-002",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "1 Ti",
+      "chapter": 2,
+      "verse": 9,
+      "chapterVerses": 15,
+      "label": "1 Timoteo 2:9-10",
+      "chapterUrl": "https://ebible.org/spaRV1909/1TI02.htm",
+      "role": "complementary",
+      "endVerse": 10
+    },
+    "to": {
+      "book": "1 P",
+      "chapter": 3,
+      "verse": 3,
+      "chapterVerses": 22,
+      "label": "1 Pedro 3:3-4",
+      "chapterUrl": "https://ebible.org/spaRV1909/1PE03.htm",
+      "role": "complementary",
+      "endVerse": 4
+    },
+    "reason": "Ambas exhortaciones contrastan adornos exteriores (peinado, oro, vestimenta) con cualidades de la conducta; presentan relación temática y léxica.",
+    "limit": "Relación directa entre pasajes complementarios; no supone cita textual ni identidad de destinatarios.",
+    "section": "exegesis",
+    "nature": "Paralelo temático y léxico de adorno y conducta"
   }
 ];
 
@@ -3454,5 +3657,71 @@ export const verseCoverage = [
     "status": "analyzed",
     "section": "hermeneutics",
     "reason": "Promesa del nuevo pacto examinada en seis Biblias españolas recuperadas y texto hebreo público; contraste con Hebreos 8:8-12."
+  },
+  {
+    "study": "SN-002",
+    "book": "1 Ti",
+    "chapter": 2,
+    "verse": 9,
+    "endVerse": 10,
+    "chapterVerses": 15,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Exhortación sobre atuendo decoroso, pudor, moderación y buenas obras."
+  },
+  {
+    "study": "SN-002",
+    "book": "1 P",
+    "chapter": 3,
+    "verse": 3,
+    "endVerse": 4,
+    "chapterVerses": 22,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Contraste entre adorno exterior y carácter interior en la exhortación a esposas."
+  },
+  {
+    "study": "SN-002",
+    "book": "1 Co",
+    "chapter": 11,
+    "verse": 2,
+    "endVerse": 16,
+    "chapterVerses": 34,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Presentación diferenciada de varón y mujer en oración y profecía; argumentos de creación, reciprocidad, naturaleza y práctica eclesial."
+  },
+  {
+    "study": "SN-002",
+    "book": "Ro",
+    "chapter": 12,
+    "verse": 1,
+    "endVerse": 2,
+    "chapterVerses": 21,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Consagración corporal y renovación del entendimiento."
+  },
+  {
+    "study": "SN-002",
+    "book": "1 Co",
+    "chapter": 10,
+    "verse": 23,
+    "endVerse": 24,
+    "chapterVerses": 33,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Conveniencia, edificación y búsqueda del bien ajeno."
+  },
+  {
+    "study": "SN-002",
+    "book": "1 Co",
+    "chapter": 10,
+    "verse": 31,
+    "endVerse": 31,
+    "chapterVerses": 33,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Hacer todo para gloria de Dios."
   }
 ];
