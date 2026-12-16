@@ -4709,6 +4709,47 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Alcance de la expresión kelí",
           "text": "Génesis 27:3 utiliza el plural posesivo כֵלֶיךָ (H3627), especificado por el equipo de caza; Deuteronomio 1:41 lo emplea para equipo de guerra. Ambos usos muestran que la palabra no se limita a ropa. Sin embargo, no permiten seleccionar una acepción exclusiva en Deuteronomio 22:5. La diferencia con simlát permanece relevante."
+        },
+        {
+          "kind": "table",
+          "label": "Contraste documental de las ediciones originales",
+          "headers": [
+            "Pasaje o expresión",
+            "Resultado del cotejo",
+            "Alcance"
+          ],
+          "rows": [
+            [
+              "Deuteronomio 22:5 — כלי גבר / שמלת אשה",
+              "TAHOT y Hebrew OT+ conservan la distinción entre objeto o equipo de varón y prenda de mujer. Greek OT+ emplea σκευη y στολην.",
+              "Las traducciones literales del paquete permanecen pendientes de revisión humana. No se establece una finalidad histórica exclusiva."
+            ],
+            [
+              "Génesis 27:3; Deuteronomio 1:41",
+              "Hebrew OT+ identifica H3627; Greek OT+ utiliza formas de σκεῦος (G4632), tanto para instrumentos de caza como para equipo militar.",
+              "Confirma la amplitud contextual de la expresión; no identifica necesariamente armas en Deuteronomio 22:5."
+            ],
+            [
+              "Deuteronomio 22:17",
+              "Hebrew OT+ identifica H8071 en השמלה; Greek OT+ emplea ἱμάτιον (G2440).",
+              "Confirma el uso textil del sustantivo; no exige que el griego utilice exactamente el mismo término que en 22:5."
+            ],
+            [
+              "Deuteronomio 18:12; 22:5; 25:16",
+              "H8441 en Hebrew OT+ y G946 en Greek OT+ respaldan la comparación de la fórmula de valoración negativa.",
+              "La fórmula se aplica en contextos diferentes. Su coincidencia no establece una finalidad exclusivamente cultual."
+            ],
+            [
+              "Génesis 3:21; 37:3; Éxodo 28:42",
+              "Los testimonios recuperados distinguen túnicas y prendas inferiores sacerdotales. Génesis 37:3 registra H3801 y H6446.",
+              "La expresión de 2 Samuel 13:18 aún requiere cotejo con las tres ediciones originales de la biblioteca."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Comparación de las versiones españolas recuperadas",
+          "text": "Las seis ediciones consultadas conservan ambas prohibiciones de Deuteronomio 22:5 y expresan las acciones en términos de ropa o vestimenta. Ninguna especifica el pantalón. El contraste de Génesis 37:3 y 2 Samuel 13:18 muestra diferencias de traducción relativas al color, longitud o carácter especial de la túnica. Estas diferencias no permiten afirmar que ambas prendas fueran idénticas en su confección. El cotejo refuerza las reservas de las etapas anteriores; no cambia el dictamen provisional."
         }
       ],
       "historical": [
@@ -5102,6 +5143,16 @@ window.SN_STUDIES = {
               "url": "https://biblehub.com/text/genesis/1-27.htm"
             }
           ]
+        },
+        {
+          "kind": "text",
+          "label": "Cotejo de la biblioteca documental: alcance comprobado",
+          "text": "Se recuperaron los archivos bíblicos de LBLA, RVR1960, RVC, NTV, DHH94I y DHHS94 de la biblioteca de archivos previamente aportados. Se cotejaron los 14 versículos registrados en cada edición (84 correspondencias). El paquete documental previamente generado de TAHOT, Hebrew OT+ y Greek OT+ contiene testimonios para 13 de los 14 pasajes (39 correspondencias); las traducciones de trabajo conservan el estado de revisión humana pendiente. Falta recuperar los testimonios de 2 Samuel 13:18 y las cuatro versiones españolas restantes. No se afirma acceso al estado actual de la biblioteca privada cifrada."
+        },
+        {
+          "kind": "text",
+          "label": "Biblia de Estudio y otros recursos: cotejo pendiente",
+          "text": "Se consultó el inventario de la Biblia de Estudio, que registra cobertura de 66 libros y 1189 capítulos; este inventario no contiene los comentarios necesarios para evaluar los 14 pasajes. El único HTML de estudio recuperado comienza con Tito y no proporcionó evidencia pertinente a esta unidad. Queda pendiente consultar los comentarios efectivos de Génesis, Éxodo, Deuteronomio y 2 Samuel, el Interlineal LBLA, el diccionario Strong, el Diccionario Bíblico Lexham y los documentos bíblicos pertinentes. No se interpreta la falta de acceso como ausencia de comentarios. Esta revisión documental permanece abierta."
         }
       ]
     },
