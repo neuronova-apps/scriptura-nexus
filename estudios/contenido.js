@@ -4616,6 +4616,73 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Cobertura y contexto de esta unidad",
           "text": "Se añaden 49 versículos únicos: 45 del Nuevo Testamento y cuatro de Jeremías. Se examinan los versículos seleccionados de Hechos 15 dentro del desarrollo narrativo del capítulo, sin contabilizar los demás como analizados. El único pasaje principal sigue siendo Deuteronomio 22:5. Los fundamentos de la Ley y el nuevo pacto son indirectos respecto del principal; la cita de Jeremías en Hebreos es directa entre esos textos complementarios."
+        },
+        {
+          "kind": "table",
+          "label": "Fundamentos de modestia y conducta",
+          "headers": [
+            "Pasaje",
+            "Relación y aporte",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "1 Timoteo 2:9-10",
+              "Indirecta respecto de Deuteronomio 22:5: decoro, pudor, moderación y buenas obras; directa temática con 1 Pedro 3:3-4.",
+              "No especifica corte o tipo de prenda, ni convierte toda ornamentación en la misma conducta."
+            ],
+            [
+              "1 Pedro 3:3-4",
+              "Indirecta respecto del principal: adorno exterior frente a carácter interior, en exhortación a esposas.",
+              "No elimina el valor de una presentación decorosa ni prohíbe ponerse ropa."
+            ],
+            [
+              "1 Corintios 11:2-16",
+              "Indirecta: presentación diferenciada del varón y la mujer durante oración y profecía, argumentos de creación, reciprocidad y costumbre.",
+              "No cita Deuteronomio 22:5 ni establece un código universal de pantalones y faldas."
+            ],
+            [
+              "Romanos 12:1-2",
+              "Indirecta: entrega corporal y renovación del entendimiento.",
+              "No prescribe una estética ni permite identificar automáticamente una costumbre social con el mundo."
+            ],
+            [
+              "1 Corintios 10:23-24,31",
+              "Indirecta: conveniencia, edificación, bien del prójimo y gloria de Dios.",
+              "Contexto de alimentos e idolatría; no se presupone que toda elección de ropa sea un asunto indiferente."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Cobertura y lecturas de contexto",
+          "text": "Se añaden 24 versículos únicos del Nuevo Testamento. Se consulta 1 Timoteo 2:1-8,11-15, 1 Pedro 3:1-2,5-7 y 1 Corintios 10:14-22,25-30,32-33 para delimitar el argumento, sin contabilizarlos como unidades analizadas. Deuteronomio 22:5 permanece como único pasaje principal. Génesis 1:27 ya pertenece a la cobertura y se retoma sin duplicarlo."
+        },
+        {
+          "kind": "links",
+          "label": "Leer los pasajes de modestia y conducta",
+          "items": [
+            {
+              "title": "1 Timoteo 2",
+              "url": "https://ebible.org/spaRV1909/1TI02.htm"
+            },
+            {
+              "title": "1 Pedro 3",
+              "url": "https://ebible.org/spaRV1909/1PE03.htm"
+            },
+            {
+              "title": "1 Corintios 11",
+              "url": "https://ebible.org/spaRV1909/1CO11.htm"
+            },
+            {
+              "title": "Romanos 12",
+              "url": "https://ebible.org/spaRV1909/ROM12.htm"
+            },
+            {
+              "title": "1 Corintios 10",
+              "url": "https://ebible.org/spaRV1909/1CO10.htm"
+            }
+          ]
         }
       ],
       "linguistic": [
@@ -4990,6 +5057,62 @@ window.SN_STUDIES = {
               "Se consideran los textos efectivamente presentes en cada edición; se mantiene la responsabilidad respecto de Cristo."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "Modestia, adorno y carácter en el Interlineal LBLA",
+          "headers": [
+            "Pasaje",
+            "Forma / lema y Strong",
+            "Sentido y reserva"
+          ],
+          "rows": [
+            [
+              "1 Timoteo 2:9",
+              "καταστολῇ / καταστολή G2689; κοσμίῳ / κόσμιος G2887",
+              "Atuendo decoroso; sustantivo y adjetivo en dativo femenino singular. No identifican una clase de prenda moderna."
+            ],
+            [
+              "1 Timoteo 2:9",
+              "αἰδοῦς / αἰδώς G127; σωφροσύνης / σωφροσύνη G4997",
+              "Pudor y moderación; genitivos femeninos singulares. G127 tiene coincidencias múltiples en el expediente; se contrasta con el griego público."
+            ],
+            [
+              "1 Timoteo 2:9-10",
+              "κοσμεῖν / κοσμέω G2885; ἔργων / ἔργον G2041",
+              "Adornarse (infinitivo activo presente) y obras; el contraste orienta a una conducta acorde con la piedad."
+            ],
+            [
+              "1 Pedro 3:3-4",
+              "κόσμος G2889; κρυπτὸς G2927; ἀφθάρτῳ G862",
+              "Adorno en este contexto, lo oculto del corazón y lo incorruptible."
+            ],
+            [
+              "1 Pedro 3:4",
+              "πραέως G4239; ἡσυχίου G2272",
+              "Mansedumbre y serenidad; no autorizan la imposición de silencio o tolerancia del mal."
+            ],
+            [
+              "Romanos 12:2",
+              "συσχηματίζεσθε G4964; μεταμορφοῦσθε G3339",
+              "No conformarse y ser transformados, exhortación a la renovación moral."
+            ],
+            [
+              "1 Corintios 10:23,31",
+              "συμφέρει G4851; οἰκοδομεῖ G3618; δόξαν G1391",
+              "Conveniencia, edificación y gloria; criterios de actuación contextual."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Vocabulario de 1 Corintios 11:2-16: consulta pública",
+          "text": "El texto griego público distingue cubrir o descubrir la cabeza, cortarse o raparse el cabello, κομάω (llevar el cabello largo) y περιβόλαιον (cobertura) en 11:15. En 11:10 ἐξουσία significa autoridad; la expresión símbolo de autoridad es una explicitación interpretativa en varias Biblias españolas, no un sustantivo independiente para símbolo. En 11:14 φύσις se traduce naturaleza; su alcance en relación con la convención y la creación se discute. Se mantiene pendiente el cotejo de los 15 versículos con las dos ediciones griegas y el Interlineal LBLA privados de SN."
+        },
+        {
+          "kind": "text",
+          "label": "Diferencias de traducción en las seis Biblias españolas recuperadas",
+          "text": "Las seis ediciones contienen las 24 coordenadas. En 1 Timoteo 2:9, LBLA, RVC y RVR1960 presentan decoro, pudor y modestia, mientras DHH y NTV emplean expresiones de sencillez o presentación apropiada. En 1 Pedro 3:3 NTV explicita prioridad relativa frente al adorno exterior. En 1 Corintios 11:10 LBLA, RVR1960, RVC y DHH expresan señal o símbolo de autoridad; NTV explicita estar bajo autoridad. En 11:15 LBLA habla del cabello por velo, RVR1960 y RVC expresan en lugar de velo, DHH y NTV resaltan cobertura. Estas diferencias no resuelven por sí solas la interpretación de la cubierta."
         }
       ],
       "historical": [
@@ -5218,6 +5341,36 @@ window.SN_STUDIES = {
               "Las prácticas concretas reconstruidas pertenecen al comentario."
             ]
           ]
+        },
+        {
+          "kind": "text",
+          "label": "1 Timoteo 2:9-10: decoro y buenas obras",
+          "text": "La exhortación se sitúa en las instrucciones sobre la oración y la conducta comunitaria. El texto pide a las mujeres una presentación decorosa con pudor y moderación, contrasta adornos elaborados, oro, perlas y ropa costosa con buenas obras propias de quienes profesan reverencia a Dios. La ostentación económica es parte del contexto explícito de la lista; no se reduce el mandato a la exposición corporal ni se convierte el significado léxico en un catálogo de prendas. Se distinguen la lectura estricta de los adornos enumerados y la lectura que enfatiza su función ostentosa; ambas deben explicar la prioridad positiva de las buenas obras."
+        },
+        {
+          "kind": "text",
+          "label": "1 Pedro 3:3-4: prioridad del carácter interior",
+          "text": "En la exhortación a esposas, el contraste no... sino... enfrenta el adorno exterior con la persona interior y el carácter incorruptible de mansedumbre y serenidad. La enumeración incluye ponerse prendas, lo que impide aplicar una prohibición absoluta a toda vestimenta. Esta observación no elimina las exigencias de modestia ni resuelve automáticamente cada uso de joyas. La cualidad del carácter no se infiere de una prenda aislada."
+        },
+        {
+          "kind": "text",
+          "label": "1 Corintios 11:2-6: tradición y presentación en el culto",
+          "text": "El versículo 2 introduce las tradiciones transmitidas; el 3 formula relaciones de cabeza con Cristo, varón, mujer y Dios. Los versículos 4-5 describen hombres y mujeres orando o profetizando y califican ciertas presentaciones de deshonrosas; el 6 distingue descubrirse de cortarse o raparse el cabello. El sentido de cabeza y la forma precisa de la cubierta son discutidos; no se niega el hecho de que el texto distingue presentaciones de varón y mujer en la actividad descrita."
+        },
+        {
+          "kind": "text",
+          "label": "1 Corintios 11:7-12: creación y reciprocidad",
+          "text": "Los versículos 7-9 argumentan a partir de gloria y procedencia en la creación. El 10 introduce autoridad y ángeles; su relación precisa con la cubierta es debatida. Los versículos 11-12 introducen una salvedad decisiva: en el Señor varón y mujer no son independientes uno del otro, la mujer procede del varón y el varón nace por medio de la mujer; todo procede de Dios. No se deduce menor dignidad humana ni una regla de pantalones a partir de esta argumentación."
+        },
+        {
+          "kind": "text",
+          "label": "1 Corintios 11:13-16: juicio, naturaleza y costumbre",
+          "text": "El 13 invita a juzgar lo apropiado de la oración sin cobertura; 14-15 argumentan con naturaleza, honor y cabello largo dado como cobertura; 16 cierra con una referencia a la práctica de las iglesias en respuesta a la contención. Se debate si la cubierta es un velo distinto del cabello, el cabello mismo o una señal cultural de un principio de decoro. La mención de creación, naturaleza y práctica eclesial impide reducir la unidad sin argumento a una mera moda local; la referencia a cubierta y cabello tampoco permite imponer un tipo de prenda que el pasaje no menciona."
+        },
+        {
+          "kind": "text",
+          "label": "Romanos 12:1-2 y 1 Corintios 10:23-24,31",
+          "text": "Pablo exhorta a presentar los cuerpos a Dios y a renovar el entendimiento para discernir su voluntad. En el contexto de alimentos e idolatría, distingue lo lícito de lo conveniente y edificante, llama a buscar el bien ajeno y a hacer todo para gloria de Dios. Estos principios se aplican por analogía a decisiones de vestimenta una vez examinado si son moralmente lícitas. No autorizan imponer toda preferencia ajena ni culpar a otra persona por conductas propias."
         }
       ],
       "positions": [
@@ -5313,6 +5466,37 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Comentario público de David Guzik sobre Hechos 15",
           "text": "En su comentario público de Hechos 15, Guzik distingue la justificación de los gentiles de la obligación de convertirse al judaísmo y considera la convivencia y el testimonio entre comunidades al explicar las abstenciones. Se registra como lectura complementaria, no como sustituto del texto ni como cotejo del DOCX privado."
+        },
+        {
+          "kind": "table",
+          "label": "Interpretaciones contrastadas sobre presentación y cubierta",
+          "headers": [
+            "Interpretación",
+            "Aporte",
+            "Reserva"
+          ],
+          "rows": [
+            [
+              "Lectura de cubierta textil diferenciada",
+              "1 Corintios 11:5-6 distingue la cobertura del corte de cabello; JFB público sostiene una cubierta adicional y la relaciona con la presentación apropiada.",
+              "La aplicación universal de la forma concreta necesita argumento; no prescribe pantalones ni faldas."
+            ],
+            [
+              "Lectura del cabello como cobertura",
+              "1 Corintios 11:15 presenta el cabello como cobertura.",
+              "Debe explicar el contraste entre descubrirse y cortarse en 11:6 y el alcance de 11:13."
+            ],
+            [
+              "Lectura de señal cultural de un principio duradero",
+              "Considera honor, decoro y prácticas de la comunidad, sin identificar automáticamente la misma forma exterior en todas las culturas.",
+              "Debe explicar los argumentos de creación y naturaleza y la referencia a las iglesias; no descarta la unidad como irrelevante."
+            ],
+            [
+              "Prioridad de la modestia frente al lujo",
+              "1 Timoteo 2:9-10 y 1 Pedro 3:3-4 contrastan adorno exterior y conducta; JFB público presta atención a la ornamentación y al carácter interior.",
+              "No prueba que todos los adornos sean lícitos ni una prohibición universal de una prenda específica."
+            ]
+          ]
         }
       ],
       "evidence": [
@@ -5440,6 +5624,40 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Conciliación documental de SN-002.04",
           "text": "El informe SN-002.04.1 confirma las distinciones previamente establecidas entre autoridad de las Escrituras, cambio de relación con la Ley y responsabilidad moral bajo Cristo. Amplía la evidencia mediante las diez Biblias españolas, los cinco recursos originales aplicables, el Interlineal LBLA y JFB. Las variantes observadas no requieren cambiar los resultados provisionales de esta etapa. La ausencia de Guzik en los exportados locales y de una edición siríaca o aramea no constituye una ausencia de evidencia bíblica. Se mantiene el grado de respaldo asignado al método de aplicación condicionada, no a una respuesta definitiva sobre pantalones."
+        },
+        {
+          "kind": "table",
+          "label": "Evaluación provisional de modestia y conducta",
+          "headers": [
+            "Afirmación",
+            "Respaldo y límite"
+          ],
+          "rows": [
+            [
+              "Se exige decoro, moderación y buenas obras.",
+              "Muy sólido (5/5), mandato textual de 1 Timoteo 2:9-10; no clasificación de prendas modernas."
+            ],
+            [
+              "El carácter interior tiene prioridad frente a la ornamentación exterior.",
+              "Muy sólido (5/5), contraste de 1 Pedro 3:3-4; no elimina responsabilidad de presentación."
+            ],
+            [
+              "El Nuevo Testamento reconoce distinciones de presentación en 1 Corintios 11.",
+              "Muy sólido (5/5) para la distinción textual en el culto; alcance de la señal concreta discutido."
+            ],
+            [
+              "La aplicación universal del velo o del cabello se resuelve por una única palabra.",
+              "Limitado (2/5); la unidad completa requiere explicación."
+            ],
+            [
+              "Estos pasajes prohíben expresamente el pantalón femenino.",
+              "Insuficiente (1/5): ninguno identifica esa prenda. No equivale a permiso indiscriminado."
+            ],
+            [
+              "Decoro, carácter, distinción contextual y edificación orientan el discernimiento de la vestimenta.",
+              "C06, sólido (4/5) como método; se mantiene pendiente el examen de la práctica contemporánea."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -5462,6 +5680,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Alcance normativo bajo el nuevo pacto",
           "text": "La autoridad de Deuteronomio 22:5 como Escritura no equivale automáticamente a la obligatoriedad jurídica de todas sus expresiones culturales bajo el nuevo pacto. Tampoco se demuestra su derogación particular ni la licitud de toda vestimenta por ausencia de reiteración. Se requiere identificar los principios morales pertinentes y su relación con las prendas actuales. El cotejo local informado refuerza este resultado, con reservas documentales y lingüísticas. No se concluye todavía la pregunta general."
+        },
+        {
+          "kind": "text",
+          "label": "Modestia, identidad y conducta cristiana",
+          "text": "La modestia bíblica exige presentación apropiada, moderación y una vida de buenas obras; el carácter interior no puede sustituirse por una apariencia exterior. El Nuevo Testamento reconoce distinciones en la presentación de hombres y mujeres en la oración y la profecía, pero no identifica la forma contemporánea del pantalón como una categoría moral por sí sola. El examen de la vestimenta actual debe distinguir la forma, el uso, el contexto y los principios bíblicos sin juzgar la condición espiritual de las personas. Resultado provisional pendiente del cotejo privado de esta unidad."
         }
       ],
       "sources": [
@@ -5677,6 +5900,49 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-002.04.1: dictamen y límites documentales",
           "text": "Conforme con reservas según el informe local. Los dos DOCX de David Guzik abarcan de Génesis a 2 Crónicas y no contienen los libros de esta unidad (0/49); se conserva el comentario público de Hechos 15 como fuente distinta. No se localizó una edición aramea o siríaca aplicable. La noticia de una lectura siríaca en JFB sobre Hebreos 8:12 es secundaria, no cotejo directo. Las glosas de trabajo requieren revisión humana; las variantes y la procedencia de Greek OT+ limitan generalizaciones a toda la tradición manuscrita. Se acepta la conciliación editorial, sin publicar corpus privados ni modificar sus etiquetas."
+        },
+        {
+          "kind": "text",
+          "label": "SN-002.05: recursos recuperados y cotejo parcial",
+          "text": "Se recuperaron seis archivos de SN (LBLA, RVR1960, RVC, NTV, DHH94I y DHHS94) y se verificó la presencia de las 24 coordenadas en cada edición (144/144). Se compararon selectivamente sus expresiones sobre modestia, adorno y cubierta. Los expedientes SN-IA-01-INTERLINEAL-1 contienen nueve de las 24 coordenadas, correspondientes a 1 Timoteo 2:9-10, 1 Pedro 3:3-4, Romanos 12:1-2 y 1 Corintios 10:23-24,31; se consultaron campos y fichas Strong selectivos. La coincidencia múltiple de G127 y otras reservas del motor no se consideran alineaciones certificadas. Los 15 versículos de 1 Corintios 11 se examinaron mediante las Biblias recuperadas y fuentes públicas griegas. Se consultó JFB en su edición pública inglesa para los tres pasajes sobre presentación, no los HTML privados de SN. Se mantiene pendiente el cotejo de las cuatro versiones españolas restantes (96 correspondencias), las dos ediciones griegas del NT (48 correspondencias), 15 coordenadas del Interlineal, la Biblia de Estudio privada, Strong y recursos complementarios pertinentes. No hay originales hebreos o arameos entre los 24 pasajes nuevos; no se cuentan traducciones como originales."
+        },
+        {
+          "kind": "links",
+          "label": "Fuentes públicas de contraste lingüístico y exegético",
+          "items": [
+            {
+              "title": "NET Bible: 1 Timoteo 2:9",
+              "url": "https://classic.net.bible.org/verse.php?book=1ti&chapter=2&verse=9"
+            },
+            {
+              "title": "1 Timoteo 2:9, análisis griego",
+              "url": "https://biblehub.com/1_timothy/2-9.htm"
+            },
+            {
+              "title": "1 Pedro 3:3, interlineal griego",
+              "url": "https://biblehub.com/interlinear/1_peter/3-3.htm"
+            },
+            {
+              "title": "1 Pedro 3:4, interlineal griego",
+              "url": "https://biblehub.com/interlinear/1_peter/3-4.htm"
+            },
+            {
+              "title": "NET Bible: 1 Corintios 11:2-16",
+              "url": "https://classic.net.bible.org/passage.php?passage=1Co+11%3A2-16"
+            },
+            {
+              "title": "Jamieson, Fausset y Brown: 1 Timoteo, edición pública",
+              "url": "https://www.ccel.org/ccel/jfb/jfb/JFB54.htm"
+            },
+            {
+              "title": "Jamieson, Fausset y Brown: 1 Pedro, edición pública",
+              "url": "https://www.ccel.org/j/jfb/jfb/JFB60.htm"
+            },
+            {
+              "title": "Jamieson, Fausset y Brown: 1 Corintios, edición pública",
+              "url": "https://www.ccel.org/ccel/jfb/jfb/JFB46.htm"
+            }
+          ]
         }
       ],
       "hermeneutics": [
@@ -5720,6 +5986,42 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Aportes de los recursos complementarios de SN",
           "text": "El informe local registra cinco entradas de Lexham (Circuncisión, Gracia, Justificación, Nuevo pacto y Pacto) y seis localizadores adicionales de los recursos maestros de Hechos, Gálatas, Jeremías y Hebreos y las matrices sobre pactos y tradiciones textuales. Contextualizan el rito, la salvación, la justificación, la interiorización y la recepción cristológica. Las propuestas cronológicas y los esquemas de aplicación a Israel y la Iglesia se mantienen como interpretaciones; no se convierten en exigencias normativas sobre vestimenta."
+        },
+        {
+          "kind": "table",
+          "label": "Criterios bíblicos para el discernimiento de la vestimenta",
+          "headers": [
+            "Criterio",
+            "Fundamento",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Decoro y moderación",
+              "1 Timoteo 2:9-10",
+              "La sobriedad no se mide exclusivamente por el tipo de prenda."
+            ],
+            [
+              "Carácter interior y buenas obras",
+              "1 Pedro 3:3-4; 1 Timoteo 2:10",
+              "No se deduce la condición espiritual de la apariencia."
+            ],
+            [
+              "Distinción y contexto de presentación",
+              "1 Corintios 11:2-16; Deuteronomio 22:5",
+              "Se requiere justificar el vínculo entre la señal descrita y una prenda moderna."
+            ],
+            [
+              "Consagración y discernimiento",
+              "Romanos 12:1-2",
+              "No se identifica automáticamente una práctica cultural con conformidad al mundo."
+            ],
+            [
+              "Edificación y gloria de Dios",
+              "1 Corintios 10:23-24,31",
+              "No se usa la conciencia ajena para declarar pecado sin fundamento bíblico."
+            ]
+          ]
         }
       ]
     },
