@@ -478,7 +478,7 @@ export const references = [
       "role": "complementary",
       "endVerse": 20
     },
-    "reason": "Libertad, dominio y pertenencia del cuerpo a Dios.",
+    "reason": "Libertad, dominio y pertenencia del cuerpo a Dios. Se analizaron individualmente 6:13 y 6:19-20; el rango completo permanece preliminar.",
     "limit": "El contexto inmediato aborda la inmoralidad sexual; no menciona tatuajes.",
     "section": "hermeneutics",
     "nature": "Principio teológico complementario"
@@ -596,6 +596,119 @@ export const references = [
     "limit": "Coincidencia léxica con contextos diferentes; ninguno de los dos pasajes contiene כתבת קעקע.",
     "section": "biblical",
     "nature": "Paralelismo léxico directo con contraste funerario y cultual"
+  },
+  {
+    "id": "SN-001-R10",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "1 Co",
+      "chapter": 3,
+      "verse": 16,
+      "chapterVerses": 23,
+      "label": "1 Corintios 3:16-17",
+      "chapterUrl": "https://ebible.org/spaRV1909/1CO03.htm",
+      "role": "complementary",
+      "endVerse": 17
+    },
+    "reason": "La comunidad es templo de Dios; se advierte contra su corrupción o destrucción.",
+    "limit": "No identifica la inscripción corporal con destruir el templo.",
+    "section": "hermeneutics",
+    "nature": "Principio teológico complementario"
+  },
+  {
+    "id": "SN-001-R11",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Ro",
+      "chapter": 12,
+      "verse": 1,
+      "chapterVerses": 21,
+      "label": "Romanos 12:1",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM12.htm",
+      "role": "complementary"
+    },
+    "reason": "Consagración de los cuerpos como sacrificio vivo.",
+    "limit": "No establece requisitos de apariencia física equivalentes a los sacrificios animales.",
+    "section": "hermeneutics",
+    "nature": "Principio teológico complementario"
+  },
+  {
+    "id": "SN-001-R12",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "2 Co",
+      "chapter": 6,
+      "verse": 16,
+      "chapterVerses": 18,
+      "label": "2 Corintios 6:16",
+      "chapterUrl": "https://ebible.org/spaRV1909/2CO06.htm",
+      "role": "complementary"
+    },
+    "reason": "Incompatibilidad entre templo e ídolos.",
+    "limit": "La aplicación requiere establecer adhesión idolátrica, no presumirla de una imagen.",
+    "section": "hermeneutics",
+    "nature": "Principio teológico complementario"
+  },
+  {
+    "id": "SN-001-R13",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "1 Ts",
+      "chapter": 5,
+      "verse": 23,
+      "chapterVerses": 28,
+      "label": "1 Tesalonicenses 5:23",
+      "chapterUrl": "https://ebible.org/spaRV1909/1TH05.htm",
+      "role": "complementary"
+    },
+    "reason": "Petición de santificación integral.",
+    "limit": "La condición irreprensible no equivale a ausencia de marcas físicas.",
+    "section": "hermeneutics",
+    "nature": "Principio teológico complementario"
   }
 ];
 
@@ -646,5 +759,71 @@ export const verseCoverage = [
     "status": "analyzed",
     "section": "exegesis",
     "reason": "Análisis de la raíz גדד, versiones antiguas, costumbre cultual y comparación con Dt 14:1. Se consultó 18:20-29 como contexto."
+  },
+  {
+    "study": "SN-001",
+    "book": "1 Co",
+    "chapter": 6,
+    "verse": 13,
+    "endVerse": 13,
+    "chapterVerses": 20,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Análisis lingüístico y exegético provisional con expediente del Interlineal LBLA 09.6.5 de SN; aplicación a los tatuajes evaluada con límites. Contexto circundante no contado."
+  },
+  {
+    "study": "SN-001",
+    "book": "1 Co",
+    "chapter": 6,
+    "verse": 19,
+    "endVerse": 20,
+    "chapterVerses": 20,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Análisis lingüístico y exegético provisional con expediente del Interlineal LBLA 09.6.5 de SN; aplicación a los tatuajes evaluada con límites. Contexto circundante no contado."
+  },
+  {
+    "study": "SN-001",
+    "book": "1 Co",
+    "chapter": 3,
+    "verse": 16,
+    "endVerse": 17,
+    "chapterVerses": 23,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Análisis lingüístico y exegético provisional con expediente del Interlineal LBLA 09.6.5 de SN; aplicación a los tatuajes evaluada con límites. Contexto circundante no contado."
+  },
+  {
+    "study": "SN-001",
+    "book": "Ro",
+    "chapter": 12,
+    "verse": 1,
+    "endVerse": 1,
+    "chapterVerses": 21,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Análisis lingüístico y exegético provisional con expediente del Interlineal LBLA 09.6.5 de SN; aplicación a los tatuajes evaluada con límites. Contexto circundante no contado."
+  },
+  {
+    "study": "SN-001",
+    "book": "2 Co",
+    "chapter": 6,
+    "verse": 16,
+    "endVerse": 16,
+    "chapterVerses": 18,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Análisis lingüístico y exegético provisional con expediente del Interlineal LBLA 09.6.5 de SN; aplicación a los tatuajes evaluada con límites. Contexto circundante no contado."
+  },
+  {
+    "study": "SN-001",
+    "book": "1 Ts",
+    "chapter": 5,
+    "verse": 23,
+    "endVerse": 23,
+    "chapterVerses": 28,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Análisis lingüístico y exegético provisional con expediente del Interlineal LBLA 09.6.5 de SN; aplicación a los tatuajes evaluada con límites. Contexto circundante no contado."
   }
 ];
