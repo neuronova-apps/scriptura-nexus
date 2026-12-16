@@ -11,12 +11,12 @@
   if(z.length===N)return z;
   // Existing assignments and original node boundaries can uniquely partition
   // a layer, without inventing a transliteration or splitting a source node.
-  const solutions=[];function walk(j,k,out){if(solutions.length>1)return;if(j===N){if(k===ns.length)solutions.push(out);return}
+  let steps=0,exhausted=false;const solutions=[];function walk(j,k,out){if(++steps>20000){exhausted=true;return}if(solutions.length>1||exhausted)return;if(j===N){if(k===ns.length)solutions.push(out);return}
    const known=gs[j].fields.filter(f=>f.kind===kind).map(f=>f.node);
    for(let e=k+1;e<=ns.length-(N-j-1);e++){if(e<ns.length&& !/^\s/u.test(ns[e].text)&&!gs[j+1]?.fields.some(f=>f.kind===kind&&f.node===ns[e].ordinal))continue;const part=ns.slice(k,e);if(known.length&&!same(known,part.map(n=>n.ordinal)))continue;walk(j+1,e,[...out,part])}
   }
   if(ns.length<=40&&N<=12&&gs.some(g=>g.fields.some(f=>f.kind===kind)))walk(0,0,[]);
-  return solutions.length===1?solutions[0]:null
+  return !exhausted&&solutions.length===1?solutions[0]:null
  }
  function parse(ns,gs,compare){
   const N=gs.length,l=gs[0].language;if(!N||N>12||!ns.length)return null;
