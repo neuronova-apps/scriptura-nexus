@@ -898,7 +898,7 @@ export const references = [
       "role": "principal"
     },
     "to": {
-      "book": "Heb",
+      "book": "He",
       "chapter": 8,
       "verse": 6,
       "chapterVerses": 13,
@@ -1013,7 +1013,7 @@ export const references = [
       "role": "principal"
     },
     "to": {
-      "book": "Heb",
+      "book": "He",
       "chapter": 7,
       "verse": 11,
       "chapterVerses": 28,
@@ -1748,7 +1748,7 @@ export const verseCoverage = [
   },
   {
     "study": "SN-001",
-    "book": "Heb",
+    "book": "He",
     "chapter": 8,
     "verse": 6,
     "endVerse": 13,
@@ -1792,7 +1792,7 @@ export const verseCoverage = [
   },
   {
     "study": "SN-001",
-    "book": "Heb",
+    "book": "He",
     "chapter": 7,
     "verse": 11,
     "endVerse": 19,
