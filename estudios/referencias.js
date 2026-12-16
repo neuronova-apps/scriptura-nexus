@@ -1369,6 +1369,178 @@ export const references = [
     "limit": "No convierte preferencias personales en mandatos universales.",
     "section": "hermeneutics",
     "nature": "Libertad, conciencia, autodominio y responsabilidad"
+  },
+  {
+    "id": "SN-001-R37",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "1 S",
+      "chapter": 16,
+      "verse": 7,
+      "chapterVerses": 23,
+      "label": "1 Samuel 16:7",
+      "chapterUrl": "https://ebible.org/spaRV1909/1SA16.htm",
+      "role": "complementary"
+    },
+    "reason": "Dios corrige el juicio de Samuel basado en apariencia y estatura; mira el corazón.",
+    "limit": "No elimina la responsabilidad moral de las acciones externas.",
+    "section": "hermeneutics",
+    "nature": "Apariencia, modestia, carácter y juicio justo"
+  },
+  {
+    "id": "SN-001-R38",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "1 Ti",
+      "chapter": 2,
+      "verse": 9,
+      "chapterVerses": 15,
+      "label": "1 Timoteo 2:9-10",
+      "chapterUrl": "https://ebible.org/spaRV1909/1TI02.htm",
+      "role": "complementary",
+      "endVerse": 10
+    },
+    "reason": "Decoro, moderación, piedad y buenas obras frente a la ostentación.",
+    "limit": "No menciona tatuajes ni demuestra una prohibición general de adornos.",
+    "section": "hermeneutics",
+    "nature": "Apariencia, modestia, carácter y juicio justo"
+  },
+  {
+    "id": "SN-001-R39",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "1 P",
+      "chapter": 3,
+      "verse": 3,
+      "chapterVerses": 22,
+      "label": "1 Pedro 3:3-4",
+      "chapterUrl": "https://ebible.org/spaRV1909/1PE03.htm",
+      "role": "complementary",
+      "endVerse": 4
+    },
+    "reason": "Prioridad del carácter interior sobre la ornamentación externa.",
+    "limit": "La prioridad interior no autoriza cualquier conducta ni prohíbe todo adorno.",
+    "section": "hermeneutics",
+    "nature": "Apariencia, modestia, carácter y juicio justo"
+  },
+  {
+    "id": "SN-001-R40",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Mt",
+      "chapter": 23,
+      "verse": 25,
+      "chapterVerses": 39,
+      "label": "Mateo 23:25-28",
+      "chapterUrl": "https://ebible.org/spaRV1909/MAT23.htm",
+      "role": "complementary",
+      "endVerse": 28
+    },
+    "reason": "Jesús denuncia la apariencia de justicia que oculta hipocresía e iniquidad.",
+    "limit": "No identifica tatuaje ni ausencia de tatuaje con condición espiritual.",
+    "section": "hermeneutics",
+    "nature": "Apariencia, modestia, carácter y juicio justo"
+  },
+  {
+    "id": "SN-001-R41",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Col",
+      "chapter": 2,
+      "verse": 20,
+      "chapterVerses": 23,
+      "label": "Colosenses 2:20-23",
+      "chapterUrl": "https://ebible.org/spaRV1909/COL02.htm",
+      "role": "complementary",
+      "endVerse": 23
+    },
+    "reason": "Crítica de preceptos humanos y trato severo del cuerpo con apariencia de sabiduría.",
+    "limit": "No condena toda abstención ni permite calificar de humana una norma divina sin fundamento.",
+    "section": "hermeneutics",
+    "nature": "Apariencia, modestia, carácter y juicio justo"
+  },
+  {
+    "id": "SN-001-R42",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Jn",
+      "chapter": 7,
+      "verse": 24,
+      "chapterVerses": 53,
+      "label": "Juan 7:24",
+      "chapterUrl": "https://ebible.org/spaRV1909/JHN07.htm",
+      "role": "complementary"
+    },
+    "reason": "Jesús exige juicio justo en lugar de juicio por apariencia.",
+    "limit": "No elimina el discernimiento moral de actos concretos.",
+    "section": "hermeneutics",
+    "nature": "Apariencia, modestia, carácter y juicio justo"
   }
 ];
 
@@ -1826,5 +1998,71 @@ export const verseCoverage = [
     "status": "analyzed",
     "section": "exegesis",
     "reason": "SN-001.05. Lectura contextual y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Responsabilidad ante el bien conocido. Conclusión provisional y reservas documentadas."
+  },
+  {
+    "study": "SN-001",
+    "book": "1 S",
+    "chapter": 16,
+    "verse": 7,
+    "endVerse": 7,
+    "chapterVerses": 23,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.06. Lectura contextual y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Dios corrige el juicio de Samuel basado en apariencia y estatura; mira el corazón. Conclusión provisional y reservas documentadas."
+  },
+  {
+    "study": "SN-001",
+    "book": "1 Ti",
+    "chapter": 2,
+    "verse": 9,
+    "endVerse": 10,
+    "chapterVerses": 15,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.06. Lectura contextual y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Decoro, moderación, piedad y buenas obras frente a la ostentación. Conclusión provisional y reservas documentadas."
+  },
+  {
+    "study": "SN-001",
+    "book": "1 P",
+    "chapter": 3,
+    "verse": 3,
+    "endVerse": 4,
+    "chapterVerses": 22,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.06. Lectura contextual y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Prioridad del carácter interior sobre la ornamentación externa. Conclusión provisional y reservas documentadas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Mt",
+    "chapter": 23,
+    "verse": 25,
+    "endVerse": 28,
+    "chapterVerses": 39,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.06. Lectura contextual y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Jesús denuncia la apariencia de justicia que oculta hipocresía e iniquidad. Conclusión provisional y reservas documentadas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Col",
+    "chapter": 2,
+    "verse": 20,
+    "endVerse": 23,
+    "chapterVerses": 23,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.06. Lectura contextual y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Crítica de preceptos humanos y trato severo del cuerpo con apariencia de sabiduría. Conclusión provisional y reservas documentadas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Jn",
+    "chapter": 7,
+    "verse": 24,
+    "endVerse": 24,
+    "chapterVerses": 53,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.06. Lectura contextual y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Jesús exige juicio justo en lugar de juicio por apariencia. Conclusión provisional y reservas documentadas."
   }
 ];
