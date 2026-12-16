@@ -1,0 +1,178 @@
+{
+  "study": "SN-001",
+  "intervention": "SN-001-OPT-01.4",
+  "date": "2026-12-16",
+  "sourcePath": "estudios/contenido.js",
+  "sourceBlob": "efaf3130c9fdf2f48cc49a74e12bbfdefc1c6980",
+  "note": "Respaldo íntegro de la presentación anterior del apartado de conclusiones. Documento de trazabilidad, no incorporado a la lectura del estudio. Los estados provisionales reflejan etapas históricas y no el estado vigente.",
+  "blocks": [
+    {
+      "kind": "table",
+      "label": "Hallazgos que pueden sostenerse provisionalmente",
+      "headers": [
+        "Hallazgo",
+        "Fundamento",
+        "Estado"
+      ],
+      "rows": [
+        [
+          "El versículo contiene dos prohibiciones diferenciadas.",
+          "Estructura hebrea y correspondencia en la Septuaginta y la Vulgata.",
+          "Sostenido en el nivel textual."
+        ],
+        [
+          "La primera prohibición se relaciona expresamente con un muerto.",
+          "לָנֶפֶשׁ, ἐπὶ ψυχῇ y super mortuo.",
+          "Sostenido en el nivel textual."
+        ],
+        [
+          "La segunda prohibición se refiere a marcas o inscripciones corporales.",
+          "כְּתֹבֶת קַעֲקַע, γράμματα στικτά y figuras/stigmata.",
+          "Sostenido como identificación léxica inicial."
+        ],
+        [
+          "La finalidad histórica de la segunda práctica no está establecida.",
+          "El versículo no la explica expresamente y las fuentes secundarias ofrecen propuestas distintas.",
+          "Pendiente de investigación histórica."
+        ],
+        [
+          "La aplicación a los tatuajes actuales no está resuelta.",
+          "Falta completar el análisis hermenéutico y teológico.",
+          "Pendiente."
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "label": "Preguntas que continúan abiertas",
+      "text": "¿Qué técnica concreta designaba la expresión hebrea? ¿La segunda cláusula se refiere a una práctica ritual específica o a una categoría más amplia de marcas corporales? ¿Qué evidencias históricas independientes permiten identificar su finalidad? ¿Qué continuidad normativa tiene el precepto para los cristianos? ¿Qué diferencias deben establecerse entre los motivos, diseños, contextos y modalidades de tatuaje actuales?"
+    },
+    {
+      "kind": "text",
+      "label": "Conclusión de la unidad",
+      "text": "La unidad de Levítico 19:28 y su comparación con Levítico 21:5 quedan consolidadas como análisis textual, lingüístico y exegético parcial. La relación directa entre ambos pasajes se limita a la prohibición de sajaduras; no determina la finalidad de la segunda cláusula de Levítico 19:28 ni ofrece todavía una conclusión general sobre si tatuarse es pecado."
+    },
+    {
+      "kind": "table",
+      "label": "Hallazgos provisionales de Levítico 21:5",
+      "headers": [
+        "Hallazgo",
+        "Fundamento",
+        "Estado"
+      ],
+      "rows": [
+        [
+          "Levítico 21:5 repite para los sacerdotes la prohibición de realizar incisiones en la carne.",
+          "Paralelismo léxico entre שֶׂרֶט, יִשְׂרְטוּ y שָׂרָטֶת; referencia común a בשר.",
+          "Sostenido en el nivel textual."
+        ],
+        [
+          "La finalidad funeraria de las incisiones es contextual, no explícita en la cláusula final del texto masorético.",
+          "Contexto de 21:1-6, paralelos bíblicos y diferencia entre el hebreo, la Septuaginta y la Vulgata.",
+          "Interpretación contextual plausible; alcance todavía discutido."
+        ],
+        [
+          "Levítico 21:5 no repite la prohibición de כְּתֹבֶת קַעֲקַע.",
+          "Ausencia de esa expresión y de una cláusula equivalente en el versículo.",
+          "Sostenido en el nivel textual."
+        ],
+        [
+          "La relación entre la sajadura y el tatuaje contemporáneo no queda resuelta por este pasaje.",
+          "El versículo aborda incisiones y no desarrolla la segunda cláusula de Levítico 19:28.",
+          "Pendiente de investigación histórica y hermenéutica."
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "label": "Hallazgos provisionales de Deuteronomio 14:1-2",
+      "headers": [
+        "Hallazgo",
+        "Fundamento",
+        "Estado"
+      ],
+      "rows": [
+        [
+          "Las dos acciones de Deuteronomio 14:1 se vinculan expresamente con el muerto.",
+          "La expresión final לָמֵת y su alcance sobre las dos prohibiciones.",
+          "Sostenido en el nivel textual."
+        ],
+        [
+          "La primera acción se interpreta como incisiones de duelo, aunque la Septuaginta conserva una lectura griega difícil.",
+          "Hebreo גדד, Vulgata incidetis, Peshitta תתערדון y lectura LXX φοιβήσετε.",
+          "Sostenido contextualmente; la historia de la traducción griega y el sentido siríaco requieren estudio especializado."
+        ],
+        [
+          "La segunda acción se refiere a una forma de calvicie o rasurado frontal.",
+          "Hebreo קרחה בין עיניכם, LXX φαλάκρωμα y Vulgata calvitium.",
+          "Sostenido en el nivel textual."
+        ],
+        [
+          "La motivación del pasaje se relaciona con la identidad de Israel como pueblo santo y elegido.",
+          "Deuteronomio 14:1-2; la Peshitta expresa סגולה mediante una fórmula de pueblo amado.",
+          "Sostenido en el nivel textual, con diferencias de traducción."
+        ],
+        [
+          "El pasaje no establece una prohibición directa de todos los tatuajes actuales.",
+          "No contiene la expresión כְּתֹבֶת קַעֲקַע ni regula las modalidades contemporáneas de tatuaje.",
+          "No determinado por este pasaje."
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "label": "Conclusión de la unidad",
+      "text": "Deuteronomio 14:1-2 prohíbe dos prácticas corporales vinculadas expresamente al duelo por los muertos y fundamenta esa separación en la identidad de Israel como pueblo de YHWH, santo y elegido. El pasaje aporta contexto para comprender las prácticas de incisión y rasurado del antiguo Israel. No define la marca de Levítico 19:28 ni resuelve por sí solo la cuestión de los tatuajes contemporáneos."
+    },
+    {
+      "kind": "text",
+      "label": "Conclusión provisional de 1 Reyes 18:28",
+      "text": "Las incisiones no se limitaban al duelo en los contextos bíblicos examinados. Deuteronomio 14:1 contiene una prohibición funeraria; 1 Reyes 18:28 describe una práctica de invocación a Baal. Su parentesco léxico no convierte ambas motivaciones en una sola ni permite trasladar la condena de la idolatría a cualquier tatuaje actual. El estudio continúa abierto."
+    },
+    {
+      "kind": "text",
+      "label": "Alcance del discernimiento",
+      "text": "La investigación no tiene por finalidad condenar, justificar anticipadamente ni pronunciarse sobre la salvación de una persona. Las conclusiones se limitarán a las conductas y condiciones que las evidencias permitan examinar. Los tatuajes comunes o cotidianos constituyen el foco principal; los contenidos explícitamente ofensivos se valorarán, cuando corresponda, por los principios bíblicos pertinentes a su significado e intención, sin convertir una imagen ambigua en prueba de la motivación de quien la lleva."
+    },
+    {
+      "kind": "text",
+      "label": "Conclusión provisional: el cuerpo como templo de Dios",
+      "text": "La pertenencia del cuerpo al Señor, la consagración y la santificación integral son enseñanzas bíblicas que orientan la evaluación moral de los tatuajes. Ninguno de los seis pasajes analizados establece que todo tatuaje sea una profanación. No puede convertirse una convicción personal de abstención en mandato universal sin evidencia adicional; tampoco puede declararse aceptable toda práctica. El alcance de Levítico 19:28 y su relación con el nuevo pacto permanecen abiertos."
+    },
+    {
+      "kind": "text",
+      "label": "Conclusión provisional de SN-001.03",
+      "text": "El Nuevo Testamento reconoce la autoridad de la revelación mosaica y distingue el régimen del antiguo pacto de la responsabilidad moral bajo Cristo. No existe fundamento suficiente en los trece pasajes para imponer automáticamente Levítico 19:28 a todos los creyentes como prohibición universal de tatuarse. Tampoco se afirma su derogación expresa. El análisis debe continuar con la naturaleza de la práctica antigua y los principios de santidad, conciencia, libertad, amor y responsabilidad aplicables al tatuaje contemporáneo. No se pronuncia juicio sobre la salvación ni la condición espiritual de las personas."
+    },
+    {
+      "kind": "text",
+      "label": "Conclusión provisional de SN-001.04",
+      "text": "Los ocho pasajes enseñan separación de los deseos y prácticas contrarios a Dios, transformación de la conducta y santidad integral. No aportan evidencia suficiente para clasificar todo tatuaje como mundano por su naturaleza o popularidad. La evaluación debe considerar la práctica concreta y no reducirse a la apariencia ni a la intención subjetiva. La abstención por convicción es legítima; la imposición de una prohibición universal requiere evidencia adicional. Queda pendiente la unidad sobre libertad, conciencia y responsabilidad."
+    },
+    {
+      "kind": "text",
+      "label": "Conclusión provisional de SN-001.05",
+      "text": "Los siete pasajes proporcionan criterios para el discernimiento de prácticas cuya prohibición general no se ha establecido: conciencia informada por las Escrituras, autodominio, provecho, amor, edificación y gloria de Dios. La libertad no convierte una conducta pecaminosa en lícita ni la abstención personal crea por sí misma una obligación universal. La decisión de tatuarse requiere valorar el acto concreto y sus efectos, sin declarar por anticipado que todos los casos son indiferentes. La conclusión integral de SN-001 permanece abierta."
+    },
+    {
+      "kind": "text",
+      "label": "Conclusión provisional de SN-001.06",
+      "text": "La apariencia externa no basta para determinar la santidad ni la identidad cristiana. Los seis pasajes aportan criterios de modestia, carácter, coherencia y juicio justo, pero no establecen que todo tatuaje sea intrínsecamente pecaminoso ni que toda elección estética sea aceptable. La evaluación debe fundarse en el significado y las circunstancias de la conducta, sin atribuir intenciones o condición espiritual únicamente por la apariencia. Se mantienen abiertas las reservas de la investigación hasta SN-001.07 y SN-001.08."
+    },
+    {
+      "kind": "text",
+      "label": "Conclusión de la contrastación SN-001.07, no cierre definitivo",
+      "text": "La prohibición universal y la permisión indiscriminada no quedan demostradas por la evidencia acumulada. La aplicación condicionada ofrece un marco sólido y congruente con la santidad, el señorío de Cristo, el amor y la conciencia. No depende de demostrar que la segunda cláusula de Lv 19:28 fuera exclusivamente funeraria. El estudio mantiene abiertas la finalidad histórica precisa de esa cláusula, el alcance particular de su continuidad normativa y las diferencias textuales documentadas. Se conserva el estado draft hasta la revisión final SN-001.08."
+    },
+    {
+      "kind": "text",
+      "label": "SN-001.08: conclusión final de la investigación",
+      "text": "A la pregunta si tatuarse es pecado, la evidencia examinada no establece que todo tatuaje contemporáneo constituya pecado por el acto en sí. Se reconoce sin atenuación la prohibición explícita de Levítico 19:28 dirigida a Israel. Su traslado universal a la comunidad cristiana exige una justificación que no se ha establecido; tampoco se demuestra su derogación expresa. El creyente debe examinar si una decisión concreta contradice la santidad, el señorío de Cristo, el amor, la responsabilidad corporal o la conciencia informada por las Escrituras. Un diseño ordinario no es por sí mismo prueba de pecado; un contenido o finalidad contrarios a Dios pueden motivar abstención o rechazo. Se cierra SN-001 con reservas (C06, 4/5), manteniendo abiertas las cuestiones históricas y de crítica textual identificadas. No es un juicio sobre personas ni una autorización general."
+    },
+    {
+      "kind": "text",
+      "label": "SN-001.08: estado de cierre",
+      "text": "Investigación publicada con reservas al 16 de diciembre de 2026. Las reservas comprenden 125 marcadores parciales, 498 cotejos diferentes o múltiples, la finalidad histórica de la segunda cláusula de Lv 19:28, el alcance de su continuidad particular y la falta de una auditoría semántica exhaustiva o cotejo directo de todos los manuscritos y testimonios históricos. Se preserva la posibilidad de revisión si aparecen nuevas evidencias. La publicación en el repositorio no certifica por sí sola la visualización del sitio desplegado."
+    }
+  ]
+}
