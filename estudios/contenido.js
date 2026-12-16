@@ -4,7 +4,7 @@
 window.SN_STUDIES = {
   "SN-001": {
     "status": "draft",
-    "revisedAt": "2026-11-29",
+    "revisedAt": "2026-12-15",
     "blocks": {
       "answer": [
         {
@@ -15,7 +15,12 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Qué se puede concluir y qué sigue pendiente",
-          "text": "La insuficiencia de evidencia para establecer una prohibición general no constituye aprobación divina ni permiso automático. Tampoco corresponde afirmar que todo tatuaje tiene un significado funerario o idolátrico. El estudio distingue el acto de tatuarse de su contenido, motivación, significado y finalidad. Queda por examinar el alcance histórico de Levítico 19:28, la relación con el nuevo pacto y los principios pertinentes de cuidado del cuerpo, conveniencia, libertad, conciencia y responsabilidad. La finalidad es comprender la enseñanza bíblica y orientar el discernimiento, no juzgar la condición espiritual ni determinar la salvación o condenación de las personas."
+          "text": "La insuficiencia de evidencia para establecer una prohibición general no constituye aprobación divina ni permiso automático. Tampoco corresponde afirmar que todo tatuaje tiene un significado funerario o idolátrico. El estudio distingue el acto de tatuarse de su contenido, motivación, significado y finalidad. Queda por examinar el alcance histórico de Levítico 19:28, la relación con el nuevo pacto y los principios de conveniencia, libertad, conciencia y responsabilidad. El análisis de la santidad corporal ya cuenta con una unidad complementaria provisional. La finalidad es comprender la enseñanza bíblica y orientar el discernimiento, no juzgar la condición espiritual ni determinar la salvación o condenación de las personas."
+        },
+        {
+          "kind": "text",
+          "label": "El cuerpo como templo de Dios: resultado parcial del Nuevo Testamento",
+          "text": "Los seis pasajes examinados enseñan pertenencia a Dios, santidad, consagración y responsabilidad sobre el cuerpo, así como la santidad de la comunidad y la incompatibilidad con la idolatría. Ninguno identifica toda inscripción corporal con profanación. Abstenerse por convicción o prudencia es legítimo; convertir esa decisión en prohibición universal exige demostrar la relación moral con el acto concreto. Este resultado no resuelve todavía la continuidad de Levítico 19:28 bajo el nuevo pacto."
         }
       ],
       "concepts": [
@@ -137,7 +142,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Referencias cruzadas del mapa",
-          "text": "Levítico 19:28, 21:5, Deuteronomio 14:1-2 y 1 Reyes 18:28 se han examinado. Las referencias del Nuevo Testamento conservan su estado preliminar. Los pasajes de contexto no cuentan como cobertura individual."
+          "text": "Levítico 19:28, 21:5, Deuteronomio 14:1-2 y 1 Reyes 18:28 se han examinado. En la unidad complementaria del Nuevo Testamento se examinaron individualmente 1 Corintios 6:13, 19-20; 3:16-17; Romanos 12:1; 2 Corintios 6:16 y 1 Tesalonicenses 5:23. Los demás versículos de contexto no cuentan como cobertura individual."
         },
         {
           "kind": "text",
@@ -199,6 +204,47 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Contexto narrativo de 1 Reyes 18:28",
           "text": "En 18:20-29, el desafío del Carmelo contrasta la invocación a Baal con la confianza en YHWH. El versículo 28 describe las incisiones como práctica habitual de sus profetas; el 29 subraya la ausencia de respuesta. El relato no presenta un funeral ni una disposición legal; describe una conducta cultual. Los versículos circundantes se consultan como contexto."
+        },
+        {
+          "kind": "table",
+          "label": "El cuerpo como templo: seis pasajes complementarios",
+          "headers": [
+            "Pasaje",
+            "Contexto inmediato",
+            "Enseñanza y límite"
+          ],
+          "rows": [
+            [
+              "1 Corintios 6:19-20",
+              "6:12-20: conducta sexual, pertenencia a Cristo y responsabilidad corporal.",
+              "El cuerpo es santuario del Espíritu; glorificar a Dios con él es obligatorio. No se menciona el tatuaje."
+            ],
+            [
+              "1 Corintios 3:16-17",
+              "3:1-23: divisiones y edificación de la iglesia.",
+              "El templo se refiere principalmente a la comunidad. No equipara inscripción corporal con destrucción."
+            ],
+            [
+              "Romanos 12:1",
+              "12:1-2: entrega de la vida y renovación del entendimiento.",
+              "Consagración corporal; no exige una piel físicamente inalterada."
+            ],
+            [
+              "2 Corintios 6:16",
+              "6:14-7:1: incompatibilidad entre fidelidad a Dios e idolatría.",
+              "Permite evaluar la adhesión idolátrica expresada por un tatuaje, no inferirla de cualquier imagen."
+            ],
+            [
+              "1 Corintios 6:13",
+              "6:12-20: finalidad del cuerpo y rechazo de la inmoralidad sexual.",
+              "El cuerpo es para el Señor. La inmoralidad sexual no designa modificaciones corporales en general."
+            ],
+            [
+              "1 Tesalonicenses 5:23",
+              "5:12-24: exhortaciones y petición de santificación.",
+              "La integridad moral y espiritual no equivale a ausencia de marcas físicas."
+            ]
+          ]
         }
       ],
       "linguistic": [
@@ -738,6 +784,204 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Relación entre las versiones",
           "text": "El hebreo relaciona directamente Dt 14:1 y 1 R 18:28 mediante גדד; la Septuaginta vincula por el verbo κατατέμνω Lv 21:5 y 1 R 18:28, aunque emplea φοιβήσετε en Dt 14:1. La Vulgata utiliza vocabulario de incisión en los tres contextos. Las correspondencias traducidas no equivalen a identidad de raíces hebreas. Ninguno de estos paralelos reproduce כתבת קעקע."
+        },
+        {
+          "kind": "text",
+          "label": "Base documental de la unidad sobre el cuerpo",
+          "text": "Se consultó un expediente selectivo del Interlineal LBLA 09.6.5 y Strong español de Scriptura Nexus, esquema SN-IA-01-INTERLINEAL-1, generado el 16 de diciembre de 2026 UTC (15 de diciembre, hora peruana). Los campos son candidatos; las glosas siguientes son síntesis propias, no reproducción de entradas del diccionario. Las etiquetas se conservan como aparecen en el expediente y su interpretación gramatical se expresa en español."
+        },
+        {
+          "kind": "table",
+          "label": "Términos griegos seleccionados: cuerpo, templo y consagración",
+          "headers": [
+            "Pasaje",
+            "Forma",
+            "Strong de SN",
+            "Etiqueta",
+            "Interpretación contextual"
+          ],
+          "rows": [
+            [
+              "1 Co 6:19",
+              "σῶμα",
+              "G4983",
+              "NNSN",
+              "Sustantivo neutro nominativo singular: cuerpo."
+            ],
+            [
+              "1 Co 6:19",
+              "ναὸς",
+              "G3485",
+              "NNSM",
+              "Sustantivo masculino nominativo singular: santuario."
+            ],
+            [
+              "1 Co 6:19",
+              "ὑμῶν",
+              "G5216",
+              "RP2GP",
+              "Pronombre de segunda persona, genitivo plural: de ustedes."
+            ],
+            [
+              "1 Co 6:19",
+              "ἁγίου",
+              "G40",
+              "JGSN",
+              "Adjetivo neutro genitivo singular: santo."
+            ],
+            [
+              "1 Co 6:19",
+              "πνεύματός",
+              "G4151",
+              "NGSN",
+              "Sustantivo neutro genitivo singular: espíritu."
+            ],
+            [
+              "1 Co 6:19",
+              "ἑαυτῶν",
+              "G1438",
+              "RF2GPM",
+              "Pronombre reflexivo: de ustedes mismos."
+            ],
+            [
+              "1 Co 6:20",
+              "ἠγοράσθητε",
+              "G59",
+              "VAPI2P",
+              "Aoristo indicativo pasivo, segunda persona plural: fueron comprados."
+            ],
+            [
+              "1 Co 6:20",
+              "δοξάσατε",
+              "G1392",
+              "VAAM2P",
+              "Aoristo imperativo activo, segunda persona plural: glorifiquen."
+            ],
+            [
+              "1 Co 3:16",
+              "ἐστε",
+              "G2075",
+              "VPAI2P",
+              "Presente indicativo activo, segunda persona plural: son."
+            ],
+            [
+              "1 Co 3:16",
+              "οἰκεῖ",
+              "G3611",
+              "VPAI3S",
+              "Presente indicativo activo, tercera persona singular: habita."
+            ],
+            [
+              "1 Co 3:17",
+              "φθείρει / φθερεῖ",
+              "G5351",
+              "VPAI3S / VFAI3S",
+              "Presente y futuro indicativos activos: corrompe o destruye / destruirá."
+            ],
+            [
+              "Ro 12:1",
+              "παραστῆσαι",
+              "G3936",
+              "VAAN",
+              "Aoristo infinitivo activo: presentar."
+            ],
+            [
+              "Ro 12:1",
+              "σώματα",
+              "G4983",
+              "NAPN",
+              "Acusativo neutro plural: cuerpos."
+            ],
+            [
+              "Ro 12:1",
+              "θυσίαν",
+              "G2378",
+              "NASF",
+              "Acusativo femenino singular: sacrificio."
+            ],
+            [
+              "Ro 12:1",
+              "ζῶσαν / ἁγίαν / εὐάρεστον",
+              "G2198 / G40 / G2101",
+              "VPAP-SAF / JASF / JASF",
+              "Vivo, santo, agradable; califican al sacrificio."
+            ],
+            [
+              "Ro 12:1",
+              "λατρείαν",
+              "G2999",
+              "NASF",
+              "Servicio o culto."
+            ],
+            [
+              "2 Co 6:16",
+              "συγκατάθεσις",
+              "G4783",
+              "NNSF",
+              "Acuerdo, consentimiento."
+            ],
+            [
+              "2 Co 6:16",
+              "εἰδώλων",
+              "G1497",
+              "NGPN",
+              "Genitivo neutro plural: ídolos."
+            ],
+            [
+              "2 Co 6:16",
+              "ἐσμεν",
+              "G2070",
+              "VPAI1P",
+              "Primera persona plural: somos."
+            ],
+            [
+              "1 Co 6:13",
+              "πορνείᾳ",
+              "G4202",
+              "NDSF",
+              "Dativo femenino singular: inmoralidad sexual."
+            ],
+            [
+              "1 Co 6:13",
+              "κυρίῳ",
+              "G2962",
+              "NDSM",
+              "Dativo masculino singular: Señor."
+            ],
+            [
+              "1 Ts 5:23",
+              "ἁγιάσαι",
+              "G37",
+              "VAAO3S",
+              "Aoristo optativo activo: que santifique."
+            ],
+            [
+              "1 Ts 5:23",
+              "ὁλοτελεῖς / ὁλόκληρον",
+              "G3651 / G3648",
+              "JAPM / JNSN",
+              "Completo, íntegro; alcance de la santificación."
+            ],
+            [
+              "1 Ts 5:23",
+              "ἀμέμπτως",
+              "G274",
+              "B",
+              "Adverbio: irreprensiblemente."
+            ],
+            [
+              "1 Ts 5:23",
+              "τηρηθείη",
+              "G5083",
+              "VAPO3S",
+              "Aoristo optativo pasivo: que sea conservado."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Observaciones y reservas textuales",
+          "text": "En 1 Corintios 6:20 la secuencia española exportada contiene una cláusula adicional relativa al espíritu, sin marcadores griegos correspondientes al final de la secuencia. Se registra como discrepancia que requiere cotejo de ediciones; no se reconstruye la cláusula griega ni se atribuye su origen a una edición determinada sin comprobación. En 1 Corintios 6:13 cuatro marcadores son parciales (13–16), fuera de la cláusula central sobre la finalidad del cuerpo. Las diferencias de lema pueden corresponder a convenciones de lematización o a formas flexionadas, no necesariamente a errores."
         }
       ],
       "historical": [
@@ -1063,6 +1307,36 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Resultado exegético de 1 Reyes 18:28",
           "text": "Una misma raíz hebrea puede describir incisiones en circunstancias funerarias y cultuales diferentes. La expresión כמשפטם refuerza el carácter habitual del rito. El relato contrasta el esfuerzo de los profetas con la ausencia de respuesta de Baal. No contiene כתבת קעקע, ni describe inscripciones o pigmentación corporal."
+        },
+        {
+          "kind": "text",
+          "label": "1 Corintios 6:19-20: el cuerpo como santuario",
+          "text": "La expresión τὸ σῶμα ὑμῶν ναὸς presenta el cuerpo de los creyentes como santuario del Espíritu Santo. En el contexto de 6:12-20 la argumentación se refiere a la inmoralidad sexual y a la pertenencia a Cristo. El imperativo δοξάσατε exige glorificar a Dios en el cuerpo. La pertenencia a Dios limita la autonomía moral, pero no implica que toda modificación física sea una profanación. Aplicación: evaluar si una práctica concreta contradice ese mandato."
+        },
+        {
+          "kind": "text",
+          "label": "1 Corintios 3:16-17: santidad de la comunidad",
+          "text": "El sustantivo ναὸς es singular y ἐστε es plural; la secuencia final οἵτινές ἐστε ὑμεῖς refuerza la identificación comunitaria. En el contexto de las divisiones y la edificación de la iglesia (3:1-23), la advertencia sobre φθείρω se dirige principalmente al daño causado a la comunidad. No se demuestra que tatuar la piel equivalga a destruir el templo mencionado."
+        },
+        {
+          "kind": "text",
+          "label": "Romanos 12:1: consagración corporal",
+          "text": "Pablo exhorta a presentar los cuerpos como sacrificio vivo, santo y agradable a Dios. Los calificativos de θυσίαν expresan la naturaleza de la entrega. La exhortación se desarrolla en 12:2 mediante la renovación del entendimiento. La metáfora sacrificial no transfiere automáticamente al creyente cada requisito físico de los animales rituales. No se afirma que una marca corporal anule la consagración."
+        },
+        {
+          "kind": "text",
+          "label": "2 Corintios 6:16: templo e idolatría",
+          "text": "La pregunta sobre συγκατάθεσις entre el templo y los ídolos, seguida de ἡμεῖς ... ἐσμεν, presenta la incompatibilidad entre la comunidad del Dios vivo y la idolatría. La prohibición de la adhesión idolátrica es pertinente a un tatuaje cuando esa adhesión está establecida. Una imagen o símbolo ambiguo no demuestra por sí mismo adoración, invocación ni intención."
+        },
+        {
+          "kind": "text",
+          "label": "1 Corintios 6:13: el cuerpo para el Señor",
+          "text": "La oposición οὐ ... ἀλλὰ contrasta πορνείᾳ y κυρίῳ: se rechaza la inmoralidad sexual y se afirma el señorío de Cristo. El principio orienta otras decisiones corporales, pero extender la categoría de inmoralidad sexual a toda modificación de la piel carece de respaldo léxico. El contenido deliberadamente inmoral requiere evaluación por su contenido, no por una equivalencia inexistente entre los términos."
+        },
+        {
+          "kind": "text",
+          "label": "1 Tesalonicenses 5:23: santificación integral",
+          "text": "Los optativos ἁγιάσαι y τηρηθείη expresan la petición de santificación y preservación de los creyentes. La integridad expresada por ὁλόκληρον y la condición irreprensible expresada por ἀμέμπτως se interpretan en el contexto de la venida de Cristo y las exhortaciones morales del capítulo. No se establece una exigencia estética de piel sin marcas, cicatrices o modificaciones."
         }
       ],
       "hermeneutics": [
@@ -1074,7 +1348,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Referencias de trabajo pendientes",
-          "text": "Las conexiones existentes con Mateo 5:17-20, Hechos 15:19-29, Romanos 14, 1 Corintios 6:12-20, 1 Corintios 10:23-33 y Gálatas 5:13-26 permanecen como referencias preliminares. Cada una requiere análisis contextual antes de utilizarse como fundamento de una aplicación contemporánea."
+          "text": "Mateo 5:17-20, Hechos 15:19-29, Romanos 14, 1 Corintios 10:23-33 y Gálatas 5:13-26 permanecen como referencias preliminares. En 1 Corintios 6:12-20 se examinaron individualmente 6:13 y 6:19-20; el resto de la unidad requiere desarrollo individual."
         },
         {
           "kind": "text",
@@ -1099,7 +1373,12 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Secuencia de análisis complementario",
-          "text": "Se estudiarán, según su pertinencia contextual, 1 Corintios 6:12-20 (cuerpo y libertad); Mateo 5:17-20 y Hechos 15:1-29 (Ley y gentiles); 1 Corintios 10:23-33 (conveniencia y edificación); Romanos 14 (conciencia y juicio); Gálatas 5:13-26 (libertad responsable); y Colosenses 3:5-10 (contenido y motivaciones moralmente relevantes). Son unidades de trabajo pendientes, no conclusiones ni permisos. No se incorporarán textos remotos únicamente para justificar una posición."
+          "text": "Se ha iniciado la unidad de 1 Corintios 6:12-20 mediante el análisis individual de 6:13, 19-20, junto con 1 Corintios 3:16-17, Romanos 12:1, 2 Corintios 6:16 y 1 Tesalonicenses 5:23. Quedan por desarrollar los demás versículos pertinentes de 1 Corintios 6, Mateo 5:17-20 y Hechos 15:1-29 (Ley y gentiles), 1 Corintios 10:23-33 (conveniencia y edificación), Romanos 14 (conciencia y juicio), Gálatas 5:13-26 (libertad responsable) y Colosenses 3:5-10 (contenido y motivaciones). No se incorporarán textos remotos únicamente para justificar una posición."
+        },
+        {
+          "kind": "text",
+          "label": "Alcance de los principios de santidad corporal",
+          "text": "El paso del mandato de glorificar a Dios con el cuerpo a la prohibición de todo tatuaje exige una premisa adicional: que cualquier tatuaje contradiga necesariamente ese mandato. Los seis pasajes no suministran dicha premisa. Tampoco su silencio equivale a permiso universal. La evaluación debe considerar significado, finalidad, motivación, responsabilidad y la relación con el nuevo pacto."
         }
       ],
       "positions": [
@@ -1246,6 +1525,47 @@ window.SN_STUDIES = {
               "Artículo consultado directamente; no demuestra causalidad ritual ni el origen geográfico preciso."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "Posturas sobre el cuerpo como templo: contraste de argumentos",
+          "headers": [
+            "Argumento",
+            "Fundamento válido",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Tatuarse profana el templo del Espíritu.",
+              "El cuerpo pertenece a Dios y debe honrarlo (1 Co 6:19-20).",
+              "No se demuestra que toda inscripción corporal constituya profanación."
+            ],
+            [
+              "Dios destruye a quien se tatúa.",
+              "Advertencia contra destruir el templo (1 Co 3:17).",
+              "Contexto comunitario; no identifica tatuaje con destrucción."
+            ],
+            [
+              "El sacrificio santo requiere un cuerpo sin marcas.",
+              "Consagración corporal (Ro 12:1).",
+              "No transfiere todos los requisitos rituales de los sacrificios al cuerpo humano."
+            ],
+            [
+              "Una imagen corporal equivale a idolatría.",
+              "Incompatibilidad entre templo e ídolos (2 Co 6:16).",
+              "Debe establecerse el significado y la adhesión idolátrica, no presumirse."
+            ],
+            [
+              "El cuerpo debe permanecer irreprensible.",
+              "Santificación integral (1 Ts 5:23).",
+              "Irreprensible no significa físicamente inalterado."
+            ],
+            [
+              "El cuerpo pertenece al Señor y no se puede usar arbitrariamente.",
+              "Señorío de Cristo (1 Co 6:13).",
+              "El texto aborda inmoralidad sexual; otras aplicaciones requieren argumentación."
+            ]
+          ]
         }
       ],
       "evidence": [
@@ -1360,6 +1680,42 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Criterio de valoración y límites personales",
           "text": "Los criterios C01-C08 y los grados de respaldo se aplican a afirmaciones concretas y a su fundamento bíblico, no al grado de pecado o a la condición espiritual de las personas. Se distinguirá el significado original del texto, la inferencia hermenéutica y las condiciones de aplicación actual. La ausencia de una prohibición o permisión expresa no autoriza a afirmar automáticamente su contrario."
+        },
+        {
+          "kind": "table",
+          "label": "Evaluación provisional de afirmaciones de la unidad",
+          "headers": [
+            "Afirmación",
+            "Respaldo textual",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "El cuerpo pertenece a Dios y debe glorificarlo.",
+              "Explícito en 1 Co 6:19-20.",
+              "No define todas las prácticas prohibidas."
+            ],
+            [
+              "La comunidad cristiana es templo de Dios.",
+              "Contextual y gramaticalmente sustentado en 1 Co 3:16-17.",
+              "No identifica una marca corporal con destrucción del templo."
+            ],
+            [
+              "La idolatría es incompatible con la fidelidad cristiana.",
+              "Explícito en 2 Co 6:16.",
+              "La atribución de idolatría a un tatuaje exige evidencia."
+            ],
+            [
+              "Toda modificación corporal profana el templo.",
+              "No demostrado por los pasajes examinados.",
+              "No se deduce únicamente de la pertenencia a Dios."
+            ],
+            [
+              "Todo tatuaje es permitido o prohibido.",
+              "No demostrado por esta unidad.",
+              "Pendiente la evaluación canónica y del nuevo pacto."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -1490,6 +1846,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Alcance del discernimiento",
           "text": "La investigación no tiene por finalidad condenar, justificar anticipadamente ni pronunciarse sobre la salvación de una persona. Las conclusiones se limitarán a las conductas y condiciones que las evidencias permitan examinar. Los tatuajes comunes o cotidianos constituyen el foco principal; los contenidos explícitamente ofensivos se valorarán, cuando corresponda, por los principios bíblicos pertinentes a su significado e intención, sin convertir una imagen ambigua en prueba de la motivación de quien la lleva."
+        },
+        {
+          "kind": "text",
+          "label": "Conclusión provisional: el cuerpo como templo de Dios",
+          "text": "La pertenencia del cuerpo al Señor, la consagración y la santificación integral son enseñanzas bíblicas que orientan la evaluación moral de los tatuajes. Ninguno de los seis pasajes analizados establece que todo tatuaje sea una profanación. No puede convertirse una convicción personal de abstención en mandato universal sin evidencia adicional; tampoco puede declararse aceptable toda práctica. El alcance de Levítico 19:28 y su relación con el nuevo pacto permanecen abiertos."
         }
       ],
       "sources": [
@@ -1854,6 +2215,37 @@ window.SN_STUDIES = {
             {
               "title": "J. J. M. Roberts (1970)",
               "url": "https://www.jstor.org/stable/3263640"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Fuente documental interna y límites de verificación",
+          "text": "Scriptura Nexus, Interlineal LBLA 09.6.5 y Strong español; expediente SN-IA-01-INTERLINEAL-1, ocho versículos. Se verificaron 184 marcadores, de los cuales 180 contienen campos principales completos; 145 cotejos exactos, 3 normalizados, 26 diferencias y 6 múltiples. Son estados técnicos de correspondencia, no niveles de certeza doctrinal. El expediente privado y las definiciones originales no se publican. Los contextos se usan como marco de lectura; queda pendiente el cotejo exhaustivo de capítulos, ediciones griegas y comentarios antes del cierre definitivo."
+        },
+        {
+          "kind": "links",
+          "label": "Pasajes de consulta de la unidad sobre el cuerpo",
+          "items": [
+            {
+              "title": "1 Corintios 6",
+              "url": "https://ebible.org/spaRV1909/1CO06.htm"
+            },
+            {
+              "title": "1 Corintios 3",
+              "url": "https://ebible.org/spaRV1909/1CO03.htm"
+            },
+            {
+              "title": "Romanos 12",
+              "url": "https://ebible.org/spaRV1909/ROM12.htm"
+            },
+            {
+              "title": "2 Corintios 6",
+              "url": "https://ebible.org/spaRV1909/2CO06.htm"
+            },
+            {
+              "title": "1 Tesalonicenses 5",
+              "url": "https://ebible.org/spaRV1909/1TH05.htm"
             }
           ]
         }
