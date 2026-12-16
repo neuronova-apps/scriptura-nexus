@@ -4740,16 +4740,21 @@ window.SN_STUDIES = {
               "La fórmula se aplica en contextos diferentes. Su coincidencia no establece una finalidad exclusivamente cultual."
             ],
             [
-              "Génesis 3:21; 37:3; Éxodo 28:42",
-              "Los testimonios recuperados distinguen túnicas y prendas inferiores sacerdotales. Génesis 37:3 registra H3801 y H6446.",
-              "La expresión de 2 Samuel 13:18 aún requiere cotejo con las tres ediciones originales de la biblioteca."
+              "Génesis 3:21; 37:3; 2 Samuel 13:18; Éxodo 28:42",
+              "El informe local recupera los tres testimonios de 2 Samuel 13:18. TAHOT y Hebrew OT+ comparten H3801 + H6446 en José y Tamar; Greek OT+ distingue χιτωνα ποικιλον y χιτων καρπωτος.",
+              "El nombre hebreo compartido no demuestra un corte idéntico. Las etiquetas griegas de 2 Samuel 13:18 requieren revisión. Éxodo 28:42 designa una prenda interior sacerdotal."
             ]
           ]
         },
         {
           "kind": "text",
-          "label": "Comparación de las versiones españolas recuperadas",
-          "text": "Las seis ediciones consultadas conservan ambas prohibiciones de Deuteronomio 22:5 y expresan las acciones en términos de ropa o vestimenta. Ninguna especifica el pantalón. El contraste de Génesis 37:3 y 2 Samuel 13:18 muestra diferencias de traducción relativas al color, longitud o carácter especial de la túnica. Estas diferencias no permiten afirmar que ambas prendas fueran idénticas en su confección. El cotejo refuerza las reservas de las etapas anteriores; no cambia el dictamen provisional."
+          "label": "Comparación de las diez versiones españolas",
+          "text": "El informe local registra 140/140 correspondencias en LBLA, NBLA, NVI, RVA2015, TLA, RVR1960, RVC, NTV, DHH94I y DHHS94. Deuteronomio 22:5 se traduce en términos de vestimenta en las diez ediciones; TLA invierte el orden de las cláusulas. Ninguna identifica el pantalón como prenda prohibida. Génesis 37:3 y 2 Samuel 13:18 presentan diferencias de traducción relativas a color, longitud o carácter especial de las túnicas. RVA2015 traduce la prenda interior de Éxodo 28:42 como pantalones de lino, en contraste con calzoncillos o ropa interior en otras versiones. El referente sacerdotal no equivale automáticamente a los pantalones exteriores modernos."
+        },
+        {
+          "kind": "text",
+          "label": "Reservas del cotejo lingüístico",
+          "text": "El informe detecta G1417 junto a ενεδιδυσκοντο en 2 Samuel 13:18 y G3165 junto a μη en Deuteronomio 22:5: las fichas clásicas de dichos números designan dos y me, respectivamente, y no corresponden a esas formas. No se utilizan estas asociaciones como evidencia. La morfología de καρπωτος y su vínculo con χιτων, las etiquetas adheridas y Strong ausentes en Éxodo 28:42, y la diferencia entre la caracterización dual de H4370 en Strong y la etiqueta de constructo plural en TAHOT e Interlineal quedan por revisar. Las traducciones de trabajo y la versificación global conservan sus reservas. No se modifican los corpus."
         }
       ],
       "historical": [
@@ -4813,6 +4818,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Hipótesis académicas contrastadas",
           "text": "Vedeler (2008) interpreta la primera cláusula como una restricción de acceso a instrumentos de poder masculino y propone un trasfondo cultual para el conjunto. Su traducción añade matices de superioridad masculina y culto que no aparecen como palabras independientes en el hebreo. Lemański (2020) considera insuficiente restringir la norma al equipo militar y propone leerla en relación con la distinción sexual y la preservación de categorías dentro del Pentateuco. Su datación y reconstrucción de motivos son hipótesis académicas. Las notas NET admiten varias posibilidades, incluidas conductas sexuales y prácticas de culto, sin resolver la cuestión de manera unívoca."
+        },
+        {
+          "kind": "text",
+          "label": "Aportes del Diccionario Bíblico Lexham",
+          "text": "Según el informe local, Janghoon Park, en la entrada Vestimenta, relaciona las categorías de prendas compartidas con diferencias de ornamento y rango; las entradas Lino y Efod contextualizan materiales y oficio sacerdotal. Adivinación delimita el contexto religioso de Deuteronomio 18:12. La referencia a 22:5 funciona también como localizador temático; estas fuentes aportan contexto, no un mandato adicional."
         }
       ],
       "exegesis": [
@@ -4882,6 +4892,16 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Distinción sexual y prohibiciones de mezcla",
           "text": "Génesis 1:27 afirma la creación de varón y mujer. Deuteronomio 22:9-11 regula la mezcla de semillas, el uso conjunto de buey y asno y determinados tejidos. Lemański propone relacionar esas disposiciones con la preservación del orden de la creación. Los pasajes sustentan los elementos de esa comparación, pero no afirman que toda prenda compartida vulnere el orden creado, ni explicitan que 22:5 se fundamente en dichas reglas. La relación es interpretativa, no identidad de mandatos."
+        },
+        {
+          "kind": "text",
+          "label": "Contraste de la Biblia de Estudio y comentarios sobre las túnicas",
+          "text": "Según el cotejo local, Jamieson, Fausset y Brown favorecen la lectura de ornamentación y posición social; David Guzik favorece la longitud de la prenda de Tamar hasta muñecas y tobillos, y Lexham recoge longitud y ornamentación. El exportado local de Guzik carece de Génesis 37:3; no se le atribuye un comentario sobre ese versículo. Los dos testimonios hebreos confirman la denominación compartida, mientras que el griego local emplea expresiones diferentes. Ninguna de las reconstrucciones demuestra por sí sola el corte exacto de ambas prendas."
+        },
+        {
+          "kind": "text",
+          "label": "Relación léxica dentro del contexto inmediato",
+          "text": "Deuteronomio 22:11 comparte el verbo de vestir H3847 con 22:5; regula la mezcla de lana y lino, no las categorías sexuales de las prendas. Esta coincidencia se reconoce dentro del rango 22:9-11 ya registrado como contraste contextual; no se añade una relación independiente ni se altera la cobertura."
         }
       ],
       "positions": [
@@ -4918,6 +4938,32 @@ window.SN_STUDIES = {
               "Preservación del orden de la creación",
               "Lemański (2020); Génesis 1:27 y Deuteronomio 22:9-11.",
               "Relación teológica e interpretativa; no prueba identidad entre distinción sexual y un tipo específico de vestimenta actual."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Contraste de los comentarios de la biblioteca documental",
+          "headers": [
+            "Fuente",
+            "Lectura de Deuteronomio 22:5",
+            "Aporte y límite"
+          ],
+          "rows": [
+            [
+              "Jamieson, Fausset y Brown",
+              "Consideran más probable que se refiera a la vida común, aunque mencionan disfraces en templos paganos.",
+              "Aporta una objeción a restringir la prohibición al culto. Es una interpretación, no prueba primaria del motivo histórico."
+            ],
+            [
+              "David Guzik",
+              "Propone preservar distinciones, reconoce prendas de uso común y menciona el culto pagano entre posibles motivos.",
+              "Distingue tipos compartidos de ropa de su uso concreto. No establece una finalidad exclusivamente ritual ni clasifica todo pantalón moderno."
+            ],
+            [
+              "Diccionario Bíblico Lexham",
+              "Relaciona la norma con diferencias probables entre prendas de varón y mujer.",
+              "Aporta contexto cultural; no demuestra una clasificación universal de prendas."
             ]
           ]
         }
@@ -5007,6 +5053,11 @@ window.SN_STUDIES = {
               "No establece la vigencia de un código cultural concreto."
             ]
           ]
+        },
+        {
+          "kind": "text",
+          "label": "Conciliación de las etapas anteriores",
+          "text": "La revisión del contenido editorial vigente de SN-002 confirma que SN-002.01 distinguía los dos sustantivos y no limitaba kelí a armas; SN-002.02 reconocía la denominación compartida de las túnicas sin igualar su diseño ni equiparar la prenda sacerdotal al pantalón moderno; SN-002.03 ya confrontaba la fórmula de abominación con Deuteronomio 25:16 y no establecía una finalidad exclusivamente ritual. El informe local amplía y precisa estas tres etapas. La clasificación Contradice asignada a Deuteronomio 25:16 en el informe se refiere a la hipótesis exclusivamente ritual, no a una afirmación de SN-002.03. No se modifican las conclusiones provisionales ni los grados de evidencia."
         }
       ],
       "conclusions": [
@@ -5146,13 +5197,18 @@ window.SN_STUDIES = {
         },
         {
           "kind": "text",
-          "label": "Cotejo de la biblioteca documental: alcance comprobado",
-          "text": "Se recuperaron los archivos bíblicos de LBLA, RVR1960, RVC, NTV, DHH94I y DHHS94 de la biblioteca de archivos previamente aportados. Se cotejaron los 14 versículos registrados en cada edición (84 correspondencias). El paquete documental previamente generado de TAHOT, Hebrew OT+ y Greek OT+ contiene testimonios para 13 de los 14 pasajes (39 correspondencias); las traducciones de trabajo conservan el estado de revisión humana pendiente. Falta recuperar los testimonios de 2 Samuel 13:18 y las cuatro versiones españolas restantes. No se afirma acceso al estado actual de la biblioteca privada cifrada."
+          "label": "Cotejo de la biblioteca documental: resultado local",
+          "text": "Según el informe SN-002.03.2 del 16 de diciembre de 2026, se completaron 140/140 correspondencias españolas, 42/42 en TAHOT, Hebrew OT+ y Greek OT+, 14/14 pasajes del Interlineal LBLA (22 apariciones) y 11/11 fichas prioritarias de Strong español. Se recuperó 2 Samuel 13:18 en las tres ediciones originales. El resultado sustituye el avance parcial anterior de 84 y 39 correspondencias. Se incorporan síntesis del informe entregado; su JSON de trazabilidad y los archivos originales locales no se han recibido para comprobación independiente."
         },
         {
           "kind": "text",
-          "label": "Biblia de Estudio y otros recursos: cotejo pendiente",
-          "text": "Se consultó el inventario de la Biblia de Estudio, que registra cobertura de 66 libros y 1189 capítulos; este inventario no contiene los comentarios necesarios para evaluar los 14 pasajes. El único HTML de estudio recuperado comienza con Tito y no proporcionó evidencia pertinente a esta unidad. Queda pendiente consultar los comentarios efectivos de Génesis, Éxodo, Deuteronomio y 2 Samuel, el Interlineal LBLA, el diccionario Strong, el Diccionario Bíblico Lexham y los documentos bíblicos pertinentes. No se interpreta la falta de acceso como ausencia de comentarios. Esta revisión documental permanece abierta."
+          "label": "Biblia de Estudio y recursos complementarios",
+          "text": "El informe local identifica los exportados de Jamieson, Fausset y Brown, Comentario exegético y explicativo de la Biblia, tomo 1, Antiguo Testamento, Casa Bautista de Publicaciones, 2003, y dos DOCX de David Guzik. Se verificaron 14/14 coordenadas en JFB, y 28 verificaciones documento-pasaje entre ambas obras: 18 glosas específicas, 7 por rango, 2 encabezados con cita sin glosa separada y 1 ausencia en el exportado de Guzik (Génesis 37:3). Se consultaron cinco localizadores Lexham y cuatro secciones de recursos maestros. La cobertura no equivale a 28 comentarios individuales ni autoriza reproducir los corpus privados."
+        },
+        {
+          "kind": "text",
+          "label": "Dictamen documental y reservas",
+          "text": "Conforme con reservas según el informe local. Se conciliaron sus resultados con las secciones editoriales vigentes de SN-002.01–03 en el repositorio, que no estaban disponibles en el checkout local. No se recibió el JSON de trazabilidad ni se inspeccionaron aquí los originales. Se conservan las reservas sobre etiquetas griegas, morfología, versificación, traducciones de trabajo y verificación primaria de los motivos históricos. Se mantiene abierta la investigación general; las reservas no impiden examinar la relación con el nuevo pacto."
         }
       ]
     },
