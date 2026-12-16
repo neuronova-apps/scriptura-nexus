@@ -1908,6 +1908,118 @@ export const references = [
     "limit": "La coincidencia léxica no implica equivalencia jurídica ni identifica un diseño de ropa femenino o masculino.",
     "section": "linguistic",
     "nature": "Paralelo léxico de שִׂמְלָה"
+  },
+  {
+    "id": "SN-002-R03",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Gn",
+      "chapter": 3,
+      "verse": 21,
+      "chapterVerses": 24,
+      "label": "Génesis 3:21",
+      "chapterUrl": "https://ebible.org/spaRV1909/GEN03.htm",
+      "role": "complementary"
+    },
+    "reason": "El relato aplica la misma categoría de túnicas de piel al hombre y a la mujer.",
+    "limit": "No especifica el diseño ni elimina distinciones de vestimenta.",
+    "section": "historical",
+    "nature": "Categoría compartida de prendas"
+  },
+  {
+    "id": "SN-002-R04",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Gn",
+      "chapter": 37,
+      "verse": 3,
+      "chapterVerses": 36,
+      "label": "Génesis 37:3",
+      "chapterUrl": "https://ebible.org/spaRV1909/GEN37.htm",
+      "role": "complementary"
+    },
+    "reason": "La túnica especial de José ilustra vestimenta masculina y posición familiar; se compara con la de Tamar.",
+    "limit": "No identifica el diseño exacto ni determina la aplicación de Deuteronomio 22:5.",
+    "section": "historical",
+    "nature": "Vestimenta y posición social"
+  },
+  {
+    "id": "SN-002-R05",
+    "study": "SN-002",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Gn",
+      "chapter": 37,
+      "verse": 3,
+      "chapterVerses": 36,
+      "label": "Génesis 37:3",
+      "chapterUrl": "https://ebible.org/spaRV1909/GEN37.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "2 S",
+      "chapter": 13,
+      "verse": 18,
+      "chapterVerses": 39,
+      "label": "2 Samuel 13:18",
+      "chapterUrl": "https://ebible.org/spaRV1909/2SA13.htm",
+      "role": "complementary"
+    },
+    "reason": "Ambos relatos emplean כְּתֹנֶת פַּסִּים, una denominación compartida de prenda especial.",
+    "limit": "No prueba que las prendas tuvieran confección idéntica; no es paralelo léxico directo de Deuteronomio 22:5.",
+    "section": "historical",
+    "nature": "Coincidencia de denominación textil"
+  },
+  {
+    "id": "SN-002-R06",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Ex",
+      "chapter": 28,
+      "verse": 42,
+      "chapterVerses": 43,
+      "label": "Éxodo 28:42",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO28.htm",
+      "role": "complementary"
+    },
+    "reason": "Los sacerdotes reciben una prenda inferior de lino con finalidad específica de cobertura corporal.",
+    "limit": "No corresponde automáticamente al pantalón exterior moderno ni establece una regla para toda la población.",
+    "section": "historical",
+    "nature": "Contraste de vestimenta y función ritual"
   }
 ];
 
@@ -2464,5 +2576,49 @@ export const verseCoverage = [
     "status": "analyzed",
     "section": "linguistic",
     "reason": "Cotejo selectivo de simlá como cobertura textil; contexto y límite de la comparación."
+  },
+  {
+    "study": "SN-002",
+    "book": "Gn",
+    "chapter": 3,
+    "verse": 21,
+    "endVerse": 21,
+    "chapterVerses": 24,
+    "status": "analyzed",
+    "section": "historical",
+    "reason": "Examen de la categoría de túnica compartida en el relato."
+  },
+  {
+    "study": "SN-002",
+    "book": "Gn",
+    "chapter": 37,
+    "verse": 3,
+    "endVerse": 3,
+    "chapterVerses": 36,
+    "status": "analyzed",
+    "section": "historical",
+    "reason": "Examen de la túnica especial de José y su denominación."
+  },
+  {
+    "study": "SN-002",
+    "book": "2 S",
+    "chapter": 13,
+    "verse": 18,
+    "endVerse": 18,
+    "chapterVerses": 39,
+    "status": "analyzed",
+    "section": "historical",
+    "reason": "Comparación de la expresión textil con Génesis 37:3 y su contexto real."
+  },
+  {
+    "study": "SN-002",
+    "book": "Ex",
+    "chapter": 28,
+    "verse": 42,
+    "endVerse": 42,
+    "chapterVerses": 43,
+    "status": "analyzed",
+    "section": "historical",
+    "reason": "Examen de la función y destinatarios de la prenda inferior sacerdotal."
   }
 ];
