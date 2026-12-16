@@ -15,7 +15,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Qué se puede concluir y qué sigue pendiente",
-          "text": "La insuficiencia de evidencia para establecer una prohibición general no constituye aprobación divina ni permiso automático. Tampoco corresponde afirmar que todo tatuaje tiene un significado funerario o idolátrico. El estudio distingue el acto de tatuarse de su contenido, motivación, significado y finalidad. Queda por examinar el alcance histórico de Levítico 19:28, la relación con el nuevo pacto y los principios pertinentes de cuidado del cuerpo, conveniencia, libertad, conciencia y responsabilidad. La finalidad es comprender la enseñanza bíblica y orientar el discernimiento, no juzgar la condición espiritual ni determinar la salvación o condenación de las personas."
+          "text": "La insuficiencia de evidencia para establecer una prohibición general no constituye aprobación divina ni permiso automático. Tampoco corresponde afirmar que todo tatuaje tiene un significado funerario o idolátrico. El estudio distingue el acto de tatuarse de su contenido, motivación, significado y finalidad. Queda por examinar el alcance histórico de Levítico 19:28, la relación con el nuevo pacto y los principios de conveniencia, libertad, conciencia y responsabilidad. El análisis de la santidad corporal ya cuenta con una unidad complementaria provisional. La finalidad es comprender la enseñanza bíblica y orientar el discernimiento, no juzgar la condición espiritual ni determinar la salvación o condenación de las personas."
         },
         {
           "kind": "text",
@@ -1348,7 +1348,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Referencias de trabajo pendientes",
-          "text": "Las conexiones existentes con Mateo 5:17-20, Hechos 15:19-29, Romanos 14, 1 Corintios 6:12-20, 1 Corintios 10:23-33 y Gálatas 5:13-26 permanecen como referencias preliminares. Cada una requiere análisis contextual antes de utilizarse como fundamento de una aplicación contemporánea."
+          "text": "Mateo 5:17-20, Hechos 15:19-29, Romanos 14, 1 Corintios 10:23-33 y Gálatas 5:13-26 permanecen como referencias preliminares. En 1 Corintios 6:12-20 se examinaron individualmente 6:13 y 6:19-20; el resto de la unidad requiere desarrollo individual."
         },
         {
           "kind": "text",
