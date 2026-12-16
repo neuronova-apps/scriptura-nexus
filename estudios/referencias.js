@@ -429,7 +429,7 @@ export const references = [
     "id": "SN-001-R04",
     "study": "SN-001",
     "type": "indirect",
-    "status": "preliminary",
+    "status": "analyzed",
     "from": {
       "book": "Lv",
       "chapter": 19,
@@ -444,21 +444,21 @@ export const references = [
       "chapter": 14,
       "verse": 1,
       "chapterVerses": 23,
-      "label": "Romanos 14",
+      "label": "Romanos 14:1-23",
       "chapterUrl": "https://ebible.org/spaRV1909/ROM14.htm",
       "role": "complementary",
       "endVerse": 23
     },
-    "reason": "Conciencia y trato recíproco en cuestiones discutidas.",
-    "limit": "Debe justificarse que la práctica estudiada pertenece al ámbito de estas cuestiones.",
+    "reason": "Acogida, convicción ante Dios, amor y edificación en cuestiones discutidas.",
+    "limit": "Debe justificarse que la práctica concreta admite diversidad de conciencia; no legitima el pecado.",
     "section": "hermeneutics",
-    "nature": "Principio de conciencia cristiana"
+    "nature": "Libertad, conciencia, autodominio y responsabilidad"
   },
   {
     "id": "SN-001-R05",
     "study": "SN-001",
     "type": "indirect",
-    "status": "preliminary",
+    "status": "analyzed",
     "from": {
       "book": "Lv",
       "chapter": 19,
@@ -478,16 +478,16 @@ export const references = [
       "role": "complementary",
       "endVerse": 20
     },
-    "reason": "Libertad, dominio y pertenencia del cuerpo a Dios. Se analizaron individualmente 6:13 y 6:19-20; el rango completo permanece preliminar.",
-    "limit": "El contexto inmediato aborda la inmoralidad sexual; no menciona tatuajes.",
+    "reason": "Licitud limitada por provecho, autodominio y pertenencia corporal a Cristo; unidad examinada íntegramente.",
+    "limit": "El contexto inmediato es la inmoralidad sexual; no identifica tatuaje con ella.",
     "section": "hermeneutics",
-    "nature": "Principio teológico complementario"
+    "nature": "Libertad, conciencia, autodominio y responsabilidad"
   },
   {
     "id": "SN-001-R06",
     "study": "SN-001",
     "type": "indirect",
-    "status": "preliminary",
+    "status": "analyzed",
     "from": {
       "book": "Lv",
       "chapter": 19,
@@ -507,16 +507,16 @@ export const references = [
       "role": "complementary",
       "endVerse": 33
     },
-    "reason": "Conveniencia, edificación, responsabilidad y gloria de Dios.",
-    "limit": "La aplicación a los tatuajes requiere una inferencia contextual.",
+    "reason": "Conveniencia, edificación, conciencia y gloria de Dios.",
+    "limit": "La aplicación al tatuaje es inferencial; no permite toda conducta.",
     "section": "hermeneutics",
-    "nature": "Principio de responsabilidad y edificación"
+    "nature": "Libertad, conciencia, autodominio y responsabilidad"
   },
   {
     "id": "SN-001-R07",
     "study": "SN-001",
     "type": "indirect",
-    "status": "preliminary",
+    "status": "analyzed",
     "from": {
       "book": "Lv",
       "chapter": 19,
@@ -536,10 +536,10 @@ export const references = [
       "role": "complementary",
       "endVerse": 26
     },
-    "reason": "Libertad responsable, amor y vida según el Espíritu.",
-    "limit": "No equivale a una autorización explícita de los tatuajes.",
+    "reason": "Libertad responsable al servicio del amor y vida según el Espíritu.",
+    "limit": "No equivale a autorización explícita; carne no significa piel en este contraste.",
     "section": "hermeneutics",
-    "nature": "Principio de libertad cristiana"
+    "nature": "Libertad, conciencia, autodominio y responsabilidad"
   },
   {
     "id": "SN-001-R08",
@@ -1284,6 +1284,91 @@ export const references = [
     "limit": "No ordena lesionarse físicamente ni identifica todo tatuaje con un vicio.",
     "section": "hermeneutics",
     "nature": "Santidad, separación y discernimiento moral"
+  },
+  {
+    "id": "SN-001-R34",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "1 Co",
+      "chapter": 8,
+      "verse": 1,
+      "chapterVerses": 13,
+      "label": "1 Corintios 8:1-13",
+      "chapterUrl": "https://ebible.org/spaRV1909/1CO08.htm",
+      "role": "complementary",
+      "endVerse": 13
+    },
+    "reason": "El amor limita el ejercicio de la libertad para no herir la conciencia del hermano.",
+    "limit": "No equipara todo desacuerdo a tropiezo ni permite idolatría.",
+    "section": "hermeneutics",
+    "nature": "Libertad, conciencia, autodominio y responsabilidad"
+  },
+  {
+    "id": "SN-001-R35",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "1 P",
+      "chapter": 2,
+      "verse": 16,
+      "chapterVerses": 25,
+      "label": "1 Pedro 2:16",
+      "chapterUrl": "https://ebible.org/spaRV1909/1PE02.htm",
+      "role": "complementary"
+    },
+    "reason": "La libertad no debe encubrir la maldad; el creyente sirve a Dios.",
+    "limit": "Debe establecerse independientemente si la conducta concreta es mala.",
+    "section": "hermeneutics",
+    "nature": "Libertad, conciencia, autodominio y responsabilidad"
+  },
+  {
+    "id": "SN-001-R36",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Stg",
+      "chapter": 4,
+      "verse": 17,
+      "chapterVerses": 17,
+      "label": "Santiago 4:17",
+      "chapterUrl": "https://ebible.org/spaRV1909/JAS04.htm",
+      "role": "complementary"
+    },
+    "reason": "Responsabilidad ante el bien conocido.",
+    "limit": "No convierte preferencias personales en mandatos universales.",
+    "section": "hermeneutics",
+    "nature": "Libertad, conciencia, autodominio y responsabilidad"
   }
 ];
 
@@ -1653,5 +1738,93 @@ export const verseCoverage = [
     "status": "analyzed",
     "section": "exegesis",
     "reason": "SN-001.04. Cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Abandono de vicios y renovación del nuevo hombre. Conclusión provisional y reservas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Ro",
+    "chapter": 14,
+    "verse": 1,
+    "endVerse": 23,
+    "chapterVerses": 23,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.05. Lectura contextual y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Acogida, convicción ante Dios, amor y edificación en cuestiones discutidas. Conclusión provisional y reservas documentadas."
+  },
+  {
+    "study": "SN-001",
+    "book": "1 Co",
+    "chapter": 6,
+    "verse": 12,
+    "endVerse": 12,
+    "chapterVerses": 20,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.05. Lectura contextual y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Licitud limitada por provecho, autodominio y pertenencia corporal a Cristo; unidad examinada íntegramente. Conclusión provisional y reservas documentadas."
+  },
+  {
+    "study": "SN-001",
+    "book": "1 Co",
+    "chapter": 6,
+    "verse": 14,
+    "endVerse": 18,
+    "chapterVerses": 20,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.05. Lectura contextual y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Licitud limitada por provecho, autodominio y pertenencia corporal a Cristo; unidad examinada íntegramente. Conclusión provisional y reservas documentadas."
+  },
+  {
+    "study": "SN-001",
+    "book": "1 Co",
+    "chapter": 8,
+    "verse": 1,
+    "endVerse": 13,
+    "chapterVerses": 13,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.05. Lectura contextual y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: El amor limita el ejercicio de la libertad para no herir la conciencia del hermano. Conclusión provisional y reservas documentadas."
+  },
+  {
+    "study": "SN-001",
+    "book": "1 Co",
+    "chapter": 10,
+    "verse": 23,
+    "endVerse": 33,
+    "chapterVerses": 33,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.05. Lectura contextual y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Conveniencia, edificación, conciencia y gloria de Dios. Conclusión provisional y reservas documentadas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Gá",
+    "chapter": 5,
+    "verse": 13,
+    "endVerse": 26,
+    "chapterVerses": 26,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.05. Lectura contextual y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Libertad responsable al servicio del amor y vida según el Espíritu. Conclusión provisional y reservas documentadas."
+  },
+  {
+    "study": "SN-001",
+    "book": "1 P",
+    "chapter": 2,
+    "verse": 16,
+    "endVerse": 16,
+    "chapterVerses": 25,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.05. Lectura contextual y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: La libertad no debe encubrir la maldad; el creyente sirve a Dios. Conclusión provisional y reservas documentadas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Stg",
+    "chapter": 4,
+    "verse": 17,
+    "endVerse": 17,
+    "chapterVerses": 17,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.05. Lectura contextual y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Responsabilidad ante el bien conocido. Conclusión provisional y reservas documentadas."
   }
 ];
