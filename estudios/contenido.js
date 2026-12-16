@@ -208,7 +208,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Cobertura y función de los textos",
-          "text": "Se registran 202 versículos distintos: un pasaje principal, dos versículos de relación directa inmediata, un versículo de contexto de esos paralelos, un versículo de relación secundaria (1 Reyes 18:28) y 197 versículos de los rangos complementarios. Estos rangos incluyen tanto fundamentos indirectos como versículos necesarios para entenderlos en su contexto. No se presentan como 202 pruebas independientes ni se exige que cada versículo aislado tenga una concordancia léxica con Levítico 19:28. El mapa conserva 42 relaciones entre pasajes, incluidas tres conexiones directas: una de ellas une Deuteronomio 14:1 con 1 Reyes 18:28, no a este último directamente con el texto principal."
+          "text": "Se conservan 202 versículos distintos registrados como analizados. El mapa reúne 53 relaciones entre pasajes: 11 directas entre los textos relacionados y 42 indirectas. Incluye 18 versículos adicionales que ya figuraban en el estudio como paralelos, citas o contrastes, sin contabilizarlos como analizados individualmente. Los 220 versículos identificados en el mapa incluyen los 202 de cobertura de análisis. Levítico 19:28 sigue siendo el único pasaje principal; una relación directa entre textos complementarios no constituye necesariamente una relación directa con él. Los rangos incluyen fundamentos y contexto, no pruebas independientes. El peso de una conclusión no depende de la cantidad de versículos."
         },
         {
           "kind": "text",
@@ -290,6 +290,72 @@ window.SN_STUDIES = {
               "Deuteronomio 21:10-14",
               "Permite que una mujer cautiva se rape la cabeza durante un periodo de duelo por su familia.",
               "Es una situación jurídica distinta y no elimina la prohibición general de 14:1."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Relaciones complementarias entre pasajes examinados",
+          "headers": [
+            "Pasaje de referencia",
+            "Pasaje relacionado",
+            "Naturaleza y límite"
+          ],
+          "rows": [
+            [
+              "Deuteronomio 14:1",
+              "Deuteronomio 14:2",
+              "Indirecta contextual: identidad santa de Israel; el versículo ya pertenece a la cobertura analizada."
+            ],
+            [
+              "Deuteronomio 14:1",
+              "Jeremías 16:6",
+              "Directa léxica y funeraria: incisiones y rasurado por los muertos; no trata de tatuajes."
+            ],
+            [
+              "Deuteronomio 14:1",
+              "Jeremías 41:5",
+              "Directa léxica: incisiones y señales de aflicción; descripción narrativa, no mandato."
+            ],
+            [
+              "Deuteronomio 14:1",
+              "Jeremías 47:5",
+              "Directa léxica: incisiones y calvicie en un contexto profético de calamidad; no establece un rito idéntico."
+            ],
+            [
+              "Deuteronomio 14:1",
+              "Deuteronomio 21:10-14",
+              "Indirecta por contraste: rasurado y duelo en una situación jurídica específica; no anula la prohibición de incisiones."
+            ],
+            [
+              "Hebreos 8:8-12",
+              "Jeremías 31:31-34",
+              "Directa por cita: promesa del nuevo pacto; no resuelve por sí sola la aplicación de Levítico 19:28."
+            ],
+            [
+              "1 Pedro 1:16",
+              "Levítico 11:44-45",
+              "Directa: fórmula de santidad fundada en Dios; no implica continuidad automática de todas las normas."
+            ],
+            [
+              "1 Pedro 1:16",
+              "Levítico 19:2",
+              "Directa: fórmula de santidad que enmarca el capítulo del pasaje principal."
+            ],
+            [
+              "1 Pedro 1:16",
+              "Levítico 20:7",
+              "Directa temática: santificación; no cita literal ni norma sobre tatuajes."
+            ],
+            [
+              "1 Pedro 1:16",
+              "Levítico 20:26",
+              "Directa: santidad divina e identidad del pueblo; no demuestra una prohibición universal de inscripciones."
+            ],
+            [
+              "Deuteronomio 14:1",
+              "1 Tesalonicenses 4:13",
+              "Indirecta: contraste entre prácticas de duelo y esperanza cristiana; no condena el duelo ni las marcas corporales por sí mismas."
             ]
           ]
         },
@@ -563,7 +629,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Lecturas de contexto y paralelos no contabilizados",
-          "text": "Además del inventario analizado, se consultaron Levítico 19:1-2,26-27,29-31; 21:1-4,6; Deuteronomio 14:3-21; 21:10-14; Jeremías 16:6; 41:5; 47:5; 1 Reyes 18:20-27,29; 1 Corintios 3:1-15,18-23; 10:14-22; 1 Tesalonicenses 5:12-22,24; 1 Pedro 2:11-15,17; Santiago 4:13-16; Juan 7:21-23, entre otros contextos señalados en los análisis. No se atribuye a estos textos un análisis individual ni se los añade a la cifra de 202. La presencia de pasajes de contexto dentro de rangos analizados (por ejemplo, la narración de Hechos 15 y los ejemplos alimentarios de Romanos 14) tampoco les otorga automáticamente fuerza probatoria independiente."
+          "text": "Además del inventario analizado, se consultaron Levítico 19:1-2,26-27,29-31; 21:1-4,6; Deuteronomio 14:3-21; 21:10-14; Jeremías 16:6; 41:5; 47:5; 1 Reyes 18:20-27,29; 1 Corintios 3:1-15,18-23; 10:14-22; 1 Tesalonicenses 5:12-22,24; 1 Pedro 2:11-15,17; Santiago 4:13-16; Juan 7:21-23, entre otros contextos señalados en los análisis. No se atribuye a estos textos un análisis individual ni se los añade a la cifra de 202. Los tres pasajes de Jeremías sobre incisiones y Deuteronomio 21:10-14 aparecen también en el mapa por su función comparativa, no como nuevas unidades de análisis. La presencia de pasajes de contexto dentro de rangos analizados (por ejemplo, la narración de Hechos 15 y los ejemplos alimentarios de Romanos 14) tampoco les otorga automáticamente fuerza probatoria independiente."
         }
       ],
       "linguistic": [
