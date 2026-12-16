@@ -82,6 +82,23 @@ No se exigirá aplicar mecánicamente todos los recursos a cada estudio. Las con
 
 Ejemplos de análisis intertextual: SN-001 relacionará Levítico 19:28 con la vigencia de la Ley, el cuerpo como templo, la libertad cristiana, la conciencia y la responsabilidad, respetando el contexto de cada pasaje. SN-115 relacionará la honra a los padres con las obligaciones de estos, incluyendo Efesios 6:4 y Colosenses 3:21, sin utilizar la honra para justificar el maltrato.
 
+### Selección, pertinencia y clasificación de los fundamentos bíblicos
+
+Cada investigación incluirá, en el apartado 04 «Fundamentos bíblicos directos y complementarios», un inventario de los pasajes y rangos realmente utilizados, organizado según su función:
+
+| Categoría | Función |
+|---|---|
+| Pasajes principales | Textos que originan la pregunta o contienen directamente la enseñanza, mandato, prohibición o cuestión examinada. |
+| Referencias directas | Paralelos con una relación textual, léxica o temática inmediata respecto de un pasaje principal. Se indicará qué elemento comparten y qué diferencias limitan la comparación. |
+| Referencias indirectas | Pasajes que aportan principios, fundamentos de interpretación, argumentos u objeciones. Se explicará el vínculo con el problema y su alcance. Un paralelo directo de otro texto complementario no se presenta automáticamente como directo del principal. |
+| Lecturas de contexto | Textos necesarios para comprender el argumento, los destinatarios o las circunstancias; no constituyen necesariamente evidencia independiente. Se distinguirán los versículos analizados de los consultados solamente como contexto. |
+
+Antes de incorporar una referencia, se evaluará su pertinencia, la concordancia lingüística cuando exista, la relación temática, el contexto original, la justificación de su aplicación, la necesidad de incorporarla y su capacidad de contrastar la interpretación sin favorecer una respuesta anticipada. Una coincidencia de palabras o códigos Strong no basta para demostrar equivalencia de significado. Las relaciones indirectas podrán ser relevantes, complementarias o de alcance general; su peso dependerá de la calidad del argumento, no de la extensión del rango.
+
+No se fijará una cantidad mínima de versículos ni se acumularán referencias redundantes para reforzar una conclusión. Se excluirán como fundamentos las conexiones que no puedan justificarse. Los pasajes pertinentes que cuestionen o limiten una postura se conservarán con el mismo criterio que los que la apoyen. En la lectura se mostrarán las referencias exactas, su aporte y sus límites, con enlaces de consulta cuando estén disponibles y sin exigir la reproducción íntegra de todos los textos.
+
+El mapa identificará los pasajes principales y conservará la relación directa o indirecta entre los extremos reales de cada conexión. La cobertura contabilizará los versículos únicos realmente analizados conforme a las reglas vigentes; los textos consultados únicamente como contexto no se sumarán automáticamente. La extensión de un rango analizado no equivale a una suma de pruebas independientes. Antes del cierre se comprobará que el inventario, las relaciones y los argumentos sean coherentes, sin eliminar incertidumbres legítimas. Este criterio se aplica a las investigaciones nuevas y a las revisiones de las existentes.
+
 ### Reglas editoriales transversales
 
 1. No predeterminar las respuestas antes de investigar.
