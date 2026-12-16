@@ -4881,7 +4881,115 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Comparación hebrea y griega de la promesa del nuevo pacto",
-          "text": "Jeremías 31:31 emplea בְּרִית חֲדָשָׁה (H1285 y H2319), nuevo pacto, y 31:33 תּוֹרָתִי (H8451), mi ley. Hebreos 8:8-12 retoma esa promesa en griego, con διαθήκη y leyes inscritas en el corazón. La comparación se fundamenta en los archivos españoles recuperados, el interlineal griego de Hebreos y el texto hebreo público. La forma griega de Jeremías en la Septuaginta tiene numeración 38:31-34; falta verificar la edición privada de SN y sus correspondencias. No se atribuye un original arameo a estos pasajes: una versión siríaca o aramea, cuando exista y se consulte, se identifica como testimonio de traducción."
+          "text": "Jeremías 31:31 emplea בְּרִית חֲדָשָׁה (H1285 y H2319), nuevo pacto, y 31:33 תּוֹרָתִי (H8451), mi ley. Hebreos 8:8-12 retoma la promesa con διαθήκη y leyes inscritas en el corazón. El informe local SN-002.04.1 confirmó la correspondencia con Jeremías 38:31-34 en Greek OT+ mediante la secuencia del pacto y el orden de sus temas. El cotejo muestra afinidades y diferencias de redacción; no identifica sin reservas esa edición local con toda la tradición manuscrita. No se localizó una edición aramea o siríaca aplicable; no se atribuye un original arameo a estos pasajes."
+        },
+        {
+          "kind": "table",
+          "label": "Correspondencia de Jeremías y Hebreos en las ediciones cotejadas",
+          "headers": [
+            "Hebreo / LBLA",
+            "Greek OT+ local / Hebreos",
+            "Aporte y límite"
+          ],
+          "rows": [
+            [
+              "Jeremías 31:31",
+              "Jeremías 38:31 / Hebreos 8:8",
+              "Misma promesa de nuevo pacto a Israel y Judá. El griego local emplea διαθήσομαι y Hebreos συντελέσω."
+            ],
+            [
+              "Jeremías 31:32",
+              "Jeremías 38:32 / Hebreos 8:9",
+              "El hebreo וּבָעַלְתִּי בָם expresa señorío o vínculo marital. Greek OT+ y Hebreos coinciden en ἠμέλησα. La diferencia se conserva, no se armoniza por traducción."
+            ],
+            [
+              "Jeremías 31:33",
+              "Jeremías 38:33 / Hebreos 8:10",
+              "El hebreo תּוֹרָתִי está en singular; el griego local y Hebreos emplean νόμους en plural. Cambian también las construcciones de dar y escribir; permanece la interiorización."
+            ],
+            [
+              "Jeremías 31:34",
+              "Jeremías 38:34 / Hebreos 8:11-12",
+              "El conocimiento de Dios y el perdón se distribuyen en dos versículos de Hebreos. Se mantienen las diferencias entre testimonios."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Variaciones de traducción relevantes para el argumento",
+          "headers": [
+            "Pasaje",
+            "Resultado del informe local",
+            "Alcance interpretativo"
+          ],
+          "rows": [
+            [
+              "Mateo 5:17",
+              "Las versiones formales distinguen abolir y cumplir; TLA explicita el valor de la Ley.",
+              "La traducción explicativa no sustituye el examen de καταλύω y πληρόω."
+            ],
+            [
+              "Romanos 3:31; 7:6; Gálatas 5:4",
+              "El lema καταργέω tiene funciones, sujetos y complementos diferentes.",
+              "No se traslada automáticamente el mismo significado contextual a todos los pasajes."
+            ],
+            [
+              "Gálatas 3:24-25",
+              "Ayo, tutor y guía reflejan la custodia de un menor.",
+              "No se reduce παιδαγωγός a un docente moderno."
+            ],
+            [
+              "Colosenses 2:14-17",
+              "Documento de deuda, acta y formulaciones explicativas sobre la Ley; sombra frente a cuerpo o realidad.",
+              "No se identifica sin argumento adicional el documento cancelado con toda la Torá."
+            ],
+            [
+              "1 Corintios 9:21",
+              "Las versiones expresan la obligación respecto de la ley de Cristo.",
+              "La flexibilidad misional no significa ausencia de responsabilidad moral."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Variantes y reservas lingüísticas",
+          "headers": [
+            "Pasaje",
+            "Diferencia documentada",
+            "Tratamiento"
+          ],
+          "rows": [
+            [
+              "Mateo 5:18; Hechos 15:20,29",
+              "Diferencias de forma, marcas editoriales, artículo y número; ἀπέχεσθαι recibe G568/G567.",
+              "Se preservan los perfiles y las etiquetas de cada fuente. No cambia la presencia de la abstención examinada."
+            ],
+            [
+              "Romanos 7:6; 13:9",
+              "Forma entre corchetes en WH; falso testimonio presente en perfil TR y RVR1960 local.",
+              "No se confunden marcas de edición con texto establecido. El argumento del amor permanece."
+            ],
+            [
+              "Gálatas 5:1,6",
+              "Construcción relativa en TR/Byz y nombre entre corchetes en WH.",
+              "Se conserva la distinción entre perfiles; permanecen libertad y fe que actúa por amor."
+            ],
+            [
+              "Hebreos 8:6,8,11-12",
+              "Variantes de forma, caso, prójimo/conciudadano, adición de perfil y diferencias de lematización.",
+              "Se registran como variantes o diferencias de etiquetado según el informe, no como refutación del argumento del nuevo pacto."
+            ],
+            [
+              "Jeremías 38:34 Greek OT+",
+              "La negación μη aparece con G3165, ficha del pronombre me; G3361 corresponde a μή.",
+              "Asociación incompatible excluida del fundamento interpretativo; no se altera el corpus."
+            ],
+            [
+              "1 Corintios 9:20-21",
+              "Inciso sobre no estar bajo la ley y diferencias de caso entre perfiles.",
+              "Se consideran los textos efectivamente presentes en cada edición; se mantiene la responsabilidad respecto de Cristo."
+            ]
+          ]
         }
       ],
       "historical": [
@@ -5064,6 +5172,52 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "1 Corintios 9:20-21 y Romanos 13:8-10",
           "text": "Pablo distingue su relación con la Ley en su misión de la obligación hacia Cristo. En Romanos, el amor cumple la Ley y se vincula con prohibiciones concretas de dañar al prójimo. La libertad cristiana exige discernimiento conforme a Cristo y no mera preferencia individual."
+        },
+        {
+          "kind": "table",
+          "label": "Aportes de la Biblia de Estudio sobre la Ley y el nuevo pacto",
+          "headers": [
+            "Unidad",
+            "Síntesis atribuida a Jamieson, Fausset y Brown",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Mateo 5:17-20",
+              "Cumplimiento como plenitud de la Ley y los Profetas; justicia superior cualitativa.",
+              "La categoría de ley moral necesita justificación para cada precepto."
+            ],
+            [
+              "Hechos 15",
+              "Rechazo de las exigencias judaizantes debatidas y función de convivencia de las abstenciones.",
+              "La finalidad social es interpretación del comentario; su duración no se deduce automáticamente."
+            ],
+            [
+              "Romanos 3:31; 6:14-15; 7:4-6; 13:8-10",
+              "La fe sostiene la ley; gracia y obediencia; cambio del vínculo por muerte; amor al prójimo.",
+              "No clasifica directamente Deuteronomio 22:5."
+            ],
+            [
+              "Gálatas 3:23-25; 5:1-6",
+              "Tutela de un menor y rechazo de la circuncisión como requisito de justificación.",
+              "No convierte libertad en ausencia de deber moral."
+            ],
+            [
+              "Colosenses 2:14-17",
+              "Lee el documento como acusación de la ley y explica observancias, sombra y sustancia.",
+              "La identificación del documento cancelado pertenece a la interpretación de la obra."
+            ],
+            [
+              "Jeremías 31:31-34; Hebreos 8:6-13",
+              "Destaca destinatarios de la promesa, mediación, interiorización, perdón y sustitución del primer pacto.",
+              "La cronología y la aplicación a Israel y la Iglesia se atribuyen a la obra y no quedan resueltas por el cotejo textual."
+            ],
+            [
+              "1 Corintios 9:20-21",
+              "Acomodación misional limitada por responsabilidad a Cristo.",
+              "Las prácticas concretas reconstruidas pertenecen al comentario."
+            ]
+          ]
         }
       ],
       "positions": [
@@ -5281,6 +5435,11 @@ window.SN_STUDIES = {
               "C06, respaldo sólido (4/5) para el método, no para una respuesta final sobre pantalones."
             ]
           ]
+        },
+        {
+          "kind": "text",
+          "label": "Conciliación documental de SN-002.04",
+          "text": "El informe SN-002.04.1 confirma las distinciones previamente establecidas entre autoridad de las Escrituras, cambio de relación con la Ley y responsabilidad moral bajo Cristo. Amplía la evidencia mediante las diez Biblias españolas, los cinco recursos originales aplicables, el Interlineal LBLA y JFB. Las variantes observadas no requieren cambiar los resultados provisionales de esta etapa. La ausencia de Guzik en los exportados locales y de una edición siríaca o aramea no constituye una ausencia de evidencia bíblica. Se mantiene el grado de respaldo asignado al método de aplicación condicionada, no a una respuesta definitiva sobre pantalones."
         }
       ],
       "conclusions": [
@@ -5302,7 +5461,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Alcance normativo bajo el nuevo pacto",
-          "text": "La autoridad de Deuteronomio 22:5 como Escritura no equivale automáticamente a la obligatoriedad jurídica de todas sus expresiones culturales bajo el nuevo pacto. Tampoco se demuestra su derogación particular ni la licitud de toda vestimenta por ausencia de reiteración. Se requiere identificar los principios morales pertinentes y su relación con las prendas actuales. Resultado preliminar sujeto al cotejo de los recursos privados pendientes; no se concluye todavía la pregunta general."
+          "text": "La autoridad de Deuteronomio 22:5 como Escritura no equivale automáticamente a la obligatoriedad jurídica de todas sus expresiones culturales bajo el nuevo pacto. Tampoco se demuestra su derogación particular ni la licitud de toda vestimenta por ausencia de reiteración. Se requiere identificar los principios morales pertinentes y su relación con las prendas actuales. El cotejo local informado refuerza este resultado, con reservas documentales y lingüísticas. No se concluye todavía la pregunta general."
         }
       ],
       "sources": [
@@ -5445,8 +5604,8 @@ window.SN_STUDIES = {
         },
         {
           "kind": "text",
-          "label": "SN-002.04: recursos pendientes de cotejo local",
-          "text": "Para los nuevos pasajes falta consultar NBLA, NVI, RVA2015 y TLA en los archivos de SN; TAGNT y Greek NT WH+ para los 45 versículos del NT; TAHOT, Hebrew OT+ y Greek OT+ para Jeremías 31:31-34; el Interlineal LBLA de esos cuatro versículos; y los comentarios pertinentes de la Biblia de Estudio y Guzik en los archivos privados. No se han leído estos recursos locales en esta etapa. No hay una sección original aramea en los pasajes seleccionados; una traducción aramea o siríaca se registrará como testimonio secundario si está disponible. No se declara cerrado el cotejo documental de esta unidad."
+          "label": "SN-002.04.1: cobertura documental local",
+          "text": "Según el informe de Codex del 16 de diciembre de 2026, se verificaron 490/490 correspondencias en diez Biblias españolas, 90/90 en TAGNT y Greek NT WH+, 12/12 en TAHOT, Hebrew OT+ y Greek OT+, 49/49 pasajes del Interlineal LBLA (51 apariciones) y 76 fichas Strong consultadas, de las que 67 figuran en la selección de ocurrencias. El cotejo físico comprende 908 filas TSV y 53 correspondencias DOCX. JFB cubre las 49 coordenadas (44 glosas específicas y cinco por rango); se consultaron cinco entradas Lexham y seis localizadores complementarios. Los datos proceden del informe aportado; no se recibió el JSON ni se verificaron aquí los archivos privados originales."
         },
         {
           "kind": "links",
@@ -5513,6 +5672,11 @@ window.SN_STUDIES = {
               "url": "https://search.biblegateway.com/resources/encyclopedia-of-the-bible/Law-New-Testament"
             }
           ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-002.04.1: dictamen y límites documentales",
+          "text": "Conforme con reservas según el informe local. Los dos DOCX de David Guzik abarcan de Génesis a 2 Crónicas y no contienen los libros de esta unidad (0/49); se conserva el comentario público de Hechos 15 como fuente distinta. No se localizó una edición aramea o siríaca aplicable. La noticia de una lectura siríaca en JFB sobre Hebreos 8:12 es secundaria, no cotejo directo. Las glosas de trabajo requieren revisión humana; las variantes y la procedencia de Greek OT+ limitan generalizaciones a toda la tradición manuscrita. Se acepta la conciliación editorial, sin publicar corpus privados ni modificar sus etiquetas."
         }
       ],
       "hermeneutics": [
@@ -5551,6 +5715,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Límites de la clasificación moral, civil y ceremonial",
           "text": "La distinción tripartita es un recurso interpretativo de diversas tradiciones cristianas, no una clasificación explícita aplicada a cada precepto por los textos examinados. No se asigna Deuteronomio 22:5 a una categoría solo por su cercanía a normas de mezcla ni por la palabra abominación."
+        },
+        {
+          "kind": "text",
+          "label": "Aportes de los recursos complementarios de SN",
+          "text": "El informe local registra cinco entradas de Lexham (Circuncisión, Gracia, Justificación, Nuevo pacto y Pacto) y seis localizadores adicionales de los recursos maestros de Hechos, Gálatas, Jeremías y Hebreos y las matrices sobre pactos y tradiciones textuales. Contextualizan el rito, la salvación, la justificación, la interiorización y la recepción cristológica. Las propuestas cronológicas y los esquemas de aplicación a Israel y la Iglesia se mantienen como interpretaciones; no se convierten en exigencias normativas sobre vestimenta."
         }
       ]
     },
