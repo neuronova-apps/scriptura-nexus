@@ -20,27 +20,42 @@ return {key,blob,o,rows,ch,prefix,outPrefix,manifest,audit,dictionary,manifestHa
 
 
 
-let busy=false,stop=false;const guard=()=>{if(stop||!V.isUnlocked())throw Error("Operación cancelada o sesión cerrada.")},status=s=>$("status").textContent=s,Z=SNBDA_COR016;
+
+let busy=false,stop=false;const guard=()=>{if(stop||!V.isUnlocked())throw Error("Operación cancelada o sesión cerrada.")},status=s=>$("status").textContent=s,Z=SNBDA_COR016,D=SNBDA_COR02,H=SNBDA_COR03;
 const encode=async b=>{const a=new Uint8Array(await b.arrayBuffer());let s="";for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode(...a.subarray(i,i+32768));return btoa(s)};
-function decode(s){const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a])}
+function decode(s){if(typeof s!=="string")throw Error("Copia cifrada inválida.");const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a])}
+async function wire(rec){if(!rec)throw Error("Fragmento ausente.");return {digest:rec.digest,rawBytes:rec.rawBytes,cipher:await encode(rec.blob)}}
+function unwire(x){if(!x||!/^[a-f0-9]{64}$/.test(x.digest)||!Number.isSafeInteger(x.rawBytes)||x.rawBytes<1)throw Error("Registro cifrado incompatible.");return {digest:x.digest,rawBytes:x.rawBytes,blob:decode(x.cipher)}}
+const engines=[{name:"COR-01",prop:"correction",api:Z},{name:"COR-02",prop:"cor02",api:D},{name:"COR-03",prop:"cor03",api:H}];
 async function run(mode){if(busy)return;busy=true;stop=false;for(const x of ["export","import"])$(x).disabled=true;$("progress").value=0;
 try{
  if(!(await V.inspect()).configured)throw Error("Recupera primero tu biblioteca privada habitual.");
  if(!await S.resume(V,"documentos-locales-v1")){const pass=$("pass").value;if(!pass)throw Error("Introduce la frase documental existente.");await V.unlock(pass,"unlock")}
- $("pass").value="";const c=await load(0),id=Z.prefix(c),key=c.key;
+ $("pass").value="";const c=await load(0),key=c.key;
  if(mode==="export"){
-  c.correction=await Z.open(key,c,T);if(!c.correction)throw Error("La corrección todavía no está consolidada en este dispositivo.");
-  const mr=await T.read(id+"|manifest"),pack={schema:"SN-BDA-09-COR-01.6-PORTABLE-1",collection:c.o.m.id,manifest:{digest:mr.digest,rawBytes:mr.rawBytes,cipher:await encode(mr.blob)},files:[]};
-  for(let i=0;i<188;i++){guard();const rec=await T.read(id+"|"+i);await Z.fragment(key,c,i,T,rec);pack.files.push({file:i,digest:rec.digest,rawBytes:rec.rawBytes,cipher:await encode(rec.blob)});$("progress").value=i+1;status("Verificando copia: "+(i+1)+"/188")}
-  const b=new Blob([JSON.stringify(pack)],{type:"application/json"}),url=URL.createObjectURL(b),a=document.createElement("a");a.href=url;a.download="SN_INTERLINEAL_COR01_COPIA_CIFRADA.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status("Copia cifrada verificada. Conserva el archivo para tus otros dispositivos.")
+  const layers=[];for(const e of engines){c[e.prop]=await e.api.open(key,c,T);if(!c[e.prop])break;const id=c[e.prop].prefix,manifest=await wire(await T.read(id+"|manifest")),files=[];
+   for(let i=0;i<188;i++){guard();await e.api.fragment(key,c,i,T);files.push({file:i,...await wire(await T.read(id+"|"+i))});$("progress").value=layers.length*188+i+1;status("Verificando "+e.name+" · "+(i+1)+"/188")}
+   layers.push({name:e.name,manifest,files})
+  }
+  if(!layers.length)throw Error("No hay corrección consolidada en este dispositivo.");
+  const pack={schema:"SN-BDA-09-COR-PORTABLE-2",collection:c.o.m.id,layers},b=new Blob([JSON.stringify(pack)],{type:"application/json"}),url=URL.createObjectURL(b),a=document.createElement("a");a.href=url;a.download="SN_INTERLINEAL_"+layers.at(-1).name.replace("-","")+"_COPIA_CIFRADA.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status("Copia cifrada verificada: "+layers.map(x=>x.name).join(", ")+".")
  }else{
-  const f=$("portable").files[0];if(!f||f.size>15000000)throw Error("Selecciona la copia cifrada COR-01 compatible.");
-  const pack=JSON.parse(await f.text());if(pack.schema!=="SN-BDA-09-COR-01.6-PORTABLE-1"||pack.collection!==c.o.m.id||pack.manifest.digest!==Z.DIGEST||pack.files.length!==188)throw Error("Copia de otra colección o versión.");
-  const rec=x=>({digest:x.digest,rawBytes:x.rawBytes,blob:decode(x.cipher)}),mr=rec(pack.manifest),m=Z.verifyManifest(await T.unseal(key,id+"|manifest",mr),c);c.correction={prefix:id,manifest:m};
-  for(let i=0;i<188;i++){guard();if(pack.files[i].file!==i)throw Error("Orden de fragmentos incompatible.");await Z.fragment(key,c,i,T,rec(pack.files[i]));$("progress").value=i+1;status("Autenticando copia: "+(i+1)+"/188")}
-  async function put(k,x){guard();const old=await T.read(k);if(old){if(old.digest!==x.digest)throw Error("Existe un fragmento distinto; no se sobrescribe.");await T.unseal(key,k,old)}else await T.add(k,x,guard);const back=await T.read(k);if(!back||back.digest!==x.digest)throw Error("No se confirmó la escritura.");await T.unseal(key,k,back)}
-  for(let i=0;i<188;i++){await put(id+"|"+i,rec(pack.files[i]));status("Restaurando: "+(i+1)+"/188")}
-  await put(id+"|manifest",mr);await Z.open(key,c,T);status("Corrección recuperada. Abre el interlineal habitual.")
+  const f=$("portable").files[0];if(!f||f.size>64000000)throw Error("Selecciona una copia cifrada compatible de hasta 64 MB.");
+  const pack=JSON.parse(await f.text());if(pack.collection!==c.o.m.id)throw Error("Copia de otra colección.");
+  const layers=pack.schema==="SN-BDA-09-COR-01.6-PORTABLE-1"?[{name:"COR-01",manifest:pack.manifest,files:pack.files}]:pack.schema==="SN-BDA-09-COR-PORTABLE-2"?pack.layers:null;
+  if(!Array.isArray(layers)||layers.length<1||layers.length>3)throw Error("Versión de copia incompatible.");
+  const staged=new Map(),sequence=[],adapter={read:async id=>staged.get(id)||null,unseal:(...args)=>T.unseal(...args)};
+  for(let j=0;j<layers.length;j++){const e=engines[j],layer=layers[j];if(layer.name!==e.name||layer.files?.length!==188)throw Error("Cadena de correcciones incompleta.");
+   const id=e.api.prefix(c),mr=unwire(layer.manifest);staged.set(id+"|manifest",mr);
+   for(let i=0;i<188;i++){if(layer.files[i].file!==i)throw Error("Orden de fragmentos incompatible.");const k=id+"|"+i;staged.set(k,unwire(layer.files[i]));sequence.push(k)}
+   c[e.prop]=await e.api.open(key,c,adapter);if(!c[e.prop])throw Error("Manifiesto de copia incompatible.");
+   for(let i=0;i<188;i++){guard();await e.api.fragment(key,c,i,adapter);$("progress").value=j*188+i+1;status("Autenticando "+e.name+" · "+(i+1)+"/188")}
+   sequence.push(id+"|manifest")
+  }
+  // Authenticate existing records and reject conflicting updates before writes.
+  for(const id of sequence){guard();const old=await T.read(id);if(old){if(old.digest!==staged.get(id).digest)throw Error("Existe un fragmento distinto; no se sobrescribe.");await T.unseal(key,id,old)}}
+  for(const id of sequence){guard();const old=await T.read(id),record=staged.get(id);if(!old)await T.add(id,record,guard);const back=await T.read(id);if(!back||back.digest!==record.digest)throw Error("Persistencia no confirmada.");await T.unseal(key,id,back)}
+  status("Corrección recuperada hasta "+layers.at(-1).name+". Abre el interlineal habitual.")
  }
 }catch(e){status("No completado: "+e.message)}finally{V.lock();$("pass").value="";busy=false;for(const x of ["export","import"])$(x).disabled=false}}
 $("export").onclick=()=>run("export");$("import").onclick=()=>run("import");$("cancel").onclick=()=>{stop=true};
