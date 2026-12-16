@@ -4393,6 +4393,37 @@ window.SN_STUDIES = {
               "Distinguir una prenda ordinaria de un acto de representación, engaño, ritual u otra finalidad; no atribuir automáticamente una motivación."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "Distinción entre categoría, diseño, función y significado",
+          "headers": [
+            "Dimensión",
+            "Pregunta de análisis",
+            "Alcance"
+          ],
+          "rows": [
+            [
+              "Categoría material",
+              "¿Es una prenda bifurcada, túnica, falda u otra forma?",
+              "La geometría no establece por sí sola una categoría moral."
+            ],
+            [
+              "Diseño y uso social",
+              "¿Está confeccionada o reconocida para varón, mujer o uso compartido en el contexto concreto?",
+              "Las etiquetas comerciales y costumbres son evidencias descriptivas, no normas divinas infalibles."
+            ],
+            [
+              "Función",
+              "¿Se usa para trabajo, protección, deporte, descanso, ceremonia u otra actividad?",
+              "La necesidad y adecuación se evalúan según circunstancias; no constituyen una excepción automática a una prohibición bíblica."
+            ],
+            [
+              "Presentación e intención",
+              "¿Qué comunica el conjunto y cuál es la finalidad comprobable de su uso?",
+              "No se infiere la identidad, intención sexual, piedad ni condición espiritual de la persona a partir de una prenda aislada."
+            ]
+          ]
         }
       ],
       "biblical": [
@@ -5222,6 +5253,52 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Contexto documental de la presentación grecorromana",
           "text": "El informe local consulta cuatro localizadores Lexham y cuatro recursos maestros. La entrada Vestimenta de Janghoon Park aporta contexto sobre rango, ornamentación y tocados, incluidos velos integrados en una capa o separados. Cabeza de la iglesia recoge una lectura relacional; Velo de la mujer ofrece referencias temáticas, no identificación de la cubierta corintia. La rúbrica Costumbre cristiana se refiere a cantos y liturgia y no constituye evidencia sobre 1 Corintios 11:16. Los recursos maestros de 1 Corintios, 1 Timoteo, 1 Pedro y Romanos contextualizan la participación en el culto y la conducta. No se reconstruye una costumbre uniforme sin evidencia histórica localizada."
+        },
+        {
+          "kind": "table",
+          "label": "Historia documentada de los pantalones",
+          "headers": [
+            "Contexto",
+            "Evidencia histórica",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Israel bíblico",
+              "Éxodo 28:42, cotejado en SN-002.03.2, describe una prenda inferior sacerdotal de lino; RVA2015 emplea pantalones de lino.",
+              "Su función y destinatarios son específicos; no es una clasificación de pantalones exteriores modernos."
+            ],
+            [
+              "Cercano Oriente, época arsácida",
+              "Trudy S. Kawami, Encyclopaedia Iranica (1992, pp. 737-739), documenta la difusión de pantalones y prendas con mangas, con ejemplos de indumentaria masculina parta.",
+              "La documentación es posterior a los marcos antiguos del precepto; no establece su referente original ni un uso femenino general en ese período."
+            ],
+            [
+              "Tradición otomana",
+              "The Metropolitan Museum of Art, Ottoman Wedding Dresses, East to West (abril de 2024), describe el şalvar como parte del conjunto femenino tradicional junto con gömlek y entari.",
+              "Documenta una convención regional, no la vestimenta israelita ni una aprobación moral."
+            ],
+            [
+              "Estados Unidos, siglo XIX",
+              "Catherine Mas (2017), resumen de She Wears the Pants, documenta prendas reformistas con pantalones bajo faldas acortadas y argumentos de salud y funcionalidad, en medio de disputas sociales.",
+              "Se consultó el resumen académico, no el artículo completo. No se atribuye a todas las usuarias una motivación única."
+            ],
+            [
+              "Occidente, siglo XX",
+              "Victoria and Albert Museum documenta equitación y ciclismo a fines del XIX, uso laboral en la Segunda Guerra Mundial y diseños femeninos de Mary Quant en los años sesenta; The Met conserva conjuntos femeninos de pantalón de Courrèges de 1970.",
+              "La incorporación progresiva no fue simultánea ni universal; incluye apropiaciones de sastrería masculina y diseños femeninos."
+            ],
+            [
+              "Vestimenta moderna",
+              "La guía Women Dressing Women de The Met señala la integración del pantalón y la sastrería en el guardarropa femenino moderno y su diversidad de significados.",
+              "El testimonio describe principalmente moda occidental; no demuestra prevalencia en cada país, congregación o comunidad."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Alcance de la reconstrucción histórica",
+          "text": "La existencia de indumentaria bifurcada masculina y femenina en diferentes épocas y culturas impide sostener una exclusividad masculina universal como dato histórico. No se afirma que el pantalón moderno sea idéntico a las prendas antiguas, ni que toda forma de apropiación de ropa masculina tenga idéntica intención. La popularización de una prenda no determina la voluntad moral de Dios. Las colecciones de museos documentan ejemplos y reconstrucciones curatoriales, no un censo de usos ni una norma religiosa."
         }
       ],
       "exegesis": [
@@ -5574,6 +5651,32 @@ window.SN_STUDIES = {
               "No prueba que todos los adornos sean lícitos ni una prohibición universal de una prenda específica."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "Contraste de hipótesis sobre el pantalón contemporáneo",
+          "headers": [
+            "Hipótesis",
+            "Fundamento posible",
+            "Objeción o condición"
+          ],
+          "rows": [
+            [
+              "Todo pantalón es exclusivamente masculino por su forma",
+              "Lectura que vincula la prenda bifurcada con la distinción sexual del precepto.",
+              "El vocabulario no menciona perneras y la historia ofrece usos femeninos documentados; la exclusividad universal no se sostiene."
+            ],
+            [
+              "La aceptación cultural determina por sí sola la licitud",
+              "Los usos sociales cambian y una misma categoría puede ser compartida.",
+              "La cultura no sustituye las exigencias de decoro y responsabilidad bajo Cristo."
+            ],
+            [
+              "La elección de vestimenta requiere una aplicación condicionada",
+              "Distinción entre texto, referente cultural y principios de modestia, carácter y edificación.",
+              "Debe justificarse la pertinencia de cada principio y evitar convertir preferencias personales en prohibiciones divinas."
+            ]
+          ]
         }
       ],
       "evidence": [
@@ -5740,6 +5843,36 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Conciliación documental de SN-002.05",
           "text": "El contraste del informe SN-002.05.1 con el contenido vigente de SN-002.05 confirma la distinción entre decoro, carácter, presentación y edificación. Amplía la cobertura de las Biblias, originales, interlineal y comentarios. Precisa la metáfora κεφαλή y las explicitaciones de ἐξουσία, φύσις y συνήθεια en las traducciones. La observación que contradice identificar cubrirse, cortarse y raparse como una sola acción coincide con la distinción ya establecida en SN-002.05; no contradice su resultado provisional. Se conservan abiertas las tres lecturas de la cobertura, la identidad de los ángeles, el alcance de naturaleza y el antecedente de tal costumbre. La cobertura de los recursos no equivale a resolver estas controversias ni a validar independientemente los archivos originales."
+        },
+        {
+          "kind": "table",
+          "label": "Evaluación de las afirmaciones sobre vestimenta contemporánea",
+          "headers": [
+            "Afirmación",
+            "Respaldo y límite"
+          ],
+          "rows": [
+            [
+              "Deuteronomio 22:5 no nombra el pantalón moderno.",
+              "Muy sólido (5/5) como observación textual; no equivale a autorización universal."
+            ],
+            [
+              "La forma bifurcada ha sido exclusivamente masculina en todas las culturas.",
+              "Contradicha como afirmación histórica universal por los ejemplos otomanos y occidentales; no se deduce de ellos una norma moral."
+            ],
+            [
+              "La falda garantiza modestia o el pantalón demuestra falta de modestia.",
+              "Insuficiente (1/5); los fundamentos bíblicos no identifican la modestia con una sola forma de prenda."
+            ],
+            [
+              "La aceptación social basta para determinar la voluntad de Dios.",
+              "Insuficiente (1/5); no es criterio normativo autosuficiente."
+            ],
+            [
+              "Es necesario distinguir la categoría material de su significado cultural y evaluar el uso mediante principios bíblicos.",
+              "C06, sólido (4/5) como criterio de aplicación, no dictamen final sobre cada caso."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -5767,6 +5900,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Modestia, identidad y conducta cristiana",
           "text": "La modestia bíblica exige presentación apropiada, moderación y una vida de buenas obras; el carácter interior no puede sustituirse por una apariencia exterior. El Nuevo Testamento reconoce distinciones en la presentación de hombres y mujeres en la oración y la profecía, pero no identifica la forma contemporánea del pantalón como una categoría moral por sí sola. El examen de la vestimenta actual debe distinguir la forma, el uso, el contexto y los principios bíblicos sin juzgar la condición espiritual de las personas. El informe local refuerza este resultado, con reservas documentales y lingüísticas; la controversia sobre la cubierta permanece abierta."
+        },
+        {
+          "kind": "text",
+          "label": "Vestimenta contemporánea y uso de pantalones",
+          "text": "No se demuestra que el pantalón sea intrínseca y universalmente masculino. La existencia de prendas femeninas bifurcadas está documentada en contextos históricos diversos. El paso de esta evidencia descriptiva a una valoración cristiana exige distinguir la norma textual, su alcance en el nuevo pacto y el decoro de la presentación concreta. No se sostiene una prohibición general del pantalón femenino por su sola forma ni un permiso incondicionado para toda vestimenta. Se mantiene provisional el resultado hasta la contrastación teológica y el cierre integral."
         }
       ],
       "sources": [
@@ -6030,6 +6168,41 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-002.05.1: dictamen y límites",
           "text": "Conforme con reservas según el informe local. Se realizó la conciliación editorial con el contenido vigente de SN-002.05, no localizado en el checkout local. Los DOCX de Guzik no cubren los libros examinados (0/24); no se localizó un testimonio textual arameo o siríaco aplicable. Las glosas y descripciones contextuales requieren revisión humana, y no se pretende certificar toda la tradición manuscrita. No se publican los corpus ni se corrigen sus etiquetas. Se considera concluido el cotejo editorial de esta unidad sin resolver definitivamente el uso de pantalones."
+        },
+        {
+          "kind": "text",
+          "label": "SN-002.06: alcance documental",
+          "text": "Se reutilizan las síntesis y conciliaciones locales SN-002.03.2, 04.1 y 05.1: Biblias españolas, originales hebreos y griegos, Interlineal LBLA, Strong, JFB, Lexham y recursos maestros pertinentes. Esta etapa no introduce coordenadas bíblicas nuevas ni requiere repetir el cotejo de los pasajes ya examinados. Se contrastan fuentes históricas públicas: artículo de Kawami en Iranica, ensayo del Met sobre vestimenta otomana, resumen de Mas en PubMed, artículo del V&A y colección y guía del Met. No se inspeccionaron físicamente las piezas ni se consultó el texto completo de Mas. Los casos de aplicación son ilustrativos y no constituyen un estudio de prevalencia local ni un código de vestimenta. Se conservan las reservas de las etapas documentales anteriores."
+        },
+        {
+          "kind": "links",
+          "label": "Fuentes históricas de la vestimenta contemporánea",
+          "items": [
+            {
+              "title": "Kawami, Trudy S. (1992). Clothing iii. In the Arsacid period. Encyclopaedia Iranica, V(7), 737-739.",
+              "url": "https://www.iranicaonline.org/articles/clothing-iii/"
+            },
+            {
+              "title": "The Metropolitan Museum of Art (2024). Ottoman Wedding Dresses, East to West.",
+              "url": "https://www.metmuseum.org/es/essays/ottoman-wedding-dresses"
+            },
+            {
+              "title": "Mas, Catherine (2017). She Wears the Pants: The Reform Dress as Technology in Nineteenth-Century America. Technology and Culture, 58(1), 35-66. Resumen.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/28569704/"
+            },
+            {
+              "title": "Victoria and Albert Museum. Six revolutionary designs by Mary Quant: Trousers for women.",
+              "url": "https://www.vam.ac.uk/articles/six-revolutionary-designs-by-mary-quant"
+            },
+            {
+              "title": "The Metropolitan Museum of Art. André Courrèges, Ensemble, 1970.",
+              "url": "https://www.metmuseum.org/art/collection/search/93625"
+            },
+            {
+              "title": "The Metropolitan Museum of Art. Women Dressing Women, Appropriating Menswear.",
+              "url": "https://www.metmuseum.org/pt/exhibitions/women-dressing-women/visiting-guide"
+            }
+          ]
         }
       ],
       "hermeneutics": [
@@ -6109,6 +6282,52 @@ window.SN_STUDIES = {
               "No se usa la conciencia ajena para declarar pecado sin fundamento bíblico."
             ]
           ]
+        },
+        {
+          "kind": "text",
+          "label": "Puente entre Deuteronomio 22:5 y la vestimenta actual",
+          "text": "Se mantienen los resultados de SN-002.01-05: las dos cláusulas no emplean el mismo sustantivo, la primera admite objeto o equipo de varón y la segunda menciona una prenda femenina; la finalidad histórica exclusiva no está demostrada. Aplicar el precepto a un pantalón concreto exige justificar tanto su correspondencia con la conducta descrita como la continuidad normativa pertinente bajo Cristo. El hecho de que una prenda tenga dos perneras no basta. Tampoco basta su uso social extendido para demostrar que toda presentación es moralmente apropiada."
+        },
+        {
+          "kind": "table",
+          "label": "Aplicación contextual: situaciones ilustrativas",
+          "headers": [
+            "Situación",
+            "Criterio bíblico pertinente",
+            "Evaluación y límite"
+          ],
+          "rows": [
+            [
+              "Pantalón confeccionado y reconocido como vestimenta femenina",
+              "Deuteronomio 22:5; 1 Timoteo 2:9-10",
+              "La forma bifurcada no demuestra que sea objeto exclusivo de varón. Se examinan decoro, uso y contexto sin condena automática."
+            ],
+            [
+              "Prenda de uso compartido o uniforme de protección",
+              "Génesis 3:21; Romanos 12:1-2; 1 Corintios 10:23-24,31",
+              "Una categoría compartida no elimina posibles diferencias de diseño; la finalidad funcional aporta contexto. No se crea una excepción textual no expresada."
+            ],
+            [
+              "Pantalón o falda cuya presentación resulte ostentosa o inadecuada para la situación",
+              "1 Timoteo 2:9-10; 1 Pedro 3:3-4",
+              "El decoro y la moderación se aplican a cualquier prenda, sin medidas universales de largo o ajuste que el texto no ofrece. No se atribuye culpa por acciones ajenas."
+            ],
+            [
+              "Uso deliberado de una prenda asociada exclusivamente al otro sexo en un contexto determinado",
+              "Deuteronomio 22:5; 1 Corintios 11:2-16",
+              "Requiere examinar la correspondencia con el precepto, el alcance bajo el nuevo pacto y las circunstancias comprobables. No se identifica automáticamente con cualquier pantalón ni se deduce la intención personal."
+            ],
+            [
+              "Convención de una congregación que prefiere falda o vestido",
+              "1 Corintios 10:23-24,31; Romanos 12:1-2",
+              "Puede orientar decisiones de convivencia si es prudente; debe distinguirse la norma comunitaria de un mandato universal y no usarse como criterio de salvación."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Criterio simétrico de modestia y responsabilidad",
+          "text": "La modestia no se identifica exclusivamente con falda ni con pantalón. Una u otra prenda puede resultar apropiada o no según circunstancias, sin establecer un código exhaustivo que las Escrituras no especifican. La responsabilidad moral de cada persona por sus actos permanece; no se atribuyen automáticamente intenciones impropias a quien viste una prenda ni se responsabiliza a otra persona por la conducta del observador. Se emplean los principios ya estudiados, no nuevos mandatos de confección."
         }
       ]
     },
@@ -6120,6 +6339,14 @@ window.SN_STUDIES = {
         "criteria": "C02 · Prohibición explícita",
         "support": 5,
         "supportReason": "Para la existencia textual de las prohibiciones, no para su alcance histórico exacto ni para la aplicación contemporánea."
+      },
+      "Q02": {
+        "passages": "Deuteronomio 22:5; Génesis 3:21; 37:3; 2 Samuel 13:18; Éxodo 28:42; 1 Timoteo 2:9-10; 1 Pedro 3:3-4; 1 Corintios 11:2-16.",
+        "evidence": "La asimetría léxica del precepto, las categorías de prendas compartidas y los usos femeninos documentados en distintas culturas impiden equiparar automáticamente la forma bifurcada con la categoría objeto de varón. Los principios del NT regulan la conducta y la presentación sin nombrar el pantalón moderno.",
+        "answer": "Se distingue el referente antiguo de la forma y significado cultural de cada prenda actual, y se examina su uso a la luz de los principios bíblicos y del nuevo pacto. La cultura aporta contexto descriptivo, no autoridad normativa autónoma.",
+        "criteria": "C06 · Aplicación condicionada",
+        "support": 4,
+        "supportReason": "Respaldo sólido para el criterio de aplicación contextual; no determina por sí solo una decisión sobre cada prenda."
       }
     }
   }
