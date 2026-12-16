@@ -1540,6 +1540,318 @@ export const references = [
     "limit": "No elimina el discernimiento moral de actos concretos.",
     "section": "hermeneutics",
     "nature": "Apariencia, modestia, carácter y juicio justo"
+  },
+  {
+    "id": "SN-001-R43",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 14,
+      "verse": 1,
+      "chapterVerses": 29,
+      "label": "Deuteronomio 14:1",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU14.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "Dt",
+      "chapter": 14,
+      "verse": 2,
+      "chapterVerses": 29,
+      "label": "Deuteronomio 14:2",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU14.htm",
+      "role": "complementary"
+    },
+    "reason": "El versículo 2 fundamenta las disposiciones del versículo 1 en la identidad santa y elección de Israel; ya fue analizado en la investigación.",
+    "limit": "Es una relación contextual dentro de la misma unidad, no una nueva prohibición de marcas corporales.",
+    "section": "biblical",
+    "nature": "Fundamento contextual de santidad"
+  },
+  {
+    "id": "SN-001-R44",
+    "study": "SN-001",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 14,
+      "verse": 1,
+      "chapterVerses": 29,
+      "label": "Deuteronomio 14:1",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU14.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "Jer",
+      "chapter": 16,
+      "verse": 6,
+      "chapterVerses": 21,
+      "label": "Jeremías 16:6",
+      "chapterUrl": "https://ebible.org/spaRV1909/JER16.htm",
+      "role": "complementary"
+    },
+    "reason": "Comparte la raíz גדד (H1413) y las acciones corporales de duelo por los muertos; el texto profético anuncia que no se practicarán esas expresiones de luto.",
+    "limit": "Describe la privación de ritos de duelo en un contexto de juicio; no reproduce la prohibición de tatuajes de Levítico 19:28.",
+    "section": "historical",
+    "nature": "Paralelismo léxico y funerario"
+  },
+  {
+    "id": "SN-001-R45",
+    "study": "SN-001",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 14,
+      "verse": 1,
+      "chapterVerses": 29,
+      "label": "Deuteronomio 14:1",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU14.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "Jer",
+      "chapter": 41,
+      "verse": 5,
+      "chapterVerses": 18,
+      "label": "Jeremías 41:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/JER41.htm",
+      "role": "complementary"
+    },
+    "reason": "Describe incisiones (גדד, H1413), barba rasurada y vestiduras rasgadas en hombres que llevan ofrendas a la casa de YHWH.",
+    "limit": "Es una descripción narrativa de señales de aflicción; el versículo no formula un mandato ni explicita por quién guardaban duelo.",
+    "section": "historical",
+    "nature": "Paralelismo léxico y prácticas de aflicción"
+  },
+  {
+    "id": "SN-001-R46",
+    "study": "SN-001",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 14,
+      "verse": 1,
+      "chapterVerses": 29,
+      "label": "Deuteronomio 14:1",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU14.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "Jer",
+      "chapter": 47,
+      "verse": 5,
+      "chapterVerses": 7,
+      "label": "Jeremías 47:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/JER47.htm",
+      "role": "complementary"
+    },
+    "reason": "Comparte גדד (H1413) y la imagen de calvicie con las prácticas corporales de Deuteronomio 14:1, en un oráculo de calamidad contra los filisteos.",
+    "limit": "El contexto profético no establece un rito funerario idéntico ni una prohibición de tatuajes.",
+    "section": "historical",
+    "nature": "Paralelismo léxico en contexto profético"
+  },
+  {
+    "id": "SN-001-R47",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 14,
+      "verse": 1,
+      "chapterVerses": 29,
+      "label": "Deuteronomio 14:1",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU14.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "Dt",
+      "chapter": 21,
+      "verse": 10,
+      "chapterVerses": 23,
+      "label": "Deuteronomio 21:10-14",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU21.htm",
+      "role": "complementary",
+      "endVerse": 14
+    },
+    "reason": "En la legislación sobre una cautiva, los versículos 12-13 disponen el rasurado de la cabeza y un mes de llanto por sus padres. El rango ya fue citado como contraste contextual.",
+    "limit": "Una situación jurídica distinta; no autoriza incisiones ni anula la prohibición de Deuteronomio 14:1. No se atribuye análisis individual a todos los versículos del rango.",
+    "section": "historical",
+    "nature": "Contraste de prácticas corporales y duelo"
+  },
+  {
+    "id": "SN-001-R48",
+    "study": "SN-001",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "He",
+      "chapter": 8,
+      "verse": 8,
+      "chapterVerses": 13,
+      "label": "Hebreos 8:8-12",
+      "chapterUrl": "https://ebible.org/spaRV1909/HEB08.htm",
+      "role": "complementary",
+      "endVerse": 12
+    },
+    "to": {
+      "book": "Jer",
+      "chapter": 31,
+      "verse": 31,
+      "chapterVerses": 40,
+      "label": "Jeremías 31:31-34",
+      "chapterUrl": "https://ebible.org/spaRV1909/JER31.htm",
+      "role": "complementary",
+      "endVerse": 34
+    },
+    "reason": "Hebreos 8:8-12 cita la promesa de un nuevo pacto de Jeremías, incluida la interiorización de la Ley y el perdón. La conexión ya fundamenta el análisis de Hebreos 8:6-13.",
+    "limit": "La promesa y su cita no clasifican ni derogan expresamente Levítico 19:28. No se atribuye un cotejo completo de las versiones de Jeremías.",
+    "section": "exegesis",
+    "nature": "Cita bíblica explícita sobre el nuevo pacto"
+  },
+  {
+    "id": "SN-001-R49",
+    "study": "SN-001",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "1 P",
+      "chapter": 1,
+      "verse": 16,
+      "chapterVerses": 25,
+      "label": "1 Pedro 1:16",
+      "chapterUrl": "https://ebible.org/spaRV1909/1PE01.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "Lv",
+      "chapter": 11,
+      "verse": 44,
+      "chapterVerses": 47,
+      "label": "Levítico 11:44-45",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV11.htm",
+      "role": "complementary",
+      "endVerse": 45
+    },
+    "reason": "Presenta la fórmula de santidad basada en la santidad de Dios, retomada en 1 Pedro 1:16; el contexto levítico incluye distinciones alimentarias y de pureza.",
+    "limit": "La relación fundamenta el llamado a la santidad; no equivale a una reafirmación expresa de la prohibición de tatuajes. No se identifica de forma exclusiva la fuente de la cita de 1 Pedro.",
+    "section": "exegesis",
+    "nature": "Paralelo de la fórmula de santidad"
+  },
+  {
+    "id": "SN-001-R50",
+    "study": "SN-001",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "1 P",
+      "chapter": 1,
+      "verse": 16,
+      "chapterVerses": 25,
+      "label": "1 Pedro 1:16",
+      "chapterUrl": "https://ebible.org/spaRV1909/1PE01.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 2,
+      "chapterVerses": 37,
+      "label": "Levítico 19:2",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "complementary"
+    },
+    "reason": "Presenta la exhortación a la santidad fundada en la santidad de Dios y enmarca el capítulo del pasaje principal.",
+    "limit": "La relación fundamenta el llamado a la santidad; no equivale a una reafirmación expresa de la prohibición de tatuajes. No se identifica de forma exclusiva la fuente de la cita de 1 Pedro.",
+    "section": "exegesis",
+    "nature": "Paralelo de la fórmula de santidad"
+  },
+  {
+    "id": "SN-001-R51",
+    "study": "SN-001",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "1 P",
+      "chapter": 1,
+      "verse": 16,
+      "chapterVerses": 25,
+      "label": "1 Pedro 1:16",
+      "chapterUrl": "https://ebible.org/spaRV1909/1PE01.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "Lv",
+      "chapter": 20,
+      "verse": 7,
+      "chapterVerses": 27,
+      "label": "Levítico 20:7",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV20.htm",
+      "role": "complementary"
+    },
+    "reason": "Formula la exigencia de santificación del pueblo y su pertenencia a Dios; converge temáticamente con 1 Pedro 1:14-16.",
+    "limit": "Es un paralelo temático, no la reproducción literal de la fórmula de 1 Pedro 1:16 ni una prohibición expresa de tatuajes.",
+    "section": "exegesis",
+    "nature": "Paralelo temático de santificación"
+  },
+  {
+    "id": "SN-001-R52",
+    "study": "SN-001",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "1 P",
+      "chapter": 1,
+      "verse": 16,
+      "chapterVerses": 25,
+      "label": "1 Pedro 1:16",
+      "chapterUrl": "https://ebible.org/spaRV1909/1PE01.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "Lv",
+      "chapter": 20,
+      "verse": 26,
+      "chapterVerses": 27,
+      "label": "Levítico 20:26",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV20.htm",
+      "role": "complementary"
+    },
+    "reason": "Relaciona la santidad divina con la separación de Israel y su pertenencia a Dios; presenta una fórmula afín a 1 Pedro 1:16.",
+    "limit": "La relación fundamenta el llamado a la santidad; no equivale a una reafirmación expresa de la prohibición de tatuajes. No se identifica de forma exclusiva la fuente de la cita de 1 Pedro.",
+    "section": "exegesis",
+    "nature": "Paralelo de santidad e identidad"
+  },
+  {
+    "id": "SN-001-R53",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 14,
+      "verse": 1,
+      "chapterVerses": 29,
+      "label": "Deuteronomio 14:1",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU14.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "1 Ts",
+      "chapter": 4,
+      "verse": 13,
+      "chapterVerses": 18,
+      "label": "1 Tesalonicenses 4:13",
+      "chapterUrl": "https://ebible.org/spaRV1909/1TH04.htm",
+      "role": "complementary"
+    },
+    "reason": "El análisis de la aplicación del comentario de Guzik distingue el duelo cristiano con esperanza de las prácticas corporales de duelo examinadas en Deuteronomio.",
+    "limit": "No prohíbe la tristeza, no regula incisiones o tatuajes y no es un paralelo léxico. Se conserva como contraste pastoral ya examinado.",
+    "section": "hermeneutics",
+    "nature": "Contraste hermenéutico sobre el duelo"
   }
 ];
 
