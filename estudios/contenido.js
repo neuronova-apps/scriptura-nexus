@@ -5106,13 +5106,49 @@ window.SN_STUDIES = {
         },
         {
           "kind": "text",
-          "label": "Vocabulario de 1 Corintios 11:2-16: consulta pública",
-          "text": "El texto griego público distingue cubrir o descubrir la cabeza, cortarse o raparse el cabello, κομάω (llevar el cabello largo) y περιβόλαιον (cobertura) en 11:15. En 11:10 ἐξουσία significa autoridad; la expresión símbolo de autoridad es una explicitación interpretativa en varias Biblias españolas, no un sustantivo independiente para símbolo. En 11:14 φύσις se traduce naturaleza; su alcance en relación con la convención y la creación se discute. Se mantiene pendiente el cotejo de los 15 versículos con las dos ediciones griegas y el Interlineal LBLA privados de SN."
+          "label": "Vocabulario de 1 Corintios 11:2-16: cotejo de las ediciones de SN",
+          "text": "El informe local SN-002.05.1 coteja TAGNT, Greek NT WH+, Interlineal LBLA y las fichas Strong. Distingue κεφαλή G2776 (cabeza física o metáfora relacional según el contexto), κατακαλύπτω G2619 (cubrir), ἀκατακάλυπτος G177 (descubierta), ἐξουσία G1849 (autoridad), φύσις G5449 (naturaleza), κομάω G2863 (llevar cabello largo), κόμη G2864 (cabellera), περιβόλαιον G4018 (cobertura) y συνήθεια G4914 (costumbre). En 11:6 cubrirse, cortarse y raparse se expresan con verbos diferentes. En 11:10 la mujer es sujeto de tener y autoridad es objeto; el griego no contiene un sustantivo independiente para señal o símbolo. El objeto material de la cubierta y el alcance de naturaleza y costumbre permanecen discutidos."
         },
         {
           "kind": "text",
-          "label": "Diferencias de traducción en las seis Biblias españolas recuperadas",
-          "text": "Las seis ediciones contienen las 24 coordenadas. En 1 Timoteo 2:9, LBLA, RVC y RVR1960 presentan decoro, pudor y modestia, mientras DHH y NTV emplean expresiones de sencillez o presentación apropiada. En 1 Pedro 3:3 NTV explicita prioridad relativa frente al adorno exterior. En 1 Corintios 11:10 LBLA, RVR1960, RVC y DHH expresan señal o símbolo de autoridad; NTV explicita estar bajo autoridad. En 11:15 LBLA habla del cabello por velo, RVR1960 y RVC expresan en lugar de velo, DHH y NTV resaltan cobertura. Estas diferencias no resuelven por sí solas la interpretación de la cubierta."
+          "label": "Diferencias de traducción en las diez Biblias españolas",
+          "text": "El informe local verifica las 24 coordenadas en cada edición. En 1 Timoteo 2:9, las traducciones oscilan entre pudor, recato, prudencia, modestia y sencillez. En 1 Pedro 3:3 algunas versiones explicitan ostentación o lujo, mientras πολυτελές en el griego de 3:4 caracteriza el valor de lo interior ante Dios; TLA agrupa 3:3-4 en un segmento con dos etiquetas. En 1 Corintios 11:3 TLA explicita origen; otras conservan cabeza. En 11:10 LBLA y NBLA explicitan símbolo, NVI, RVA2015, RVR1960, RVC y DHH señal; NTV desarrolla la lectura de estar bajo autoridad y TLA la de ejercer control. En 11:14 TLA explicita una lectura cultural de φύσις. En 11:15 LBLA y RVR1960 emplean por velo, NVI como velo y RVA2015 en lugar de velo; en 11:16 tal costumbre mantiene abierto el referente, mientras otra costumbre explicita una interpretación. Estas diferencias no resuelven por sí solas el debate."
+        },
+        {
+          "kind": "table",
+          "label": "Variantes y diferencias de etiquetado verificadas localmente",
+          "headers": [
+            "Pasaje",
+            "Observación del informe",
+            "Tratamiento"
+          ],
+          "rows": [
+            [
+              "1 Timoteo 2:9; 1 Pedro 3:4",
+              "Marcas y alternativas de edición; ἀφθάρτῳ recibe análisis masculino/neutro según corpus; πραέως recibe G4235/G4239.",
+              "Se distinguen variantes, análisis gramatical y granularidad de léxico; G4235 se relaciona con G4239 en TBESG."
+            ],
+            [
+              "1 Corintios 11:2-6",
+              "Vocativo en perfiles TR/Byz; G6063/G1492 para εἰδέναι; diferencias pronominales y análisis medio/pasivo de cubrir.",
+              "No se convierten diferencias de catalogación en errores automáticos. Cubrir, cortar y rapar permanecen diferenciados."
+            ],
+            [
+              "1 Corintios 11:11,15; 10:23-24",
+              "Orden de varón y mujer, alternativas editoriales de αὐτῇ y presencia de μοι y ἕκαστος según perfiles.",
+              "La reciprocidad y el criterio de edificación permanecen; no se confunde la atribución discursiva de la licitud con la presencia del pronombre."
+            ],
+            [
+              "Romanos 12:1-2",
+              "Alternativas de orden y ortografía; infinitivos en perfil Byz de TAGNT frente a imperativos en el DOCX WH local.",
+              "Se preserva la procedencia de las formas sin homologar perfiles."
+            ],
+            [
+              "Transliteración y glosas",
+              "Siete divergencias de transliteración en cuatro coordenadas con iota suscrita; κόσμος en 1 Pedro 3:3 tiene glosa genérica mundo en TAGNT.",
+              "Se conserva la trazabilidad. El sentido contextual de κόσμος es adorno; no se usa la glosa genérica como interpretación."
+            ]
+          ]
         }
       ],
       "historical": [
@@ -5181,6 +5217,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Aportes del Diccionario Bíblico Lexham",
           "text": "Según el informe local, Janghoon Park, en la entrada Vestimenta, relaciona las categorías de prendas compartidas con diferencias de ornamento y rango; las entradas Lino y Efod contextualizan materiales y oficio sacerdotal. Adivinación delimita el contexto religioso de Deuteronomio 18:12. La referencia a 22:5 funciona también como localizador temático; estas fuentes aportan contexto, no un mandato adicional."
+        },
+        {
+          "kind": "text",
+          "label": "Contexto documental de la presentación grecorromana",
+          "text": "El informe local consulta cuatro localizadores Lexham y cuatro recursos maestros. La entrada Vestimenta de Janghoon Park aporta contexto sobre rango, ornamentación y tocados, incluidos velos integrados en una capa o separados. Cabeza de la iglesia recoge una lectura relacional; Velo de la mujer ofrece referencias temáticas, no identificación de la cubierta corintia. La rúbrica Costumbre cristiana se refiere a cantos y liturgia y no constituye evidencia sobre 1 Corintios 11:16. Los recursos maestros de 1 Corintios, 1 Timoteo, 1 Pedro y Romanos contextualizan la participación en el culto y la conducta. No se reconstruye una costumbre uniforme sin evidencia histórica localizada."
         }
       ],
       "exegesis": [
@@ -5371,6 +5412,42 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Romanos 12:1-2 y 1 Corintios 10:23-24,31",
           "text": "Pablo exhorta a presentar los cuerpos a Dios y a renovar el entendimiento para discernir su voluntad. En el contexto de alimentos e idolatría, distingue lo lícito de lo conveniente y edificante, llama a buscar el bien ajeno y a hacer todo para gloria de Dios. Estos principios se aplican por analogía a decisiones de vestimenta una vez examinado si son moralmente lícitas. No autorizan imponer toda preferencia ajena ni culpar a otra persona por conductas propias."
+        },
+        {
+          "kind": "table",
+          "label": "Aportes de la Biblia de Estudio de SN sobre modestia y conducta",
+          "headers": [
+            "Pasaje",
+            "Síntesis atribuida a Jamieson, Fausset y Brown",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "1 Timoteo 2:9-10",
+              "Relaciona decoro y sobriedad con culto público, propone un contexto de riqueza y destaca las buenas obras.",
+              "La reconstrucción de riqueza en Éfeso es interpretación histórica de la obra."
+            ],
+            [
+              "1 Pedro 3:3-4",
+              "Entiende el adorno exterior en relación con admiración, orgullo y abuso; prioriza el corazón.",
+              "Se distingue esa lectura de la oposición retórica del texto."
+            ],
+            [
+              "1 Corintios 11:2-6",
+              "Lee cabeza como orden relacional y sujeción; entiende una cubierta adicional y la analogía del cabello cortado.",
+              "Las costumbres reconstruidas y las circunstancias concretas de la asamblea requieren evidencia independiente."
+            ],
+            [
+              "1 Corintios 11:7-16",
+              "Relaciona creación, honor y velo; interpreta autoridad como señal de potestad y los ángeles como presentes en el culto; afirma reciprocidad en el Señor.",
+              "Se atribuyen las interpretaciones a los autores; ni el referente de los ángeles ni el alcance de naturaleza y costumbre quedan resueltos."
+            ],
+            [
+              "Romanos 12:1-2; 1 Corintios 10:23-24,31",
+              "Entrega de la persona, renovación interior y consideración del bien ajeno para gloria de Dios.",
+              "Los principios no determinan por sí solos la clasificación moral de una prenda."
+            ]
+          ]
         }
       ],
       "positions": [
@@ -5478,22 +5555,22 @@ window.SN_STUDIES = {
           "rows": [
             [
               "Lectura de cubierta textil diferenciada",
-              "1 Corintios 11:5-6 distingue la cobertura del corte de cabello; JFB público sostiene una cubierta adicional y la relaciona con la presentación apropiada.",
-              "La aplicación universal de la forma concreta necesita argumento; no prescribe pantalones ni faldas."
+              "1 Corintios 11:6 distingue cubrirse, cortarse y raparse; JFB local sostiene un velo adicional y Lexham documenta la plausibilidad de tocados textiles.",
+              "En 11:4-6 no se nombra un objeto textil concreto; 11:15 presenta la cabellera dada como cobertura. La evidencia histórica general no identifica la práctica exacta de Corinto."
             ],
             [
               "Lectura del cabello como cobertura",
-              "1 Corintios 11:15 presenta el cabello como cobertura.",
-              "Debe explicar el contraste entre descubrirse y cortarse en 11:6 y el alcance de 11:13."
+              "1 Corintios 11:15 presenta la cabellera dada ἀντὶ περιβολαίου; las traducciones permiten considerar una relación funcional estrecha.",
+              "Debe explicar la distinción verbal de 11:6, la comparación con la rapada y 11:13."
             ],
             [
               "Lectura de señal cultural de un principio duradero",
-              "Considera honor, decoro y prácticas de la comunidad, sin identificar automáticamente la misma forma exterior en todas las culturas.",
-              "Debe explicar los argumentos de creación y naturaleza y la referencia a las iglesias; no descarta la unidad como irrelevante."
+              "Honor, presentación, naturaleza, reciprocidad y prácticas comunitarias; Lexham contextualiza la función social de tocados y ornamentos.",
+              "Debe explicar creación, ángeles y referencia a las iglesias. El texto no prescribe expresamente un procedimiento de sustitución del signo."
             ],
             [
               "Prioridad de la modestia frente al lujo",
-              "1 Timoteo 2:9-10 y 1 Pedro 3:3-4 contrastan adorno exterior y conducta; JFB público presta atención a la ornamentación y al carácter interior.",
+              "1 Timoteo 2:9-10 y 1 Pedro 3:3-4 contrastan adorno y conducta; JFB local enfatiza el carácter interior y el abuso de los adornos.",
               "No prueba que todos los adornos sean lícitos ni una prohibición universal de una prenda específica."
             ]
           ]
@@ -5658,6 +5735,11 @@ window.SN_STUDIES = {
               "C06, sólido (4/5) como método; se mantiene pendiente el examen de la práctica contemporánea."
             ]
           ]
+        },
+        {
+          "kind": "text",
+          "label": "Conciliación documental de SN-002.05",
+          "text": "El contraste del informe SN-002.05.1 con el contenido vigente de SN-002.05 confirma la distinción entre decoro, carácter, presentación y edificación. Amplía la cobertura de las Biblias, originales, interlineal y comentarios. Precisa la metáfora κεφαλή y las explicitaciones de ἐξουσία, φύσις y συνήθεια en las traducciones. La observación que contradice identificar cubrirse, cortarse y raparse como una sola acción coincide con la distinción ya establecida en SN-002.05; no contradice su resultado provisional. Se conservan abiertas las tres lecturas de la cobertura, la identidad de los ángeles, el alcance de naturaleza y el antecedente de tal costumbre. La cobertura de los recursos no equivale a resolver estas controversias ni a validar independientemente los archivos originales."
         }
       ],
       "conclusions": [
@@ -5684,7 +5766,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Modestia, identidad y conducta cristiana",
-          "text": "La modestia bíblica exige presentación apropiada, moderación y una vida de buenas obras; el carácter interior no puede sustituirse por una apariencia exterior. El Nuevo Testamento reconoce distinciones en la presentación de hombres y mujeres en la oración y la profecía, pero no identifica la forma contemporánea del pantalón como una categoría moral por sí sola. El examen de la vestimenta actual debe distinguir la forma, el uso, el contexto y los principios bíblicos sin juzgar la condición espiritual de las personas. Resultado provisional pendiente del cotejo privado de esta unidad."
+          "text": "La modestia bíblica exige presentación apropiada, moderación y una vida de buenas obras; el carácter interior no puede sustituirse por una apariencia exterior. El Nuevo Testamento reconoce distinciones en la presentación de hombres y mujeres en la oración y la profecía, pero no identifica la forma contemporánea del pantalón como una categoría moral por sí sola. El examen de la vestimenta actual debe distinguir la forma, el uso, el contexto y los principios bíblicos sin juzgar la condición espiritual de las personas. El informe local refuerza este resultado, con reservas documentales y lingüísticas; la controversia sobre la cubierta permanece abierta."
         }
       ],
       "sources": [
@@ -5903,8 +5985,8 @@ window.SN_STUDIES = {
         },
         {
           "kind": "text",
-          "label": "SN-002.05: recursos recuperados y cotejo parcial",
-          "text": "Se recuperaron seis archivos de SN (LBLA, RVR1960, RVC, NTV, DHH94I y DHHS94) y se verificó la presencia de las 24 coordenadas en cada edición (144/144). Se compararon selectivamente sus expresiones sobre modestia, adorno y cubierta. Los expedientes SN-IA-01-INTERLINEAL-1 contienen nueve de las 24 coordenadas, correspondientes a 1 Timoteo 2:9-10, 1 Pedro 3:3-4, Romanos 12:1-2 y 1 Corintios 10:23-24,31; se consultaron campos y fichas Strong selectivos. La coincidencia múltiple de G127 y otras reservas del motor no se consideran alineaciones certificadas. Los 15 versículos de 1 Corintios 11 se examinaron mediante las Biblias recuperadas y fuentes públicas griegas. Se consultó JFB en su edición pública inglesa para los tres pasajes sobre presentación, no los HTML privados de SN. Se mantiene pendiente el cotejo de las cuatro versiones españolas restantes (96 correspondencias), las dos ediciones griegas del NT (48 correspondencias), 15 coordenadas del Interlineal, la Biblia de Estudio privada, Strong y recursos complementarios pertinentes. No hay originales hebreos o arameos entre los 24 pasajes nuevos; no se cuentan traducciones como originales."
+          "label": "SN-002.05.1: cobertura documental local",
+          "text": "Según el informe local de Codex, se completaron 240/240 correspondencias en diez Biblias españolas, 24/24 en TAGNT (382 líneas cotejadas con TSV, siete diferencias de transliteración), 24/24 en Greek NT WH+ (cuatro DOCX), 24/24 en el Interlineal inverso LBLA (cuatro exportaciones HTML), 25/25 fichas prioritarias de Strong español y 24/24 coordenadas de JFB, con glosas específicas, por rango y por remisión. Se consultaron cuatro localizadores Lexham y cuatro recursos maestros. La cobertura sustituye los resultados parciales de 144 correspondencias españolas y nueve coordenadas interlineales. Se incorporan síntesis del informe aportado; el JSON de trazabilidad y los originales locales no se recibieron para verificación independiente."
         },
         {
           "kind": "links",
@@ -5943,6 +6025,11 @@ window.SN_STUDIES = {
               "url": "https://www.ccel.org/ccel/jfb/jfb/JFB46.htm"
             }
           ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-002.05.1: dictamen y límites",
+          "text": "Conforme con reservas según el informe local. Se realizó la conciliación editorial con el contenido vigente de SN-002.05, no localizado en el checkout local. Los DOCX de Guzik no cubren los libros examinados (0/24); no se localizó un testimonio textual arameo o siríaco aplicable. Las glosas y descripciones contextuales requieren revisión humana, y no se pretende certificar toda la tradición manuscrita. No se publican los corpus ni se corrigen sus etiquetas. Se considera concluido el cotejo editorial de esta unidad sin resolver definitivamente el uso de pantalones."
         }
       ],
       "hermeneutics": [
