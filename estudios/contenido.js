@@ -31,6 +31,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Santidad y separación del mundo: resultado de SN-001.04",
           "text": "La santidad exige fidelidad a Dios en toda conducta, incluida la corporal; el Nuevo Testamento identifica deseos, idolatría, impureza, arrogancia y otras obras contrarias a esa fidelidad. No identifica todo tatuaje como práctica mundana por su naturaleza. Su presencia en la cultura no constituye por sí sola prueba de pecado ni de permiso. Debe evaluarse el acto, su significado, motivación, finalidad y consecuencias a la luz de los principios bíblicos, sin atribuir intenciones a partir de la apariencia."
+        },
+        {
+          "kind": "text",
+          "label": "Libertad cristiana, conciencia y responsabilidad: resultado de SN-001.05",
+          "text": "La libertad cristiana está subordinada al señorío de Cristo, la santidad, el amor y el bien del prójimo. En asuntos legítimamente discutibles, la conciencia ante Dios y la edificación orientan decisiones distintas sin desprecio ni juicio indebido. Los siete pasajes no califican todo tatuaje como pecado ni autorizan indistintamente todos los tatuajes. Una práctica objetivamente contraria a la voluntad de Dios no se legitima por convicción personal; la mera desaprobación ajena tampoco demuestra pecado."
         }
       ],
       "concepts": [
@@ -357,6 +362,44 @@ window.SN_STUDIES = {
             [
               "Colosenses 3:5-10",
               "Muerte a las conductas pecaminosas"
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.05: libertad, conciencia y responsabilidad, siete pasajes",
+          "headers": [
+            "Pasaje",
+            "Enseñanza central"
+          ],
+          "rows": [
+            [
+              "Romanos 14:1-23",
+              "Convicciones, acogida y edificación"
+            ],
+            [
+              "1 Corintios 6:12-20",
+              "Conveniencia, dominio y pertenencia a Cristo"
+            ],
+            [
+              "1 Corintios 8:1-13",
+              "Conocimiento, amor y conciencia ajena"
+            ],
+            [
+              "1 Corintios 10:23-33",
+              "Edificación, conciencia y gloria de Dios"
+            ],
+            [
+              "Gálatas 5:13-26",
+              "Libertad al servicio del amor y vida en el Espíritu"
+            ],
+            [
+              "1 Pedro 2:16",
+              "Libertad sin encubrimiento del mal"
+            ],
+            [
+              "Santiago 4:17",
+              "Responsabilidad ante el bien conocido"
             ]
           ]
         }
@@ -1387,6 +1430,169 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-001.04: reservas y rectificaciones",
           "text": "Los marcadores parciales son εἰς en Ro 12:2 y 1 Jn 2:17; εἰς, πατέρα, εἰς, υἱοὺς en 2 Co 6:18; εἰς en Ef 4:19; εἰς y ἀλλήλους en Col 3:9 y εἰς en Col 3:10. No se han rellenado sus códigos ni etiquetas ausentes. El término para tinieblas en 2 Co 6:14 y Ef 5:8,11 es σκότος (G4655), no σκοτία (G4653). La santidad se expresa mediante ἅγιος en 1 P, ἁγιωσύνη en 2 Co y ὁσιότης en Ef. Las entradas múltiples de αἰών, ἀλαζονεία, ἀναστροφή y ἀκαθαρσία se mantienen como reservas del léxico. El cotejo de εἰδωλολατρία figura como diferente; se conserva el código exportado G1495 sin afirmar que la diferencia sea un error. No se cotejaron manuscritos ni ediciones independientes."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.05: cotejo documental",
+          "text": "Cuatro expedientes privados SN-IA-01-INTERLINEAL-1 del 16 de diciembre de 2026, Interlineal LBLA 09.6.5 y Strong español. Se procesaron 72 coordenadas únicas, 72 apariciones y 1.115 marcadores: 1.067 completos (95,70 %) y 48 parciales. Cotejos Strong: 866 exactos, 34 normalizados, 95 diferentes y 72 múltiples. Se añaden 69 coordenadas únicas, dado que 1 Co 6:13,19-20 se estudiaron anteriormente. Los campos son candidatos y la coincidencia técnica no certifica todas las alineaciones."
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.05: formas, códigos y etiquetas cotejados",
+          "headers": [
+            "Pasaje",
+            "Forma griega",
+            "Strong",
+            "Etiqueta exportada",
+            "Sentido contextual"
+          ],
+          "rows": [
+            [
+              "Ro 14:1",
+              "προσλαμβάνεσθε / πίστει",
+              "G4355 / G4102",
+              "VPMM2P / NDSF",
+              "Acoged / fe."
+            ],
+            [
+              "Ro 14:5",
+              "πληροφορείσθω",
+              "G4135",
+              "VPPM3S",
+              "Esté plenamente convencido."
+            ],
+            [
+              "Ro 14:13",
+              "πρόσκομμα / σκάνδαλον",
+              "G4348 / G4625",
+              "NASN / NASN",
+              "Obstáculo / tropiezo."
+            ],
+            [
+              "Ro 14:14",
+              "κοινὸν",
+              "G2839",
+              "JNSN",
+              "Impuro en contexto de alimentos."
+            ],
+            [
+              "Ro 14:19",
+              "οἰκοδομῆς",
+              "G3619",
+              "NGSF",
+              "Edificación."
+            ],
+            [
+              "Ro 14:23",
+              "διακρινόμενος / πίστεως / ἁμαρτία",
+              "G1252 / G4102 / G266",
+              "VPMP-SNM / NGSF / NNSF",
+              "El que duda / fe / pecado."
+            ],
+            [
+              "1 Co 6:12",
+              "ἔξεστιν / συμφέρει / ἐξουσιασθήσομαι",
+              "G1832 / G4851 / G1850",
+              "VPAI3S / VPAI3S / VFPI1S",
+              "Es lícito / aprovecha / seré dominado."
+            ],
+            [
+              "1 Co 8:1",
+              "φυσιοῖ / οἰκοδομεῖ",
+              "G5448 / G3618",
+              "VPAI3S / VPAI3S",
+              "Envanece / edifica."
+            ],
+            [
+              "1 Co 8:7",
+              "συνείδησις / μολύνεται",
+              "G4893 / G3435",
+              "NNSF / VPPI3S",
+              "Conciencia / se contamina."
+            ],
+            [
+              "1 Co 8:9",
+              "ἐξουσία / πρόσκομμα",
+              "G1849 / G4348",
+              "NNSF / NASN",
+              "Libertad o derecho / obstáculo."
+            ],
+            [
+              "1 Co 8:12",
+              "συνείδησιν / ἁμαρτάνετε",
+              "G4893 / G264",
+              "NASF / VPAI2P",
+              "Conciencia / pecáis."
+            ],
+            [
+              "1 Co 10:23",
+              "συμφέρει / οἰκοδομεῖ",
+              "G4851 / G3618",
+              "VPAI3S / VPAI3S",
+              "Aprovecha / edifica."
+            ],
+            [
+              "1 Co 10:29",
+              "ἐλευθερία / συνειδήσεως",
+              "G1657 / G4893",
+              "NNSF / NGSF",
+              "Libertad / de conciencia."
+            ],
+            [
+              "1 Co 10:31-32",
+              "δόξαν / ἀπρόσκοποι",
+              "G1391 / G677",
+              "NASF / JNPM",
+              "Gloria / sin causar tropiezo."
+            ],
+            [
+              "Gá 5:13",
+              "ἐλευθερίᾳ / ἀφορμὴν / δουλεύετε",
+              "G1657 / G874 / G1398",
+              "NDSF / NASF / VPAM2P",
+              "Libertad / ocasión / servíos."
+            ],
+            [
+              "Gá 5:17",
+              "σὰρξ / πνεῦμα",
+              "G4561 / G4151",
+              "NNSF / NNSN",
+              "Carne / Espíritu."
+            ],
+            [
+              "Gá 5:19-20",
+              "πορνεία / ἀκαθαρσία / εἰδωλολατρία",
+              "G4202 / G167 / G1495",
+              "NNSF / NNSF / NNSF",
+              "Inmoralidad / impureza / idolatría."
+            ],
+            [
+              "Gá 5:23",
+              "ἐγκράτεια",
+              "G1466",
+              "NNSF",
+              "Dominio propio."
+            ],
+            [
+              "1 P 2:16",
+              "ἐλεύθεροι / ἐπικάλυμμα / κακίας",
+              "G1658 / G1942 / G2549",
+              "JNPM / NASN / NGSF",
+              "Libres / cobertura / maldad."
+            ],
+            [
+              "Stg 4:17",
+              "εἰδότι / καλὸν / ἁμαρτία",
+              "G1492 / G2570 / G266",
+              "VRAP-SDM / JASM / NNSF",
+              "Al que sabe / bien / pecado."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.05: reservas textuales y técnicas",
+          "text": "Los 48 marcadores parciales se conservan sin completar automáticamente: 15 en Ro 14:1-20, 17 en el segundo expediente, 15 en el tercero y uno en el cuarto. Entre ellos figuran εἰς en Ro 14:1 y 1 Co 10:31, expresiones de negación en 1 Co 8:13 y Gá 5:16, y el artículo Ὁ en Gá 5:22. Las cuatro apariciones de ἔξεστιν en 1 Co 6:12 y 10:23 tienen código G1832 y cotejo diferente; el código y la forma se conservan, sin certificar la correspondencia léxica. En 1 Co 6:20 la secuencia española incluye una cláusula adicional sobre el espíritu, sin marcadores griegos correspondientes; en 1 Co 10:28 incluye una repetición sobre la tierra y su plenitud, tampoco acompañada por marcadores griegos en el expediente. Se registra la discrepancia, no se atribuye a una edición determinada ni se corrige el texto fuente. En Ro 14:21 se observan las expresiones griegas adicionales ἢ σκανδαλίζεται ἢ ἀσθενεῖ; la secuencia española no las traduce separadamente. Se requiere cotejo independiente de ediciones y originales para explicar esas diferencias."
         }
       ],
       "historical": [
@@ -1847,6 +2053,41 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-001.04 · Colosenses 3:5-10: Muerte a las conductas pecaminosas",
           "text": "Νεκρώσατε (3:5, aoristo imperativo activo) introduce una exhortación figurada a dar muerte a los miembros terrenales, concretada en inmoralidad sexual, impureza, pasión, deseo malo y avaricia, identificada esta última con idolatría. 3:6-7 contrasta el juicio divino y la conducta anterior; 3:8-9 exige abandonar ira, malicia, lenguaje injurioso y mentira; 3:9-10 presenta la renovación del nuevo hombre. No es una orden de lesionarse físicamente. Un tatuaje que exalta deliberadamente el mal se evalúa por ese mensaje, sin inferir intención ni identidad espiritual por imágenes ambiguas."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.05 · Romanos 14:1-23: Convicciones, acogida y edificación",
+          "text": "14:1-6 trata diferencias sobre alimentos y días; προσλαμβάνεσθε (G4355) ordena acoger al débil en la fe, sin disputas de opiniones. 14:7-12 fundamenta la responsabilidad ante el Señor y su juicio. 14:13-18 pide evitar obstáculos (πρόσκομμα, σκάνδαλον), actuar con amor y reconocer la prioridad de justicia, paz y gozo en el Espíritu. 14:19-23 orienta hacia la edificación mutua y la renuncia voluntaria cuando una acción hace tropezar al hermano. En 14:14 κοινόν (G2839) expresa impureza en el contexto alimentario; no significa que toda conducta sea moralmente neutra. En 14:23 διακρινόμενος (G1252) designa al que duda: actuar sin convicción de fe constituye pecado. Aplicación: si una práctica se considera legítimamente discutible tras examinar las Escrituras, el creyente no debe actuar contra su convicción ante Dios ni despreciar al que se abstiene. No se ha establecido por este pasaje, aisladamente, que todo tatuaje pertenezca a las cuestiones indiferentes."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.05 · 1 Corintios 6:12-20: Conveniencia, dominio y pertenencia a Cristo",
+          "text": "6:12 contrapone ἔξεστιν (G1832, ser lícito) a συμφέρει (G4851, ser provechoso) y a la negativa ἐξουσιασθήσομαι (G1850, ser dominado). Sea que se lea la afirmación de licitud como lema corintio o como formulación retórica de Pablo, las restricciones excluyen una licencia ilimitada. 6:13-17 afirma la finalidad del cuerpo para el Señor, la resurrección y la unión con Cristo, frente a la unión sexual con una prostituta. 6:18 ordena huir de la inmoralidad sexual; 6:19-20 fundamenta glorificar a Dios en el cuerpo, templo del Espíritu y adquirido por precio. No se identifica el tatuaje con inmoralidad sexual. Aplicación: examinar provecho, autodominio, riesgos y respeto al cuerpo; no inferir una prohibición universal de toda alteración corporal."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.05 · 1 Corintios 8:1-13: Conocimiento, amor y conciencia ajena",
+          "text": "8:1-6 contrapone el conocimiento que envanece (φυσιοῖ) al amor que edifica (οἰκοδομεῖ), y afirma un solo Dios y un Señor. 8:7-8 describe la conciencia (συνείδησις) débil vinculada a la experiencia previa con los ídolos; la comida por sí sola no mejora la posición ante Dios. 8:9-12 advierte que la libertad (ἐξουσία) puede convertirse en tropiezo (πρόσκομμα) si induce al hermano a actuar contra su conciencia. Herirla es pecar contra Cristo. 8:13 expresa disposición a renunciar al alimento para evitar ese daño. El contexto de 8:10 no autoriza participar en idolatría; véase 10:14-22 como contexto, no contabilizado. Aplicación: no basta que alguien desapruebe un tatuaje para establecer tropiezo en el sentido del texto; se debe valorar si la conducta presiona, induce a contrariar la conciencia o perjudica espiritualmente al otro."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.05 · 1 Corintios 10:23-33: Edificación, conciencia y gloria de Dios",
+          "text": "10:23-24 limita la licitud por provecho, edificación y bien ajeno. 10:25-27 permite comer carne del mercado y compartir mesa con no creyentes sin interrogatorio ritual. 10:28-30 distingue el caso en que se identifica expresamente el origen sacrificial y la conciencia de quien lo comunica; la abstención contextual no hace que todo alimento sea intrínsecamente ilícito ni entrega a otro el juicio absoluto sobre la libertad. 10:31-33 exige hacerlo todo para la gloria (δόξαν, G1391) de Dios, no ser ocasión de tropiezo (ἀπρόσκοποι, G677) y buscar el bien de muchos. Aplicación: examinar el contexto, significado, efectos y testimonio de un tatuaje; no confundir la búsqueda de edificación con obedecer toda preferencia estética ajena."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.05 · Gálatas 5:13-26: Libertad al servicio del amor y vida en el Espíritu",
+          "text": "5:13-15 presenta la libertad (ἐλευθερία) como llamado, no como ocasión (ἀφορμή) para la carne; el servicio mutuo por amor y el amor al prójimo orientan la conducta. 5:16-18 contrasta el caminar por el Espíritu con el deseo de la carne. 5:19-21 enumera obras contrarias al reino de Dios y otras semejantes; la lista es abierta, pero exige justificar analogías morales, no añadir arbitrariamente prácticas. 5:22-23 describe el fruto del Espíritu, incluido el dominio propio (ἐγκράτεια, G1466). 5:24-26 exhorta a vivir en consonancia con el Espíritu, evitando vanagloria y rivalidad. σάρξ en este contraste no equivale a la piel ni convierte toda intervención corporal en obra de la carne. Aplicación: un tatuaje puede evaluarse por sus fines y su relación real con las obras de la carne o el fruto del Espíritu, sin reducir el discernimiento a una intención subjetiva."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.05 · 1 Pedro 2:16: Libertad sin encubrimiento del mal",
+          "text": "El texto contrapone la condición de libres (ἐλεύθεροι, G1658) al uso de la libertad (ἐλευθερία, G1657) como cobertura (ἐπικάλυμμα, G1942) de la maldad (κακία, G2549), y afirma la condición de siervos de Dios (δοῦλοι). En el contexto de 2:11-17, consultado como marco y no contado, se trata la conducta honorable y la relación con las autoridades y el prójimo. Aplicación: la libertad no legitima una conducta ya establecida como mala. Tampoco demuestra por sí misma que tatuarse sea malo."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.05 · Santiago 4:17: Responsabilidad ante el bien conocido",
+          "text": "εἰδότι (G1492) expresa al que sabe; καλὸν ποιεῖν se refiere a hacer el bien, y ἁμαρτία (G266) califica la omisión. En el contexto de 4:13-16, no contabilizado en esta unidad, se cuestiona la autosuficiencia en los planes humanos. El principio de responsabilidad no autoriza convertir una mera preferencia o inquietud en un mandato divino: se requiere identificar el bien que corresponde hacer. Aplicación: si una persona reconoce que debe abstenerse por razones bíblicas o por una obligación concreta, no debe ignorarlas. La abstención no convierte automáticamente esa decisión en norma universal."
         }
       ],
       "hermeneutics": [
@@ -1858,7 +2099,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Referencias de trabajo pendientes",
-          "text": "Mateo 5:17-20 y Hechos 15:1-29 ya cuentan con análisis de la unidad SN-001.03. En 1 Corintios 6:12-20 se examinaron individualmente 6:13 y 6:19-20. Permanecen pendientes Romanos 14, 1 Corintios 10:23-33 y Gálatas 5:13-26, entre otros textos de aplicación moral."
+          "text": "Las unidades sobre Ley y nuevo pacto, santidad y libertad cristiana ya incluyen Mateo 5:17-20, Hechos 15:1-29, Romanos 14, 1 Corintios 6:12-20, 8:1-13 y 10:23-33, y Gálatas 5:13-26. Queda por desarrollar la unidad sobre apariencia, modestia e identidad, seguida de la contrastación integral."
         },
         {
           "kind": "text",
@@ -1883,7 +2124,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Secuencia de análisis complementario",
-          "text": "Se completaron provisionalmente las unidades sobre el cuerpo, Ley y nuevo pacto, y santidad y separación (incluido Colosenses 3:5-10). Quedan por examinar los demás versículos pertinentes de 1 Corintios 6, 1 Corintios 10:23-33, Romanos 14, Gálatas 5:13-26 y los pasajes pertinentes sobre apariencia e identidad. No se incorporarán textos remotos únicamente para justificar una posición."
+          "text": "Se completaron provisionalmente las unidades sobre cuerpo, Ley y nuevo pacto, santidad y separación, y libertad, conciencia y responsabilidad. Queda por examinar apariencia, modestia e identidad cristiana y realizar la contrastación integral y revisión final. No se incorporarán textos remotos únicamente para justificar una posición."
         },
         {
           "kind": "text",
@@ -1899,6 +2140,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-001.04: criterio de aplicación",
           "text": "Distinguir la procedencia cultural de una práctica, su significado efectivo y su evaluación moral. La santidad no se reduce a la apariencia ni excluye la conducta corporal. La popularidad secular no demuestra pecado, pero tampoco legitima un acto. La cita de la santidad levítica en 1 Pedro se interpreta junto con los resultados de SN-001.03: continuidad del principio no demuestra automáticamente continuidad jurídica de cada norma."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.05: aplicación de libertad y conciencia",
+          "text": "Primero determinar si la conducta está prohibida o contradice principios morales bíblicos; solo si no se demuestra tal incompatibilidad procede evaluar su posible carácter discutible. Distinguir conciencia ante Dios de mera preferencia o presión social; edificación de aprobación estética; tropiezo de simple desacuerdo. Considerar el contenido, la motivación, el significado contextual, la salud, el autodominio y los efectos previsibles. Respetar la abstención voluntaria sin convertirla en mandato universal. La buena intención no legitima el mal ni toda inquietud subjetiva prueba una prohibición divina."
         }
       ],
       "positions": [
@@ -2148,6 +2394,42 @@ window.SN_STUDIES = {
               "Demostrar el significado y la participación real; no presumirlos por símbolos ambiguos."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.05: contrastación de argumentos",
+          "headers": [
+            "Argumento",
+            "Fundamento válido",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Todo es lícito, por tanto cualquier tatuaje está permitido.",
+              "1 Co 6:12 y 10:23 examinan la licitud.",
+              "El texto introduce provecho, autodominio y edificación; no autoriza el pecado."
+            ],
+            [
+              "Si mi conciencia me permite tatuarme, Dios lo aprueba.",
+              "Ro 14:22-23 exige convicción ante Dios.",
+              "La conciencia no es autoridad independiente de la Escritura."
+            ],
+            [
+              "Si otro creyente desaprueba mi tatuaje, ya estoy causando tropiezo.",
+              "Ro 14 y 1 Co 8 exigen cuidar al hermano.",
+              "El tropiezo espiritual no equivale a cualquier desacuerdo; exige valorar daño o inducción a actuar contra la conciencia."
+            ],
+            [
+              "Abstenerse es siempre más santo que tatuarse.",
+              "La renuncia voluntaria por amor puede ser apropiada.",
+              "Ro 14:3-6 impide menospreciar o juzgar indebidamente por asuntos discutibles."
+            ],
+            [
+              "La libertad permite actuar según cualquier deseo.",
+              "Gá 5:13 afirma la libertad.",
+              "Gá 5:13-26 y 1 P 2:16 rechazan usarla para la carne o la maldad."
+            ]
+          ]
         }
       ],
       "evidence": [
@@ -2385,6 +2667,47 @@ window.SN_STUDIES = {
               "La intención no sustituye el examen del acto, contenido y efectos."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.05: evaluación de evidencias",
+          "headers": [
+            "Afirmación",
+            "Evaluación",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "La libertad está limitada por provecho, autodominio y edificación.",
+              "Explícita en 1 Co 6:12 y 10:23.",
+              "No enumera todas las prácticas lícitas."
+            ],
+            [
+              "Actuar contra una convicción de fe es pecado en el contexto de Ro 14.",
+              "Sustentada por Ro 14:23.",
+              "No convierte cualquier sensación subjetiva en norma universal."
+            ],
+            [
+              "Debe evitarse inducir al hermano a violar su conciencia.",
+              "Sustentada por 1 Co 8:7-13.",
+              "No equivale a impedir toda desaprobación."
+            ],
+            [
+              "La libertad cristiana no legitima la maldad.",
+              "Explícita en Gá 5:13 y 1 P 2:16.",
+              "Es preciso establecer qué conducta es mala."
+            ],
+            [
+              "Todo tatuaje es una cuestión indiferente.",
+              "No demostrado por la unidad.",
+              "Debe justificarse su evaluación moral."
+            ],
+            [
+              "Todo tatuaje es necesariamente pecado.",
+              "No demostrado por la unidad.",
+              "No hay mención explícita del tatuaje en estos pasajes."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -2530,6 +2853,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Conclusión provisional de SN-001.04",
           "text": "Los ocho pasajes enseñan separación de los deseos y prácticas contrarios a Dios, transformación de la conducta y santidad integral. No aportan evidencia suficiente para clasificar todo tatuaje como mundano por su naturaleza o popularidad. La evaluación debe considerar la práctica concreta y no reducirse a la apariencia ni a la intención subjetiva. La abstención por convicción es legítima; la imposición de una prohibición universal requiere evidencia adicional. Queda pendiente la unidad sobre libertad, conciencia y responsabilidad."
+        },
+        {
+          "kind": "text",
+          "label": "Conclusión provisional de SN-001.05",
+          "text": "Los siete pasajes proporcionan criterios para el discernimiento de prácticas cuya prohibición general no se ha establecido: conciencia informada por las Escrituras, autodominio, provecho, amor, edificación y gloria de Dios. La libertad no convierte una conducta pecaminosa en lícita ni la abstención personal crea por sí misma una obligación universal. La decisión de tatuarse requiere valorar el acto concreto y sus efectos, sin declarar por anticipado que todos los casos son indiferentes. La conclusión integral de SN-001 permanece abierta."
         }
       ],
       "sources": [
@@ -3035,6 +3363,45 @@ window.SN_STUDIES = {
             {
               "title": "Colosenses 3",
               "url": "https://ebible.org/spaRV1909/COL03.htm"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.05: fuente y alcance",
+          "text": "Cuatro expedientes privados SN-IA-01-INTERLINEAL-1, Interlineal LBLA 09.6.5 y Strong español: lectura de 72 coordenadas, cotejo de secuencias y selección de formas y códigos. No se publican JSON, definiciones privadas ni identificadores criptográficos. No se afirma cotejo de manuscritos, certificación individual de alineaciones ni resolución de las discrepancias entre la secuencia española y griega. Los capítulos siguientes sirven para consulta."
+        },
+        {
+          "kind": "links",
+          "label": "SN-001.05: capítulos de consulta",
+          "items": [
+            {
+              "title": "Romanos 14",
+              "url": "https://ebible.org/spaRV1909/ROM14.htm"
+            },
+            {
+              "title": "1 Corintios 6",
+              "url": "https://ebible.org/spaRV1909/1CO06.htm"
+            },
+            {
+              "title": "1 Corintios 8",
+              "url": "https://ebible.org/spaRV1909/1CO08.htm"
+            },
+            {
+              "title": "1 Corintios 10",
+              "url": "https://ebible.org/spaRV1909/1CO10.htm"
+            },
+            {
+              "title": "Gálatas 5",
+              "url": "https://ebible.org/spaRV1909/GAL05.htm"
+            },
+            {
+              "title": "1 Pedro 2",
+              "url": "https://ebible.org/spaRV1909/1PE02.htm"
+            },
+            {
+              "title": "Santiago 4",
+              "url": "https://ebible.org/spaRV1909/JAS04.htm"
             }
           ]
         }
