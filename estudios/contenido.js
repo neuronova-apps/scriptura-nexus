@@ -3,19 +3,19 @@
 // Ejemplo de formato: "SN-001": {status:"draft",sections:{answer:"Texto...",sources:"Referencias..."}}
 window.SN_STUDIES = {
   "SN-001": {
-    "status": "draft",
+    "status": "published",
     "revisedAt": "2026-12-16",
     "blocks": {
       "answer": [
         {
           "kind": "text",
-          "label": "Respuesta general provisional: ¿tatuarse es pecado?",
-          "text": "Los pasajes examinados hasta el momento no bastan para sostener que todo tatuaje contemporáneo constituye pecado por el solo acto de tatuarse. Levítico 19:28 contiene una prohibición explícita de sajaduras por causa de un fallecido y otra de marcas o inscripciones corporales, dirigida a Israel. Levítico 21:5, Deuteronomio 14:1-2 y 1 Reyes 18:28 permiten reconocer contextos de incisiones vinculados al duelo, la santidad sacerdotal y el culto a Baal; ninguno de estos paralelos reproduce la expresión hebrea de la segunda cláusula de Levítico 19:28. La aplicación de esa disposición a los tatuajes cotidianos actuales sigue en investigación."
+          "label": "Respuesta final: ¿tatuarse es pecado?",
+          "text": "No se ha establecido bíblicamente que tatuarse sea pecado por el solo hecho de llevar o producir una marca corporal. Levítico 19:28 sí prohíbe las inscripciones corporales a Israel, en una segunda cláusula que no expresa su finalidad particular. La aplicación universal de esa disposición al cristiano no se demuestra por su sola presencia en la Ley mosaica. El Nuevo Testamento afirma la autoridad de las Escrituras, la nueva relación con Dios bajo Cristo y la responsabilidad moral sobre el cuerpo. Un tatuaje ordinario puede ser objeto de discernimiento personal si no contradice un mandato o principio bíblico; esto no autoriza todos los tatuajes. El contenido, significado, motivación, cuidado corporal, conciencia y efectos previsibles deben valorarse. La abstención por convicción o prudencia es legítima y merece respeto."
         },
         {
           "kind": "text",
-          "label": "Qué se puede concluir y qué sigue pendiente",
-          "text": "Las seis unidades temáticas y la contrastación integral han sido desarrolladas. La insuficiencia de evidencia para establecer una prohibición general no constituye aprobación divina ni permiso automático. Se distingue el acto de tatuarse de su contenido, motivación, significado y finalidad. Quedan la revisión final de evidencias, las reservas históricas y textuales y la conclusión de SN-001.08. No se juzga la condición espiritual ni la salvación de las personas."
+          "label": "Alcance de la conclusión y reservas",
+          "text": "Dictamen de cierre: conforme con reservas. C06 (aplicación condicionada), respaldo sólido 4/5, para el método de discernimiento; no para la licitud automática de cada caso. C02, 5/5, para la prohibición textual dirigida a Israel. La finalidad histórica precisa de la segunda cláusula y la continuidad normativa de esa disposición particular no quedan establecidas de manera inequívoca. No se afirma derogación expresa ni permiso explícito del Nuevo Testamento. Se publica la respuesta delimitada; no se juzga la salvación ni la condición espiritual de las personas. Los análisis previos se conservan como trayectoria de investigación; las indicaciones de pendiente en sus conclusiones históricas no representan tareas obligatorias nuevas."
         },
         {
           "kind": "text",
@@ -213,7 +213,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Referencias cruzadas del mapa",
-          "text": "Levítico 19:28, 21:5, Deuteronomio 14:1-2 y 1 Reyes 18:28 se han examinado. En la unidad complementaria del Nuevo Testamento se examinaron individualmente 1 Corintios 6:13, 19-20; 3:16-17; Romanos 12:1; 2 Corintios 6:16 y 1 Tesalonicenses 5:23. Los demás versículos de contexto no cuentan como cobertura individual. Se examinaron además los 75 versículos de los trece rangos de SN-001.03 sobre Ley y nuevo pacto. La cobertura acumulada es de 88 coordenadas, sin contar duplicaciones documentales ni otros pasajes de contexto."
+          "text": "Cobertura final registrada: 202 versículos únicos, 42 relaciones cruzadas analizadas. Se corrigieron los identificadores de Hebreos en dos relaciones y dos rangos. Los pasajes consultados únicamente como contexto no se suman al total."
         },
         {
           "kind": "text",
@@ -1811,6 +1811,57 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-001.06: reservas de alineación",
           "text": "En 1 S 16:7 hay 13 marcadores parciales (1,11,13,15,21,23,26,29,30,31,32,35,36), incluidos prefijos, artículos, sufijo y componentes de una expresión compuesta. El grupo relativo a los ojos contiene H5869 entre los nodos reservados, no como Strong asignado al marcador; no se reconstruye la alineación. En Mt 23:25,27,28 los marcadores parciales contienen ἔσωθεν; en Col 2:22 contienen εἰς. Se preservan las 17 incidencias sin completar automáticamente. αἰδοῦς y ἀνομίας tienen cotejo múltiple; ἐθελοθρησκίᾳ tiene cotejo diferente. Se conserva la forma y el código exportados, sin considerar las diferencias prueba automática de error. No se realizó cotejo independiente de manuscritos ni ediciones."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.08: reauditación del corpus exportado",
+          "text": "Se procesaron nuevamente los 12 JSON disponibles de SN-001.02 a .06: 201 coordenadas solicitadas, 197 distintas, 203 apariciones documentales, 3.416 marcadores, 3.291 completos y 125 parciales (96,34 % completos). Cotejos Strong: 2.691 exactos, 102 normalizados, 282 diferentes, 216 múltiples. Las repeticiones entre unidades son 2 Co 6:16 y 1 Co 6:13,19-20; las dos apariciones adicionales dentro de un expediente son de 1 Co 9:20-21. Los cinco versículos iniciales de SN-001.01 se revisaron mediante los registros previos y cotejo externo selectivo del pasaje principal, no mediante esos JSON. Los 12 archivos comparten esquema, procedencia y pareja de huellas declaradas; esto no verifica criptográficamente el material original cifrado ni certifica semánticamente todas las alineaciones."
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.08: revisión selectiva de variantes y diferencias",
+          "headers": [
+            "Pasaje",
+            "Resultado",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Lv 19:28",
+              "El hebreo presenta dos cláusulas negativas; לָנֶפֶשׁ se expresa en la primera. La segunda contiene כְּתֹבֶת קַעֲקַע; el término קַעֲקַע tiene una sola aparición bíblica.",
+              "La técnica y finalidad exactas no se deducen solo de la gramática."
+            ],
+            [
+              "1 Co 6:20",
+              "La cláusula sobre el espíritu aparece en tradiciones textuales representadas por NKJV y no en NET/NIV. Ambas lecturas conservan la exhortación corporal.",
+              "No identifica la edición exacta de los marcadores de SN ni repara la alineación."
+            ],
+            [
+              "1 Co 10:28",
+              "La repetición de la afirmación sobre la tierra y su plenitud está documentada como variante, presente en NKJV y ausente en NET.",
+              "La responsabilidad de conciencia se conserva en ambas."
+            ],
+            [
+              "Ro 14:21",
+              "Las expresiones adicionales sobre ofenderse y debilitarse se documentan en las notas NET como variante.",
+              "La obligación de evitar tropiezo permanece."
+            ],
+            [
+              "1 Co 9:20",
+              "La cláusula sobre no estar él mismo bajo la Ley está presente en NET; las notas registran su ausencia en otros testigos.",
+              "No depende exclusivamente de esa cláusula el argumento de SN-001.03."
+            ],
+            [
+              "Ef 5:9",
+              "Las lecturas fruto de la luz y fruto del Espíritu están documentadas en notas NET.",
+              "Ambas mantienen la orientación ética del contexto."
+            ],
+            [
+              "Col 2:23",
+              "Las notas de traducción NET muestran dificultades de sintaxis; no se hace depender la respuesta de una sola traducción de la cláusula final.",
+              "El contexto critica preceptos humanos; no identifica automáticamente Lv 19:28 con ellos."
+            ]
+          ]
         }
       ],
       "historical": [
@@ -1966,6 +2017,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Límite histórico y causal",
           "text": "La práctica de los profetas de Baal aparece dentro de una invocación religiosa. Es razonable inferir que buscaban una respuesta, pero el versículo no explica la teoría ritual de la sangre, ni demuestra que las incisiones se hicieran para inducir éxtasis o como sacrificio personal. El paralelo de Roberts apoya la comparación histórica, no una identificación de todos los ritos ni del tatuaje."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.08: alcance histórico final",
+          "text": "El artículo de Huehnergard y Liebowitz (Vetus Testamentum 63, 2013, pp. 59-77) propone una asociación de las marcas con servidumbre. Se confirma que es una hipótesis de los autores y no una finalidad explícita en Levítico. La recepción de Makkot 3:6 y la prohibición 41 de Maimónides muestran una interpretación normativa judía de las marcas. No equivalen a documentación directa de la intención de la legislación antigua ni establecen obligatoriedad cristiana. No se inspeccionaron todos los documentos primarios del antiguo Cercano Oriente; la hipótesis funeraria exclusiva y la de servidumbre exclusiva permanecen abiertas."
         }
       ],
       "exegesis": [
@@ -2346,8 +2402,8 @@ window.SN_STUDIES = {
         },
         {
           "kind": "text",
-          "label": "Referencias de trabajo pendientes",
-          "text": "Se han desarrollado las seis unidades temáticas y la contrastación integral SN-001.07. Corresponde SN-001.08: auditar las fuentes, reservas y coherencia de las evidencias antes de la conclusión definitiva."
+          "label": "Estado de las referencias al cierre",
+          "text": "Las seis unidades temáticas, la contrastación SN-001.07 y la revisión SN-001.08 se cierran con reservas documentadas. Los límites históricos y textuales no se convierten en certezas ni se requiere ampliar indefinidamente el corpus para sostener la respuesta delimitada."
         },
         {
           "kind": "text",
@@ -2371,8 +2427,8 @@ window.SN_STUDIES = {
         },
         {
           "kind": "text",
-          "label": "Secuencia de análisis complementario",
-          "text": "Se han desarrollado las seis unidades temáticas y la contrastación integral SN-001.07. Corresponde SN-001.08: auditar las fuentes, reservas y coherencia de las evidencias antes de la conclusión definitiva."
+          "label": "Secuencia de investigación concluida",
+          "text": "Las seis unidades temáticas, la contrastación SN-001.07 y la revisión SN-001.08 se cierran con reservas documentadas. Los límites históricos y textuales no se convierten en certezas ni se requiere ampliar indefinidamente el corpus para sostener la respuesta delimitada."
         },
         {
           "kind": "text",
@@ -2478,8 +2534,8 @@ window.SN_STUDIES = {
         },
         {
           "kind": "text",
-          "label": "Contraste todavía necesario",
-          "text": "Las explicaciones funeraria, idolátrica y de pertenencia a una divinidad no deben fusionarse ni tratarse como equivalentes. La investigación debe comprobar qué evidencia respalda cada propuesta y si alguna explica mejor la segunda cláusula. Todavía no se ha realizado el contraste completo con las tradiciones judía, católica, ortodoxa, protestante y pentecostal."
+          "label": "Alcance del contraste histórico y confesional",
+          "text": "SN-001.07 y SN-001.08 contrastan fuentes representativas, no un inventario exhaustivo de confesiones. Las explicaciones funeraria, idolátrica y de servidumbre se mantienen diferenciadas; ninguna reconstrucción causal se declara concluyente."
         },
         {
           "kind": "table",
@@ -2774,14 +2830,14 @@ window.SN_STUDIES = {
               "Apoya la recepción de la segunda cláusula como norma diferenciada. No resuelve su aplicación a cristianos bajo el nuevo pacto."
             ],
             [
-              "American Council of Christian Churches, resolución de 2021 (protestante conservadora)",
+              "American Council of Christian Churches, resolución de octubre de 2020 publicada en 2021 (protestante conservadora)",
               "Rechaza el tatuaje por el cuidado del templo, la modestia, la separación y el testimonio.",
               "Los deberes morales son bíblicos; la equivalencia universal entre tatuaje y deshonra, ostentación o mundanalidad necesita demostración."
             ],
             [
-              "Pentecostalism.org, Can Christians Get Tattoos? (UPCI, pentecostalismo apostólico)",
+              "Pentecostalism.org, Can Christians Get Tattoos? (artículo de perspectiva pentecostal apostólica)",
               "Desaconseja o rechaza tatuarse por la santidad corporal y la separación del mundo.",
-              "Se reconoce la obligación de santidad. La argumentación no demuestra que toda inscripción tenga el mismo carácter moral. No representa a todo el pentecostalismo ni a todas las iglesias trinitarias."
+              "Se reconoce la obligación de santidad. La argumentación no demuestra que toda inscripción tenga el mismo carácter moral. No se comprobó que el sitio sea órgano oficial de la UPCI; no se atribuye la postura a esa denominación ni al conjunto del pentecostalismo."
             ],
             [
               "George Lardas, boletín de St. Nicholas Russian Orthodox Church (2015, opinión pastoral ortodoxa local)",
@@ -3315,6 +3371,47 @@ window.SN_STUDIES = {
               "Ninguno de los dos extremos queda demostrado; las cuestiones históricas y normativas particulares siguen abiertas. No equivale al cierre final."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.08: matriz final de cierre",
+          "headers": [
+            "Subcuestión",
+            "Criterio",
+            "Grado y alcance"
+          ],
+          "rows": [
+            [
+              "Q01. ¿Qué prohíbe Lv 19:28?",
+              "C02",
+              "5/5: existencia textual de dos prohibiciones a Israel."
+            ],
+            [
+              "Q02. ¿Limita el duelo ambas cláusulas?",
+              "C07",
+              "2/5 para la tesis exclusivamente funeraria de la segunda; no se concluye que sea ajena a todo duelo."
+            ],
+            [
+              "Q03. ¿Cómo se relaciona la norma con el nuevo pacto?",
+              "C06 / C07",
+              "4/5 para la distinción de régimen y responsabilidad; continuidad particular no determinada inequívocamente."
+            ],
+            [
+              "Q04. ¿Qué papel tienen los motivos, contenido, cuerpo y conciencia?",
+              "C06",
+              "4/5 para la aplicación condicionada de los principios; no para aprobación indiscriminada."
+            ],
+            [
+              "Pregunta principal. ¿Tatuarse es pecado?",
+              "C06",
+              "4/5 para el discernimiento condicionado. No se establece una prohibición universal ni un permiso explícito."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.08: criterio de cierre y reservas",
+          "text": "La evaluación final no se calcula promediando los grados ni contando versículos a favor o en contra. Los 202 versículos registrados incluyen fundamentos indirectos. El peso de Lv 19:28 como prohibición explícita a Israel no disminuye por la cantidad de textos complementarios; el punto discutido es la aplicación particular bajo el nuevo pacto. Se considera suficiente la evidencia para publicar la respuesta delimitada, no para certificar cada campo lingüístico, reconstruir por completo la historia del tatuaje o determinar la licitud de cualquier caso individual."
         }
       ],
       "conclusions": [
@@ -3475,6 +3572,16 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Conclusión de la contrastación SN-001.07, no cierre definitivo",
           "text": "La prohibición universal y la permisión indiscriminada no quedan demostradas por la evidencia acumulada. La aplicación condicionada ofrece un marco sólido y congruente con la santidad, el señorío de Cristo, el amor y la conciencia. No depende de demostrar que la segunda cláusula de Lv 19:28 fuera exclusivamente funeraria. El estudio mantiene abiertas la finalidad histórica precisa de esa cláusula, el alcance particular de su continuidad normativa y las diferencias textuales documentadas. Se conserva el estado draft hasta la revisión final SN-001.08."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.08: conclusión final de la investigación",
+          "text": "A la pregunta si tatuarse es pecado, la evidencia examinada no establece que todo tatuaje contemporáneo constituya pecado por el acto en sí. Se reconoce sin atenuación la prohibición explícita de Levítico 19:28 dirigida a Israel. Su traslado universal a la comunidad cristiana exige una justificación que no se ha establecido; tampoco se demuestra su derogación expresa. El creyente debe examinar si una decisión concreta contradice la santidad, el señorío de Cristo, el amor, la responsabilidad corporal o la conciencia informada por las Escrituras. Un diseño ordinario no es por sí mismo prueba de pecado; un contenido o finalidad contrarios a Dios pueden motivar abstención o rechazo. Se cierra SN-001 con reservas (C06, 4/5), manteniendo abiertas las cuestiones históricas y de crítica textual identificadas. No es un juicio sobre personas ni una autorización general."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.08: estado de cierre",
+          "text": "Investigación publicada con reservas al 16 de diciembre de 2026. Las reservas comprenden 125 marcadores parciales, 498 cotejos diferentes o múltiples, la finalidad histórica de la segunda cláusula de Lv 19:28, el alcance de su continuidad particular y la falta de una auditoría semántica exhaustiva o cotejo directo de todos los manuscritos y testimonios históricos. Se preserva la posibilidad de revisión si aparecen nuevas evidencias. La publicación en el repositorio no certifica por sí sola la visualización del sitio desplegado."
         }
       ],
       "sources": [
@@ -4060,7 +4167,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "SN-001.07: fuentes y reservas de la contrastación",
-          "text": "Se releyeron las unidades y la metodología del README en el repositorio principal y se contrastaron fuentes públicas representativas. No se realizó una nueva auditoría de los JSON privados, de manuscritos ni de la totalidad de las fuentes históricas primarias. Las opiniones de iglesias o autores no se generalizan a toda una tradición. Se identificó una inconsistencia de catalogación de Hebreos (Heb en dos referencias y rangos; He en el catálogo) que debe corregirse y verificar en SN-001.08; la cobertura almacenada permanece en 202 coordenadas únicas, no se afirma que todas se rendericen correctamente. No se modifican referencias en esta unidad."
+          "text": "Se releyeron las unidades y la metodología del README en el repositorio principal y se contrastaron fuentes públicas representativas. No se realizó una nueva auditoría de los JSON privados, de manuscritos ni de la totalidad de las fuentes históricas primarias. Las opiniones de iglesias o autores no se generalizan a toda una tradición. Se identificó una inconsistencia de catalogación de Hebreos (Heb en dos referencias y rangos; He en el catálogo) que debe corregirse y verificar en SN-001.08; la cobertura almacenada permanece en 202 coordenadas únicas, no se afirma que todas se rendericen correctamente. No se modifican referencias en esta unidad. En SN-001.08 se realizó la reauditoría de los doce expedientes y se corrigió el identificador de Hebreos; véase el registro final."
         },
         {
           "kind": "links",
@@ -4083,7 +4190,7 @@ window.SN_STUDIES = {
               "url": "https://accc4truth.org/2021/11/09/christians-and-tattooing/"
             },
             {
-              "title": "Pentecostalism.org (UPCI), Can Christians Get Tattoos?",
+              "title": "Pentecostalism.org, Can Christians Get Tattoos? (perspectiva apostólica; atribución institucional no comprobada)",
               "url": "https://pentecostalism.org/can-christians-get-tattoos/"
             },
             {
@@ -4107,6 +4214,52 @@ window.SN_STUDIES = {
               "url": "https://es.catholic.com/qa/the-church-on-tattoos-and-piercings"
             }
           ]
+        },
+        {
+          "kind": "links",
+          "label": "SN-001.08: fuentes verificadas para el cierre",
+          "items": [
+            {
+              "title": "Hebreo de Levítico 19:28",
+              "url": "https://biblehub.com/interlinear/leviticus/19-28.htm"
+            },
+            {
+              "title": "Concordancia de קַעֲקַע",
+              "url": "https://biblehub.com/hebrew/strongs_7085.htm"
+            },
+            {
+              "title": "Maimónides, prohibición 41, traducción de Berel Bell",
+              "url": "https://www.chabad.org/library/article_cdo/aid/940318/jewish/Negative-Commandment-41.htm"
+            },
+            {
+              "title": "Huehnergard y Liebowitz, texto del artículo",
+              "url": "https://www.academia.edu/2484431/2013_The_Biblical_Prohibition_against_Tattooing"
+            },
+            {
+              "title": "1 Corintios 6:18-20, NET/NIV/NKJV",
+              "url": "https://www.biblegateway.com/passage/?search=1+Corinthians+6%3A18-20&version=NET%3BNIV%3BNKJV"
+            },
+            {
+              "title": "1 Corintios 10, NET/NKJV y notas",
+              "url": "https://www.biblegateway.com/passage/?search=1+Corinthians+10&version=GW%3BNET%3BNIV%3BNKJV"
+            },
+            {
+              "title": "Romanos 14, NET y notas",
+              "url": "https://www.biblegateway.com/passage/?search=Romans+14&version=NET"
+            },
+            {
+              "title": "1 Corintios 9:20-22, NET y notas",
+              "url": "https://www.biblegateway.com/passage/?search=1+Corinthians+9%3A20-22&version=NET"
+            },
+            {
+              "title": "Efesios 5:9, NET y notas",
+              "url": "https://www.biblegateway.com/passage/?search=Ephesians+5%3A9&version=NET"
+            },
+            {
+              "title": "Colosenses 2:23, NET y notas",
+              "url": "https://classic.net.bible.org/verse.php?book=Col&chapter=2&theme=false&verse=23"
+            }
+          ]
         }
       ]
     },
@@ -4123,15 +4276,28 @@ window.SN_STUDIES = {
         "passages": "Levítico 19:28; 21:5; Deuteronomio 14:1-2; 1 Reyes 18:28.",
         "evidence": "La expresión hebrea לנפש está en la primera cláusula de Lv 19:28; no se repite en la segunda. Los paralelos examinan incisiones, no כתבת קעקע.",
         "answer": "La referencia al fallecido está expresada en la primera cláusula. No se ha determinado si el contexto funerario abarca también la segunda; la gramática por sí sola no resuelve la cuestión.",
-        "criteria": "Pendiente de asignación"
+        "criteria": "C07 · Interpretación abierta",
+        "support": 2,
+        "supportReason": "La tesis de una restricción exclusivamente funeraria de la segunda cláusula tiene respaldo limitado. La presencia del complemento en la primera cláusula es clara; la finalidad de la segunda no lo es."
       },
       "Q03": {
         "passages": "Mateo 5:17-20; Hechos 15:1-29; Romanos 6:14-15; 7:4-6; 10:4; 3:31; 13:8-10; Gálatas 3:23-25; 5:1-6; Colosenses 2:14-17; Hebreos 8:6-13; 7:11-19; 1 Corintios 9:20-21.",
         "evidence": "Cumplimiento y confirmación de la Ley; rechazo de su imposición general a los gentiles como condición de salvación; nueva relación en Cristo, permanencia de exigencias morales y cambios concretos de pacto y sacerdocio. Cotejo selectivo de los 75 versículos con el interlineal de SN, con reservas de campos parciales.",
         "answer": "La obligatoriedad cristiana de Lv 19:28 no se deduce por su sola presencia en la legislación de Israel. La unidad no demuestra su derogación expresa ni que todo tatuaje esté permitido. Debe justificarse su aplicación mediante el contexto y los principios morales bajo Cristo.",
-        "criteria": "Pendiente de asignación definitiva"
+        "criteria": "C06 · Aplicación condicionada; C07 para la continuidad particular",
+        "support": 4,
+        "supportReason": "Convergencia de textos sobre la relación del creyente con la Ley y la responsabilidad bajo Cristo; no se transfiere este grado a una supuesta derogación explícita de Lv 19:28."
+      },
+      "Q04": {
+        "passages": "1 Co 6:12-20; 8:1-13; 10:23-33; Ro 12:1-2; 14:1-23; Gá 5:13-26; 1 P 1:14-16; 1 Ti 2:9-10; Jn 7:24.",
+        "evidence": "Santidad, pertenencia corporal a Dios, dominio propio, conciencia, amor y edificación. Ninguno de estos textos identifica toda marca corporal con pecado; tampoco otorga licencia indiscriminada.",
+        "answer": "Evaluar la conducta concreta conforme a las Escrituras, su sentido, motivo, prudencia, cuidado corporal, conciencia y efectos. Abstenerse por convicción es legítimo; una preferencia personal no se convierte en mandato universal.",
+        "criteria": "C06 · Aplicación condicionada",
+        "support": 4,
+        "supportReason": "Convergencia de principios bíblicos relevantes; no es permiso explícito para cualquier tatuaje."
       }
-    }
+    },
+    "publishedAt": "2026-12-16"
   }
 };
 
