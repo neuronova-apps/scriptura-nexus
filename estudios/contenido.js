@@ -4,7 +4,7 @@
 window.SN_STUDIES = {
   "SN-001": {
     "status": "draft",
-    "revisedAt": "2026-12-15",
+    "revisedAt": "2026-12-16",
     "blocks": {
       "answer": [
         {
@@ -15,12 +15,17 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Qué se puede concluir y qué sigue pendiente",
-          "text": "La insuficiencia de evidencia para establecer una prohibición general no constituye aprobación divina ni permiso automático. Tampoco corresponde afirmar que todo tatuaje tiene un significado funerario o idolátrico. El estudio distingue el acto de tatuarse de su contenido, motivación, significado y finalidad. Queda por examinar el alcance histórico de Levítico 19:28, la relación con el nuevo pacto y los principios de conveniencia, libertad, conciencia y responsabilidad. El análisis de la santidad corporal ya cuenta con una unidad complementaria provisional. La finalidad es comprender la enseñanza bíblica y orientar el discernimiento, no juzgar la condición espiritual ni determinar la salvación o condenación de las personas."
+          "text": "La insuficiencia de evidencia para establecer una prohibición general no constituye aprobación divina ni permiso automático. Tampoco corresponde afirmar que todo tatuaje tiene un significado funerario o idolátrico. El estudio distingue el acto de tatuarse de su contenido, motivación, significado y finalidad. Queda por examinar el alcance histórico de Levítico 19:28 y los principios de conveniencia, libertad, conciencia y responsabilidad. La santidad corporal y la relación con el nuevo pacto cuentan con unidades complementarias provisionales. La finalidad es comprender la enseñanza bíblica y orientar el discernimiento, no juzgar la condición espiritual ni determinar la salvación o condenación de las personas."
         },
         {
           "kind": "text",
           "label": "El cuerpo como templo de Dios: resultado parcial del Nuevo Testamento",
           "text": "Los seis pasajes examinados enseñan pertenencia a Dios, santidad, consagración y responsabilidad sobre el cuerpo, así como la santidad de la comunidad y la incompatibilidad con la idolatría. Ninguno identifica toda inscripción corporal con profanación. Abstenerse por convicción o prudencia es legítimo; convertir esa decisión en prohibición universal exige demostrar la relación moral con el acto concreto. Este resultado no resuelve todavía la continuidad de Levítico 19:28 bajo el nuevo pacto."
+        },
+        {
+          "kind": "text",
+          "label": "Ley mosaica y nuevo pacto: resultado de la unidad SN-001.03",
+          "text": "La autoridad de la Escritura permanece, pero el Nuevo Testamento distingue la relación del creyente con la Ley mosaica de su sujeción moral a Cristo. Hechos 15 rechaza imponer a los gentiles la observancia general de la Ley como condición de salvación e incorporación; Hebreos reconoce un nuevo pacto y cambios sacerdotales. Mateo 5 y Romanos 3 impiden equiparar esta transformación con la invalidación de la revelación. La prohibición de Lv 19:28 no puede trasladarse automáticamente como obligación universal, ni declararse expresamente derogada por los textos examinados. Su naturaleza y aplicación siguen requiriendo discernimiento bíblico."
         }
       ],
       "concepts": [
@@ -142,7 +147,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Referencias cruzadas del mapa",
-          "text": "Levítico 19:28, 21:5, Deuteronomio 14:1-2 y 1 Reyes 18:28 se han examinado. En la unidad complementaria del Nuevo Testamento se examinaron individualmente 1 Corintios 6:13, 19-20; 3:16-17; Romanos 12:1; 2 Corintios 6:16 y 1 Tesalonicenses 5:23. Los demás versículos de contexto no cuentan como cobertura individual."
+          "text": "Levítico 19:28, 21:5, Deuteronomio 14:1-2 y 1 Reyes 18:28 se han examinado. En la unidad complementaria del Nuevo Testamento se examinaron individualmente 1 Corintios 6:13, 19-20; 3:16-17; Romanos 12:1; 2 Corintios 6:16 y 1 Tesalonicenses 5:23. Los demás versículos de contexto no cuentan como cobertura individual. Se examinaron además los 75 versículos de los trece rangos de SN-001.03 sobre Ley y nuevo pacto. La cobertura acumulada es de 88 coordenadas, sin contar duplicaciones documentales ni otros pasajes de contexto."
         },
         {
           "kind": "text",
@@ -243,6 +248,68 @@ window.SN_STUDIES = {
               "1 Tesalonicenses 5:23",
               "5:12-24: exhortaciones y petición de santificación.",
               "La integridad moral y espiritual no equivale a ausencia de marcas físicas."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.03: fundamentos bíblicos sobre Ley y nuevo pacto",
+          "headers": [
+            "Pasaje",
+            "Función en la investigación"
+          ],
+          "rows": [
+            [
+              "Mateo 5:17-20",
+              "Autoridad y cumplimiento de la Ley y los Profetas"
+            ],
+            [
+              "Hechos 15:1-29",
+              "Controversia sobre salvación, circuncisión y Ley de Moisés"
+            ],
+            [
+              "Romanos 6:14-15",
+              "Gracia y dominio del pecado"
+            ],
+            [
+              "Romanos 7:4-6",
+              "Muerte a la Ley y novedad del Espíritu"
+            ],
+            [
+              "Romanos 10:4",
+              "Cristo, Ley y justicia por la fe"
+            ],
+            [
+              "Gálatas 3:23-25",
+              "Función histórico-redentora de la Ley"
+            ],
+            [
+              "Gálatas 5:1-6",
+              "Libertad, circuncisión y justificación"
+            ],
+            [
+              "Colosenses 2:14-17",
+              "Cancelación de deuda y disposiciones religiosas"
+            ],
+            [
+              "Hebreos 8:6-13",
+              "Nuevo pacto y leyes interiorizadas"
+            ],
+            [
+              "Romanos 3:31",
+              "La fe confirma la Ley"
+            ],
+            [
+              "Romanos 13:8-10",
+              "Amor como cumplimiento de la Ley"
+            ],
+            [
+              "1 Corintios 9:20-21",
+              "Distinción entre Ley mosaica y sujeción a Cristo"
+            ],
+            [
+              "Hebreos 7:11-19",
+              "Cambio de sacerdocio y disposición legal"
             ]
           ]
         }
@@ -982,6 +1049,176 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Observaciones y reservas textuales",
           "text": "En 1 Corintios 6:20 la secuencia española exportada contiene una cláusula adicional relativa al espíritu, sin marcadores griegos correspondientes al final de la secuencia. Se registra como discrepancia que requiere cotejo de ediciones; no se reconstruye la cláusula griega ni se atribuye su origen a una edición determinada sin comprobación. En 1 Corintios 6:13 cuatro marcadores son parciales (13–16), fuera de la cláusula central sobre la finalidad del cuerpo. Las diferencias de lema pueden corresponder a convenciones de lematización o a formas flexionadas, no necesariamente a errores."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.03: procedencia y cotejo documental",
+          "text": "Cuatro expedientes privados SN-IA-01-INTERLINEAL-1 del 16 de diciembre de 2026, Interlineal LBLA 09.6.5 y Strong español. Los 75 versículos coinciden con la selección prevista y comparten identificadores de manifiesto y auditoría. Se contabilizaron 1.366 marcadores de apariciones documentales: 1.320 completos (96,63 %) y 46 parciales. Entre los cotejos Strong exportados: 1.085 exactos, 46 normalizados, 103 diferentes y 86 múltiples. Dos apariciones de cada uno de 1 Co 9:20-21 reproducen la misma secuencia, por lo que los 40 marcadores duplicados cuentan para la auditoría documental, no como versículos adicionales. Los campos son candidatos, no una certificación de todas las alineaciones."
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.03: formas y códigos cotejados con el interlineal de SN",
+          "headers": [
+            "Pasaje",
+            "Forma griega",
+            "Strong",
+            "Morfología exportada",
+            "Sentido contextual"
+          ],
+          "rows": [
+            [
+              "Mt 5:17",
+              "καταλῦσαι / πληρῶσαι",
+              "G2647 / G4137",
+              "VAAN / VAAN",
+              "Abolir / cumplir; dos infinitivos aoristos activos."
+            ],
+            [
+              "Mt 5:19",
+              "λύσῃ / ἐντολῶν",
+              "G3089 / G1785",
+              "VAAS3S / NGPF",
+              "Anular / mandamientos."
+            ],
+            [
+              "Hch 15:5",
+              "δεῖ / τηρεῖν / νόμον",
+              "G1163 / G5083 / G3551",
+              "VPAI3S / VPAN / NASM",
+              "Necesidad de observar la Ley, en la propuesta controvertida."
+            ],
+            [
+              "Hch 15:10-11",
+              "ζυγὸν / χάριτος",
+              "G2218 / G5485",
+              "NASM / NGSF",
+              "Yugo / gracia."
+            ],
+            [
+              "Hch 15:28",
+              "βάρος",
+              "G922",
+              "NASN",
+              "Carga."
+            ],
+            [
+              "Ro 6:14",
+              "κυριεύσει / χάριν",
+              "G2961 / G5485",
+              "VFAI3S / NASF",
+              "Dominará / gracia."
+            ],
+            [
+              "Ro 6:15",
+              "ἁμαρτήσωμεν",
+              "G264",
+              "VAAS1P",
+              "Pecar; pregunta en subjuntivo."
+            ],
+            [
+              "Ro 7:4,6",
+              "ἐθανατώθητε / κατηργήθημεν",
+              "G2289 / G2673",
+              "VAPI2P / VAPI1P",
+              "Fueron hechos morir / fuimos liberados."
+            ],
+            [
+              "Ro 7:6",
+              "καινότητι / γράμματος",
+              "G2538 / G1121",
+              "NDSF / NGSN",
+              "Novedad / letra."
+            ],
+            [
+              "Ro 10:4",
+              "τέλος",
+              "G5056",
+              "NNSN",
+              "Fin, meta o culminación."
+            ],
+            [
+              "Gá 3:24-25",
+              "παιδαγωγὸς / παιδαγωγόν",
+              "G3807 / G3807",
+              "NNSM / NASM",
+              "Tutor o custodio."
+            ],
+            [
+              "Gá 3:24",
+              "δικαιωθῶμεν",
+              "G1344",
+              "VAPS1P",
+              "Seamos justificados."
+            ],
+            [
+              "Gá 5:1,3,4",
+              "ἐλευθερίᾳ / ὀφειλέτης / δικαιοῦσθε",
+              "G1657 / G3781 / G1344",
+              "NDSF / NNSM / VPPI2P",
+              "Libertad / obligado / son justificados."
+            ],
+            [
+              "Col 2:14",
+              "χειρόγραφον / δόγμασιν",
+              "G5498 / G1378",
+              "NASN / NDPN",
+              "Documento de deuda / disposiciones."
+            ],
+            [
+              "Col 2:16-17",
+              "κρινέτω / σκιὰ / σῶμα",
+              "G2919 / G4639 / G4983",
+              "VPAM3S / NNSF / NNSN",
+              "Juzgue / sombra / cuerpo o realidad."
+            ],
+            [
+              "Heb 8:6,10",
+              "διαθήκης / μεσίτης / ἐπιγράψω",
+              "G1242 / G3316 / G1924",
+              "NGSF / NNSM / VFAI1S",
+              "Pacto / mediador / escribiré sobre."
+            ],
+            [
+              "Heb 8:13",
+              "πεπαλαίωκεν / παλαιούμενον",
+              "G3822 / G3822",
+              "VRAI3S / VPPP-SNN",
+              "Ha hecho anticuado / que envejece."
+            ],
+            [
+              "Ro 3:31",
+              "καταργοῦμεν / ἱστάνομεν",
+              "G2673 / G2476",
+              "VPAI1P / VPAI1P",
+              "Invalidamos / confirmamos."
+            ],
+            [
+              "Ro 13:8,10",
+              "πεπλήρωκεν / πλήρωμα",
+              "G4137 / G4138",
+              "VRAI3S / NNSN",
+              "Ha cumplido / cumplimiento."
+            ],
+            [
+              "1 Co 9:21",
+              "ἄνομος / ἔννομος",
+              "G459 / G1772",
+              "JNSM / JNSM",
+              "Sin ley / sujeto a ley."
+            ],
+            [
+              "Heb 7:12,18",
+              "μετάθεσις / ἀθέτησις",
+              "G3331 / G115",
+              "NNSF / NNSF",
+              "Cambio / anulación en contexto sacerdotal."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Reservas lingüísticas de SN-001.03",
+          "text": "Se encuentran formas griegas visibles sin todos sus campos asociados, entre ellas οὐ μή en Mt 5:18; μὴ γένοιτο en Ro 6:15 y 3:31; εἰς en Ro 10:4 y Gá 3:24; ἀπέχεσθαι en Hch 15:20; y ἐν τῷ en Heb 8:13. La lectura de las formas y su análisis contextual se distingue de la recuperación automática de etiquetas y Strong. No se rellenaron campos privados ni se certificaron las 46 incidencias. La cláusula de 1 Co 9:20 sobre no estar bajo la Ley está presente en ambas apariciones; no se hace una afirmación sobre otras ediciones sin cotejarlas. El español de Col 2:17 mantiene cuerpo, mientras realidad es una glosa interpretativa por su contraste con sombra."
         }
       ],
       "historical": [
@@ -1337,6 +1574,71 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "1 Tesalonicenses 5:23: santificación integral",
           "text": "Los optativos ἁγιάσαι y τηρηθείη expresan la petición de santificación y preservación de los creyentes. La integridad expresada por ὁλόκληρον y la condición irreprensible expresada por ἀμέμπτως se interpretan en el contexto de la venida de Cristo y las exhortaciones morales del capítulo. No se establece una exigencia estética de piel sin marcas, cicatrices o modificaciones."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.03 · Mateo 5:17-20: Autoridad y cumplimiento de la Ley y los Profetas",
+          "text": "En 5:17 se contraponen καταλῦσαι y πληρῶσαι (G2647 y G4137), ambos infinitivos aoristos activos. Los dos límites temporales de 5:18 y la referencia a los mandamientos en 5:19 impiden leer el cumplimiento como desprecio de las Escrituras. El versículo 20 exige una justicia superior. El cumplimiento no se identifica automáticamente con la permanencia de cada disposición bajo las mismas condiciones jurídicas; el texto tampoco deroga expresamente Levítico 19:28."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.03 · Hechos 15:1-29: Controversia sobre salvación, circuncisión y Ley de Moisés",
+          "text": "En 15:1 la circuncisión se exige para la salvación; 15:5 añade guardar la Ley de Moisés (δεῖ ... τηρεῖν τὸν νόμον Μωϋσέως). En 15:6-11 Pedro apela al don del Espíritu, la fe y la salvación por gracia, y caracteriza la carga como yugo; 15:12-18 presenta la obra entre los gentiles y el testimonio profético. En 15:19-21 Santiago propone no dificultar su conversión y prescribe abstenciones; la lectura sabática de Moisés en 15:21 explica el contexto, pero no contiene una orden expresa de aprender progresivamente toda la Ley. En 15:22-29 la carta rechaza la perturbación causada por quienes no recibieron esa instrucción apostólica y dispone no imponer una carga mayor que las exigencias indicadas. No hay una orden general de circuncisión y observancia mosaica para los gentiles. La lista de 15:29 no es un catálogo exhaustivo de moral cristiana; la ausencia del tatuaje no equivale a permiso. La relación de las abstenciones con Lv 17-18 requiere estudio específico."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.03 · Romanos 6:14-15: Gracia y dominio del pecado",
+          "text": "El futuro κυριεύσει expresa dominio; ὑπὸ νόμον y ὑπὸ χάριν contrastan dos condiciones. El subjuntivo ἁμαρτήσωμεν plantea si esa libertad permite pecar; μὴ γένοιτο lo rechaza. La gracia no elimina las obligaciones morales. Antes de aplicar esta advertencia a tatuarse debe justificarse que esa práctica concreta constituye pecado."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.03 · Romanos 7:4-6: Muerte a la Ley y novedad del Espíritu",
+          "text": "ἐθανατώθητε (7:4) y κατηργήθημεν (7:6) son aoristos indicativos pasivos. El creyente ha muerto a la Ley mediante Cristo para pertenecer al Resucitado y dar fruto; 7:5 contrasta la condición anterior y 7:6 el nuevo servicio. La construcción ἀπὸ τοῦ νόμου expresa liberación de esa relación. No implica que la Ley sea mala (cf. 7:12, contexto no contabilizado). El traslado de una prohibición mosaica requiere justificar su aplicación bajo Cristo."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.03 · Romanos 10:4: Cristo, Ley y justicia por la fe",
+          "text": "τέλος (G5056) puede denotar fin, meta o culminación; la expresión εἰς δικαιοσύνην παντὶ τῷ πιστεύοντι limita el énfasis a la justicia para todo creyente. El término aislado no demuestra ni la abolición de todos los preceptos ni su continuidad jurídica absoluta. La pertinencia para el tatuaje es complementaria."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.03 · Gálatas 3:23-25: Función histórico-redentora de la Ley",
+          "text": "La custodia anterior a la llegada de la fe (3:23) se explica mediante παιδαγωγός (3:24), figura de tutela, no exactamente un profesor moderno. La finalidad expresada por ἵνα ἐκ πίστεως δικαιωθῶμεν es la justificación por fe. En 3:25 οὐκέτι ... ἐσμεν expresa que ya no se permanece bajo el tutor. El valor revelador y moral de la Ley no se deduce únicamente de la metáfora; tampoco la clasificación de Lv 19:28."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.03 · Gálatas 5:1-6: Libertad, circuncisión y justificación",
+          "text": "La exhortación de 5:1 introduce la advertencia de 5:2-4: quien adopta la circuncisión en el régimen de justificación legal se hace ὀφειλέτης de cumplir toda la Ley. El versículo 4 precisa la búsqueda de justificación en la Ley; 5:5-6 contrapone la esperanza por fe y la fe que actúa mediante el amor. No se condena por sí misma toda circuncisión física ni se identifica toda obligación moral con legalismo. Imponer una norma como requisito de justificación es distinto de demostrar su aplicación ética."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.03 · Colosenses 2:14-17: Cancelación de deuda y disposiciones religiosas",
+          "text": "χειρόγραφον designa un documento de deuda; τοῖς δόγμασιν vincula el documento con disposiciones, sin identificarlo lingüísticamente con la totalidad de la Torá. Los versículos 14-15 relacionan la cruz con cancelación de deuda y triunfo sobre poderes; 16 prohíbe el juicio por alimentos, bebida, fiestas, lunas nuevas y sábados. La metáfora σκιὰ / σῶμα de 17 contrasta sombra y realidad vinculada a Cristo. El pasaje no incluye marcas corporales ni demuestra que toda regulación mosaica tenga la misma naturaleza."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.03 · Hebreos 8:6-13: Nuevo pacto y leyes interiorizadas",
+          "text": "El ministerio superior de Cristo se vincula con un pacto mejor (8:6-7); la cita de Jeremías 31:31-34 en 8:8-12 contrasta el pacto del éxodo con el nuevo, la relación con Dios y el perdón. En 8:10 νόμους μου y ἐπιγράψω expresan las leyes divinas inscritas en el corazón, metáfora de interiorización y no tatuaje físico. πεπαλαίωκεν (8:13), perfecto indicativo activo, presenta al primero como anticuado; lo que envejece está próximo a desaparecer. El cambio de pacto no equivale a ausencia de voluntad moral divina. No clasifica cada norma del antiguo pacto."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.03 · Romanos 3:31: La fe confirma la Ley",
+          "text": "καταργοῦμεν y ἱστάνομεν son presentes indicativos activos en primera persona plural. Pablo rechaza invalidar la Ley mediante la fe; debe distinguirse su función en el argumento de justificación de la cuestión de la obligatoriedad jurídica de cada precepto. La confirmación de la Ley no establece por sí sola que Lv 19:28 se aplique en idénticos términos a los cristianos."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.03 · Romanos 13:8-10: Amor como cumplimiento de la Ley",
+          "text": "πεπλήρωκεν en 13:8 es perfecto indicativo activo; 13:9 cita mandamientos contra adulterio, homicidio, robo y codicia, y los recapitula en el amor al prójimo. πλήρωμα en 13:10 relaciona el cumplimiento con no hacer mal al prójimo. Existe continuidad moral real sin que se deduzca de ello la permanencia jurídica de toda disposición. El amor orienta la evaluación del tatuaje, pero no agota la santidad personal."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.03 · 1 Corintios 9:20-21: Distinción entre Ley mosaica y sujeción a Cristo",
+          "text": "En el contexto de adaptación misionera, 9:20 distingue la conducta como quien está bajo la Ley de la condición del propio Pablo: μὴ ὢν αὐτὸς ὑπὸ νόμον. El versículo 21 contrapone ἄνομος θεοῦ y ἔννομος Χριστοῦ; no estar bajo el régimen mosaico no significa ausencia de obligación divina. Las dos apariciones del expediente contienen la misma cláusula; la duplicación no equivale a dos testigos textuales independientes. La relación normativa con Cristo orienta la aplicación de Lv 19:28."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.03 · Hebreos 7:11-19: Cambio de sacerdocio y disposición legal",
+          "text": "La cuestión de la perfección bajo el sacerdocio levítico (7:11) lleva a la necesidad de νόμου μετάθεσις (7:12). Los versículos 13-17 fundamentan el sacerdocio de Cristo en su procedencia de Judá y la vida indestructible, conforme al orden de Melquisedec. En 7:18-19 ἀθέτησις de un mandamiento anterior se relaciona con su incapacidad para perfeccionar y con una mejor esperanza. El cambio legal es explícito en su contexto sacerdotal; no se extiende indiscriminadamente a todos los mandamientos ni a Lv 19:28."
         }
       ],
       "hermeneutics": [
@@ -1348,7 +1650,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Referencias de trabajo pendientes",
-          "text": "Mateo 5:17-20, Hechos 15:19-29, Romanos 14, 1 Corintios 10:23-33 y Gálatas 5:13-26 permanecen como referencias preliminares. En 1 Corintios 6:12-20 se examinaron individualmente 6:13 y 6:19-20; el resto de la unidad requiere desarrollo individual."
+          "text": "Mateo 5:17-20 y Hechos 15:1-29 ya cuentan con análisis de la unidad SN-001.03. En 1 Corintios 6:12-20 se examinaron individualmente 6:13 y 6:19-20. Permanecen pendientes Romanos 14, 1 Corintios 10:23-33 y Gálatas 5:13-26, entre otros textos de aplicación moral."
         },
         {
           "kind": "text",
@@ -1373,12 +1675,17 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Secuencia de análisis complementario",
-          "text": "Se ha iniciado la unidad de 1 Corintios 6:12-20 mediante el análisis individual de 6:13, 19-20, junto con 1 Corintios 3:16-17, Romanos 12:1, 2 Corintios 6:16 y 1 Tesalonicenses 5:23. Quedan por desarrollar los demás versículos pertinentes de 1 Corintios 6, Mateo 5:17-20 y Hechos 15:1-29 (Ley y gentiles), 1 Corintios 10:23-33 (conveniencia y edificación), Romanos 14 (conciencia y juicio), Gálatas 5:13-26 (libertad responsable) y Colosenses 3:5-10 (contenido y motivaciones). No se incorporarán textos remotos únicamente para justificar una posición."
+          "text": "Se completaron provisionalmente las unidades sobre el cuerpo y sobre Ley y nuevo pacto. Quedan por examinar los demás versículos pertinentes de 1 Corintios 6, la santidad y separación, 1 Corintios 10:23-33, Romanos 14, Gálatas 5:13-26, Colosenses 3:5-10 y los pasajes pertinentes sobre apariencia e identidad. No se incorporarán textos remotos únicamente para justificar una posición."
         },
         {
           "kind": "text",
           "label": "Alcance de los principios de santidad corporal",
           "text": "El paso del mandato de glorificar a Dios con el cuerpo a la prohibición de todo tatuaje exige una premisa adicional: que cualquier tatuaje contradiga necesariamente ese mandato. Los seis pasajes no suministran dicha premisa. Tampoco su silencio equivale a permiso universal. La evaluación debe considerar significado, finalidad, motivación, responsabilidad y la relación con el nuevo pacto."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.03: autoridad reveladora y obligación bajo el pacto",
+          "text": "Mateo 5 y Romanos 3 afirman el valor de la Ley; Hechos 15, Romanos 6-7, Gálatas 3-5, 1 Corintios 9 y Hebreos distinguen condiciones del creyente bajo Cristo. Romanos 13 muestra continuidad de mandamientos morales. Colosenses 2 y Hebreos 7 muestran cambios de aplicación en ámbitos concretos. El criterio no es descartar el Antiguo Testamento ni trasladarlo íntegramente sin atender al nuevo pacto. La naturaleza de la prohibición de Lv 19:28 requiere argumentación contextual y canónica; no se ha demostrado que sea exclusivamente ritual, ni que toda marca actual sea necesariamente inmoral."
         }
       ],
       "positions": [
@@ -1566,6 +1873,32 @@ window.SN_STUDIES = {
               "El texto aborda inmoralidad sexual; otras aplicaciones requieren argumentación."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.03: contraste de modelos interpretativos",
+          "headers": [
+            "Posición",
+            "Fundamento",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Continuidad de las disposiciones mosaicas",
+              "Mt 5:17-20; Ro 3:31: autoridad de la Ley.",
+              "Debe explicar los cambios reconocidos en Hch 15, Col 2 y Heb 7-8; no basta afirmar que cumplir implica repetir cada norma."
+            ],
+            [
+              "Distinción moral, ceremonial y civil",
+              "Reconoce continuidad ética y cumplimiento de normas cultuales o históricas.",
+              "La clasificación tripartita es un esquema teológico, no una lista explícita de la Biblia. La categoría de Lv 19:28 no debe presuponerse."
+            ],
+            [
+              "Cumplimiento de la Ley bajo el nuevo pacto",
+              "Hch 15; Ro 7; Gá 3; 1 Co 9; Heb 8: nueva relación con Dios por Cristo.",
+              "Debe justificar criterios consistentes de continuidad moral. El cambio de pacto no convierte el silencio en autorización."
+            ]
+          ]
         }
       ],
       "evidence": [
@@ -1716,6 +2049,57 @@ window.SN_STUDIES = {
               "Pendiente la evaluación canónica y del nuevo pacto."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.03: matriz de afirmaciones verificadas",
+          "headers": [
+            "Afirmación",
+            "Evaluación",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Jesús vino a cumplir la Ley; la fe no la invalida.",
+              "Explícita (Mt 5:17; Ro 3:31).",
+              "No establece continuidad jurídica idéntica de cada norma."
+            ],
+            [
+              "Los gentiles deben circuncidarse y guardar la Ley para salvarse.",
+              "Rechazada en el marco de Hch 15:1-29.",
+              "La carta no agota toda enseñanza moral."
+            ],
+            [
+              "La gracia permite pecar.",
+              "Rechazada (Ro 6:15).",
+              "Debe demostrarse que una conducta constituye pecado."
+            ],
+            [
+              "La relación del creyente con la Ley cambia bajo Cristo.",
+              "Sustentada por Ro 7:4-6; Gá 3:23-25; 1 Co 9:20-21.",
+              "No elimina la voluntad moral divina."
+            ],
+            [
+              "Los mandamientos de amor y responsabilidad siguen vigentes.",
+              "Sustentada por Ro 13:8-10; Heb 8:10.",
+              "No clasifica de manera automática todas las normas mosaicas."
+            ],
+            [
+              "Toda disposición mosaica permanece inalterada.",
+              "No sustentada: Col 2:16-17; Heb 7:11-19 y 8:6-13 muestran cambios.",
+              "Los cambios se interpretan en su ámbito."
+            ],
+            [
+              "Lv 19:28 se reafirma o deroga expresamente como prohibición cristiana del tatuaje.",
+              "No demostrado en los trece pasajes.",
+              "La ausencia de reafirmación no prueba permiso absoluto."
+            ],
+            [
+              "Todo tatuaje es necesariamente pecado o toda marca está permitida.",
+              "No demostrado por esta unidad.",
+              "La evaluación de motivos, contenido y otros principios permanece abierta."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -1851,6 +2235,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Conclusión provisional: el cuerpo como templo de Dios",
           "text": "La pertenencia del cuerpo al Señor, la consagración y la santificación integral son enseñanzas bíblicas que orientan la evaluación moral de los tatuajes. Ninguno de los seis pasajes analizados establece que todo tatuaje sea una profanación. No puede convertirse una convicción personal de abstención en mandato universal sin evidencia adicional; tampoco puede declararse aceptable toda práctica. El alcance de Levítico 19:28 y su relación con el nuevo pacto permanecen abiertos."
+        },
+        {
+          "kind": "text",
+          "label": "Conclusión provisional de SN-001.03",
+          "text": "El Nuevo Testamento reconoce la autoridad de la revelación mosaica y distingue el régimen del antiguo pacto de la responsabilidad moral bajo Cristo. No existe fundamento suficiente en los trece pasajes para imponer automáticamente Levítico 19:28 a todos los creyentes como prohibición universal de tatuarse. Tampoco se afirma su derogación expresa. El análisis debe continuar con la naturaleza de la práctica antigua y los principios de santidad, conciencia, libertad, amor y responsabilidad aplicables al tatuaje contemporáneo. No se pronuncia juicio sobre la salvación ni la condición espiritual de las personas."
         }
       ],
       "sources": [
@@ -2248,6 +2637,69 @@ window.SN_STUDIES = {
               "url": "https://ebible.org/spaRV1909/1TH05.htm"
             }
           ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.03: fuente documental y alcance",
+          "text": "Scriptura Nexus, Interlineal LBLA 09.6.5 y Strong español, cuatro expedientes SN-IA-01-INTERLINEAL-1 de 75 coordenadas. Se cotejaron secuencias griegas y españolas y campos lingüísticos seleccionados; las glosas son síntesis propias. No se publican los expedientes, las definiciones privadas ni sus identificadores criptográficos. No se afirma una comparación independiente de manuscritos ni certificación de todos los campos. Las fuentes públicas siguientes sirven para consultar los capítulos; se mantiene pendiente el contraste exhaustivo de versiones y comentarios antes del cierre general."
+        },
+        {
+          "kind": "links",
+          "label": "SN-001.03: capítulos de consulta",
+          "items": [
+            {
+              "title": "Mateo 5",
+              "url": "https://ebible.org/spaRV1909/MAT05.htm"
+            },
+            {
+              "title": "Hechos 15",
+              "url": "https://ebible.org/spaRV1909/ACT15.htm"
+            },
+            {
+              "title": "Romanos 3",
+              "url": "https://ebible.org/spaRV1909/ROM03.htm"
+            },
+            {
+              "title": "Romanos 6",
+              "url": "https://ebible.org/spaRV1909/ROM06.htm"
+            },
+            {
+              "title": "Romanos 7",
+              "url": "https://ebible.org/spaRV1909/ROM07.htm"
+            },
+            {
+              "title": "Romanos 10",
+              "url": "https://ebible.org/spaRV1909/ROM10.htm"
+            },
+            {
+              "title": "Romanos 13",
+              "url": "https://ebible.org/spaRV1909/ROM13.htm"
+            },
+            {
+              "title": "Gálatas 3",
+              "url": "https://ebible.org/spaRV1909/GAL03.htm"
+            },
+            {
+              "title": "Gálatas 5",
+              "url": "https://ebible.org/spaRV1909/GAL05.htm"
+            },
+            {
+              "title": "Colosenses 2",
+              "url": "https://ebible.org/spaRV1909/COL02.htm"
+            },
+            {
+              "title": "Hebreos 7",
+              "url": "https://ebible.org/spaRV1909/HEB07.htm"
+            },
+            {
+              "title": "Hebreos 8",
+              "url": "https://ebible.org/spaRV1909/HEB08.htm"
+            },
+            {
+              "title": "1 Corintios 9",
+              "url": "https://ebible.org/spaRV1909/1CO09.htm"
+            }
+          ]
         }
       ]
     },
@@ -2265,6 +2717,12 @@ window.SN_STUDIES = {
         "evidence": "La expresión hebrea לנפש está en la primera cláusula de Lv 19:28; no se repite en la segunda. Los paralelos examinan incisiones, no כתבת קעקע.",
         "answer": "La referencia al fallecido está expresada en la primera cláusula. No se ha determinado si el contexto funerario abarca también la segunda; la gramática por sí sola no resuelve la cuestión.",
         "criteria": "Pendiente de asignación"
+      },
+      "Q03": {
+        "passages": "Mateo 5:17-20; Hechos 15:1-29; Romanos 6:14-15; 7:4-6; 10:4; 3:31; 13:8-10; Gálatas 3:23-25; 5:1-6; Colosenses 2:14-17; Hebreos 8:6-13; 7:11-19; 1 Corintios 9:20-21.",
+        "evidence": "Cumplimiento y confirmación de la Ley; rechazo de su imposición general a los gentiles como condición de salvación; nueva relación en Cristo, permanencia de exigencias morales y cambios concretos de pacto y sacerdocio. Cotejo selectivo de los 75 versículos con el interlineal de SN, con reservas de campos parciales.",
+        "answer": "La obligatoriedad cristiana de Lv 19:28 no se deduce por su sola presencia en la legislación de Israel. La unidad no demuestra su derogación expresa ni que todo tatuaje esté permitido. Debe justificarse su aplicación mediante el contexto y los principios morales bajo Cristo.",
+        "criteria": "Pendiente de asignación definitiva"
       }
     }
   }
