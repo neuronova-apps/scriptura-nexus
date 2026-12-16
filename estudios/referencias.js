@@ -1026,6 +1026,264 @@ export const references = [
     "limit": "No extiende la anulación a todos los mandamientos.",
     "section": "hermeneutics",
     "nature": "Relación entre Ley mosaica, nuevo pacto y responsabilidad moral"
+  },
+  {
+    "id": "SN-001-R25",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Ro",
+      "chapter": 12,
+      "verse": 2,
+      "chapterVerses": 21,
+      "label": "Romanos 12:2",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM12.htm",
+      "role": "complementary"
+    },
+    "reason": "Renovación mental y discernimiento frente a los patrones de la época.",
+    "limit": "No prohíbe toda práctica cultural compartida.",
+    "section": "hermeneutics",
+    "nature": "Santidad, separación y discernimiento moral"
+  },
+  {
+    "id": "SN-001-R26",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "1 Jn",
+      "chapter": 2,
+      "verse": 15,
+      "chapterVerses": 29,
+      "label": "1 Juan 2:15-17",
+      "chapterUrl": "https://ebible.org/spaRV1909/1JN02.htm",
+      "role": "complementary",
+      "endVerse": 17
+    },
+    "reason": "Rechazo del amor al mundo caracterizado por deseos y jactancia.",
+    "limit": "No atribuye esas motivaciones a toda persona tatuada.",
+    "section": "hermeneutics",
+    "nature": "Santidad, separación y discernimiento moral"
+  },
+  {
+    "id": "SN-001-R27",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "1 P",
+      "chapter": 1,
+      "verse": 14,
+      "chapterVerses": 25,
+      "label": "1 Pedro 1:14-16",
+      "chapterUrl": "https://ebible.org/spaRV1909/1PE01.htm",
+      "role": "complementary",
+      "endVerse": 16
+    },
+    "reason": "Santidad en toda conducta, fundada en la santidad divina.",
+    "limit": "No reafirma expresamente Lv 19:28 ni todas las disposiciones levíticas.",
+    "section": "hermeneutics",
+    "nature": "Santidad, separación y discernimiento moral"
+  },
+  {
+    "id": "SN-001-R28",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "2 Co",
+      "chapter": 6,
+      "verse": 14,
+      "chapterVerses": 18,
+      "label": "2 Corintios 6:14-18",
+      "chapterUrl": "https://ebible.org/spaRV1909/2CO06.htm",
+      "role": "complementary",
+      "endVerse": 18
+    },
+    "reason": "Separación de alianzas incompatibles con Cristo e idolatría.",
+    "limit": "No equipara toda marca corporal con idolatría.",
+    "section": "hermeneutics",
+    "nature": "Santidad, separación y discernimiento moral"
+  },
+  {
+    "id": "SN-001-R29",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "2 Co",
+      "chapter": 7,
+      "verse": 1,
+      "chapterVerses": 16,
+      "label": "2 Corintios 7:1",
+      "chapterUrl": "https://ebible.org/spaRV1909/2CO07.htm",
+      "role": "complementary"
+    },
+    "reason": "Purificación de contaminación de carne y espíritu.",
+    "limit": "No define toda modificación física como contaminación.",
+    "section": "hermeneutics",
+    "nature": "Santidad, separación y discernimiento moral"
+  },
+  {
+    "id": "SN-001-R30",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Stg",
+      "chapter": 4,
+      "verse": 4,
+      "chapterVerses": 17,
+      "label": "Santiago 4:4",
+      "chapterUrl": "https://ebible.org/spaRV1909/JAS04.htm",
+      "role": "complementary"
+    },
+    "reason": "La amistad con el mundo expresa infidelidad a Dios.",
+    "limit": "La coincidencia cultural no prueba tal lealtad.",
+    "section": "hermeneutics",
+    "nature": "Santidad, separación y discernimiento moral"
+  },
+  {
+    "id": "SN-001-R31",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Ef",
+      "chapter": 4,
+      "verse": 17,
+      "chapterVerses": 32,
+      "label": "Efesios 4:17-24",
+      "chapterUrl": "https://ebible.org/spaRV1909/EPH04.htm",
+      "role": "complementary",
+      "endVerse": 24
+    },
+    "reason": "Abandono de la antigua conducta, renovación y justicia.",
+    "limit": "No ordena eliminar marcas corporales anteriores.",
+    "section": "hermeneutics",
+    "nature": "Santidad, separación y discernimiento moral"
+  },
+  {
+    "id": "SN-001-R32",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Ef",
+      "chapter": 5,
+      "verse": 8,
+      "chapterVerses": 33,
+      "label": "Efesios 5:8-11",
+      "chapterUrl": "https://ebible.org/spaRV1909/EPH05.htm",
+      "role": "complementary",
+      "endVerse": 11
+    },
+    "reason": "Vivir como hijos de luz, discernir y rechazar obras de tinieblas.",
+    "limit": "Debe probarse la relación moral con el acto concreto.",
+    "section": "hermeneutics",
+    "nature": "Santidad, separación y discernimiento moral"
+  },
+  {
+    "id": "SN-001-R33",
+    "study": "SN-001",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Lv",
+      "chapter": 19,
+      "verse": 28,
+      "chapterVerses": 37,
+      "label": "Levítico 19:28",
+      "chapterUrl": "https://ebible.org/spaRV1909/LEV19.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Col",
+      "chapter": 3,
+      "verse": 5,
+      "chapterVerses": 25,
+      "label": "Colosenses 3:5-10",
+      "chapterUrl": "https://ebible.org/spaRV1909/COL03.htm",
+      "role": "complementary",
+      "endVerse": 10
+    },
+    "reason": "Abandono de vicios y renovación del nuevo hombre.",
+    "limit": "No ordena lesionarse físicamente ni identifica todo tatuaje con un vicio.",
+    "section": "hermeneutics",
+    "nature": "Santidad, separación y discernimiento moral"
   }
 ];
 
@@ -1285,5 +1543,115 @@ export const verseCoverage = [
     "status": "analyzed",
     "section": "exegesis",
     "reason": "SN-001.03. Análisis contextual del rango y cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español de SN: El cambio de sacerdocio exige cambio de ley y anulación de un mandamiento anterior en ese contexto. Conclusión provisional y reservas lingüísticas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Ro",
+    "chapter": 12,
+    "verse": 2,
+    "endVerse": 2,
+    "chapterVerses": 21,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.04. Cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Renovación mental y discernimiento frente a los patrones de la época. Conclusión provisional y reservas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "1 Jn",
+    "chapter": 2,
+    "verse": 15,
+    "endVerse": 17,
+    "chapterVerses": 29,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.04. Cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Rechazo del amor al mundo caracterizado por deseos y jactancia. Conclusión provisional y reservas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "1 P",
+    "chapter": 1,
+    "verse": 14,
+    "endVerse": 16,
+    "chapterVerses": 25,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.04. Cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Santidad en toda conducta, fundada en la santidad divina. Conclusión provisional y reservas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "2 Co",
+    "chapter": 6,
+    "verse": 14,
+    "endVerse": 15,
+    "chapterVerses": 18,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.04. Cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Separación de alianzas incompatibles con Cristo e idolatría. Conclusión provisional y reservas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "2 Co",
+    "chapter": 6,
+    "verse": 17,
+    "endVerse": 18,
+    "chapterVerses": 18,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.04. Cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Separación de alianzas incompatibles con Cristo e idolatría. Conclusión provisional y reservas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "2 Co",
+    "chapter": 7,
+    "verse": 1,
+    "endVerse": 1,
+    "chapterVerses": 16,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.04. Cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Purificación de contaminación de carne y espíritu. Conclusión provisional y reservas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Stg",
+    "chapter": 4,
+    "verse": 4,
+    "endVerse": 4,
+    "chapterVerses": 17,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.04. Cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: La amistad con el mundo expresa infidelidad a Dios. Conclusión provisional y reservas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Ef",
+    "chapter": 4,
+    "verse": 17,
+    "endVerse": 24,
+    "chapterVerses": 32,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.04. Cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Abandono de la antigua conducta, renovación y justicia. Conclusión provisional y reservas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Ef",
+    "chapter": 5,
+    "verse": 8,
+    "endVerse": 11,
+    "chapterVerses": 33,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.04. Cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Vivir como hijos de luz, discernir y rechazar obras de tinieblas. Conclusión provisional y reservas registradas."
+  },
+  {
+    "study": "SN-001",
+    "book": "Col",
+    "chapter": 3,
+    "verse": 5,
+    "endVerse": 10,
+    "chapterVerses": 25,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "SN-001.04. Cotejo selectivo con Interlineal LBLA 09.6.5 y Strong español: Abandono de vicios y renovación del nuevo hombre. Conclusión provisional y reservas registradas."
   }
 ];
