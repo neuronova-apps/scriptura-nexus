@@ -6,7 +6,7 @@ const controls=["GEN.1.1","GEN.14.1","GEN.31.47","LEV.19.28","PSA.23.1","EZR.4.8
 let epoch=0,busy=false,ctx=null,cache=null,report=null,last=null;
 const status=s=>$("status").textContent=s,guard=m=>{if(m!==epoch||!V.isUnlocked())throw Error("Sesión cerrada.")};
 function add(p,t,s){const e=document.createElement(t);e.textContent=s;p.append(e);return e}
-function locked(){epoch++;V.lock();ctx=cache=report=last=null;$("result").replaceChildren();$("validation").textContent="";$("coverage").textContent="";$("download").disabled=true;$("content").hidden=true;$("lock").hidden=true;$("access").hidden=false;$("pass").value=$("otherPass").value="";$("sessionInfo").textContent="";$("reader").href="../";$("strongLink").href="../strong/";$("old").href="consulta-0943.html?v=9&historico=1";status("Vista privada cerrada.")}
+function locked(){epoch++;V.lock();$("snIa01Export")?.dispatchEvent(new Event("sn-ia-reset"));ctx=cache=report=last=null;$("result").replaceChildren();$("validation").textContent="";$("coverage").textContent="";$("download").disabled=true;$("content").hidden=true;$("lock").hidden=true;$("access").hidden=false;$("pass").value=$("otherPass").value="";$("sessionInfo").textContent="";$("reader").href="../";$("strongLink").href="../strong/";$("old").href="consulta-0943.html?v=9&historico=1";status("Vista privada cerrada.")}
 $("lock").onclick=locked;
 async function op(fn){if(busy)return;busy=true;const m=epoch;for(const id of ["unlock","validate","openReserve","prev","next"])$(id).disabled=true;try{await fn(m)}catch(e){if(m===epoch){$("result").replaceChildren();status("No completado: "+SNBDA110Compat.error(e));if(!ctx){V.lock();cache=null;$("content").hidden=true;$("access").hidden=false;$("lock").hidden=true}}}finally{busy=false;for(const id of ["unlock","validate","openReserve"])$(id).disabled=false;nav()}}
 function nav(){const i=ctx?.coords.indexOf($("verse").value)??-1;$("prev").disabled=busy||i<=0;$("next").disabled=busy||i<0||i>=ctx.coords.length-1}
@@ -59,32 +59,53 @@ function installResearchExport(){
  const panel=add($("content"),"details","");panel.id="snIa01Export";
  $("lookup").after(panel);
  add(panel,"summary","Exportar pasajes para investigación");
- add(panel,"p","Genera un JSON local del interlineal y Strong. No se envía automáticamente a ChatGPT ni a GitHub. El archivo contiene texto descifrado: compártelo solo si tienes autorización para hacerlo.");
+ add(panel,"p","Genera un JSON local del interlineal y Strong. No se envía automáticamente a ChatGPT ni a GitHub. El archivo contiene texto descifrado: compártelo solo si tienes autorización.");
  const label=add(panel,"label","Coordenadas (opcional; vacío = versículo seleccionado)");
  const input=add(label,"textarea","");input.rows=3;input.maxLength=300;input.placeholder="1CO.6.19, 1CO.6.20";input.autocomplete="off";
  const example=add(panel,"button","Preparar selección SN-001 (seis pasajes)");example.type="button";
- example.onclick=()=>{input.value="1CO.6.19, 1CO.6.20, 1CO.3.16, 1CO.3.17, ROM.12.1, 2CO.6.16, 1CO.6.13, 1TH.5.23"};
- const button=add(panel,"button","Descargar expediente de investigación");button.type="button";
+ const button=add(panel,"button","Generar expediente de investigación");button.type="button";
  const notice=add(panel,"p","");notice.setAttribute("role","status");
+ const actions=add(panel,"div","");actions.className="actions";actions.hidden=true;
+ const download=add(actions,"a","Descargar JSON");download.className="primary-action";
+ const share=add(actions,"button","Compartir JSON");share.type="button";share.hidden=true;
+ const copy=add(actions,"button","Copiar JSON");copy.type="button";
+ const manual=add(panel,"details","");manual.hidden=true;add(manual,"summary","Ver JSON para copiar manualmente");
+ const output=add(manual,"textarea","");output.readOnly=true;output.rows=6;output.spellcheck=false;output.setAttribute("aria-label","Expediente JSON generado");
+ let url=null,blob=null,name="",generation=0;
+ function clear(){generation++;if(url)URL.revokeObjectURL(url);url=blob=null;name="";output.value="";download.removeAttribute("href");download.removeAttribute("download");actions.hidden=manual.hidden=share.hidden=true;manual.open=false;notice.textContent=""}
+ const permitted=()=>!!blob&&!!ctx&&V.isUnlocked()&&!$("content").hidden;
+ panel.addEventListener("sn-ia-reset",clear);
+ input.addEventListener("input",clear);
+ for(const id of ["book","chapter","verse"])$(id).addEventListener("change",clear);
+ for(const id of ["prev","next","lookup"])$(id).addEventListener(id==="lookup"?"submit":"click",clear);
+ window.addEventListener("pagehide",clear);
+ example.onclick=()=>{clear();input.value="1CO.6.19, 1CO.6.20, 1CO.3.16, 1CO.3.17, ROM.12.1, 2CO.6.16, 1CO.6.13, 1TH.5.23"};
+ download.onclick=e=>{if(!permitted()){e.preventDefault();clear()}else notice.textContent="Si tu navegador guarda la página en vez del JSON, usa Compartir JSON o Copiar JSON."};
+ share.onclick=async()=>{if(!permitted()){clear();return}try{const file=new File([blob],name,{type:"application/json"});await navigator.share({files:[file]})}catch(e){if(e.name!=="AbortError"&&permitted())notice.textContent="No se pudo compartir el archivo. Usa Descargar JSON o Copiar JSON."}};
+ copy.onclick=async()=>{if(!permitted()){clear();return}try{await navigator.clipboard.writeText(output.value);if(permitted())notice.textContent="JSON copiado. Pégalo en el chat de investigación."}catch{if(permitted()){manual.open=true;output.focus();output.select();notice.textContent="Selecciona y copia el JSON manualmente."}}};
  button.onclick=()=>{
   if(busy||!ctx||!V.isUnlocked()||$("content").hidden)return;
-  if(!window.confirm("Se descargará un archivo sin cifrar de los versículos seleccionados. Confirma que estás autorizado a exportar estos recursos para tu investigación privada."))return;
+  if(!window.confirm("Se generará un expediente sin cifrar. Confirma que estás autorizado a exportar estos recursos para tu investigación privada."))return;
+  clear();const g=generation;
   button.disabled=true;
   op(async m=>{
    try{
     guard(m);const codes=parseResearchCoordinates(input.value,$("verse").value,ctx.byCoord);
+    notice.textContent="Preparando "+codes.length+" versículo(s)…";
     const passages=[];
     for(const coordinate of codes){
      const appearances=[];
-     for(const r of ctx.byCoord.get(coordinate)){const blocks=await getBlock(m,r);guard(m);appearances.push(researchBlock(r,blocks,ctx.dictionary.pack,p=>W.sourceSequence(p,M.spanish)))}
+     for(const r of ctx.byCoord.get(coordinate)){const blocks=await getBlock(m,r);guard(m);if(g!==generation)return;appearances.push(researchBlock(r,blocks,ctx.dictionary.pack,p=>W.sourceSequence(p,M.spanish)))}
      passages.push({coordinate,appearances});
     }
-    guard(m);
+    guard(m);if(g!==generation)return;
     const data={schema:"SN-IA-01-INTERLINEAL-1",source:"Scriptura Nexus / Interlineal LBLA 09.6.5 / Strong español",createdAt:new Date().toISOString(),manifestSha256:ctx.manifestHash,auditSha256:ctx.auditHash,limitations:["Campos lingüísticos candidatos; alineación individual no certificada.","Una aparición puede corresponder a varias coordenadas; no se separa artificialmente.","Las definiciones léxicas no determinan el significado contextual."],passages};
-    const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
-    try{const a=document.createElement("a");a.href=url;a.download="SN_IA_01_INTERLINEAL_"+codes.length+"_versiculos.json";a.click()}finally{setTimeout(()=>URL.revokeObjectURL(url),1000)}
-    notice.textContent="Expediente generado: "+codes.length+" versículo(s). Adjunta el JSON en el chat de investigación si deseas compartirlo.";
-   }catch(e){notice.textContent="No completado: "+SNBDA110Compat.error(e)}finally{button.disabled=false}
+    output.value=JSON.stringify(data,null,2);
+    blob=new Blob([output.value],{type:"application/json"});name="SN_IA_01_INTERLINEAL_"+codes.length+"_versiculos.json";url=URL.createObjectURL(blob);
+    download.href=url;download.download=name;actions.hidden=false;manual.hidden=false;
+    try{share.hidden=!(typeof navigator.share==="function"&&typeof navigator.canShare==="function"&&navigator.canShare({files:[new File([blob],name,{type:"application/json"})]}))}catch{share.hidden=true}
+    notice.textContent="Expediente listo: "+name+" ("+blob.size.toLocaleString("es-PE")+" bytes). Pulsa Descargar JSON o Compartir JSON. Si no funciona, usa Copiar JSON.";
+   }catch(e){if(g===generation){clear();notice.textContent="No completado: "+SNBDA110Compat.error(e)}}finally{button.disabled=false}
   });
  };
 }
