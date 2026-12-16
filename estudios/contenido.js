@@ -26,6 +26,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Ley mosaica y nuevo pacto: resultado de la unidad SN-001.03",
           "text": "La autoridad de la Escritura permanece, pero el Nuevo Testamento distingue la relación del creyente con la Ley mosaica de su sujeción moral a Cristo. Hechos 15 rechaza imponer a los gentiles la observancia general de la Ley como condición de salvación e incorporación; Hebreos reconoce un nuevo pacto y cambios sacerdotales. Mateo 5 y Romanos 3 impiden equiparar esta transformación con la invalidación de la revelación. La prohibición de Lv 19:28 no puede trasladarse automáticamente como obligación universal, ni declararse expresamente derogada por los textos examinados. Su naturaleza y aplicación siguen requiriendo discernimiento bíblico."
+        },
+        {
+          "kind": "text",
+          "label": "Santidad y separación del mundo: resultado de SN-001.04",
+          "text": "La santidad exige fidelidad a Dios en toda conducta, incluida la corporal; el Nuevo Testamento identifica deseos, idolatría, impureza, arrogancia y otras obras contrarias a esa fidelidad. No identifica todo tatuaje como práctica mundana por su naturaleza. Su presencia en la cultura no constituye por sí sola prueba de pecado ni de permiso. Debe evaluarse el acto, su significado, motivación, finalidad y consecuencias a la luz de los principios bíblicos, sin atribuir intenciones a partir de la apariencia."
         }
       ],
       "concepts": [
@@ -310,6 +315,48 @@ window.SN_STUDIES = {
             [
               "Hebreos 7:11-19",
               "Cambio de sacerdocio y disposición legal"
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.04: santidad y separación, ocho pasajes",
+          "headers": [
+            "Pasaje",
+            "Enseñanza central"
+          ],
+          "rows": [
+            [
+              "Romanos 12:2",
+              "Renovación del entendimiento"
+            ],
+            [
+              "1 Juan 2:15-17",
+              "Amor al mundo y deseos"
+            ],
+            [
+              "1 Pedro 1:14-16",
+              "Santidad y relación con Levítico"
+            ],
+            [
+              "2 Corintios 6:14-7:1",
+              "Separación, idolatría y contaminación"
+            ],
+            [
+              "Santiago 4:4",
+              "Amistad con el mundo"
+            ],
+            [
+              "Efesios 4:17-24",
+              "Abandono de la conducta anterior"
+            ],
+            [
+              "Efesios 5:8-11",
+              "Hijos de luz y discernimiento"
+            ],
+            [
+              "Colosenses 3:5-10",
+              "Muerte a las conductas pecaminosas"
             ]
           ]
         }
@@ -1219,6 +1266,127 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Reservas lingüísticas de SN-001.03",
           "text": "Se encuentran formas griegas visibles sin todos sus campos asociados, entre ellas οὐ μή en Mt 5:18; μὴ γένοιτο en Ro 6:15 y 3:31; εἰς en Ro 10:4 y Gá 3:24; ἀπέχεσθαι en Hch 15:20; y ἐν τῷ en Heb 8:13. La lectura de las formas y su análisis contextual se distingue de la recuperación automática de etiquetas y Strong. No se rellenaron campos privados ni se certificaron las 46 incidencias. La cláusula de 1 Co 9:20 sobre no estar bajo la Ley está presente en ambas apariciones; no se hace una afirmación sobre otras ediciones sin cotejarlas. El español de Col 2:17 mantiene cuerpo, mientras realidad es una glosa interpretativa por su contraste con sombra."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.04: cotejo documental",
+          "text": "Dos expedientes privados SN-IA-01-INTERLINEAL-1 del 16 de diciembre de 2026, Interlineal LBLA 09.6.5 y Strong español, con 32 coordenadas únicas y una aparición por coordenada. Se contaron 505 marcadores, 495 completos (98,02 %) y 10 parciales; 405 cotejos Strong exactos, 7 normalizados, 44 diferentes y 39 múltiples. 2 Co 6:16 ya fue registrado en la unidad sobre el cuerpo, por lo que se añaden 31 coordenadas nuevas. Las coincidencias son estados técnicos de cotejo, no certificación de todas las alineaciones."
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.04: formas y códigos cotejados",
+          "headers": [
+            "Pasaje",
+            "Forma",
+            "Strong",
+            "Etiqueta exportada",
+            "Sentido contextual"
+          ],
+          "rows": [
+            [
+              "Ro 12:2",
+              "συσχηματίζεσθε / μεταμορφοῦσθε",
+              "G4964 / G3339",
+              "VPUM2P / VPPM2P",
+              "No conformarse / transformarse."
+            ],
+            [
+              "Ro 12:2",
+              "αἰῶνι / δοκιμάζειν",
+              "G165 / G1381",
+              "NDSM / VPAN",
+              "Época presente / discernir."
+            ],
+            [
+              "1 Jn 2:15-17",
+              "κόσμον / κόσμου / κόσμος",
+              "G2889",
+              "NASM / NGSM / NNSM",
+              "Mundo en oposición moral al Padre."
+            ],
+            [
+              "1 Jn 2:16",
+              "ἐπιθυμία / ἀλαζονεία",
+              "G1939 / G212",
+              "NNSF / NNSF",
+              "Deseo / jactancia."
+            ],
+            [
+              "1 P 1:14-15",
+              "συσχηματιζόμενοι / ἀναστροφῇ",
+              "G4964 / G391",
+              "VPUP-PNM / NDSF",
+              "Conformándose / conducta."
+            ],
+            [
+              "1 P 1:15-16",
+              "ἅγιοι / ἅγιος",
+              "G40",
+              "JNPM / JNSM",
+              "Santos / santo."
+            ],
+            [
+              "2 Co 6:14,17",
+              "ἑτεροζυγοῦντες / ἀφορίσθητε",
+              "G2086 / G873",
+              "VPAP-PNM / VAPM2P",
+              "Unirse en yugo desigual / separarse."
+            ],
+            [
+              "2 Co 7:1",
+              "καθαρίσωμεν / μολυσμοῦ / ἁγιωσύνην",
+              "G2511 / G3436 / G42",
+              "VAAS1P / NGSM / NASF",
+              "Purifiquémonos / contaminación / santidad."
+            ],
+            [
+              "Stg 4:4",
+              "φιλία / κόσμου",
+              "G5373 / G2889",
+              "NNSF / NGSM",
+              "Amistad / del mundo."
+            ],
+            [
+              "Ef 4:17,19",
+              "ματαιότητι / ἀσελγείᾳ / ἀκαθαρσίας",
+              "G3153 / G766 / G167",
+              "NDSF / NDSF / NGSF",
+              "Vanidad del entendimiento / desenfreno / impureza."
+            ],
+            [
+              "Ef 4:22,24",
+              "ἀναστροφὴν / ὁσιότητι",
+              "G391 / G3742",
+              "NASF / NDSF",
+              "Conducta / santidad."
+            ],
+            [
+              "Ef 5:8,10-11",
+              "σκότος / δοκιμάζοντες / συγκοινωνεῖτε",
+              "G4655 / G1381 / G4790",
+              "NNSN / VPAP-PNM / VPAM2P",
+              "Tinieblas / discerniendo / participar."
+            ],
+            [
+              "Col 3:5",
+              "Νεκρώσατε / ἀκαθαρσίαν / πλεονεξίαν",
+              "G3499 / G167 / G4124",
+              "VAAM2P / NASF / NASF",
+              "Den muerte / impureza / avaricia."
+            ],
+            [
+              "Col 3:5,8",
+              "εἰδωλολατρία / βλασφημίαν",
+              "G1495 / G988",
+              "NNSF / NASF",
+              "Idolatría / injuria o blasfemia."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.04: reservas y rectificaciones",
+          "text": "Los marcadores parciales son εἰς en Ro 12:2 y 1 Jn 2:17; εἰς, πατέρα, εἰς, υἱοὺς en 2 Co 6:18; εἰς en Ef 4:19; εἰς y ἀλλήλους en Col 3:9 y εἰς en Col 3:10. No se han rellenado sus códigos ni etiquetas ausentes. El término para tinieblas en 2 Co 6:14 y Ef 5:8,11 es σκότος (G4655), no σκοτία (G4653). La santidad se expresa mediante ἅγιος en 1 P, ἁγιωσύνη en 2 Co y ὁσιότης en Ef. Las entradas múltiples de αἰών, ἀλαζονεία, ἀναστροφή y ἀκαθαρσία se mantienen como reservas del léxico. El cotejo de εἰδωλολατρία figura como diferente; se conserva el código exportado G1495 sin afirmar que la diferencia sea un error. No se cotejaron manuscritos ni ediciones independientes."
         }
       ],
       "historical": [
@@ -1639,6 +1807,46 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-001.03 · Hebreos 7:11-19: Cambio de sacerdocio y disposición legal",
           "text": "La cuestión de la perfección bajo el sacerdocio levítico (7:11) lleva a la necesidad de νόμου μετάθεσις (7:12). Los versículos 13-17 fundamentan el sacerdocio de Cristo en su procedencia de Judá y la vida indestructible, conforme al orden de Melquisedec. En 7:18-19 ἀθέτησις de un mandamiento anterior se relaciona con su incapacidad para perfeccionar y con una mejor esperanza. El cambio legal es explícito en su contexto sacerdotal; no se extiende indiscriminadamente a todos los mandamientos ni a Lv 19:28."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.04 · Romanos 12:2: Renovación del entendimiento",
+          "text": "συσχηματίζεσθε (presente imperativo, segunda persona plural, voz media/pasiva) contrasta con μεταμορφοῦσθε (presente imperativo pasivo). τῷ αἰῶνι τούτῳ identifica la época presente y sus patrones; la finalidad, expresada mediante εἰς τὸ δοκιμάζειν, es discernir la voluntad de Dios. No se prohíbe toda coincidencia cultural con los no creyentes. La popularidad de un tatuaje no basta para probar conformidad moral con la época; su finalidad y sus valores deben examinarse."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.04 · 1 Juan 2:15-17: Amor al mundo y deseos",
+          "text": "El mandato negativo μὴ ἀγαπᾶτε τὸν κόσμον (2:15) se explica en 2:16 mediante los deseos de la carne y de los ojos y la jactancia de la vida (ἀλαζονεία τοῦ βίου). El versículo 17 contrapone el carácter pasajero del mundo y sus deseos a la permanencia de quien hace la voluntad de Dios. κόσμος adquiere aquí una orientación moral adversa al Padre, no una prohibición de toda actividad social. Una decisión estética puede ser examinada por orgullo, deseo desordenado o exhibicionismo, sin presumir esas motivaciones a partir de la apariencia."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.04 · 1 Pedro 1:14-16: Santidad y relación con Levítico",
+          "text": "En 1:14 el participio συσχηματιζόμενοι se refiere a los deseos anteriores a la conversión; en 1:15 γενήθητε exhorta a ser santos en toda ἀναστροφή (conducta). En 1:16 γέγραπται introduce el mandato de santidad de Levítico, presente en Lv 11:44-45; 19:2; 20:7,26, con formulaciones relacionadas. El motivo de la santidad divina permanece explícitamente reafirmado, pero la cita no reproduce Lv 19:28 ni establece por sí sola la continuidad de todas las disposiciones del capítulo. No reduce la santidad a la interioridad: comprende toda conducta, incluida la corporal."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.04 · 2 Corintios 6:14-7:1: Separación, idolatría y contaminación",
+          "text": "6:14-16 contrapone alianzas incompatibles con la fidelidad a Dios: justicia e iniquidad, luz y tinieblas, Cristo y Beliar, creyente e incrédulo, templo e ídolos. 6:17-18 presenta separación, acogida divina y filiación mediante lenguaje de las Escrituras de Israel. 7:1 deriva de esas promesas la exhortación καθαρίσωμεν ἑαυτούς a purificarse de toda contaminación de carne y espíritu (μολυσμοῦ σαρκὸς καὶ πνεύματος), perfeccionando la santidad. La separación no equivale a rechazar toda convivencia ni la contaminación a una alteración visible de la piel. Una práctica idolátrica o degradante sí debe examinarse, con evidencia de su naturaleza y significado."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.04 · Santiago 4:4: Amistad con el mundo",
+          "text": "φιλία τοῦ κόσμου se contrapone a la fidelidad a Dios: constituye ἔχθρα τοῦ θεοῦ. El lenguaje de infidelidad, μοιχαλίδες, presenta una orientación de lealtad incompatible con Dios. El contexto de 4:1-3 trata deseos, conflictos y peticiones mal orientadas; se usa como contexto y no se cuenta como cobertura. La coincidencia de una práctica cultural con personas no creyentes no demuestra por sí sola amistad con el mundo; tampoco la aceptación social legitima una conducta."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.04 · Efesios 4:17-24: Abandono de la conducta anterior",
+          "text": "4:17-19 describe vanidad del entendimiento, separación de la vida de Dios, dureza e impureza. 4:20-21 contrasta esa vida con el aprendizaje de Cristo. 4:22-24 expresa despojarse del viejo hombre, renovarse en el espíritu de la mente y revestirse del nuevo hombre en justicia y ὁσιότης (santidad). Las metáforas de despojarse y revestirse se refieren a la transformación de la persona y su conducta; no ordenan eliminar marcas físicas anteriores ni definen toda modificación corporal como impureza."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.04 · Efesios 5:8-11: Hijos de luz y discernimiento",
+          "text": "5:8 contrasta la condición anterior de tinieblas (σκότος) con la luz en el Señor y ordena vivir como hijos de luz. 5:9 identifica el fruto de la luz en bondad, justicia y verdad; 5:10 añade el discernimiento de lo agradable al Señor. 5:11 prohíbe participar (συγκοινωνεῖτε) en las obras infructuosas de las tinieblas y exhorta a denunciarlas. El expediente contiene καρπὸς τοῦ φωτός; no se ha cotejado la variante de otras ediciones. La clasificación moral de un tatuaje exige demostrar su relación con esas obras, no inferirla de su presencia en la cultura."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.04 · Colosenses 3:5-10: Muerte a las conductas pecaminosas",
+          "text": "Νεκρώσατε (3:5, aoristo imperativo activo) introduce una exhortación figurada a dar muerte a los miembros terrenales, concretada en inmoralidad sexual, impureza, pasión, deseo malo y avaricia, identificada esta última con idolatría. 3:6-7 contrasta el juicio divino y la conducta anterior; 3:8-9 exige abandonar ira, malicia, lenguaje injurioso y mentira; 3:9-10 presenta la renovación del nuevo hombre. No es una orden de lesionarse físicamente. Un tatuaje que exalta deliberadamente el mal se evalúa por ese mensaje, sin inferir intención ni identidad espiritual por imágenes ambiguas."
         }
       ],
       "hermeneutics": [
@@ -1675,7 +1883,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Secuencia de análisis complementario",
-          "text": "Se completaron provisionalmente las unidades sobre el cuerpo y sobre Ley y nuevo pacto. Quedan por examinar los demás versículos pertinentes de 1 Corintios 6, la santidad y separación, 1 Corintios 10:23-33, Romanos 14, Gálatas 5:13-26, Colosenses 3:5-10 y los pasajes pertinentes sobre apariencia e identidad. No se incorporarán textos remotos únicamente para justificar una posición."
+          "text": "Se completaron provisionalmente las unidades sobre el cuerpo, Ley y nuevo pacto, y santidad y separación (incluido Colosenses 3:5-10). Quedan por examinar los demás versículos pertinentes de 1 Corintios 6, 1 Corintios 10:23-33, Romanos 14, Gálatas 5:13-26 y los pasajes pertinentes sobre apariencia e identidad. No se incorporarán textos remotos únicamente para justificar una posición."
         },
         {
           "kind": "text",
@@ -1686,6 +1894,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-001.03: autoridad reveladora y obligación bajo el pacto",
           "text": "Mateo 5 y Romanos 3 afirman el valor de la Ley; Hechos 15, Romanos 6-7, Gálatas 3-5, 1 Corintios 9 y Hebreos distinguen condiciones del creyente bajo Cristo. Romanos 13 muestra continuidad de mandamientos morales. Colosenses 2 y Hebreos 7 muestran cambios de aplicación en ámbitos concretos. El criterio no es descartar el Antiguo Testamento ni trasladarlo íntegramente sin atender al nuevo pacto. La naturaleza de la prohibición de Lv 19:28 requiere argumentación contextual y canónica; no se ha demostrado que sea exclusivamente ritual, ni que toda marca actual sea necesariamente inmoral."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.04: criterio de aplicación",
+          "text": "Distinguir la procedencia cultural de una práctica, su significado efectivo y su evaluación moral. La santidad no se reduce a la apariencia ni excluye la conducta corporal. La popularidad secular no demuestra pecado, pero tampoco legitima un acto. La cita de la santidad levítica en 1 Pedro se interpreta junto con los resultados de SN-001.03: continuidad del principio no demuestra automáticamente continuidad jurídica de cada norma."
         }
       ],
       "positions": [
@@ -1899,6 +2112,42 @@ window.SN_STUDIES = {
               "Debe justificar criterios consistentes de continuidad moral. El cambio de pacto no convierte el silencio en autorización."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.04: contraste de argumentos",
+          "headers": [
+            "Argumento",
+            "Fundamento válido",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Todo tatuaje es mundano porque lo practican no creyentes.",
+              "Ro 12:2 y Stg 4:4 exigen no asumir valores contrarios a Dios.",
+              "No se demuestra que toda costumbre compartida constituya infidelidad."
+            ],
+            [
+              "La santidad de Levítico obliga a abstenerse de todo tatuaje.",
+              "1 P 1:14-16 reafirma la santidad en toda conducta.",
+              "No cita Lv 19:28; su vigencia particular requiere justificación."
+            ],
+            [
+              "La marca corporal es contaminación de carne y espíritu.",
+              "2 Co 7:1 ordena purificación integral.",
+              "No define toda marca física como contaminación moral."
+            ],
+            [
+              "La apariencia no importa, solo el corazón.",
+              "La renovación de la mente y los deseos es central.",
+              "La santidad abarca acciones y consecuencias reales, incluida la conducta corporal."
+            ],
+            [
+              "Un tatuaje con contenido idolátrico o inmoral puede contrariar la fe.",
+              "2 Co 6:14-7:1; Col 3:5-10; Ef 5:8-11.",
+              "Demostrar el significado y la participación real; no presumirlos por símbolos ambiguos."
+            ]
+          ]
         }
       ],
       "evidence": [
@@ -2100,6 +2349,42 @@ window.SN_STUDIES = {
               "La evaluación de motivos, contenido y otros principios permanece abierta."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.04: evaluación de evidencias",
+          "headers": [
+            "Afirmación",
+            "Evaluación",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "La santidad comprende toda conducta.",
+              "Explícita en 1 P 1:15.",
+              "No enumera todas las conductas particulares."
+            ],
+            [
+              "La amistad moral con el mundo contradice la fidelidad a Dios.",
+              "Explícita en Stg 4:4; 1 Jn 2:15-17.",
+              "No equivale a toda coincidencia cultural."
+            ],
+            [
+              "La idolatría y las obras de las tinieblas deben rechazarse.",
+              "Explícita en 2 Co 6; Ef 5; Col 3.",
+              "Establecer el vínculo con la práctica concreta."
+            ],
+            [
+              "Todo tatuaje es necesariamente mundano o contaminante.",
+              "No demostrado por los ocho pasajes.",
+              "Ninguno identifica el acto en sí como tal."
+            ],
+            [
+              "Todo tatuaje es permitido si la persona tiene buena intención.",
+              "No demostrado.",
+              "La intención no sustituye el examen del acto, contenido y efectos."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -2240,6 +2525,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Conclusión provisional de SN-001.03",
           "text": "El Nuevo Testamento reconoce la autoridad de la revelación mosaica y distingue el régimen del antiguo pacto de la responsabilidad moral bajo Cristo. No existe fundamento suficiente en los trece pasajes para imponer automáticamente Levítico 19:28 a todos los creyentes como prohibición universal de tatuarse. Tampoco se afirma su derogación expresa. El análisis debe continuar con la naturaleza de la práctica antigua y los principios de santidad, conciencia, libertad, amor y responsabilidad aplicables al tatuaje contemporáneo. No se pronuncia juicio sobre la salvación ni la condición espiritual de las personas."
+        },
+        {
+          "kind": "text",
+          "label": "Conclusión provisional de SN-001.04",
+          "text": "Los ocho pasajes enseñan separación de los deseos y prácticas contrarios a Dios, transformación de la conducta y santidad integral. No aportan evidencia suficiente para clasificar todo tatuaje como mundano por su naturaleza o popularidad. La evaluación debe considerar la práctica concreta y no reducirse a la apariencia ni a la intención subjetiva. La abstención por convicción es legítima; la imposición de una prohibición universal requiere evidencia adicional. Queda pendiente la unidad sobre libertad, conciencia y responsabilidad."
         }
       ],
       "sources": [
@@ -2698,6 +2988,53 @@ window.SN_STUDIES = {
             {
               "title": "1 Corintios 9",
               "url": "https://ebible.org/spaRV1909/1CO09.htm"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.04: fuente y límites",
+          "text": "Dos expedientes privados SN-IA-01-INTERLINEAL-1, Interlineal LBLA 09.6.5 y Strong español; cotejo de las 32 coordenadas, secuencias y términos seleccionados. No se publican los JSON, definiciones privadas ni identificadores criptográficos. El cotejo independiente de ediciones griegas y de los paralelos veterotestamentarios de 1 Pedro permanece pendiente del cierre general."
+        },
+        {
+          "kind": "links",
+          "label": "SN-001.04: capítulos de consulta",
+          "items": [
+            {
+              "title": "Romanos 12",
+              "url": "https://ebible.org/spaRV1909/ROM12.htm"
+            },
+            {
+              "title": "1 Juan 2",
+              "url": "https://ebible.org/spaRV1909/1JN02.htm"
+            },
+            {
+              "title": "1 Pedro 1",
+              "url": "https://ebible.org/spaRV1909/1PE01.htm"
+            },
+            {
+              "title": "2 Corintios 6",
+              "url": "https://ebible.org/spaRV1909/2CO06.htm"
+            },
+            {
+              "title": "2 Corintios 7",
+              "url": "https://ebible.org/spaRV1909/2CO07.htm"
+            },
+            {
+              "title": "Santiago 4",
+              "url": "https://ebible.org/spaRV1909/JAS04.htm"
+            },
+            {
+              "title": "Efesios 4",
+              "url": "https://ebible.org/spaRV1909/EPH04.htm"
+            },
+            {
+              "title": "Efesios 5",
+              "url": "https://ebible.org/spaRV1909/EPH05.htm"
+            },
+            {
+              "title": "Colosenses 3",
+              "url": "https://ebible.org/spaRV1909/COL03.htm"
             }
           ]
         }
