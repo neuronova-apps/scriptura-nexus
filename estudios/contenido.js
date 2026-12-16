@@ -15,7 +15,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Qué se puede concluir y qué sigue pendiente",
-          "text": "La insuficiencia de evidencia para establecer una prohibición general no constituye aprobación divina ni permiso automático. Tampoco corresponde afirmar que todo tatuaje tiene un significado funerario o idolátrico. El estudio distingue el acto de tatuarse de su contenido, motivación, significado y finalidad. Queda por examinar el alcance histórico de Levítico 19:28 y los principios de conveniencia, libertad, conciencia y responsabilidad. La santidad corporal y la relación con el nuevo pacto cuentan con unidades complementarias provisionales. La finalidad es comprender la enseñanza bíblica y orientar el discernimiento, no juzgar la condición espiritual ni determinar la salvación o condenación de las personas."
+          "text": "Las seis unidades temáticas y la contrastación integral han sido desarrolladas. La insuficiencia de evidencia para establecer una prohibición general no constituye aprobación divina ni permiso automático. Se distingue el acto de tatuarse de su contenido, motivación, significado y finalidad. Quedan la revisión final de evidencias, las reservas históricas y textuales y la conclusión de SN-001.08. No se juzga la condición espiritual ni la salvación de las personas."
         },
         {
           "kind": "text",
@@ -41,6 +41,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Apariencia, modestia e identidad: resultado de SN-001.06",
           "text": "Las Escrituras dan prioridad al carácter, la coherencia moral y el juicio justo, sin negar la responsabilidad de la conducta externa. Los seis pasajes no identifican la presencia de tatuajes como prueba de falta de santidad ni la ausencia de marcas como evidencia de piedad. La modestia, la sobriedad y las buenas obras orientan el examen de decisiones estéticas concretas, pero no suministran por sí solas una prohibición universal del tatuaje."
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.07: balance de posiciones",
+          "text": "El modelo de discernimiento condicionado ofrece la mejor convergencia de evidencias dentro del corpus examinado (4/5 como método de aplicación). La prohibición expresa de Lv 19:28 para Israel se mantiene como dato textual (5/5), mientras su traslado universal al cristiano contemporáneo tiene respaldo limitado (2/5). No hay permiso explícito e indiscriminado. La valoración de cada caso exige analizar su relación con la voluntad de Dios y conservar abiertas las cuestiones históricas y de continuidad normativa."
         }
       ],
       "concepts": [
@@ -113,6 +118,52 @@ window.SN_STUDIES = {
               "Mensaje deliberado de odio, blasfemia o exaltación del mal",
               "Contenido e intención establecidos; principios bíblicos pertinentes.",
               "Evaluar el mensaje independientemente del medio corporal, sin juzgar a la persona."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.07: aplicación diferenciada a situaciones contemporáneas",
+          "headers": [
+            "Caso",
+            "Discernimiento provisional",
+            "Criterio"
+          ],
+          "rows": [
+            [
+              "Diseño artístico, flor, animal, nombre o fecha",
+              "No se demuestra pecado por la forma en sí. Evaluar sentido, prudencia, responsabilidad y conciencia.",
+              "C06"
+            ],
+            [
+              "Recuerdo de un familiar fallecido",
+              "Distinguir recuerdo afectivo de rito funerario o invocación a muertos; no afirmar equivalencia por la sola conmemoración.",
+              "C06; finalidad antigua aún abierta"
+            ],
+            [
+              "Versículo o símbolo cristiano",
+              "El contenido religioso no garantiza que la decisión sea edificante ni constituye mandato bíblico.",
+              "C06"
+            ],
+            [
+              "Símbolo culturalmente ambiguo",
+              "Investigar significado en el contexto y la finalidad; evitar atribuir intención sin evidencia.",
+              "C06"
+            ],
+            [
+              "Mensaje deliberado de idolatría, odio o inmoralidad",
+              "Evaluar y rechazar la conducta contraria a la fe cuando el significado y la adhesión estén establecidos.",
+              "C04 / C06"
+            ],
+            [
+              "Decisión contra convicción de fe o con daño espiritual previsible",
+              "La responsabilidad ante Dios y el amor pueden exigir abstenerse en ese caso.",
+              "C06"
+            ],
+            [
+              "Persona que ya tiene tatuajes",
+              "No inferir culpa presente, condición espiritual o necesidad universal de eliminación por la sola existencia de las marcas.",
+              "C06; no se establece mandato de eliminación"
             ]
           ]
         }
@@ -2296,7 +2347,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Referencias de trabajo pendientes",
-          "text": "Las seis unidades temáticas incluyen los pasajes inicialmente seleccionados. Quedan la contrastación integral de posiciones (SN-001.07) y la revisión de evidencias y conclusión definitiva (SN-001.08), con atención a las reservas históricas, textuales y de aplicación."
+          "text": "Se han desarrollado las seis unidades temáticas y la contrastación integral SN-001.07. Corresponde SN-001.08: auditar las fuentes, reservas y coherencia de las evidencias antes de la conclusión definitiva."
         },
         {
           "kind": "text",
@@ -2321,7 +2372,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Secuencia de análisis complementario",
-          "text": "Se desarrollaron provisionalmente las unidades sobre marcas e incisiones, cuerpo, Ley y nuevo pacto, santidad, libertad y conciencia, y apariencia e identidad. Corresponde contrastar integralmente las posiciones y revisar evidencias antes del cierre. No se incorporarán textos remotos únicamente para justificar una posición."
+          "text": "Se han desarrollado las seis unidades temáticas y la contrastación integral SN-001.07. Corresponde SN-001.08: auditar las fuentes, reservas y coherencia de las evidencias antes de la conclusión definitiva."
         },
         {
           "kind": "text",
@@ -2347,6 +2398,40 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-001.06: criterio de aplicación",
           "text": "Distinguir apariencia externa, conducta observable y condición interior. No identificar ausencia de tatuajes con santidad ni presencia de tatuajes con pecado. Tampoco separar la piedad de las acciones: la modestia y el juicio justo permiten evaluar motivos, contenido, contexto, consecuencias y responsabilidad. La crítica de preceptos humanos en Colosenses no permite declarar humana una norma divina sin demostrar su alcance bajo el nuevo pacto."
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.07: tensiones interpretativas y resolución",
+          "headers": [
+            "Tensión",
+            "Conciliación contextual"
+          ],
+          "rows": [
+            [
+              "Mt 5:17-20 y Ro 3:31 frente a Hch 15 y Heb 8",
+              "Cumplimiento y autoridad de la revelación no implican identidad de régimen jurídico. El nuevo pacto no invalida la voluntad moral de Dios."
+            ],
+            [
+              "Lv 19:28a frente a Lv 19:28b",
+              "El duelo es explícito en la primera cláusula. La segunda prohíbe marcas sin expresar finalidad; ni extender ni excluir el contexto funerario sin evidencia."
+            ],
+            [
+              "1 Co 6:19-20 frente a 1 S 16:7",
+              "La responsabilidad corporal y la prioridad del corazón se complementan; no se deduce permiso ilimitado ni juicio espiritual por apariencia."
+            ],
+            [
+              "Ro 14 y 1 Co 8 frente a Gá 5:13-26",
+              "La libertad y el respeto de conciencia operan bajo límites morales. No convierten en indiferente una conducta objetivamente pecaminosa."
+            ],
+            [
+              "1 P 1:14-16 frente a Col 2:20-23",
+              "La santidad divina no equivale a ascetismo o reglamentos humanos; tampoco se puede calificar de humano un mandato divino sin demostrar su alcance."
+            ],
+            [
+              "1 Co 8:9-13 frente a 1 Co 10:29",
+              "El amor puede limitar voluntariamente un derecho; la conciencia ajena no se convierte en autoridad absoluta sobre todos los creyentes."
+            ]
+          ]
         }
       ],
       "positions": [
@@ -2668,6 +2753,99 @@ window.SN_STUDIES = {
               "Ordena un juicio justo; no prohíbe discernir actos."
             ]
           ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.07: alcance de la contrastación",
+          "text": "Se contrastan argumentos y fuentes representativas, no se atribuye una doctrina uniforme a confesiones enteras. Se usa el canon de 66 libros como autoridad normativa; el material histórico y confesional ayuda a identificar preguntas, no resuelve por sí solo la norma. Las valoraciones se aplican a afirmaciones específicas, no a autores, iglesias o personas."
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.07: posiciones representativas y objeciones",
+          "headers": [
+            "Fuente y tipo",
+            "Postura documentada",
+            "Fundamento y objeción desde SN"
+          ],
+          "rows": [
+            [
+              "Mishná Makkot 3:6 y Maimónides, Sefer HaMitzvot, prohibición 41 (recepción judía)",
+              "La inscripción permanente se regula como prohibición de la Torá; la Mishná conserva una opinión particular relativa al nombre inscrito.",
+              "Apoya la recepción de la segunda cláusula como norma diferenciada. No resuelve su aplicación a cristianos bajo el nuevo pacto."
+            ],
+            [
+              "American Council of Christian Churches, resolución de 2021 (protestante conservadora)",
+              "Rechaza el tatuaje por el cuidado del templo, la modestia, la separación y el testimonio.",
+              "Los deberes morales son bíblicos; la equivalencia universal entre tatuaje y deshonra, ostentación o mundanalidad necesita demostración."
+            ],
+            [
+              "Pentecostalism.org, Can Christians Get Tattoos? (UPCI, pentecostalismo apostólico)",
+              "Desaconseja o rechaza tatuarse por la santidad corporal y la separación del mundo.",
+              "Se reconoce la obligación de santidad. La argumentación no demuestra que toda inscripción tenga el mismo carácter moral. No representa a todo el pentecostalismo ni a todas las iglesias trinitarias."
+            ],
+            [
+              "George Lardas, boletín de St. Nicholas Russian Orthodox Church (2015, opinión pastoral ortodoxa local)",
+              "Rechaza tatuajes incluso con motivos cristianos y contempla medidas pastorales.",
+              "La pertenencia corporal a Dios es explícita; equiparar toda marca a vandalismo del templo es una analogía, no una identificación textual. Su afirmación histórica de rechazo universal requiere verificación independiente."
+            ],
+            [
+              "John Piper, Desiring God (2014, consejo pastoral evangélico)",
+              "Niega que Lv 19:28 resuelva por sí solo el asunto cristiano y aconseja abstención por prudencia.",
+              "Distingue obligación y consejo. La prudencia puede apoyar la abstención personal sin probar prohibición universal."
+            ],
+            [
+              "Wayne Grudem, Crossway (2024, ética evangélica)",
+              "Considera que Lv 19:28 no obliga directamente bajo el nuevo pacto y propone examinar la sabiduría de tatuarse.",
+              "Es coherente con la distinción de pactos; su clasificación específica de la norma como pureza física es una inferencia, no una declaración explícita de Lv 19:28."
+            ],
+            [
+              "Charles Grondin, Catholic Answers (respuesta pastoral católica)",
+              "Considera la moralidad dependiente del contenido, contexto y propósito; clasifica la prohibición mosaica como ceremonial.",
+              "Converge con la aplicación condicionada, pero la clasificación ceremonial requiere argumento. No se presenta esta respuesta particular como pronunciamiento magisterial universal."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.07: evaluación comparativa de modelos",
+          "headers": [
+            "Modelo interpretativo",
+            "Fortaleza",
+            "Objeción decisiva",
+            "Dictamen provisional"
+          ],
+          "rows": [
+            [
+              "Prohibición universal",
+              "Toma en serio Lv 19:28, la santidad y la responsabilidad corporal.",
+              "Debe probar continuidad particular de la norma y que todo tatuaje vulnera necesariamente esos principios.",
+              "Respaldo limitado, 2/5, para la tesis universal."
+            ],
+            [
+              "Prohibición únicamente de tatuajes funerarios antiguos",
+              "Reconoce el contexto de duelo de la primera cláusula y paralelos.",
+              "La segunda cláusula no expresa esa restricción; el argumento histórico no permite exclusividad.",
+              "Limitado, 2/5."
+            ],
+            [
+              "Abstención prudencial",
+              "Considera conciencia, dominio propio, permanencia y testimonio.",
+              "No puede elevar el consejo a prohibición divina universal.",
+              "Sólido, 4/5, como decisión condicionada."
+            ],
+            [
+              "Permisión indiscriminada",
+              "Reconoce la transformación del régimen mosaico.",
+              "Confunde libertad con ausencia de responsabilidad y silencio con autorización.",
+              "Insuficiente, 1/5."
+            ],
+            [
+              "Discernimiento condicionado",
+              "Integra pacto, santidad, conciencia, amor, modestia y significado de la conducta.",
+              "No demuestra automáticamente la licitud de todos los casos; exige valorar el acto y sus circunstancias.",
+              "Sólido, 4/5, como método de aplicación, no como permiso expreso."
+            ]
+          ]
         }
       ],
       "evidence": [
@@ -2982,6 +3160,161 @@ window.SN_STUDIES = {
               "Debe evaluarse la acción concreta."
             ]
           ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.07: uso de criterios y grados",
+          "text": "Se aplica la escala del README: 5 muy sólido, 4 sólido, 3 moderado, 2 limitado, 1 insuficiente. C01 y C02 identifican mandato y prohibición explícitos; C03 permiso explícito; C04 y C05 prohibición y permiso inferidos; C06 aplicación condicionada; C07 interpretación abierta; C08 no determinado bíblicamente tras el análisis pertinente. Cuando un criterio figura como propuesta no demostrada, no se asigna como conclusión normativa. El grado 1 o 2 indica insuficiencia o limitación de respaldo, no falsedad automática ni una medición del pecado. C08 no se confunde con una cuestión todavía pendiente de revisión."
+        },
+        {
+          "kind": "table",
+          "label": "SN-001.07: matriz integral de afirmaciones y respaldo",
+          "headers": [
+            "Código",
+            "Afirmación",
+            "Fundamento",
+            "Criterio",
+            "Grado",
+            "Justificación y límites"
+          ],
+          "rows": [
+            [
+              "A01",
+              "Levítico 19:28 contiene dos prohibiciones expresas dirigidas a Israel.",
+              "Lv 19:28; SN-001.01",
+              "C02",
+              "5/5",
+              "Dos cláusulas negativas; no se transfiere el grado a su aplicación cristiana."
+            ],
+            [
+              "A02",
+              "La segunda cláusula estaba limitada exclusivamente al duelo por muertos.",
+              "Lv 19:28; Lv 21:5; Dt 14:1-2",
+              "C07",
+              "2/5",
+              "La primera menciona al muerto; los paralelos de sajaduras no reproducen la segunda cláusula."
+            ],
+            [
+              "A03",
+              "La prohibición de las marcas pudo relacionarse con pertenencia cultual o servidumbre.",
+              "Lv 19:28; Huehnergard y Liebowitz (2013)",
+              "C07",
+              "3/5",
+              "Hipótesis histórica razonable; no constituye una finalidad explícita de la norma ni se ha comprobado cada testimonio primario."
+            ],
+            [
+              "A04",
+              "Todo tatuaje contemporáneo está prohibido por la sola presencia de Lv 19:28 en la Ley.",
+              "Lv 19:28; Mt 5:17-20; Ro 3:31; Hch 15; Heb 7-8",
+              "C04, propuesta no demostrada",
+              "2/5",
+              "El texto sí prohíbe marcas a Israel; falta demostrar la continuidad particular de la norma y la equivalencia de prácticas."
+            ],
+            [
+              "A05",
+              "El Nuevo Testamento distingue la relación del creyente con la Ley mosaica de la responsabilidad moral bajo Cristo.",
+              "Hch 15; Ro 7:4-6; Gá 3:23-25; 1 Co 9:20-21; Heb 8:6-13",
+              "C06",
+              "4/5",
+              "Convergencia de textos; no demuestra derogación expresa de Lv 19:28 ni elimina la moral bíblica."
+            ],
+            [
+              "A06",
+              "Glorificar a Dios con el cuerpo y vivir en santidad es obligatorio.",
+              "1 Co 6:19-20; Ro 12:1; 1 P 1:14-16",
+              "C01",
+              "5/5",
+              "Mandatos explícitos; no especifican una prohibición universal de tatuajes."
+            ],
+            [
+              "A07",
+              "Todo tatuaje profana necesariamente el templo del Espíritu.",
+              "1 Co 6:12-20; 3:16-17",
+              "C04, propuesta no demostrada",
+              "1/5",
+              "El contexto trata inmoralidad sexual y comunidad; falta una premisa que vincule toda inscripción con profanación."
+            ],
+            [
+              "A08",
+              "La idolatría, la impureza y la infidelidad a Dios deben rechazarse.",
+              "2 Co 6:14-7:1; Col 3:5-10; Gá 5:19-21",
+              "C02",
+              "5/5",
+              "Conductas condenadas expresamente; el vínculo con el tatuaje particular requiere evidencia."
+            ],
+            [
+              "A09",
+              "Una práctica es pecado únicamente por ser popular entre no creyentes.",
+              "Ro 12:2; 1 Jn 2:15-17; Stg 4:4",
+              "C04, propuesta no demostrada",
+              "1/5",
+              "Se confunde coincidencia cultural con adhesión a valores contrarios a Dios."
+            ],
+            [
+              "A10",
+              "La modestia y el juicio justo deben orientar la presentación personal.",
+              "1 Ti 2:9-10; 1 P 3:3-4; Jn 7:24",
+              "C01",
+              "5/5",
+              "Mandatos de decoro y juicio justo; no identifican todo tatuaje con ostentación."
+            ],
+            [
+              "A11",
+              "La mera apariencia tatuada permite juzgar la santidad personal.",
+              "1 S 16:7; Mt 23:25-28; Jn 7:24",
+              "C04, propuesta no demostrada",
+              "1/5",
+              "La apariencia no demuestra el corazón ni sustituye la evaluación de acciones."
+            ],
+            [
+              "A12",
+              "Todo tatuaje está permitido porque el Nuevo Testamento no lo prohíbe expresamente.",
+              "Ro 6:14-15; 1 Co 6:12; Gá 5:13; 1 P 2:16",
+              "C03, propuesta no demostrada",
+              "1/5",
+              "La ausencia de prohibición explícita no es permiso explícito; la libertad tiene límites."
+            ],
+            [
+              "A13",
+              "Un tatuaje ordinario puede ser evaluado como decisión de conciencia si no se demuestra incompatibilidad moral.",
+              "Ro 14; 1 Co 8; 10:23-33; Gá 5:13-26",
+              "C06; C05 cuando se justifique el caso",
+              "4/5",
+              "Convergencia de criterios de libertad responsable; no prueba que cada tatuaje sea indiferente."
+            ],
+            [
+              "A14",
+              "Una inscripción que constituye una expresión deliberada de idolatría, inmoralidad u odio puede ser rechazada por ese contenido o finalidad.",
+              "2 Co 6:16; Col 3:5-10; Gá 5:19-21",
+              "C04 / C06",
+              "4/5",
+              "Aplicación inferida de prohibiciones morales; demostrar significado y participación real."
+            ],
+            [
+              "A15",
+              "Abstenerse por convicción ante Dios o para evitar daño espiritual puede ser legítimo.",
+              "Ro 14:21-23; 1 Co 8:9-13",
+              "C06",
+              "4/5",
+              "No convierte la abstención en ley universal ni identifica desacuerdo con tropiezo."
+            ],
+            [
+              "A16",
+              "La intención sincera basta para justificar cualquier tatuaje.",
+              "1 Co 10:23-33; Gá 5:13-26; Stg 4:17",
+              "C05, propuesta no demostrada",
+              "1/5",
+              "El acto, contenido y consecuencias también se someten al discernimiento."
+            ],
+            [
+              "A17",
+              "Una prohibición universal o autorización universal de todos los tatuajes ha quedado establecida por la evidencia acumulada.",
+              "Las seis unidades",
+              "C07; C08 para afirmaciones no demostradas dentro del corpus",
+              "1/5",
+              "Ninguno de los dos extremos queda demostrado; las cuestiones históricas y normativas particulares siguen abiertas. No equivale al cierre final."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -3137,6 +3470,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Conclusión provisional de SN-001.06",
           "text": "La apariencia externa no basta para determinar la santidad ni la identidad cristiana. Los seis pasajes aportan criterios de modestia, carácter, coherencia y juicio justo, pero no establecen que todo tatuaje sea intrínsecamente pecaminoso ni que toda elección estética sea aceptable. La evaluación debe fundarse en el significado y las circunstancias de la conducta, sin atribuir intenciones o condición espiritual únicamente por la apariencia. Se mantienen abiertas las reservas de la investigación hasta SN-001.07 y SN-001.08."
+        },
+        {
+          "kind": "text",
+          "label": "Conclusión de la contrastación SN-001.07, no cierre definitivo",
+          "text": "La prohibición universal y la permisión indiscriminada no quedan demostradas por la evidencia acumulada. La aplicación condicionada ofrece un marco sólido y congruente con la santidad, el señorío de Cristo, el amor y la conciencia. No depende de demostrar que la segunda cláusula de Lv 19:28 fuera exclusivamente funeraria. El estudio mantiene abiertas la finalidad histórica precisa de esa cláusula, el alcance particular de su continuidad normativa y las diferencias textuales documentadas. Se conserva el estado draft hasta la revisión final SN-001.08."
         }
       ],
       "sources": [
@@ -3716,6 +4054,57 @@ window.SN_STUDIES = {
             {
               "title": "Juan 7",
               "url": "https://ebible.org/spaRV1909/JHN07.htm"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-001.07: fuentes y reservas de la contrastación",
+          "text": "Se releyeron las unidades y la metodología del README en el repositorio principal y se contrastaron fuentes públicas representativas. No se realizó una nueva auditoría de los JSON privados, de manuscritos ni de la totalidad de las fuentes históricas primarias. Las opiniones de iglesias o autores no se generalizan a toda una tradición. Se identificó una inconsistencia de catalogación de Hebreos (Heb en dos referencias y rangos; He en el catálogo) que debe corregirse y verificar en SN-001.08; la cobertura almacenada permanece en 202 coordenadas únicas, no se afirma que todas se rendericen correctamente. No se modifican referencias en esta unidad."
+        },
+        {
+          "kind": "links",
+          "label": "SN-001.07: fuentes complementarias consultadas",
+          "items": [
+            {
+              "title": "Mishná Makkot 3:6",
+              "url": "https://www.sefaria.org/Mishnah_Makkot.3.6?with=Talmud"
+            },
+            {
+              "title": "Maimónides, Sefer HaMitzvot, prohibición 41",
+              "url": "https://www.sefaria.org/Sefer_HaMitzvot%2C_Negative_Commandments.41.1"
+            },
+            {
+              "title": "Huehnergard y Liebowitz (2013), artículo sobre Lv 19:28",
+              "url": "https://www.academia.edu/2484431/2013_The_Biblical_Prohibition_against_Tattooing"
+            },
+            {
+              "title": "American Council of Christian Churches, Christians and Tattooing",
+              "url": "https://accc4truth.org/2021/11/09/christians-and-tattooing/"
+            },
+            {
+              "title": "Pentecostalism.org (UPCI), Can Christians Get Tattoos?",
+              "url": "https://pentecostalism.org/can-christians-get-tattoos/"
+            },
+            {
+              "title": "George Lardas, Tattoos & Piercings, julio de 2015",
+              "url": "https://www.stnicholasstratford.org/article_jul2015_tattoos"
+            },
+            {
+              "title": "John Piper, Tattoos in Biblical Perspective",
+              "url": "https://www.desiringgod.org/interviews/tattoos-in-biblical-perspective"
+            },
+            {
+              "title": "John Piper, Six Reasons to Skip Tattoos",
+              "url": "https://www.desiringgod.org/interviews/six-reasons-to-skip-tattoos"
+            },
+            {
+              "title": "Wayne Grudem, Are Christians Prohibited from Getting Tattoos?",
+              "url": "https://www.crossway.org/articles/are-christians-prohibited-from-getting-tattoos-leviticus-19/"
+            },
+            {
+              "title": "Charles Grondin, Catholic Answers, La Iglesia sobre tatuajes y piercings",
+              "url": "https://es.catholic.com/qa/the-church-on-tattoos-and-piercings"
             }
           ]
         }
