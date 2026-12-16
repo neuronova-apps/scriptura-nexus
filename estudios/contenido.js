@@ -4555,6 +4555,67 @@ window.SN_STUDIES = {
               "url": "https://ebible.org/spaRV1909/DEU22.htm"
             }
           ]
+        },
+        {
+          "kind": "table",
+          "label": "Fundamentos sobre la Ley y el nuevo pacto",
+          "headers": [
+            "Pasaje",
+            "Relación y aporte",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Mateo 5:17-20",
+              "Indirecta: Cristo afirma cumplimiento y autoridad de la Ley y los Profetas.",
+              "No especifica la continuidad jurídica de Deuteronomio 22:5."
+            ],
+            [
+              "Hechos 15:1,5,10-11,19-21,28-29",
+              "Indirecta: exigencia de circuncisión y Ley, salvación por gracia y decisión apostólica para los gentiles.",
+              "La lista de abstenciones no es un catálogo exhaustivo de moral cristiana. El versículo 21 no ordena expresamente una observancia mosaica progresiva."
+            ],
+            [
+              "Romanos 3:31; 6:14-15; 7:4-6",
+              "Indirecta: la fe confirma la Ley; la gracia no autoriza el pecado; cambia la relación con la Ley para servir en el Espíritu.",
+              "No clasifica individualmente el precepto de vestimenta."
+            ],
+            [
+              "Gálatas 3:23-25; 5:1-6",
+              "Indirecta: tutela de la Ley, libertad y justificación por la fe.",
+              "El contexto inmediato de 5:1-6 es la circuncisión y la pretensión de justificarse por la Ley."
+            ],
+            [
+              "Colosenses 2:14-17",
+              "Indirecta: cancelación de la deuda y disposiciones sobre alimentos y días.",
+              "No identifica automáticamente cada precepto mosaico como sombra."
+            ],
+            [
+              "Hebreos 8:6-13",
+              "Indirecta respecto del principal; directa por cita respecto de Jeremías 31:31-34 (8:8-12).",
+              "El nuevo pacto no equivale a ausencia de exigencia moral ni enumera qué normas continúan."
+            ],
+            [
+              "Jeremías 31:31-34",
+              "Directa respecto de Hebreos 8:8-12: promesa del nuevo pacto, ley interiorizada y perdón.",
+              "La promesa se dirige a Israel y Judá; no menciona la vestimenta. La numeración de la LXX es 38:31-34."
+            ],
+            [
+              "1 Corintios 9:20-21",
+              "Indirecta: diferencia entre estar bajo la Ley y estar sujeto a Cristo.",
+              "No autoriza ignorar la voluntad moral de Dios."
+            ],
+            [
+              "Romanos 13:8-10",
+              "Indirecta: el amor cumple la Ley y se expresa en exigencias morales concretas.",
+              "No basta invocar el amor para determinar la licitud de un caso particular."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Cobertura y contexto de esta unidad",
+          "text": "Se añaden 49 versículos únicos: 45 del Nuevo Testamento y cuatro de Jeremías. Se examinan los versículos seleccionados de Hechos 15 dentro del desarrollo narrativo del capítulo, sin contabilizar los demás como analizados. El único pasaje principal sigue siendo Deuteronomio 22:5. Los fundamentos de la Ley y el nuevo pacto son indirectos respecto del principal; la cita de Jeremías en Hebreos es directa entre esos textos complementarios."
         }
       ],
       "linguistic": [
@@ -4755,6 +4816,72 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Reservas del cotejo lingüístico",
           "text": "El informe detecta G1417 junto a ενεδιδυσκοντο en 2 Samuel 13:18 y G3165 junto a μη en Deuteronomio 22:5: las fichas clásicas de dichos números designan dos y me, respectivamente, y no corresponden a esas formas. No se utilizan estas asociaciones como evidencia. La morfología de καρπωτος y su vínculo con χιτων, las etiquetas adheridas y Strong ausentes en Éxodo 28:42, y la diferencia entre la caracterización dual de H4370 en Strong y la etiqueta de constructo plural en TAHOT e Interlineal quedan por revisar. Las traducciones de trabajo y la versificación global conservan sus reservas. No se modifican los corpus."
+        },
+        {
+          "kind": "table",
+          "label": "Cotejo selectivo del Interlineal LBLA y Strong en español",
+          "headers": [
+            "Pasaje",
+            "Forma y ficha",
+            "Aporte contextual"
+          ],
+          "rows": [
+            [
+              "Mateo 5:17",
+              "καταλῦσαι G2647; πληρῶσαι G4137, infinitivos aoristos activos",
+              "Contraste entre abolir y cumplir; no convierte el cumplimiento en eliminación de las Escrituras."
+            ],
+            [
+              "Hechos 15:10-11",
+              "ζυγὸν G2218; χάριτος G5485",
+              "Contraste entre la carga discutida y la salvación por gracia."
+            ],
+            [
+              "Romanos 3:31",
+              "καταργοῦμεν G2673; ἱστάνομεν G2476",
+              "Anular frente a confirmar o establecer; la fe no invalida la Ley."
+            ],
+            [
+              "Romanos 6:14-15; 7:6",
+              "χάριν G5485; κατηργήθημεν G2673",
+              "Gracia y liberación de la relación anterior; no licencia moral."
+            ],
+            [
+              "Gálatas 3:24-25",
+              "παιδαγωγὸς G3807; δικαιωθῶμεν G1344",
+              "Tutela y justificación por fe; cesa la condición bajo el tutor."
+            ],
+            [
+              "Gálatas 5:1,4",
+              "ἠλευθέρωσεν G1659; δικαιοῦσθε G1344",
+              "Libertad y advertencia contra buscar justificación por la Ley."
+            ],
+            [
+              "Colosenses 2:14,17",
+              "χειρόγραφον G5498; δόγμασιν G1378; σκιὰ G4639",
+              "Documento de deuda, disposiciones y sombra; el registro de G4639 está normalizado."
+            ],
+            [
+              "Hebreos 8:6,13",
+              "διαθήκης G1242; πεπαλαίωκεν G3822, perfecto activo",
+              "Pacto mejor y declaración de antigüedad del primero."
+            ],
+            [
+              "1 Corintios 9:21",
+              "ἔννομος G1772",
+              "Sujeto a la ley de Cristo, no sin ley de Dios."
+            ],
+            [
+              "Romanos 13:8-10",
+              "πεπλήρωκεν G4137; ἀγάπη G26",
+              "El amor cumple la Ley. G26 presenta coincidencias múltiples en el expediente: no se certifica su alineación individual."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Comparación hebrea y griega de la promesa del nuevo pacto",
+          "text": "Jeremías 31:31 emplea בְּרִית חֲדָשָׁה (H1285 y H2319), nuevo pacto, y 31:33 תּוֹרָתִי (H8451), mi ley. Hebreos 8:8-12 retoma esa promesa en griego, con διαθήκη y leyes inscritas en el corazón. La comparación se fundamenta en los archivos españoles recuperados, el interlineal griego de Hebreos y el texto hebreo público. La forma griega de Jeremías en la Septuaginta tiene numeración 38:31-34; falta verificar la edición privada de SN y sus correspondencias. No se atribuye un original arameo a estos pasajes: una versión siríaca o aramea, cuando exista y se consulte, se identifica como testimonio de traducción."
         }
       ],
       "historical": [
@@ -4902,6 +5029,41 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Relación léxica dentro del contexto inmediato",
           "text": "Deuteronomio 22:11 comparte el verbo de vestir H3847 con 22:5; regula la mezcla de lana y lino, no las categorías sexuales de las prendas. Esta coincidencia se reconoce dentro del rango 22:9-11 ya registrado como contraste contextual; no se añade una relación independiente ni se altera la cobertura."
+        },
+        {
+          "kind": "text",
+          "label": "Mateo 5:17-20 y Romanos 3:31",
+          "text": "Jesús rechaza abolir la Ley y los Profetas, declara su cumplimiento y exige justicia. Pablo niega que la fe anule la Ley. Estos textos constituyen objeciones necesarias contra una lectura que elimine la autoridad de la Escritura antigua. No resuelven por sí solos si cada disposición dada a Israel conserva idéntico régimen jurídico para gentiles bajo Cristo."
+        },
+        {
+          "kind": "text",
+          "label": "Hechos 15: la Ley y los creyentes gentiles",
+          "text": "La controversia se formula como exigencia de circuncisión para la salvación (15:1) y observancia de la Ley de Moisés (15:5). Pedro rechaza imponer un yugo y afirma la salvación por gracia (10-11). Santiago propone no dificultar la conversión de gentiles y dispone abstenciones (19-21); la carta apostólica rechaza imponer mayor carga que las exigencias indicadas (28-29). No ordena observancia integral de la Torá como condición de incorporación. La ausencia de una norma de vestimenta en la carta no demuestra su derogación ni constituye un permiso indiscriminado. Se conserva la lectura contextual de 15:21 sin convertirla en una orden no expresada."
+        },
+        {
+          "kind": "text",
+          "label": "Romanos 6:14-15 y 7:4-6",
+          "text": "La relación con la Ley cambia mediante la muerte y resurrección de Cristo, para producir fruto para Dios y servir en el Espíritu. La gracia no autoriza pecar. La afirmación de que una prenda específica es pecado exige justificar previamente que contradice una exigencia bíblica aplicable."
+        },
+        {
+          "kind": "text",
+          "label": "Gálatas 3:23-25 y 5:1-6",
+          "text": "La Ley se describe como una tutela hasta Cristo; la justificación se recibe por la fe. La advertencia sobre estar obligado a toda la Ley aparece en la controversia de circuncisión y justificación. No basta separar una regla de ese marco y hacerla requisito de salvación. Tampoco se niega toda responsabilidad moral."
+        },
+        {
+          "kind": "text",
+          "label": "Colosenses 2:14-17",
+          "text": "El documento de deuda se cancela en la cruz; el texto rechaza juicios relativos a comidas, bebidas y días religiosos. La metáfora sombra-realidad no convierte automáticamente todas las normas mosaicas en una única categoría ni menciona vestimenta."
+        },
+        {
+          "kind": "text",
+          "label": "Jeremías 31:31-34 y Hebreos 8:6-13",
+          "text": "Jeremías promete un pacto nuevo a Israel y Judá, distinto del pacto del éxodo, con la ley interiorizada, conocimiento de Dios y perdón. Hebreos cita la promesa en el argumento sobre el ministerio superior de Cristo y califica al primer pacto de antiguo. La diferencia de pacto es explícita; no equivale a la desaparición del pueblo de Israel ni a ausencia de voluntad moral divina. No se ofrece una lista de los mandatos que continúan aplicándose."
+        },
+        {
+          "kind": "text",
+          "label": "1 Corintios 9:20-21 y Romanos 13:8-10",
+          "text": "Pablo distingue su relación con la Ley en su misión de la obligación hacia Cristo. En Romanos, el amor cumple la Ley y se vincula con prohibiciones concretas de dañar al prójimo. La libertad cristiana exige discernimiento conforme a Cristo y no mera preferencia individual."
         }
       ],
       "positions": [
@@ -4966,6 +5128,37 @@ window.SN_STUDIES = {
               "Aporta contexto cultural; no demuestra una clasificación universal de prendas."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "Lecturas de la continuidad normativa",
+          "headers": [
+            "Lectura",
+            "Fundamento",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Continuidad del principio moral",
+              "Autoridad de la Ley, distinción sexual y responsabilidad bajo Cristo.",
+              "Debe justificar qué principio corresponde al precepto y cómo se relaciona con la prenda concreta, sin imponer una convención cultural como mandato."
+            ],
+            [
+              "Cambio de régimen jurídico bajo el nuevo pacto",
+              "Hechos 15, Romanos 7, Gálatas 3 y Hebreos 8.",
+              "No implica anulación de la enseñanza moral ni permiso explícito para cualquier conducta."
+            ],
+            [
+              "Aplicación condicionada",
+              "Convergencia de autoridad bíblica, cambio de pacto y obligación moral bajo Cristo.",
+              "La determinación de su alcance concreto requiere los análisis posteriores."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Comentario público de David Guzik sobre Hechos 15",
+          "text": "En su comentario público de Hechos 15, Guzik distingue la justificación de los gentiles de la obligación de convertirse al judaísmo y considera la convivencia y el testimonio entre comunidades al explicar las abstenciones. Se registra como lectura complementaria, no como sustituto del texto ni como cotejo del DOCX privado."
         }
       ],
       "evidence": [
@@ -5058,6 +5251,36 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Conciliación de las etapas anteriores",
           "text": "La revisión del contenido editorial vigente de SN-002 confirma que SN-002.01 distinguía los dos sustantivos y no limitaba kelí a armas; SN-002.02 reconocía la denominación compartida de las túnicas sin igualar su diseño ni equiparar la prenda sacerdotal al pantalón moderno; SN-002.03 ya confrontaba la fórmula de abominación con Deuteronomio 25:16 y no establecía una finalidad exclusivamente ritual. El informe local amplía y precisa estas tres etapas. La clasificación Contradice asignada a Deuteronomio 25:16 en el informe se refiere a la hipótesis exclusivamente ritual, no a una afirmación de SN-002.03. No se modifican las conclusiones provisionales ni los grados de evidencia."
+        },
+        {
+          "kind": "table",
+          "label": "Evaluación provisional del alcance normativo",
+          "headers": [
+            "Afirmación",
+            "Respaldo y límite"
+          ],
+          "rows": [
+            [
+              "El Nuevo Testamento mantiene la autoridad de las Escrituras y afirma un cambio de relación con la Ley.",
+              "Sólido (4/5) por convergencia textual; no clasifica cada precepto."
+            ],
+            [
+              "La gracia autoriza cualquier conducta.",
+              "Contradicha por Romanos 6:14-15; prohibición explícita del pecado, no definición de cada prenda."
+            ],
+            [
+              "Deuteronomio 22:5 se deroga expresamente en los pasajes examinados.",
+              "Insuficiente (1/5): ninguno contiene esa derogación específica."
+            ],
+            [
+              "Deuteronomio 22:5 obliga hoy en idénticos términos por su sola presencia en la Torá.",
+              "Insuficiente (1/5): omite el problema de la relación de pacto."
+            ],
+            [
+              "La aplicación requiere discernimiento conforme a Cristo y al sentido del texto.",
+              "C06, respaldo sólido (4/5) para el método, no para una respuesta final sobre pantalones."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -5075,6 +5298,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Finalidad de la prohibición",
           "text": "El texto establece prohibiciones y valoración negativa explícitas, pero la finalidad histórica precisa permanece abierta. No se demuestra que el precepto se limite al culto, la guerra o el engaño sexual. La distinción entre varón y mujer es textual; la identificación de objetos y prendas concretas depende de su contexto. La aplicación cristiana exige estudiar la relación con el nuevo pacto y los principios pertinentes, sin dar por decidida la licitud de los pantalones."
+        },
+        {
+          "kind": "text",
+          "label": "Alcance normativo bajo el nuevo pacto",
+          "text": "La autoridad de Deuteronomio 22:5 como Escritura no equivale automáticamente a la obligatoriedad jurídica de todas sus expresiones culturales bajo el nuevo pacto. Tampoco se demuestra su derogación particular ni la licitud de toda vestimenta por ausencia de reiteración. Se requiere identificar los principios morales pertinentes y su relación con las prendas actuales. Resultado preliminar sujeto al cotejo de los recursos privados pendientes; no se concluye todavía la pregunta general."
         }
       ],
       "sources": [
@@ -5209,6 +5437,120 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Dictamen documental y reservas",
           "text": "Conforme con reservas según el informe local. Se conciliaron sus resultados con las secciones editoriales vigentes de SN-002.01–03 en el repositorio, que no estaban disponibles en el checkout local. No se recibió el JSON de trazabilidad ni se inspeccionaron aquí los originales. Se conservan las reservas sobre etiquetas griegas, morfología, versificación, traducciones de trabajo y verificación primaria de los motivos históricos. Se mantiene abierta la investigación general; las reservas no impiden examinar la relación con el nuevo pacto."
+        },
+        {
+          "kind": "text",
+          "label": "SN-002.04: recursos de SN efectivamente consultados",
+          "text": "Se recuperaron cuatro expedientes SN-IA-01-INTERLINEAL-1 del Interlineal LBLA 09.6.5 y Strong español, con 75 coordenadas disponibles en conjunto. Se leyeron los 45 versículos seleccionados de esta unidad, sus secuencias españolas y campos griegos prioritarios; no se certificó toda alineación. Se recuperaron seis archivos bíblicos españoles (LBLA, RVR1960, RVC, NTV, DHH94I y DHHS94) y se comprobó presencia de las 49 coordenadas en cada uno (294/294) y se examinaron diferencias selectivas. Se reutilizó el informe local SN-002.03.2 sobre el pasaje principal, no como prueba de cotejo de los nuevos textos. Los 49 versículos se examinaron bíblicamente; cobertura documental no equivale a validación exhaustiva de cada campo."
+        },
+        {
+          "kind": "text",
+          "label": "SN-002.04: recursos pendientes de cotejo local",
+          "text": "Para los nuevos pasajes falta consultar NBLA, NVI, RVA2015 y TLA en los archivos de SN; TAGNT y Greek NT WH+ para los 45 versículos del NT; TAHOT, Hebrew OT+ y Greek OT+ para Jeremías 31:31-34; el Interlineal LBLA de esos cuatro versículos; y los comentarios pertinentes de la Biblia de Estudio y Guzik en los archivos privados. No se han leído estos recursos locales en esta etapa. No hay una sección original aramea en los pasajes seleccionados; una traducción aramea o siríaca se registrará como testimonio secundario si está disponible. No se declara cerrado el cotejo documental de esta unidad."
+        },
+        {
+          "kind": "links",
+          "label": "Capítulos y fuentes públicas de contraste",
+          "items": [
+            {
+              "title": "Mateo 5",
+              "url": "https://ebible.org/spaRV1909/MAT05.htm"
+            },
+            {
+              "title": "Hechos 15",
+              "url": "https://ebible.org/spaRV1909/ACT15.htm"
+            },
+            {
+              "title": "Romanos 3",
+              "url": "https://ebible.org/spaRV1909/ROM03.htm"
+            },
+            {
+              "title": "Romanos 6",
+              "url": "https://ebible.org/spaRV1909/ROM06.htm"
+            },
+            {
+              "title": "Romanos 7",
+              "url": "https://ebible.org/spaRV1909/ROM07.htm"
+            },
+            {
+              "title": "Romanos 13",
+              "url": "https://ebible.org/spaRV1909/ROM13.htm"
+            },
+            {
+              "title": "Gálatas 3",
+              "url": "https://ebible.org/spaRV1909/GAL03.htm"
+            },
+            {
+              "title": "Gálatas 5",
+              "url": "https://ebible.org/spaRV1909/GAL05.htm"
+            },
+            {
+              "title": "Colosenses 2",
+              "url": "https://ebible.org/spaRV1909/COL02.htm"
+            },
+            {
+              "title": "Hebreos 8",
+              "url": "https://ebible.org/spaRV1909/HEB08.htm"
+            },
+            {
+              "title": "Jeremías 31",
+              "url": "https://ebible.org/spaRV1909/JER31.htm"
+            },
+            {
+              "title": "1 Corintios 9",
+              "url": "https://ebible.org/spaRV1909/1CO09.htm"
+            },
+            {
+              "title": "Jeremías 31:31-34: interlineal hebreo público",
+              "url": "https://www.biblestudytools.com/interlinear-bible/kjv/jeremiah/passage/?q=jeremiah+31%3A31-34"
+            },
+            {
+              "title": "David Guzik: Hechos 15, comentario público en inglés",
+              "url": "https://enduringword.com/bible-commentary/acts-15/"
+            },
+            {
+              "title": "Law in the New Testament, Encyclopedia of the Bible",
+              "url": "https://search.biblegateway.com/resources/encyclopedia-of-the-bible/Law-New-Testament"
+            }
+          ]
+        }
+      ],
+      "hermeneutics": [
+        {
+          "kind": "table",
+          "label": "Distinciones para la aplicación normativa",
+          "headers": [
+            "Nivel",
+            "Resultado",
+            "Aplicación a Deuteronomio 22:5"
+          ],
+          "rows": [
+            [
+              "Autoridad de las Escrituras",
+              "Mateo 5:17-20 y Romanos 3:31 impiden tratar la Ley como carente de valor.",
+              "El precepto debe interpretarse, no descartarse por su ubicación en el AT."
+            ],
+            [
+              "Relación de pacto",
+              "Hechos 15, Romanos 7, Gálatas 3 y Hebreos 8 muestran cambio de relación con la Ley.",
+              "No se demuestra obligatoriedad jurídica idéntica por la sola existencia del mandato mosaico."
+            ],
+            [
+              "Responsabilidad moral",
+              "Romanos 6, 13 y 1 Corintios 9 afirman responsabilidad bajo Cristo.",
+              "No se deduce permiso general de una falta de reiteración expresa."
+            ],
+            [
+              "Aplicación a la prenda concreta",
+              "Requiere establecer significado del precepto, principios normativos y relación con la práctica actual.",
+              "Pendiente de las unidades sobre modestia, identidad, conducta y vestimenta contemporánea."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Límites de la clasificación moral, civil y ceremonial",
+          "text": "La distinción tripartita es un recurso interpretativo de diversas tradiciones cristianas, no una clasificación explícita aplicada a cada precepto por los textos examinados. No se asigna Deuteronomio 22:5 a una categoría solo por su cercanía a normas de mezcla ni por la palabra abominación."
         }
       ]
     },
