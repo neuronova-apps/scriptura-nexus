@@ -2020,6 +2020,147 @@ export const references = [
     "limit": "No corresponde automáticamente al pantalón exterior moderno ni establece una regla para toda la población.",
     "section": "historical",
     "nature": "Contraste de vestimenta y función ritual"
+  },
+  {
+    "id": "SN-002-R07",
+    "study": "SN-002",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Gn",
+      "chapter": 27,
+      "verse": 3,
+      "chapterVerses": 46,
+      "label": "Génesis 27:3",
+      "chapterUrl": "https://ebible.org/spaRV1909/GEN27.htm",
+      "role": "complementary"
+    },
+    "reason": "El término kelí (H3627), en plural posesivo, designa equipo de caza especificado mediante el arco y la aljaba.",
+    "limit": "No determina que Deuteronomio 22:5 se limite al uso de armas.",
+    "section": "linguistic",
+    "nature": "Paralelo léxico de kelí"
+  },
+  {
+    "id": "SN-002-R08",
+    "study": "SN-002",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Dt",
+      "chapter": 18,
+      "verse": 12,
+      "chapterVerses": 22,
+      "label": "Deuteronomio 18:12",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU18.htm",
+      "role": "complementary"
+    },
+    "reason": "La fórmula hebrea de rechazo divino comparte toavá (H8441) y la expresión de quien hace estas cosas; se refiere aquí a prácticas rituales prohibidas.",
+    "limit": "La coincidencia de la fórmula no establece idéntica finalidad histórica en Deuteronomio 22:5.",
+    "section": "linguistic",
+    "nature": "Paralelo de fórmula de valoración"
+  },
+  {
+    "id": "SN-002-R09",
+    "study": "SN-002",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Dt",
+      "chapter": 25,
+      "verse": 16,
+      "chapterVerses": 19,
+      "label": "Deuteronomio 25:16",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU25.htm",
+      "role": "complementary"
+    },
+    "reason": "El segmento inicial de la fórmula hebrea coincide con Deuteronomio 22:5 y califica en este contexto la injusticia relacionada con pesos y medidas.",
+    "limit": "Demuestra que la fórmula no es exclusiva de normas rituales; no determina por sí sola la finalidad del precepto sobre vestimenta.",
+    "section": "linguistic",
+    "nature": "Paralelo textual de fórmula de valoración"
+  },
+  {
+    "id": "SN-002-R10",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Gn",
+      "chapter": 1,
+      "verse": 27,
+      "chapterVerses": 31,
+      "label": "Génesis 1:27",
+      "chapterUrl": "https://ebible.org/spaRV1909/GEN01.htm",
+      "role": "complementary"
+    },
+    "reason": "La creación de varón y mujer permite contrastar la interpretación que relaciona la prohibición con el orden de la creación.",
+    "limit": "No contiene una clasificación de prendas ni establece que toda prenda compartida contradiga la distinción sexual.",
+    "section": "exegesis",
+    "nature": "Fundamento teológico de una interpretación"
+  },
+  {
+    "id": "SN-002-R11",
+    "study": "SN-002",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 9,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:9-11",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "complementary",
+      "endVerse": 11
+    },
+    "reason": "Las disposiciones sobre semillas, animales de tiro y tejidos permiten evaluar la hipótesis de separación de categorías en el contexto del capítulo.",
+    "limit": "No explican expresamente la finalidad de 22:5 ni constituyen mandatos idénticos.",
+    "section": "exegesis",
+    "nature": "Contraste literario y temático"
   }
 ];
 
@@ -2620,5 +2761,60 @@ export const verseCoverage = [
     "status": "analyzed",
     "section": "historical",
     "reason": "Examen de la función y destinatarios de la prenda inferior sacerdotal."
+  },
+  {
+    "study": "SN-002",
+    "book": "Gn",
+    "chapter": 27,
+    "verse": 3,
+    "endVerse": 3,
+    "chapterVerses": 46,
+    "status": "analyzed",
+    "section": "linguistic",
+    "reason": "El término kelí (H3627), en plural posesivo, designa equipo de caza especificado mediante el arco y la aljaba."
+  },
+  {
+    "study": "SN-002",
+    "book": "Dt",
+    "chapter": 18,
+    "verse": 12,
+    "endVerse": 12,
+    "chapterVerses": 22,
+    "status": "analyzed",
+    "section": "linguistic",
+    "reason": "La fórmula hebrea de rechazo divino comparte toavá (H8441) y la expresión de quien hace estas cosas; se refiere aquí a prácticas rituales prohibidas."
+  },
+  {
+    "study": "SN-002",
+    "book": "Dt",
+    "chapter": 25,
+    "verse": 16,
+    "endVerse": 16,
+    "chapterVerses": 19,
+    "status": "analyzed",
+    "section": "linguistic",
+    "reason": "El segmento inicial de la fórmula hebrea coincide con Deuteronomio 22:5 y califica en este contexto la injusticia relacionada con pesos y medidas."
+  },
+  {
+    "study": "SN-002",
+    "book": "Gn",
+    "chapter": 1,
+    "verse": 27,
+    "endVerse": 27,
+    "chapterVerses": 31,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "La creación de varón y mujer permite contrastar la interpretación que relaciona la prohibición con el orden de la creación."
+  },
+  {
+    "study": "SN-002",
+    "book": "Dt",
+    "chapter": 22,
+    "verse": 9,
+    "endVerse": 11,
+    "chapterVerses": 30,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Las disposiciones sobre semillas, animales de tiro y tejidos permiten evaluar la hipótesis de separación de categorías en el contexto del capítulo."
   }
 ];

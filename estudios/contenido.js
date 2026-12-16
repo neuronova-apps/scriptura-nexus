@@ -4425,7 +4425,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Lecturas de contexto",
-          "text": "Deuteronomio 22:1-4 y 6-12 sitúan el versículo entre disposiciones diversas. Deuteronomio 22:13-21 permite entender el uso de la tela en el versículo 17. Génesis 3:7-21, 37:1-4, 2 Samuel 13:1-19 y Éxodo 28:1-4,40-43 sitúan las prendas en sus respectivos relatos o instrucciones. Solo se contabilizan los versículos explícitamente examinados; los demás se consultan como contexto."
+          "text": "Deuteronomio 22:1-4, 6-8 y 12 sitúan el versículo entre disposiciones diversas. Deuteronomio 22:13-21 permite entender el uso de la tela en el versículo 17. Génesis 3:7-21, 37:1-4, 2 Samuel 13:1-19 y Éxodo 28:1-4,40-43 sitúan las prendas en sus respectivos relatos o instrucciones. Deuteronomio 18:10-11 y 25:13-15 se consultan para reconocer las prácticas a las que alude la fórmula de abominación. Los versículos 22:9-11, antes consultados como contexto, se examinan ahora expresamente como contraste de las prohibiciones de mezcla. Solo se contabilizan los versículos explícitamente examinados; los demás se consultan como contexto."
         },
         {
           "kind": "links",
@@ -4491,6 +4491,68 @@ window.SN_STUDIES = {
             {
               "title": "Éxodo 28:42",
               "url": "https://ebible.org/spaRV1909/EXO28.htm"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Fundamentos para examinar la finalidad del precepto",
+          "headers": [
+            "Pasaje",
+            "Relación",
+            "Aporte y límite"
+          ],
+          "rows": [
+            [
+              "Génesis 27:3",
+              "Directa léxica",
+              "Kelí designa equipo de caza, identificado mediante el arco y la aljaba. No restringe el significado de Deuteronomio 22:5 al equipo militar."
+            ],
+            [
+              "Deuteronomio 18:12",
+              "Directa por fórmula hebrea",
+              "La expresión de abominación se aplica aquí a prácticas prohibidas de carácter ritual. No demuestra que ambas normas tengan idéntica finalidad."
+            ],
+            [
+              "Deuteronomio 25:16",
+              "Directa por fórmula hebrea",
+              "La expresión prácticamente idéntica se aplica a la injusticia comercial. La fórmula no es exclusiva de normas rituales."
+            ],
+            [
+              "Génesis 1:27",
+              "Indirecta teológica",
+              "La creación de varón y mujer fundamenta la lectura de la distinción sexual; no contiene prescripciones sobre prendas."
+            ],
+            [
+              "Deuteronomio 22:9-11",
+              "Indirecta contextual y temática",
+              "Normas sobre semillas, animales de tiro y mezcla de tejidos. Permiten evaluar la hipótesis de separación de categorías, sin demostrar que esa sea la finalidad de 22:5."
+            ]
+          ]
+        },
+        {
+          "kind": "links",
+          "label": "Leer los textos de comparación",
+          "items": [
+            {
+              "title": "Génesis 27:3",
+              "url": "https://ebible.org/spaRV1909/GEN27.htm"
+            },
+            {
+              "title": "Deuteronomio 18:12",
+              "url": "https://ebible.org/spaRV1909/DEU18.htm"
+            },
+            {
+              "title": "Deuteronomio 25:16",
+              "url": "https://ebible.org/spaRV1909/DEU25.htm"
+            },
+            {
+              "title": "Génesis 1:27",
+              "url": "https://ebible.org/spaRV1909/GEN01.htm"
+            },
+            {
+              "title": "Deuteronomio 22:9-11",
+              "url": "https://ebible.org/spaRV1909/DEU22.htm"
             }
           ]
         }
@@ -4616,6 +4678,37 @@ window.SN_STUDIES = {
               "Prenda inferior de lino, delimitada por su función de cubrir la desnudez; no equivale sin más a pantalones exteriores modernos."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "La fórmula de abominación y su contexto",
+          "headers": [
+            "Pasaje",
+            "Observación hebrea",
+            "Alcance"
+          ],
+          "rows": [
+            [
+              "Deuteronomio 22:5",
+              "כִּי תוֹעֲבַת יְהוָה אֱלֹהֶיךָ כָּל־עֹשֵׂה אֵלֶּה (H8441)",
+              "La valoración divina se refiere a quien realiza las acciones descritas; no expresa por separado su finalidad histórica."
+            ],
+            [
+              "Deuteronomio 18:12",
+              "כִּי־תוֹעֲבַת יְהוָה כָּל־עֹשֵׂה אֵלֶּה",
+              "Fórmula afín en el contexto de prácticas rituales prohibidas."
+            ],
+            [
+              "Deuteronomio 25:16",
+              "כִּי תוֹעֲבַת יְהוָה אֱלֹהֶיךָ כָּל־עֹשֵׂה אֵלֶּה",
+              "Fórmula idéntica en su segmento inicial, seguida de referencia a la injusticia; se aplica a pesos y medidas fraudulentos."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Alcance de la expresión kelí",
+          "text": "Génesis 27:3 utiliza el plural posesivo כֵלֶיךָ (H3627), especificado por el equipo de caza; Deuteronomio 1:41 lo emplea para equipo de guerra. Ambos usos muestran que la palabra no se limita a ropa. Sin embargo, no permiten seleccionar una acepción exclusiva en Deuteronomio 22:5. La diferencia con simlát permanece relevante."
         }
       ],
       "historical": [
@@ -4669,6 +4762,16 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Distinción histórica y equivalencias actuales",
           "text": "No se dispone de evidencia suficiente para equiparar automáticamente la túnica antigua con una falda femenina moderna ni los calzoncillos sacerdotales con el pantalón exterior contemporáneo. Las categorías culturales de vestido cambian. Esta constatación histórica no demuestra por sí sola ni la derogación del precepto ni el carácter moral de toda vestimenta actual."
+        },
+        {
+          "kind": "text",
+          "label": "Recepción judía de la prohibición",
+          "text": "Sifrei Devarim 226 conserva interpretaciones que relacionan el precepto con la presentación del varón o la mujer entre personas del otro sexo y, en la lectura atribuida a Eliezer ben Jacob, con la participación femenina en la guerra portando armas. Rashi interpreta el intercambio de vestimenta en relación con conductas sexuales ilícitas. Son testimonios de recepción posterior, no prueba directa del motivo original."
+        },
+        {
+          "kind": "text",
+          "label": "Hipótesis académicas contrastadas",
+          "text": "Vedeler (2008) interpreta la primera cláusula como una restricción de acceso a instrumentos de poder masculino y propone un trasfondo cultual para el conjunto. Su traducción añade matices de superioridad masculina y culto que no aparecen como palabras independientes en el hebreo. Lemański (2020) considera insuficiente restringir la norma al equipo militar y propone leerla en relación con la distinción sexual y la preservación de categorías dentro del Pentateuco. Su datación y reconstrucción de motivos son hipótesis académicas. Las notas NET admiten varias posibilidades, incluidas conductas sexuales y prácticas de culto, sin resolver la cuestión de manera unívoca."
         }
       ],
       "exegesis": [
@@ -4728,32 +4831,52 @@ window.SN_STUDIES = {
               "La obligación ritual tiene destinatarios y propósito específicos; no establece un código de pantalones para toda la población."
             ]
           ]
+        },
+        {
+          "kind": "text",
+          "label": "Lo que expresa la valoración moral",
+          "text": "La conjunción כי introduce la razón evaluativa del precepto: las acciones descritas son rechazadas por Dios. La frase כָּל־עֹשֵׂה אֵלֶּה identifica a quien las realiza. No se enuncia expresamente una excepción basada en la intención, una ceremonia idolátrica o el contexto militar. La comparación de Deuteronomio 18:12 y 25:16 demuestra que el uso de toavá y la fórmula de rechazo no bastan para identificar el motivo como exclusivamente ritual."
+        },
+        {
+          "kind": "text",
+          "label": "Distinción sexual y prohibiciones de mezcla",
+          "text": "Génesis 1:27 afirma la creación de varón y mujer. Deuteronomio 22:9-11 regula la mezcla de semillas, el uso conjunto de buey y asno y determinados tejidos. Lemański propone relacionar esas disposiciones con la preservación del orden de la creación. Los pasajes sustentan los elementos de esa comparación, pero no afirman que toda prenda compartida vulnere el orden creado, ni explicitan que 22:5 se fundamente en dichas reglas. La relación es interpretativa, no identidad de mandatos."
         }
       ],
       "positions": [
         {
           "kind": "table",
-          "label": "Interpretaciones que requieren contrastación",
+          "label": "Interpretaciones de la finalidad y sus objeciones",
           "headers": [
-            "Lectura",
-            "Fundamento inicial",
-            "Reserva"
+            "Interpretación",
+            "Fundamento",
+            "Objeción y valoración"
           ],
           "rows": [
             [
-              "Distinción en vestimenta y objetos asociados a varón y mujer",
-              "Contraste expreso de ambas categorías en las dos cláusulas.",
-              "No determina qué diseños actuales corresponden a cada categoría."
+              "Distinción de objetos y prendas asociados al varón y a la mujer",
+              "Contraste explícito de las dos cláusulas.",
+              "Respaldo textual sólido para la distinción descrita; no identifica su finalidad histórica exacta ni una clasificación permanente de prendas."
             ],
             [
-              "Restricción relacionada con armas o equipo masculino",
-              "Amplitud de kelí y uso militar en Deuteronomio 1:41.",
-              "No se especifica guerra en 22:5; no explica por sí sola la segunda cláusula."
+              "Restricción militar",
+              "Kelí admite equipo militar o de caza; recepción rabínica de Sifrei.",
+              "Posibilidad histórica y léxica; no se menciona guerra en 22:5 y la segunda cláusula exige explicación. No demostrada como finalidad exclusiva."
             ],
             [
-              "Interpretación cultural y ritual de las distinciones sociales",
-              "Vedeler (2008) relaciona la primera cláusula con objetos de poder masculino y la segunda con símbolos femeninos y analogías rituales.",
-              "No se expresa un rito en el versículo; no se ha demostrado que toda la prohibición se limite al culto."
+              "Restricción cultural y cultual",
+              "Vedeler (2008): símbolos de autoridad masculina y comparaciones rituales; NET menciona posibilidades cultuales.",
+              "No se menciona un rito concreto; la fórmula de abominación también califica injusticia comercial. Hipótesis, no certeza."
+            ],
+            [
+              "Prevención del engaño o de actos sexuales ilícitos",
+              "Lectura de Rashi y recepción rabínica; notas NET presentan posibilidades.",
+              "El texto no explicita esa intención ni restringe el precepto a ella. No se atribuyen motivos sexuales por la vestimenta."
+            ],
+            [
+              "Preservación del orden de la creación",
+              "Lemański (2020); Génesis 1:27 y Deuteronomio 22:9-11.",
+              "Relación teológica e interpretativa; no prueba identidad entre distinción sexual y un tipo específico de vestimenta actual."
             ]
           ]
         }
@@ -4802,6 +4925,47 @@ window.SN_STUDIES = {
               "No demostrado por las fuentes examinadas. La ausencia de tal identificación no resuelve por sí sola la pregunta cristiana."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "Evaluación de las afirmaciones sobre la finalidad",
+          "headers": [
+            "Afirmación",
+            "Respaldo",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Dos prohibiciones y valoración divina explícitas",
+              "Muy sólido (5/5), C02 para el texto dirigido a Israel.",
+              "No se asigna ese grado a una aplicación contemporánea."
+            ],
+            [
+              "El vocabulario distingue objetos y vestimenta asociados a varón y mujer",
+              "Muy sólido (5/5) como observación textual.",
+              "No identifica un catálogo de prendas."
+            ],
+            [
+              "La norma se limita a impedir el acceso a armas o a prácticas idolátricas",
+              "Limitado (2/5) para cada hipótesis exclusiva.",
+              "No se expresan esas condiciones."
+            ],
+            [
+              "La norma se limita a prevenir actos sexuales ilícitos",
+              "Limitado (2/5) como reconstrucción de finalidad.",
+              "La recepción posterior no equivale a una condición textual."
+            ],
+            [
+              "La finalidad histórica exacta se deduce de la palabra abominación",
+              "Insuficiente (1/5).",
+              "La fórmula se utiliza también en normas contra la injusticia comercial."
+            ],
+            [
+              "La distinción sexual proporciona un posible marco teológico",
+              "Moderado (3/5) como inferencia contextual.",
+              "No establece la vigencia de un código cultural concreto."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -4814,6 +4978,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Vestimenta y contexto cultural",
           "text": "Los textos examinados muestran categorías de prendas compartidas y diferencias relacionadas con identidad, función y posición social. La evidencia histórica no permite convertir una clasificación moderna de pantalones y faldas en una equivalencia automática con Deuteronomio 22:5. Sigue siendo necesario determinar el alcance de la prohibición y su aplicación bajo el nuevo pacto."
+        },
+        {
+          "kind": "text",
+          "label": "Finalidad de la prohibición",
+          "text": "El texto establece prohibiciones y valoración negativa explícitas, pero la finalidad histórica precisa permanece abierta. No se demuestra que el precepto se limite al culto, la guerra o el engaño sexual. La distinción entre varón y mujer es textual; la identificación de objetos y prendas concretas depende de su contexto. La aplicación cristiana exige estudiar la relación con el nuevo pacto y los principios pertinentes, sin dar por decidida la licitud de los pantalones."
         }
       ],
       "sources": [
@@ -4886,13 +5055,60 @@ window.SN_STUDIES = {
               "url": "https://doi.org/10.2307/25610133"
             }
           ]
+        },
+        {
+          "kind": "text",
+          "label": "Alcance del contraste de interpretaciones",
+          "text": "Se consultaron análisis hebreos públicos de los pasajes, notas NET, extractos de la recepción rabínica en Sefaria y los textos disponibles en páginas HTML de Vedeler y Lemański. No se comprobó directamente la totalidad de los documentos antiguos citados por esos autores ni se hizo cotejo de manuscritos. Se emplean sus hipótesis como interpretaciones, no como autoridad normativa. No se utilizó la biblioteca privada en esta intervención."
+        },
+        {
+          "kind": "links",
+          "label": "Fuentes para la finalidad del precepto",
+          "items": [
+            {
+              "title": "Vedeler, H. T. (2008). Reconstructing Meaning in Deuteronomy 22:5. JBL 127(3), 459–476",
+              "url": "https://www.academia.edu/11341742/Reconstructing_Meaning_in_Deuteronomy_22_5_Gender_Society_and_Transvestitism_in_Israel_and_the_Ancient_Near_East"
+            },
+            {
+              "title": "Lemański, J. (2020). (Post-)Deuteronomistic Prohibition of Transvestitism (Deut 22:5)? Collectanea Theologica 90(5), 123–151",
+              "url": "https://www.academia.edu/122524783/_Post_Deuteronomistic_Prohibition_of_Transvestitism_Deut_22_5_The_Question_of_Its_Actual_Meaning_and_Motivations"
+            },
+            {
+              "title": "Sifrei Devarim 226:1-3",
+              "url": "https://www.sefaria.org/Sifrei_Devarim.226.1-3"
+            },
+            {
+              "title": "Rashi sobre Deuteronomio 22:5, traducciones y comentarios",
+              "url": "https://www.sefaria.org/Deuteronomy.22.5?lang2=en&with=Translations"
+            },
+            {
+              "title": "NET Bible: nota a Deuteronomio 22:5",
+              "url": "https://classic.net.bible.org/verse.php?book=Deu&chapter=22&theme=false&verse=5"
+            },
+            {
+              "title": "Hebreo de Deuteronomio 18:12",
+              "url": "https://biblehub.com/text/deuteronomy/18-12.htm"
+            },
+            {
+              "title": "Hebreo de Deuteronomio 25:16",
+              "url": "https://biblehub.com/text/deuteronomy/25-16.htm"
+            },
+            {
+              "title": "Hebreo de Génesis 27:3",
+              "url": "https://biblehub.com/text/genesis/27-3.htm"
+            },
+            {
+              "title": "Hebreo de Génesis 1:27",
+              "url": "https://biblehub.com/text/genesis/1-27.htm"
+            }
+          ]
         }
       ]
     },
     "subquestions": {
       "Q01": {
-        "passages": "Deuteronomio 22:5; 1:41; 22:17.",
-        "evidence": "Diferencia entre kelí y simlát, los verbos ser/estar y vestir, y valoración negativa expresa. Los paralelos léxicos delimitan sentidos posibles sin establecer equivalencia automática.",
+        "passages": "Deuteronomio 22:5; 1:41; 22:17. Génesis 27:3; Deuteronomio 18:12; 25:16.",
+        "evidence": "Diferencia entre kelí y simlát, los verbos ser/estar y vestir, y valoración negativa expresa. Los paralelos léxicos delimitan sentidos posibles sin establecer equivalencia automática. El contraste con Génesis 27:3 confirma la amplitud léxica de kelí. La fórmula de rechazo aparece también en Deuteronomio 18:12 y 25:16; no determina una finalidad ritual exclusiva.",
         "answer": "El texto prohíbe portar un objeto asociado al varón por parte de una mujer y vestir una prenda femenina por parte de un varón. No especifica prendas contemporáneas ni determina inequívocamente la finalidad histórica.",
         "criteria": "C02 · Prohibición explícita",
         "support": 5,
