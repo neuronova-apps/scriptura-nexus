@@ -4425,7 +4425,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Lecturas de contexto",
-          "text": "Deuteronomio 22:1-4 y 6-12 sitúan el versículo entre disposiciones diversas sobre bienes del prójimo, animales, seguridad y otras normas. Se consultan para interpretar su ubicación, no como pruebas independientes ni como versículos analizados individualmente. El contexto de Deuteronomio 22:13-21 permite entender el uso de la tela en el versículo 17. No se incorporan todavía fundamentos indirectos no examinados."
+          "text": "Deuteronomio 22:1-4 y 6-12 sitúan el versículo entre disposiciones diversas. Deuteronomio 22:13-21 permite entender el uso de la tela en el versículo 17. Génesis 3:7-21, 37:1-4, 2 Samuel 13:1-19 y Éxodo 28:1-4,40-43 sitúan las prendas en sus respectivos relatos o instrucciones. Solo se contabilizan los versículos explícitamente examinados; los demás se consultan como contexto."
         },
         {
           "kind": "links",
@@ -4438,6 +4438,59 @@ window.SN_STUDIES = {
             {
               "title": "Deuteronomio 1:41",
               "url": "https://ebible.org/spaRV1909/DEU01.htm"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Fundamentos complementarios: vestimenta y función social",
+          "headers": [
+            "Pasaje",
+            "Relación",
+            "Aporte y límite"
+          ],
+          "rows": [
+            [
+              "Génesis 3:21",
+              "Indirecta histórica y conceptual",
+              "El mismo sustantivo para túnicas se aplica a Adán y a su mujer; no precisa que el corte sea idéntico."
+            ],
+            [
+              "Génesis 37:3",
+              "Indirecta respecto de Deuteronomio 22:5; directa léxica con 2 Samuel 13:18",
+              "La túnica de José recibe la misma denominación que la de Tamar; no se identifica su diseño exacto."
+            ],
+            [
+              "2 Samuel 13:18",
+              "Indirecta respecto del principal; directa léxica con Génesis 37:3",
+              "La vestimenta de Tamar se vincula con su condición de hija del rey; el mismo nombre de prenda no elimina posibles diferencias de confección."
+            ],
+            [
+              "Éxodo 28:42",
+              "Indirecta por contraste funcional",
+              "Prenda inferior sacerdotal de lino para cubrir de los lomos a los muslos; no establece que todos los pantalones sean de uso masculino."
+            ]
+          ]
+        },
+        {
+          "kind": "links",
+          "label": "Lectura de los pasajes sobre vestimenta",
+          "items": [
+            {
+              "title": "Génesis 3:21",
+              "url": "https://ebible.org/spaRV1909/GEN03.htm"
+            },
+            {
+              "title": "Génesis 37:3",
+              "url": "https://ebible.org/spaRV1909/GEN37.htm"
+            },
+            {
+              "title": "2 Samuel 13:18",
+              "url": "https://ebible.org/spaRV1909/2SA13.htm"
+            },
+            {
+              "title": "Éxodo 28:42",
+              "url": "https://ebible.org/spaRV1909/EXO28.htm"
             }
           ]
         }
@@ -4537,13 +4590,85 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Resultado lingüístico",
           "text": "La primera cláusula emplea un verbo de existencia y un sustantivo de sentido amplio; la segunda emplea un verbo de vestir y una palabra textil. Deuteronomio 1:41 confirma el uso militar de kelí cuando el contexto lo especifica. Deuteronomio 22:17 confirma el uso de simlá para una tela. La Septuaginta conserva la diferencia de vocabulario; la Vulgata y traducciones españolas tienden a expresar ambas cláusulas en términos de ropa. No se puede decidir el alcance preciso del precepto contando acepciones de Strong ni convertir una posibilidad léxica en su significado exclusivo."
+        },
+        {
+          "kind": "table",
+          "label": "Vocabulario de las prendas",
+          "headers": [
+            "Expresión",
+            "Pasajes",
+            "Sentido y límite"
+          ],
+          "rows": [
+            [
+              "כֻּתֹּנֶת / כָּתְנוֹת (H3801)",
+              "Génesis 3:21",
+              "Túnica; se aplica a ambos personajes. No especifica su forma exacta."
+            ],
+            [
+              "כְּתֹנֶת פַּסִּים (H3801, H6446)",
+              "Génesis 37:3; 2 Samuel 13:18",
+              "Túnica especial; las notas NET discuten si alude a longitud y mangas o a ornamentación. La coincidencia del nombre no prueba identidad del diseño."
+            ],
+            [
+              "מִכְנְסֵי־בָד (H4370, H906)",
+              "Éxodo 28:42",
+              "Prenda inferior de lino, delimitada por su función de cubrir la desnudez; no equivale sin más a pantalones exteriores modernos."
+            ]
+          ]
         }
       ],
       "historical": [
         {
           "kind": "text",
           "label": "Contexto literario y problema histórico",
-          "text": "El versículo se encuentra entre disposiciones variadas de Deuteronomio 22. Su ubicación no explica expresamente si la finalidad concreta era evitar una práctica ritual, una confusión de roles, el uso de equipo militar u otra conducta. Harold T. Vedeler (2008) propone un contexto cultual a partir de la comparación con el antiguo Cercano Oriente. Se registra como hipótesis académica, no como hecho demostrado ni como interpretación única. La documentación de prácticas antiguas y de la recepción del precepto se desarrollará antes de establecer su aplicación contemporánea."
+          "text": "El versículo se encuentra entre disposiciones variadas de Deuteronomio 22. Su ubicación no explica expresamente si la finalidad concreta era evitar una práctica ritual, una confusión de roles, el uso de equipo militar u otra conducta. Harold T. Vedeler (2008, pp. 473–474) propone una interpretación más amplia que una prohibición de guardarropas: relaciona la primera cláusula con símbolos de poder masculino y la segunda con el contacto del varón con símbolos femeninos y prácticas rituales comparables. Es una hipótesis, no una finalidad expresa del texto. Su propuesta y otras interpretaciones se contrastarán por separado."
+        },
+        {
+          "kind": "text",
+          "label": "Evidencia material y límites de la reconstrucción",
+          "text": "La Posen Library señala la escasez de textiles conservados del periodo bíblico, con fragmentos de Kuntillet Ajrud y testimonios iconográficos, incluidos relieves asirios. Estas representaciones permiten aproximarse a estilos y distinciones de identidad, pero las convenciones artísticas y la perspectiva de quienes produjeron las imágenes impiden tratarlas como un registro exhaustivo del vestir israelita."
+        },
+        {
+          "kind": "text",
+          "label": "Prendas compartidas y diferencias sociales",
+          "text": "MiYoung Im (2015, pp. 135–164), en el resumen de su investigación sobre la Edad del Hierro II (aproximadamente 1000–586 a. C.), reconstruye túnicas y coberturas exteriores utilizadas por varones y mujeres, con diferencias en la manera de llevarlas y en los tocados. La autora reconoce las limitaciones de los restos y de las representaciones. Su reconstrucción apoya la existencia de categorías compartidas, pero no permite establecer un código completo y uniforme para todas las épocas bíblicas."
+        },
+        {
+          "kind": "table",
+          "label": "Vestimenta y función",
+          "headers": [
+            "Elemento",
+            "Evidencia",
+            "Alcance"
+          ],
+          "rows": [
+            [
+              "Túnica",
+              "Génesis 3:21; 37:3; 2 Samuel 13:18",
+              "Categoría compartida, con posibles variaciones de confección y posición social."
+            ],
+            [
+              "Manto o cobertura exterior",
+              "Posen Library; Im (2015); uso textil de simlá en el análisis previo",
+              "Protección y presentación; una categoría léxica no determina la exclusividad sexual de todos los diseños."
+            ],
+            [
+              "Prenda inferior sacerdotal",
+              "Éxodo 28:42",
+              "Uso específico de lino para cubrir el cuerpo; la norma se refiere al oficio sacerdotal."
+            ],
+            [
+              "Adornos, tocados y accesorios",
+              "Posen Library; Im (2015)",
+              "Pueden señalar procedencia, posición social, sexo o función; no permiten una clasificación universal por un solo elemento."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Distinción histórica y equivalencias actuales",
+          "text": "No se dispone de evidencia suficiente para equiparar automáticamente la túnica antigua con una falda femenina moderna ni los calzoncillos sacerdotales con el pantalón exterior contemporáneo. Las categorías culturales de vestido cambian. Esta constatación histórica no demuestra por sí sola ni la derogación del precepto ni el carácter moral de toda vestimenta actual."
         }
       ],
       "exegesis": [
@@ -4577,6 +4702,32 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Significado original y aplicación",
           "text": "Las dos cláusulas están unidas por una valoración común, pero no usan exactamente el mismo vocabulario. No se incorpora una condición de intención de engaño o de culto como si fuera explícita en el hebreo. Tampoco se convierte la ausencia de una mención de pantalones en permiso automático. Se debe examinar la relación entre la norma, la cultura y el nuevo pacto antes de responder a la pregunta general."
+        },
+        {
+          "kind": "table",
+          "label": "Vestimenta en los relatos y las instrucciones bíblicas",
+          "headers": [
+            "Pasaje",
+            "Observación",
+            "Límite interpretativo"
+          ],
+          "rows": [
+            [
+              "Génesis 3:21",
+              "Dios provee túnicas de piel para el hombre y la mujer; el plural designa la misma clase general de prenda.",
+              "No describe diferencias de corte ni formula una regla general de vestimenta unisex."
+            ],
+            [
+              "Génesis 37:3; 2 Samuel 13:18",
+              "La misma expresión ketónet passím identifica la túnica dada a José y la de Tamar. En José expresa el trato preferencial del padre; en Tamar se vincula con su condición real.",
+              "No se deduce que Tamar vistiera ropa masculina o José femenina; la forma exacta es incierta."
+            ],
+            [
+              "Éxodo 28:42",
+              "Se ordenan prendas inferiores de lino a los sacerdotes para cubrir su desnudez desde los lomos hasta los muslos.",
+              "La obligación ritual tiene destinatarios y propósito específicos; no establece un código de pantalones para toda la población."
+            ]
+          ]
         }
       ],
       "positions": [
@@ -4600,9 +4751,9 @@ window.SN_STUDIES = {
               "No se especifica guerra en 22:5; no explica por sí sola la segunda cláusula."
             ],
             [
-              "Restricción de una práctica ritual",
-              "Hipótesis de Vedeler sobre el contexto cultural antiguo.",
-              "No se expresa un rito en el versículo. Requiere evidencia histórica y contraste de interpretaciones."
+              "Interpretación cultural y ritual de las distinciones sociales",
+              "Vedeler (2008) relaciona la primera cláusula con objetos de poder masculino y la segunda con símbolos femeninos y analogías rituales.",
+              "No se expresa un rito en el versículo; no se ha demostrado que toda la prohibición se limite al culto."
             ]
           ]
         }
@@ -4629,6 +4780,28 @@ window.SN_STUDIES = {
               "No sustentado por el vocabulario del versículo; no equivale a una conclusión general de permiso."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "Valor de los hallazgos históricos y textuales",
+          "headers": [
+            "Afirmación",
+            "Evaluación"
+          ],
+          "rows": [
+            [
+              "Una misma categoría de túnica aparece asociada a varones y mujeres",
+              "Respaldo textual directo; no determina identidad exacta de prendas."
+            ],
+            [
+              "La vestimenta podía comunicar posición social y función religiosa",
+              "Convergencia de relatos bíblicos y estudios históricos; no equivale a una regla moral universal."
+            ],
+            [
+              "Deuteronomio 22:5 identifica el pantalón moderno como exclusivamente masculino",
+              "No demostrado por las fuentes examinadas. La ausencia de tal identificación no resuelve por sí sola la pregunta cristiana."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -4636,6 +4809,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Conclusión de la primera unidad",
           "text": "La norma contiene prohibiciones explícitas y términos que requieren interpretación contextual. El pasaje no identifica los pantalones modernos ni determina por sí solo su clasificación moral. La finalidad concreta del precepto y la relación entre el antiguo pacto, las convenciones culturales y los principios cristianos permanecen por examinar."
+        },
+        {
+          "kind": "text",
+          "label": "Vestimenta y contexto cultural",
+          "text": "Los textos examinados muestran categorías de prendas compartidas y diferencias relacionadas con identidad, función y posición social. La evidencia histórica no permite convertir una clasificación moderna de pantalones y faldas en una equivalencia automática con Deuteronomio 22:5. Sigue siendo necesario determinar el alcance de la prohibición y su aplicación bajo el nuevo pacto."
         }
       ],
       "sources": [
@@ -4675,6 +4853,37 @@ window.SN_STUDIES = {
             {
               "title": "Vedeler, H. T. (2008). Reconstructing Meaning in Deuteronomy 22:5. Journal of Biblical Literature, 127(3), 459–476.",
               "url": "https://www.academia.edu/11341742/Reconstructing_Meaning_in_Deuteronomy_22_5_Gender_Society_and_Transvestitism_in_Israel_and_the_Ancient_Near_East"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Alcance de la evidencia histórica",
+          "text": "Se consultó el resumen académico de Im (2015), la guía de la Posen Library, las notas NET sobre 2 Samuel 13:18 y los textos bíblicos públicos. Se releyó la conclusión del artículo de Vedeler para precisar su propuesta. No se inspeccionaron directamente piezas arqueológicas, ni se reconstruyó un catálogo completo de prendas. No se utilizó un expediente privado en esta etapa."
+        },
+        {
+          "kind": "links",
+          "label": "Fuentes históricas y textuales",
+          "items": [
+            {
+              "title": "Posen Library. Ancient Israelite Dress and Adornment",
+              "url": "https://www.posenlibrary.com/guide/ancient-israelite-dress-and-adornment"
+            },
+            {
+              "title": "Im, MiYoung (2015). Costumes of Ancient Israel. Journal of Biblical Text Research, 36, 135–164 (resumen)",
+              "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001986833"
+            },
+            {
+              "title": "NET Bible. Nota a 2 Samuel 13:18",
+              "url": "https://classic.net.bible.org/verse.php?book=2Sa&chapter=13&tab=commentaries&theme=wiki&verse=18"
+            },
+            {
+              "title": "Encyclopedia of the Bible. Dress",
+              "url": "https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Dress"
+            },
+            {
+              "title": "Vedeler (2008). Reconstructing Meaning in Deuteronomy 22:5, pp. 473–474",
+              "url": "https://doi.org/10.2307/25610133"
             }
           ]
         }
