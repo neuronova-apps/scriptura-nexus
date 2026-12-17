@@ -1,8 +1,9 @@
 "use strict";
 (function(){
  const id=document.body.dataset.study;
- const readerMode=id==="SN-003"&&!!window.SN003_READER_VIEW;
- const research=readerMode?window.SN003_READER_VIEW:window.SN_STUDIES?.[id];
+ const projectedReader=id==="SN-003"&&!!window.SN003_READER_VIEW;
+ const research=projectedReader?window.SN003_READER_VIEW:window.SN_STUDIES?.[id];
+ const readerMode=projectedReader||(id==="SN-004"&&research?.status==="published");
  const cards=Array.from(document.querySelectorAll(".analysis-card"));
  const plan=window.SN_RESEARCH_PLAN?.[id];
  const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);return n;};
