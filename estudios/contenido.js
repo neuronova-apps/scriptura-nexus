@@ -6552,7 +6552,7 @@ window.SN_STUDIES = {
   },
   "SN-003": {
     "status": "draft",
-    "revisedAt": "2026-12-16",
+    "revisedAt": "2026-12-17",
     "blocks": {
       "answer": [
         {
@@ -6579,6 +6579,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.05: aplicación de Deuteronomio 22:5",
           "text": "El precepto contiene una prohibición expresa de objetos asociados al varón sobre una mujer y de vestir una prenda femenina por parte de un varón. El sustantivo kelí puede designar también objetos ornamentales, como muestra Números 31:50; simlá designa una cobertura textil. Por ello no se excluye de antemano toda aplicación indirecta a adornos, pero tampoco se identifica el arete como intrínsecamente femenino. Los testimonios de uso masculino y femenino, los contextos de idolatría y ofrenda y los principios de decoro ya examinados no sustentan una prohibición universal del arete masculino o femenino. Se mantiene una aplicación condicionada y se reserva la contrastación confesional final."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.06: resultado de la contrastación confesional",
+          "text": "Las fuentes consultadas muestran tres tendencias: abstención de joyas ornamentales, diferenciación cultural de los adornos y discernimiento condicionado por modestia y conciencia. Las restricciones apostólicas son reales, pero una prohibición universal de todo arete o de todo arete masculino requiere premisas adicionales que no se demuestran mediante los pasajes estudiados. La abstención puede expresar una convicción legítima; no constituye por sí misma un criterio universal de santidad o salvación. Se reserva la formulación definitiva para SN-003.07."
         }
       ],
       "concepts": [
@@ -6854,6 +6859,37 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.05: cobertura",
           "text": "Se añaden cinco coordenadas únicas al inventario de SN-003: Deuteronomio 1:41; 22:5,17; Jeremías 4:30 e Isaías 49:18. Tres proceden del análisis consolidado de SN-002, y dos se contrastan específicamente para esta unidad. Acumulado: 73 versículos en 20 capítulos. Los fundamentos del nuevo pacto y 1 Corintios 11 se reutilizan como síntesis intertextual, no como un nuevo recuento de todos sus versículos. No se repite la investigación general de vestimenta."
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.06: pasajes complementarios para contrastar los argumentos",
+          "headers": [
+            "Pasaje",
+            "Aporte",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Apocalipsis 17:4; 18:16",
+              "Babilonia aparece adornada con oro, piedras preciosas y perlas; su lujo pertenece a un cuadro de infidelidad y juicio.",
+              "Lenguaje simbólico; no se enuncia una prohibición de cada material."
+            ],
+            [
+              "Apocalipsis 21:2,18-21",
+              "La nueva Jerusalén aparece como esposa ataviada y sus elementos se describen con oro, piedras preciosas y perlas.",
+              "Contraste de imágenes; no es una autorización literal de joyas personales."
+            ],
+            [
+              "Romanos 14:3-4,13,19,22-23",
+              "Responsabilidad ante el Señor, no menospreciar ni juzgar al hermano, evitar tropiezos, procurar la edificación y actuar con fe.",
+              "El contexto inmediato es alimentos y días. Solo se aplica por analogía a cuestiones cuya licitud se haya examinado; no convierte una prohibición expresa en asunto indiferente."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.06: cobertura",
+          "text": "Se incorporan 13 versículos únicos del Nuevo Testamento en cuatro capítulos: Apocalipsis 17:4; 18:16; 21:2,18-21 (7) y Romanos 14:3-4,13,19,22-23 (6). Acumulado editorial: 86 versículos en 24 capítulos, a partir de las 73 coordenadas de SN-003.05. Los contextos circundantes y demás citas de los documentos confesionales no se contabilizan como nuevas unidades examinadas. No se repiten las etapas SN-002 ni SN-003.01–05."
         }
       ],
       "linguistic": [
@@ -7270,6 +7306,16 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.05: relación con el nuevo pacto",
           "text": "Se adopta el marco argumentado en SN-002.04 y su cierre: la autoridad de Deuteronomio como Escritura permanece, pero no se deriva de su sola presencia en la Torá la obligatoriedad jurídica idéntica bajo Cristo. Mateo 5:17-20, Hechos 15, Romanos 6:14-15 y Gálatas 3:23-25 sostienen el análisis de continuidad y cambio de pacto; 1 Corintios 9:20-21 expresa responsabilidad bajo Cristo. 1 Corintios 11:2-16 documenta distinciones de presentación en el culto, sin nombrar aretes ni fijar su distribución por sexo. No se proclama una derogación expresa de Deuteronomio 22:5 ni se presupone su aplicación universal sin mediación. La finalidad histórica exclusiva y la continuidad jurídica particular conservan las reservas de SN-002."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.06: contraste de las imágenes de Apocalipsis",
+          "text": "Apocalipsis 17:4 y 18:16 utilizan la riqueza ornamental para caracterizar a Babilonia; el contexto denuncia sus pecados, lujo y juicio. Apocalipsis 21:2,18-21 emplea imágenes de adorno, oro, piedras preciosas y perlas para la ciudad santa. Una misma categoría material puede cumplir una función simbólica diferente según el referente. No es válido convertir la imagen negativa en prohibición universal de los materiales ni la imagen positiva en permiso de todo adorno. El contraste confirma la necesidad de distinguir el objeto del conjunto de conductas y del género literario."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.06: Romanos 14 y la libertad de conciencia",
+          "text": "El capítulo aborda discrepancias relativas a alimentos y días. Los versículos seleccionados exhortan al respeto mutuo, a evitar tropiezos y a procurar la edificación; el creyente no debe actuar contra su convicción de fe. Aplicar estos principios al arete requiere primero comprobar si el caso corresponde a una conducta expresamente prohibida o a una decisión prudencial. La conciencia no puede convertir una conducta prohibida por Dios en lícita ni una preferencia personal en prohibición universal. No se exige que una persona abandone una convicción de abstención para aceptar esta conclusión."
         }
       ],
       "evidence": [
@@ -7472,6 +7518,47 @@ window.SN_STUDIES = {
               "Convergencia de evidencias textuales, históricas y principios neotestamentarios; no autorización indiscriminada."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.06: evaluación provisional de argumentos confesionales",
+          "headers": [
+            "Afirmación",
+            "Criterio y respaldo",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Los cristianos deben evitar la idolatría y practicar decoro y moderación.",
+              "C01/C02 · 5/5",
+              "Mandatos expresos en los textos examinados."
+            ],
+            [
+              "El oro y las perlas de Babilonia prueban que toda joya es ilícita.",
+              "C04 · 1/5",
+              "El argumento aísla símbolos de su referente y omite el contraste de Apocalipsis 21."
+            ],
+            [
+              "La enumeración apostólica prohíbe toda joya ornamental de cualquier material.",
+              "C04 · 2/5",
+              "La negación expresa requiere atención; su extensión universal exige argumento adicional."
+            ],
+            [
+              "Todo arete masculino constituye una transgresión por su sola forma.",
+              "C04 · 1/5",
+              "No se demuestra exclusividad femenina universal ni correspondencia necesaria con Deuteronomio 22:5."
+            ],
+            [
+              "La conciencia personal basta para autorizar cualquier conducta.",
+              "C05 · 1/5 para esa afirmación",
+              "Romanos 14 no elimina los mandatos expresos."
+            ],
+            [
+              "El uso de aretes en ambos sexos puede ser legítimo bajo discernimiento bíblico.",
+              "C05/C06 · 4/5 provisional",
+              "Convergencia de las etapas anteriores y el contraste de objeciones; no autorización explícita de toda práctica."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -7499,6 +7586,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Conclusión de SN-003.05",
           "text": "Deuteronomio 22:5 no proporciona fundamento suficiente para prohibir universalmente los aretes en los varones ni para afirmar que estos sean exclusivos de las mujeres. La amplitud de kelí y la recepción interpretativa judía impiden excluir toda aplicación a adornos, pero tal aplicación exige demostrar la correspondencia del objeto y la conducta con el precepto y justificar su pertinencia bajo el nuevo pacto. El uso ordinario de aretes por una persona no demuestra por sí solo pecado; se mantiene la responsabilidad bíblica relativa a idolatría, decoro, moderación y edificación. Se conserva el resultado como provisional hasta la contrastación confesional y la síntesis final."
+        },
+        {
+          "kind": "text",
+          "label": "Conclusión de SN-003.06",
+          "text": "Las posiciones confesionales restrictivas aportan una advertencia válida sobre la fuerza de las exhortaciones apostólicas y el riesgo de ostentación. No se demuestra, sin embargo, que la abstención de todo arete sea una obligación divina universal ni que el adorno auricular sea exclusivamente femenino. La aplicación condicionada ofrece mayor convergencia con las evidencias examinadas: prohibición de idolatría, restricciones del adorno, prioridad del carácter, contexto cultural y responsabilidad bajo Cristo. La abstención voluntaria debe respetarse; el uso de un arete no autoriza un juicio automático de pecado o condición espiritual. Se conserva el resultado como provisional hasta SN-003.07."
         }
       ],
       "sources": [
@@ -7800,6 +7892,65 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.05: trazabilidad y reservas",
           "text": "Se reabrió el contenido editorial publicado de SN-002 en la rama main y se verificaron sus resultados lingüísticos, hermenéuticos y conclusiones. Se consultaron fuentes públicas léxicas y de recepción rabínica mediante resultados indexados; no se certifica el conjunto de sus tradiciones textuales ni se adopta su legislación como autoridad cristiana. Se añaden cinco coordenadas a SN-003, sin modificar SN-002. No se inspeccionaron nuevamente los corpus privados, ni se completó su cotejo pendiente en SN-003. Se conserva la revisión selectiva pendiente sin iniciar correcciones de la biblioteca. La exclusividad de un diseño concreto en una comunidad contemporánea no se ha establecido mediante estudios representativos."
+        },
+        {
+          "kind": "links",
+          "label": "SN-003.06: fuentes confesionales, teológicas y bíblicas",
+          "items": [
+            {
+              "title": "UPCI Europe Region, Holiness",
+              "url": "https://www.upci.eu/positions/holiness/"
+            },
+            {
+              "title": "Adventist.org, Belief 22: Christian Behavior",
+              "url": "https://adventist.org/en/beliefs/official/christian-behavior"
+            },
+            {
+              "title": "Ángel Manuel Rodríguez, Biblical Research Institute, 1 Peter 3:3, 4",
+              "url": "https://adventistbiblicalresearch.org/en/articles/1-peter-3-3-4"
+            },
+            {
+              "title": "John Wesley, Notes on St Paul's First Epistle to Timothy",
+              "url": "https://wesley.nnu.edu/john-wesley/john-wesleys-notes-on-the-bible/notes-on-st-pauls-first-epistle-to-timothy/"
+            },
+            {
+              "title": "United Church of God, consulta sobre perforaciones y adornos, 19-07-2010",
+              "url": "https://www.ucg.org/learn/bible-questions-and-answers/im-considering-having-some-body-piercings-and-would-know-if-piercings-display-rings-jewels-and"
+            },
+            {
+              "title": "GotQuestions Ministries, ¿Deben los hombres o las mujeres cristianas llevar pendientes?",
+              "url": "https://www.gotquestions.org/Espanol/pendientes-aros-cristianos.html"
+            },
+            {
+              "title": "Orthodox Presbyterian Church, Confesión de Westminster, capítulo 20",
+              "url": "https://www.opc.org/wcf.html"
+            },
+            {
+              "title": "Catecismo de la Iglesia Católica, 2521–2524",
+              "url": "https://www.vatican.va/archive/catechism_sp/p3s2c2a9_sp.html"
+            },
+            {
+              "title": "Reina-Valera 1909, Apocalipsis 17",
+              "url": "https://ebible.org/spaRV1909/REV17.htm"
+            },
+            {
+              "title": "Reina-Valera 1909, Apocalipsis 18",
+              "url": "https://ebible.org/spaRV1909/REV18.htm"
+            },
+            {
+              "title": "Reina-Valera 1909, Apocalipsis 21",
+              "url": "https://ebible.org/spaRV1909/REV21.htm"
+            },
+            {
+              "title": "Reina-Valera 1909, Romanos 14",
+              "url": "https://ebible.org/spaRV1909/ROM14.htm"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.06: alcance y reservas documentales",
+          "text": "Se consultaron ocho fuentes públicas confesionales o teológicas de distinto rango (documentos institucionales, comentario histórico y divulgación), y cuatro capítulos de RV1909. No se extrapolan sus posiciones a todas las iglesias de sus respectivas tradiciones ni se verifican reglamentos de congregaciones particulares del Perú. Se integran las reservas de SN-003.01–05; no se inspeccionaron los corpus privados ni se intervino en el interlineal. Las nuevas coordenadas se limitan a los argumentos necesarios para esta etapa."
         }
       ],
       "positions": [
@@ -7931,6 +8082,78 @@ window.SN_STUDIES = {
               "C05/C06 · respaldo sólido como resultado provisional."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.06: contrastación de documentos confesionales y teológicos",
+          "headers": [
+            "Fuente y alcance",
+            "Posición documentada",
+            "Evaluación bajo Sola Scriptura"
+          ],
+          "rows": [
+            [
+              "United Pentecostal Church International, región europea: Holiness, secciones Modesty y Jewelry",
+              "Rechaza las joyas ornamentales y la ropa costosa y llamativa como incompatibles con el estilo de vida cristiano. Apela a 1 Timoteo 2:9, 1 Pedro 3:3 y Apocalipsis 17:4.",
+              "Las restricciones neotestamentarias deben tomarse en serio. Su extensión a toda joya y material exige fundamentación adicional; el contraste con Apocalipsis 21 impide convertir un símbolo negativo aislado en prohibición material universal."
+            ],
+            [
+              "Iglesia Adventista del Séptimo Día: creencia fundamental 22; Ángel Manuel Rodríguez, Biblical Research Institute, 1 Peter 3:3, 4",
+              "La creencia enfatiza sencillez, modestia y carácter, reconociendo diferencias culturales. Rodríguez interpreta la negación griega como rechazo del adorno exterior descrito y distingue joyas ornamentales de otros usos funcionales; apela a las mujeres santas de 3:5.",
+              "No se descarta la fuerza de la negación ni se introduce solamente como palabra del original. Debe explicarse la mención del acto de vestirse y justificar el alcance exacto de la enumeración. Su artículo es una interpretación teológica institucionalmente difundida, no una nueva creencia fundamental."
+            ],
+            [
+              "Juan Wesley, Notes on St Paul's First Epistle to Timothy, comentario de 2:9",
+              "Interpreta el oro ornamental y las perlas como prohibidos, entendiendo estas últimas como representativas de otras joyas.",
+              "La ampliación de perlas a toda joya es una interpretación de parte por el todo, no una equivalencia explícita del sustantivo. Es un testimonio wesleyano histórico, no un reglamento de todas las iglesias metodistas actuales."
+            ],
+            [
+              "United Church of God, consulta del 19 de julio de 2010 sobre perforaciones",
+              "Admite que 1 Timoteo 2:9-10 no prohíbe absolutamente el oro o las joyas; advierte sobre las connotaciones sociales del adorno, en especial en varones, y apela a Deuteronomio 22:5 y otros textos.",
+              "La asociación cultural es una cuestión empírica contextual, no un hecho universal ni prueba de intención u orientación sexual. Su afirmación de que los zarcillos de Génesis 35:4 representaban ídolos es una interpretación que el texto no especifica. La distinción entre adorno y perforación sin joya debe mantenerse."
+            ],
+            [
+              "GotQuestions Ministries, ¿Deben los hombres o las mujeres cristianas llevar pendientes?",
+              "Sostiene que no existe una condena específica del arete en ambos sexos y remite su uso a conciencia, modestia y gloria de Dios.",
+              "Es un ministerio de divulgación, no una confesión denominacional. La falta de un mandato específico no constituye por sí sola permiso: debe integrarse con los textos de restricción y el discernimiento contextual."
+            ],
+            [
+              "Confesión de Westminster, capítulo 20, edición difundida por Orthodox Presbyterian Church",
+              "Afirma libertad de conciencia bajo Dios, sin licencia para pecar, y reconoce el orden eclesiástico legítimo.",
+              "Marco confesional de discernimiento; el capítulo no contiene una norma particular de aretes. Una regla comunitaria no demuestra automáticamente una prohibición divina universal."
+            ],
+            [
+              "Catecismo de la Iglesia Católica, 2521–2524",
+              "Relaciona pudor, templanza, dignidad y vestimenta, y reconoce variaciones culturales del pudor.",
+              "No formula una prohibición específica del arete en estos numerales. Se compara su contenido sin adoptar la estructura católica de autoridad doctrinal como criterio de Sola Scriptura."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.06: balance de las interpretaciones",
+          "headers": [
+            "Modelo",
+            "Aporte",
+            "Objeción o condición"
+          ],
+          "rows": [
+            [
+              "Abstención general de joyas ornamentales",
+              "Toma en serio las restricciones apostólicas y procura evitar lujo y vanidad.",
+              "Debe justificar la extensión a todos los adornos, ambos sexos y todos los materiales. No identificar objetos con idolatría por asociación narrativa."
+            ],
+            [
+              "Restricción por diferenciación sexual",
+              "Reconoce que un objeto puede comunicar un significado social.",
+              "Requiere evidencia de exclusividad contextual y pertinencia bajo el nuevo pacto. No sostiene la exclusividad femenina universal."
+            ],
+            [
+              "Permisión condicionada y conciencia",
+              "Integra diversidad histórica, modestia, responsabilidad y edificación.",
+              "No debe reducir las exhortaciones apostólicas a sugerencias ni hacer de la aceptación cultural una norma divina."
+            ]
+          ]
         }
       ],
       "hermeneutics": [
@@ -7989,6 +8212,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.05: simetría y límites del juicio",
           "text": "El mismo rigor debe aplicarse al adorno de varones y mujeres. El número, la oreja, la forma y el material no establecen por sí solos intención, orientación sexual, piedad ni salvación. Se evalúa una conducta concreta, no la dignidad de la persona. La historia informa el referente cultural, pero las Escrituras constituyen la norma de la investigación. No se equipara la conclusión específica sobre pantalones de SN-002 con una prueba independiente sobre todos los adornos."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.06: jerarquía de autoridad y reglas comunitarias",
+          "text": "Sola Scriptura exige evaluar cada conclusión confesional por el sentido de las Escrituras y su conjunto. No se decide una controversia por mayoría de denominaciones. Se distingue mandato bíblico, inferencia exegética, convicción personal y disposición eclesiástica. Una disposición puede tener finalidad prudencial en una comunidad; ello no demuestra que todos los creyentes que actúan de otro modo estén pecando. El respeto al orden comunitario no justifica menosprecio ni permite determinar la condición espiritual de una persona por sus adornos. El discernimiento no presupone que todo arete sea indiferente."
         }
       ]
     },
@@ -8010,12 +8238,12 @@ window.SN_STUDIES = {
         "supportReason": "5/5 para los mandatos expresos de decoro y las prohibiciones de idolatría y parcialidad; 4/5 para el discernimiento contextual. No se decide todavía la cuestión de género."
       },
       "Q03": {
-        "passages": "Deuteronomio 22:5; 1:41; 22:17; Números 31:50; Éxodo 35:22; Ezequiel 16:17; Jeremías 4:30; Isaías 49:18; Éxodo 32:2-3; Jueces 8:24-26; 1 Timoteo 2:9-10; 1 Pedro 3:3-4. Marco del nuevo pacto de SN-002.",
-        "evidence": "Asimetría entre kelí y simlá; posibilidad léxica de kelí como objeto ornamental; uso auricular documentado en ambos sexos; recepción rabínica dependiente de convenciones locales; principios de decoro y responsabilidad.",
-        "answer": "No se demuestra una prohibición universal de aretes según el sexo. Una aplicación particular requiere justificar el referente, el contexto y el alcance normativo bajo Cristo. Resultado provisional pendiente de contrastación confesional.",
+        "passages": "Deuteronomio 22:5; 1:41; 22:17; Números 31:50; Éxodo 35:22; Ezequiel 16:17; Jeremías 4:30; Isaías 49:18; Éxodo 32:2-3; Jueces 8:24-26; 1 Timoteo 2:9-10; 1 Pedro 3:3-4. Marco del nuevo pacto de SN-002. Apocalipsis 17:4; 18:16; 21:2,18-21; Romanos 14:3-4,13,19,22-23.",
+        "evidence": "Asimetría entre kelí y simlá; posibilidad léxica de kelí como objeto ornamental; uso auricular documentado en ambos sexos; recepción rabínica dependiente de convenciones locales; principios de decoro y responsabilidad. Contraste confesional de abstención general, restricción contextual y conciencia. Las imágenes apocalípticas usan materiales semejantes con referentes diferentes; Romanos 14 orienta la convivencia sin derogar mandatos expresos.",
+        "answer": "La prohibición universal de aretes según el sexo no se demuestra; la aplicación condicionada conserva la fuerza de los principios bíblicos y respeta convicciones de abstención. Pendiente de síntesis final.",
         "criteria": "C05/C06 · Permisión inferida y aplicación condicionada; C07 para el alcance particular",
         "support": 4,
-        "supportReason": "Convergencia de evidencias específicas, no autorización explícita de todo adorno ni decisión sobre cada caso."
+        "supportReason": "Convergencia de evidencias textuales, históricas y hermenéuticas tras contrastar objeciones confesionales; no permiso explícito de toda joya."
       }
     }
   }
