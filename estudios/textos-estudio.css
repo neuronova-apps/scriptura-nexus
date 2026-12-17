@@ -1,0 +1,15 @@
+/* Lectura bíblica en los estudios 001–003. */
+.sn-scripture-library{margin-top:1.25rem}
+.sn-scripture-library>label{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:1rem 0}
+.sn-scripture-library>label select{max-width:100%;font:inherit}
+.sn-scripture-chapter,.sn-full-chapter{border:1px solid var(--line,currentColor);border-radius:.5rem;padding:.75rem;margin:.7rem 0;scroll-margin-top:1rem}
+.sn-scripture-chapter>summary,.sn-full-chapter>summary{cursor:pointer;font-weight:650;line-height:1.45;list-style:revert}
+.sn-scripture-chapter>summary::-webkit-details-marker,.sn-full-chapter>summary::-webkit-details-marker{display:revert}
+.sn-scripture-text{margin:.8rem 0;line-height:1.7}
+.sn-scripture-verse{margin:.45rem 0!important;text-align:justify;white-space:normal!important}
+.sn-scripture-verse strong{font-size:.85em;margin-right:.25em;opacity:.85}
+.sn-scripture-selected{font-weight:500;border-inline-start:3px solid currentColor;padding-inline-start:.6rem}
+.sn-scripture-interpretation{margin:.8rem 0}
+.sn-scripture-interpretation p{margin:.65rem 0!important}
+.sn-scripture-chapter>a{display:inline-block;margin-top:.3rem}
+.map-passage .sn-scripture-text{overflow-wrap:anywhere}
