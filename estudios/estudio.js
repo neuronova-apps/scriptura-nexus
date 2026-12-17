@@ -1,7 +1,8 @@
 "use strict";
 (function(){
  const id=document.body.dataset.study;
- const research=window.SN_STUDIES?.[id];
+ const readerMode=id==="SN-003"&&!!window.SN003_READER_VIEW;
+ const research=readerMode?window.SN003_READER_VIEW:window.SN_STUDIES?.[id];
  const cards=Array.from(document.querySelectorAll(".analysis-card"));
  const plan=window.SN_RESEARCH_PLAN?.[id];
  const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);return n;};
@@ -25,7 +26,7 @@
  const purpose=node("p","Propósito de esta investigación: comprender las enseñanzas bíblicas y favorecer el discernimiento personal. No pretende juzgar la condición espiritual, la salvación o la condenación de las personas. ");
  purpose.className="canon-note";const principleLink=node("a","Consultar fundamentos metodológicos");principleLink.href="../../#metodologia";purpose.append(principleLink);norm.after(purpose);
  // Las lecturas de partida son insumos, no conclusiones ni conexiones analizadas.
- if(plan){
+ if(plan&&!readerMode){
   function appendPlan(key,title,lines){const card=cards.find(c=>c.id===key);if(!card||!lines.length)return;const block=node("section");block.className="editorial-block research-plan";block.append(node("h3",title));for(const line of lines)block.append(node("p",line));card.querySelector(".card-content").append(block);}
   if(plan.initialPassages)appendPlan("biblical","Pasajes bíblicos iniciales",[plan.initialPassages,"Puntos de partida para investigar; todavía no constituyen resultados ni referencias cruzadas analizadas."]);
   if(plan.scopeNote)appendPlan("question","Delimitación de la investigación",[plan.scopeNote]);
@@ -35,7 +36,8 @@
  if(research){
   const status=document.getElementById("study-status");
   status.textContent=research.status==="published"?"Investigación publicada.":"Investigación en desarrollo. Las conclusiones pueden cambiar.";
-  const dates=[["Publicación",research.publishedAt],["Última revisión",research.revisedAt]].filter(([,date])=>typeof date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(date));if(dates.length){const meta=node("p",dates.map(([name,date])=>name+": "+date).join(" · "));meta.className="count";status.after(meta);}
+  const dates=[["Publicación",research.publishedAt],["Última revisión",research.revisedAt]].filter(([,date])=>typeof date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(date));if(dates.length&&!readerMode){const meta=node("p",dates.map(([name,date])=>name+": "+date).join(" · "));meta.className="count";status.after(meta);}
+  if(readerMode)status.hidden=true;
   for(const card of cards){
    const value=research.sections?.[card.id];
    if(card.id!=="question"&&typeof value==="string"&&value.trim()){
@@ -51,12 +53,13 @@
  if(subquestions.length){
   const questionCard=cards.find(c=>c.id==="question"), evidenceCard=cards.find(c=>c.id==="evidence");
   const planned=node("section");planned.className="editorial-block research-plan";
-  planned.append(node("h3","Subcuestiones de investigación"),node("p","Preguntas orientadoras que delimitan matices pertinentes. No son conclusiones y podrán precisarse durante el análisis."));
-  const list=node("ol");for(const sq of subquestions){const li=node("li",sq.id+". "+sq.question);list.append(li);}planned.append(list);questionCard.querySelector(".card-content").append(planned);
+  planned.append(node("h3",readerMode?"Preguntas complementarias":"Subcuestiones de investigación"));if(!readerMode)planned.append(node("p","Preguntas orientadoras que delimitan matices pertinentes. No son conclusiones y podrán precisarse durante el análisis."));
+  const list=node("ol");for(const sq of subquestions){const li=node("li",readerMode?sq.question:sq.id+". "+sq.question);list.append(li);}planned.append(list);questionCard.querySelector(".card-content").append(planned);
   const evidence=research?.subquestions||{};
-  const table=renderBlock({kind:"table",label:"Matriz de análisis por subcuestión",headers:["Código y subcuestión","Fundamentos bíblicos","Evidencias y objeciones","Respuesta y límites","Criterio C01–C08","Grado de respaldo"],rows:subquestions.map(sq=>{const row=evidence[sq.id]||{};const field=k=>typeof row[k]==="string"&&row[k].trim()?row[k]:"Pendiente de análisis";return [sq.id+". "+sq.question,field("passages"),field("evidence"),field("answer"),field("criteria"),Number.isInteger(row.support)&&row.support>=1&&row.support<=5&&typeof row.supportReason==="string"&&row.supportReason.trim()?row.support+"/5 · "+row.supportReason:"No asignado"];})});
-  if(table){table.prepend(node("p","Cada fila se completará con evidencia verificable del canon protestante, contraargumentos pertinentes y una valoración justificada. No se asignan resultados anticipados."));evidenceCard.querySelector(".card-content").append(table);}
+  const table=renderBlock({kind:"table",label:readerMode?"Respuestas a las preguntas complementarias":"Matriz de análisis por subcuestión",headers:[readerMode?"Pregunta":"Código y subcuestión","Fundamentos bíblicos","Evidencias y objeciones","Respuesta y límites",readerMode?"Naturaleza de la evidencia":"Criterio C01–C08","Grado de respaldo"],rows:subquestions.map(sq=>{const row=evidence[sq.id]||{};const field=k=>typeof row[k]==="string"&&row[k].trim()?row[k]:"Pendiente de análisis";return [readerMode?sq.question:sq.id+". "+sq.question,field("passages"),field("evidence"),field("answer"),field("criteria"),Number.isInteger(row.support)&&row.support>=1&&row.support<=5&&typeof row.supportReason==="string"&&row.supportReason.trim()?(readerMode?row.supportReason:row.support+"/5 · "+row.supportReason):"No asignado"];})});
+  if(table){if(!readerMode)table.prepend(node("p","Cada fila se completará con evidencia verificable del canon protestante, contraargumentos pertinentes y una valoración justificada. No se asignan resultados anticipados."));evidenceCard.querySelector(".card-content").append(table);}
  }
+ if(readerMode)for(const card of cards){const state=card.querySelector("[data-state]");if(state)state.hidden=true;}
  document.getElementById("study-actions").hidden=false;
  document.getElementById("expand").addEventListener("click",()=>cards.forEach(card=>card.open=true));
  document.getElementById("collapse").addEventListener("click",()=>cards.forEach(card=>card.open=false));
