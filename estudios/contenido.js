@@ -8424,7 +8424,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Respuesta inicial",
-          "text": "La investigación está abierta. Los relatos y las imágenes proféticas que mencionan pintura ocular deben distinguirse de las instrucciones normativas. La presencia de cosméticos en contextos de infidelidad no basta para concluir una prohibición universal; tampoco los relatos de cuidado corporal constituyen una autorización ilimitada. Se examinarán las exhortaciones apostólicas antes de formular la conclusión."
+          "text": "El examen contextual de 2 Reyes 9:30, Jeremías 4:30 y Ezequiel 23:40 no establece que la pintura ocular sea por sí misma la causa del juicio divino. En el relato de Jezabel se identifican antecedentes de idolatría, persecución y muerte injusta; en los profetas, la pintura forma parte de imágenes de infidelidad y búsqueda vana de alianzas o amantes. No se descarta que un adorno pueda expresar una conducta reprochable. La conclusión cristiana general permanece abierta hasta contrastar las enseñanzas apostólicas."
         }
       ],
       "concepts": [
@@ -8520,7 +8520,100 @@ window.SN_STUDIES = {
             {
               "title": "Job 42",
               "url": "https://ebible.org/spaRV1909/JOB42.htm"
+            },
+            {
+              "title": "1 Reyes 16",
+              "url": "https://ebible.org/spaRV1909/1KI16.htm"
+            },
+            {
+              "title": "1 Reyes 18",
+              "url": "https://ebible.org/spaRV1909/1KI18.htm"
+            },
+            {
+              "title": "1 Reyes 21",
+              "url": "https://ebible.org/spaRV1909/1KI21.htm"
             }
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Contexto del juicio de Jezabel y de las imágenes proféticas · Reina-Valera 1909",
+          "headers": [
+            "Pasaje",
+            "Texto íntegro",
+            "Relación y límite"
+          ],
+          "rows": [
+            [
+              "1 Reyes 16:31-33",
+              "31. Porque le fué ligera cosa andar en los pecados de Jeroboam hijo de Nabat, y tomó por mujer á Jezabel hija de Ethbaal rey de los Sidonios, y fué y sirvió á Baal, y lo adoró.\n32. E hizo altar á Baal, en el templo de Baal que él edificó en Samaria.\n33. Hizo también Achâb un bosque; y añadió Achâb haciendo provocar á ira á Jehová Dios de Israel, más que todos los reyes de Israel que antes de él habían sido.",
+              "Acab toma a Jezabel por esposa y sirve a Baal; el relato censura la idolatría de Acab sin atribuirla a cosméticos."
+            ],
+            [
+              "1 Reyes 18:4",
+              "4. Porque cuando Jezabel destruía á los profetas de Jehová, Abdías tomó cien profetas, los cuales escondió de cincuenta en cincuenta por cuevas, y sustentólos á pan y agua.",
+              "La persecución de los profetas de Jehová por Jezabel constituye un antecedente explícito del juicio."
+            ],
+            [
+              "1 Reyes 21:7-16",
+              "7. Y su mujer Jezabel le dijo: ¿Eres tú ahora rey sobre Israel? Levántate, y come pan, y alégrate: yo te daré la viña de Naboth de Jezreel.\n8. Entonces ella escribió cartas en nombre de Achâb, y sellólas con su anillo y enviólas á los ancianos y á los principales que moraban en su ciudad con Naboth.\n9. Y las cartas que escribió decían así: Proclamad ayuno, y poned á Naboth á la cabecera del pueblo;\n10. Y poned dos hombres perversos delante de él, que atestigüen contra él, y digan: Tú has blasfemado á Dios y al rey. Y entonces sacadlo, y apedreadlo, y muera.\n11. Y los de su ciudad, los ancianos y los principales que moraban en su ciudad, lo hicieron como Jezabel les mandó, conforme á lo escrito en las cartas que ella les había enviado.\n12. Y promulgaron ayuno, y asentaron á Naboth á la cabecera del pueblo.\n13. Vinieron entonces dos hombres perversos, y sentáronse delante de él: y aquellos hombres de Belial atestiguaron contra Naboth delante del pueblo, diciendo: Naboth ha blasfemado á Dios y al rey. Y sacáronlo fuera de la ciudad, y apedreáronlo con piedras, y murió.\n14. Después enviaron á decir á Jezabel: Naboth ha sido apedreado y muerto.\n15. Y como Jezabel oyó que Naboth había sido apedreado y muerto, dijo á Achâb: Levántate y posee la viña de Naboth de Jezreel, que no te la quiso dar por dinero; porque Naboth no vive, sino que es muerto.\n16. Y oyendo Achâb que Naboth era muerto, levantóse para descender á la viña de Naboth de Jezreel, para tomar posesión de ella.",
+              "Jezabel organiza una acusación falsa contra Nabot que desemboca en su muerte y en la apropiación de la viña por Acab."
+            ],
+            [
+              "1 Reyes 21:23-25",
+              "23. De Jezabel también ha hablado Jehová, diciendo: Los perros comerán á Jezabel en la barbacana de Jezreel.\n24. El que de Achâb fuere muerto en la ciudad, perros le comerán: y el que fuere muerto en el campo, comerlo han las aves del cielo.\n25. (A la verdad ninguno fué como Achâb, que se vendiese á hacer lo malo á los ojos de Jehová; porque Jezabel su mujer lo incitaba.",
+              "El anuncio del juicio contra Jezabel y la casa de Acab se relaciona con la maldad narrada; el maquillaje no figura como causa."
+            ],
+            [
+              "2 Reyes 9:7-10",
+              "7. Y herirás la casa de Achâb tu señor, para que yo vengue la sangre de mis siervos los profetas, y la sangre de todos los siervos de Jehová, de la mano de Jezabel.\n8. Y perecerá toda la casa de Achâb, y talaré de Achâb todo meante á la pared, así al guardado como al desamparado en Israel.\n9. Y yo pondré la casa de Achâb como la casa de Jeroboam hijo de Nabat, y como la casa de Baasa hijo de Ahía.\n10. Y á Jezabel comerán perros en el campo de Jezreel, y no habrá quien la sepulte. En seguida abrió la puerta, y echó á huir.",
+              "La comisión de Jehú vincula el juicio con la sangre de los profetas y siervos de Jehová, y anuncia el destino de Jezabel."
+            ],
+            [
+              "2 Reyes 9:22",
+              "22. Y en viendo Joram á Jehú, dijo: ¿Hay paz, Jehú? Y él respondió: ¿Qué paz, con las fornicaciones de Jezabel tu madre, y sus muchas hechicerías?",
+              "Jehú acusa a Jezabel de prostituciones y hechicerías; la acusación antecede al arreglo ocular y no lo menciona."
+            ],
+            [
+              "2 Reyes 9:31-37",
+              "31. Y como entraba Jehú por la puerta, ella dijo: ¿Sucedió bien á Zimri, que mató á su señor?\n32. Alzando él entonces su rostro hacia la ventana, dijo: ¿Quién es conmigo? ¿quién? Y miraron hacia él dos ó tres eunucos.\n33. Y él les dijo: Echadla abajo. Y ellos la echaron: y parte de su sangre fué salpicada en la pared, y en los caballos; y él la atropelló.\n34. Entró luego, y después que comió y bebió, dijo: Id ahora á ver aquella maldita, y sepultadla; que es hija de rey.\n35. Empero cuando fueron para sepultarla, no hallaron de ella más que la calavera, y los pies, y las palmas de las manos.\n36. Y volvieron, y dijéronselo. Y él dijo: La palabra de Dios es ésta, la cual él habló por mano de su siervo Elías Thisbita, diciendo: En la heredad de Jezreel comerán los perros las carnes de Jezabel.\n37. Y el cuerpo de Jezabel fué cual estiércol sobre la faz de la tierra en la heredad de Jezreel; de manera que nadie pueda decir: Esta es Jezabel.",
+              "El desafío verbal y el desenlace se presentan como cumplimiento de la palabra profética. No se declara que la pintura ocular motive el juicio."
+            ],
+            [
+              "Jeremías 4:14",
+              "14. Lava de la malicia tu corazón, oh Jerusalem, para que seas salva. ¿Hasta cuándo dejarás estar en medio de ti los pensamientos de iniquidad?",
+              "La exhortación a Jerusalén exige limpiar su corazón de la maldad y abandonar pensamientos perversos."
+            ],
+            [
+              "Jeremías 4:27-29",
+              "27. Porque así dijo Jehová: Toda la tierra será asolada; mas no haré consumación.\n28. Por esto se enlutará la tierra, y los cielos arriba se oscurecerán, porque hablé, pensé, y no me arrepentí, ni me tornaré de ello.\n29. Del estruendo de la gente de á caballo y de los flecheros huyó toda la ciudad; entráronse en las espesuras de los bosques, y subiéronse en peñascos; todas las ciudades fueron desamparadas, y no quedó en ellas morador alguno.",
+              "El anuncio de devastación y la huida de los habitantes sitúan el arreglo de la ciudad personificada dentro de una crisis de juicio."
+            ],
+            [
+              "Jeremías 4:31",
+              "31. Porque voz oí como de mujer que está de parto, angustia como de primeriza; voz de la hija de Sión que lamenta y extiende sus manos, diciendo: ¡Ay ahora de mí! que mi alma desmaya á causa de los matadores.",
+              "La imagen de la hija de Sion angustiada por los homicidas continúa la personificación de la ciudad amenazada."
+            ],
+            [
+              "Ezequiel 23:1-4",
+              "1. Y FUÉ á mí palabra de Jehová, diciendo:\n2. Hijo del hombre, hubo dos mujeres, hijas de una madre,\n3. Las cuales fornicaron en Egipto; en sus mocedades fornicaron. Allí fueron apretados sus pechos, y allí fueron estrujados los pechos de su virginidad.\n4. Y llamábanse, la mayor, Aholah, y su hermana, Aholibah; las cuales fueron mías, y parieron hijos é hijas. Y llamáronse, Samaria, Aholah; y Jerusalem, Aholibah.",
+              "El oráculo identifica a las dos mujeres como Samaria y Jerusalén; su conducta figura la infidelidad colectiva."
+            ],
+            [
+              "Ezequiel 23:36-39",
+              "36. Y díjome Jehová: Hijo del hombre, ¿no juzgarás tú á Aholah, y á Aholibah, y les denunciarás sus abominaciones?\n37. Porque han adulterado, y hay sangre en sus manos, y han fornicado con sus ídolos; y aun sus hijos que me habían engendrado, hicieron pasar por el fuego, quemándolos.\n38. Aun esto más me hicieron: contaminaron mi santuario en aquel día, y profanaron mis sábados;\n39. Pues habiendo sacrificado sus hijos á sus ídolos, entrábanse en mi santuario el mismo día para contaminarlo: y he aquí, así hicieron en medio de mi casa.",
+              "La acusación enumera adulterio, sangre, idolatría, sacrificio de hijos y profanación del santuario y del sábado."
+            ],
+            [
+              "Ezequiel 23:41-44",
+              "41. Y te sentaste sobre suntuoso estrado, y fué adornada mesa delante de él, y sobre ella pusiste mi perfume y mi óleo.\n42. Y oyóse en ella voz de compañía en holganza: y con los varones fueron traídos de la gente común los Sabeos del desierto; y pusieron manillas sobre sus manos, y coronas de gloria sobre sus cabezas.\n43. Y dije á la envejecida en adulterios: Sus prostituciones cumplirán ellos ahora, y ella con ellos:\n44. Porque han venido á ella como quien viene á mujer ramera: así vinieron á Aholah y á Aholibah, mujeres depravadas.",
+              "La preparación para los visitantes se integra en la escena alegórica de infidelidad y uso de los bienes de Dios."
+            ],
+            [
+              "Ezequiel 23:48-49",
+              "48. Y haré cesar la depravación de la tierra, y escarmentarán todas las mujeres, y no harán según vuestra torpeza.\n49. Y sobre vosotras pondrán vuestra obscenidad, y llevaréis los pecados de vuestros ídolos; y sabréis que yo soy el Señor Jehová.",
+              "El cierre del oráculo anuncia el juicio por la lascivia y los pecados de idolatría, sin formular un precepto independiente contra el maquillaje."
+            ]
           ]
         }
       ],
@@ -8555,6 +8648,32 @@ window.SN_STUDIES = {
               "El sentido del nombre no demuestra una práctica personal."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "Expresiones hebreas en su contexto",
+          "headers": [
+            "Expresión",
+            "Función",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "2 Reyes 9:30 · וַתָּשֶׂם בַּפּוּךְ עֵינֶיהָ",
+              "Poner los ojos en el pigmento: שׂים (H7760) y פּוּךְ (H6320), acción descriptiva.",
+              "No expresa una motivación ni un mandato. El término alcohol en RV1909 designa el cosmético ocular en este contexto, no una bebida."
+            ],
+            [
+              "Jeremías 4:30 · כִּי־תִקְרְעִי בַפּוּךְ עֵינַיִךְ",
+              "La raíz קרע (H7167) expresa rasgar o abrir; la expresión figurada se refiere a agrandar la apariencia de los ojos mediante pigmento.",
+              "La valoración de inutilidad está en la oración que sigue, no en el nombre del pigmento."
+            ],
+            [
+              "Ezequiel 23:40 · רָחַצְתְּ כָּחַלְתְּ עֵינַיִךְ וְעָדִית עֶדִי",
+              "Lavar, pintar los ojos (כחל, H3583) y adornarse (עדה, H5710; עדי, H5716), formas dirigidas en femenino singular.",
+              "La serie de acciones se inserta en la preparación para los visitantes; no son tres prohibiciones independientes."
+            ]
+          ]
         }
       ],
       "exegesis": [
@@ -8572,6 +8691,26 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Ester, Rut y Job",
           "text": "Ester 2:3,9,12 describe preparaciones corporales en una institución regida por la corte; Rut 3:3 contiene instrucciones de higiene, unción y vestimenta; Job 42:14 aporta un nombre con referencia léxica a un cosmético. Son testimonios de distinta naturaleza. Ninguno establece por sí solo una regla universal sobre el maquillaje."
+        },
+        {
+          "kind": "text",
+          "label": "El juicio contra Jezabel: antecedentes y desenlace",
+          "text": "1 Reyes 16:31-33 describe el culto de Acab a Baal; 18:4 atribuye a Jezabel la persecución de los profetas; 21:7-16 narra el abuso de autoridad y la muerte de Nabot; 21:23-25 anuncia el juicio y caracteriza la maldad de Acab, instigado por Jezabel. En 2 Reyes 9:7-10 el encargo a Jehú menciona expresamente la sangre derramada; 9:22 denuncia prostituciones y hechicerías; 9:31-37 relaciona el desenlace con la palabra profética. La pintura ocular de 9:30 aparece después del anuncio del juicio. No se identifica como causa de este."
+        },
+        {
+          "kind": "text",
+          "label": "La intención de Jezabel: interpretaciones y límites",
+          "text": "La nota de NET a 2 Reyes 9:30 propone una caracterización narrativa relacionada con prostitución espiritual, conectada con Jeremías 4:30 y 2 Reyes 9:22. El comentario de Guzik recoge la lectura del arreglo como manifestación regia frente a la muerte. La alusión a Zimri en 9:31 es compatible con un desafío verbal. El relato no declara de modo inequívoco seducción, vanidad ni dignidad real como motivo. Aun si el narrador utiliza el arreglo para caracterizar a Jezabel negativamente, no se sigue que todo empleo del pigmento tenga el mismo significado moral."
+        },
+        {
+          "kind": "text",
+          "label": "Jeremías: la apariencia no evita el juicio",
+          "text": "Jeremías 4:14 exige una transformación del corazón de Jerusalén. Los versículos 27-29 describen la devastación y la huida; 30 personifica a la ciudad que intenta embellecerse ante amantes que la rechazan y buscan su vida; 31 continúa con la angustia de la hija de Sion. La expresión en vano cuestiona la eficacia del arreglo para impedir el desastre. Los amantes pueden entenderse en el marco de las relaciones infieles y las alianzas de la ciudad, sin convertir cada detalle del lenguaje figurado en una identificación política exclusiva. La acusación no es un mandato sobre cosméticos."
+        },
+        {
+          "kind": "text",
+          "label": "Ezequiel: el arreglo al servicio de la infidelidad",
+          "text": "Ezequiel 23:1-4 identifica a las hermanas como Samaria y Jerusalén. Los versículos 36-39 especifican la infidelidad, la sangre, los ídolos, el sacrificio de hijos y la profanación. El arreglo de 40-44 prepara la llegada de visitantes en esa alegoría; el cierre de 48-49 atribuye el juicio a la lascivia y a la idolatría. Lavarse, pintarse los ojos y adornarse adquieren significación dentro de esa acción conjunta. La condena de la conducta no convierte cada acción de cuidado personal en pecado universal."
         }
       ],
       "evidence": [
@@ -8605,6 +8744,42 @@ window.SN_STUDIES = {
               "Los testimonios descriptivos no resuelven por sí solos la aplicación cristiana."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "Evaluación del análisis contextual",
+          "headers": [
+            "Proposición",
+            "Respaldo",
+            "Alcance"
+          ],
+          "rows": [
+            [
+              "La pintura ocular aparece en tres contextos negativos.",
+              "Muy sólido: constatación textual.",
+              "2 Reyes 9:30; Jeremías 4:30; Ezequiel 23:40."
+            ],
+            [
+              "La condena de Jezabel se vincula expresamente con la idolatría, la violencia y la maldad narradas.",
+              "Muy sólido: convergencia contextual.",
+              "1 Reyes 16:31-33; 18:4; 21:7-16,23-25; 2 Reyes 9:7-10,22,31-37."
+            ],
+            [
+              "Jezabel se maquilló necesariamente para seducir a Jehú.",
+              "Insuficiente: interpretación no inequívoca.",
+              "La intención permanece abierta; las lecturas propuestas no son declaraciones del texto."
+            ],
+            [
+              "El maquillaje puede integrarse en una conducta moralmente censurable.",
+              "Sólido: inferencia contextual.",
+              "Las imágenes de Jeremías y Ezequiel no convierten el pigmento en causa universal de pecado."
+            ],
+            [
+              "Los tres pasajes establecen una prohibición universal de cosméticos.",
+              "Insuficiente: inferencia no demostrada.",
+              "No contienen un mandato general de abstención."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -8612,6 +8787,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Hallazgo inicial",
           "text": "Los ocho versículos examinados distinguen pigmentación ocular, tratamiento de belleza, unción y un nombre propio. La interpretación normativa requiere estudiar los contextos proféticos y las enseñanzas del Nuevo Testamento. No se ha formulado todavía la conclusión definitiva."
+        },
+        {
+          "kind": "text",
+          "label": "Hallazgo del análisis contextual",
+          "text": "Los pasajes examinados no fundamentan una prohibición universal de la pintura ocular por el solo hecho de aplicarla. Su función narrativa o simbólica puede ser negativa cuando acompaña una conducta censurada. La intención de Jezabel permanece discutida. El uso contemporáneo del maquillaje todavía requiere evaluar modestia, motivación, conducta y las enseñanzas apostólicas; no se formula una autorización absoluta."
         }
       ],
       "sources": [
@@ -8653,30 +8833,105 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Alcance de las fuentes",
           "text": "Lectura pública selectiva y contraste léxico inicial; no equivale a cotejo de las ediciones originales, traducciones ni recursos privados de la biblioteca. Se preserva esta limitación para el cierre."
+        },
+        {
+          "kind": "links",
+          "label": "Fuentes de contraste exegético y textual",
+          "items": [
+            {
+              "title": "Westminster Leningrad Codex: 2 Reyes 9:30",
+              "url": "https://www.openbible.com/text/2_kings/9-30.htm"
+            },
+            {
+              "title": "Análisis hebreo de Jeremías 4:30",
+              "url": "https://biblehub.com/text/jeremiah/4-30.htm"
+            },
+            {
+              "title": "Westminster Leningrad Codex: Ezequiel 23:40",
+              "url": "https://www.openbible.com/text/ezekiel/23-40.htm"
+            },
+            {
+              "title": "BDB: pintura ocular (H3583)",
+              "url": "https://www.studylight.org/lexicons/eng/hebrew/3583.html"
+            },
+            {
+              "title": "NET: nota de 2 Reyes 9:30",
+              "url": "https://classic.net.bible.org/verse.php?book=2ki&chapter=9&verse=30"
+            },
+            {
+              "title": "Guzik: comentario de 2 Reyes 9",
+              "url": "https://enduringword.com/bible-commentary/es/2-kings-9/"
+            },
+            {
+              "title": "NET: Jeremías 4:30",
+              "url": "https://classic.net.bible.org/verse.php?book=Jer&chapter=4&theme=wiki&verse=30"
+            },
+            {
+              "title": "Translation commentary on Jeremiah 4:30",
+              "url": "https://tips.translation.bible/es/story/translation-commentary-on-jeremiah-430/"
+            },
+            {
+              "title": "Utley: comentario de Ezequiel 23",
+              "url": "https://bible.org/seriespage/ezekiel-23"
+            }
+          ]
+        }
+      ],
+      "hermeneutics": [
+        {
+          "kind": "table",
+          "label": "Distinción entre descripción, símbolo y norma",
+          "headers": [
+            "Texto",
+            "Valoración explícita",
+            "Inferencia admisible y límite"
+          ],
+          "rows": [
+            [
+              "2 Reyes 9:30 en 9:7-10,22,31-37",
+              "El juicio se relaciona con la sangre derramada y la conducta imputada a Jezabel.",
+              "El arreglo puede contribuir a la caracterización literaria; no se establece una prohibición de la pintura ocular."
+            ],
+            [
+              "Jeremías 4:30 en 4:14,27-31",
+              "El embellecimiento de la ciudad es vano y sus amantes buscan su vida.",
+              "La apariencia no resuelve la infidelidad ni sustituye el arrepentimiento; no se prohíbe el pigmento por sí mismo."
+            ],
+            [
+              "Ezequiel 23:40 en 23:1-4,36-49",
+              "Se reprueba la infidelidad, la idolatría, la violencia y la profanación.",
+              "El arreglo participa en una escena reprochada; no se deriva una condena de toda higiene o adorno."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Alcance normativo",
+          "text": "Una prohibición universal requeriría un mandato, una inferencia necesaria o una convergencia normativa suficiente. Los tres textos permiten identificar contextos moralmente negativos, pero no atribuir a todo uso de cosméticos la misma intención. Tampoco autorizan por sí solos cualquier práctica. Las exhortaciones apostólicas y las circunstancias contemporáneas deberán examinarse separadamente."
         }
       ]
     },
     "subquestions": {
       "Q01": {
-        "passages": "2 Reyes 9:30; Jeremías 4:30; Ezequiel 23:40.",
-        "evidence": "Relato histórico y dos imágenes proféticas con pintura ocular en contextos negativos.",
-        "answer": "La valoración del contexto no se transfiere automáticamente a cada objeto o acción descritos.",
-        "criteria": "Interpretación abierta",
-        "support": 4,
-        "supportReason": "El alcance normativo requiere análisis complementario."
+        "passages": "1 Reyes 16:31-33; 18:4; 21:7-16,23-25; 2 Reyes 9:7-10,22,30-37; Jeremías 4:14,27-31; Ezequiel 23:1-4,36-44,48-49.",
+        "evidence": "Los contextos identifican causas y conductas censuradas: violencia, infidelidad, idolatría y profanación. La pintura ocular aparece como acción narrativa o simbólica.",
+        "answer": "No se identifica la pintura ocular como causa autónoma del juicio. Su función en una conducta concreta puede ser negativa.",
+        "criteria": "Constatación textual y aplicación condicionada",
+        "support": 5,
+        "supportReason": "Respaldo muy sólido para las causas expresas del juicio; la intención de Jezabel no es inequívoca."
       },
       "Q02": {
         "passages": "Ester 2:3,9,12; Rut 3:3; Job 42:14.",
         "evidence": "Distinción entre tratamientos corporales, unción y referencia onomástica.",
-        "answer": "Los textos iniciales no establecen por sí solos una prohibición universal; falta contrastar las exhortaciones apostólicas.",
+        "answer": "Los tres textos de pintura ocular no establecen una prohibición universal. Falta examinar las instrucciones apostólicas sobre la presentación personal.",
         "criteria": "Interpretación abierta",
-        "support": 3,
-        "supportReason": "La conclusión normativa sigue pendiente."
+        "support": 4,
+        "supportReason": "Respaldo sólido para el límite de los textos examinados; la conclusión normativa integral sigue pendiente."
       },
       "Q03": {
         "passages": "Jeremías 4:30; Ezequiel 23:40.",
-        "evidence": "El arreglo se integra en imágenes de infidelidad y esfuerzos vanos.",
-        "answer": "La finalidad y conducta deben distinguirse de la apariencia aislada; se desarrollará el criterio de modestia.",
+        "evidence": "Jeremías 4:14,27-31 y Ezequiel 23:36-44,48-49 vinculan el arreglo con una conducta y finalidad concretas; 2 Reyes 9:30 no explicita la motivación de Jezabel.",
+        "answer": "La valoración debe atender al contexto y a la conducta, sin deducir automáticamente la intención de quien usa cosméticos. Queda por examinar modestia y ostentación.",
         "criteria": "Interpretación abierta",
         "support": 3,
         "supportReason": "Falta integrar el Nuevo Testamento."
