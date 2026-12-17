@@ -8417,14 +8417,19 @@ window.SN_STUDIES = {
     "publishedAt": "2026-12-17"
   },
   "SN-004": {
-    "status": "draft",
+    "status": "published",
     "revisedAt": "2026-12-17",
     "blocks": {
       "answer": [
         {
           "kind": "text",
-          "label": "Respuesta inicial",
-          "text": "Las fuentes confesionales ofrecen interpretaciones restrictivas y de libertad condicionada. La Escritura regula la modestia, el carácter, el dominio propio y la conducta exterior; no se ha demostrado una prohibición universal del maquillaje por el solo hecho de aplicarlo, ni por el sexo del usuario. Los argumentos basados en Jezabel, las alegorías proféticas y las restricciones apostólicas merecen examen, pero no establecen por sí solos una prohibición específica de todos los cosméticos. Las reglas comunitarias y convicciones personales se distinguen de mandatos universales. La síntesis definitiva permanece pendiente."
+          "label": "Respuesta final: ¿es pecado utilizar maquillaje?",
+          "text": "No se demuestra bíblicamente que maquillarse sea pecado por el solo hecho de aplicar un cosmético, tanto en varones como en mujeres. Los relatos sobre pintura ocular y las imágenes proféticas censuran conductas concretas; no establecen una prohibición autónoma de los pigmentos. El Nuevo Testamento exige modestia, decoro, dominio propio y buenas obras, y restringe determinadas formas de adorno exterior. Deuteronomio 22:5 y 1 Corintios 11:2-16 plantean cuestiones de diferenciación y presentación, pero no mencionan cosméticos. Por tanto, el maquillaje puede ser compatible con la conducta cristiana cuando su uso no contradice un mandato bíblico y se realiza con una finalidad y una presentación responsables. Esta es una aplicación condicionada de los principios bíblicos, no una autorización textual e ilimitada de todos los productos, estilos o contextos. La idolatría, la soberbia, el engaño y otras conductas contrarias a las Escrituras siguen siendo censurables. La apariencia por sí sola no acredita la intención, la orientación sexual, la identidad, la fidelidad a Dios ni la salvación de una persona."
+        },
+        {
+          "kind": "text",
+          "label": "Respuesta diferenciada para varones y mujeres",
+          "text": "Para las mujeres, el uso estético o funcional debe examinarse a la luz de 1 Timoteo 2:9-10 y 1 Pedro 3:3-4, sin reducir la modestia al aspecto interior. Para los varones, no se ha demostrado una prohibición universal de cosméticos por el sexo del usuario; la aplicación de los textos sobre diferenciación exige justificar el referente cultural y el alcance normativo. Los principios de dominio propio, veracidad, honra y responsabilidad se aplican a ambos sexos. No se establece que todos los casos sean equivalentes ni que toda convención cultural sea irrelevante."
         }
       ],
       "concepts": [
@@ -9546,38 +9551,140 @@ window.SN_STUDIES = {
               "No es permiso explícito universal; la integración definitiva queda pendiente."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "Valoración final de las proposiciones",
+          "headers": [
+            "Proposición",
+            "Naturaleza de la evidencia",
+            "Respaldo y alcance"
+          ],
+          "rows": [
+            [
+              "El decoro, la modestia, el dominio propio y la conducta piadosa son exigencias cristianas.",
+              "Mandatos expresos",
+              "Muy sólido (5/5). No equivalen a un catálogo cosmético."
+            ],
+            [
+              "La idolatría, la mentira, la soberbia y la parcialidad son censuradas.",
+              "Prohibiciones expresas",
+              "Muy sólido (5/5). Debe acreditarse la conducta, no presumirla por la apariencia."
+            ],
+            [
+              "El Nuevo Testamento restringe formas enumeradas de adorno exterior.",
+              "Restricción expresa",
+              "Muy sólido (5/5) para la existencia de la restricción; su extensión a cosméticos requiere interpretación."
+            ],
+            [
+              "Todo maquillaje constituye pecado por el solo hecho de aplicarlo.",
+              "Prohibición inferida no demostrada",
+              "Insuficiente (1/5). Los relatos negativos no establecen una norma universal."
+            ],
+            [
+              "Todo maquillaje masculino constituye pecado por el sexo del usuario.",
+              "Prohibición inferida no demostrada",
+              "Insuficiente (1/5). No se identifica un cosmético específico en Deuteronomio 22:5 o 1 Corintios 11."
+            ],
+            [
+              "El maquillaje está expresamente permitido sin condiciones.",
+              "Permiso expreso no demostrado",
+              "Insuficiente (1/5). La ausencia de mención no equivale a autorización absoluta."
+            ],
+            [
+              "El uso de maquillaje puede ser compatible con la conducta cristiana bajo los mandatos pertinentes.",
+              "Aplicación condicionada e inferencia de libertad",
+              "Sólido (4/5). No es un permiso textual y absoluto; depende del caso."
+            ],
+            [
+              "El uso o la abstención permiten determinar la salvación de una persona.",
+              "Inferencia no sustentada",
+              "Insuficiente (1/5). No se establece tal criterio en los pasajes examinados."
+            ]
+          ]
         }
       ],
       "conclusions": [
         {
           "kind": "text",
           "label": "Hallazgo inicial",
-          "text": "Los ocho versículos examinados distinguen pigmentación ocular, tratamiento de belleza, unción y un nombre propio. La interpretación normativa requiere estudiar los contextos proféticos y las enseñanzas del Nuevo Testamento. No se ha formulado todavía la conclusión definitiva."
+          "text": "Los primeros ocho versículos distinguen pigmentación ocular, tratamiento de belleza, unción y un nombre propio. No contienen un mandato universal acerca del maquillaje. Este hallazgo se integra con el análisis contextual y apostólico."
         },
         {
           "kind": "text",
           "label": "Hallazgo del análisis contextual",
-          "text": "Los pasajes examinados no fundamentan una prohibición universal de la pintura ocular por el solo hecho de aplicarla. Su función narrativa o simbólica puede ser negativa cuando acompaña una conducta censurada. La intención de Jezabel permanece discutida. El uso contemporáneo del maquillaje todavía requiere evaluar modestia, motivación, conducta y las enseñanzas apostólicas; no se formula una autorización absoluta."
+          "text": "Los relatos de Jezabel y las imágenes proféticas no fundamentan una prohibición universal de la pintura ocular. Su función narrativa o simbólica puede ser negativa cuando acompaña una conducta censurada. La intención concreta de Jezabel sigue discutida."
         },
         {
           "kind": "text",
           "label": "Hallazgo histórico y cultural",
-          "text": "La evidencia revisada muestra una pluralidad de funciones y convenciones. No puede atribuirse a todo maquillaje una motivación religiosa, seductora o exclusivamente femenina. Esta conclusión histórica no resuelve por sí sola la licitud de una práctica contemporánea. La siguiente etapa examinará los mandatos y restricciones del Nuevo Testamento."
+          "text": "La evidencia revisada distingue funciones estéticas, sociales, medicinales y religiosas, y documenta convenciones variables. No se atribuye a todo maquillaje una motivación religiosa, seductora o exclusivamente femenina. La evidencia histórica contextualiza, pero no determina por sí sola la norma cristiana."
         },
         {
           "kind": "text",
           "label": "Hallazgo de las enseñanzas apostólicas",
-          "text": "La prioridad del carácter no elimina las exigencias sobre la presentación exterior. Los textos de 1 Timoteo y 1 Pedro contienen restricciones reales, pero no mencionan cosméticos de forma expresa. Santiago impide valorar a las personas por apariencia y riqueza, mientras los principios generales de dominio propio, contentamiento, edificación y discernimiento orientan la conducta de ambos sexos. Una prohibición o permiso universal del maquillaje no se deduce de estos textos; queda pendiente examinar su aplicación contemporánea y las interpretaciones confesionales."
+          "text": "La prioridad del carácter no elimina las exigencias exteriores. 1 Timoteo y 1 Pedro contienen restricciones reales que no mencionan cosméticos expresamente. Santiago rechaza la parcialidad, y dominio propio, contentamiento, edificación y discernimiento orientan a ambos sexos. No se deduce un permiso ni una prohibición universal de todos los cosméticos."
         },
         {
           "kind": "text",
           "label": "Hallazgo de la aplicación contemporánea",
-          "text": "La documentación distingue finalidades estéticas, funcionales, profesionales y sociales. Deuteronomio 22:5 y 1 Corintios 11:2-16 plantean cuestiones de diferenciación y presentación que requieren una aplicación hermenéutica, pero no nombran cosméticos. No se demuestra una prohibición universal del maquillaje por sexo ni un permiso incondicional. La conciencia y la cultura deben examinarse a la luz de los mandatos bíblicos, sin atribuir identidad, intención ni condición espiritual por la sola apariencia."
+          "text": "La documentación distingue finalidades estéticas, funcionales, profesionales y sociales. Deuteronomio 22:5 y 1 Corintios 11:2-16 requieren una aplicación hermenéutica a la presentación contemporánea. No se demuestra una prohibición universal por sexo ni un permiso incondicional; se preserva la evaluación de conducta, cultura y conciencia."
         },
         {
           "kind": "text",
           "label": "Hallazgo de la contrastación confesional",
-          "text": "El análisis permite distinguir prohibiciones y mandatos bíblicos expresos, interpretaciones restrictivas, aplicaciones condicionadas y compromisos eclesiales. No se ha demostrado que las menciones negativas de pintura ocular, los símbolos de Babilonia o las restricciones de adorno constituyan una prohibición universal de cosméticos. La libertad cristiana no autoriza cualquier conducta. Las posiciones denominacionales se documentan respetando sus diferencias y sin convertirlas en criterios de salvación. Se reserva la respuesta definitiva para la integración final."
+          "text": "Las interpretaciones confesionales se distinguen de los mandatos expresos y se someten al examen bíblico. La abstención puede ser una convicción legítima o un compromiso eclesial; no se ha demostrado que constituya condición universal de salvación. La libertad cristiana no autoriza cualquier conducta."
+        },
+        {
+          "kind": "table",
+          "label": "Integración de los fundamentos de la investigación",
+          "headers": [
+            "Fundamento",
+            "Hallazgo",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Lingüístico",
+              "La pintura ocular se distingue de unción, tratamientos corporales y adornos.",
+              "El significado de una palabra no determina por sí solo la moralidad de cada empleo."
+            ],
+            [
+              "Exegético",
+              "2 Reyes 9, Jeremías 4 y Ezequiel 23 sitúan el arreglo en contextos específicos de juicio o infidelidad.",
+              "No se establece que el cosmético sea causa autónoma del juicio ni se determina inequívocamente la intención de Jezabel."
+            ],
+            [
+              "Histórico",
+              "Los cosméticos tuvieron funciones diversas y usos masculinos y femeninos documentados.",
+              "No se infiere una norma bíblica a partir de su antigüedad o prevalencia."
+            ],
+            [
+              "Neotestamentario",
+              "1 Timoteo 2:9-10 y 1 Pedro 3:3-4 contienen restricciones del adorno y prioridad de buenas obras y carácter.",
+              "No se omiten las negaciones ni se añaden cosméticos a la lista como si estuvieran escritos."
+            ],
+            [
+              "Hermenéutico y contemporáneo",
+              "Deuteronomio 22:5 y 1 Corintios 11:2-16 requieren justificar su aplicación; Romanos 14 orienta por analogía en asuntos no expresamente prohibidos.",
+              "Ni la cultura ni la conciencia desplazan un mandato divino."
+            ],
+            [
+              "Confesional",
+              "Las normas eclesiales restrictivas y las posiciones condicionadas poseen diferente naturaleza y alcance.",
+              "La autoridad de una tradición no demuestra por sí sola una obligación universal."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Conclusión definitiva",
+          "text": "No se demuestra bíblicamente que maquillarse sea pecado por el solo hecho de aplicar un cosmético, tanto en varones como en mujeres. Los relatos sobre pintura ocular y las imágenes proféticas censuran conductas concretas; no establecen una prohibición autónoma de los pigmentos. El Nuevo Testamento exige modestia, decoro, dominio propio y buenas obras, y restringe determinadas formas de adorno exterior. Deuteronomio 22:5 y 1 Corintios 11:2-16 plantean cuestiones de diferenciación y presentación, pero no mencionan cosméticos. Por tanto, el maquillaje puede ser compatible con la conducta cristiana cuando su uso no contradice un mandato bíblico y se realiza con una finalidad y una presentación responsables. Esta es una aplicación condicionada de los principios bíblicos, no una autorización textual e ilimitada de todos los productos, estilos o contextos. La idolatría, la soberbia, el engaño y otras conductas contrarias a las Escrituras siguen siendo censurables. La apariencia por sí sola no acredita la intención, la orientación sexual, la identidad, la fidelidad a Dios ni la salvación de una persona."
+        },
+        {
+          "kind": "text",
+          "label": "Límites interpretativos que permanecen",
+          "text": "La investigación no establece una cantidad, color, técnica, precio o producto universalmente prohibidos o permitidos. Tampoco determina de modo inequívoco la motivación de Jezabel ni resuelve todas las controversias sobre la cubierta de la cabeza en 1 Corintios 11 o la continuidad de cada precepto mosaico. No corresponde juzgar la salvación por la sola presentación personal. Las reservas documentales se explicitan en las fuentes; el cierre editorial no equivale a haber agotado la discusión exegética."
         }
       ],
       "sources": [
@@ -9618,7 +9725,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Alcance de las fuentes",
-          "text": "Lectura pública selectiva y contraste léxico inicial; no equivale a cotejo de las ediciones originales, traducciones ni recursos privados de la biblioteca. Se preserva esta limitación para el cierre."
+          "text": "La documentación incluye lectura pública selectiva y contraste léxico. No equivale a un cotejo exhaustivo de las ediciones originales, traducciones y recursos privados de la biblioteca."
         },
         {
           "kind": "links",
@@ -9802,7 +9909,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Alcance del contraste textual",
-          "text": "Se transcribieron los pasajes completos desde la edición pública Reina-Valera 1909 de BibleAquifer. El cotejo griego y léxico es selectivo, mediante interlineales y textos paralelos públicos. Los trabajos de Batten se utilizan por sus resúmenes disponibles; no se afirma una revisión exhaustiva de manuscritos ni un cotejo de la biblioteca privada. Las distintas interpretaciones confesionales se examinarán en la etapa correspondiente."
+          "text": "Se transcribieron los pasajes completos desde la edición pública Reina-Valera 1909 de BibleAquifer. El cotejo griego y léxico fue selectivo, mediante interlineales y textos paralelos públicos. Los trabajos de Batten se utilizaron por sus resúmenes disponibles; no se afirma revisión exhaustiva de manuscritos ni cotejo de la biblioteca privada."
         },
         {
           "kind": "links",
@@ -9937,6 +10044,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Límites de la documentación confesional",
           "text": "Selección intencional de once documentos y comentarios, no censo de denominaciones ni de iglesias locales. Se contrastó el texto de la edición inglesa del Manual adventista de 2025 y la página de maquillaje del documento UPCI; el código ministerial se verificó por texto extraído y la imagen de la página 9, no por imagen de la página 10. No se presume que todas las congregaciones apliquen normas idénticas ni que una orientación dirigida a mujeres se extienda expresamente a varones. No se efectuó cotejo de la biblioteca privada."
+        },
+        {
+          "kind": "text",
+          "label": "Alcance del cierre",
+          "text": "La conclusión integra los testimonios bíblicos y las fuentes históricas, lingüísticas y confesionales consignadas. Las 74 referencias documentales son una selección, no un inventario exhaustivo de publicaciones o confesiones. Algunos estudios se consultaron mediante resúmenes, extractos o descripciones editoriales. No se dispone de información representativa para Perú o Ucayali ni se realizó cotejo independiente de los recursos privados. Estas limitaciones no deben confundirse con una demostración de que todo caso contemporáneo ha sido resuelto."
         }
       ],
       "hermeneutics": [
@@ -9969,12 +10081,12 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Alcance normativo",
-          "text": "Una prohibición universal requeriría un mandato, una inferencia necesaria o una convergencia normativa suficiente. Los tres textos permiten identificar contextos moralmente negativos, pero no atribuir a todo uso de cosméticos la misma intención. Tampoco autorizan por sí solos cualquier práctica. Las exhortaciones apostólicas y las circunstancias contemporáneas deberán examinarse separadamente."
+          "text": "Una prohibición universal requiere un mandato, una inferencia necesaria o una convergencia normativa suficiente. Los tres textos de pintura ocular permiten identificar contextos moralmente negativos, pero no atribuir a todo uso de cosméticos la misma intención. Tampoco autorizan por sí solos cualquier práctica. El examen apostólico y contemporáneo permite una aplicación condicionada, sin transformar una inferencia en un mandato textual."
         },
         {
           "kind": "text",
           "label": "La historia como apoyo contextual, no como norma",
-          "text": "La existencia de cosméticos en distintos pueblos no autoriza ni prohíbe su uso cristiano. Un recipiente con imágenes religiosas prueba una asociación iconográfica concreta, no la idolatría de cualquier práctica estética. El análisis normativo deberá contrastar los pasajes apostólicos sobre modestia, carácter, lujo y dominio propio."
+          "text": "La existencia de cosméticos en distintos pueblos no autoriza ni prohíbe su uso cristiano. Un recipiente con imágenes religiosas acredita una asociación iconográfica concreta, no la idolatría de cualquier práctica estética. La valoración normativa se fundamenta en las Escrituras, incluidos los pasajes apostólicos sobre modestia, carácter, lujo y dominio propio."
         },
         {
           "kind": "table",
@@ -10061,7 +10173,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Criterio de aplicación",
-          "text": "La valoración no depende únicamente del grado de visibilidad ni del sexo de la persona. Se examinan la práctica concreta, la finalidad, la responsabilidad, el dominio propio, el contexto, las restricciones bíblicas pertinentes y la conciencia. No se convierte toda diferencia cultural en pecado ni toda aceptación social en permiso. Se reserva el cierre normativo para la contrastación de posturas doctrinales."
+          "text": "La valoración no depende únicamente de la visibilidad del maquillaje ni del sexo de la persona. Se examinan la práctica concreta, la finalidad, la responsabilidad, el dominio propio, el contexto, las restricciones bíblicas pertinentes y la conciencia. No se convierte toda diferencia cultural en pecado ni toda aceptación social en permiso. Esta aplicación integra el contraste confesional y permanece subordinada a los mandatos bíblicos."
         },
         {
           "kind": "table",
@@ -10093,6 +10205,52 @@ window.SN_STUDIES = {
               "Distinguir la obligación asumida de un mandato universal; respetar Romanos 14 sin relativizar el pecado expreso."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "Criterios de discernimiento para ambos sexos",
+          "headers": [
+            "Criterio",
+            "Fundamento",
+            "Pregunta de aplicación"
+          ],
+          "rows": [
+            [
+              "Fidelidad a Dios",
+              "Ezequiel 23:36-49; 1 Juan 2:15-17",
+              "¿El uso participa deliberadamente en una conducta contraria a Dios?"
+            ],
+            [
+              "Modestia y decoro",
+              "1 Timoteo 2:9-10; 1 Pedro 3:3-4",
+              "¿La presentación corresponde a las exigencias bíblicas y no desplaza el carácter y las buenas obras?"
+            ],
+            [
+              "Dominio propio y contentamiento",
+              "Gálatas 5:22-23; 1 Timoteo 6:6-10",
+              "¿Existe moderación y responsabilidad, sin afán de exhibir riqueza ni descuidar obligaciones?"
+            ],
+            [
+              "Diferenciación y contexto",
+              "Deuteronomio 22:5; 1 Corintios 11:2-16",
+              "¿Qué significado tiene la presentación en su contexto y qué norma bíblica resulta aplicable?"
+            ],
+            [
+              "Veracidad",
+              "Efesios 4:25",
+              "¿Existe engaño deliberado o perjudicial? El arreglo facial no constituye por sí solo mentira."
+            ],
+            [
+              "Edificación y conciencia",
+              "Romanos 14:13,19,22-23; 1 Corintios 10:23-24,31-33",
+              "¿Se actúa responsablemente ante Dios y el prójimo sin convertir preferencias en mandatos?"
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Libertad y abstención",
+          "text": "La decisión personal de usar o no usar maquillaje debe distinguirse de la autorización o condena universal. Se respeta la abstención por conciencia y los compromisos legítimos de una comunidad, sin atribuirles automáticamente carácter de mandato divino. Romanos 14 se aplica por analogía únicamente cuando no se contraviene una obligación bíblica."
         }
       ],
       "historical": [
@@ -10415,30 +10573,31 @@ window.SN_STUDIES = {
     },
     "subquestions": {
       "Q01": {
-        "passages": "1 Reyes 16:31-33; 18:4; 21:7-16,23-25; 2 Reyes 9:7-10,22,30-37; Jeremías 4:14,27-31; Ezequiel 23:1-4,36-44,48-49.",
+        "passages": "1 Reyes 16:31-33; 18:4; 21:7-16,23-25; 2 Reyes 9:7-10,22,30-37; Jeremías 4:14,27-31; Ezequiel 23:1-4,36-44,48-49.; 1 Timoteo 2:8-10; 1 Pedro 3:1-7; Isaías 3:16-26; Apocalipsis 17:4-6; 21:2,18-21.",
         "evidence": "Los contextos identifican causas y conductas censuradas: violencia, infidelidad, idolatría y profanación. La pintura ocular aparece como acción narrativa o simbólica. La documentación material y literaria muestra que el arreglo corporal tenía funciones diversas; el contexto de uso determina su significado histórico. Las exhortaciones apostólicas contienen negaciones expresas acerca del adorno exterior; la riqueza, el carácter y la parcialidad se valoran en sus contextos. La diferenciación de Deuteronomio 22:5 y 1 Corintios 11:2-16 no identifica cosméticos específicos. La comparación de Isaías 3 y Apocalipsis distingue el símbolo y la conducta de una prohibición autónoma de materiales.",
-        "answer": "Los textos censuran la infidelidad, la soberbia y formas concretas de adorno, no identifican universalmente cada cosmético como pecado.",
+        "answer": "Los relatos y profecías censuran la infidelidad, la violencia, la soberbia y otras conductas concretas. Las exhortaciones apostólicas también restringen formas de adorno. No se demuestra que todo cosmético sea intrínsecamente pecaminoso.",
         "criteria": "Mandato y restricción expresos; aplicación condicionada",
         "support": 5,
-        "supportReason": "Muy sólido para las exigencias y restricciones expresas; no para una prohibición general del maquillaje."
+        "supportReason": "Muy sólido para las conductas y restricciones expresas; no acredita una prohibición general de cosméticos."
       },
       "Q02": {
         "passages": "Ester 2:3,9,12; Rut 3:3; Job 42:14. 1 Timoteo 2:8-10; 1 Pedro 3:1-7; Santiago 2:1-4,8-9. Deuteronomio 22:5; 1 Corintios 11:2-16; Mateo 5:17-20; Hechos 15:19-21,28-29. Marcos 7:6-9,20-23; Colosenses 2:20-23; 2 Timoteo 3:16-17; Hechos 17:11; Isaías 3:16-26; Apocalipsis 2:20; 17:4-6; 19:7-8; 21:2,18-21.",
         "evidence": "Distinción entre tratamientos corporales, unción y referencia onomástica. Las negaciones de 1 Timoteo y 1 Pedro son reales, pero no enumeran cosméticos. Se priorizan las buenas obras y el carácter interior sin eliminar la regulación exterior. Se documentan posiciones restrictivas y condicionadas; el contraste de sus premisas no establece prohibición expresa de cosméticos.",
-        "answer": "No se demuestra prohibición universal por el solo uso o por sexo. La libertad y abstención se valoran bajo los mandatos bíblicos, sin atribuir autoridad universal a las normas confesionales.",
-        "criteria": "Aplicación condicionada; inferencia no demostrada para prohibición universal",
+        "answer": "No se demuestra una prohibición universal del maquillaje por sí mismo ni por el sexo de quien lo usa. El carácter interior tiene prioridad, sin anular las exigencias de presentación exterior. Su compatibilidad con la conducta cristiana es condicionada, no una licencia ilimitada.",
+        "criteria": "Aplicación condicionada; prohibición universal no demostrada",
         "support": 4,
-        "supportReason": "Sólido para la aplicación condicionada y los límites de la inferencia; la conclusión definitiva se integrará al cierre."
+        "supportReason": "Sólido para la aplicación condicionada y los límites de la inferencia; no constituye permiso textual expreso."
       },
       "Q03": {
         "passages": "Jeremías 4:30; Ezequiel 23:40. 1 Timoteo 2:9-10; 6:6-10; Romanos 12:1-2; 1 Corintios 10:23-24,31-33; Tito 2:11-14; Gálatas 5:22-23. Romanos 14:1-4,13,19,22-23; Efesios 4:25. 1 Juan 2:15-17.",
         "evidence": "Jeremías 4:14,27-31 y Ezequiel 23:36-44,48-49 vinculan el arreglo con una conducta y finalidad concretas; 2 Reyes 9:30 no explicita la motivación de Jezabel. Los testimonios de Egipto, Levante y mundo grecorromano distinguen cuidado, identidad, estatus y creencias; no permiten inferir la motivación de cada usuario. Decoro, dominio propio, contentamiento y responsabilidad ante Dios y el prójimo orientan la conducta. Las finalidades estéticas, funcionales y profesionales y las convenciones culturales no son equivalentes; la conciencia y veracidad se evalúan en su contexto. Las fuentes convergen en modestia y carácter, pero divergen sobre las reglas exteriores. La evaluación bíblica no se decide por mayoría.",
-        "answer": "Examinar finalidad, moderación, carácter, veracidad, contexto y conciencia subordinados a la Escritura; distinguir disciplina comunitaria de mandato universal.",
+        "answer": "Valorar finalidad, decoro, dominio propio, responsabilidad, diferenciación, veracidad, contexto y conciencia subordinados a las Escrituras. No inferir la condición espiritual ni la intención por la apariencia. Distinguir una convicción comunitaria de un mandato divino.",
         "criteria": "Mandatos expresos y aplicación analógica condicionada",
         "support": 4,
-        "supportReason": "Sólido para la aplicación condicionada, no para un código cosmético universal."
+        "supportReason": "Sólido para la aplicación de los principios a casos concretos; no se fija un código cosmético universal."
       }
-    }
+    },
+    "publishedAt": "2026-12-17"
   }
 };
 
