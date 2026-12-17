@@ -5677,6 +5677,47 @@ window.SN_STUDIES = {
               "Debe justificarse la pertinencia de cada principio y evitar convertir preferencias personales en prohibiciones divinas."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-002.07: contraste de interpretaciones confesionales y académicas",
+          "headers": [
+            "Fuente y alcance",
+            "Posición documentada",
+            "Evaluación bajo Sola Scriptura"
+          ],
+          "rows": [
+            [
+              "Iglesia Pentecostal Unida Internacional (UPCI), documento Holiness, edición regional europea",
+              "Vincula Deuteronomio 22:5 con una distinción de vestimenta que considera permanente; apela a la valoración de abominación y a los textos de modestia.",
+              "La gravedad del precepto es explícita, pero Deuteronomio 18:12 y 25:16 muestran que la fórmula no determina por sí sola la forma de continuidad de cada norma. El documento consultado no identifica todo pantalón como masculino."
+            ],
+            [
+              "Apostolic Faith Church, respuesta 6 de su junta a ministros",
+              "Defiende la diferenciación de varón y mujer, la modestia y la moderación; no utiliza Deuteronomio 22:5 para prohibir los pantalones femeninos en general. Considera seguridad y adecuación laboral.",
+              "Es compatible con distinguir la prenda de la conducta. La finalidad práctica no constituye por sí sola una dispensa de toda exigencia moral. No representa a todo el pentecostalismo."
+            ],
+            [
+              "Free Presbyterian Church of Scotland, Distinct Clothing for Men and Women",
+              "Considera moral y permanente la distinción, reconoce que el pantalón no es intrínsecamente masculino, pero juzga su uso femenino según su lectura de las convenciones de su propia cultura.",
+              "La aplicación restrictiva depende de una premisa cultural adicional. Su pertinencia debe demostrarse en cada contexto; la clasificación cultural no equivale automáticamente a un mandato divino universal."
+            ],
+            [
+              "Confesión de Westminster, capítulos 19 y 20 (edición difundida por OPC)",
+              "Distingue ley moral, ceremonial y judicial, y afirma libertad de conciencia bajo Dios. No se pronuncia en estos capítulos sobre pantalones femeninos.",
+              "Sirve como marco confesional de continuidad, no como clasificación demostrada de Deuteronomio 22:5 ni como permiso indiscriminado."
+            ],
+            [
+              "Catecismo de la Iglesia Católica, 2521-2524",
+              "Relaciona el pudor con la elección de vestimenta y reconoce que sus manifestaciones varían culturalmente.",
+              "Estos numerales no establecen una regla específica sobre el pantalón. Se compara su contenido, sin adoptar el sistema católico de autoridad doctrinal como criterio de Sola Scriptura."
+            ],
+            [
+              "Solomon O. Ademiluka (2013), estudio de iglesias en Nigeria",
+              "Documenta interpretaciones divergentes y propone una finalidad anticultual del precepto mediante un enfoque histórico-crítico.",
+              "La controversia estudiada se circunscribe a su contexto. La hipótesis cultual exclusiva sigue sin demostrarse en el texto; el trabajo no establece una norma para todas las iglesias ni para el Perú."
+            ]
+          ]
         }
       ],
       "evidence": [
@@ -5873,6 +5914,40 @@ window.SN_STUDIES = {
               "C06, sólido (4/5) como criterio de aplicación, no dictamen final sobre cada caso."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-002.07: evaluación de argumentos normativos",
+          "headers": [
+            "Afirmación",
+            "Respaldo y límite"
+          ],
+          "rows": [
+            [
+              "El texto prohíbe las conductas descritas y las valora gravemente.",
+              "5/5 como observación textual; no resuelve por sí sola la clasificación del pantalón ni la finalidad histórica."
+            ],
+            [
+              "El término abominación prueba que la forma concreta de aplicación es idéntica para todos los pactos y culturas.",
+              "Insuficiente como inferencia aislada: la fórmula tiene usos distintos. La continuidad debe justificarse mediante la lectura bíblica conjunta."
+            ],
+            [
+              "La sola forma bifurcada basta para clasificar toda prenda como masculina.",
+              "Insuficiente; ni el vocabulario de Deuteronomio 22:5 ni los testimonios históricos examinados sostienen la exclusividad universal."
+            ],
+            [
+              "Una convención cultural o una norma eclesiástica constituye por sí misma un mandato bíblico.",
+              "Insuficiente; debe distinguirse la autoridad del texto de las aplicaciones prudenciales."
+            ],
+            [
+              "La gracia elimina toda obligación de modestia o responsabilidad.",
+              "Contradicha por Romanos 6:14-15 y las exhortaciones del Nuevo Testamento ya examinadas."
+            ],
+            [
+              "El uso de pantalones diseñados o reconocidos para mujeres no constituye automáticamente la conducta de Deuteronomio 22:5.",
+              "Respaldo sólido como aplicación condicionada de los datos textuales, históricos y hermenéuticos. No equivale a certificar toda prenda, intención o circunstancia."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -5905,6 +5980,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Vestimenta contemporánea y uso de pantalones",
           "text": "No se demuestra que el pantalón sea intrínseca y universalmente masculino. La existencia de prendas femeninas bifurcadas está documentada en contextos históricos diversos. El paso de esta evidencia descriptiva a una valoración cristiana exige distinguir la norma textual, su alcance en el nuevo pacto y el decoro de la presentación concreta. No se sostiene una prohibición general del pantalón femenino por su sola forma ni un permiso incondicionado para toda vestimenta. Se mantiene provisional el resultado hasta la contrastación teológica y el cierre integral."
+        },
+        {
+          "kind": "text",
+          "label": "SN-002.07: resultado de la contrastación doctrinal",
+          "text": "La diversidad confesional no modifica la autoridad de Deuteronomio 22:5. Muestra, en cambio, la necesidad de distinguir la prohibición bíblica de las premisas interpretativas sobre prendas y culturas. La condena universal de toda mujer que usa pantalones no se demuestra mediante el texto ni mediante los fundamentos complementarios examinados. Tampoco se justifica toda forma de vestir por invocar libertad cristiana. La valoración requiere considerar el referente de la prenda, su contexto, el decoro y la conducta, sin inferir la intención o condición espiritual a partir de la apariencia aislada. Se mantiene el dictamen provisional hasta la síntesis final, con las reservas documentales y exegéticas anteriores."
         }
       ],
       "sources": [
@@ -6203,6 +6283,41 @@ window.SN_STUDIES = {
               "url": "https://www.metmuseum.org/pt/exhibitions/women-dressing-women/visiting-guide"
             }
           ]
+        },
+        {
+          "kind": "links",
+          "label": "SN-002.07: fuentes confesionales y académicas de contraste",
+          "items": [
+            {
+              "title": "United Pentecostal Church International, Europe Region. Holiness (documento de posición).",
+              "url": "https://www.upci.eu/positions/holiness/"
+            },
+            {
+              "title": "Apostolic Faith Church. Questions from Around the World and Responses from the Board, respuesta 6.",
+              "url": "https://www.apostolicfaith.org/minister-meetings/questions-from-around-the-world-and-responses-from-the-board"
+            },
+            {
+              "title": "Free Presbyterian Church of Scotland. Distinct Clothing for Men and Women, sección 3.",
+              "url": "https://www.fpchurch.org.uk/about-us/what-we-contend-for/distinctions-between-male-and-female/distinct-clothing-for-men-and-women/"
+            },
+            {
+              "title": "Orthodox Presbyterian Church. Westminster Confession of Faith, capítulos 19 y 20.",
+              "url": "https://www.opc.org/wcf.html/index.html?pfriendly=Y"
+            },
+            {
+              "title": "Catecismo de la Iglesia Católica, 2521-2524.",
+              "url": "https://www.vatican.va/archive/catechism_sp/p3s2c2a9_sp.html"
+            },
+            {
+              "title": "Ademiluka, Solomon Olusola (2013). The prohibition of cross-dressing in Deuteronomy 22:5 as a basis for the controversy among churches in Nigeria on female wearing of trousers. Old Testament Essays.",
+              "url": "https://scielo.org.za/scielo.php?pid=S1010-99192013000100001&script=sci_arttext"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-002.07: alcance y reservas documentales",
+          "text": "Se consultaron cinco fuentes institucionales públicas y un estudio académico. Se reutilizan los resultados editoriales de SN-002.01-06 y sus cotejos locales comunicados; no se efectuó una nueva inspección de los corpus privados ni se requirió completar las correcciones globales del Interlineal LBLA. Las afirmaciones confesionales se atribuyen únicamente a los documentos consultados y no a todas las iglesias de su tradición. No se verificaron normas de congregaciones particulares del Perú. No se incorporan nuevos versículos al recuento de cobertura; las controversias de 1 Corintios 11 y las reservas de las ediciones auxiliares se conservan."
         }
       ],
       "hermeneutics": [
@@ -6328,6 +6443,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Criterio simétrico de modestia y responsabilidad",
           "text": "La modestia no se identifica exclusivamente con falda ni con pantalón. Una u otra prenda puede resultar apropiada o no según circunstancias, sin establecer un código exhaustivo que las Escrituras no especifican. La responsabilidad moral de cada persona por sus actos permanece; no se atribuyen automáticamente intenciones impropias a quien viste una prenda ni se responsabiliza a otra persona por la conducta del observador. Se emplean los principios ya estudiados, no nuevos mandatos de confección."
+        },
+        {
+          "kind": "text",
+          "label": "SN-002.07: autoridad de las Escrituras y aplicación confesional",
+          "text": "Las confesiones, reglamentos e interpretaciones académicas son testimonios interpretativos, no fuentes de mandatos divinos independientes de las Escrituras. Deuteronomio 22:5 expresa una prohibición grave; su aplicación a una prenda contemporánea exige establecer el referente y justificar su continuidad bajo Cristo. Mateo 5:17-20, Hechos 15, Romanos 6:14-15, Gálatas 3:23-25 y 1 Corintios 9:20-21 impiden tanto la traslación indiscriminada de todas las disposiciones mosaicas como la equiparación de la gracia con licencia moral. 1 Timoteo 2:9-10, 1 Pedro 3:3-4 y 1 Corintios 10:23-24,31 fundamentan el decoro, el carácter y la responsabilidad. Se distinguen la convicción personal, la regulación comunitaria razonable y una prohibición divina universal. Una regla de comunidad no demuestra por su sola existencia que la conducta sea pecado ante Dios; el desacuerdo confesional tampoco demuestra por sí solo que una práctica sea lícita. No se introducen nuevos pasajes analizados en esta unidad."
         }
       ]
     },
