@@ -92,8 +92,22 @@ function render(entry,source,ref,ws){
  for(const w of ws){add(panel,"h3",w.edition+(w.check.state==="complete-anchored"?" · secuencia original y Strong coinciden":" · cotejo manual"));const p=add(panel,"p",w.text);p.dir="auto"}
  if(entry.coordinate==="SNG.3.1")add(panel,"p","Coincidencia española normalizada; los dos testimonios hebreos no aportaron una alineación automática concluyente. No confundir la comprobación de coordenada con una certificación palabra por palabra.");
  else add(panel,"p","Los dos testimonios griegos conservan la secuencia y los códigos Strong. El español no coincide literalmente: verifica que el sentido sea el mismo.");
- const label=add(panel,"label","");const cb=document.createElement("input");cb.type="checkbox";label.append(cb,document.createTextNode(" Confirmo que corresponde a este versículo tras cotejar el significado, las formas originales y el documento. No certifico cada glosa ausente."));cb.addEventListener("change",()=>{$("activate").disabled=!(review&&review.items.every(x=>x.checkbox.checked))||busy});
- return cb
+}
+const confirmationNames={"SNG.3.1":"Cantares 3:1","MAT.24.11":"Mateo 24:11","HEB.3.14":"Hebreos 3:14"};
+function allApproved(){return !!review&&review.items.length===3&&review.items.every(x=>x.approved===true)}
+function refreshConfirmations(){
+ const panel=$("confirmations"),group=$("confirmButtons");
+ group.replaceChildren();panel.hidden=!review;
+ if(review){
+  const count=review.items.filter(x=>x.approved===true).length;
+  $("confirmCount").textContent=count+" de 3 versículos confirmados"+(count===3?". Ya puedes guardar y activar.":". Confirma los que faltan.");
+  for(const item of review.items){
+   const name=confirmationNames[item.coordinate]||item.coordinate;
+   const button=add(group,"button",(item.approved?"Confirmado: ":"Confirmar ")+name);button.type="button";button.disabled=busy;
+   button.setAttribute("aria-pressed",String(item.approved));button.onclick=()=>{if(busy||!review||!review.items.includes(item))return;item.approved=!item.approved;refreshConfirmations()};
+  }
+ }
+ $("activate").disabled=busy||!allApproved();
 }
 async function reviewAll(c,b,overlay,pass){
  const {raw,ref}=await reference(pass);const reader=await SNTO04.openReader(c.key,guard),items=[],evidence=[];
@@ -101,8 +115,8 @@ async function reviewAll(c,b,overlay,pass){
   status("Validando "+e.coordinate+"…");guard();const o=await original(c,b,e),referenceText=spanishRef(raw,e.coordinate),key=M.norm(o.text),refs=ref.byCoordinate.get(e.coordinate)||[],exact=key===M.norm(referenceText);
   A.ensure(refs.length===1&&refs[0].labels.length===1&&exact===e.evidence.exact,"Evidencia española distinta.");
   if(e.coordinate==="SNG.3.1"){const matches=ref.texts.get(key)||[],coords=[...new Set(matches.flatMap(x=>x.labels.map(v=>x.chapter+"."+v)))];A.ensure(exact&&A.equal(coords,[e.coordinate]),"Coincidencia española no exclusiva.");}
-  const ws=await witnesses(reader,e,o),cb=render(e,o,referenceText,ws);
-  items.push({checkbox:cb,coordinate:e.coordinate,markers:e.groups,documentary:true,exactSpanish:exact,automatedWitnesses:ws.filter(x=>x.check.state==="complete-anchored").length});
+  const ws=await witnesses(reader,e,o);render(e,o,referenceText,ws);
+  items.push({approved:false,coordinate:e.coordinate,markers:e.groups,documentary:true,exactSpanish:exact,automatedWitnesses:ws.filter(x=>x.check.state==="complete-anchored").length});
   evidence.push({coordinate:e.coordinate,source: {spanish:o.text,rawForms:o.rawForms,markers:o.items},reference:referenceText,witnesses:ws})
  }}finally{reader.close()}
  guard();return {overlay,items,evidence}
@@ -139,19 +153,19 @@ async function download(remote,c,b,commit){
 function output(cert,baseCommit,commit,remoteSha){report={schema:"SN-BDA-09-COR-05.2.2-REPORT-1",collection:cert.collection,parentDigest:A.PARENT,overlaySha256:A.OVERLAY,validation:cert.validation,counts:{coordinates:31019,missingCoordinates:84,reserveBlocks:223,reserveMarkers:2866,totalMarkers:677840,retainedComplements:2038,unlinkedNodes:504},privateBackup:{verified:true,baseCommit,commit,sha256:remoteSha},activatedInLocalReader:true,limitations:["Revisión semántica y lingüística confirmada por el usuario en este navegador; no certifica alineación individual de todas las glosas.", "COR-04 conserva sus capas; los complementos candidatos no se activan.", "La recuperación física en otro dispositivo debe comprobarse."]};$("summary").textContent=JSON.stringify(report,null,2);$("download").disabled=false;$("reader").hidden=false}
 async function run(mode){
  if(busy)return;
- if(mode==="activate"&&(!review||!review.items.every(x=>x.checkbox.checked)))return;
- busy=true;stop=false;for(const id of ["reviewBtn","activate","restore","evidence"])$(id).disabled=true;
+ if(mode==="activate"&&!allApproved())return;
+ busy=true;stop=false;for(const id of ["reviewBtn","activate","restore","evidence"])$(id).disabled=true;refreshConfirmations();
  const pass=$("pass").value,bpass=$("bpass").value||pass,token=$("token").value.trim();$("pass").value=$("bpass").value=$("token").value="";
  try{
-  if(mode==="review"){review=null;report=null;$("review").replaceChildren();$("summary").textContent="";$("download").disabled=true;$("reader").hidden=true;}
+  if(mode==="review"){review=null;refreshConfirmations();report=null;$("review").replaceChildren();$("summary").textContent="";$("download").disabled=true;$("reader").hidden=true;}
   const {c,b}=await context(pass);
   if(mode==="review"){
-   const overlay=await stage(c,b);review=await reviewAll(c,b,overlay,bpass);status("Cotejo local terminado. Revisa los tres pasajes y marca las confirmaciones correspondientes. Introduce después la credencial de escritura para guardar y activar.");return;
+   const overlay=await stage(c,b);review=await reviewAll(c,b,overlay,bpass);status("Cotejo local terminado. Revisa los tres pasajes y pulsa los tres botones de confirmación de la sección final. Introduce después la credencial de escritura para guardar y activar.");return;
   }
   const baseCommit=await checkBase(token,c,b),remote=client(token,"cor-05-2-2");let a=await remote.availability();
   if(mode==="activate"){
    const overlay=await stage(c,b);A.ensure(A.equal(review.overlay,overlay),"La capa local cambió; vuelve a validar.");
-   const validation=review.items.map(({checkbox,...x})=>({...x,semanticReview:checkbox.checked,linguisticReview:checkbox.checked})),cert=A.receipt(c,overlay,validation);
+   const validation=review.items.map(({approved,...x})=>({...x,semanticReview:approved,linguisticReview:approved})),cert=A.receipt(c,overlay,validation);
    await A.verify(P,c,b,cert);guard();
    if(!a.active){const record=await T.seal(c.key,c.o.m.id+A.ACTIVE,cert),pack={schema:"SN-BDA-09-COR-05.2.2-PORTABLE-1",collection:c.o.m.id,parentDigest:A.PARENT,record:await wire(record)};
     const published=await remote.publish(new Blob([JSON.stringify(pack)],{type:"application/json"}),(n,m)=>status("Guardando avance cifrado "+n+"/"+m),status);a={active:true,commit:published.commit}
@@ -163,14 +177,14 @@ async function run(mode){
    const saved=await download(remote,c,b,a.commit);await install(c,b,saved.cert,saved.rec);output(saved.cert,baseCommit,a.commit,saved.sha256);
   }
   review=null;$("review").replaceChildren();status("COR-05.2.2 guardada, recuperada y activada localmente. 31.019 coordenadas; 84 pendientes. Abre el lector y verifica los tres pasajes.");
- }catch(e){if(mode==="review"){review=null;$("review").replaceChildren();}status("No completado: "+e.message)}finally{V.lock();busy=false;$("reviewBtn").disabled=$("restore").disabled=false;$("evidence").disabled=!review;$("activate").disabled=!(review&&review.items.every(x=>x.checkbox.checked));}
+ }catch(e){if(mode==="review"){review=null;$("review").replaceChildren();}status("No completado: "+e.message)}finally{V.lock();busy=false;$("reviewBtn").disabled=$("restore").disabled=false;$("evidence").disabled=!review;refreshConfirmations();}
 }
-$("reviewBtn").onclick=()=>run("review");$("activate").onclick=()=>run("activate");$("restore").onclick=()=>run("restore");$("cancel").onclick=()=>{stop=true;review=null;$("review").replaceChildren();$("activate").disabled=$("evidence").disabled=true;status("Operación cancelada.")};
+$("reviewBtn").onclick=()=>run("review");$("activate").onclick=()=>run("activate");$("restore").onclick=()=>run("restore");$("cancel").onclick=()=>{stop=true;review=null;$("review").replaceChildren();$("evidence").disabled=true;refreshConfirmations();status("Operación cancelada.")};
 $("evidence").onclick=()=>{
  if(!review||busy)return;
  if(!window.confirm("El cotejo contiene texto descifrado de tus recursos privados. Descárgalo y compártelo únicamente si tienes autorización."))return;
  const data={schema:"SN-BDA-09-COR-05.2.2-EVIDENCE-1",overlaySha256:A.OVERLAY,passages:review.evidence},url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_BDA_09_COR_05_2_2_COTEJO_SEMANTICO_PRIVADO.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 };
-window.addEventListener("pagehide",()=>{stop=true;review=null;$("review").replaceChildren();V.lock()});
+window.addEventListener("pagehide",()=>{stop=true;review=null;$("review").replaceChildren();refreshConfirmations();V.lock()});
 $("download").onclick=()=>{if(!report)return;const u=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download="SN_BDA_09_COR_05_2_2_INFORME_ACTIVACION.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 })();
