@@ -244,3 +244,32 @@ test("COR-05.2.2: respaldo incremental privado sin sustituir COR-05.1",async()=>
  const h=fs.readFileSync("biblioteca-documental/interlineal/consulta-0965.html","utf8");
  assert.match(h,/activacion-cor0522-core\.js\?v=1/);
 });
+
+
+test("COR-05.2.3: inventario fijo, solo candidatos en reserva y cobertura conservada",async()=>{
+ require("../biblioteca-documental/interlineal/activacion-cor0522-core.js");
+ require("../biblioteca-documental/interlineal/candidatos-cor0523-plan.js");
+ require("../biblioteca-documental/interlineal/candidatos-cor0523-core.js");
+ const A=globalThis.SNBDA_COR0522,N=globalThis.SNBDA_COR0523,crypto=require("node:crypto"),P={sha:async bytes=>crypto.createHash("sha256").update(bytes).digest("hex")};
+ assert.equal(await N.sha(P,N.PLAN),N.PLAN_SHA);
+ assert.equal(N.PLAN.length,57);assert.equal(N.PLAN.reduce((s,p)=>s+p.groups,0),1100);
+ assert.equal(N.PLAN.filter(p=>N.flags(p).length).length,12);
+ const files=Array.from({length:188},()=>({sha256:"synthetic"}));for(const p of N.PLAN)files[p.file].sha256=p.sourceSha256;
+ const c={o:{m:{id:N.COLLECTION,files}}};
+ const historical=Array.from({length:31019},(_,i)=>({file:0,start:i,end:i,coords:["X.1."+(i+1)],groups:i===0?677840-2866-31018:1}));
+ const other=Array.from({length:166},(_,i)=>({file:1,start:i+10000,end:i+10000,coords:[],groups:i===0?1766-165:1}));
+ const candidates=N.PLAN.map(({file,start,end,groups})=>({file,start,end,groups,coords:[]}));
+ const active={cert:{overlaySha256:A.OVERLAY},layer:{effective:[...historical,...other,...candidates]}};
+ assert.equal(N.checkPlan(c,active).length,57);
+ assert.throws(()=>N.checkPlan(c,null));
+ assert.throws(()=>N.checkPlan(c,{...active,layer:{effective:active.layer.effective.slice(0,-1)}}));
+ assert.throws(()=>N.checkPlan(c,{...active,layer:{effective:[...historical,...other,...candidates.map((r,i)=>i?r:{...r,coords:[N.PLAN[0].coordinate]})]}}));
+ assert(N.stream(["מִשְׁכָּבִ","י֙"],["מִשְׁכָּבִי֙"]).equal);
+ assert(!N.stream(["αβ"],["αγ"]).equal);
+ assert(!N.stream([""],[""]).equal);
+ assert.equal(N.stream(["α",""],["α"]).missingSourceForms,1);
+ assert.equal(N.stream(["α"],["α",""]).missingWitnessForms,1);
+ const report={schema:N.SCHEMA,collection:N.COLLECTION,parentActivationSha256:"parent",priorOverlaySha256:A.OVERLAY,planSha256:N.PLAN_SHA,passages:[],activatedInReader:false};
+ await assert.rejects(N.validate(P,c,active,report,"parent")); // never accept a partial report
+ await assert.rejects(N.validate(P,c,active,{...report,activatedInReader:true},"parent"));
+});
