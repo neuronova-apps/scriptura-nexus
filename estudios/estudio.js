@@ -6,7 +6,28 @@
  const cards=Array.from(document.querySelectorAll(".analysis-card"));
  const plan=window.SN_RESEARCH_PLAN?.[id];
  const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);return n;};
- function renderBlock(block){
+ const verseTableNode=document.getElementById("textos-tablas-datos");
+ const verseTableData=verseTableNode&&["SN-001","SN-002","SN-003"].includes(id)?JSON.parse(verseTableNode.textContent):null;
+ function scriptureRow(block,row){
+  if(!verseTableData)return null;
+  const refs=block.headers.flatMap((h,i)=>/^Pasaje/.test(h)&&verseTableData[row[i]]?[row[i]]:[]);
+  if(!refs.length)return null;
+  const tr=node("tr");tr.className="sn-table-scripture-row";
+  const td=node("td");td.colSpan=block.headers.length;
+  const panel=node("div");panel.className="sn-table-scripture";
+  for(const ref of [...new Set(refs)])for(const group of verseTableData[ref]){
+   const part=node("div");part.className="sn-table-passage";
+   const h=node("h4",group.label+" · Reina-Valera 1909");part.append(h);
+   if(group.verses.every(v=>!v[2]))part.append(node("p","Pasaje relacionado sin análisis individual registrado en esta investigación."));
+   else if(group.verses.some(v=>!v[2]))part.append(node("p","Incluye versículos de contexto sin análisis individual registrado."));
+   for(const [n,txt,analyzed] of group.verses){const p=node("p");p.className="sn-table-verse";p.append(node("strong",n+". "),document.createTextNode(txt));if(!analyzed)p.dataset.context="true";part.append(p);}
+   const a=node("a",group.local?"Leer capítulo completo":"Leer capítulo completo en la investigación relacionada");a.href=group.href;
+   if(group.local)a.addEventListener("click",()=>{const target=document.getElementById(group.href.slice(1));if(target){target.hidden=false;target.open=true;const full=target.querySelector(".sn-full-chapter");if(full)full.open=true;}});
+   part.append(a);panel.append(part);
+  }
+  td.append(panel);tr.append(td);return tr;
+ }
+ function renderBlock(block,section){
   if(!block||typeof block!=="object")return null;
   const wrap=node("section");wrap.className="editorial-block";
   if(block.label)wrap.append(node("h3",block.label));
@@ -14,7 +35,7 @@
   else if(block.kind==="table"&&Array.isArray(block.headers)&&Array.isArray(block.rows)){
    const sc=node("div");sc.className="editorial-table-scroll";sc.tabIndex=0;sc.setAttribute("aria-label",block.label||"Tabla de investigación");
    const t=node("table"),head=node("thead"),tr=node("tr");for(const h of block.headers){const th=node("th",h);th.scope="col";tr.append(th);}head.append(tr);t.append(head);
-   const body=node("tbody");for(const row of block.rows){if(!Array.isArray(row)||row.length!==block.headers.length)continue;const r=node("tr");for(const cell of row)r.append(node("td",cell));body.append(r);}t.append(body);sc.append(t);wrap.append(sc);
+   const body=node("tbody");for(const row of block.rows){if(!Array.isArray(row)||row.length!==block.headers.length)continue;const r=node("tr");for(const cell of row)r.append(node("td",cell));body.append(r);if(section==="biblical"){const passage=scriptureRow(block,row);if(passage)body.append(passage);}}t.append(body);sc.append(t);wrap.append(sc);
   }else if(block.kind==="links"&&Array.isArray(block.items)){
    const list=node("ul");for(const item of block.items){if(!item||typeof item.url!=="string"||!(/^(https:\/\/|\.\.\/|#)/i.test(item.url)))continue;const li=node("li"),a=node("a",item.title||item.url);a.href=item.url;if(item.url.startsWith("https://")){a.target="_blank";a.rel="noopener noreferrer";}li.append(a);list.append(li);}wrap.append(list);
   }else return null;
@@ -44,7 +65,7 @@
     card.querySelector("[data-content]").textContent=value;
     card.querySelector("[data-state]").textContent=research.status==="published"?"Contenido disponible":"Contenido preliminar";
    }
-   const blocks=research.blocks?.[card.id];if(card.id!=="question"&&Array.isArray(blocks)){const rendered=blocks.map(renderBlock).filter(Boolean);if(rendered.length){if(!(typeof value==="string"&&value.trim()))card.querySelector("[data-content]").hidden=true;card.querySelector(".card-content").append(...rendered);card.querySelector("[data-state]").textContent=research.status==="published"?"Contenido disponible":"Contenido preliminar";}}
+   const blocks=research.blocks?.[card.id];if(card.id!=="question"&&Array.isArray(blocks)){const rendered=blocks.map(block=>renderBlock(block,card.id)).filter(Boolean);if(rendered.length){if(!(typeof value==="string"&&value.trim()))card.querySelector("[data-content]").hidden=true;card.querySelector(".card-content").append(...rendered);card.querySelector("[data-state]").textContent=research.status==="published"?"Contenido disponible":"Contenido preliminar";}}
   }
  }
 
