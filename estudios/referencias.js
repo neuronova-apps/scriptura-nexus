@@ -4248,6 +4248,230 @@ export const references = [
     "limit": "No convierten los mandatos divinos en preferencias.",
     "section": "hermeneutics",
     "nature": "Paralelo de edificación"
+  },
+  {
+    "id": "SN-004-R01",
+    "study": "SN-004",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "2 R",
+      "chapter": 9,
+      "verse": 30,
+      "chapterVerses": 37,
+      "label": "2 Reyes 9:30",
+      "chapterUrl": "https://ebible.org/spaRV1909/2KI09.htm",
+      "role": "principal",
+      "text": "Vino después Jehú á Jezreel: y como Jezabel lo oyó, adornó sus ojos con alcohol, y atavió su cabeza, y asomóse á una ventana.",
+      "version": "Reina-Valera 1909"
+    },
+    "to": {
+      "book": "Jer",
+      "chapter": 4,
+      "verse": 30,
+      "chapterVerses": 31,
+      "label": "Jeremías 4:30",
+      "chapterUrl": "https://ebible.org/spaRV1909/JER04.htm",
+      "role": "principal",
+      "text": "Y tú, destruída, ¿qué harás? Bien que te vistas de grana, aunque te adornes con atavíos de oro, aunque pintes con antimonio tus ojos, en vano te engalanas; menospreciáronte los amadores, buscarán tu alma.",
+      "version": "Reina-Valera 1909"
+    },
+    "nature": "Paralelo léxico y temático",
+    "reason": "Ambos pasajes mencionan el pigmento ocular pûḵ en contextos narrativos o proféticos negativos.",
+    "limit": "La coincidencia no constituye una prohibición universal de la pintura ocular.",
+    "section": "linguistic"
+  },
+  {
+    "id": "SN-004-R02",
+    "study": "SN-004",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "2 R",
+      "chapter": 9,
+      "verse": 30,
+      "chapterVerses": 37,
+      "label": "2 Reyes 9:30",
+      "chapterUrl": "https://ebible.org/spaRV1909/2KI09.htm",
+      "role": "principal",
+      "text": "Vino después Jehú á Jezreel: y como Jezabel lo oyó, adornó sus ojos con alcohol, y atavió su cabeza, y asomóse á una ventana.",
+      "version": "Reina-Valera 1909"
+    },
+    "to": {
+      "book": "Ez",
+      "chapter": 23,
+      "verse": 40,
+      "chapterVerses": 49,
+      "label": "Ezequiel 23:40",
+      "chapterUrl": "https://ebible.org/spaRV1909/EZK23.htm",
+      "role": "principal",
+      "text": "Y cuanto más, que enviaron por hombres que vienen de lejos, á los cuales había sido enviado mensajero: y he aquí vinieron; y por amor de ellos te lavaste, y alcoholaste tus ojos, y te ataviaste con adornos:",
+      "version": "Reina-Valera 1909"
+    },
+    "nature": "Paralelo temático",
+    "reason": "Ambos describen pintura de ojos junto con otras acciones de arreglo exterior.",
+    "limit": "Los verbos y contextos son diferentes; el relato de Jezabel no identifica expresamente su intención.",
+    "section": "exegesis"
+  },
+  {
+    "id": "SN-004-R03",
+    "study": "SN-004",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Jer",
+      "chapter": 4,
+      "verse": 30,
+      "chapterVerses": 31,
+      "label": "Jeremías 4:30",
+      "chapterUrl": "https://ebible.org/spaRV1909/JER04.htm",
+      "role": "principal",
+      "text": "Y tú, destruída, ¿qué harás? Bien que te vistas de grana, aunque te adornes con atavíos de oro, aunque pintes con antimonio tus ojos, en vano te engalanas; menospreciáronte los amadores, buscarán tu alma.",
+      "version": "Reina-Valera 1909"
+    },
+    "to": {
+      "book": "Ez",
+      "chapter": 23,
+      "verse": 40,
+      "chapterVerses": 49,
+      "label": "Ezequiel 23:40",
+      "chapterUrl": "https://ebible.org/spaRV1909/EZK23.htm",
+      "role": "principal",
+      "text": "Y cuanto más, que enviaron por hombres que vienen de lejos, á los cuales había sido enviado mensajero: y he aquí vinieron; y por amor de ellos te lavaste, y alcoholaste tus ojos, y te ataviaste con adornos:",
+      "version": "Reina-Valera 1909"
+    },
+    "nature": "Paralelo profético",
+    "reason": "Los profetas utilizan el arreglo de la apariencia en imágenes de relaciones infieles o fallidas.",
+    "limit": "El juicio de la imagen no equivale a una prohibición aislada de cada elemento.",
+    "section": "exegesis"
+  },
+  {
+    "id": "SN-004-R04",
+    "study": "SN-004",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Est",
+      "chapter": 2,
+      "verse": 3,
+      "chapterVerses": 23,
+      "label": "Ester 2:3",
+      "chapterUrl": "https://ebible.org/spaRV1909/EST02.htm",
+      "role": "complementary",
+      "text": "Y ponga el rey personas en todas las provincias de su reino, que junten todas las mozas vírgenes de buen parecer en Susán residencia regia, en la casa de las mujeres, al cuidado de Hegai, eunuco del rey, guarda de las mujeres, dándoles sus atavíos;",
+      "version": "Reina-Valera 1909"
+    },
+    "to": {
+      "book": "Est",
+      "chapter": 2,
+      "verse": 9,
+      "chapterVerses": 23,
+      "label": "Ester 2:9",
+      "chapterUrl": "https://ebible.org/spaRV1909/EST02.htm",
+      "role": "complementary",
+      "text": "Y la moza agradó en sus ojos, y halló gracia delante de él; por lo que hizo darle prestamente sus atavíos y sus raciones, dándole también siete convenientes doncellas de la casa del rey; y pasóla con sus doncellas á lo mejor de la casa de las mujeres.",
+      "version": "Reina-Valera 1909"
+    },
+    "nature": "Continuidad narrativa y léxica",
+    "reason": "La provisión de tratamientos de belleza prevista para las mujeres se describe luego en el caso de Ester.",
+    "limit": "No prescribe el régimen de la corte como norma moral.",
+    "section": "exegesis"
+  },
+  {
+    "id": "SN-004-R05",
+    "study": "SN-004",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Est",
+      "chapter": 2,
+      "verse": 9,
+      "chapterVerses": 23,
+      "label": "Ester 2:9",
+      "chapterUrl": "https://ebible.org/spaRV1909/EST02.htm",
+      "role": "complementary",
+      "text": "Y la moza agradó en sus ojos, y halló gracia delante de él; por lo que hizo darle prestamente sus atavíos y sus raciones, dándole también siete convenientes doncellas de la casa del rey; y pasóla con sus doncellas á lo mejor de la casa de las mujeres.",
+      "version": "Reina-Valera 1909"
+    },
+    "to": {
+      "book": "Est",
+      "chapter": 2,
+      "verse": 12,
+      "chapterVerses": 23,
+      "label": "Ester 2:12",
+      "chapterUrl": "https://ebible.org/spaRV1909/EST02.htm",
+      "role": "complementary",
+      "text": "Y como llegaba el tiempo de cada una de las mozas para venir al rey Assuero, al cabo de haber estado ya doce meses conforme á la ley acerca de las mujeres (porque así se cumplía el tiempo de sus atavíos, esto es, seis meses con óleo de mirra, y seis meses con cosas aromáticas y afeites de mujeres),",
+      "version": "Reina-Valera 1909"
+    },
+    "nature": "Precisión contextual",
+    "reason": "El relato explica los tratamientos corporales que precedían a la presentación ante el rey.",
+    "limit": "No demuestra una aplicación de pigmento ocular en Ester.",
+    "section": "exegesis"
+  },
+  {
+    "id": "SN-004-R06",
+    "study": "SN-004",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Est",
+      "chapter": 2,
+      "verse": 12,
+      "chapterVerses": 23,
+      "label": "Ester 2:12",
+      "chapterUrl": "https://ebible.org/spaRV1909/EST02.htm",
+      "role": "complementary",
+      "text": "Y como llegaba el tiempo de cada una de las mozas para venir al rey Assuero, al cabo de haber estado ya doce meses conforme á la ley acerca de las mujeres (porque así se cumplía el tiempo de sus atavíos, esto es, seis meses con óleo de mirra, y seis meses con cosas aromáticas y afeites de mujeres),",
+      "version": "Reina-Valera 1909"
+    },
+    "to": {
+      "book": "Rt",
+      "chapter": 3,
+      "verse": 3,
+      "chapterVerses": 18,
+      "label": "Rut 3:3",
+      "chapterUrl": "https://ebible.org/spaRV1909/RUT03.htm",
+      "role": "complementary",
+      "text": "Te lavarás pues, y te ungirás, y vistiéndote tus vestidos, pasarás á la era; mas no te darás á conocer al varón hasta que él haya acabado de comer y de beber.",
+      "version": "Reina-Valera 1909"
+    },
+    "nature": "Cuidado corporal en contextos distintos",
+    "reason": "Los tratamientos de belleza y la unción constituyen formas de preparación personal.",
+    "limit": "No son prácticas idénticas ni permisos universales para el maquillaje.",
+    "section": "exegesis"
+  },
+  {
+    "id": "SN-004-R07",
+    "study": "SN-004",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Job",
+      "chapter": 42,
+      "verse": 14,
+      "chapterVerses": 17,
+      "label": "Job 42:14",
+      "chapterUrl": "https://ebible.org/spaRV1909/JOB42.htm",
+      "role": "complementary",
+      "text": "Y llamó el nombre de la una, Jemimah, y el nombre de la segunda, Cesiah, y el nombre de la tercera, Keren-happuch.",
+      "version": "Reina-Valera 1909"
+    },
+    "to": {
+      "book": "2 R",
+      "chapter": 9,
+      "verse": 30,
+      "chapterVerses": 37,
+      "label": "2 Reyes 9:30",
+      "chapterUrl": "https://ebible.org/spaRV1909/2KI09.htm",
+      "role": "principal",
+      "text": "Vino después Jehú á Jezreel: y como Jezabel lo oyó, adornó sus ojos con alcohol, y atavió su cabeza, y asomóse á una ventana.",
+      "version": "Reina-Valera 1909"
+    },
+    "nature": "Relación léxica onomástica",
+    "reason": "El nombre Queren-hapuc está relacionado con el término del pigmento ocular pûḵ.",
+    "limit": "Un nombre propio no acredita el uso del cosmético por la hija de Job.",
+    "section": "linguistic"
   }
 ];
 
@@ -5574,5 +5798,93 @@ export const verseCoverage = [
     "status": "analyzed",
     "section": "hermeneutics",
     "reason": "Convicción de fe y conciencia."
+  },
+  {
+    "study": "SN-004",
+    "book": "2 R",
+    "chapter": 9,
+    "verse": 30,
+    "endVerse": 30,
+    "chapterVerses": 37,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Pintura de ojos y arreglo de la cabeza de Jezabel antes de recibir a Jehú. El relato no establece una prohibición de los cosméticos ni identifica con certeza su intención."
+  },
+  {
+    "study": "SN-004",
+    "book": "Jer",
+    "chapter": 4,
+    "verse": 30,
+    "endVerse": 30,
+    "chapterVerses": 31,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "La imagen de la ciudad devastada presenta el arreglo de ojos y la joyería como esfuerzos inútiles ante quienes la rechazan. No convierte todo cuidado exterior en pecado."
+  },
+  {
+    "study": "SN-004",
+    "book": "Ez",
+    "chapter": 23,
+    "verse": 40,
+    "endVerse": 40,
+    "chapterVerses": 49,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "En la alegoría de las dos hermanas, el lavado, la pintura de ojos y los adornos acompañan la búsqueda de amantes. La denuncia se dirige a la infidelidad representada."
+  },
+  {
+    "study": "SN-004",
+    "book": "Est",
+    "chapter": 2,
+    "verse": 3,
+    "endVerse": 3,
+    "chapterVerses": 23,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Preparaciones corporales y tratamientos de belleza bajo el régimen de la corte persa. El relato describe esa institución; no prescribe sus prácticas ni menciona necesariamente pintura ocular."
+  },
+  {
+    "study": "SN-004",
+    "book": "Est",
+    "chapter": 2,
+    "verse": 9,
+    "endVerse": 9,
+    "chapterVerses": 23,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Preparaciones corporales y tratamientos de belleza bajo el régimen de la corte persa. El relato describe esa institución; no prescribe sus prácticas ni menciona necesariamente pintura ocular."
+  },
+  {
+    "study": "SN-004",
+    "book": "Est",
+    "chapter": 2,
+    "verse": 12,
+    "endVerse": 12,
+    "chapterVerses": 23,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Preparaciones corporales y tratamientos de belleza bajo el régimen de la corte persa. El relato describe esa institución; no prescribe sus prácticas ni menciona necesariamente pintura ocular."
+  },
+  {
+    "study": "SN-004",
+    "book": "Rt",
+    "chapter": 3,
+    "verse": 3,
+    "endVerse": 3,
+    "chapterVerses": 18,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Noemí indica a Rut lavarse, ungirse y vestirse antes de acudir a la era. La unción no equivale necesariamente al maquillaje pigmentario."
+  },
+  {
+    "study": "SN-004",
+    "book": "Job",
+    "chapter": 42,
+    "verse": 14,
+    "endVerse": 14,
+    "chapterVerses": 17,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "El nombre de la tercera hija, Queren-hapuc, remite léxicamente a un recipiente o cuerno de cosmético. El nombre no prueba que ella se maquillara."
   }
 ];
