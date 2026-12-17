@@ -20,3 +20,14 @@
 .sn-scripture-standalone>label{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:1rem 0}
 .sn-scripture-standalone>label select{max-width:100%;font:inherit}
 .study-page .hero nav a[href="#textos-biblicos-estudiados"]{display:inline-block;border:1px solid currentColor;border-radius:8px;padding:.5rem .85rem;margin-bottom:.5rem;text-decoration:none;font-weight:650}
+
+/* Texto del pasaje junto a la fila de su análisis. */
+.study-page[data-study="SN-001"] #biblical[open],
+.study-page[data-study="SN-002"] #biblical[open],
+.study-page[data-study="SN-003"] #biblical[open]{grid-column:1/-1}
+#biblical .sn-table-scripture-row>td{padding:.65rem .85rem 1rem;background:var(--paper);min-width:0}
+.sn-table-scripture{border-inline-start:3px solid var(--accent);padding:.55rem .8rem;background:var(--soft);border-radius:0 6px 6px 0;line-height:1.7}
+.sn-table-passage+.sn-table-passage{margin-top:.8rem;padding-top:.7rem;border-top:1px solid var(--line)}
+.sn-table-passage h4{margin:0 0 .45rem;font-size:.95rem;color:var(--accent)}
+.sn-table-passage .sn-table-verse{margin:.35rem 0!important;white-space:normal!important;font-size:.98rem;text-align:left}
+.sn-table-passage>a{display:inline-block;margin-top:.4rem;font-size:.87rem}
