@@ -10,8 +10,8 @@
   let sum=0;for(let i=0;i<m.parts.length;i++){const p=m.parts[i],n=Math.min(CHUNK,m.bytes-sum);if(p.index!==i||p.bytes!==n||!git.test(p.blob)||!hex.test(p.sha256))throw Error("Fragmento remoto no válido");sum+=p.bytes}if(sum!==m.bytes)throw Error("Tamaño remoto inconsistente");return m;
  }
  function client(token,transport=fetch,wait=ms=>new Promise(ok=>setTimeout(ok,ms)),revision="cor-05-1"){
-  if(!["cor-05-1","cor-05-2-2"].includes(revision))throw Error("Revisión de respaldo no permitida.");
-  const folder="interlineal/correcciones/"+revision,PATH=folder+"/manifest.json",label=revision==="cor-05-1"?"COR-05.1":"COR-05.2.2";
+  if(!["cor-05-1","cor-05-2-2","cor-05-2-3"].includes(revision))throw Error("Revisión de respaldo no permitida.");
+  const folder="interlineal/correcciones/"+revision,PATH=folder+"/manifest.json",label=revision==="cor-05-1"?"COR-05.1":revision==="cor-05-2-2"?"COR-05.2.2":"COR-05.2.3";
   if(typeof token!=="string"||!/^github_pat_[A-Za-z0-9_]+$/.test(token))throw Error("Usa una credencial fine-grained de GitHub, limitada al repositorio privado.");
   async function req(path,method="GET",body,allowMissing=false){
    const op=path===""?"verificar repositorio":path.startsWith("/git/refs/")?"actualizar rama main":path.startsWith("/git/ref/")?"leer rama main":path.startsWith("/contents/")?"consultar manifiesto":path==="/git/blobs"?"guardar fragmento o manifiesto cifrado":path==="/git/trees"?"crear árbol":path==="/git/commits"?"crear commit":path.startsWith("/git/blobs/")?"recuperar fragmento":path.startsWith("/git/commits/")?"leer commit":"operación de GitHub";
@@ -77,4 +77,5 @@
  }
  root.SNBDA_COR_SYNC_REMOTE={REPO,client,manifest,CHUNK,sha,b64,un64};
 })(typeof window==="undefined"?globalThis:window);
+
 

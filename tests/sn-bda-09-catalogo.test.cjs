@@ -273,3 +273,52 @@ test("COR-05.2.3: inventario fijo, solo candidatos en reserva y cobertura conser
  await assert.rejects(N.validate(P,c,active,report,"parent")); // never accept a partial report
  await assert.rejects(N.validate(P,c,active,{...report,activatedInReader:true},"parent"));
 });
+
+
+test("COR-05.2.3: acta exacta, recuperación acumulativa de 53 coordenadas, cuatro casos reservados",async()=>{
+ require("../biblioteca-documental/interlineal/activacion-cor0522-core.js");
+ require("../biblioteca-documental/interlineal/candidatos-cor0523-plan.js");
+ require("../biblioteca-documental/interlineal/candidatos-cor0523-core.js");
+ require("../biblioteca-documental/interlineal/activacion-cor0523-core.js");
+ const A=globalThis.SNBDA_COR0522,N=globalThis.SNBDA_COR0523,J=globalThis.SNBDA_COR0523_ACT,crypto=require("node:crypto");
+ const files=Array.from({length:188},()=>({sha256:"synthetic"}));for(const p of N.PLAN)files[p.file].sha256=p.sourceSha256;
+ const c={o:{m:{id:N.COLLECTION,files}}};
+ const historical=Array.from({length:31019},(_,i)=>({file:0,start:i,end:i,coords:["X.1."+(i+1)],groups:i===0?677840-2866-31018:1}));
+ const other=Array.from({length:166},(_,i)=>({file:1,start:i+10000,end:i+10000,coords:[],groups:i===0?1766-165:1}));
+ const candidates=N.PLAN.map(({file,start,end,groups})=>({file,start,end,groups,coords:[]}));
+ const prev={cert:{overlaySha256:A.OVERLAY},layer:{effective:[...historical,...other,...candidates]}};
+ const snapshots=new Map([[JSON.stringify(prev.cert),J.PARENT_SHA]]);
+ // Synthetic coordinates, marker locations and evidence only: replace pinned digests for this isolated test.
+ const passages=N.PLAN.map(p=>{
+  const markers=Array.from({length:p.groups},(_,i)=>({paragraph:p.start,markerNode:i,number:i+1}));
+  snapshots.set(JSON.stringify({locations:markers.map(m=>[m.paragraph,m.markerNode]),numbers:markers.map(m=>m.number)}),p.markerSha256);
+  return {coordinate:p.coordinate,file:p.file,start:p.start,end:p.end,sourceSha256:p.sourceSha256,structuralFlags:N.flags(p),source:{markers},witnesses:[]};
+ });
+ // Some candidates share identical synthetic locations: hash by plan order for marker validation.
+ const expectedMarker=passages.flatMap(x=>[JSON.stringify({locations:x.source.markers.map(m=>[m.paragraph,m.markerNode]),numbers:x.source.markers.map(m=>m.number)})]);
+ const report={schema:N.SCHEMA,collection:N.COLLECTION,parentActivationSha256:J.PARENT_SHA,priorOverlaySha256:A.OVERLAY,planSha256:N.PLAN_SHA,passages,activatedInReader:false,counts:N.dimensions(passages)};
+ snapshots.set(JSON.stringify(report),J.EVIDENCE_SHA);
+ const certificate={schema:J.SCHEMA,collection:N.COLLECTION,parentActivationSha256:J.PARENT_SHA,evidenceSha256:J.EVIDENCE_SHA,planSha256:N.PLAN_SHA,entries:passages.filter(x=>!Object.hasOwn(J.reserved,x.coordinate)).map(x=>({coordinate:x.coordinate,file:x.file,start:x.start,end:x.end,groups:x.source.markers.length,originalSha256:x.sourceSha256,markerLocations:x.source.markers.map(m=>[m.paragraph,m.markerNode]),markerNumbers:x.source.markers.map(m=>m.number),validation:J.notes[x.coordinate]||"Correspondencia semántica, documental y en lengua original; conserva las diferencias de redacción."})),reserved:J.reasons(),counts:J.counts};
+ snapshots.set(JSON.stringify(certificate),J.ACT_SHA);
+ const queue=N.PLAN.map((p,i)=>[expectedMarker[i],p.markerSha256]).concat(J.accepted.map(p=>[expectedMarker[N.PLAN.indexOf(p)],p.markerSha256]));
+ const P={sha:async bytes=>{const s=new TextDecoder().decode(bytes);if(queue.length&&s===queue[0][0])return queue.shift()[1];return snapshots.get(s)||crypto.createHash("sha256").update(bytes).digest("hex")}};
+ const act=await J.build(P,c,prev,report,J.PARENT_SHA);
+ assert.deepEqual(act,certificate);
+ const P2={sha:async bytes=>{const s=new TextDecoder().decode(bytes);const e=certificate.entries.find(x=>JSON.stringify({locations:x.markerLocations,numbers:x.markerNumbers})===s);return e?N.PLAN.find(p=>p.coordinate===e.coordinate).markerSha256:snapshots.get(s)||crypto.createHash("sha256").update(bytes).digest("hex")}};
+ assert.equal(J.accepted.length,53);assert.equal(J.accepted.reduce((n,p)=>n+p.groups,0),1042);
+ assert.deepEqual(J.reasons().map(x=>x.coordinate),["JOB.9.13","ECC.5.9","EZK.32.32","HEB.2.7"]);
+ assert.equal(J.counts.coordinates,31072);assert.equal(J.counts.missingCoordinates,31);
+ assert.ok(prev.layer.effective.slice(-57).every(r=>!r.coords.length));
+ await assert.rejects(J.verify(P2,c,prev,act,"bad parent"));
+ await assert.rejects(J.verify(P2,c,prev,{...act,entries:act.entries.slice(1)},J.PARENT_SHA));
+ await assert.rejects(J.build(P2,c,prev,{...report,activatedInReader:true},J.PARENT_SHA));
+ assert.equal(await J.readActive(null,c,{read:async()=>null},P2,{},prev),null);
+ const d="biblioteca-documental/interlineal/",h=fs.readFileSync(d+"consulta-0965.html","utf8"),a=fs.readFileSync(d+"consulta-cor016-app.js","utf8"),ui=fs.readFileSync(d+"activacion-cor0523.html","utf8");
+ assert.match(h,/activacion-cor0523-core\.js\?v=1/);assert.match(a,/const active=next\|\|prior/);assert.match(ui,/<button id="activate" type="button">Guardar respaldo y activar/);
+ assert.doesNotThrow(()=>new vm.Script(fs.readFileSync(d+"activacion-cor0523-app.js","utf8")));
+ require("../biblioteca-documental/interlineal/remoto-cor-sync01.js");
+ const R=globalThis.SNBDA_COR_SYNC_REMOTE,paths=[];
+ const transport=async url=>{paths.push(url);if(url.endsWith(R.REPO))return {ok:true,json:async()=>({full_name:R.REPO,private:true,visibility:"private",default_branch:"main"})};if(url.endsWith("/git/ref/heads/main"))return {ok:true,json:async()=>({object:{sha:"1".repeat(40)}})};return {status:404,ok:false}};
+ await R.client("github_pat_SYNTHETIC",transport,undefined,"cor-05-2-3").availability();
+ assert.ok(paths.some(x=>x.includes("/cor-05-2-3/manifest.json?")));
+});
