@@ -6574,6 +6574,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.04: resultado del examen neotestamentario",
           "text": "Las exhortaciones apostólicas de 1 Timoteo 2:9-10 y 1 Pedro 3:3-4 regulan expresamente el adorno, el decoro y la prioridad del carácter. No mencionan específicamente los aretes ni contienen una regla sobre su uso diferenciado por sexo. La lectura de estas exhortaciones como prohibición de toda joya requiere justificar su alcance frente a la estructura de los textos; la lectura centrada en la ostentación tampoco debe vaciar su fuerza normativa. El examen de Deuteronomio 22:5 se reserva para SN-003.05."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.05: aplicación de Deuteronomio 22:5",
+          "text": "El precepto contiene una prohibición expresa de objetos asociados al varón sobre una mujer y de vestir una prenda femenina por parte de un varón. El sustantivo kelí puede designar también objetos ornamentales, como muestra Números 31:50; simlá designa una cobertura textil. Por ello no se excluye de antemano toda aplicación indirecta a adornos, pero tampoco se identifica el arete como intrínsecamente femenino. Los testimonios de uso masculino y femenino, los contextos de idolatría y ofrenda y los principios de decoro ya examinados no sustentan una prohibición universal del arete masculino o femenino. Se mantiene una aplicación condicionada y se reserva la contrastación confesional final."
         }
       ],
       "concepts": [
@@ -6793,6 +6798,62 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.04: cobertura",
           "text": "Se añaden 28 versículos únicos del Nuevo Testamento, distribuidos en seis capítulos, cinco de ellos nuevos en la cobertura. Se conserva la cobertura de 40 versículos en once capítulos de SN-003.01–03. Acumulado: 68 versículos en 16 capítulos (3+7+6+2+5+5 nuevos). 1 Corintios 10:7,14 se retoman sin duplicar. Se consulta el contexto de los seis capítulos, pero los versículos no seleccionados no se contabilizan como analizados."
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.05: fundamentos específicos y reutilización de SN-002",
+          "headers": [
+            "Pasaje",
+            "Relación",
+            "Aporte y límite"
+          ],
+          "rows": [
+            [
+              "Deuteronomio 22:5",
+              "Principal de esta unidad, nuevo en el inventario de SN-003.",
+              "Dos cláusulas asimétricas; no enumera joyas ni clasifica el arete como femenino."
+            ],
+            [
+              "Deuteronomio 1:41; 22:17",
+              "Directa léxica, reutilizada de SN-002.",
+              "Kelí en contexto de equipo de guerra y simlá como tela. No restringen kelí a armas ni amplían simlá automáticamente a joyas."
+            ],
+            [
+              "Números 31:50; Éxodo 35:22; Ezequiel 16:17",
+              "Directa léxica; coordenadas ya examinadas en SN-003.02.",
+              "Kelí en expresiones referidas a objetos de oro y bienes ornamentales. Es posible que ciertos adornos entren en su campo semántico; no prueba que sean el referente concreto de Deuteronomio 22:5."
+            ],
+            [
+              "Jeremías 4:30",
+              "Complementaria léxica; nueva coordenada.",
+              "Distingue vestir de escarlata y adornarse con oro mediante verbos diferentes. Contexto profético, no ley de joyería."
+            ],
+            [
+              "Isaías 49:18",
+              "Complementaria léxica; nueva coordenada.",
+              "Labash se emplea figurativamente con una comparación ornamental en la imagen de Sion y sus hijos. No determina el sentido de simlá."
+            ],
+            [
+              "Éxodo 32:2-3; Jueces 8:24-26; Ezequiel 16:12",
+              "Directa temática; reutilización de SN-003.01.",
+              "Documenta adornos auriculares asociados a ambos sexos; no convierte los relatos en mandatos."
+            ],
+            [
+              "Mateo 5:17-20; Hechos 15; Romanos 6:14-15; Gálatas 3:23-25; 1 Corintios 9:20-21; 11:2-16",
+              "Complementaria hermenéutica: síntesis de SN-002.04–05.",
+              "Autoridad de las Escrituras, relación con la Ley bajo Cristo y distinciones de presentación. No se repite aquí la exégesis completa ni se incorporan estos textos como nuevas coordenadas analizadas."
+            ],
+            [
+              "1 Timoteo 2:9-10; 1 Pedro 3:3-4; 1 Corintios 10:23-24,31-33",
+              "Complementaria normativa; reutilización de SN-003.04.",
+              "Decoro, carácter y edificación. No establecen exclusividad femenina del arete."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.05: cobertura",
+          "text": "Se añaden cinco coordenadas únicas al inventario de SN-003: Deuteronomio 1:41; 22:5,17; Jeremías 4:30 e Isaías 49:18. Tres proceden del análisis consolidado de SN-002, y dos se contrastan específicamente para esta unidad. Acumulado: 73 versículos en 20 capítulos. Los fundamentos del nuevo pacto y 1 Corintios 11 se reutilizan como síntesis intertextual, no como un nuevo recuento de todos sus versículos. No se repite la investigación general de vestimenta."
         }
       ],
       "linguistic": [
@@ -6987,6 +7048,47 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.04: sintaxis, variantes y traducción",
           "text": "En 1 Timoteo 2:9-10, μή introduce la negación relativa al modo de adornarse y ἀλλά introduce el contraste con las buenas obras. La RV1909 expresa la negación de forma directa; la LBLA pública interpreta πλέγμασιν como peinado ostentoso. Ostentoso explicita una lectura contextual, no un adjetivo griego presente junto a πλέγμασιν. NET registra variantes de καί y καὶ τάς al inicio de 2:9; también se observan diferencias de conjunción entre ediciones en la enumeración. No se deduce de ellas una prohibición específica de aretes. En 1 Pedro 3:3-4, οὐχ...ἀλλά contrapone el adorno exterior al carácter interior. El griego dice ponerse prendas, sin adjetivo equivalente a lujosas; las explicitaciones como ropa fina o solamente exterior son decisiones interpretativas de traducción. No debe añadirse solamente como si fuera una palabra del original. La misma familia léxica de πολυτελής, costoso en 1 Timoteo 2:9, expresa el gran valor del carácter ante Dios en 1 Pedro 3:4. Se contrastaron testimonios públicos; no se certifica la totalidad de variantes manuscritas."
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.05: comparación léxica de los referentes",
+          "headers": [
+            "Expresión",
+            "Código",
+            "Resultado y límite"
+          ],
+          "rows": [
+            [
+              "כְלִי־גֶבֶר (kelí géver)",
+              "H3627; H1397",
+              "Objeto o equipo de varón; BDB registra usos de kelí para objetos ornamentales y también clasifica Deuteronomio 22:5 entre usos relativos a prendas. La amplitud léxica no permite seleccionar joyas como referente exclusivo del versículo."
+            ],
+            [
+              "שִׂמְלַת אִשָּׁה (simlát ishá)",
+              "H8071; H802",
+              "Prenda o cobertura textil de mujer. No es el nombre hebreo específico del adorno auricular."
+            ],
+            [
+              "יִלְבַּשׁ (yilbásh)",
+              "H3847",
+              "Qal imperfecto, tercera persona masculina singular, vestir. El verbo tiene usos literales y figurativos; Isaías 49:18 ilustra el uso figurado ornamental. El sustantivo objeto delimita su sentido en Deuteronomio."
+            ],
+            [
+              "נֶזֶם; עָגִיל; עֲדִי",
+              "H5141; H5694; H5716",
+              "Vocabulario de aros y adornos examinado previamente. No aparece en Deuteronomio 22:5."
+            ],
+            [
+              "תוֹעֲבַת (toavát)",
+              "H8441",
+              "Valoración expresa de las acciones descritas. Como mostró SN-002, su fórmula no establece por sí sola el referente cultural o la continuidad jurídica particular."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.05: precisión sobre kelí y las joyas",
+          "text": "Números 31:50 introduce objetos de oro (kelí zahav) y enumera adornos, entre ellos agil; Éxodo 35:22 y Ezequiel 16:17 contienen usos del mismo lema en expresiones de bienes de oro u ornamentales. BDB incluye estos pasajes en su clasificación de joyas u ornamentos. La posibilidad léxica de que un objeto asociado a un sexo incluya adornos es real; no se deduce que todo pendiente sea tal objeto. Jeremías 4:30 distingue labash (vestir escarlata) de adah (adornarse con oro); Isaías 49:18 utiliza labash en una metáfora de Sion y sus hijos como ornamentos. No se hace una exclusión semántica absoluta a partir del verbo ni se confunde una comparación figurada con una identificación literal de simlá. La traducción de trabajo y el contraste hebreo/griego de SN-002 se reutilizan con sus reservas; el presente análisis léxico añade fuentes públicas específicas, sin inspeccionar nuevamente los corpus privados."
         }
       ],
       "historical": [
@@ -7148,6 +7250,26 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.04: 1 Timoteo 6:6-10",
           "text": "El contentamiento contrasta con el deseo de enriquecerse y el amor al dinero. El texto no califica como pecado todo objeto valioso; reprueba el apego desordenado a la riqueza y sus consecuencias. La evaluación del adorno incluye prudencia económica, prioridades y motivación comprobable, sin presumir ostentación por la apariencia aislada."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.05: alcance directo e indirecto de la prohibición",
+          "text": "La primera cláusula prohíbe que un objeto asociado al varón esté sobre una mujer; la segunda prohíbe al varón vestir una prenda femenina. El texto no contiene una enumeración de aros ni un mandato de abstención de toda joya. La segunda cláusula tiene un referente textil más específico, por lo que su extensión a adornos masculinos exige una inferencia a partir de la finalidad o del principio interpretado, no solo una equivalencia léxica. La primera puede admitir objetos no textiles, pero se debe justificar su asociación particular al varón. La asimetría gramatical no autoriza a tratar de manera arbitrariamente diferente la responsabilidad moral de hombres y mujeres."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.05: examen de la premisa de exclusividad femenina",
+          "text": "El argumento de que el hombre que lleva un arete infringe automáticamente Deuteronomio 22:5 presupone que todo arete es una prenda femenina o un signo exclusivamente femenino. Éxodo 32:2 y los testimonios históricos de SN-003.03 impiden universalizar esa premisa. El hecho de que una práctica se conozca en el mundo bíblico no prueba que sea lícita; sí constituye evidencia contra la supuesta exclusividad histórica. En una aplicación concreta se debe distinguir el adorno, su significado social acreditado y la conducta que se evalúa. No se presume una intención por apariencia."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.05: recepción judía del precepto",
+          "text": "El Talmud babilónico, Nazir 59a, recoge interpretaciones que relacionan Deuteronomio 22:5 con el acceso a espacios del otro sexo y con adornos o cosméticos asociados a mujeres y armas asociadas a varones. Maimónides, Sefer HaMitzvot, prohibiciones 39 y 40, incluye los adornos reconocidos localmente como exclusivos del otro sexo. Esta recepción muestra que la extensión a ornamentos no es una invención reciente, y que en esas lecturas la clasificación depende de la costumbre local. Son testimonios de interpretación judía posterior, no un mandato cristiano independiente ni prueba de una prohibición bíblica de todo arete masculino. Se distingue el texto de su recepción rabínica."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.05: relación con el nuevo pacto",
+          "text": "Se adopta el marco argumentado en SN-002.04 y su cierre: la autoridad de Deuteronomio como Escritura permanece, pero no se deriva de su sola presencia en la Torá la obligatoriedad jurídica idéntica bajo Cristo. Mateo 5:17-20, Hechos 15, Romanos 6:14-15 y Gálatas 3:23-25 sostienen el análisis de continuidad y cambio de pacto; 1 Corintios 9:20-21 expresa responsabilidad bajo Cristo. 1 Corintios 11:2-16 documenta distinciones de presentación en el culto, sin nombrar aretes ni fijar su distribución por sexo. No se proclama una derogación expresa de Deuteronomio 22:5 ni se presupone su aplicación universal sin mediación. La finalidad histórica exclusiva y la continuidad jurídica particular conservan las reservas de SN-002."
         }
       ],
       "evidence": [
@@ -7304,6 +7426,52 @@ window.SN_STUDIES = {
               "Convergencia de textos; no se resuelve todavía la licitud de todos los aretes ni el género."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.05: evaluación de evidencias",
+          "headers": [
+            "Afirmación",
+            "Criterio y respaldo",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Deuteronomio 22:5 contiene dos prohibiciones explícitas.",
+              "C02 · 5/5",
+              "Existencia textual, no aplicación universal a todo adorno."
+            ],
+            [
+              "Kelí admite usos relativos a objetos ornamentales.",
+              "5/5 como constatación léxica",
+              "Números 31:50, Éxodo 35:22 y Ezequiel 16:17; no define el referente exacto de 22:5."
+            ],
+            [
+              "Simlá es el nombre específico de los aretes.",
+              "1/5, no sustentada",
+              "Designa prenda o cobertura textil; no excluye una aplicación indirecta."
+            ],
+            [
+              "Todo arete es intrínsecamente femenino.",
+              "Contradicha como afirmación histórica universal",
+              "No establece el significado de cada diseño en un contexto particular."
+            ],
+            [
+              "Todo varón que usa aretes infringe necesariamente Deuteronomio 22:5.",
+              "C04 · 1/5",
+              "No se acredita la premisa universal ni el traslado jurídico automático."
+            ],
+            [
+              "Todo uso de aretes está autorizado expresamente en el texto.",
+              "C03 · 1/5 para esa afirmación",
+              "El pasaje no contiene tal permiso."
+            ],
+            [
+              "Es posible un uso legítimo de aretes en ambos sexos, sujeto a discernimiento.",
+              "C05/C06 · 4/5 provisional",
+              "Convergencia de evidencias textuales, históricas y principios neotestamentarios; no autorización indiscriminada."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -7326,6 +7494,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Conclusión de SN-003.04",
           "text": "El Nuevo Testamento regula la presentación exterior y exige que la piedad se manifieste en buenas obras y carácter. 1 Timoteo 2:9-10 y 1 Pedro 3:3-4 contienen restricciones reales del adorno descrito; no se demuestra mediante ellas una prohibición absoluta de todo arete ni una regla de exclusividad femenina. La prioridad interior no autoriza el lujo indiscriminado. La valoración debe incluir modestia, moderación, idolatría, contentamiento y edificación, sin juzgar la espiritualidad por la apariencia. El alcance por sexo será examinado en SN-003.05."
+        },
+        {
+          "kind": "text",
+          "label": "Conclusión de SN-003.05",
+          "text": "Deuteronomio 22:5 no proporciona fundamento suficiente para prohibir universalmente los aretes en los varones ni para afirmar que estos sean exclusivos de las mujeres. La amplitud de kelí y la recepción interpretativa judía impiden excluir toda aplicación a adornos, pero tal aplicación exige demostrar la correspondencia del objeto y la conducta con el precepto y justificar su pertinencia bajo el nuevo pacto. El uso ordinario de aretes por una persona no demuestra por sí solo pecado; se mantiene la responsabilidad bíblica relativa a idolatría, decoro, moderación y edificación. Se conserva el resultado como provisional hasta la contrastación confesional y la síntesis final."
         }
       ],
       "sources": [
@@ -7576,6 +7749,57 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.04: alcance y reservas",
           "text": "Se consultaron seis capítulos completos de RV1909 en línea, una edición pública LBLA de 1 Timoteo 2, notas NET y los interlineales públicos señalados. Se registran 21 filas de vocabulario (19 lemas distintos: G5553 y G4185 se repiten), sin pretender validar todos los campos morfológicos. Se consultó el resumen del artículo de Batten. Se preserva el análisis previo de SN-003 y se aprovecha el marco hermenéutico de SN-002, sin duplicar su investigación general. No se inspeccionaron en esta intervención las diez Biblias privadas, TAGNT, Greek NT WH+, Interlineal LBLA, Strong español ni comentarios privados; el cotejo selectivo de las coordenadas pertinentes sigue pendiente. No se modifica el interlineal ni otra investigación."
+        },
+        {
+          "kind": "links",
+          "label": "SN-003.05: fuentes textuales, léxicas y recepción histórica",
+          "items": [
+            {
+              "title": "SN-002: investigación consolidada sobre Deuteronomio 22:5",
+              "url": "https://neuronova-apps.github.io/scriptura-nexus/estudios/sn-002/"
+            },
+            {
+              "title": "Deuteronomio 22:5, texto hebreo y traducción JPS",
+              "url": "https://www.sefaria.org/Deuteronomy.22.5"
+            },
+            {
+              "title": "Brown-Driver-Briggs, H3627",
+              "url": "https://biblehub.com/bdb/3627.htm"
+            },
+            {
+              "title": "Brown-Driver-Briggs, H8071",
+              "url": "https://biblehub.com/bdb/8071.htm"
+            },
+            {
+              "title": "Brown-Driver-Briggs, H3847",
+              "url": "https://www.openbible.com/strongs/hebrew/3847.htm"
+            },
+            {
+              "title": "Jeremías 4:30, interlineal",
+              "url": "https://biblehub.com/interlinear/jeremiah/4-30.htm"
+            },
+            {
+              "title": "Isaías 49:18, análisis hebreo",
+              "url": "https://biblehub.com/text/isaiah/49-18.htm"
+            },
+            {
+              "title": "Talmud babilónico, Nazir 59a",
+              "url": "https://www.sefaria.org/Nazir.59a"
+            },
+            {
+              "title": "Maimónides, Sefer HaMitzvot, prohibición 39",
+              "url": "https://www.sefaria.org/Sefer_HaMitzvot%2C_Negative_Commandments.39"
+            },
+            {
+              "title": "Maimónides, Sefer HaMitzvot, prohibición 40",
+              "url": "https://www.sefaria.org/Sefer_HaMitzvot%2C_Negative_Commandments.40"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.05: trazabilidad y reservas",
+          "text": "Se reabrió el contenido editorial publicado de SN-002 en la rama main y se verificaron sus resultados lingüísticos, hermenéuticos y conclusiones. Se consultaron fuentes públicas léxicas y de recepción rabínica mediante resultados indexados; no se certifica el conjunto de sus tradiciones textuales ni se adopta su legislación como autoridad cristiana. Se añaden cinco coordenadas a SN-003, sin modificar SN-002. No se inspeccionaron nuevamente los corpus privados, ni se completó su cotejo pendiente en SN-003. Se conserva la revisión selectiva pendiente sin iniciar correcciones de la biblioteca. La exclusividad de un diseño concreto en una comunidad contemporánea no se ha establecido mediante estudios representativos."
         }
       ],
       "positions": [
@@ -7671,6 +7895,42 @@ window.SN_STUDIES = {
               "Permite evaluar los adornos sin universalizar una convención. No resuelve todavía la aplicación por sexo de Deuteronomio 22:5."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.05: hipótesis interpretativas específicas",
+          "headers": [
+            "Hipótesis",
+            "Fundamento y objeción",
+            "Evaluación"
+          ],
+          "rows": [
+            [
+              "Todo arete masculino infringe Deuteronomio 22:5.",
+              "Depende de identificar todo arete como prenda o adorno exclusivamente femenino; la evidencia léxica e histórica no sostiene esa universalidad.",
+              "C04 · respaldo insuficiente."
+            ],
+            [
+              "Deuteronomio 22:5 nunca puede guardar relación con un adorno.",
+              "Se apoya en el referente textil de simlá, pero omite el campo de kelí y la posibilidad de aplicación indirecta.",
+              "No demostrado como exclusión absoluta."
+            ],
+            [
+              "La prohibición puede extenderse a adornos exclusivamente asociados al otro sexo.",
+              "Tiene antecedentes rabínicos y apoyo inferencial en una lectura de diferenciación; requiere demostrar el significado contextual y su pertinencia normativa cristiana.",
+              "C07/C06 · interpretación abierta y aplicación condicionada."
+            ],
+            [
+              "Cualquier adorno es aceptable si es culturalmente compartido.",
+              "Omite las restricciones de idolatría, decoro y ostentación examinadas.",
+              "Insuficiente."
+            ],
+            [
+              "El arete no constituye automáticamente pecado; su valoración requiere discernimiento bíblico.",
+              "Convergencia de resultados de SN-003.01–04 y marco de SN-002, sin equiparar joyería y vestimenta ni declarar permiso absoluto.",
+              "C05/C06 · respaldo sólido como resultado provisional."
+            ]
+          ]
         }
       ],
       "hermeneutics": [
@@ -7688,6 +7948,47 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.04: criterios de discernimiento del adorno",
           "text": "Distinguir el mandato de decoro y carácter del juicio sobre una joya concreta. Examinar su relación con idolatría, exhibición de riqueza, prioridades económicas, contexto y edificación. La responsabilidad de la conducta de un observador no se atribuye automáticamente a quien lleva un adorno. No inferir piedad ni falta de santidad por un objeto aislado, y no convertir la libertad en indiferencia moral. La evaluación de una prohibición de aretes por sexo requiere la siguiente unidad."
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.05: situaciones ilustrativas y criterios de aplicación",
+          "headers": [
+            "Situación",
+            "Criterio",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Varón o mujer lleva un arete reconocido en su contexto como adorno ordinario o compartido.",
+              "Distinguir la forma de su significado; examinar decoro y conducta.",
+              "No se demuestra transgresión automática por el solo objeto."
+            ],
+            [
+              "Adorno reconocido inequívocamente como exclusivo del otro sexo en una comunidad.",
+              "Examinar el significado concreto y la pertinencia de Deuteronomio 22:5 bajo Cristo.",
+              "La convención por sí sola no demuestra pecado universal; no se presume intención."
+            ],
+            [
+              "Arete vinculado efectivamente a culto idolátrico.",
+              "Éxodo 20:3-5; 1 Corintios 10:14.",
+              "La prohibición de idolatría se aplica con independencia del sexo o forma del adorno."
+            ],
+            [
+              "Adorno utilizado para exhibir riqueza o favorecer la parcialidad.",
+              "1 Timoteo 2:9-10; 1 Pedro 3:3-4; Santiago 2:1-9.",
+              "Se evalúan las conductas descritas y sus circunstancias, no solo el precio o apariencia."
+            ],
+            [
+              "Abstención por convicción o regla comunitaria.",
+              "Responsabilidad, edificación y distinción entre regla prudencial y mandato divino.",
+              "No se convierte la abstención en requisito universal de salvación; tampoco se descalifica automáticamente la convicción."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.05: simetría y límites del juicio",
+          "text": "El mismo rigor debe aplicarse al adorno de varones y mujeres. El número, la oreja, la forma y el material no establecen por sí solos intención, orientación sexual, piedad ni salvación. Se evalúa una conducta concreta, no la dignidad de la persona. La historia informa el referente cultural, pero las Escrituras constituyen la norma de la investigación. No se equipara la conclusión específica sobre pantalones de SN-002 con una prueba independiente sobre todos los adornos."
         }
       ]
     },
@@ -7707,6 +8008,14 @@ window.SN_STUDIES = {
         "criteria": "C01 · Mandato explícito; C02 · Prohibición explícita; C06 · Aplicación condicionada",
         "support": 4,
         "supportReason": "5/5 para los mandatos expresos de decoro y las prohibiciones de idolatría y parcialidad; 4/5 para el discernimiento contextual. No se decide todavía la cuestión de género."
+      },
+      "Q03": {
+        "passages": "Deuteronomio 22:5; 1:41; 22:17; Números 31:50; Éxodo 35:22; Ezequiel 16:17; Jeremías 4:30; Isaías 49:18; Éxodo 32:2-3; Jueces 8:24-26; 1 Timoteo 2:9-10; 1 Pedro 3:3-4. Marco del nuevo pacto de SN-002.",
+        "evidence": "Asimetría entre kelí y simlá; posibilidad léxica de kelí como objeto ornamental; uso auricular documentado en ambos sexos; recepción rabínica dependiente de convenciones locales; principios de decoro y responsabilidad.",
+        "answer": "No se demuestra una prohibición universal de aretes según el sexo. Una aplicación particular requiere justificar el referente, el contexto y el alcance normativo bajo Cristo. Resultado provisional pendiente de contrastación confesional.",
+        "criteria": "C05/C06 · Permisión inferida y aplicación condicionada; C07 para el alcance particular",
+        "support": 4,
+        "supportReason": "Convergencia de evidencias específicas, no autorización explícita de todo adorno ni decisión sobre cada caso."
       }
     }
   }
