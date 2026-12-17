@@ -6569,6 +6569,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.03: resultado histórico y cultural",
           "text": "Los testimonios arqueológicos, iconográficos e históricos documentan adornos auriculares en ambos sexos en contextos diversos. La categoría material del arete no determina por sí sola su asociación sexual, función religiosa ni valoración moral. La evidencia histórica contradice una exclusividad femenina universal, pero no establece una autorización bíblica general. La evaluación normativa continúa en las etapas siguientes."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.04: resultado del examen neotestamentario",
+          "text": "Las exhortaciones apostólicas de 1 Timoteo 2:9-10 y 1 Pedro 3:3-4 regulan expresamente el adorno, el decoro y la prioridad del carácter. No mencionan específicamente los aretes ni contienen una regla sobre su uso diferenciado por sexo. La lectura de estas exhortaciones como prohibición de toda joya requiere justificar su alcance frente a la estructura de los textos; la lectura centrada en la ostentación tampoco debe vaciar su fuerza normativa. El examen de Deuteronomio 22:5 se reserva para SN-003.05."
         }
       ],
       "concepts": [
@@ -6742,6 +6747,52 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Cobertura de SN-003.02",
           "text": "Se añaden 27 versículos únicos (25 del Antiguo Testamento y dos del Nuevo Testamento), distribuidos en diez capítulos. Se reutilizan los 13 versículos de SN-003.01 sin duplicarlos: cobertura acumulada, 40 versículos en once capítulos. Éxodo 33:1-3, Éxodo 35:4-9, Números 31:48-49 y Oseas 2:8 se consultan como contexto, no como nuevos versículos analizados."
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.04: fundamentos neotestamentarios",
+          "headers": [
+            "Pasaje",
+            "Relación",
+            "Aporte y límite"
+          ],
+          "rows": [
+            [
+              "1 Timoteo 2:8-10",
+              "Directa temática, principal: 9-10; 8 contextual.",
+              "Decoro, pudor, dominio propio y buenas obras frente al adorno descrito. El versículo 8 exhorta a varones en el contexto de oración; no prescribe joyas masculinas."
+            ],
+            [
+              "1 Pedro 3:1-7",
+              "Directa temática, principal: 3-4; restantes contextualizados.",
+              "Conducta de esposas, valor del carácter interior, honra debida por los esposos y condición de coherederas. No nombra el arete."
+            ],
+            [
+              "Santiago 2:1-4,8-9",
+              "Complementaria: adorno, riqueza y juicio social.",
+              "El ejemplo hipotético de un varón con anillo de oro y vestido distinguido sirve para reprobar la parcialidad; no es un permiso general de joyería."
+            ],
+            [
+              "Romanos 12:1-2",
+              "Indirecta: consagración y discernimiento.",
+              "Entrega corporal y renovación de la mente; no identifica automáticamente un adorno con conformidad al mundo."
+            ],
+            [
+              "1 Corintios 10:23-24,31-33",
+              "Indirecta: edificación y gloria de Dios.",
+              "El contexto trata alimentos, idolatría y conciencia. No presupone que cualquier uso del adorno sea lícito."
+            ],
+            [
+              "1 Timoteo 6:6-10",
+              "Indirecta: riqueza y contentamiento.",
+              "Advierte contra el afán de enriquecimiento y amor al dinero; no define un precio máximo universal ni prohíbe todo bien de valor."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.04: cobertura",
+          "text": "Se añaden 28 versículos únicos del Nuevo Testamento, distribuidos en seis capítulos, cinco de ellos nuevos en la cobertura. Se conserva la cobertura de 40 versículos en once capítulos de SN-003.01–03. Acumulado: 68 versículos en 16 capítulos (3+7+6+2+5+5 nuevos). 1 Corintios 10:7,14 se retoman sin duplicar. Se consulta el contexto de los seis capítulos, pero los versículos no seleccionados no se contabilizan como analizados."
         }
       ],
       "linguistic": [
@@ -6804,6 +6855,138 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Criterio de contraste léxico",
           "text": "Se contrastó el término עֲדִי con BDB y la concordancia pública, y las expresiones de Éxodo 35:22 y Números 31:50 con interlineales hebreos públicos. No se convierte la traducción de un lema en una clasificación automática de todos los objetos ni de sus portadores. Oseas 2:13 en la numeración española usual corresponde a 2:15 en la numeración hebrea; se conserva esta advertencia para el cotejo privado posterior."
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.04: vocabulario de 1 Timoteo 2:9-10",
+          "headers": [
+            "Forma y lema",
+            "Strong",
+            "Morfología y sentido"
+          ],
+          "rows": [
+            [
+              "καταστολῇ / καταστολή",
+              "G2689",
+              "Sustantivo dativo femenino singular: atuendo."
+            ],
+            [
+              "κοσμίῳ / κόσμιος",
+              "G2887",
+              "Adjetivo dativo femenino singular: decoroso, respetable."
+            ],
+            [
+              "αἰδοῦς / αἰδώς",
+              "G127",
+              "Genitivo femenino singular: pudor, recato."
+            ],
+            [
+              "σωφροσύνης / σωφροσύνη",
+              "G4997",
+              "Genitivo femenino singular: moderación, dominio propio."
+            ],
+            [
+              "κοσμεῖν / κοσμέω",
+              "G2885",
+              "Infinitivo presente activo: adornar."
+            ],
+            [
+              "πλέγμασιν / πλέγμα",
+              "G4117",
+              "Dativo neutro plural: trenzas o cabello entretejido."
+            ],
+            [
+              "χρυσίῳ / χρυσίον",
+              "G5553",
+              "Dativo neutro singular: oro."
+            ],
+            [
+              "μαργαρίταις / μαργαρίτης",
+              "G3135",
+              "Dativo masculino plural: perlas."
+            ],
+            [
+              "πολυτελεῖ / πολυτελής",
+              "G4185",
+              "Adjetivo dativo masculino singular: costoso; modifica la vestimenta."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.04: vocabulario de 1 Pedro 3:3-4 y Santiago 2:2",
+          "headers": [
+            "Forma y lema",
+            "Strong",
+            "Morfología y sentido"
+          ],
+          "rows": [
+            [
+              "κόσμος",
+              "G2889",
+              "Nominativo masculino singular: adorno, sentido contextual."
+            ],
+            [
+              "ἔξωθεν",
+              "G1855",
+              "Adverbio: exterior."
+            ],
+            [
+              "ἐμπλοκῆς / ἐμπλοκή",
+              "G1708",
+              "Genitivo femenino singular: trenzado."
+            ],
+            [
+              "περιθέσεως / περίθεσις",
+              "G4025",
+              "Genitivo femenino singular: colocación alrededor."
+            ],
+            [
+              "χρυσίων / χρυσίον",
+              "G5553",
+              "Genitivo neutro plural: objetos de oro."
+            ],
+            [
+              "ἐνδύσεως / ἔνδυσις",
+              "G1745",
+              "Genitivo femenino singular: acción de vestirse."
+            ],
+            [
+              "ἱματίων / ἱμάτιον",
+              "G2440",
+              "Genitivo neutro plural: prendas."
+            ],
+            [
+              "ἀφθάρτῳ / ἄφθαρτος",
+              "G862",
+              "Dativo singular: incorruptible; sustantivado en contexto."
+            ],
+            [
+              "πραέως / πραΰς",
+              "G4239",
+              "Genitivo neutro singular: manso, apacible."
+            ],
+            [
+              "ἡσυχίου / ἡσύχιος",
+              "G2272",
+              "Genitivo neutro singular: tranquilo."
+            ],
+            [
+              "πολυτελές / πολυτελής",
+              "G4185",
+              "Nominativo neutro singular: precioso, de gran valor ante Dios."
+            ],
+            [
+              "χρυσοδακτύλιος",
+              "G5554",
+              "Adjetivo nominativo masculino singular: que lleva anillo(s) de oro. Santiago 2:2 se refiere a un varón; no a un arete."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.04: sintaxis, variantes y traducción",
+          "text": "En 1 Timoteo 2:9-10, μή introduce la negación relativa al modo de adornarse y ἀλλά introduce el contraste con las buenas obras. La RV1909 expresa la negación de forma directa; la LBLA pública interpreta πλέγμασιν como peinado ostentoso. Ostentoso explicita una lectura contextual, no un adjetivo griego presente junto a πλέγμασιν. NET registra variantes de καί y καὶ τάς al inicio de 2:9; también se observan diferencias de conjunción entre ediciones en la enumeración. No se deduce de ellas una prohibición específica de aretes. En 1 Pedro 3:3-4, οὐχ...ἀλλά contrapone el adorno exterior al carácter interior. El griego dice ponerse prendas, sin adjetivo equivalente a lujosas; las explicitaciones como ropa fina o solamente exterior son decisiones interpretativas de traducción. No debe añadirse solamente como si fuera una palabra del original. La misma familia léxica de πολυτελής, costoso en 1 Timoteo 2:9, expresa el gran valor del carácter ante Dios en 1 Pedro 3:4. Se contrastaron testimonios públicos; no se certifica la totalidad de variantes manuscritas."
         }
       ],
       "historical": [
@@ -6878,6 +7061,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.03: alcance de la evidencia histórica",
           "text": "El relieve asirio y las representaciones persas permiten distinguir evidencia de uso de la mera existencia de una pieza. El contraste romano documenta un caso de fuerte asociación femenina, no una exclusividad mundial. Los ejemplos peruanos, europeos y tuareg son comparaciones culturales posteriores, no fuentes directas del contexto israelita. No se ha realizado un inventario exhaustivo de todas las épocas, regiones o clases sociales."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.04: adorno, honor y riqueza en el mundo grecorromano",
+          "text": "Alicia J. Batten (2009) examina el adorno femenino como posible expresión de honor, rango y poder económico en el mundo grecorromano. El estudio ayuda a situar las restricciones apostólicas en un ambiente donde joyas, ropa y peinados comunicaban posición social. Se consultó el resumen académico, no el artículo íntegro. No se afirma que todas las joyas identificaran prostitución, idolatría o una religión determinada, ni que la ostentación sea la única motivación histórica posible."
         }
       ],
       "exegesis": [
@@ -6935,6 +7123,31 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.03: relación con los fundamentos bíblicos ya examinados",
           "text": "Éxodo 32:2-3 menciona explícitamente a hijos e hijas; Jueces 8:24-26 registra zarcillos asociados a ismaelitas; Ezequiel 16:12 presenta un adorno auricular en una personificación femenina. La evidencia material comparada hace históricamente plausible la diversidad de usos que describen esos textos. No constituye confirmación arqueológica directa de los acontecimientos particulares narrados ni permite inferir la aprobación moral de sus protagonistas."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.04: 1 Timoteo 2:8-10",
+          "text": "La exhortación comienza con la oración de los varones y continúa con la presentación de las mujeres. El decoro, pudor y dominio propio dan contenido positivo a la instrucción; la enumeración negativa de trenzas, oro, perlas y vestiduras costosas se contrapone a las buenas obras apropiadas a la profesión de piedad. No se trata de una sugerencia sin fuerza moral. El texto no identifica específicamente el arete ni fija un precio o tamaño. La lectura restrictiva de joyas de oro y perlas tiene apoyo en la negación explícita; extenderla a todo material y todo adorno requiere una inferencia adicional. La lectura contextual destaca el modo de adornarse y la exhibición de estatus, sin suponer que la negación sea irrelevante."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.04: 1 Pedro 3:1-7",
+          "text": "El referente inmediato son esposas, incluidas aquellas cuyos maridos no obedecen la palabra. El testimonio de su conducta en 3:1-2 y la esperanza en Dios en 3:5-6 enmarcan el contraste de 3:3-4. El adorno exterior incluye el trenzado, la colocación de oro y la acción de vestirse. Una prohibición literal absoluta de cada acción plantearía el problema de prohibir ponerse ropa. La estructura favorece entender la prioridad del carácter interior; no descarta que ciertas formas de lujo deban evitarse. El versículo 7 exige de los esposos conocimiento, honor y reconocimiento de las esposas como coherederas; no se convierte la exhortación a la mansedumbre en permiso para maltrato. No se deduce un código masculino de joyería por inversión del destinatario."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.04: Santiago 2:1-4,8-9",
+          "text": "El varón con anillo de oro y vestido distinguido y el pobre son personajes de un supuesto ilustrativo. Santiago reprueba que la asamblea favorezca a uno por sus signos de riqueza y deshonre al otro. El pecado explícito en 2:9 es la acepción de personas. No identifica el anillo como pecado por sí mismo ni establece que el varón sea creyente; tampoco convierte su ejemplo en aprobación universal de joyas. La aplicación impide valorar la dignidad o espiritualidad de una persona únicamente por sus adornos."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.04: Romanos 12:1-2 y 1 Corintios 10:23-24,31-33",
+          "text": "La consagración corporal y renovación del entendimiento orientan el discernimiento de las prácticas culturales. En 1 Corintios 10 la libertad se examina en relación con la edificación, el bien del otro y la gloria de Dios, dentro de una discusión sobre alimentos y culto idolátrico. Estos principios complementan el examen de los adornos, pero no permiten declarar lícito todo adorno antes de evaluar sus circunstancias ni identificar automáticamente una costumbre social con pecado."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.04: 1 Timoteo 6:6-10",
+          "text": "El contentamiento contrasta con el deseo de enriquecerse y el amor al dinero. El texto no califica como pecado todo objeto valioso; reprueba el apego desordenado a la riqueza y sus consecuencias. La evaluación del adorno incluye prudencia económica, prioridades y motivación comprobable, sin presumir ostentación por la apariencia aislada."
         }
       ],
       "evidence": [
@@ -7040,6 +7253,57 @@ window.SN_STUDIES = {
               "Convergencia de las evidencias históricas y resultados de SN-003.01–02; no es dictamen final."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.04: evaluación provisional de evidencias",
+          "headers": [
+            "Afirmación",
+            "Criterio y respaldo",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Se exige decoro, pudor, moderación y buenas obras.",
+              "C01 · 5/5",
+              "1 Timoteo 2:9-10; no establece una medida universal de joyas."
+            ],
+            [
+              "El carácter interior tiene prioridad sobre la apariencia.",
+              "C01 · 5/5",
+              "Contraste explícito en 1 Pedro 3:3-4."
+            ],
+            [
+              "Las exhortaciones restringen formas de adorno exterior, incluido el oro.",
+              "C02 · 5/5 para la enumeración textual",
+              "El grado no se extiende automáticamente a toda joya, material, sexo u ocasión."
+            ],
+            [
+              "Se prohíbe absolutamente toda joya, incluso la de materiales no mencionados.",
+              "C04 · 2/5",
+              "La extensión requiere inferencia adicional; la estructura y el contexto exigen delimitar el alcance."
+            ],
+            [
+              "El anillo del varón en Santiago 2:2 es una autorización explícita de joyas masculinas.",
+              "C03 · 1/5 para esa pretensión",
+              "El supuesto ilustra parcialidad; no es una autorización."
+            ],
+            [
+              "La acepción de personas constituye pecado.",
+              "C02 · 5/5",
+              "Santiago 2:1,9."
+            ],
+            [
+              "La Biblia autoriza cualquier adorno si la persona declara buenas intenciones.",
+              "C05 · 1/5",
+              "No elimina las restricciones expresadas ni la responsabilidad."
+            ],
+            [
+              "Los principios de decoro, carácter, contentamiento y edificación orientan una aplicación contextual.",
+              "C06 · 4/5",
+              "Convergencia de textos; no se resuelve todavía la licitud de todos los aretes ni el género."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -7057,6 +7321,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Conclusión de SN-003.03",
           "text": "La evidencia bíblica y extrabíblica documenta usos masculinos y femeninos de adornos auriculares. No se sostiene la tesis de una exclusividad femenina intrínseca y universal. El significado particular de un arete puede variar con su diseño, contexto, función y convención local. El hecho histórico de que una práctica exista no demuestra su legitimidad ante Dios; corresponde continuar con la evaluación de los textos neotestamentarios de modestia, adorno y ostentación y, posteriormente, Deuteronomio 22:5."
+        },
+        {
+          "kind": "text",
+          "label": "Conclusión de SN-003.04",
+          "text": "El Nuevo Testamento regula la presentación exterior y exige que la piedad se manifieste en buenas obras y carácter. 1 Timoteo 2:9-10 y 1 Pedro 3:3-4 contienen restricciones reales del adorno descrito; no se demuestra mediante ellas una prohibición absoluta de todo arete ni una regla de exclusividad femenina. La prioridad interior no autoriza el lujo indiscriminado. La valoración debe incluir modestia, moderación, idolatría, contentamiento y edificación, sin juzgar la espiritualidad por la apariencia. El alcance por sexo será examinado en SN-003.05."
         }
       ],
       "sources": [
@@ -7232,6 +7501,81 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.03: cobertura y reservas documentales",
           "text": "Se emplearon fichas museográficas, una síntesis enciclopédica y referencias de investigación histórica pública. Algunas fichas y el estudio de Weller se consultaron mediante extractos indexados, no mediante inspección integral de los objetos o del texto completo. Se reutiliza la cobertura anterior de 40 versículos en 11 capítulos, sin añadir coordenadas nuevas. La revisión selectiva de los recursos privados de SN permanece pendiente; no se realizó ninguna corrección general del interlineal. No se dispone de una encuesta representativa del uso contemporáneo de aretes en el Perú. La reconstrucción es comparativa y no exhaustiva."
+        },
+        {
+          "kind": "links",
+          "label": "SN-003.04: fuentes bíblicas, lingüísticas y académicas",
+          "items": [
+            {
+              "title": "Reina-Valera 1909, 1 Timoteo 2",
+              "url": "https://ebible.org/spaRV1909/1TI02.htm"
+            },
+            {
+              "title": "Reina-Valera 1909, 1 Pedro 3",
+              "url": "https://ebible.org/spaRV1909/1PE03.htm"
+            },
+            {
+              "title": "Reina-Valera 1909, Santiago 2",
+              "url": "https://ebible.org/spaRV1909/JAS02.htm"
+            },
+            {
+              "title": "Reina-Valera 1909, Romanos 12",
+              "url": "https://ebible.org/spaRV1909/ROM12.htm"
+            },
+            {
+              "title": "Reina-Valera 1909, 1 Corintios 10",
+              "url": "https://ebible.org/spaRV1909/1CO10.htm"
+            },
+            {
+              "title": "Reina-Valera 1909, 1 Timoteo 6",
+              "url": "https://ebible.org/spaRV1909/1TI06.htm"
+            },
+            {
+              "title": "LBLA pública, 1 Timoteo 2",
+              "url": "https://ebible.org/study/content/texts/spaLBLA/T12.html"
+            },
+            {
+              "title": "NET, 1 Timoteo 2:9-10, notas",
+              "url": "https://classic.net.bible.org/passage.php?passage=1ti+2%3A9%2C10"
+            },
+            {
+              "title": "NET, 1 Pedro 3:3, notas",
+              "url": "https://classic.net.bible.org/verse.php?book=1Pe&chapter=3&verse=3"
+            },
+            {
+              "title": "Interlineal público, 1 Timoteo 2:9",
+              "url": "https://biblehub.com/interlinear/1_timothy/2-9.htm"
+            },
+            {
+              "title": "Interlineal público, 1 Timoteo 2:9-10",
+              "url": "https://biblehub.com/interlinear/study/1_timothy/2.htm"
+            },
+            {
+              "title": "Textos griegos paralelos, 1 Timoteo 2:9",
+              "url": "https://biblehub.com/text/1_timothy/2-9.htm"
+            },
+            {
+              "title": "Interlineal público, 1 Pedro 3:3",
+              "url": "https://biblehub.com/interlinear/1_peter/3-3.htm"
+            },
+            {
+              "title": "Interlineal público, 1 Pedro 3:4",
+              "url": "https://biblehub.com/interlinear/1_peter/3-4.htm"
+            },
+            {
+              "title": "Interlineal público, Santiago 2:2",
+              "url": "https://biblehub.com/interlinear/james/2-2.htm"
+            },
+            {
+              "title": "Batten, Alicia J. (2009). Neither Gold nor Braided Hair (1 Timothy 2.9; 1 Peter 3.3): Adornment, Gender and Honour in Antiquity. New Testament Studies, 55(4), 484–501. Resumen.",
+              "url": "https://doi.org/10.1017/S0028688509990075"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.04: alcance y reservas",
+          "text": "Se consultaron seis capítulos completos de RV1909 en línea, una edición pública LBLA de 1 Timoteo 2, notas NET y los interlineales públicos señalados. Se registran 21 filas de vocabulario (19 lemas distintos: G5553 y G4185 se repiten), sin pretender validar todos los campos morfológicos. Se consultó el resumen del artículo de Batten. Se preserva el análisis previo de SN-003 y se aprovecha el marco hermenéutico de SN-002, sin duplicar su investigación general. No se inspeccionaron en esta intervención las diez Biblias privadas, TAGNT, Greek NT WH+, Interlineal LBLA, Strong español ni comentarios privados; el cotejo selectivo de las coordenadas pertinentes sigue pendiente. No se modifica el interlineal ni otra investigación."
         }
       ],
       "positions": [
@@ -7296,6 +7640,37 @@ window.SN_STUDIES = {
               "La valoración normativa se reserva para los principios bíblicos de modestia y diferenciación sexual."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.04: interpretaciones y objeciones",
+          "headers": [
+            "Lectura",
+            "Fundamento",
+            "Evaluación"
+          ],
+          "rows": [
+            [
+              "Abstención literal de las joyas enumeradas.",
+              "Negación explícita de oro, perlas y adornos en las exhortaciones.",
+              "Debe distinguir la fuerza de la enumeración de su extensión a todos los materiales, adornos, destinatarios y ocasiones. La mención del acto de vestirse en 1 Pedro exige explicación."
+            ],
+            [
+              "Prioridad del carácter interior y rechazo de la ostentación.",
+              "Contraste con buenas obras y carácter incorruptible; contexto de riqueza y honor.",
+              "Respaldo sólido para la prioridad moral; no demuestra que cualquier cantidad de oro, perlas o adornos sea apropiada. Ostentación es una síntesis interpretativa, no la única acepción de los términos."
+            ],
+            [
+              "Las instrucciones son exclusivamente culturales y carecen de vigencia moral.",
+              "Diferencias entre convenciones antiguas y modernas.",
+              "No se sostiene la desaparición de los principios expresos de decoro, dominio propio y buenas obras."
+            ],
+            [
+              "Aplicación condicionada bajo Cristo.",
+              "Convergencia de los dos textos principales y los complementarios.",
+              "Permite evaluar los adornos sin universalizar una convención. No resuelve todavía la aplicación por sexo de Deuteronomio 22:5."
+            ]
+          ]
         }
       ],
       "hermeneutics": [
@@ -7308,6 +7683,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.03: límites de la aplicación cultural",
           "text": "Se distingue una categoría física de adorno de su significado social y de una norma moral. Ni el número de aretes, ni la oreja en que se llevan, ni su sola forma permiten establecer automáticamente las intenciones, orientación sexual, convicciones religiosas o condición espiritual del usuario. Una convención contemporánea debe acreditarse en el contexto relevante y no universalizarse a partir de ejemplos de moda. Se mantiene la prohibición de idolatría examinada en SN-003.02 y se reserva el análisis normativo de Deuteronomio 22:5 y los textos de modestia."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.04: criterios de discernimiento del adorno",
+          "text": "Distinguir el mandato de decoro y carácter del juicio sobre una joya concreta. Examinar su relación con idolatría, exhibición de riqueza, prioridades económicas, contexto y edificación. La responsabilidad de la conducta de un observador no se atribuye automáticamente a quien lleva un adorno. No inferir piedad ni falta de santidad por un objeto aislado, y no convertir la libertad en indiferencia moral. La evaluación de una prohibición de aretes por sexo requiere la siguiente unidad."
         }
       ]
     },
@@ -7321,12 +7701,12 @@ window.SN_STUDIES = {
         "supportReason": "5/5 para la mención textual de ambos sexos en Éxodo 32:2; no para una autorización contemporánea."
       },
       "Q02": {
-        "passages": "Génesis 35:2-4; Éxodo 20:3-5; 32:2-8 (selección); 33:4-6; 35:21-22,29; Jueces 8:24-27; Ezequiel 16:11-19 (selección); Números 31:50-54; Oseas 2:13; 1 Corintios 10:7,14.",
-        "evidence": "Las categorías de joyas aparecen en contextos de infidelidad y de ofrenda; la orden de Horeb se vincula con rebeldía y duelo. Pablo aplica el episodio del becerro a la prohibición de idolatría.",
-        "answer": "El adorno no se identifica automáticamente con idolatría; su función y uso deben examinarse. Se mantiene pendiente la dimensión de ostentación hasta SN-003.04.",
-        "criteria": "C02 · Prohibición explícita de idolatría; C06 · Aplicación condicionada",
+        "passages": "Génesis 35:2-4; Éxodo 20:3-5; 32:2-8 (selección); 33:4-6; 35:21-22,29; Jueces 8:24-27; Ezequiel 16:11-19 (selección); Números 31:50-54; Oseas 2:13; 1 Corintios 10:7,14. 1 Timoteo 2:8-10; 6:6-10; 1 Pedro 3:1-7; Santiago 2:1-4,8-9; Romanos 12:1-2; 1 Corintios 10:23-24,31-33.",
+        "evidence": "Las categorías de joyas aparecen en contextos de infidelidad y de ofrenda; la orden de Horeb se vincula con rebeldía y duelo. Pablo aplica el episodio del becerro a la prohibición de idolatría. Las exhortaciones apostólicas regulan el adorno y contrastan la apariencia con buenas obras y carácter. Santiago reprueba la parcialidad; 1 Timoteo 6 exhorta al contentamiento.",
+        "answer": "El adorno no es automáticamente idolatría ni ostentación. Se exige evitar la idolatría y observar decoro, dominio propio y responsabilidad; no se infiere de estos textos la prohibición universal de todo arete. Se reserva la cuestión de género.",
+        "criteria": "C01 · Mandato explícito; C02 · Prohibición explícita; C06 · Aplicación condicionada",
         "support": 4,
-        "supportReason": "4/5 para la distinción contextual y 5/5 para la prohibición explícita de idolatría. No se asigna una conclusión final sobre ostentación ni género."
+        "supportReason": "5/5 para los mandatos expresos de decoro y las prohibiciones de idolatría y parcialidad; 4/5 para el discernimiento contextual. No se decide todavía la cuestión de género."
       }
     }
   }
