@@ -6551,39 +6551,14 @@ window.SN_STUDIES = {
     "publishedAt": "2026-12-16"
   },
   "SN-003": {
-    "status": "draft",
+    "status": "published",
     "revisedAt": "2026-12-17",
     "blocks": {
       "answer": [
         {
           "kind": "text",
-          "label": "SN-003.01: resultado inicial",
-          "text": "Los relatos bíblicos documentan adornos de oreja asociados tanto a mujeres como a varones. Éxodo 32:2 menciona expresamente a los hijos junto a las mujeres y las hijas. Jueces 8:24 aporta evidencia del uso masculino en el contexto ismaelita, mientras Ezequiel 16:12 utiliza los aretes como imagen del adorno de Jerusalén. La existencia de estos usos no constituye por sí sola una aprobación normativa. Se mantiene abierta la valoración cristiana hasta examinar idolatría, modestia, distinción sexual y el alcance de los mandatos."
-        },
-        {
-          "kind": "text",
-          "label": "SN-003.02: adorno y finalidad religiosa",
-          "text": "La Biblia distingue entre los bienes materiales y su uso religioso. Los zarcillos aportados para fabricar el becerro de oro participan de un acto idolátrico; joyas de categorías semejantes se entregan voluntariamente para el tabernáculo. En Éxodo 33:4-6 Dios ordena despojarse de los adornos en una situación concreta de rebeldía y duelo. Génesis 35:2-4 vincula la renuncia a determinados objetos con la purificación de la familia de Jacob. Estos textos no establecen una prohibición universal de los aretes ni prueban que todo adorno sea moralmente indiferente. La cuestión de modestia y género se reserva para las unidades siguientes."
-        },
-        {
-          "kind": "text",
-          "label": "SN-003.03: resultado histórico y cultural",
-          "text": "Los testimonios arqueológicos, iconográficos e históricos documentan adornos auriculares en ambos sexos en contextos diversos. La categoría material del arete no determina por sí sola su asociación sexual, función religiosa ni valoración moral. La evidencia histórica contradice una exclusividad femenina universal, pero no establece una autorización bíblica general. La evaluación normativa continúa en las etapas siguientes."
-        },
-        {
-          "kind": "text",
-          "label": "SN-003.04: resultado del examen neotestamentario",
-          "text": "Las exhortaciones apostólicas de 1 Timoteo 2:9-10 y 1 Pedro 3:3-4 regulan expresamente el adorno, el decoro y la prioridad del carácter. No mencionan específicamente los aretes ni contienen una regla sobre su uso diferenciado por sexo. La lectura de estas exhortaciones como prohibición de toda joya requiere justificar su alcance frente a la estructura de los textos; la lectura centrada en la ostentación tampoco debe vaciar su fuerza normativa. El examen de Deuteronomio 22:5 se reserva para SN-003.05."
-        },
-        {
-          "kind": "text",
-          "label": "SN-003.05: aplicación de Deuteronomio 22:5",
-          "text": "El precepto contiene una prohibición expresa de objetos asociados al varón sobre una mujer y de vestir una prenda femenina por parte de un varón. El sustantivo kelí puede designar también objetos ornamentales, como muestra Números 31:50; simlá designa una cobertura textil. Por ello no se excluye de antemano toda aplicación indirecta a adornos, pero tampoco se identifica el arete como intrínsecamente femenino. Los testimonios de uso masculino y femenino, los contextos de idolatría y ofrenda y los principios de decoro ya examinados no sustentan una prohibición universal del arete masculino o femenino. Se mantiene una aplicación condicionada y se reserva la contrastación confesional final."
-        },
-        {
-          "kind": "text",
-          "label": "SN-003.06: resultado de la contrastación confesional",
-          "text": "Las fuentes consultadas muestran tres tendencias: abstención de joyas ornamentales, diferenciación cultural de los adornos y discernimiento condicionado por modestia y conciencia. Las restricciones apostólicas son reales, pero una prohibición universal de todo arete o de todo arete masculino requiere premisas adicionales que no se demuestran mediante los pasajes estudiados. La abstención puede expresar una convicción legítima; no constituye por sí misma un criterio universal de santidad o salvación. Se reserva la formulación definitiva para SN-003.07."
+          "label": "Respuesta bíblica definitiva: ¿es pecado usar aretes en varones y mujeres?",
+          "text": "No. El uso de aretes por varones o mujeres no constituye por sí mismo pecado. Éxodo 32:2 menciona adornos auriculares en hijos e hijas; Jueces 8:24 aporta un testimonio cultural masculino, aunque el vocablo también puede designar un pendiente nasal. Estos relatos documentan usos, no una autorización normativa. Deuteronomio 22:5 no identifica el arete como exclusivamente femenino. La Biblia condena expresamente la idolatría y establece restricciones sobre el adorno, el lujo y la presentación personal (1 Timoteo 2:9-10; 1 Pedro 3:3-4). Por ello, un arete de uso ordinario puede ser compatible con la conducta cristiana cuando su significado y utilización no contradicen las exigencias de las Escrituras. La conclusión es una permisión inferida y condicionada (C05/C06, respaldo 4/5), no un mandato de llevar aretes ni una autorización indiscriminada de toda joya. Abstenerse por convicción es legítimo; no corresponde convertir esa decisión en criterio universal de santidad o salvación."
         }
       ],
       "concepts": [
@@ -7559,9 +7534,95 @@ window.SN_STUDIES = {
               "Convergencia de las etapas anteriores y el contraste de objeciones; no autorización explícita de toda práctica."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.07: matriz final de evidencias",
+          "headers": [
+            "Afirmación",
+            "Criterio y respaldo",
+            "Justificación y límite"
+          ],
+          "rows": [
+            [
+              "Éxodo 32:2 menciona aretes de hijos e hijas.",
+              "5/5 · constatación textual",
+              "La localización auricular es explícita; no implica aprobación del culto ni de todo adorno."
+            ],
+            [
+              "Todo arete es intrínseca y universalmente femenino.",
+              "Contradicha históricamente",
+              "Existen testimonios masculinos documentados; no determina cada diseño concreto."
+            ],
+            [
+              "La idolatría está prohibida y se exige decoro y dominio propio.",
+              "C01/C02 · 5/5",
+              "Éxodo 20:3-5; 1 Corintios 10:14; 1 Timoteo 2:9-10."
+            ],
+            [
+              "Dios ordenó retirar adornos a Israel en Horeb.",
+              "C01 · 5/5",
+              "Éxodo 33:5-6; no se transfiere la puntuación a una obligación universal."
+            ],
+            [
+              "Toda joya ornamental está prohibida en cualquier material, circunstancia y sexo.",
+              "C04 · 2/5",
+              "La negación apostólica es expresa, pero su extensión universal exige argumentos adicionales."
+            ],
+            [
+              "Todo varón con aretes infringe necesariamente Deuteronomio 22:5.",
+              "C04 · 1/5",
+              "La exclusividad femenina universal y la identificación automática con simlá no están demostradas."
+            ],
+            [
+              "El uso de aretes en ambos sexos puede ser legítimo bajo discernimiento bíblico.",
+              "C05/C06 · 4/5",
+              "Convergencia de evidencias específicas, no permiso explícito ni indiscriminado."
+            ],
+            [
+              "La Biblia fija una oreja, número, tamaño o diseño de arete universalmente lícito.",
+              "C08 · no determinado; 1/5 para esa pretensión",
+              "Los pasajes examinados no establecen tal código."
+            ],
+            [
+              "Toda convención eclesiástica obliga universalmente como mandato divino.",
+              "C04 · 1/5",
+              "La autoridad y pertinencia de una disposición particular deben justificarse; se distingue del mandamiento bíblico."
+            ]
+          ]
         }
       ],
       "conclusions": [
+        {
+          "kind": "text",
+          "label": "Antecedente de investigación · SN-003.01: resultado inicial",
+          "text": "Los relatos bíblicos documentan adornos de oreja asociados tanto a mujeres como a varones. Éxodo 32:2 menciona expresamente a los hijos junto a las mujeres y las hijas. Jueces 8:24 aporta evidencia del uso masculino en el contexto ismaelita, mientras Ezequiel 16:12 utiliza los aretes como imagen del adorno de Jerusalén. La existencia de estos usos no constituye por sí sola una aprobación normativa. Se mantiene abierta la valoración cristiana hasta examinar idolatría, modestia, distinción sexual y el alcance de los mandatos."
+        },
+        {
+          "kind": "text",
+          "label": "Antecedente de investigación · SN-003.02: adorno y finalidad religiosa",
+          "text": "La Biblia distingue entre los bienes materiales y su uso religioso. Los zarcillos aportados para fabricar el becerro de oro participan de un acto idolátrico; joyas de categorías semejantes se entregan voluntariamente para el tabernáculo. En Éxodo 33:4-6 Dios ordena despojarse de los adornos en una situación concreta de rebeldía y duelo. Génesis 35:2-4 vincula la renuncia a determinados objetos con la purificación de la familia de Jacob. Estos textos no establecen una prohibición universal de los aretes ni prueban que todo adorno sea moralmente indiferente. La cuestión de modestia y género se reserva para las unidades siguientes."
+        },
+        {
+          "kind": "text",
+          "label": "Antecedente de investigación · SN-003.03: resultado histórico y cultural",
+          "text": "Los testimonios arqueológicos, iconográficos e históricos documentan adornos auriculares en ambos sexos en contextos diversos. La categoría material del arete no determina por sí sola su asociación sexual, función religiosa ni valoración moral. La evidencia histórica contradice una exclusividad femenina universal, pero no establece una autorización bíblica general. La evaluación normativa continúa en las etapas siguientes."
+        },
+        {
+          "kind": "text",
+          "label": "Antecedente de investigación · SN-003.04: resultado del examen neotestamentario",
+          "text": "Las exhortaciones apostólicas de 1 Timoteo 2:9-10 y 1 Pedro 3:3-4 regulan expresamente el adorno, el decoro y la prioridad del carácter. No mencionan específicamente los aretes ni contienen una regla sobre su uso diferenciado por sexo. La lectura de estas exhortaciones como prohibición de toda joya requiere justificar su alcance frente a la estructura de los textos; la lectura centrada en la ostentación tampoco debe vaciar su fuerza normativa. El examen de Deuteronomio 22:5 se reserva para SN-003.05."
+        },
+        {
+          "kind": "text",
+          "label": "Antecedente de investigación · SN-003.05: aplicación de Deuteronomio 22:5",
+          "text": "El precepto contiene una prohibición expresa de objetos asociados al varón sobre una mujer y de vestir una prenda femenina por parte de un varón. El sustantivo kelí puede designar también objetos ornamentales, como muestra Números 31:50; simlá designa una cobertura textil. Por ello no se excluye de antemano toda aplicación indirecta a adornos, pero tampoco se identifica el arete como intrínsecamente femenino. Los testimonios de uso masculino y femenino, los contextos de idolatría y ofrenda y los principios de decoro ya examinados no sustentan una prohibición universal del arete masculino o femenino. Se mantiene una aplicación condicionada y se reserva la contrastación confesional final."
+        },
+        {
+          "kind": "text",
+          "label": "Antecedente de investigación · SN-003.06: resultado de la contrastación confesional",
+          "text": "Las fuentes consultadas muestran tres tendencias: abstención de joyas ornamentales, diferenciación cultural de los adornos y discernimiento condicionado por modestia y conciencia. Las restricciones apostólicas son reales, pero una prohibición universal de todo arete o de todo arete masculino requiere premisas adicionales que no se demuestran mediante los pasajes estudiados. La abstención puede expresar una convicción legítima; no constituye por sí misma un criterio universal de santidad o salvación. Se reserva la formulación definitiva para SN-003.07."
+        },
         {
           "kind": "text",
           "label": "Conclusión de SN-003.01",
@@ -7591,6 +7652,45 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Conclusión de SN-003.06",
           "text": "Las posiciones confesionales restrictivas aportan una advertencia válida sobre la fuerza de las exhortaciones apostólicas y el riesgo de ostentación. No se demuestra, sin embargo, que la abstención de todo arete sea una obligación divina universal ni que el adorno auricular sea exclusivamente femenino. La aplicación condicionada ofrece mayor convergencia con las evidencias examinadas: prohibición de idolatría, restricciones del adorno, prioridad del carácter, contexto cultural y responsabilidad bajo Cristo. La abstención voluntaria debe respetarse; el uso de un arete no autoriza un juicio automático de pecado o condición espiritual. Se conserva el resultado como provisional hasta SN-003.07."
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.07: integración de las seis intervenciones",
+          "headers": [
+            "Etapa",
+            "Resultado integrado"
+          ],
+          "rows": [
+            [
+              "SN-003.01",
+              "La Escritura registra adornos en ambos sexos; nézem puede referirse a oreja o nariz según contexto."
+            ],
+            [
+              "SN-003.02",
+              "La condena de la idolatría se distingue de la categoría material de las joyas; la orden de Horeb conserva su contexto y reserva de alcance."
+            ],
+            [
+              "SN-003.03",
+              "La evidencia histórica refuta la exclusividad femenina universal; no determina por sí sola aprobación divina."
+            ],
+            [
+              "SN-003.04",
+              "Las exhortaciones apostólicas regulan la presentación, restringen formas de adorno y priorizan buenas obras y carácter."
+            ],
+            [
+              "SN-003.05",
+              "Deuteronomio 22:5 no identifica los aretes como femeninos ni descarta toda aplicación indirecta a adornos; se exige fundamentar el referente y la continuidad normativa."
+            ],
+            [
+              "SN-003.06",
+              "El contraste confesional reconoce la seriedad de las posiciones restrictivas, sin equiparar sus reglamentos con mandatos universales. Romanos 14 orienta la conciencia y convivencia en asuntos que admiten discernimiento."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.07: conclusión definitiva y dictamen",
+          "text": "No. El uso de aretes por varones o mujeres no constituye por sí mismo pecado. Éxodo 32:2 menciona adornos auriculares en hijos e hijas; Jueces 8:24 aporta un testimonio cultural masculino, aunque el vocablo también puede designar un pendiente nasal. Estos relatos documentan usos, no una autorización normativa. Deuteronomio 22:5 no identifica el arete como exclusivamente femenino. La Biblia condena expresamente la idolatría y establece restricciones sobre el adorno, el lujo y la presentación personal (1 Timoteo 2:9-10; 1 Pedro 3:3-4). Por ello, un arete de uso ordinario puede ser compatible con la conducta cristiana cuando su significado y utilización no contradicen las exigencias de las Escrituras. La conclusión es una permisión inferida y condicionada (C05/C06, respaldo 4/5), no un mandato de llevar aretes ni una autorización indiscriminada de toda joya. Abstenerse por convicción es legítimo; no corresponde convertir esa decisión en criterio universal de santidad o salvación. La investigación queda cerrada editorialmente con reservas documentales. Se conservan como cuestiones abiertas el alcance exacto de las restricciones apostólicas sobre joyería, la función específica de los adornos de Génesis 35:4, la duración de la orden de Éxodo 33:5-6 y el referente y continuidad jurídica particular de Deuteronomio 22:5. Estas reservas no impiden concluir que la prohibición universal por el mero hecho de llevar aretes no se ha demostrado."
         }
       ],
       "sources": [
@@ -7951,6 +8051,33 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.06: alcance y reservas documentales",
           "text": "Se consultaron ocho fuentes públicas confesionales o teológicas de distinto rango (documentos institucionales, comentario histórico y divulgación), y cuatro capítulos de RV1909. No se extrapolan sus posiciones a todas las iglesias de sus respectivas tradiciones ni se verifican reglamentos de congregaciones particulares del Perú. Se integran las reservas de SN-003.01–05; no se inspeccionaron los corpus privados ni se intervino en el interlineal. Las nuevas coordenadas se limitan a los argumentos necesarios para esta etapa."
+        },
+        {
+          "kind": "links",
+          "label": "SN-003.07: comprobación selectiva de pasajes centrales",
+          "items": [
+            {
+              "title": "Éxodo 32:2-4; Números 31:50; Jueces 8:24-27, comparación NIV y NKJV",
+              "url": "https://www.biblegateway.com/passage/?search=Exodus+32%3A2-4%3B+Numbers+31%3A50%3B+Judges+8%3A24-27%3B+Deuteronomy+7%3A25&version=NIV%3BNKJV"
+            },
+            {
+              "title": "1 Timoteo 2:9-10 y 1 Pedro 3:3-4, comparación NASB y KJV",
+              "url": "https://www.biblegateway.com/passage/?search=1+Timothy+2%3A9-10%2C1+Peter+3%3A3-4&version=NASB%3BKJV"
+            },
+            {
+              "title": "1 Timoteo 2:9 y 1 Pedro 3:3, notas de traducción NET",
+              "url": "https://www.biblegateway.com/passage/?search=1+Timothy+2%3A9%3B+1+Peter+3%3A3&version=NET"
+            },
+            {
+              "title": "Batten (2009), resumen académico y datos bibliográficos",
+              "url": "https://doi.org/10.1017/S0028688509990075"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.07: alcance del cierre y reservas",
+          "text": "Se integraron las etapas SN-003.01–06 y el marco de SN-002, con 86 versículos únicos y 24 capítulos en el inventario editorial acumulado. Se volvieron a comprobar de manera selectiva pasajes centrales en ediciones públicas y el resumen de Batten. Los versículos adicionales que aparecen en las páginas de contraste no se suman al inventario ni se consideran nuevas unidades examinadas. El resultado no equivale a una certificación exhaustiva de los textos originales, traducciones ni comentarios privados: su cotejo selectivo sigue pendiente y no se afirma haberlo realizado. Las reservas de fuentes históricas consultadas mediante extractos, de interpretación y de aplicación cultural se conservan. Las respuestas de las etapas anteriores se preservan como antecedentes, no como conclusiones finales incompatibles. El cierre es editorial con reservas y no requiere reprocesar el interlineal. No se modifica SN-002 ni ninguna otra investigación."
         }
       ],
       "positions": [
@@ -8217,6 +8344,47 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.06: jerarquía de autoridad y reglas comunitarias",
           "text": "Sola Scriptura exige evaluar cada conclusión confesional por el sentido de las Escrituras y su conjunto. No se decide una controversia por mayoría de denominaciones. Se distingue mandato bíblico, inferencia exegética, convicción personal y disposición eclesiástica. Una disposición puede tener finalidad prudencial en una comunidad; ello no demuestra que todos los creyentes que actúan de otro modo estén pecando. El respeto al orden comunitario no justifica menosprecio ni permite determinar la condición espiritual de una persona por sus adornos. El discernimiento no presupone que todo arete sea indiferente."
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.07: aplicación práctica y límites del discernimiento",
+          "headers": [
+            "Situación",
+            "Fundamento",
+            "Valoración"
+          ],
+          "rows": [
+            [
+              "Varón o mujer con arete de uso ordinario o compartido",
+              "Deuteronomio 22:5; 1 Timoteo 2:9-10; 1 Pedro 3:3-4",
+              "No constituye pecado automáticamente. Considerar significado, presentación y conducta."
+            ],
+            [
+              "Adorno utilizado efectivamente en idolatría",
+              "Éxodo 20:3-5; 1 Corintios 10:14",
+              "La conducta idolátrica está prohibida, independientemente del sexo, material o diseño."
+            ],
+            [
+              "Adorno relacionado con ostentación, vanidad o apego a la riqueza",
+              "1 Timoteo 2:9-10; 6:6-10; 1 Pedro 3:3-4",
+              "La presentación debe someterse a las restricciones apostólicas y al contentamiento; no se presume la motivación por la apariencia aislada."
+            ],
+            [
+              "Adorno de significado inequívocamente exclusivo del otro sexo en un contexto acreditado",
+              "Deuteronomio 22:5; marco del nuevo pacto de SN-002",
+              "Examinar la pertinencia concreta del principio, sin deducir una infracción automática ni un código universal."
+            ],
+            [
+              "Abstención por conciencia o convicción comunitaria",
+              "Romanos 14:3-4,13,19,22-23",
+              "Respetar convicciones y convivencia; la conciencia no deroga mandatos expresos ni convierte preferencias en prohibiciones universales."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.07: responsabilidad simétrica",
+          "text": "Los principios de santidad, moderación, edificación y responsabilidad son pertinentes para ambos sexos, sin borrar los destinatarios inmediatos de las exhortaciones. No se deduce orientación sexual, intención, dignidad ni condición espiritual de una persona a partir de la forma del adorno, su número o la oreja en que se coloque. La evaluación se refiere a la conducta y a la evidencia disponible."
         }
       ]
     },
@@ -8224,28 +8392,29 @@ window.SN_STUDIES = {
       "Q01": {
         "passages": "Éxodo 32:2-3; Jueces 8:24-26; Ezequiel 16:11-13; Éxodo 35:22; Génesis 35:4; 24:22,30,47.",
         "evidence": "Mención explícita de hijos e hijas en Éxodo 32:2; contexto cultural masculino en Jueces 8:24; distinción entre nariz y oreja en Génesis 24:47 y Ezequiel 16:12. La evidencia museográfica de Egipto, Asiria y Persia confirma que los adornos auriculares masculinos existían en culturas del mundo antiguo; no certifica el uso de cada objeto ni la práctica de todo Israel.",
-        "answer": "Se documenta el uso de adornos auriculares en ambos sexos. La exclusividad femenina universal queda contradicha históricamente; la valoración normativa continúa abierta.",
-        "criteria": "C07 · Interpretación abierta respecto de la aplicación",
+        "answer": "Se documentan adornos auriculares en ambos sexos, particularmente en Éxodo 32:2. Jueces 8:24 proporciona un contexto masculino, con reserva sobre la localización exacta de nézem. La exclusividad femenina universal queda contradicha. La constatación histórica no es por sí sola una autorización normativa.",
+        "criteria": "Constatación textual; C07 para inferencias particulares",
         "support": 5,
-        "supportReason": "5/5 para la mención textual de ambos sexos en Éxodo 32:2; no para una autorización contemporánea."
+        "supportReason": "5/5 para la mención textual de hijos e hijas en Éxodo 32:2, no para la licitud contemporánea."
       },
       "Q02": {
         "passages": "Génesis 35:2-4; Éxodo 20:3-5; 32:2-8 (selección); 33:4-6; 35:21-22,29; Jueces 8:24-27; Ezequiel 16:11-19 (selección); Números 31:50-54; Oseas 2:13; 1 Corintios 10:7,14. 1 Timoteo 2:8-10; 6:6-10; 1 Pedro 3:1-7; Santiago 2:1-4,8-9; Romanos 12:1-2; 1 Corintios 10:23-24,31-33.",
         "evidence": "Las categorías de joyas aparecen en contextos de infidelidad y de ofrenda; la orden de Horeb se vincula con rebeldía y duelo. Pablo aplica el episodio del becerro a la prohibición de idolatría. Las exhortaciones apostólicas regulan el adorno y contrastan la apariencia con buenas obras y carácter. Santiago reprueba la parcialidad; 1 Timoteo 6 exhorta al contentamiento.",
-        "answer": "El adorno no es automáticamente idolatría ni ostentación. Se exige evitar la idolatría y observar decoro, dominio propio y responsabilidad; no se infiere de estos textos la prohibición universal de todo arete. Se reserva la cuestión de género.",
+        "answer": "Adorno, idolatría y ostentación no son categorías equivalentes. Se prohíbe la idolatría y se exigen decoro, dominio propio, carácter y buenas obras. El uso concreto se evalúa conforme a estos principios y a las restricciones apostólicas, sin condenar automáticamente todo arete.",
         "criteria": "C01 · Mandato explícito; C02 · Prohibición explícita; C06 · Aplicación condicionada",
         "support": 4,
-        "supportReason": "5/5 para los mandatos expresos de decoro y las prohibiciones de idolatría y parcialidad; 4/5 para el discernimiento contextual. No se decide todavía la cuestión de género."
+        "supportReason": "5/5 para los mandatos y prohibiciones expresos; 4/5 para la aplicación contextual. No es permiso de todo adorno."
       },
       "Q03": {
         "passages": "Deuteronomio 22:5; 1:41; 22:17; Números 31:50; Éxodo 35:22; Ezequiel 16:17; Jeremías 4:30; Isaías 49:18; Éxodo 32:2-3; Jueces 8:24-26; 1 Timoteo 2:9-10; 1 Pedro 3:3-4. Marco del nuevo pacto de SN-002. Apocalipsis 17:4; 18:16; 21:2,18-21; Romanos 14:3-4,13,19,22-23.",
         "evidence": "Asimetría entre kelí y simlá; posibilidad léxica de kelí como objeto ornamental; uso auricular documentado en ambos sexos; recepción rabínica dependiente de convenciones locales; principios de decoro y responsabilidad. Contraste confesional de abstención general, restricción contextual y conciencia. Las imágenes apocalípticas usan materiales semejantes con referentes diferentes; Romanos 14 orienta la convivencia sin derogar mandatos expresos.",
-        "answer": "La prohibición universal de aretes según el sexo no se demuestra; la aplicación condicionada conserva la fuerza de los principios bíblicos y respeta convicciones de abstención. Pendiente de síntesis final.",
+        "answer": "No se demuestra una prohibición universal de los aretes por sexo. El uso puede ser legítimo en hombres y mujeres, condicionado por los principios bíblicos, el significado contextual y la conducta. La abstención por convicción es legítima.",
         "criteria": "C05/C06 · Permisión inferida y aplicación condicionada; C07 para el alcance particular",
         "support": 4,
-        "supportReason": "Convergencia de evidencias textuales, históricas y hermenéuticas tras contrastar objeciones confesionales; no permiso explícito de toda joya."
+        "supportReason": "4/5 para la conclusión inferida y condicionada; no permiso explícito de todo adorno ni resolución de todas las aplicaciones particulares."
       }
-    }
+    },
+    "publishedAt": "2026-12-17"
   }
 };
 
