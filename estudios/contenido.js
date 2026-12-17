@@ -6549,6 +6549,240 @@ window.SN_STUDIES = {
       }
     },
     "publishedAt": "2026-12-16"
+  },
+  "SN-003": {
+    "status": "draft",
+    "revisedAt": "2026-12-16",
+    "blocks": {
+      "answer": [
+        {
+          "kind": "text",
+          "label": "SN-003.01: resultado inicial",
+          "text": "Los relatos bíblicos documentan adornos de oreja asociados tanto a mujeres como a varones. Éxodo 32:2 menciona expresamente a los hijos junto a las mujeres y las hijas. Jueces 8:24 aporta evidencia del uso masculino en el contexto ismaelita, mientras Ezequiel 16:12 utiliza los aretes como imagen del adorno de Jerusalén. La existencia de estos usos no constituye por sí sola una aprobación normativa. Se mantiene abierta la valoración cristiana hasta examinar idolatría, modestia, distinción sexual y el alcance de los mandatos."
+        }
+      ],
+      "concepts": [
+        {
+          "kind": "table",
+          "label": "Delimitación conceptual",
+          "headers": [
+            "Concepto",
+            "Alcance"
+          ],
+          "rows": [
+            [
+              "Arete o zarcillo",
+              "Adorno situado en la oreja; no se identifica automáticamente con toda joya o perforación."
+            ],
+            [
+              "Pendiente nasal",
+              "Adorno situado en la nariz; debe distinguirse del arete de oreja, aunque el mismo vocablo hebreo puede designar ambos."
+            ],
+            [
+              "Uso descriptivo y normativo",
+              "Un relato demuestra que se conocía una práctica, no necesariamente que se ordenaba o aprobaba."
+            ],
+            [
+              "Adorno, idolatría y ostentación",
+              "Se distingue el objeto de la finalidad, su significado cultural y la conducta que lo acompaña."
+            ]
+          ]
+        }
+      ],
+      "biblical": [
+        {
+          "kind": "table",
+          "label": "SN-003.01: pasajes principales y contraste léxico",
+          "headers": [
+            "Pasaje",
+            "Observación",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Éxodo 32:2-3",
+              "Aarón menciona los zarcillos en las orejas de mujeres, hijos e hijas; el pueblo entrega los adornos.",
+              "El contexto es la fabricación del becerro, no una aprobación del uso."
+            ],
+            [
+              "Jueces 8:24-26",
+              "Los zarcillos de oro se asocian con los ismaelitas y se recogen del botín.",
+              "No demuestra que todos los israelitas varones los usaran ni constituye mandato."
+            ],
+            [
+              "Ezequiel 16:11-13",
+              "En la personificación de Jerusalén, Dios describe adornos nasales y de oreja como parte de sus dones.",
+              "Lenguaje figurado; no es una prescripción de joyería."
+            ],
+            [
+              "Éxodo 35:22",
+              "Hombres y mujeres aportan joyas para la obra del tabernáculo.",
+              "La donación colectiva no prueba qué adorno llevaba cada donante."
+            ],
+            [
+              "Génesis 35:4",
+              "Se entregan dioses extranjeros y adornos de oreja en el contexto de purificación.",
+              "No se especifica que todo arete sea un ídolo ni el sexo de cada portador."
+            ],
+            [
+              "Génesis 24:22,30,47",
+              "El pendiente de Rebeca se identifica expresamente con la nariz en 24:47.",
+              "No debe presentarse como caso inequívoco de arete de oreja."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Alcance de lectura",
+          "text": "Se examinan 13 versículos únicos en seis capítulos. Éxodo 32:1,4-8; Jueces 8:27; Génesis 35:1-3; Ezequiel 16:8-10,14-17 se consultan como contexto y no se añaden al recuento de versículos analizados."
+        }
+      ],
+      "linguistic": [
+        {
+          "kind": "table",
+          "label": "Vocabulario hebreo preliminar",
+          "headers": [
+            "Lema",
+            "Strong",
+            "Transliteración",
+            "Alcance"
+          ],
+          "rows": [
+            [
+              "נֶזֶם",
+              "H5141",
+              "nézem",
+              "Adorno anular, de nariz u oreja según el contexto. El género gramatical del sustantivo no determina el sexo de quien lo usa."
+            ],
+            [
+              "עָגִיל",
+              "H5694",
+              "ʿāḡîl",
+              "Aro; en Ezequiel 16:12 la expresión plural se refiere a las orejas."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Contraste de localización",
+          "text": "Génesis 24:47 y Ezequiel 16:12 permiten distinguir el pendiente nasal del adorno de oreja. Éxodo 32:2-3 explicita la localización auricular. Jueces 8:24 no precisa anatómicamente el lugar en la misma forma; la lectura de zarcillos de oreja es la interpretación léxica probable. Se usa BDB como contraste público, no como sustituto de la revisión de las ediciones originales de SN."
+        }
+      ],
+      "historical": [
+        {
+          "kind": "text",
+          "label": "Contexto cultural inicial",
+          "text": "Los relatos contienen ejemplos de joyas como regalos, botín, ofrendas y bienes asociados a purificación o idolatría. No se ha establecido todavía la distribución histórica del adorno según sexo, región, periodo o posición social. No se proyecta una convención contemporánea sobre todo el mundo antiguo."
+        }
+      ],
+      "exegesis": [
+        {
+          "kind": "text",
+          "label": "Éxodo 32:2-3 y 35:22",
+          "text": "Los dos relatos describen joyas destinadas a fines diferentes: fabricación de una imagen y ofrenda para el tabernáculo. No se equiparan ambos episodios; se examinará el contraste moral en la siguiente unidad."
+        },
+        {
+          "kind": "text",
+          "label": "Jueces 8:24-27",
+          "text": "La referencia a los ismaelitas aporta un dato cultural sobre los adornos masculinos. El episodio termina con el efod como tropiezo para Israel; no presenta el uso de cada adorno como mandato."
+        },
+        {
+          "kind": "text",
+          "label": "Ezequiel 16:11-13",
+          "text": "La imagen de Jerusalén adornada expresa el beneficio recibido. La posterior infidelidad de la ciudad debe distinguirse de la descripción de sus dones. No se deduce una regla universal de uso de joyas a partir de una metáfora."
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "table",
+          "label": "Evaluación inicial",
+          "headers": [
+            "Afirmación",
+            "Criterio y respaldo",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Éxodo 32:2 menciona adornos en las orejas de hijos e hijas.",
+              "5/5 como constatación textual.",
+              "No es permiso explícito."
+            ],
+            [
+              "Todo pendiente bíblico es un arete de oreja.",
+              "Contradicha por Génesis 24:47 y Ezequiel 16:12.",
+              "La localización depende de la expresión."
+            ],
+            [
+              "El relato de un uso demuestra su licitud universal.",
+              "1/5 como inferencia normativa.",
+              "Debe examinarse la conducta y el contexto."
+            ]
+          ]
+        }
+      ],
+      "conclusions": [
+        {
+          "kind": "text",
+          "label": "Conclusión de SN-003.01",
+          "text": "El corpus inicial no sustenta la afirmación descriptiva de que los adornos de oreja se asociaran exclusivamente a mujeres. Tampoco permite concluir todavía que todo uso masculino o femenino sea lícito o ilícito. Se requiere estudiar las conductas reprobadas, los textos de modestia y la aplicación de Deuteronomio 22:5."
+        }
+      ],
+      "sources": [
+        {
+          "kind": "links",
+          "label": "Textos bíblicos públicos y léxicos consultados",
+          "items": [
+            {
+              "title": "Éxodo 32",
+              "url": "https://ebible.org/spaRV1909/EXO32.htm"
+            },
+            {
+              "title": "Jueces 8",
+              "url": "https://ebible.org/spaRV1909/JDG08.htm"
+            },
+            {
+              "title": "Ezequiel 16",
+              "url": "https://ebible.org/spaRV1909/EZK16.htm"
+            },
+            {
+              "title": "Éxodo 35",
+              "url": "https://ebible.org/spaRV1909/EXO35.htm"
+            },
+            {
+              "title": "Génesis 35",
+              "url": "https://ebible.org/spaRV1909/GEN35.htm"
+            },
+            {
+              "title": "Génesis 24",
+              "url": "https://ebible.org/spaRV1909/GEN24.htm"
+            },
+            {
+              "title": "BDB: נֶזֶם (H5141)",
+              "url": "https://www.blueletterbible.org/lexicon/h5141/nasb95/wlc/0-2/"
+            },
+            {
+              "title": "BDB: עָגִיל (H5694)",
+              "url": "https://biblehub.com/hebrew/5694.htm"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Reserva documental",
+          "text": "Se consultó la Reina-Valera 1909 pública y el léxico BDB difundido en línea. No se inspeccionaron los corpus privados de SN en esta unidad; su cotejo selectivo se mantiene pendiente. No se altera el interlineal ni se certifican las diez Biblias o las ediciones originales privadas."
+        }
+      ]
+    },
+    "subquestions": {
+      "Q01": {
+        "passages": "Éxodo 32:2-3; Jueces 8:24-26; Ezequiel 16:11-13; Éxodo 35:22; Génesis 35:4; 24:22,30,47.",
+        "evidence": "Mención explícita de hijos e hijas en Éxodo 32:2; contexto cultural masculino en Jueces 8:24; distinción entre nariz y oreja en Génesis 24:47 y Ezequiel 16:12.",
+        "answer": "Se documenta el uso de adornos auriculares en ambos sexos. La valoración normativa continúa abierta.",
+        "criteria": "C07 · Interpretación abierta respecto de la aplicación",
+        "support": 5,
+        "supportReason": "5/5 para la mención textual de ambos sexos en Éxodo 32:2; no para una autorización contemporánea."
+      }
+    }
   }
 };
 
