@@ -8415,6 +8415,273 @@ window.SN_STUDIES = {
       }
     },
     "publishedAt": "2026-12-17"
+  },
+  "SN-004": {
+    "status": "draft",
+    "revisedAt": "2026-12-17",
+    "blocks": {
+      "answer": [
+        {
+          "kind": "text",
+          "label": "Respuesta inicial",
+          "text": "La investigación está abierta. Los relatos y las imágenes proféticas que mencionan pintura ocular deben distinguirse de las instrucciones normativas. La presencia de cosméticos en contextos de infidelidad no basta para concluir una prohibición universal; tampoco los relatos de cuidado corporal constituyen una autorización ilimitada. Se examinarán las exhortaciones apostólicas antes de formular la conclusión."
+        }
+      ],
+      "concepts": [
+        {
+          "kind": "table",
+          "label": "Delimitación de las prácticas",
+          "headers": [
+            "Concepto",
+            "Alcance"
+          ],
+          "rows": [
+            [
+              "Maquillaje",
+              "Aplicación de pigmentos u otros productos para modificar la apariencia, especialmente facial; no equivale a toda higiene, unción o perfumería."
+            ],
+            [
+              "Adorno",
+              "Elementos o acciones que embellecen la presentación personal, como peinado, joyas o prendas."
+            ],
+            [
+              "Modestia y ostentación",
+              "La modestia se examinará en relación con decoro, dominio propio y conducta; la ostentación no se presume por la sola apariencia."
+            ]
+          ]
+        }
+      ],
+      "biblical": [
+        {
+          "kind": "table",
+          "label": "Textos bíblicos estudiados · Reina-Valera 1909",
+          "headers": [
+            "Pasaje",
+            "Texto íntegro",
+            "Observación y límite"
+          ],
+          "rows": [
+            [
+              "2 Reyes 9:30",
+              "30. Vino después Jehú á Jezreel: y como Jezabel lo oyó, adornó sus ojos con alcohol, y atavió su cabeza, y asomóse á una ventana.",
+              "Pintura de ojos y arreglo de la cabeza de Jezabel antes de recibir a Jehú. El relato no establece una prohibición de los cosméticos ni identifica con certeza su intención."
+            ],
+            [
+              "Jeremías 4:30",
+              "30. Y tú, destruída, ¿qué harás? Bien que te vistas de grana, aunque te adornes con atavíos de oro, aunque pintes con antimonio tus ojos, en vano te engalanas; menospreciáronte los amadores, buscarán tu alma.",
+              "La imagen de la ciudad devastada presenta el arreglo de ojos y la joyería como esfuerzos inútiles ante quienes la rechazan. No convierte todo cuidado exterior en pecado."
+            ],
+            [
+              "Ezequiel 23:40",
+              "40. Y cuanto más, que enviaron por hombres que vienen de lejos, á los cuales había sido enviado mensajero: y he aquí vinieron; y por amor de ellos te lavaste, y alcoholaste tus ojos, y te ataviaste con adornos:",
+              "En la alegoría de las dos hermanas, el lavado, la pintura de ojos y los adornos acompañan la búsqueda de amantes. La denuncia se dirige a la infidelidad representada."
+            ],
+            [
+              "Ester 2:3,9,12",
+              "3. Y ponga el rey personas en todas las provincias de su reino, que junten todas las mozas vírgenes de buen parecer en Susán residencia regia, en la casa de las mujeres, al cuidado de Hegai, eunuco del rey, guarda de las mujeres, dándoles sus atavíos;\n9. Y la moza agradó en sus ojos, y halló gracia delante de él; por lo que hizo darle prestamente sus atavíos y sus raciones, dándole también siete convenientes doncellas de la casa del rey; y pasóla con sus doncellas á lo mejor de la casa de las mujeres.\n12. Y como llegaba el tiempo de cada una de las mozas para venir al rey Assuero, al cabo de haber estado ya doce meses conforme á la ley acerca de las mujeres (porque así se cumplía el tiempo de sus atavíos, esto es, seis meses con óleo de mirra, y seis meses con cosas aromáticas y afeites de mujeres),",
+              "Preparaciones corporales y tratamientos de belleza bajo el régimen de la corte persa. El relato describe esa institución; no prescribe sus prácticas ni menciona necesariamente pintura ocular."
+            ],
+            [
+              "Rut 3:3",
+              "3. Te lavarás pues, y te ungirás, y vistiéndote tus vestidos, pasarás á la era; mas no te darás á conocer al varón hasta que él haya acabado de comer y de beber.",
+              "Noemí indica a Rut lavarse, ungirse y vestirse antes de acudir a la era. La unción no equivale necesariamente al maquillaje pigmentario."
+            ],
+            [
+              "Job 42:14",
+              "14. Y llamó el nombre de la una, Jemimah, y el nombre de la segunda, Cesiah, y el nombre de la tercera, Keren-happuch.",
+              "El nombre de la tercera hija, Queren-hapuc, remite léxicamente a un recipiente o cuerno de cosmético. El nombre no prueba que ella se maquillara."
+            ]
+          ]
+        },
+        {
+          "kind": "links",
+          "label": "Lectura de los capítulos completos",
+          "items": [
+            {
+              "title": "2 Reyes 9",
+              "url": "https://ebible.org/spaRV1909/2KI09.htm"
+            },
+            {
+              "title": "Jeremías 4",
+              "url": "https://ebible.org/spaRV1909/JER04.htm"
+            },
+            {
+              "title": "Ezequiel 23",
+              "url": "https://ebible.org/spaRV1909/EZK23.htm"
+            },
+            {
+              "title": "Ester 2",
+              "url": "https://ebible.org/spaRV1909/EST02.htm"
+            },
+            {
+              "title": "Rut 3",
+              "url": "https://ebible.org/spaRV1909/RUT03.htm"
+            },
+            {
+              "title": "Job 42",
+              "url": "https://ebible.org/spaRV1909/JOB42.htm"
+            }
+          ]
+        }
+      ],
+      "linguistic": [
+        {
+          "kind": "table",
+          "label": "Vocabulario hebreo inicial",
+          "headers": [
+            "Término",
+            "Sentido y pasajes",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "פּוּךְ · pûḵ · H6320",
+              "Pigmento ocular en 2 Reyes 9:30 y Jeremías 4:30.",
+              "No identifica con certeza la composición química ni equivale a todos los cosméticos modernos."
+            ],
+            [
+              "כָּחַל · kāḥal · H3583",
+              "Pintar los ojos, Ezequiel 23:40.",
+              "La acción verbal no contiene por sí sola una valoración moral."
+            ],
+            [
+              "תַּמְרוּק · tamrûq · H8562",
+              "Tratamientos de belleza o purificación, Ester 2:3,9,12.",
+              "Incluye preparaciones corporales; no necesariamente pigmentos faciales."
+            ],
+            [
+              "קֶרֶן הַפּוּךְ · qeren happûḵ · H7163",
+              "Nombre propio de una hija de Job (42:14), cuerno de cosmético.",
+              "El sentido del nombre no demuestra una práctica personal."
+            ]
+          ]
+        }
+      ],
+      "exegesis": [
+        {
+          "kind": "text",
+          "label": "Jezabel y su arreglo exterior",
+          "text": "2 Reyes 9:30 presenta la pintura ocular antes del encuentro con Jehú. Los versículos siguientes sitúan la escena en un enfrentamiento político y el juicio narrado en el capítulo. El texto no dice que el cosmético sea la causa del juicio. Una lectura que atribuya al maquillaje una intención seductora exclusiva excede lo que el versículo afirma directamente."
+        },
+        {
+          "kind": "text",
+          "label": "Jeremías y Ezequiel: imágenes proféticas",
+          "text": "Jeremías 4:30 representa el intento vano de atraer a antiguos amantes en una situación de juicio. Ezequiel 23:40 integra el arreglo exterior en la alegoría de infidelidad de Samaria y Jerusalén. El sentido condenatorio de la imagen debe respetarse sin transformar automáticamente cada elemento de la metáfora en una prohibición aislada."
+        },
+        {
+          "kind": "text",
+          "label": "Ester, Rut y Job",
+          "text": "Ester 2:3,9,12 describe preparaciones corporales en una institución regida por la corte; Rut 3:3 contiene instrucciones de higiene, unción y vestimenta; Job 42:14 aporta un nombre con referencia léxica a un cosmético. Son testimonios de distinta naturaleza. Ninguno establece por sí solo una regla universal sobre el maquillaje."
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "table",
+          "label": "Balance inicial",
+          "headers": [
+            "Afirmación",
+            "Naturaleza de la evidencia",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "La Biblia menciona pintura ocular.",
+              "Constatación textual sólida.",
+              "2 Reyes 9:30; Jeremías 4:30; Ezequiel 23:40."
+            ],
+            [
+              "El maquillaje es la causa del juicio contra Jezabel.",
+              "Inferencia no demostrada por el pasaje.",
+              "El relato no establece esa causalidad."
+            ],
+            [
+              "Toda preparación de belleza equivale a maquillaje facial.",
+              "Generalización no sustentada.",
+              "Ester 2 y Rut 3 describen prácticas más amplias."
+            ],
+            [
+              "Existe una prohibición universal del maquillaje.",
+              "Cuestión abierta a contrastación normativa.",
+              "Los testimonios descriptivos no resuelven por sí solos la aplicación cristiana."
+            ]
+          ]
+        }
+      ],
+      "conclusions": [
+        {
+          "kind": "text",
+          "label": "Hallazgo inicial",
+          "text": "Los ocho versículos examinados distinguen pigmentación ocular, tratamiento de belleza, unción y un nombre propio. La interpretación normativa requiere estudiar los contextos proféticos y las enseñanzas del Nuevo Testamento. No se ha formulado todavía la conclusión definitiva."
+        }
+      ],
+      "sources": [
+        {
+          "kind": "links",
+          "label": "Fuentes textuales y léxicas",
+          "items": [
+            {
+              "title": "Reina-Valera 1909, edición pública",
+              "url": "https://github.com/BibleAquifer/ReinaValera1909"
+            },
+            {
+              "title": "Reina-Valera 1909, capítulos",
+              "url": "https://ebible.org/spaRV1909/"
+            },
+            {
+              "title": "BDB y Strong: pûḵ",
+              "url": "https://biblehub.com/strongs/hebrew/6320.htm"
+            },
+            {
+              "title": "Concordancia de pintura ocular",
+              "url": "https://www.biblehub.com/concordance/p/paint.htm"
+            },
+            {
+              "title": "BDB y Strong: tamrûq",
+              "url": "https://biblehub.com/strongs/hebrew/8562.htm"
+            },
+            {
+              "title": "BDB y Strong: Queren-hapuc",
+              "url": "https://biblehub.com/hebrew/7163.htm"
+            },
+            {
+              "title": "NET: 2 Reyes 9, contexto y notas",
+              "url": "https://study.bible.org/byverse/2%2BKings%2B9"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Alcance de las fuentes",
+          "text": "Lectura pública selectiva y contraste léxico inicial; no equivale a cotejo de las ediciones originales, traducciones ni recursos privados de la biblioteca. Se preserva esta limitación para el cierre."
+        }
+      ]
+    },
+    "subquestions": {
+      "Q01": {
+        "passages": "2 Reyes 9:30; Jeremías 4:30; Ezequiel 23:40.",
+        "evidence": "Relato histórico y dos imágenes proféticas con pintura ocular en contextos negativos.",
+        "answer": "La valoración del contexto no se transfiere automáticamente a cada objeto o acción descritos.",
+        "criteria": "Interpretación abierta",
+        "support": 4,
+        "supportReason": "El alcance normativo requiere análisis complementario."
+      },
+      "Q02": {
+        "passages": "Ester 2:3,9,12; Rut 3:3; Job 42:14.",
+        "evidence": "Distinción entre tratamientos corporales, unción y referencia onomástica.",
+        "answer": "Los textos iniciales no establecen por sí solos una prohibición universal; falta contrastar las exhortaciones apostólicas.",
+        "criteria": "Interpretación abierta",
+        "support": 3,
+        "supportReason": "La conclusión normativa sigue pendiente."
+      },
+      "Q03": {
+        "passages": "Jeremías 4:30; Ezequiel 23:40.",
+        "evidence": "El arreglo se integra en imágenes de infidelidad y esfuerzos vanos.",
+        "answer": "La finalidad y conducta deben distinguirse de la apariencia aislada; se desarrollará el criterio de modestia.",
+        "criteria": "Interpretación abierta",
+        "support": 3,
+        "supportReason": "Falta integrar el Nuevo Testamento."
+      }
+    }
   }
 };
 
