@@ -8780,6 +8780,37 @@ window.SN_STUDIES = {
               "No contienen un mandato general de abstención."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "Evaluación de las evidencias históricas",
+          "headers": [
+            "Proposición",
+            "Respaldo",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Los cosméticos tuvieron funciones estéticas, sociales, medicinales y religiosas diferenciables.",
+              "Muy sólido: convergencia de testimonios materiales y literarios.",
+              "No se asignan todas las funciones a cada objeto."
+            ],
+            [
+              "El maquillaje ocular fue exclusivamente femenino en todas las culturas antiguas.",
+              "Insuficiente: contradicho por la documentación egipcia; indicios asirios complementarios.",
+              "No equivale a demostrar identidad de usos entre sexos o sociedades."
+            ],
+            [
+              "Todo recipiente de cosméticos encontrado en una tumba o templo implica un uso ritual.",
+              "Insuficiente: la procedencia no determina la finalidad de cada aplicación.",
+              "Debe distinguirse contexto arqueológico, iconografía y uso."
+            ],
+            [
+              "La existencia histórica del maquillaje determina su licitud cristiana.",
+              "Insuficiente: descripción histórica no equivale a norma bíblica.",
+              "Se mantiene la evaluación exegética y normativa."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -8792,6 +8823,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Hallazgo del análisis contextual",
           "text": "Los pasajes examinados no fundamentan una prohibición universal de la pintura ocular por el solo hecho de aplicarla. Su función narrativa o simbólica puede ser negativa cuando acompaña una conducta censurada. La intención de Jezabel permanece discutida. El uso contemporáneo del maquillaje todavía requiere evaluar modestia, motivación, conducta y las enseñanzas apostólicas; no se formula una autorización absoluta."
+        },
+        {
+          "kind": "text",
+          "label": "Hallazgo histórico y cultural",
+          "text": "La evidencia revisada muestra una pluralidad de funciones y convenciones. No puede atribuirse a todo maquillaje una motivación religiosa, seductora o exclusivamente femenina. Esta conclusión histórica no resuelve por sí sola la licitud de una práctica contemporánea. La siguiente etapa examinará los mandatos y restricciones del Nuevo Testamento."
         }
       ],
       "sources": [
@@ -8875,6 +8911,81 @@ window.SN_STUDIES = {
               "url": "https://bible.org/seriespage/ezekiel-23"
             }
           ]
+        },
+        {
+          "kind": "links",
+          "label": "Fuentes históricas y arqueológicas",
+          "items": [
+            {
+              "title": "1. Met — Kohl Tube and Applicator, 30.8.150",
+              "url": "https://www.metmuseum.org/art/collection/search/554687"
+            },
+            {
+              "title": "2. Met — Cosmetic container decorated with a pair of Bes-images",
+              "url": "https://www.metmuseum.org/art/collection/search/543963"
+            },
+            {
+              "title": "3. Met — Kohl Jar of Sithathoryunet",
+              "url": "https://www.metmuseum.org/art/collection/search/543979"
+            },
+            {
+              "title": "4. Amicone et al. — Eye makeup in Northwestern Iran at the time of the Assyrian Empire, Archaeometry, doi:10.1111/arcm.13097",
+              "url": "https://onlinelibrary.wiley.com/doi/10.1111/arcm.13097"
+            },
+            {
+              "title": "5. Met — Shell engraved with winged female deity, 1999.81",
+              "url": "https://www.metmuseum.org/art/collection/search/327548"
+            },
+            {
+              "title": "6. Borowski — Three Cosmetic Palettes from Tell Halif",
+              "url": "https://www.academia.edu/128011183/Three_Cosmetic_Palettes_from_Tell_Halif"
+            },
+            {
+              "title": "7. ACOR — Cosmetic Adornment during the Iron Age in the Southern Levant (2020)",
+              "url": "https://publications.acorjordan.org/2020/04/30/cosmetic-adornment-during-the-iron-age-in-the-southern-levant/"
+            },
+            {
+              "title": "8. Israel Museum — Perfumes and Cosmetics of the Ancient World",
+              "url": "https://www.imj.org.il/en/exhibitions/perfumes-and-cosmetics-ancient-world"
+            },
+            {
+              "title": "9. Israel Museum — Adornment",
+              "url": "https://www.imj.org.il/en/exhibitions/adornment"
+            },
+            {
+              "title": "10. Oxford Classical Dictionary — Cosmetics (2015)",
+              "url": "https://doi.org/10.1093/acrefore/9780199381135.013.1898"
+            },
+            {
+              "title": "11. Open University — Health and wellbeing in the ancient world, 3.1",
+              "url": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=65952&section=3.1"
+            },
+            {
+              "title": "12. Ovidio — Medicamina faciei femineae, Perseus",
+              "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AlatinLit%3Aphi0959.phi003.perseus-lat2/"
+            },
+            {
+              "title": "13. Ursin, Borelli y Steger (2020) — Dermatology in Ancient Rome, doi:10.1111/jocd.13151",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/31541566/"
+            },
+            {
+              "title": "14. Evershed et al. (2004) — Formulation of a Roman cosmetic, Nature 432, 35-36",
+              "url": "https://www.nature.com/articles/432035a"
+            },
+            {
+              "title": "15. London Museum — Tin alloy canister LLS02[12855]<3014>",
+              "url": "https://www.londonmuseum.org.uk/collections/v/object-727368/tin-tin-alloy-canister/"
+            },
+            {
+              "title": "16. Hanson (2021) — Cosmetics in Daily Life of the Ancient Mediterranean, pp. 123-138",
+              "url": "https://doi.org/10.1093/oso/9780190937638.003.0008"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Límites de la documentación histórica",
+          "text": "Se consultaron registros museográficos, resultados publicados, extractos y resúmenes académicos. La consulta de Borowski se limita al extracto disponible; Hanson y Ursin et al. se consultan por sus resúmenes. Las fuentes literarias grecorromanas se contextualizan mediante el material de Open University y la referencia textual de Ovidio, no mediante una edición crítica exhaustiva. No se dispone de datos representativos sobre la prevalencia por sexo, región, periodo o grupo social. No se efectuó cotejo independiente de los recursos privados."
         }
       ],
       "hermeneutics": [
@@ -8908,13 +9019,169 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Alcance normativo",
           "text": "Una prohibición universal requeriría un mandato, una inferencia necesaria o una convergencia normativa suficiente. Los tres textos permiten identificar contextos moralmente negativos, pero no atribuir a todo uso de cosméticos la misma intención. Tampoco autorizan por sí solos cualquier práctica. Las exhortaciones apostólicas y las circunstancias contemporáneas deberán examinarse separadamente."
+        },
+        {
+          "kind": "text",
+          "label": "La historia como apoyo contextual, no como norma",
+          "text": "La existencia de cosméticos en distintos pueblos no autoriza ni prohíbe su uso cristiano. Un recipiente con imágenes religiosas prueba una asociación iconográfica concreta, no la idolatría de cualquier práctica estética. El análisis normativo deberá contrastar los pasajes apostólicos sobre modestia, carácter, lujo y dominio propio."
+        }
+      ],
+      "historical": [
+        {
+          "kind": "text",
+          "label": "Alcance y método histórico",
+          "text": "Se contrastan objetos arqueológicos, registros museográficos, análisis de residuos y testimonios literarios. La identificación de un recipiente como cosmético no siempre acredita su contenido; los motivos decorativos no demuestran por sí solos la intención del usuario. Los textos literarios pueden expresar ideales o críticas de un autor, no la conducta de toda una población. No se utiliza la costumbre antigua como autoridad normativa."
+        },
+        {
+          "kind": "table",
+          "label": "Egipto y antiguo Cercano Oriente",
+          "headers": [
+            "Testimonio y procedencia",
+            "Evidencia histórica",
+            "Alcance y límite"
+          ],
+          "rows": [
+            [
+              "Metropolitan Museum of Art, 30.8.150 · Egipto, ca. 1550-1300 a. C. [1]",
+              "Recipiente de fayenza con monturas de oro y aplicador de hematita; inscripción de Djehutymose, asociado al título de sumo sacerdote de Thot en Hermópolis. El catálogo documenta cosméticos y joyas en ambos sexos.",
+              "La identificación del propietario y la calidad del objeto apoyan la relación con rango social. No prueban que todos los sacerdotes se pintaran los ojos ni que cada aplicación fuera ritual."
+            ],
+            [
+              "Metropolitan Museum of Art · recipiente con imágenes de Bes, Imperio Nuevo [2]",
+              "El catálogo relaciona la iconografía protectora con creencias sobre el origen sobrenatural de enfermedades oculares.",
+              "Una finalidad protectora o religiosa particular no define todos los usos de la pintura ocular."
+            ],
+            [
+              "Metropolitan Museum of Art · recipiente de Sithathoryunet, Imperio Medio [3]",
+              "Vaso de kohl asociado al embellecimiento y a expectativas de rejuvenecimiento funerario.",
+              "El contexto funerario no demuestra que todo cosmético fuera parte de un culto."
+            ],
+            [
+              "Amicone y colaboradores, Archaeometry, Kani Koter, noroeste de Irán, Edad del Hierro III [4]",
+              "Análisis de una muestra de pintura ocular con manganeso y grafito en un conjunto funerario de élite de la periferia del ámbito asirio. El artículo cita aplicadores de tumbas reales de Kalhu y pinturas de Til-Barsip que sugieren delineado ocular masculino.",
+              "La tumba fue saqueada y los restos humanos se perdieron: no es posible verificar el sexo del propietario ni descartar más de un individuo. La iconografía sugiere, pero no cuantifica, usos masculinos."
+            ],
+            [
+              "Metropolitan Museum of Art, 1999.81 · Levante, 700-600 a. C. [5]",
+              "Concha decorada con una figura divina alada, esfinges y motivos vegetales; pertenece a un tipo de recipiente cosmético distribuido entre el Cercano Oriente y el Mediterráneo.",
+              "La iconografía y la distribución permiten estudiar intercambio y creencias. No identifican la finalidad de cada aplicación ni la identidad religiosa de cada usuario."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Israel, Judá y Levante meridional",
+          "headers": [
+            "Testimonio",
+            "Aporte",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Oded Borowski, Three Cosmetic Palettes from Tell Halif [6]",
+              "Tres objetos de la Edad del Hierro; sus formas son compatibles con la preparación de pigmentos o ungüentos. Se relacionan con redes comerciales del Levante.",
+              "El posible uso medicinal alternativo impide afirmar que cada paleta sirviera exclusivamente para maquillaje."
+            ],
+            [
+              "ACOR, Cosmetic Adornment during the Iron Age in the Southern Levant (2020) [7]",
+              "Análisis preliminares en objetos de Tall al-‘Umayri y otros sitios jordanos documentan residuos minerales y orgánicos compatibles con preparaciones cosméticas.",
+              "Los resultados son preliminares y locales; los residuos no identifican el sexo ni la motivación de quienes los utilizaron."
+            ],
+            [
+              "Museo de Israel, Perfumes and Cosmetics of the Ancient World; Adornment [8, 9]",
+              "Exposiciones de recipientes, preparaciones y adornos como testimonios de belleza, identidad y prácticas sociales.",
+              "La clasificación museográfica no constituye una regla moral ni una encuesta de frecuencia de uso en Israel antiguo."
+            ],
+            [
+              "2 Reyes 9:30; Jeremías 4:30; Ezequiel 23:40",
+              "Los relatos y profecías examinados previamente atestiguan conocimiento de la pintura ocular en el mundo bíblico.",
+              "Son testimonios literarios concretos, no una descripción estadística ni una norma para todo Israel."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Mundo griego y romano",
+          "headers": [
+            "Testimonio",
+            "Aporte",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Oxford Classical Dictionary, cosmetics [10]",
+              "Documenta instrumentos de arreglo y productos cosméticos, y distingue prácticas de cuidado masculino y maquillaje femenino en las sociedades clásicas.",
+              "Las normas de presentación variaban; el cuidado masculino no prueba que todos los pigmentos faciales fueran comunes a ambos sexos."
+            ],
+            [
+              "Jenofonte, Económico 10, y Plinio, Historia natural 12.84, según OpenLearn [11]",
+              "Se presentan críticas antiguas a la apariencia artificial y al lujo de perfumes, en marcos de relaciones domésticas e ideales romanos de sencillez.",
+              "Son perspectivas culturales particulares; no poseen autoridad bíblica ni demuestran que todos los griegos y romanos rechazaran el maquillaje."
+            ],
+            [
+              "Ovidio, Medicamina faciei femineae; Ursin, Borelli y Steger (2020) [12, 13]",
+              "El texto latino y la investigación histórica muestran proximidad entre preparación estética y remedios cutáneos.",
+              "El artículo moderno se consulta por su resumen; las prácticas medicinales antiguas no constituyen recomendaciones sanitarias actuales."
+            ],
+            [
+              "Evershed y colaboradores, Nature 432 (2004), 35-36; London Museum [14, 15]",
+              "Un recipiente del siglo II d. C. hallado en un complejo de templo romano en Londres conservaba una crema blanquecina identificada como medicinal o cosmética.",
+              "El lugar de hallazgo no permite atribuir finalidad cultual a cada empleo. La evidencia es posterior al siglo I y no se proyecta automáticamente a los destinatarios del Nuevo Testamento."
+            ],
+            [
+              "Ann Ellis Hanson, Cosmetics in Daily Life of the Ancient Mediterranean (2021) [16]",
+              "El resumen documenta usos cosméticos y de cuidado corporal de hombres y mujeres en el Egipto romano, así como críticas a ciertas formas de modificación artificial.",
+              "Se consultó el resumen del capítulo, no su texto íntegro. No permite cuantificar prácticas ni extrapolarlas a toda la población grecorromana."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Funciones de cosméticos y adornos",
+          "headers": [
+            "Función",
+            "Ejemplos documentados",
+            "Límite interpretativo"
+          ],
+          "rows": [
+            [
+              "Estética",
+              "Pintura ocular, cuidado de la piel y arreglo del cabello.",
+              "El embellecimiento no identifica necesariamente una intención seductora."
+            ],
+            [
+              "Social",
+              "Recipientes de materiales valiosos, signos de posición e identidad y convenciones de presentación.",
+              "El valor de un objeto no demuestra ostentación de cada usuario."
+            ],
+            [
+              "Religiosa y funeraria",
+              "Iconografía protectora egipcia y objetos de cosmética en tumbas.",
+              "No toda aplicación cosmética constituía idolatría o rito."
+            ],
+            [
+              "Medicinal y de higiene",
+              "Preparaciones corporales y remedios oculares o cutáneos según la medicina antigua.",
+              "No certifica eficacia ni seguridad actuales; no se recomiendan ingredientes antiguos."
+            ],
+            [
+              "Cultural",
+              "Prácticas masculinas y femeninas atestiguadas en Egipto y convenciones variables en el mundo asirio y grecorromano.",
+              "No se establece que todas las prácticas fueran indistintas por sexo ni se extrapola automáticamente a las culturas actuales."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Balance histórico y pertinencia bíblica",
+          "text": "Los testimonios contradicen la identificación universal del maquillaje con prostitución, idolatría o exclusividad femenina. Determinadas formas de arreglo sí podían asociarse con lujo, seducción, rango, prácticas funerarias o creencias religiosas. La evidencia arqueológica contextualiza la pintura ocular de Jezabel y las metáforas proféticas sin determinar retrospectivamente su intención individual. La valoración cristiana debe fundamentarse en las Escrituras, no en la frecuencia ni en la antigüedad de una práctica."
         }
       ]
     },
     "subquestions": {
       "Q01": {
         "passages": "1 Reyes 16:31-33; 18:4; 21:7-16,23-25; 2 Reyes 9:7-10,22,30-37; Jeremías 4:14,27-31; Ezequiel 23:1-4,36-44,48-49.",
-        "evidence": "Los contextos identifican causas y conductas censuradas: violencia, infidelidad, idolatría y profanación. La pintura ocular aparece como acción narrativa o simbólica.",
+        "evidence": "Los contextos identifican causas y conductas censuradas: violencia, infidelidad, idolatría y profanación. La pintura ocular aparece como acción narrativa o simbólica. La documentación material y literaria muestra que el arreglo corporal tenía funciones diversas; el contexto de uso determina su significado histórico.",
         "answer": "No se identifica la pintura ocular como causa autónoma del juicio. Su función en una conducta concreta puede ser negativa.",
         "criteria": "Constatación textual y aplicación condicionada",
         "support": 5,
@@ -8930,7 +9197,7 @@ window.SN_STUDIES = {
       },
       "Q03": {
         "passages": "Jeremías 4:30; Ezequiel 23:40.",
-        "evidence": "Jeremías 4:14,27-31 y Ezequiel 23:36-44,48-49 vinculan el arreglo con una conducta y finalidad concretas; 2 Reyes 9:30 no explicita la motivación de Jezabel.",
+        "evidence": "Jeremías 4:14,27-31 y Ezequiel 23:36-44,48-49 vinculan el arreglo con una conducta y finalidad concretas; 2 Reyes 9:30 no explicita la motivación de Jezabel. Los testimonios de Egipto, Levante y mundo grecorromano distinguen cuidado, identidad, estatus y creencias; no permiten inferir la motivación de cada usuario.",
         "answer": "La valoración debe atender al contexto y a la conducta, sin deducir automáticamente la intención de quien usa cosméticos. Queda por examinar modestia y ostentación.",
         "criteria": "Interpretación abierta",
         "support": 3,
