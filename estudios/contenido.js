@@ -6564,6 +6564,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.02: adorno y finalidad religiosa",
           "text": "La Biblia distingue entre los bienes materiales y su uso religioso. Los zarcillos aportados para fabricar el becerro de oro participan de un acto idolátrico; joyas de categorías semejantes se entregan voluntariamente para el tabernáculo. En Éxodo 33:4-6 Dios ordena despojarse de los adornos en una situación concreta de rebeldía y duelo. Génesis 35:2-4 vincula la renuncia a determinados objetos con la purificación de la familia de Jacob. Estos textos no establecen una prohibición universal de los aretes ni prueban que todo adorno sea moralmente indiferente. La cuestión de modestia y género se reserva para las unidades siguientes."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.03: resultado histórico y cultural",
+          "text": "Los testimonios arqueológicos, iconográficos e históricos documentan adornos auriculares en ambos sexos en contextos diversos. La categoría material del arete no determina por sí sola su asociación sexual, función religiosa ni valoración moral. La evidencia histórica contradice una exclusividad femenina universal, pero no establece una autorización bíblica general. La evaluación normativa continúa en las etapas siguientes."
         }
       ],
       "concepts": [
@@ -6590,6 +6595,37 @@ window.SN_STUDIES = {
             [
               "Adorno, idolatría y ostentación",
               "Se distingue el objeto de la finalidad, su significado cultural y la conducta que lo acompaña."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.03: dimensiones del significado cultural",
+          "headers": [
+            "Dimensión",
+            "Pregunta",
+            "Límite interpretativo"
+          ],
+          "rows": [
+            [
+              "Forma y localización",
+              "¿Es un aro de oreja, pendiente nasal, orejera expansora u otro adorno?",
+              "No se equiparan automáticamente objetos distintos."
+            ],
+            [
+              "Usuario documentado",
+              "¿Se identifica al portador mediante texto, iconografía o procedencia arqueológica?",
+              "Una pieza aislada no prueba el sexo de quien la llevaba."
+            ],
+            [
+              "Función y contexto",
+              "¿Es ornamental, ceremonial, religioso, marcador de rango o de pertenencia?",
+              "La función no se presume por su apariencia."
+            ],
+            [
+              "Convención social",
+              "¿Qué significado se atribuye al adorno en una comunidad y periodo concretos?",
+              "No demuestra una clasificación invariable ni un mandato divino."
             ]
           ]
         }
@@ -6775,6 +6811,73 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Contexto cultural inicial",
           "text": "Los relatos contienen ejemplos de joyas como regalos, botín, ofrendas y bienes asociados a purificación o idolatría. No se ha establecido todavía la distribución histórica del adorno según sexo, región, periodo o posición social. No se proyecta una convención contemporánea sobre todo el mundo antiguo."
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.03: testimonios históricos del mundo bíblico",
+          "headers": [
+            "Contexto",
+            "Evidencia documentada",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Egipto, Reino Nuevo, dinastía XVIII",
+              "Grand Egyptian Museum, Festival Earrings (GEM 486): registra uso en hombres, mujeres y niños. Brooklyn Museum, ficha 3127: documenta adornos auriculares de personas de alto rango de ambos sexos.",
+              "El uso de Tutankamón después de la pubertad es discutido; no se presupone que los objetos fueran llevados por él en la edad adulta. No representa automáticamente a Israel."
+            ],
+            [
+              "Asiria, ca. 721–705 a. C.",
+              "Metropolitan Museum, 33.16.2: relieve de Khorsabad de un cortesano varón, posiblemente eunuco, con pendiente; la ficha compara piezas de tumbas de mujeres reales de Nimrud.",
+              "Identifica un contexto de corte y rango; no toda la población. No se equipara la condición del cortesano con una identidad contemporánea."
+            ],
+            [
+              "Persia aqueménida, siglos VI–IV a. C.",
+              "Metropolitan Museum, 1995.180a,b: pendientes de oro de tipo representado en varones en Susa y Persépolis; Encyclopaedia Iranica describe portadores de lanzas con aretes y otros adornos.",
+              "La comparación iconográfica no identifica al propietario de cada pieza ni demuestra que todos los varones persas los usaran."
+            ],
+            [
+              "Mundo romano imperial",
+              "Metropolitan Museum, ficha 250983: pendientes de oro y perlas de tipo crotalia particularmente populares entre mujeres romanas. Su ensayo Luxury Arts of Rome contextualiza la joyería de élite y la exhibición de riqueza.",
+              "No prueba exclusividad femenina en todo el imperio ni determina por sí solo el sentido de las exhortaciones apostólicas."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.03: contrastes fuera del mundo bíblico",
+          "headers": [
+            "Contexto",
+            "Evidencia documentada",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Costa norte del Perú, cultura mochica, 1–800 d. C.",
+              "Museo Larco, Narigueras escultóricas Mochica y Orejeras de oro Mochica: documenta ornamentos de nariz y oreja en varones de élite y mujeres de alto rango, incluidas sacerdotisas.",
+              "Las orejeras antiguas no son materialmente idénticas al arete moderno; algunas tenían funciones rituales y de estatus. No se extrapola al Perú actual."
+            ],
+            [
+              "Europa renacentista, ca. 1590",
+              "Royal Collection Trust, Portrait of a Man, RCIN 406192: retrato de varón con pendiente en oreja derecha. El estudio de Thomas Weller (2019) documenta que determinados observadores españoles atribuían a adornos de extranjeros significados religiosos.",
+              "Una representación de época no establece una frecuencia poblacional. La atribución histórica de protestantismo por apariencia no demuestra la fe del portador."
+            ],
+            [
+              "África occidental y septentrional, mediados del siglo XX",
+              "Smithsonian, National Museum of African Art, fichas 2002-20-21 y 2002-20-22: joyas tuareg catalogadas como masculinas y descripción de ornamentación festiva en hombres y mujeres.",
+              "El contexto ceremonial no equivale a uso cotidiano generalizado."
+            ],
+            [
+              "Occidente, siglos XIX–XX y época reciente",
+              "Rijksmuseum, The jewel for the man: describe la asociación predominantemente femenina de la joyería en esos siglos y su presencia reciente en moda masculina.",
+              "Síntesis curatorial, no encuesta de prevalencia ni clasificación universal contemporánea."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.03: alcance de la evidencia histórica",
+          "text": "El relieve asirio y las representaciones persas permiten distinguir evidencia de uso de la mera existencia de una pieza. El contraste romano documenta un caso de fuerte asociación femenina, no una exclusividad mundial. Los ejemplos peruanos, europeos y tuareg son comparaciones culturales posteriores, no fuentes directas del contexto israelita. No se ha realizado un inventario exhaustivo de todas las épocas, regiones o clases sociales."
         }
       ],
       "exegesis": [
@@ -6827,6 +6930,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.02: la prohibición de idolatría en ambos Testamentos",
           "text": "Éxodo 20:3-5 provee el marco normativo del becerro. Pablo cita Éxodo 32:6 en 1 Corintios 10:7 y ordena huir de la idolatría en 10:14. La aplicación apostólica explícita condena la idolatría, no el uso ordinario de joyas. Esta observación no resuelve todavía todos los posibles significados religiosos de adornos particulares ni la cuestión del género."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.03: relación con los fundamentos bíblicos ya examinados",
+          "text": "Éxodo 32:2-3 menciona explícitamente a hijos e hijas; Jueces 8:24-26 registra zarcillos asociados a ismaelitas; Ezequiel 16:12 presenta un adorno auricular en una personificación femenina. La evidencia material comparada hace históricamente plausible la diversidad de usos que describen esos textos. No constituye confirmación arqueológica directa de los acontecimientos particulares narrados ni permite inferir la aprobación moral de sus protagonistas."
         }
       ],
       "evidence": [
@@ -6896,6 +7004,42 @@ window.SN_STUDIES = {
               "Convergencia de los contextos; no resuelve aún modestia ni género."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.03: evaluación de evidencias históricas y normativas",
+          "headers": [
+            "Afirmación",
+            "Grado o criterio",
+            "Justificación"
+          ],
+          "rows": [
+            [
+              "Existió uso masculino y femenino de adornos auriculares en culturas antiguas.",
+              "5/5 para los testimonios documentados",
+              "Fuentes museográficas e iconográficas y textos bíblicos; no es una afirmación de universalidad."
+            ],
+            [
+              "El arete ha sido exclusivamente femenino en todas las culturas.",
+              "Contradicha históricamente",
+              "Los casos masculinos documentados refutan la universalidad."
+            ],
+            [
+              "Un arete moderno es equivalente a toda orejera antigua.",
+              "1/5",
+              "Diferencias de forma, función y contexto."
+            ],
+            [
+              "La historia demuestra que todo uso de aretes está permitido por Dios.",
+              "C05 · 1/5 para esa inferencia aislada",
+              "La evidencia descriptiva no constituye permiso normativo."
+            ],
+            [
+              "La aplicación requiere distinguir objeto, convención y conducta.",
+              "C06 · 4/5 como método",
+              "Convergencia de las evidencias históricas y resultados de SN-003.01–02; no es dictamen final."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -6908,6 +7052,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Conclusión de SN-003.02",
           "text": "Los pasajes examinados no demuestran que los aretes sean intrínsecamente idolátricos o que su uso ordinario constituya automáticamente pecado. Sí condenan expresamente la idolatría y documentan una orden divina de retirar adornos en el contexto específico de Horeb. La ofrenda de joyas y el uso figurado de adornos como dones permiten distinguir la categoría material de su finalidad religiosa. No se establece una permisión universal ni se cierra la pregunta sobre género. Se mantiene la reserva acerca de la función precisa de los zarcillos de Génesis 35:4 y el alcance temporal de Éxodo 33:6."
+        },
+        {
+          "kind": "text",
+          "label": "Conclusión de SN-003.03",
+          "text": "La evidencia bíblica y extrabíblica documenta usos masculinos y femeninos de adornos auriculares. No se sostiene la tesis de una exclusividad femenina intrínseca y universal. El significado particular de un arete puede variar con su diseño, contexto, función y convención local. El hecho histórico de que una práctica exista no demuestra su legitimidad ante Dios; corresponde continuar con la evaluación de los textos neotestamentarios de modestia, adorno y ostentación y, posteriormente, Deuteronomio 22:5."
         }
       ],
       "sources": [
@@ -7016,6 +7165,73 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.02: alcance y reservas documentales",
           "text": "Se consultaron diez capítulos en Reina-Valera 1909 y fuentes léxicas e interlineales públicas selectivas. No se inspeccionaron los archivos privados de las diez Biblias, las ediciones originales, Strong español, Interlineal LBLA ni los comentarios de SN; no se atribuye a ellos un cotejo no realizado. Se recomienda una sola conciliación selectiva de los pasajes de SN-003.01–02 mediante los recursos privados disponibles, sin reprocesar ni corregir la biblioteca general. La discusión de ostentación permanece para SN-003.04."
+        },
+        {
+          "kind": "links",
+          "label": "SN-003.03: fuentes históricas y museográficas",
+          "items": [
+            {
+              "title": "Grand Egyptian Museum. Festival Earrings, GEM 486.",
+              "url": "https://gem.eg/en/collection/artefacts/festival-earrings"
+            },
+            {
+              "title": "Brooklyn Museum. Ficha de colección 3127 (descripción indexada).",
+              "url": "https://opencollection.brooklynmuseum.org/objects/3127"
+            },
+            {
+              "title": "The Metropolitan Museum of Art. Head of a beardless royal attendant, possibly a eunuch, 33.16.2.",
+              "url": "https://www.metmuseum.org/art/collection/search/322896"
+            },
+            {
+              "title": "The Metropolitan Museum of Art. Earrings, Achaemenid, 1995.180a,b.",
+              "url": "https://www.metmuseum.org/art/collection/search/327506"
+            },
+            {
+              "title": "Encyclopaedia Iranica. Persepolis.",
+              "url": "https://www.iranicaonline.org/articles/persepolis/"
+            },
+            {
+              "title": "The Metropolitan Museum of Art. Gold and pearl earring.",
+              "url": "https://www.metmuseum.org/art/collection/search/250983"
+            },
+            {
+              "title": "The Metropolitan Museum of Art. Luxury Arts of Rome.",
+              "url": "https://www.metmuseum.org/it/essays/luxury-arts-of-rome"
+            },
+            {
+              "title": "Museo Larco. Narigueras escultóricas Mochica.",
+              "url": "https://www.museolarco.org/exposicion/exposicion-permanente/exposicion-en-linea/galeria-de-oro-y-joyas-del-antiguo-peru/narigueras-escultoricas-mochica/"
+            },
+            {
+              "title": "Museo Larco. Orejeras de oro Mochica.",
+              "url": "https://www.museolarco.org/exposicion/exposicion-permanente/exposicion-en-linea/galeria-de-oro-y-joyas-del-antiguo-peru/orejeras-de-oro-mochica/"
+            },
+            {
+              "title": "Royal Collection Trust. Portrait of a Man, ca. 1590, RCIN 406192.",
+              "url": "https://www.rct.uk/collection/406192/portrait-of-a-man"
+            },
+            {
+              "title": "Weller, Thomas (2019). He knows them by their dress: Dress and Otherness in Early Modern Spain. En Dress and Cultural Difference in Early Modern Europe, pp. 52–72. De Gruyter.",
+              "url": "https://www.degruyterbrill.com/document/doi/10.1515/9783110635942/html"
+            },
+            {
+              "title": "Smithsonian Institution. Earrings, ficha 2002-20-21.",
+              "url": "https://collections.si.edu/search/detail/edanmdm%3Anmafa_2002-20-21?print=yes"
+            },
+            {
+              "title": "Smithsonian Institution. Earrings, ficha 2002-20-22.",
+              "url": "https://collections.si.edu/search/detail/edanmdm%3Anmafa_2002-20-22?fq=object_type%3A%22Jewelry%22&hlterm=%26quot%3BTuaregs%26quot%3B&q=%22Tuaregs%22&record=4"
+            },
+            {
+              "title": "Rijksmuseum. The jewel for the man.",
+              "url": "https://www.rijksmuseum.nl/nl/story/the-jewel-for-the-man"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.03: cobertura y reservas documentales",
+          "text": "Se emplearon fichas museográficas, una síntesis enciclopédica y referencias de investigación histórica pública. Algunas fichas y el estudio de Weller se consultaron mediante extractos indexados, no mediante inspección integral de los objetos o del texto completo. Se reutiliza la cobertura anterior de 40 versículos en 11 capítulos, sin añadir coordenadas nuevas. La revisión selectiva de los recursos privados de SN permanece pendiente; no se realizó ninguna corrección general del interlineal. No se dispone de una encuesta representativa del uso contemporáneo de aretes en el Perú. La reconstrucción es comparativa y no exhaustiva."
         }
       ],
       "positions": [
@@ -7049,6 +7265,37 @@ window.SN_STUDIES = {
               "Respaldo sólido como método; no autoriza toda práctica ni decide por sí mismo el uso masculino o femenino."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.03: contraste de hipótesis culturales",
+          "headers": [
+            "Hipótesis",
+            "Evaluación",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Todo arete es femenino por naturaleza y en toda cultura.",
+              "Contradicha como afirmación histórica universal por testimonios egipcios, asirios, persas y europeos de uso masculino.",
+              "No demuestra que todo diseño sea socialmente compartido."
+            ],
+            [
+              "Una convención local siempre expresa una norma divina.",
+              "Insuficiente: las convenciones varían según periodo y comunidad.",
+              "La cultura puede informar la aplicación contextual, pero no establece por sí sola autoridad bíblica."
+            ],
+            [
+              "Si una cultura admite una práctica, Dios necesariamente la aprueba.",
+              "Insuficiente: los usos religiosos y sociales tienen funciones diferentes y deben evaluarse mediante las Escrituras.",
+              "La diversidad histórica no demuestra permiso general."
+            ],
+            [
+              "El significado de un adorno depende de su forma, uso y contexto.",
+              "Respaldada por la evidencia histórica comparada.",
+              "La valoración normativa se reserva para los principios bíblicos de modestia y diferenciación sexual."
+            ]
+          ]
         }
       ],
       "hermeneutics": [
@@ -7056,14 +7303,19 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.02: distinción entre descripción, mandato y aplicación",
           "text": "Un relato de entrega de joyas no constituye una orden de llevarlas; un relato de su uso idolátrico tampoco constituye una prohibición universal de su forma. Una orden situada, como Éxodo 33:5, conserva su autoridad como Escritura, pero su aplicación general exige justificar su alcance. En 1 Corintios 10:7,14 la continuidad de la prohibición de idolatría se expresa directamente. No se deduce de ella una prohibición de los aretes por género. Se evita atribuir automáticamente idolatría o piedad a una persona por su apariencia."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.03: límites de la aplicación cultural",
+          "text": "Se distingue una categoría física de adorno de su significado social y de una norma moral. Ni el número de aretes, ni la oreja en que se llevan, ni su sola forma permiten establecer automáticamente las intenciones, orientación sexual, convicciones religiosas o condición espiritual del usuario. Una convención contemporánea debe acreditarse en el contexto relevante y no universalizarse a partir de ejemplos de moda. Se mantiene la prohibición de idolatría examinada en SN-003.02 y se reserva el análisis normativo de Deuteronomio 22:5 y los textos de modestia."
         }
       ]
     },
     "subquestions": {
       "Q01": {
         "passages": "Éxodo 32:2-3; Jueces 8:24-26; Ezequiel 16:11-13; Éxodo 35:22; Génesis 35:4; 24:22,30,47.",
-        "evidence": "Mención explícita de hijos e hijas en Éxodo 32:2; contexto cultural masculino en Jueces 8:24; distinción entre nariz y oreja en Génesis 24:47 y Ezequiel 16:12.",
-        "answer": "Se documenta el uso de adornos auriculares en ambos sexos. La valoración normativa continúa abierta.",
+        "evidence": "Mención explícita de hijos e hijas en Éxodo 32:2; contexto cultural masculino en Jueces 8:24; distinción entre nariz y oreja en Génesis 24:47 y Ezequiel 16:12. La evidencia museográfica de Egipto, Asiria y Persia confirma que los adornos auriculares masculinos existían en culturas del mundo antiguo; no certifica el uso de cada objeto ni la práctica de todo Israel.",
+        "answer": "Se documenta el uso de adornos auriculares en ambos sexos. La exclusividad femenina universal queda contradicha históricamente; la valoración normativa continúa abierta.",
         "criteria": "C07 · Interpretación abierta respecto de la aplicación",
         "support": 5,
         "supportReason": "5/5 para la mención textual de ambos sexos en Éxodo 32:2; no para una autorización contemporánea."
