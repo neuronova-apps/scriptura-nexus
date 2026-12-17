@@ -6559,6 +6559,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-003.01: resultado inicial",
           "text": "Los relatos bíblicos documentan adornos de oreja asociados tanto a mujeres como a varones. Éxodo 32:2 menciona expresamente a los hijos junto a las mujeres y las hijas. Jueces 8:24 aporta evidencia del uso masculino en el contexto ismaelita, mientras Ezequiel 16:12 utiliza los aretes como imagen del adorno de Jerusalén. La existencia de estos usos no constituye por sí sola una aprobación normativa. Se mantiene abierta la valoración cristiana hasta examinar idolatría, modestia, distinción sexual y el alcance de los mandatos."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.02: adorno y finalidad religiosa",
+          "text": "La Biblia distingue entre los bienes materiales y su uso religioso. Los zarcillos aportados para fabricar el becerro de oro participan de un acto idolátrico; joyas de categorías semejantes se entregan voluntariamente para el tabernáculo. En Éxodo 33:4-6 Dios ordena despojarse de los adornos en una situación concreta de rebeldía y duelo. Génesis 35:2-4 vincula la renuncia a determinados objetos con la purificación de la familia de Jacob. Estos textos no establecen una prohibición universal de los aretes ni prueban que todo adorno sea moralmente indiferente. La cuestión de modestia y género se reserva para las unidades siguientes."
         }
       ],
       "concepts": [
@@ -6635,6 +6640,72 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Alcance de lectura",
           "text": "Se examinan 13 versículos únicos en seis capítulos. Éxodo 32:1,4-8; Jueces 8:27; Génesis 35:1-3; Ezequiel 16:8-10,14-17 se consultan como contexto y no se añaden al recuento de versículos analizados."
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.02: nuevos fundamentos y relaciones",
+          "headers": [
+            "Pasajes añadidos",
+            "Relación y aporte",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Génesis 35:2-3",
+              "Directa contextual con 35:4: abandono de dioses ajenos, purificación, cambio de vestidos y preparación para Betel.",
+              "No se expresa una prohibición permanente de todos los adornos."
+            ],
+            [
+              "Éxodo 32:4,6,8",
+              "Directa contextual con 32:2-3: fabricación, celebración y adoración del becerro; Dios identifica el apartamiento de su mandato.",
+              "No se identifica llevar aretes como el acto de idolatría."
+            ],
+            [
+              "Éxodo 33:4-6",
+              "Directa temática con el episodio anterior: duelo, orden divina de quitar los adornos y cumplimiento desde Horeb.",
+              "La orden es explícita; su situación y alcance temporal no equivalen a un precepto universal."
+            ],
+            [
+              "Éxodo 35:21,29",
+              "Directa contextual con 35:22: voluntad de ofrecer bienes para la obra ordenada por Dios.",
+              "La recepción de joyas como materiales no ordena llevarlas."
+            ],
+            [
+              "Jueces 8:27",
+              "Directa contextual con 8:24-26: el efod elaborado con el botín se convierte en tropiezo.",
+              "El relato no atribuye la idolatría a la forma de los zarcillos."
+            ],
+            [
+              "Ezequiel 16:15-19",
+              "Directa contextual con 16:11-13: confianza en la belleza y desvío de los bienes recibidos hacia imágenes y culto infiel.",
+              "Metáfora de la infidelidad de Jerusalén; no ley de joyería."
+            ],
+            [
+              "Números 31:50-54",
+              "Directa léxica con Ezequiel 16:12 mediante עגיל; ofrenda de objetos de oro, recibida y llevada al tabernáculo como memoria.",
+              "Ofrenda de bienes del botín, no prueba de su uso personal ni norma general de expiación cristiana."
+            ],
+            [
+              "Oseas 2:13",
+              "Directa temática: adornos en la imagen profética de Israel que sigue a los baales y olvida a Dios.",
+              "La condena se refiere al conjunto de la infidelidad cultual; no se aísla una prohibición del adorno."
+            ],
+            [
+              "Éxodo 20:3-5",
+              "Indirecta normativa respecto de los aretes; directa temática con el becerro de oro.",
+              "Prohibición de otros dioses, fabricación de imágenes en el contexto del mandamiento y su culto; no clasificación de joyas ordinarias."
+            ],
+            [
+              "1 Corintios 10:7,14",
+              "Directa intertextual con Éxodo 32:6 en 10:7; mandato de apartarse de la idolatría en 10:14.",
+              "Pablo no formula una prohibición de los aretes en estos versículos."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Cobertura de SN-003.02",
+          "text": "Se añaden 27 versículos únicos (25 del Antiguo Testamento y dos del Nuevo Testamento), distribuidos en diez capítulos. Se reutilizan los 13 versículos de SN-003.01 sin duplicarlos: cobertura acumulada, 40 versículos en once capítulos. Éxodo 33:1-3, Éxodo 35:4-9, Números 31:48-49 y Oseas 2:8 se consultan como contexto, no como nuevos versículos analizados."
         }
       ],
       "linguistic": [
@@ -6666,6 +6737,37 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Contraste de localización",
           "text": "Génesis 24:47 y Ezequiel 16:12 permiten distinguir el pendiente nasal del adorno de oreja. Éxodo 32:2-3 explicita la localización auricular. Jueces 8:24 no precisa anatómicamente el lugar en la misma forma; la lectura de zarcillos de oreja es la interpretación léxica probable. Se usa BDB como contraste público, no como sustituto de la revisión de las ediciones originales de SN."
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.02: continuidad y diferencias del vocabulario",
+          "headers": [
+            "Lema y código",
+            "Referencias",
+            "Observación"
+          ],
+          "rows": [
+            [
+              "נֶזֶם · H5141",
+              "Génesis 35:4; Éxodo 32:2-3; 35:22; Jueces 8:24-26",
+              "Mismo lema en episodios de diferente finalidad. La localización auricular se explicita en Génesis 35:4 y Éxodo 32:2-3; no en todas las demás ocurrencias."
+            ],
+            [
+              "עָגִיל · H5694",
+              "Números 31:50; Ezequiel 16:12",
+              "Aro o adorno, expresamente auricular en Ezequiel. Números lo enumera entre objetos de oro entregados como ofrenda."
+            ],
+            [
+              "עֲדִי · H5716",
+              "Éxodo 33:4-6; Ezequiel 16:11",
+              "Sustantivo colectivo de adornos. No equivale exclusivamente a aretes. BDB registra usos relativos a varones y mujeres. El sustantivo por sí solo no establece un juicio moral."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Criterio de contraste léxico",
+          "text": "Se contrastó el término עֲדִי con BDB y la concordancia pública, y las expresiones de Éxodo 35:22 y Números 31:50 con interlineales hebreos públicos. No se convierte la traducción de un lema en una clasificación automática de todos los objetos ni de sus portadores. Oseas 2:13 en la numeración española usual corresponde a 2:15 en la numeración hebrea; se conserva esta advertencia para el cotejo privado posterior."
         }
       ],
       "historical": [
@@ -6690,6 +6792,41 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Ezequiel 16:11-13",
           "text": "La imagen de Jerusalén adornada expresa el beneficio recibido. La posterior infidelidad de la ciudad debe distinguirse de la descripción de sus dones. No se deduce una regla universal de uso de joyas a partir de una metáfora."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.02: Génesis 35:2-4, purificación antes de Betel",
+          "text": "Jacob ordena abandonar los dioses ajenos, purificarse y cambiar de vestidos; la familia entrega también los adornos de oreja. El texto no explica separadamente la razón de entregar los zarcillos. Es plausible que algunos estuvieran vinculados a prácticas religiosas ajenas o a una renuncia de bienes en aquella situación, pero no se demuestra que todos fueran amuletos ni que todo pendiente sea un dios ajeno. La entrega se sitúa en una acción concreta de purificación."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.02: Éxodo 32:2-8, el becerro de oro",
+          "text": "El pueblo solicita dioses, Aarón recibe los zarcillos y fabrica la imagen. En 32:8 la reprensión divina identifica su fabricación, adoración y sacrificio, junto a la atribución de la liberación a la imagen. La materia prima no se convierte en una categoría moral intrínsecamente ilícita por haber sido empleada en ese acto. Una joya efectivamente usada en idolatría sí debe evaluarse por esa participación."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.02: Éxodo 33:4-6, orden de quitar los adornos",
+          "text": "No se trata solo de una costumbre voluntaria: el versículo 5 registra una orden divina dirigida a Israel en el contexto de su obstinación. Los versículos 4 y 6 describen el duelo y el cumplimiento. La frase desde Horeb permite una lectura de continuidad en aquella etapa, pero no precisa por sí sola una duración universal para todos los creyentes. Tampoco el texto contiene una autorización explícita para volver a usar adornos; no debe inventarse una fecha de finalización."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.02: Éxodo 35:21-22,29 y Números 31:50-54",
+          "text": "La finalidad de las ofrendas contrasta con la del becerro de oro y el efod de Gedeón. En Éxodo, la voluntad de ofrecer materiales sirve a la construcción del tabernáculo ordenada por Dios. En Números, los jefes entregan objetos de oro que Moisés y Eleazar reciben y llevan al tabernáculo como memoria. Esta recepción impide identificar esas categorías materiales con objetos necesariamente idolátricos; no demuestra que se apruebe cualquier uso ornamental ni que deban llevarse."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.02: Jueces 8:24-27, del botín al tropiezo",
+          "text": "La narración distingue la recogida de zarcillos de la elaboración del efod y de la infidelidad de Israel en relación con él. No se requiere atribuir una intención inicial no expresada a Gedeón. El resultado negativo se asocia al efod y a la conducta de Israel, no a una prohibición de los aretes como clase de objeto."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.02: Ezequiel 16:11-19 y Oseas 2:13",
+          "text": "La metáfora de Jerusalén distingue los adornos presentados como dones de Dios y su utilización posterior en la infidelidad. Oseas presenta a Israel adornándose mientras sigue a sus amantes y a los baales, olvidando al Señor. Ambos textos señalan la relación entre dones, confianza desviada e idolatría; no prescriben llevar adornos ni declaran ilícitos todos los adornos."
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.02: la prohibición de idolatría en ambos Testamentos",
+          "text": "Éxodo 20:3-5 provee el marco normativo del becerro. Pablo cita Éxodo 32:6 en 1 Corintios 10:7 y ordena huir de la idolatría en 10:14. La aplicación apostólica explícita condena la idolatría, no el uso ordinario de joyas. Esta observación no resuelve todavía todos los posibles significados religiosos de adornos particulares ni la cuestión del género."
         }
       ],
       "evidence": [
@@ -6718,6 +6855,47 @@ window.SN_STUDIES = {
               "Debe examinarse la conducta y el contexto."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-003.02: evaluación provisional de evidencias",
+          "headers": [
+            "Afirmación",
+            "Criterio y grado",
+            "Fundamento y límite"
+          ],
+          "rows": [
+            [
+              "La idolatría está expresamente prohibida.",
+              "C02 · 5/5",
+              "Éxodo 20:3-5 y 1 Corintios 10:7,14."
+            ],
+            [
+              "Dios ordenó a Israel quitarse sus adornos en el episodio de Horeb.",
+              "C01 · 5/5",
+              "Éxodo 33:5, con cumplimiento en 33:6; no grado para una extensión universal."
+            ],
+            [
+              "Todo arete es necesariamente un objeto idolátrico.",
+              "C04 · 1/5",
+              "Los distintos usos de las categorías de joyas y la metáfora de Ezequiel no sostienen esa inferencia."
+            ],
+            [
+              "Todos los zarcillos entregados en Génesis 35:4 eran amuletos.",
+              "C07 · 2/5",
+              "Hipótesis posible; el texto no identifica su función específica."
+            ],
+            [
+              "La orden de Horeb obliga sin distinción a todos los cristianos.",
+              "C04 · 1/5",
+              "No se demuestra su alcance universal en los pasajes examinados."
+            ],
+            [
+              "La valoración del adorno exige examinar su función y relación con la conducta.",
+              "C06 · 4/5",
+              "Convergencia de los contextos; no resuelve aún modestia ni género."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -6725,6 +6903,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Conclusión de SN-003.01",
           "text": "El corpus inicial no sustenta la afirmación descriptiva de que los adornos de oreja se asociaran exclusivamente a mujeres. Tampoco permite concluir todavía que todo uso masculino o femenino sea lícito o ilícito. Se requiere estudiar las conductas reprobadas, los textos de modestia y la aplicación de Deuteronomio 22:5."
+        },
+        {
+          "kind": "text",
+          "label": "Conclusión de SN-003.02",
+          "text": "Los pasajes examinados no demuestran que los aretes sean intrínsecamente idolátricos o que su uso ordinario constituya automáticamente pecado. Sí condenan expresamente la idolatría y documentan una orden divina de retirar adornos en el contexto específico de Horeb. La ofrenda de joyas y el uso figurado de adornos como dones permiten distinguir la categoría material de su finalidad religiosa. No se establece una permisión universal ni se cierra la pregunta sobre género. Se mantiene la reserva acerca de la función precisa de los zarcillos de Génesis 35:4 y el alcance temporal de Éxodo 33:6."
         }
       ],
       "sources": [
@@ -6770,6 +6953,109 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Reserva documental",
           "text": "Se consultó la Reina-Valera 1909 pública y el léxico BDB difundido en línea. No se inspeccionaron los corpus privados de SN en esta unidad; su cotejo selectivo se mantiene pendiente. No se altera el interlineal ni se certifican las diez Biblias o las ediciones originales privadas."
+        },
+        {
+          "kind": "links",
+          "label": "SN-003.02: fuentes públicas de cotejo",
+          "items": [
+            {
+              "title": "Génesis 35",
+              "url": "https://ebible.org/spaRV1909/GEN35.htm"
+            },
+            {
+              "title": "Éxodo 20",
+              "url": "https://ebible.org/spaRV1909/EXO20.htm"
+            },
+            {
+              "title": "Éxodo 32",
+              "url": "https://ebible.org/spaRV1909/EXO32.htm"
+            },
+            {
+              "title": "Éxodo 33",
+              "url": "https://ebible.org/spaRV1909/EXO33.htm"
+            },
+            {
+              "title": "Éxodo 35",
+              "url": "https://ebible.org/spaRV1909/EXO35.htm"
+            },
+            {
+              "title": "Jueces 8",
+              "url": "https://ebible.org/spaRV1909/JDG08.htm"
+            },
+            {
+              "title": "Ezequiel 16",
+              "url": "https://ebible.org/spaRV1909/EZK16.htm"
+            },
+            {
+              "title": "Números 31",
+              "url": "https://ebible.org/spaRV1909/NUM31.htm"
+            },
+            {
+              "title": "Oseas 2",
+              "url": "https://ebible.org/spaRV1909/HOS02.htm"
+            },
+            {
+              "title": "1 Corintios 10",
+              "url": "https://ebible.org/spaRV1909/1CO10.htm"
+            },
+            {
+              "title": "Brown-Driver-Briggs: H5716",
+              "url": "https://biblehub.com/hebrew/5716.htm"
+            },
+            {
+              "title": "Interlineal de Éxodo 35:22",
+              "url": "https://openbible.info/labs/asv-interlinear/Exod.35"
+            },
+            {
+              "title": "Interlineal de Números 31:50",
+              "url": "https://fellowshipbook.org/en/numbers/31/50"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "SN-003.02: alcance y reservas documentales",
+          "text": "Se consultaron diez capítulos en Reina-Valera 1909 y fuentes léxicas e interlineales públicas selectivas. No se inspeccionaron los archivos privados de las diez Biblias, las ediciones originales, Strong español, Interlineal LBLA ni los comentarios de SN; no se atribuye a ellos un cotejo no realizado. Se recomienda una sola conciliación selectiva de los pasajes de SN-003.01–02 mediante los recursos privados disponibles, sin reprocesar ni corregir la biblioteca general. La discusión de ostentación permanece para SN-003.04."
+        }
+      ],
+      "positions": [
+        {
+          "kind": "table",
+          "label": "SN-003.02: interpretaciones y objeciones",
+          "headers": [
+            "Interpretación",
+            "Fundamento alegado",
+            "Evaluación"
+          ],
+          "rows": [
+            [
+              "Todo arete es intrínsecamente idolátrico.",
+              "Génesis 35:4; Éxodo 32:2-3; Oseas 2:13.",
+              "El contraste con Éxodo 35:22, Números 31:50-54 y Ezequiel 16:11-13 no sostiene esa universalización."
+            ],
+            [
+              "Éxodo 33:5 establece una prohibición perpetua de todo adorno.",
+              "Orden explícita y cumplimiento desde Horeb.",
+              "La orden contextual es indiscutible; la extensión a toda época y comunidad requiere argumento adicional."
+            ],
+            [
+              "Todo adorno es moralmente indiferente por ser un objeto material.",
+              "Distinción entre materia y uso.",
+              "Insuficiente: puede adquirir una función idolátrica, ostentosa o incompatible con otros principios bíblicos."
+            ],
+            [
+              "El sentido moral depende de la conducta y del significado comprobable del objeto en su contexto.",
+              "Convergencia de los relatos, el mandamiento y la aplicación apostólica.",
+              "Respaldo sólido como método; no autoriza toda práctica ni decide por sí mismo el uso masculino o femenino."
+            ]
+          ]
+        }
+      ],
+      "hermeneutics": [
+        {
+          "kind": "text",
+          "label": "SN-003.02: distinción entre descripción, mandato y aplicación",
+          "text": "Un relato de entrega de joyas no constituye una orden de llevarlas; un relato de su uso idolátrico tampoco constituye una prohibición universal de su forma. Una orden situada, como Éxodo 33:5, conserva su autoridad como Escritura, pero su aplicación general exige justificar su alcance. En 1 Corintios 10:7,14 la continuidad de la prohibición de idolatría se expresa directamente. No se deduce de ella una prohibición de los aretes por género. Se evita atribuir automáticamente idolatría o piedad a una persona por su apariencia."
         }
       ]
     },
@@ -6781,6 +7067,14 @@ window.SN_STUDIES = {
         "criteria": "C07 · Interpretación abierta respecto de la aplicación",
         "support": 5,
         "supportReason": "5/5 para la mención textual de ambos sexos en Éxodo 32:2; no para una autorización contemporánea."
+      },
+      "Q02": {
+        "passages": "Génesis 35:2-4; Éxodo 20:3-5; 32:2-8 (selección); 33:4-6; 35:21-22,29; Jueces 8:24-27; Ezequiel 16:11-19 (selección); Números 31:50-54; Oseas 2:13; 1 Corintios 10:7,14.",
+        "evidence": "Las categorías de joyas aparecen en contextos de infidelidad y de ofrenda; la orden de Horeb se vincula con rebeldía y duelo. Pablo aplica el episodio del becerro a la prohibición de idolatría.",
+        "answer": "El adorno no se identifica automáticamente con idolatría; su función y uso deben examinarse. Se mantiene pendiente la dimensión de ostentación hasta SN-003.04.",
+        "criteria": "C02 · Prohibición explícita de idolatría; C06 · Aplicación condicionada",
+        "support": 4,
+        "supportReason": "4/5 para la distinción contextual y 5/5 para la prohibición explícita de idolatría. No se asigna una conclusión final sobre ostentación ni género."
       }
     }
   }
