@@ -8424,7 +8424,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Respuesta inicial",
-          "text": "Los fundamentos examinados no establecen que el maquillaje sea pecado por el solo hecho de utilizarlo, ni una prohibición explícita y universal según el sexo. La aplicación es condicionada: decoro, dominio propio, carácter, veracidad, responsabilidad y fidelidad a Dios son exigencias reales. Las convenciones culturales varían y no sustituyen la evaluación bíblica; tampoco la aceptación social permite cualquier conducta. Se mantiene abierta la evaluación doctrinal y la conclusión definitiva."
+          "text": "Las fuentes confesionales ofrecen interpretaciones restrictivas y de libertad condicionada. La Escritura regula la modestia, el carácter, el dominio propio y la conducta exterior; no se ha demostrado una prohibición universal del maquillaje por el solo hecho de aplicarlo, ni por el sexo del usuario. Los argumentos basados en Jezabel, las alegorías proféticas y las restricciones apostólicas merecen examen, pero no establecen por sí solos una prohibición específica de todos los cosméticos. Las reglas comunitarias y convicciones personales se distinguen de mandatos universales. La síntesis definitiva permanece pendiente."
         }
       ],
       "concepts": [
@@ -8888,6 +8888,133 @@ window.SN_STUDIES = {
               "url": "#texto-biblico-49-4"
             }
           ]
+        },
+        {
+          "kind": "table",
+          "label": "Fundamentos para contrastar las interpretaciones confesionales · Reina-Valera 1909",
+          "headers": [
+            "Pasaje",
+            "Texto íntegro",
+            "Relación y límite"
+          ],
+          "rows": [
+            [
+              "Marcos 7:6-9",
+              "6. Y respondiendo él, les dijo: Hipócritas, bien profetizó de vosotros Isaías, como está escrito: Este pueblo con los labios me honra, mas su corazón lejos está de mí.\n7. Y en vano me honran, enseñando como doctrinas mandamientos de hombres.\n8. Porque dejando el mandamiento de Dios, tenéis la tradición de los hombres; las lavaduras de los jarros y de los vasos de beber: y hacéis otras muchas cosas semejantes.\n9. Les decía también: Bien invalidáis el mandamiento de Dios para guardar vuestra tradición.",
+              "Jesús reprueba el reemplazo de mandamientos divinos por tradiciones humanas en el conflicto sobre pureza ritual. No condena toda disciplina comunitaria."
+            ],
+            [
+              "Marcos 7:20-23",
+              "20. Mas decía, que lo que del hombre sale, aquello contamina al hombre.\n21. Porque de dentro, del corazón de los hombres, salen los malos pensamientos, los adulterios, las fornicaciones, los homicidios,\n22. Los hurtos, las avaricias, las maldades, el engaño, las desvergüenzas, el ojo maligno, las injurias, la soberbia, la insensatez.\n23. Todas estas maldades de dentro salen, y contaminan al hombre.",
+              "La contaminación moral procede del corazón y se manifiesta en conductas como maldad, engaño y soberbia. El contexto de pureza no constituye permiso irrestricto de adornos."
+            ],
+            [
+              "Colosenses 2:20-23",
+              "20. Pues si sois muertos con Cristo cuanto á los rudimentos del mundo, ¿por qué como si vivieseis al mundo, os sometéis á ordenanzas,\n21. Tales como, No manejes, ni gustes, ni aun toques,\n22. (Las cuales cosas son todas para destrucción en el uso mismo), en conformidad á mandamientos y doctrinas de hombres?\n23. Tales cosas tienen á la verdad cierta reputación de sabiduría en culto voluntario, y humildad, y en duro trato del cuerpo; no en alguna honra para el saciar de la carne.",
+              "Pablo cuestiona ordenanzas humanas y la apariencia de sabiduría de prácticas ascéticas; no invalida los mandatos apostólicos de modestia ni toda abstención voluntaria."
+            ],
+            [
+              "2 Timoteo 3:16-17",
+              "16. Toda Escritura es inspirada divinamente y útil para enseñar, para redargüir, para corregir, para instituir en justicia,\n17. Para que el hombre de Dios sea perfecto, enteramente instruído para toda buena obra.",
+              "La inspiración y utilidad formativa de las Escrituras fundamentan su autoridad para la enseñanza y corrección."
+            ],
+            [
+              "Hechos 17:11",
+              "11. Y fueron éstos más nobles que los que estaban en Tesalónica, pues recibieron la palabra con toda solicitud, escudriñando cada día las Escrituras, si estas cosas eran así.",
+              "Los bereanos examinan las Escrituras para contrastar el mensaje recibido; ejemplo de examen, no fórmula que por sí sola resuelva una controversia."
+            ],
+            [
+              "Isaías 3:16-17",
+              "16. Asimismo dice Jehová: Por cuanto las hijas de Sión se ensoberbecen, y andan cuellierguidas y los ojos descompuestos; cuando andan van danzando, y haciendo son con los pies:\n17. Por tanto, pelará el Señor la mollera de las hijas de Sión, y Jehová descubrirá sus vergüenzas.",
+              "El oráculo acusa a las hijas de Sion de altivez y describe su presentación como parte de esa conducta."
+            ],
+            [
+              "Isaías 3:18-23",
+              "18. Aquel día quitará el Señor el atavío de los calzados, y las redecillas, y las lunetas;\n19. Los collares, y los joyeles, y los brazaletes;\n20. Las escofietas, y los atavíos de las piernas, los partidores del pelo, los pomitos de olor, y los zarcillos;\n21. Los anillos, y los joyeles de las narices;\n22. Las ropas de remuda, los mantoncillos, los velos, y los alfileres;\n23. Los espejos, los pañizuelos, las gasas, y los tocados.",
+              "La retirada de adornos y prendas forma parte del juicio anunciado. La enumeración no es una prohibición universal de cada objeto."
+            ],
+            [
+              "Isaías 3:24-26",
+              "24. Y será que en lugar de los perfumes aromáticos vendrá hediondez; y desgarrón en lugar de cinta; y calvez en lugar de la compostura del cabello; y en lugar de faja ceñimiento de saco; y quemadura en vez de hermosura.\n25. Tus varones caerán á cuchillo, y tu fuerza en la guerra.\n26. Sus puertas se entristecerán y enlutarán, y ella, desamparada, sentaráse en tierra.",
+              "El contraste entre belleza y calamidad culmina en pérdida, duelo y devastación de Sion; no prescribe una lista cosmética permanente."
+            ],
+            [
+              "Apocalipsis 2:20",
+              "20. Mas tengo unas pocas cosas contra ti: porque permites aquella mujer Jezabel (que se dice profetisa) enseñar, y engañar á mis siervos, á fornicar, y á comer cosas ofrecidas á los ídolos.",
+              "El nombre Jezabel caracteriza una figura que induce a inmoralidad e idolatría. El texto no menciona pintura ocular."
+            ],
+            [
+              "Apocalipsis 17:4-6",
+              "4. Y la mujer estaba vestida de púrpura y de escarlata, y dorada con oro, y adornada de piedras preciosas y de perlas, teniendo un cáliz de oro en su mano lleno de abominaciones, y de la suciedad de su fornicación;\n5. Y en su frente un nombre escrito: MISTERIO, BABILONIA LA GRANDE, LA MADRE DE LAS FORNICACIONES Y DE LAS ABOMINACIONES DE LA TIERRA.\n6. Y vi la mujer embriagada de la sangre de los santos, y de la sangre de los mártires de Jesús: y cuando la vi, quedé maravillado de grande admiración.",
+              "La mujer de Babilonia lleva materiales preciosos en una representación de corrupción, idolatría y violencia. No se atribuye maldad intrínseca al oro, perlas o pigmentos."
+            ],
+            [
+              "Apocalipsis 19:7-8",
+              "7. Gocémonos y alegrémonos y démosle gloria; porque son venidas las bodas del Cordero, y su esposa se ha aparejado.\n8. Y le fué dado que se vista de lino fino, limpio y brillante: porque el lino fino son las justificaciones de los santos.",
+              "El lino fino de la esposa del Cordero representa las acciones justas de los santos. La imagen no es una orden de excluir todo adorno."
+            ],
+            [
+              "Apocalipsis 21:2",
+              "2. Y yo Juan vi la santa ciudad, Jerusalem nueva, que descendía del cielo, de Dios, dispuesta como una esposa ataviada para su marido.",
+              "La nueva Jerusalén se presenta como esposa preparada y adornada; el sentido figurado es favorable, sin autorización de todo uso material."
+            ],
+            [
+              "Apocalipsis 21:18-21",
+              "18. Y el material de su muro era de jaspe: mas la ciudad era de oro puro, semejante al vidrio limpio.\n19. Y los fundamentos del muro de la ciudad estaban adornados de toda piedra preciosa. El primer fundamento era jaspe; el segundo, zafiro; el tercero, calcedonia; el cuarto, esmeralda;\n20. El quinto, sardónica; el sexto, sardio; el séptimo, crisólito; el octavo, berilo; el nono, topacio; el décimo, crisopraso; el undécimo, jacinto; el duodécimo, amatista.\n21. Y las doce puertas eran doce perlas, en cada una, una; cada puerta era de una perla. Y la plaza de la ciudad era de oro puro como vidrio trasparente.",
+              "La ciudad se describe con oro, piedras preciosas y perlas. La reutilización positiva de estos materiales cuestiona una condena intrínseca derivada de Apocalipsis 17."
+            ],
+            [
+              "1 Juan 2:15-17",
+              "15. No améis al mundo, ni las cosas que están en el mundo. Si alguno ama al mundo, el amor del Padre no está en él.\n16. Porque todo lo que hay en el mundo, la concupiscencia de la carne, y la concupiscencia de los ojos, y la soberbia de la vida, no es del Padre, mas es del mundo.\n17. Y el mundo se pasa, y su concupiscencia; mas el que hace la voluntad de Dios, permanece para siempre.",
+              "La exhortación contra los deseos desordenados y la soberbia del mundo es normativa; no identifica cada moda o cosmético como mundanalidad por definición."
+            ]
+          ]
+        },
+        {
+          "kind": "links",
+          "label": "Capítulos completos de la contrastación confesional",
+          "items": [
+            {
+              "title": "Leer Marcos 7",
+              "url": "#texto-biblico-41-7"
+            },
+            {
+              "title": "Leer Colosenses 2",
+              "url": "#texto-biblico-51-2"
+            },
+            {
+              "title": "Leer 2 Timoteo 3",
+              "url": "#texto-biblico-55-3"
+            },
+            {
+              "title": "Leer Hechos 17",
+              "url": "#texto-biblico-44-17"
+            },
+            {
+              "title": "Leer Isaías 3",
+              "url": "#texto-biblico-23-3"
+            },
+            {
+              "title": "Leer Apocalipsis 2",
+              "url": "#texto-biblico-66-2"
+            },
+            {
+              "title": "Leer Apocalipsis 17",
+              "url": "#texto-biblico-66-17"
+            },
+            {
+              "title": "Leer Apocalipsis 19",
+              "url": "#texto-biblico-66-19"
+            },
+            {
+              "title": "Leer Apocalipsis 21",
+              "url": "#texto-biblico-66-21"
+            },
+            {
+              "title": "Leer 1 Juan 2",
+              "url": "#texto-biblico-62-2"
+            }
+          ]
         }
       ],
       "linguistic": [
@@ -9181,6 +9308,21 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Romanos 14 y Efesios 4:25: conciencia y veracidad",
           "text": "Romanos 14 aborda disputas sobre alimentos y días. Su aplicación al maquillaje es analógica y depende de que la práctica no contradiga un mandato. Se puede abstener por conciencia y respetar a quien llega a otra convicción sin imponer la preferencia como norma universal. El tropiezo debe distinguirse del simple desacuerdo. Efesios 4:25 exige verdad; una base facial o el camuflaje de una cicatriz no es automáticamente una mentira. La representación escénica conocida y el engaño intencional con perjuicio no son equivalentes. La finalidad no justifica medios contrarios a la ética bíblica."
+        },
+        {
+          "kind": "text",
+          "label": "Autoridad bíblica, tradiciones y abstenciones",
+          "text": "2 Timoteo 3:16-17 afirma la inspiración y suficiencia formativa de las Escrituras para las buenas obras; Hechos 17:11 presenta la recepción examinada del mensaje. Marcos 7:6-9 critica tradiciones que desplazan mandatos divinos en un conflicto sobre pureza, y 7:20-23 localiza la contaminación moral en el corazón. Colosenses 2:20-23 cuestiona ordenanzas humanas y prácticas ascéticas que ofrecen apariencia de sabiduría sin resolver el problema de la carne. No se concluye que toda tradición o abstención sea ilegítima. Se exige distinguir mandatos de Dios, inferencias justificadas y compromisos comunitarios."
+        },
+        {
+          "kind": "text",
+          "label": "Isaías 3:16-26: altivez y juicio de Sion",
+          "text": "La acusación de altivez en 16-17 enmarca el catálogo de objetos y prendas de 18-23. La pérdida de belleza y seguridad en 24-26 forma parte del juicio colectivo. No se minimiza la crítica a la exhibición de riqueza y soberbia; tampoco se convierte automáticamente cada prenda enumerada en un objeto prohibido a perpetuidad. El pasaje no menciona inequívocamente la pintura ocular como una categoría normativa autónoma."
+        },
+        {
+          "kind": "text",
+          "label": "Apocalipsis y las imágenes de adorno",
+          "text": "Apocalipsis 2:20 emplea el nombre Jezabel para caracterizar a una figura que induce a inmoralidad e idolatría, no para censurar el maquillaje. Apocalipsis 17:4-6 relaciona el lujo de Babilonia con corrupción y violencia; 19:7-8 identifica el lino de la esposa con acciones justas; 21:2 presenta la ciudad como esposa adornada y 21:18-21 describe oro, piedras y perlas. El contraste impide atribuir una única carga moral intrínseca a los materiales. Las imágenes no prueban una autorización literal de todo adorno ni una prohibición cosmética. 1 Juan 2:15-17 permite identificar la mundanalidad moral por los deseos y la soberbia, no por una definición automática de cada moda."
         }
       ],
       "evidence": [
@@ -9358,6 +9500,52 @@ window.SN_STUDIES = {
               "No se atribuyen motivaciones o condición espiritual por apariencia."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "Evaluación de las posiciones doctrinales",
+          "headers": [
+            "Proposición",
+            "Respaldo",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Los mandatos bíblicos de modestia y dominio propio obligan a los cristianos.",
+              "Muy sólido · mandato expreso.",
+              "No se identifican con una sola lista denominacional de cosméticos."
+            ],
+            [
+              "La abstención de maquillaje está documentada como norma ministerial en UPCI.",
+              "Muy sólido · constatación documental.",
+              "No equivale a una prohibición bíblica expresa ni representa a todos los pentecostales."
+            ],
+            [
+              "El Manual adventista de 2025 prohíbe todos los cosméticos.",
+              "Insuficiente · contradice la calificación del texto.",
+              "El manual exige evitar los incompatibles con modestia y buen gusto."
+            ],
+            [
+              "Los relatos y las imágenes apocalípticas prueban una prohibición universal del maquillaje.",
+              "Insuficiente · extensión no demostrada.",
+              "Los contextos identifican conductas y símbolos; no todos sus elementos son mandatos."
+            ],
+            [
+              "El maquillaje masculino es universalmente pecado por la sola diferencia cultural.",
+              "Insuficiente · aplicación no demostrada.",
+              "Se mantiene la obligación de examinar diferenciación, conducta y contexto."
+            ],
+            [
+              "La libertad de conciencia autoriza cualquier uso.",
+              "Insuficiente · desconoce límites normativos.",
+              "La conciencia no neutraliza la idolatría, mentira ni conductas contrarias a los mandatos."
+            ],
+            [
+              "La aplicación condicionada permite discernir sin imponer mandatos no demostrados.",
+              "Sólido · convergencia hermenéutica.",
+              "No es permiso explícito universal; la integración definitiva queda pendiente."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -9385,6 +9573,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Hallazgo de la aplicación contemporánea",
           "text": "La documentación distingue finalidades estéticas, funcionales, profesionales y sociales. Deuteronomio 22:5 y 1 Corintios 11:2-16 plantean cuestiones de diferenciación y presentación que requieren una aplicación hermenéutica, pero no nombran cosméticos. No se demuestra una prohibición universal del maquillaje por sexo ni un permiso incondicional. La conciencia y la cultura deben examinarse a la luz de los mandatos bíblicos, sin atribuir identidad, intención ni condición espiritual por la sola apariencia."
+        },
+        {
+          "kind": "text",
+          "label": "Hallazgo de la contrastación confesional",
+          "text": "El análisis permite distinguir prohibiciones y mandatos bíblicos expresos, interpretaciones restrictivas, aplicaciones condicionadas y compromisos eclesiales. No se ha demostrado que las menciones negativas de pintura ocular, los símbolos de Babilonia o las restricciones de adorno constituyan una prohibición universal de cosméticos. La libertad cristiana no autoriza cualquier conducta. Las posiciones denominacionales se documentan respetando sus diferencias y sin convertirlas en criterios de salvación. Se reserva la respuesta definitiva para la integración final."
         }
       ],
       "sources": [
@@ -9689,6 +9882,61 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Límites de la documentación contemporánea",
           "text": "La FDA se utiliza únicamente para delimitar la categoría de productos en su contexto estadounidense, no como norma peruana. Las fuentes dermatológicas ilustran usos de camuflaje, no prescriben tratamientos ni justifican una norma moral. Se consultaron los resúmenes de Jung, el estudio de aceptación de maquillaje masculino y Massey, y la descripción editorial de Stage Makeup. No se dispone de datos representativos de Perú o Ucayali. No se efectuó cotejo independiente de los recursos privados."
+        },
+        {
+          "kind": "links",
+          "label": "Fuentes de contrastación doctrinal y confesional",
+          "items": [
+            {
+              "title": "1. UPCI · Holiness, Holiness and Make-Up, p. 3",
+              "url": "https://upci.org/wp-content/uploads/2022/10/Holiness.pdf#page=3"
+            },
+            {
+              "title": "2. UPCI · Ministerial Code of Ethics, pp. 9-10, documento de 2026",
+              "url": "https://upci.org/wp-content/uploads/2026/03/Ministerial-Code-of-Ethics.pdf#page=10"
+            },
+            {
+              "title": "3. General Conference of Seventh-day Adventists · Church Manual, edición 2025, p. 159",
+              "url": "https://gc.adventist.org/wp-content/uploads/2025/10/Seventh-day_Adventist_Church_Manual-2025-10-13.pdf#page=159"
+            },
+            {
+              "title": "4. Iglesia Adventista · creencia fundamental 22, conducta cristiana",
+              "url": "https://adventist.org/beliefs/official/christian-behavior"
+            },
+            {
+              "title": "5. United Church of God · Does the Bible teach it is wrong for women to wear makeup? (2010)",
+              "url": "https://www.ucg.org/learn/bible-questions-and-answers/does-bible-teach-it-wrong-women-wear-makeup"
+            },
+            {
+              "title": "6. Orthodox Presbyterian Church · Westminster Confession of Faith, capítulos 1 y 20",
+              "url": "https://www.opc.org/wcf.html"
+            },
+            {
+              "title": "7. Catecismo de la Iglesia Católica · 2521-2524",
+              "url": "https://www.vatican.va/archive/catechism_sp/p3s2c2a9_sp.html"
+            },
+            {
+              "title": "8. John Wesley · Notes on 1 Timothy, cap. 2",
+              "url": "https://wesley.nnu.edu/john-wesley/john-wesleys-notes-on-the-bible/notes-on-st-pauls-first-epistle-to-timothy/"
+            },
+            {
+              "title": "9. John Wesley · Notes on 1 Peter, cap. 3",
+              "url": "https://wesley.nnu.edu/john-wesley/john-wesleys-notes-on-the-bible/notes-on-the-first-epistle-general-of-st-peter/"
+            },
+            {
+              "title": "10. Samuele Bacchiocchi · What Shall I Wear?, Dialogue",
+              "url": "https://dialogue.adventist.org/129/what-shall-i-wear"
+            },
+            {
+              "title": "11. GotQuestions · ¿Pueden las mujeres cristianas usar maquillaje o joyería?",
+              "url": "https://www.gotquestions.org/espanol/maquillaje-joyeria.html"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Límites de la documentación confesional",
+          "text": "Selección intencional de once documentos y comentarios, no censo de denominaciones ni de iglesias locales. Se contrastó el texto de la edición inglesa del Manual adventista de 2025 y la página de maquillaje del documento UPCI; el código ministerial se verificó por texto extraído y la imagen de la página 9, no por imagen de la página 10. No se presume que todas las congregaciones apliquen normas idénticas ni que una orientación dirigida a mujeres se extienda expresamente a varones. No se efectuó cotejo de la biblioteca privada."
         }
       ],
       "hermeneutics": [
@@ -9814,6 +10062,37 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Criterio de aplicación",
           "text": "La valoración no depende únicamente del grado de visibilidad ni del sexo de la persona. Se examinan la práctica concreta, la finalidad, la responsabilidad, el dominio propio, el contexto, las restricciones bíblicas pertinentes y la conciencia. No se convierte toda diferencia cultural en pecado ni toda aceptación social en permiso. Se reserva el cierre normativo para la contrastación de posturas doctrinales."
+        },
+        {
+          "kind": "table",
+          "label": "Distinción de niveles normativos bajo Sola Scriptura",
+          "headers": [
+            "Nivel",
+            "Ejemplo",
+            "Aplicación"
+          ],
+          "rows": [
+            [
+              "Mandato y prohibición expresos",
+              "Modestia, dominio propio, rechazo de idolatría, soberbia, mentira y parcialidad.",
+              "Obligan en su alcance textual; no deben diluirse en preferencias culturales."
+            ],
+            [
+              "Restricción expresa del adorno",
+              "1 Timoteo 2:9; 1 Pedro 3:3-4.",
+              "Reconocer la negación y determinar su alcance antes de extenderla a cosméticos no enumerados."
+            ],
+            [
+              "Inferencia o aplicación condicionada",
+              "Evaluación de maquillaje en ambos sexos a la luz de la conducta y el contexto.",
+              "Debe explicitar su razonamiento y sus límites; no presentarse como prohibición o permiso textual."
+            ],
+            [
+              "Convicción de conciencia o disciplina de comunidad",
+              "Abstenerse o adoptar acuerdos de presentación ministerial.",
+              "Distinguir la obligación asumida de un mandato universal; respetar Romanos 14 sin relativizar el pecado expreso."
+            ]
+          ]
         }
       ],
       "historical": [
@@ -10012,29 +10291,149 @@ window.SN_STUDIES = {
             ]
           ]
         }
+      ],
+      "positions": [
+        {
+          "kind": "text",
+          "label": "Criterio de contrastación",
+          "text": "Se examinan fuentes identificables según su naturaleza: documento de posición, código ministerial, manual eclesiástico, confesión, catecismo o comentario de autor. Ninguno sustituye la autoridad normativa de los 66 libros del canon protestante adoptado por este estudio. Las interpretaciones se evalúan por el sentido textual, el contexto, la coherencia canónica y la justificación de los pasos inferenciales. No se mide la verdad por número de denominaciones ni se juzga la salvación de sus integrantes."
+        },
+        {
+          "kind": "table",
+          "label": "Posiciones confesionales y orientaciones pastorales",
+          "headers": [
+            "Fuente y naturaleza",
+            "Interpretación documentada",
+            "Fundamento y reserva"
+          ],
+          "rows": [
+            [
+              "Iglesia Pentecostal Unida Internacional (UPCI) · Holiness, apartado Holiness and Make-Up, p. 3 [1]",
+              "Sostiene una posición restrictiva respecto del maquillaje y lo relaciona con una presentación artificial y separación del mundo.",
+              "2 Reyes 9:30; Jeremías 4:30; Ezequiel 23:40; 1 Timoteo 2:8-9. El argumento atribuye vanidad y búsqueda de atención masculina a Jezabel; esa intención no es inequívoca en el relato."
+            ],
+            [
+              "UPCI · Ministerial Code of Ethics, pp. 9-10, documento de 2026 [2]",
+              "Establece para ministros acreditados el compromiso de evitar maquillaje y joyería ornamental y mantener las distinciones de presentación entre sexos.",
+              "La obligación ministerial está documentada; no se extrapola automáticamente a toda iglesia pentecostal ni se equipara con un mandamiento bíblico explícito."
+            ],
+            [
+              "Iglesia Adventista del Séptimo Día · Manual 2025, p. 159 y creencia fundamental 22 [3, 4]",
+              "Exige sencillez y modestia, y evitar los cosméticos incompatibles con el buen gusto y la modestia cristiana. Reconoce diferencias culturales.",
+              "1 Timoteo 2:9 y 1 Pedro 3:3-4. El texto del manual distingue el uso inadecuado; no enuncia una prohibición universal de todos los cosméticos."
+            ],
+            [
+              "United Church of God · respuesta institucional, 27 febrero 2010 [5]",
+              "Acepta el maquillaje femenino moderado en el contexto cultural occidental descrito y prioriza el carácter.",
+              "1 Timoteo 2:9-10; 1 Pedro 3:3-4; Isaías 3:16. No es una autorización específica del maquillaje masculino. Su inferencia de rebeldía por apartarse de convenciones exige evidencia adicional."
+            ],
+            [
+              "Confesión de Westminster · capítulos 1 y 20, edición de Orthodox Presbyterian Church [6]",
+              "La Escritura es autoridad final; la libertad de conciencia no ampara el pecado y no debe quedar sometida a mandatos humanos ajenos a la Palabra en materias de fe y culto.",
+              "Marco general, no pronunciamiento cosmético explícito. No implica que cualquier disciplina eclesial sea ilegítima."
+            ],
+            [
+              "Catecismo de la Iglesia Católica · 2521-2524 [7]",
+              "El pudor orienta la presentación y varía culturalmente en sus formas.",
+              "No formula allí una prohibición específica de maquillaje masculino o femenino. Se registra como contraste confesional, no como autoridad normativa ni como adhesión católica a Sola Scriptura."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Interpretaciones teológicas particulares",
+          "headers": [
+            "Autor o ministerio",
+            "Lectura",
+            "Evaluación y límite"
+          ],
+          "rows": [
+            [
+              "John Wesley · Notas a 1 Timoteo 2:9 y 1 Pedro 3:3 [8, 9]",
+              "Considera prohibidos los adornos enumerados, extiende las perlas a la joyería en general y entiende las prendas de Pedro como costosas o vistosas.",
+              "Es un testimonio histórico de lectura restrictiva de adornos. No contiene en esas notas una prohibición específica de todo cosmético. El calificativo relativo al lujo no está expresado en 1 Pedro 3:3; es interpretación contextual."
+            ],
+            [
+              "Samuele Bacchiocchi · What Shall I Wear?, publicado en Dialogue [10]",
+              "Propone una lectura restrictiva de cosméticos llamativos y adornos, basada en ejemplos narrativos, alegorías y exhortaciones apostólicas.",
+              "La asociación reiterada con conductas negativas merece consideración, pero el argumento no convierte automáticamente cada elemento en prohibición. Su interpretación es de autor y no reemplaza el texto diferenciado del Manual adventista de 2025."
+            ],
+            [
+              "GotQuestions · orientación evangélica en español [11]",
+              "Admite maquillaje y joyería con modestia, sin que sustituyan las buenas obras ni la humildad; presta especial atención a la adoración comunitaria.",
+              "Es un ministerio de divulgación, no una confesión oficial de todo el evangelicalismo. Su lectura de prioridad interior debe conservar la fuerza de las negaciones apostólicas."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Argumentos enfrentados y evaluación bíblica",
+          "headers": [
+            "Argumento",
+            "Aporte legítimo",
+            "Límite exegético"
+          ],
+          "rows": [
+            [
+              "Todas las menciones explícitas de pintura ocular están en contextos negativos.",
+              "2 Reyes 9:30, Jeremías 4:30 y Ezequiel 23:40 muestran que el arreglo puede integrar una conducta reprochable.",
+              "No se declara que el pigmento sea la causa del juicio. Ezequiel enumera también lavado y adornos; una prohibición autónoma requiere argumento adicional."
+            ],
+            [
+              "Los adornos enumerados por Pablo y Pedro están prohibidos.",
+              "1 Timoteo 2:9-10 y 1 Pedro 3:3-4 contienen negaciones reales, con restricciones normativas de presentación.",
+              "El cosmético no aparece en la enumeración. La inclusión de ponerse prendas en Pedro exige interpretar la contraposición, no eliminar las restricciones ni convertirlas todas en vetos absolutos."
+            ],
+            [
+              "Maquillaje significa mundanalidad o falsedad.",
+              "1 Juan 2:15-17 y Efesios 4:25 condenan deseos desordenados, soberbia y mentira.",
+              "Modificar la apariencia no constituye automáticamente engaño ni deseo pecaminoso. Debe acreditarse la conducta específica."
+            ],
+            [
+              "Los adornos de Babilonia evidencian maldad intrínseca de los materiales.",
+              "Apocalipsis 17:4-6 retrata lujo, corrupción y violencia.",
+              "Apocalipsis 19:7-8 y 21:2,18-21 emplean imágenes favorables de lino, adorno, oro y piedras. No se deriva del símbolo un código universal de productos."
+            ],
+            [
+              "El maquillaje masculino viola Deuteronomio 22:5 y 1 Corintios 11.",
+              "Ambos textos plantean diferencias de presentación relevantes para el discernimiento.",
+              "No nombran cosméticos. La extensión depende del referente, el contexto y la continuidad normativa; la apariencia no permite inferir orientación sexual, identidad o condición espiritual."
+            ],
+            [
+              "La libertad cristiana permite cualquier maquillaje.",
+              "Romanos 14:1-4,13,19,22-23 aporta criterios de conciencia y respeto.",
+              "Su contexto es alimentos y días; solo procede por analogía cuando no se infringe un mandato. Libertad no equivale a licencia para idolatría, engaño o exceso."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Convergencia y desacuerdo",
+          "text": "Las fuentes comparten una preocupación por la modestia, la vida piadosa y el carácter. Difieren en el alcance de las restricciones exteriores, el significado de los relatos de pintura ocular y la fuerza normativa de las convenciones culturales. El desacuerdo no se resuelve por mayoría. Una abstención puede ser una convicción personal legítima o un compromiso ministerial documentado; su transformación en condición universal de fidelidad o salvación requiere una base bíblica que no se ha demostrado en los textos analizados."
+        }
       ]
     },
     "subquestions": {
       "Q01": {
         "passages": "1 Reyes 16:31-33; 18:4; 21:7-16,23-25; 2 Reyes 9:7-10,22,30-37; Jeremías 4:14,27-31; Ezequiel 23:1-4,36-44,48-49.",
-        "evidence": "Los contextos identifican causas y conductas censuradas: violencia, infidelidad, idolatría y profanación. La pintura ocular aparece como acción narrativa o simbólica. La documentación material y literaria muestra que el arreglo corporal tenía funciones diversas; el contexto de uso determina su significado histórico. Las exhortaciones apostólicas contienen negaciones expresas acerca del adorno exterior; la riqueza, el carácter y la parcialidad se valoran en sus contextos. La diferenciación de Deuteronomio 22:5 y 1 Corintios 11:2-16 no identifica cosméticos específicos.",
-        "answer": "Los textos proféticos y narrativos censuran conductas concretas; las exhortaciones apostólicas regulan también la apariencia, sin mencionar una prohibición universal de cosméticos.",
+        "evidence": "Los contextos identifican causas y conductas censuradas: violencia, infidelidad, idolatría y profanación. La pintura ocular aparece como acción narrativa o simbólica. La documentación material y literaria muestra que el arreglo corporal tenía funciones diversas; el contexto de uso determina su significado histórico. Las exhortaciones apostólicas contienen negaciones expresas acerca del adorno exterior; la riqueza, el carácter y la parcialidad se valoran en sus contextos. La diferenciación de Deuteronomio 22:5 y 1 Corintios 11:2-16 no identifica cosméticos específicos. La comparación de Isaías 3 y Apocalipsis distingue el símbolo y la conducta de una prohibición autónoma de materiales.",
+        "answer": "Los textos censuran la infidelidad, la soberbia y formas concretas de adorno, no identifican universalmente cada cosmético como pecado.",
         "criteria": "Mandato y restricción expresos; aplicación condicionada",
         "support": 5,
         "supportReason": "Muy sólido para las exigencias y restricciones expresas; no para una prohibición general del maquillaje."
       },
       "Q02": {
-        "passages": "Ester 2:3,9,12; Rut 3:3; Job 42:14. 1 Timoteo 2:8-10; 1 Pedro 3:1-7; Santiago 2:1-4,8-9. Deuteronomio 22:5; 1 Corintios 11:2-16; Mateo 5:17-20; Hechos 15:19-21,28-29.",
-        "evidence": "Distinción entre tratamientos corporales, unción y referencia onomástica. Las negaciones de 1 Timoteo y 1 Pedro son reales, pero no enumeran cosméticos. Se priorizan las buenas obras y el carácter interior sin eliminar la regulación exterior.",
-        "answer": "No se ha demostrado prohibición universal de cosméticos por el solo uso o por el sexo. La aplicación de los preceptos de diferenciación y las restricciones del adorno exige argumentación; no se afirma permiso incondicional.",
+        "passages": "Ester 2:3,9,12; Rut 3:3; Job 42:14. 1 Timoteo 2:8-10; 1 Pedro 3:1-7; Santiago 2:1-4,8-9. Deuteronomio 22:5; 1 Corintios 11:2-16; Mateo 5:17-20; Hechos 15:19-21,28-29. Marcos 7:6-9,20-23; Colosenses 2:20-23; 2 Timoteo 3:16-17; Hechos 17:11; Isaías 3:16-26; Apocalipsis 2:20; 17:4-6; 19:7-8; 21:2,18-21.",
+        "evidence": "Distinción entre tratamientos corporales, unción y referencia onomástica. Las negaciones de 1 Timoteo y 1 Pedro son reales, pero no enumeran cosméticos. Se priorizan las buenas obras y el carácter interior sin eliminar la regulación exterior. Se documentan posiciones restrictivas y condicionadas; el contraste de sus premisas no establece prohibición expresa de cosméticos.",
+        "answer": "No se demuestra prohibición universal por el solo uso o por sexo. La libertad y abstención se valoran bajo los mandatos bíblicos, sin atribuir autoridad universal a las normas confesionales.",
         "criteria": "Aplicación condicionada; inferencia no demostrada para prohibición universal",
         "support": 4,
-        "supportReason": "Sólido para distinguir la norma textual de su aplicación inferida; quedan pendientes los casos contemporáneos y el contraste confesional."
+        "supportReason": "Sólido para la aplicación condicionada y los límites de la inferencia; la conclusión definitiva se integrará al cierre."
       },
       "Q03": {
-        "passages": "Jeremías 4:30; Ezequiel 23:40. 1 Timoteo 2:9-10; 6:6-10; Romanos 12:1-2; 1 Corintios 10:23-24,31-33; Tito 2:11-14; Gálatas 5:22-23. Romanos 14:1-4,13,19,22-23; Efesios 4:25.",
-        "evidence": "Jeremías 4:14,27-31 y Ezequiel 23:36-44,48-49 vinculan el arreglo con una conducta y finalidad concretas; 2 Reyes 9:30 no explicita la motivación de Jezabel. Los testimonios de Egipto, Levante y mundo grecorromano distinguen cuidado, identidad, estatus y creencias; no permiten inferir la motivación de cada usuario. Decoro, dominio propio, contentamiento y responsabilidad ante Dios y el prójimo orientan la conducta. Las finalidades estéticas, funcionales y profesionales y las convenciones culturales no son equivalentes; la conciencia y veracidad se evalúan en su contexto.",
-        "answer": "Evaluar finalidad, decoro, dominio propio, responsabilidad, veracidad, contexto cultural y mandatos aplicables sin inferir la condición espiritual por la apariencia.",
+        "passages": "Jeremías 4:30; Ezequiel 23:40. 1 Timoteo 2:9-10; 6:6-10; Romanos 12:1-2; 1 Corintios 10:23-24,31-33; Tito 2:11-14; Gálatas 5:22-23. Romanos 14:1-4,13,19,22-23; Efesios 4:25. 1 Juan 2:15-17.",
+        "evidence": "Jeremías 4:14,27-31 y Ezequiel 23:36-44,48-49 vinculan el arreglo con una conducta y finalidad concretas; 2 Reyes 9:30 no explicita la motivación de Jezabel. Los testimonios de Egipto, Levante y mundo grecorromano distinguen cuidado, identidad, estatus y creencias; no permiten inferir la motivación de cada usuario. Decoro, dominio propio, contentamiento y responsabilidad ante Dios y el prójimo orientan la conducta. Las finalidades estéticas, funcionales y profesionales y las convenciones culturales no son equivalentes; la conciencia y veracidad se evalúan en su contexto. Las fuentes convergen en modestia y carácter, pero divergen sobre las reglas exteriores. La evaluación bíblica no se decide por mayoría.",
+        "answer": "Examinar finalidad, moderación, carácter, veracidad, contexto y conciencia subordinados a la Escritura; distinguir disciplina comunitaria de mandato universal.",
         "criteria": "Mandatos expresos y aplicación analógica condicionada",
         "support": 4,
         "supportReason": "Sólido para la aplicación condicionada, no para un código cosmético universal."
