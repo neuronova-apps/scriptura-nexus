@@ -4357,14 +4357,14 @@ window.SN_STUDIES = {
     "publishedAt": "2026-12-16"
   },
   "SN-002": {
-    "status": "draft",
+    "status": "published",
     "revisedAt": "2026-12-16",
     "blocks": {
       "answer": [
         {
           "kind": "text",
-          "label": "Resultado inicial del análisis",
-          "text": "Deuteronomio 22:5 contiene una prohibición explícita de portar objetos vinculados al varón por parte de una mujer y de que un varón vista la prenda de una mujer. La expresión de la primera cláusula admite un alcance más amplio que la ropa. El texto no identifica pantalones, faldas ni un diseño particular como exclusivo de uno de los sexos. Determinar la intención histórica y el alcance cristiano contemporáneo requiere las unidades siguientes; no se concluye todavía que usar pantalones sea pecado ni que toda elección de vestimenta sea aceptable."
+          "label": "Respuesta bíblica definitiva: ¿es pecado que una mujer use pantalones?",
+          "text": "No. El uso de pantalones por una mujer no constituye, por sí mismo, pecado. Deuteronomio 22:5 prohíbe portar objetos asociados al varón por parte de una mujer y vestir una prenda femenina por parte de un varón; no identifica el pantalón como exclusivamente masculino ni establece la falda como obligatoria. Su aplicación cristiana exige considerar el significado original, la relación de la Ley con el nuevo pacto y el decoro de la presentación concreta. Una prenda diseñada o reconocida para mujeres puede usarse legítimamente si su uso es congruente con los principios bíblicos de modestia, moderación y responsabilidad. No se afirma que toda vestimenta sea apropiada ni se convierte una costumbre eclesiástica o preferencia personal en un mandato universal. La conclusión es una permisión inferida y condicionada (C05/C06, 4/5), no una autorización explícita de toda prenda."
         }
       ],
       "concepts": [
@@ -5948,9 +5948,60 @@ window.SN_STUDIES = {
               "Respaldo sólido como aplicación condicionada de los datos textuales, históricos y hermenéuticos. No equivale a certificar toda prenda, intención o circunstancia."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "SN-002.08: matriz final de respaldo por afirmación",
+          "headers": [
+            "Afirmación",
+            "Criterio y grado",
+            "Justificación y límite"
+          ],
+          "rows": [
+            [
+              "Deuteronomio 22:5 contiene dos prohibiciones dirigidas a Israel.",
+              "C02 · 5/5",
+              "Texto explícito; no equivale a un catálogo de prendas modernas."
+            ],
+            [
+              "El precepto identifica todo pantalón como masculino y exige falda a toda mujer.",
+              "C04 · 1/5",
+              "No se sustenta la inferencia universal en las expresiones hebreas ni en la historia examinada."
+            ],
+            [
+              "La finalidad histórica se restringe exclusivamente a guerra, culto o engaño sexual.",
+              "C07 · 2/5",
+              "Hipótesis posibles, sin una condición restrictiva explícita que permita elegir una como exclusiva."
+            ],
+            [
+              "El precepto queda derogado expresamente o se traslada sin mediación a todo cristiano.",
+              "C07 · 1/5 para cada afirmación absoluta",
+              "Los textos del nuevo pacto no resuelven individualmente esa continuidad jurídica."
+            ],
+            [
+              "La presentación debe caracterizarse por decoro y moderación.",
+              "C01 · 5/5",
+              "1 Timoteo 2:9-10; 1 Pedro 3:3-4 complementa la prioridad del carácter. No se prescribe una confección única."
+            ],
+            [
+              "El uso de pantalones femeninos puede ser compatible con la conducta cristiana.",
+              "C05/C06 · 4/5",
+              "Convergencia lingüística, histórica y hermenéutica. No es permiso explícito e incondicionado ni dictamen para cada caso."
+            ],
+            [
+              "Una forma, color, corte o longitud concretos son obligatorios universalmente.",
+              "C08 · 1/5 para esa pretensión",
+              "No determinado bíblicamente en los textos examinados; no elimina los principios de discernimiento."
+            ]
+          ]
         }
       ],
       "conclusions": [
+        {
+          "kind": "text",
+          "label": "Antecedente histórico: respuesta inicial de SN-002.01 (superada por la síntesis final)",
+          "text": "Deuteronomio 22:5 contiene una prohibición explícita de portar objetos vinculados al varón por parte de una mujer y de que un varón vista la prenda de una mujer. La expresión de la primera cláusula admite un alcance más amplio que la ropa. El texto no identifica pantalones, faldas ni un diseño particular como exclusivo de uno de los sexos. Determinar la intención histórica y el alcance cristiano contemporáneo requiere las unidades siguientes; no se concluye todavía que usar pantalones sea pecado ni que toda elección de vestimenta sea aceptable."
+        },
         {
           "kind": "text",
           "label": "Conclusión de la primera unidad",
@@ -5985,6 +6036,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-002.07: resultado de la contrastación doctrinal",
           "text": "La diversidad confesional no modifica la autoridad de Deuteronomio 22:5. Muestra, en cambio, la necesidad de distinguir la prohibición bíblica de las premisas interpretativas sobre prendas y culturas. La condena universal de toda mujer que usa pantalones no se demuestra mediante el texto ni mediante los fundamentos complementarios examinados. Tampoco se justifica toda forma de vestir por invocar libertad cristiana. La valoración requiere considerar el referente de la prenda, su contexto, el decoro y la conducta, sin inferir la intención o condición espiritual a partir de la apariencia aislada. Se mantiene el dictamen provisional hasta la síntesis final, con las reservas documentales y exegéticas anteriores."
+        },
+        {
+          "kind": "text",
+          "label": "SN-002.08: conclusión integradora y dictamen",
+          "text": "No. El uso de pantalones por una mujer no constituye, por sí mismo, pecado. Deuteronomio 22:5 prohíbe portar objetos asociados al varón por parte de una mujer y vestir una prenda femenina por parte de un varón; no identifica el pantalón como exclusivamente masculino ni establece la falda como obligatoria. Su aplicación cristiana exige considerar el significado original, la relación de la Ley con el nuevo pacto y el decoro de la presentación concreta. Una prenda diseñada o reconocida para mujeres puede usarse legítimamente si su uso es congruente con los principios bíblicos de modestia, moderación y responsabilidad. No se afirma que toda vestimenta sea apropiada ni se convierte una costumbre eclesiástica o preferencia personal en un mandato universal. La conclusión es una permisión inferida y condicionada (C05/C06, 4/5), no una autorización explícita de toda prenda. La investigación queda cerrada editorialmente con reservas delimitadas. La finalidad histórica exclusiva del precepto, la continuidad jurídica específica de su expresión antigua y los detalles de 1 Corintios 11 permanecen abiertos donde la evidencia no permite resolverlos. No se atribuye pecado, salvación o condición espiritual a una persona a partir de su vestimenta aislada."
         }
       ],
       "sources": [
@@ -6318,6 +6374,16 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-002.07: alcance y reservas documentales",
           "text": "Se consultaron cinco fuentes institucionales públicas y un estudio académico. Se reutilizan los resultados editoriales de SN-002.01-06 y sus cotejos locales comunicados; no se efectuó una nueva inspección de los corpus privados ni se requirió completar las correcciones globales del Interlineal LBLA. Las afirmaciones confesionales se atribuyen únicamente a los documentos consultados y no a todas las iglesias de su tradición. No se verificaron normas de congregaciones particulares del Perú. No se incorporan nuevos versículos al recuento de cobertura; las controversias de 1 Corintios 11 y las reservas de las ediciones auxiliares se conservan."
+        },
+        {
+          "kind": "text",
+          "label": "SN-002.08: comprobación de fuentes confesionales y precisión final",
+          "text": "Se volvieron a consultar las fuentes públicas de SN-002.07: el documento regional Holiness de UPCI, la respuesta 6 de Apostolic Faith Church (7 de marzo de 2025), la exposición de la Free Presbyterian Church of Scotland, Westminster 19-20, el Catecismo 2521-2524 y el artículo de Ademiluka (2013). La respuesta 7 de Apostolic Faith Church precisa que, pese a no derivar una prohibición general de Deuteronomio 22:5, solicita a sus colaboradoras no usar pantalones en cultos y ensayos musicales. Se distingue esta regla institucional de la afirmación bíblica general. La posición presbiteriana escocesa es restrictiva en su contexto, aunque admite que la forma de la prenda no es intrínsecamente masculina. Ninguna postura sustituye el examen bíblico."
+        },
+        {
+          "kind": "text",
+          "label": "SN-002.08: límites y cierre documental",
+          "text": "El cierre integra las unidades SN-002.01-07 y los cotejos locales informados en 03.2, 04.1 y 05.1. No añade versículos al recuento, no reproduce los corpus privados ni certifica independientemente todos sus campos. Se preservan las reservas de etiquetado, versificación, traducciones de trabajo y motivos históricos. Las conclusiones de las unidades anteriores se conservan como antecedentes de investigación; la respuesta final prevalece sobre sus formulaciones provisionales. El cierre de esta pregunta no exige concluir la corrección general del interlineal ni altera dicho proyecto."
         }
       ],
       "hermeneutics": [
@@ -6448,6 +6514,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-002.07: autoridad de las Escrituras y aplicación confesional",
           "text": "Las confesiones, reglamentos e interpretaciones académicas son testimonios interpretativos, no fuentes de mandatos divinos independientes de las Escrituras. Deuteronomio 22:5 expresa una prohibición grave; su aplicación a una prenda contemporánea exige establecer el referente y justificar su continuidad bajo Cristo. Mateo 5:17-20, Hechos 15, Romanos 6:14-15, Gálatas 3:23-25 y 1 Corintios 9:20-21 impiden tanto la traslación indiscriminada de todas las disposiciones mosaicas como la equiparación de la gracia con licencia moral. 1 Timoteo 2:9-10, 1 Pedro 3:3-4 y 1 Corintios 10:23-24,31 fundamentan el decoro, el carácter y la responsabilidad. Se distinguen la convicción personal, la regulación comunitaria razonable y una prohibición divina universal. Una regla de comunidad no demuestra por su sola existencia que la conducta sea pecado ante Dios; el desacuerdo confesional tampoco demuestra por sí solo que una práctica sea lícita. No se introducen nuevos pasajes analizados en esta unidad."
+        },
+        {
+          "kind": "text",
+          "label": "SN-002.08: aplicación práctica",
+          "text": "Una mujer puede optar por pantalones apropiados para el trabajo, el deporte, el clima o el uso cotidiano; la finalidad práctica no sustituye el examen moral. Puede asimismo elegir falda por convicción. Ambos casos requieren valorar decoro, moderación y conducta sin inferir la intención personal de una prenda aislada. La regulación de una actividad eclesiástica no demuestra por sí misma una prohibición divina universal; su autoridad y pertinencia deben justificarse. Las mismas exigencias de responsabilidad y edificación se aplican a hombres y mujeres."
         }
       ]
     },
@@ -6467,8 +6538,17 @@ window.SN_STUDIES = {
         "criteria": "C06 · Aplicación condicionada",
         "support": 4,
         "supportReason": "Respaldo sólido para el criterio de aplicación contextual; no determina por sí solo una decisión sobre cada prenda."
+      },
+      "Q03": {
+        "passages": "1 Timoteo 2:9-10; 1 Pedro 3:3-4; 1 Corintios 11:2-16; Romanos 12:1-2; 1 Corintios 10:23-24,31.",
+        "evidence": "Decoro, moderación, buenas obras, carácter interior y edificación. En 1 Corintios 11 se examinan distinciones de presentación en oración y profecía; permanecen discutidos el alcance de la cubierta y de la costumbre. Ningún pasaje examinado prescribe el pantalón o la falda como forma universal.",
+        "answer": "El uso de pantalones femeninos puede ser compatible con los principios cristianos. La modestia y responsabilidad se valoran según la presentación, el contexto y la conducta, sin deducir la espiritualidad personal de una prenda.",
+        "criteria": "C01 · Mandato explícito de decoro; C05/C06 · Permisión inferida y aplicación condicionada",
+        "support": 4,
+        "supportReason": "Convergencia de los principios examinados para la aplicación; el mandato de decoro tiene respaldo textual 5/5, no así una autorización indiscriminada de prendas."
       }
-    }
+    },
+    "publishedAt": "2026-12-16"
   }
 };
 
