@@ -13,3 +13,10 @@
 .sn-scripture-interpretation p{margin:.65rem 0!important}
 .sn-scripture-chapter>a{display:inline-block;margin-top:.3rem}
 .map-passage .sn-scripture-text{overflow-wrap:anywhere}
+
+/* Sección independiente de lectura, visible también sin el mapa. */
+.sn-scripture-standalone{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:1rem;margin:1.25rem 0 2rem;scroll-margin-top:1rem}
+.sn-scripture-standalone>h2{margin:0 0 .6rem;font-family:Georgia,serif}
+.sn-scripture-standalone>label{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:1rem 0}
+.sn-scripture-standalone>label select{max-width:100%;font:inherit}
+.study-page .hero nav a[href="#textos-biblicos-estudiados"]{display:inline-block;border:1px solid currentColor;border-radius:8px;padding:.5rem .85rem;margin-bottom:.5rem;text-decoration:none;font-weight:650}
