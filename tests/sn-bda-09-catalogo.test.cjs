@@ -207,3 +207,40 @@ test("COR-01.6 conserva campos originales y separa ausencias, complementos y res
  const h=fs.readFileSync("biblioteca-documental/interlineal/consulta-0965.html","utf8"),a=fs.readFileSync("biblioteca-documental/interlineal/consulta-cor016-app.js","utf8");
  assert.match(h,/activacion-cor016\.js|activacion-cor016-core\.js/);assert.match(a,/ctx\.correction=await SNBDA_COR016\.open/);assert.match(a,/SNBDA_COR016\.apply/);assert.match(a,/gen24Passed/);
 });
+
+
+test("COR-05.2.2: conserva cobertura, reservas y marcadores; exige acta completa",async()=>{
+ require("../biblioteca-documental/interlineal/activacion-cor0522-core.js");
+ const A=globalThis.SNBDA_COR0522,collection="synthetic-collection",files=Array.from({length:188},()=>({sha256:"source-synthetic"})),c={o:{m:{id:collection,files}}};
+ const hashes=["synthetic-layer"],entries=A.expected.map(([coordinate,file,start,end,groups])=>({coordinate,file,start,end,groups,previousCoordinates:[],originalSha256:"source-synthetic",markerLocations:Array.from({length:groups},(_,i)=>[start,i]),markerNumbers:Array.from({length:groups},(_,i)=>i+1)}));
+ const overlay={schema:"SN-BDA-09-COR-05.2.1-COORDINATE-OVERLAY-1",collection,parentDigest:A.PARENT,baseSha256:A.BASE,referenceSha256:A.REFERENCE,layerHashes:hashes,entries};
+ // Synthetic fixture: stand in for the accepted digest, rejecting all modifications.
+ const snapshot=JSON.stringify(overlay),P={sha:async raw=>new TextDecoder().decode(raw)===snapshot?A.OVERLAY:"different"};
+ const historical=Array.from({length:31016},(_,i)=>({file:0,start:i,end:i,coords:["X.1."+(i+1)],groups:i===0?677840-2905-31015:1}));
+ const reserves=Array.from({length:223},(_,i)=>({file:1,start:i,end:i,coords:[],groups:i===0?2866-222:1}));
+ const recovered=entries.map(({file,start,end,groups})=>({file,start,end,groups,coords:[]}));
+ const b={layer:{effective:[...historical,...reserves,...recovered],hashes}};
+ const layer=await A.apply(P,c,b,overlay);
+ assert.equal(layer.covered.size,31019);assert.equal(layer.reserve.length,223);assert.equal(layer.reserve.reduce((n,r)=>n+r.groups,0),2866);assert.equal(layer.effective.reduce((n,r)=>n+r.groups,0),677840);
+ assert.ok(recovered.every(r=>!r.coords.length));assert.ok(entries.every(e=>layer.effective.some(r=>r.cor032===e&&r.coords[0]===e.coordinate)));
+ const validation=entries.map((e,i)=>({coordinate:e.coordinate,markers:e.groups,documentary:true,semanticReview:true,linguisticReview:true,automatedWitnesses:i?2:0,exactSpanish:!i}));
+ const cert=A.receipt(c,overlay,validation);await A.verify(P,c,b,cert);
+ await assert.rejects(A.verify(P,c,b,{...cert,validation:validation.map((x,i)=>i?x:{...x,linguisticReview:false})}));
+ await assert.rejects(A.apply(P,c,b,{...overlay,entries:entries.slice(1)}));
+ await assert.rejects(A.apply(P,c,{layer:{...b.layer,effective:[...b.layer.effective,{file:2,start:0,end:0,coords:[entries[0].coordinate],groups:1}]}},overlay));
+ await assert.rejects(A.apply(P,{o:{m:{id:collection,files:files.map(()=>({sha256:"different"}))}}},b,overlay));
+ assert.equal(await A.readActive(null,c,{read:async()=>null},P,{}),null);
+});
+
+test("COR-05.2.2: respaldo incremental privado sin sustituir COR-05.1",async()=>{
+ require("../biblioteca-documental/interlineal/remoto-cor-sync01.js");
+ const R=globalThis.SNBDA_COR_SYNC_REMOTE,paths=[];
+ const transport=async url=>{paths.push(url);if(url.endsWith(R.REPO))return {ok:true,json:async()=>({full_name:R.REPO,private:true,visibility:"private",default_branch:"main"})};if(url.endsWith("/git/ref/heads/main"))return {ok:true,json:async()=>({object:{sha:"1".repeat(40)}})};return {status:404,ok:false}};
+ await R.client("github_pat_SYNTHETIC",transport).availability();
+ await R.client("github_pat_SYNTHETIC",transport,undefined,"cor-05-2-2").availability();
+ assert.ok(paths.some(x=>x.includes("/cor-05-1/manifest.json?")));
+ assert.ok(paths.some(x=>x.includes("/cor-05-2-2/manifest.json?")));
+ assert.throws(()=>R.client("github_pat_SYNTHETIC",transport,undefined,"other"));
+ const h=fs.readFileSync("biblioteca-documental/interlineal/consulta-0965.html","utf8");
+ assert.match(h,/activacion-cor0522-core\.js\?v=1/);
+});
