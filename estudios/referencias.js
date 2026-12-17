@@ -2826,6 +2826,1428 @@ export const references = [
     "limit": "Relación directa entre pasajes complementarios; no supone cita textual ni identidad de destinatarios.",
     "section": "exegesis",
     "nature": "Paralelo temático y léxico de adorno y conducta"
+  },
+  {
+    "id": "SN-003-R01",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ex",
+      "chapter": 32,
+      "verse": 2,
+      "chapterVerses": 35,
+      "label": "Éxodo 32:2-3",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO32.htm",
+      "role": "principal",
+      "endVerse": 3
+    },
+    "to": {
+      "book": "Gn",
+      "chapter": 35,
+      "verse": 4,
+      "chapterVerses": 29,
+      "label": "Génesis 35:4",
+      "chapterUrl": "https://ebible.org/spaRV1909/GEN35.htm",
+      "role": "complementary"
+    },
+    "reason": "Ambos relatos mencionan zarcillos en las orejas y su entrega en un contexto religioso.",
+    "limit": "Génesis no identifica todos los zarcillos como amuletos; Éxodo condena el culto al becerro.",
+    "section": "exegesis",
+    "nature": "Paralelo léxico y religioso"
+  },
+  {
+    "id": "SN-003-R02",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Gn",
+      "chapter": 35,
+      "verse": 2,
+      "chapterVerses": 29,
+      "label": "Génesis 35:2-3",
+      "chapterUrl": "https://ebible.org/spaRV1909/GEN35.htm",
+      "role": "complementary",
+      "endVerse": 3
+    },
+    "to": {
+      "book": "Gn",
+      "chapter": 35,
+      "verse": 4,
+      "chapterVerses": 29,
+      "label": "Génesis 35:4",
+      "chapterUrl": "https://ebible.org/spaRV1909/GEN35.htm",
+      "role": "complementary"
+    },
+    "reason": "Jacob pide abandonar los dioses ajenos y purificarse; la familia entrega también sus adornos.",
+    "limit": "No se explica por separado el motivo de entregar cada adorno.",
+    "section": "exegesis",
+    "nature": "Contexto inmediato"
+  },
+  {
+    "id": "SN-003-R03",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ex",
+      "chapter": 32,
+      "verse": 2,
+      "chapterVerses": 35,
+      "label": "Éxodo 32:2-3",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO32.htm",
+      "role": "principal",
+      "endVerse": 3
+    },
+    "to": {
+      "book": "Jue",
+      "chapter": 8,
+      "verse": 24,
+      "chapterVerses": 35,
+      "label": "Jueces 8:24-26",
+      "chapterUrl": "https://ebible.org/spaRV1909/JDG08.htm",
+      "role": "complementary",
+      "endVerse": 26
+    },
+    "reason": "Los relatos documentan adornos asociados a hijos y a los ismaelitas, respectivamente.",
+    "limit": "Jueces no especifica la localización anatómica del adorno; un relato no es una autorización.",
+    "section": "exegesis",
+    "nature": "Paralelo léxico y cultural"
+  },
+  {
+    "id": "SN-003-R04",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ex",
+      "chapter": 32,
+      "verse": 2,
+      "chapterVerses": 35,
+      "label": "Éxodo 32:2-3",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO32.htm",
+      "role": "principal",
+      "endVerse": 3
+    },
+    "to": {
+      "book": "Ez",
+      "chapter": 16,
+      "verse": 11,
+      "chapterVerses": 63,
+      "label": "Ezequiel 16:11-13",
+      "chapterUrl": "https://ebible.org/spaRV1909/EZK16.htm",
+      "role": "complementary",
+      "endVerse": 13
+    },
+    "reason": "Éxodo menciona adornos auriculares de la familia; Ezequiel los incluye en la descripción figurada de Jerusalén.",
+    "limit": "La metáfora no prescribe el uso de joyas ni aprueba la idolatría del becerro.",
+    "section": "exegesis",
+    "nature": "Contraste de usos del adorno"
+  },
+  {
+    "id": "SN-003-R05",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Gn",
+      "chapter": 24,
+      "verse": 22,
+      "chapterVerses": 67,
+      "label": "Génesis 24:22",
+      "chapterUrl": "https://ebible.org/spaRV1909/GEN24.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "Gn",
+      "chapter": 24,
+      "verse": 47,
+      "chapterVerses": 67,
+      "label": "Génesis 24:47",
+      "chapterUrl": "https://ebible.org/spaRV1909/GEN24.htm",
+      "role": "complementary"
+    },
+    "reason": "La entrega y observación del pendiente de Rebeca se precisan en el versículo 47 como adorno nasal.",
+    "limit": "No equivale a un arete auricular.",
+    "section": "linguistic",
+    "nature": "Contexto léxico del pendiente"
+  },
+  {
+    "id": "SN-003-R06",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Gn",
+      "chapter": 24,
+      "verse": 30,
+      "chapterVerses": 67,
+      "label": "Génesis 24:30",
+      "chapterUrl": "https://ebible.org/spaRV1909/GEN24.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "Gn",
+      "chapter": 24,
+      "verse": 47,
+      "chapterVerses": 67,
+      "label": "Génesis 24:47",
+      "chapterUrl": "https://ebible.org/spaRV1909/GEN24.htm",
+      "role": "complementary"
+    },
+    "reason": "La entrega y observación del pendiente de Rebeca se precisan en el versículo 47 como adorno nasal.",
+    "limit": "No equivale a un arete auricular.",
+    "section": "linguistic",
+    "nature": "Contexto léxico del pendiente"
+  },
+  {
+    "id": "SN-003-R07",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Gn",
+      "chapter": 24,
+      "verse": 47,
+      "chapterVerses": 67,
+      "label": "Génesis 24:47",
+      "chapterUrl": "https://ebible.org/spaRV1909/GEN24.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "Ez",
+      "chapter": 16,
+      "verse": 12,
+      "chapterVerses": 63,
+      "label": "Ezequiel 16:12",
+      "chapterUrl": "https://ebible.org/spaRV1909/EZK16.htm",
+      "role": "complementary"
+    },
+    "reason": "Ambos textos permiten reconocer el pendiente nasal; Ezequiel distingue además el adorno auricular.",
+    "limit": "No toda aparición de nézem designa la misma localización.",
+    "section": "linguistic",
+    "nature": "Distinción entre nariz y oreja"
+  },
+  {
+    "id": "SN-003-R08",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ex",
+      "chapter": 32,
+      "verse": 2,
+      "chapterVerses": 35,
+      "label": "Éxodo 32:2-3",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO32.htm",
+      "role": "principal",
+      "endVerse": 3
+    },
+    "to": {
+      "book": "Ex",
+      "chapter": 32,
+      "verse": 4,
+      "chapterVerses": 35,
+      "label": "Éxodo 32:4",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO32.htm",
+      "role": "complementary"
+    },
+    "reason": "Los zarcillos entregados se emplean para fabricar el becerro.",
+    "limit": "La condena recae sobre la conducta idolátrica, no sobre una prohibición general de los aretes.",
+    "section": "exegesis",
+    "nature": "Contexto narrativo del becerro"
+  },
+  {
+    "id": "SN-003-R09",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ex",
+      "chapter": 32,
+      "verse": 2,
+      "chapterVerses": 35,
+      "label": "Éxodo 32:2-3",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO32.htm",
+      "role": "principal",
+      "endVerse": 3
+    },
+    "to": {
+      "book": "Ex",
+      "chapter": 32,
+      "verse": 6,
+      "chapterVerses": 35,
+      "label": "Éxodo 32:6",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO32.htm",
+      "role": "complementary"
+    },
+    "reason": "La celebración incluye sacrificios y una comida cultual.",
+    "limit": "La condena recae sobre la conducta idolátrica, no sobre una prohibición general de los aretes.",
+    "section": "exegesis",
+    "nature": "Contexto narrativo del becerro"
+  },
+  {
+    "id": "SN-003-R10",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ex",
+      "chapter": 32,
+      "verse": 2,
+      "chapterVerses": 35,
+      "label": "Éxodo 32:2-3",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO32.htm",
+      "role": "principal",
+      "endVerse": 3
+    },
+    "to": {
+      "book": "Ex",
+      "chapter": 32,
+      "verse": 8,
+      "chapterVerses": 35,
+      "label": "Éxodo 32:8",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO32.htm",
+      "role": "complementary"
+    },
+    "reason": "La reprensión divina identifica la fabricación, adoración y sacrificio a la imagen.",
+    "limit": "La condena recae sobre la conducta idolátrica, no sobre una prohibición general de los aretes.",
+    "section": "exegesis",
+    "nature": "Contexto narrativo del becerro"
+  },
+  {
+    "id": "SN-003-R11",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ex",
+      "chapter": 32,
+      "verse": 8,
+      "chapterVerses": 35,
+      "label": "Éxodo 32:8",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO32.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "Ex",
+      "chapter": 20,
+      "verse": 3,
+      "chapterVerses": 26,
+      "label": "Éxodo 20:3-5",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO20.htm",
+      "role": "complementary",
+      "endVerse": 5
+    },
+    "reason": "La adoración del becerro se contrapone a la prohibición de otros dioses y de su culto.",
+    "limit": "No es un catálogo de adornos ilícitos.",
+    "section": "exegesis",
+    "nature": "Mandamiento e infracción"
+  },
+  {
+    "id": "SN-003-R12",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ex",
+      "chapter": 32,
+      "verse": 6,
+      "chapterVerses": 35,
+      "label": "Éxodo 32:6",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO32.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "1 Co",
+      "chapter": 10,
+      "verse": 7,
+      "chapterVerses": 33,
+      "label": "1 Corintios 10:7",
+      "chapterUrl": "https://ebible.org/spaRV1909/1CO10.htm",
+      "role": "complementary"
+    },
+    "reason": "Pablo cita la comida y celebración del pueblo para advertir contra la idolatría.",
+    "limit": "La cita no establece una prohibición de aretes.",
+    "section": "exegesis",
+    "nature": "Cita apostólica del episodio"
+  },
+  {
+    "id": "SN-003-R13",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "1 Co",
+      "chapter": 10,
+      "verse": 7,
+      "chapterVerses": 33,
+      "label": "1 Corintios 10:7",
+      "chapterUrl": "https://ebible.org/spaRV1909/1CO10.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "1 Co",
+      "chapter": 10,
+      "verse": 14,
+      "chapterVerses": 33,
+      "label": "1 Corintios 10:14",
+      "chapterUrl": "https://ebible.org/spaRV1909/1CO10.htm",
+      "role": "complementary"
+    },
+    "reason": "La advertencia mediante el ejemplo de Israel se relaciona con el mandato de huir de la idolatría.",
+    "limit": "No se deduce una clasificación de todas las joyas.",
+    "section": "exegesis",
+    "nature": "Continuidad de la prohibición de idolatría"
+  },
+  {
+    "id": "SN-003-R14",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ex",
+      "chapter": 32,
+      "verse": 8,
+      "chapterVerses": 35,
+      "label": "Éxodo 32:8",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO32.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "Ex",
+      "chapter": 33,
+      "verse": 4,
+      "chapterVerses": 23,
+      "label": "Éxodo 33:4-6",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO33.htm",
+      "role": "complementary",
+      "endVerse": 6
+    },
+    "reason": "La orden de retirar los adornos se sitúa tras el episodio del becerro y la reprensión de Israel.",
+    "limit": "La orden es explícita, pero su duración y aplicación universal no se establecen en el pasaje.",
+    "section": "exegesis",
+    "nature": "Rebeldía, duelo y despojo de adornos"
+  },
+  {
+    "id": "SN-003-R15",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ex",
+      "chapter": 32,
+      "verse": 2,
+      "chapterVerses": 35,
+      "label": "Éxodo 32:2-3",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO32.htm",
+      "role": "principal",
+      "endVerse": 3
+    },
+    "to": {
+      "book": "Ex",
+      "chapter": 35,
+      "verse": 21,
+      "chapterVerses": 35,
+      "label": "Éxodo 35:21-22",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO35.htm",
+      "role": "complementary",
+      "endVerse": 22
+    },
+    "reason": "Joyas de categorías semejantes se destinan al becerro y a una ofrenda para el tabernáculo.",
+    "limit": "La entrega para el tabernáculo no ordena llevar joyas.",
+    "section": "exegesis",
+    "nature": "Contraste de finalidades religiosas"
+  },
+  {
+    "id": "SN-003-R16",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ex",
+      "chapter": 35,
+      "verse": 21,
+      "chapterVerses": 35,
+      "label": "Éxodo 35:21-22",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO35.htm",
+      "role": "complementary",
+      "endVerse": 22
+    },
+    "to": {
+      "book": "Ex",
+      "chapter": 35,
+      "verse": 29,
+      "chapterVerses": 35,
+      "label": "Éxodo 35:29",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO35.htm",
+      "role": "complementary"
+    },
+    "reason": "La contribución de hombres y mujeres se vincula con la disposición voluntaria para la obra ordenada por Dios.",
+    "limit": "No permite identificar cada adorno con un sexo.",
+    "section": "exegesis",
+    "nature": "Contexto de la ofrenda"
+  },
+  {
+    "id": "SN-003-R17",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Jue",
+      "chapter": 8,
+      "verse": 24,
+      "chapterVerses": 35,
+      "label": "Jueces 8:24-26",
+      "chapterUrl": "https://ebible.org/spaRV1909/JDG08.htm",
+      "role": "complementary",
+      "endVerse": 26
+    },
+    "to": {
+      "book": "Jue",
+      "chapter": 8,
+      "verse": 27,
+      "chapterVerses": 35,
+      "label": "Jueces 8:27",
+      "chapterUrl": "https://ebible.org/spaRV1909/JDG08.htm",
+      "role": "complementary"
+    },
+    "reason": "El efod confeccionado a partir de los bienes recogidos se convierte en tropiezo.",
+    "limit": "No se atribuye esa valoración a la forma de los zarcillos.",
+    "section": "exegesis",
+    "nature": "Botín y tropiezo religioso"
+  },
+  {
+    "id": "SN-003-R18",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ex",
+      "chapter": 35,
+      "verse": 21,
+      "chapterVerses": 35,
+      "label": "Éxodo 35:21-22",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO35.htm",
+      "role": "complementary",
+      "endVerse": 22
+    },
+    "to": {
+      "book": "Nm",
+      "chapter": 31,
+      "verse": 50,
+      "chapterVerses": 54,
+      "label": "Números 31:50-54",
+      "chapterUrl": "https://ebible.org/spaRV1909/NUM31.htm",
+      "role": "complementary",
+      "endVerse": 54
+    },
+    "reason": "En ambos relatos se reciben objetos de oro destinados a una finalidad religiosa distinta de la idolatría.",
+    "limit": "La recepción no constituye una autorización universal de joyería.",
+    "section": "exegesis",
+    "nature": "Paralelo temático de ofrendas"
+  },
+  {
+    "id": "SN-003-R19",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ez",
+      "chapter": 16,
+      "verse": 12,
+      "chapterVerses": 63,
+      "label": "Ezequiel 16:12",
+      "chapterUrl": "https://ebible.org/spaRV1909/EZK16.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "Nm",
+      "chapter": 31,
+      "verse": 50,
+      "chapterVerses": 54,
+      "label": "Números 31:50",
+      "chapterUrl": "https://ebible.org/spaRV1909/NUM31.htm",
+      "role": "complementary"
+    },
+    "reason": "El término agil aparece en la descripción de los adornos y en la enumeración de objetos de oro.",
+    "limit": "Números no identifica a los portadores ni precisa en esa enumeración la localización del adorno.",
+    "section": "linguistic",
+    "nature": "Paralelo léxico: adornos circulares"
+  },
+  {
+    "id": "SN-003-R20",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ez",
+      "chapter": 16,
+      "verse": 11,
+      "chapterVerses": 63,
+      "label": "Ezequiel 16:11-13",
+      "chapterUrl": "https://ebible.org/spaRV1909/EZK16.htm",
+      "role": "complementary",
+      "endVerse": 13
+    },
+    "to": {
+      "book": "Ez",
+      "chapter": 16,
+      "verse": 15,
+      "chapterVerses": 63,
+      "label": "Ezequiel 16:15-19",
+      "chapterUrl": "https://ebible.org/spaRV1909/EZK16.htm",
+      "role": "complementary",
+      "endVerse": 19
+    },
+    "reason": "Los adornos recibidos como bienes se relacionan después con la confianza desviada y el culto infiel.",
+    "limit": "La metáfora de Jerusalén no es una ley de joyería.",
+    "section": "exegesis",
+    "nature": "Contraste dentro de la imagen profética"
+  },
+  {
+    "id": "SN-003-R21",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ez",
+      "chapter": 16,
+      "verse": 15,
+      "chapterVerses": 63,
+      "label": "Ezequiel 16:15-19",
+      "chapterUrl": "https://ebible.org/spaRV1909/EZK16.htm",
+      "role": "complementary",
+      "endVerse": 19
+    },
+    "to": {
+      "book": "Os",
+      "chapter": 2,
+      "verse": 13,
+      "chapterVerses": 23,
+      "label": "Oseas 2:13",
+      "chapterUrl": "https://ebible.org/spaRV1909/HOS02.htm",
+      "role": "complementary"
+    },
+    "reason": "Los profetas presentan adornos y bienes en el contexto de la infidelidad a Dios.",
+    "limit": "No se condena de forma aislada toda joya.",
+    "section": "exegesis",
+    "nature": "Paralelo profético de infidelidad"
+  },
+  {
+    "id": "SN-003-R22",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Dt",
+      "chapter": 1,
+      "verse": 41,
+      "chapterVerses": 46,
+      "label": "Deuteronomio 1:41",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU01.htm",
+      "role": "complementary"
+    },
+    "reason": "El sustantivo puede designar equipo de guerra cuando el contexto lo especifica.",
+    "limit": "No restringe el significado de kelí en Deuteronomio 22:5 a armas.",
+    "section": "linguistic",
+    "nature": "Paralelo léxico: kelí"
+  },
+  {
+    "id": "SN-003-R23",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 17,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:17",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "complementary"
+    },
+    "reason": "La expresión se usa para una tela en el mismo capítulo.",
+    "limit": "No convierte simlá en el nombre de un adorno auricular.",
+    "section": "linguistic",
+    "nature": "Paralelo léxico: simlá"
+  },
+  {
+    "id": "SN-003-R24",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Nm",
+      "chapter": 31,
+      "verse": 50,
+      "chapterVerses": 54,
+      "label": "Números 31:50",
+      "chapterUrl": "https://ebible.org/spaRV1909/NUM31.htm",
+      "role": "complementary"
+    },
+    "reason": "Kelí introduce objetos de oro en una enumeración de adornos.",
+    "limit": "El campo semántico posible no determina el referente concreto del precepto.",
+    "section": "linguistic",
+    "nature": "Paralelo léxico: objetos ornamentales"
+  },
+  {
+    "id": "SN-003-R25",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Ex",
+      "chapter": 35,
+      "verse": 22,
+      "chapterVerses": 35,
+      "label": "Éxodo 35:22",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO35.htm",
+      "role": "complementary"
+    },
+    "reason": "La expresión relativa a objetos de oro permite examinar el alcance de kelí más allá de prendas textiles.",
+    "limit": "No demuestra que todo arete sea exclusivo de un sexo.",
+    "section": "linguistic",
+    "nature": "Paralelo léxico: bienes de oro"
+  },
+  {
+    "id": "SN-003-R26",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Ez",
+      "chapter": 16,
+      "verse": 17,
+      "chapterVerses": 63,
+      "label": "Ezequiel 16:17",
+      "chapterUrl": "https://ebible.org/spaRV1909/EZK16.htm",
+      "role": "complementary"
+    },
+    "reason": "El texto emplea el mismo lema para bienes de oro y plata utilizados en un contexto de infidelidad.",
+    "limit": "La coincidencia léxica no prueba identidad de finalidad o norma.",
+    "section": "linguistic",
+    "nature": "Paralelo léxico: objetos de oro y plata"
+  },
+  {
+    "id": "SN-003-R27",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Jer",
+      "chapter": 4,
+      "verse": 30,
+      "chapterVerses": 31,
+      "label": "Jeremías 4:30",
+      "chapterUrl": "https://ebible.org/spaRV1909/JER04.htm",
+      "role": "complementary"
+    },
+    "reason": "El texto profético distingue vestir de escarlata y adornarse con oro.",
+    "limit": "El género figurado y el vocabulario no excluyen toda aplicación indirecta a adornos.",
+    "section": "linguistic",
+    "nature": "Contraste léxico de vestir y adornar"
+  },
+  {
+    "id": "SN-003-R28",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Is",
+      "chapter": 49,
+      "verse": 18,
+      "chapterVerses": 26,
+      "label": "Isaías 49:18",
+      "chapterUrl": "https://ebible.org/spaRV1909/ISA49.htm",
+      "role": "complementary"
+    },
+    "reason": "El verbo labash aparece en la comparación de Sion y sus hijos como adornos.",
+    "limit": "El uso figurado no identifica simlá con una joya.",
+    "section": "linguistic",
+    "nature": "Uso figurado del verbo vestir"
+  },
+  {
+    "id": "SN-003-R29",
+    "study": "SN-003",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Ex",
+      "chapter": 32,
+      "verse": 2,
+      "chapterVerses": 35,
+      "label": "Éxodo 32:2-3",
+      "chapterUrl": "https://ebible.org/spaRV1909/EXO32.htm",
+      "role": "principal",
+      "endVerse": 3
+    },
+    "reason": "La mención de adornos de hijos e hijas impide presuponer la exclusividad femenina universal del arete.",
+    "limit": "El relato no deroga Deuteronomio ni prueba la licitud de toda práctica.",
+    "section": "hermeneutics",
+    "nature": "Contraste de la premisa cultural"
+  },
+  {
+    "id": "SN-003-R30",
+    "study": "SN-003",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "Jue",
+      "chapter": 8,
+      "verse": 24,
+      "chapterVerses": 35,
+      "label": "Jueces 8:24-26",
+      "chapterUrl": "https://ebible.org/spaRV1909/JDG08.htm",
+      "role": "complementary",
+      "endVerse": 26
+    },
+    "reason": "El contexto masculino ismaelita aporta evidencia cultural sobre el uso de adornos.",
+    "limit": "No constituye permiso normativo ni establece su uso en todo Israel.",
+    "section": "hermeneutics",
+    "nature": "Contraste de la exclusividad femenina"
+  },
+  {
+    "id": "SN-003-R31",
+    "study": "SN-003",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "Dt",
+      "chapter": 22,
+      "verse": 5,
+      "chapterVerses": 30,
+      "label": "Deuteronomio 22:5",
+      "chapterUrl": "https://ebible.org/spaRV1909/DEU22.htm",
+      "role": "principal"
+    },
+    "to": {
+      "book": "1 Ti",
+      "chapter": 2,
+      "verse": 9,
+      "chapterVerses": 15,
+      "label": "1 Timoteo 2:9-10",
+      "chapterUrl": "https://ebible.org/spaRV1909/1TI02.htm",
+      "role": "principal",
+      "endVerse": 10
+    },
+    "reason": "La regulación de la presentación exige decoro y moderación, no una clasificación universal de aretes.",
+    "limit": "Pablo no cita Deuteronomio 22:5 ni prescribe el uso por sexo.",
+    "section": "hermeneutics",
+    "nature": "Aplicación mediante principios de conducta"
+  },
+  {
+    "id": "SN-003-R32",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "1 Ti",
+      "chapter": 2,
+      "verse": 9,
+      "chapterVerses": 15,
+      "label": "1 Timoteo 2:9-10",
+      "chapterUrl": "https://ebible.org/spaRV1909/1TI02.htm",
+      "role": "principal",
+      "endVerse": 10
+    },
+    "to": {
+      "book": "1 P",
+      "chapter": 3,
+      "verse": 3,
+      "chapterVerses": 22,
+      "label": "1 Pedro 3:3-4",
+      "chapterUrl": "https://ebible.org/spaRV1909/1PE03.htm",
+      "role": "principal",
+      "endVerse": 4
+    },
+    "reason": "Ambas exhortaciones contrastan adornos exteriores con cualidades de la conducta.",
+    "limit": "No supone cita textual ni identidad de destinatarios; el alcance de la restricción requiere interpretación.",
+    "section": "exegesis",
+    "nature": "Paralelo temático y léxico"
+  },
+  {
+    "id": "SN-003-R33",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "1 Ti",
+      "chapter": 2,
+      "verse": 8,
+      "chapterVerses": 15,
+      "label": "1 Timoteo 2:8",
+      "chapterUrl": "https://ebible.org/spaRV1909/1TI02.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "1 Ti",
+      "chapter": 2,
+      "verse": 9,
+      "chapterVerses": 15,
+      "label": "1 Timoteo 2:9-10",
+      "chapterUrl": "https://ebible.org/spaRV1909/1TI02.htm",
+      "role": "principal",
+      "endVerse": 10
+    },
+    "reason": "La instrucción a los varones sobre la oración precede a la exhortación sobre la presentación de las mujeres.",
+    "limit": "No prescribe joyería masculina.",
+    "section": "exegesis",
+    "nature": "Contexto de la exhortación apostólica"
+  },
+  {
+    "id": "SN-003-R34",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "1 P",
+      "chapter": 3,
+      "verse": 1,
+      "chapterVerses": 22,
+      "label": "1 Pedro 3:1-2",
+      "chapterUrl": "https://ebible.org/spaRV1909/1PE03.htm",
+      "role": "complementary",
+      "endVerse": 2
+    },
+    "to": {
+      "book": "1 P",
+      "chapter": 3,
+      "verse": 3,
+      "chapterVerses": 22,
+      "label": "1 Pedro 3:3-4",
+      "chapterUrl": "https://ebible.org/spaRV1909/1PE03.htm",
+      "role": "principal",
+      "endVerse": 4
+    },
+    "reason": "El testimonio de las esposas enmarca el contraste del adorno exterior con el interior.",
+    "limit": "No identifica un arete concreto.",
+    "section": "exegesis",
+    "nature": "Contexto de conducta y carácter"
+  },
+  {
+    "id": "SN-003-R35",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "1 P",
+      "chapter": 3,
+      "verse": 3,
+      "chapterVerses": 22,
+      "label": "1 Pedro 3:3-4",
+      "chapterUrl": "https://ebible.org/spaRV1909/1PE03.htm",
+      "role": "principal",
+      "endVerse": 4
+    },
+    "to": {
+      "book": "1 P",
+      "chapter": 3,
+      "verse": 5,
+      "chapterVerses": 22,
+      "label": "1 Pedro 3:5-7",
+      "chapterUrl": "https://ebible.org/spaRV1909/1PE03.htm",
+      "role": "complementary",
+      "endVerse": 7
+    },
+    "reason": "El ejemplo de las mujeres santas y la exhortación a los esposos enmarcan el valor del carácter.",
+    "limit": "No establece un código universal de joyería.",
+    "section": "exegesis",
+    "nature": "Contexto de las relaciones matrimoniales"
+  },
+  {
+    "id": "SN-003-R36",
+    "study": "SN-003",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "1 Ti",
+      "chapter": 2,
+      "verse": 9,
+      "chapterVerses": 15,
+      "label": "1 Timoteo 2:9-10",
+      "chapterUrl": "https://ebible.org/spaRV1909/1TI02.htm",
+      "role": "principal",
+      "endVerse": 10
+    },
+    "to": {
+      "book": "Stg",
+      "chapter": 2,
+      "verse": 1,
+      "chapterVerses": 26,
+      "label": "Santiago 2:1-4",
+      "chapterUrl": "https://ebible.org/spaRV1909/JAS02.htm",
+      "role": "complementary",
+      "endVerse": 4
+    },
+    "reason": "El ejemplo del varón con anillo de oro y vestido distinguido sirve para reprobar el favoritismo.",
+    "limit": "No autoriza ni condena toda joya masculina.",
+    "section": "hermeneutics",
+    "nature": "Adorno, riqueza y parcialidad"
+  },
+  {
+    "id": "SN-003-R37",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Stg",
+      "chapter": 2,
+      "verse": 1,
+      "chapterVerses": 26,
+      "label": "Santiago 2:1-4",
+      "chapterUrl": "https://ebible.org/spaRV1909/JAS02.htm",
+      "role": "complementary",
+      "endVerse": 4
+    },
+    "to": {
+      "book": "Stg",
+      "chapter": 2,
+      "verse": 8,
+      "chapterVerses": 26,
+      "label": "Santiago 2:8-9",
+      "chapterUrl": "https://ebible.org/spaRV1909/JAS02.htm",
+      "role": "complementary",
+      "endVerse": 9
+    },
+    "reason": "Santiago califica como pecado la acepción de personas.",
+    "limit": "La valoración se refiere a la parcialidad, no al anillo por sí mismo.",
+    "section": "exegesis",
+    "nature": "Contexto del juicio por apariencia"
+  },
+  {
+    "id": "SN-003-R38",
+    "study": "SN-003",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "1 Ti",
+      "chapter": 2,
+      "verse": 9,
+      "chapterVerses": 15,
+      "label": "1 Timoteo 2:9-10",
+      "chapterUrl": "https://ebible.org/spaRV1909/1TI02.htm",
+      "role": "principal",
+      "endVerse": 10
+    },
+    "to": {
+      "book": "1 Ti",
+      "chapter": 6,
+      "verse": 6,
+      "chapterVerses": 21,
+      "label": "1 Timoteo 6:6-10",
+      "chapterUrl": "https://ebible.org/spaRV1909/1TI06.htm",
+      "role": "complementary",
+      "endVerse": 10
+    },
+    "reason": "La advertencia contra el deseo de enriquecerse complementa las exigencias de moderación.",
+    "limit": "No fija un precio máximo ni prohíbe todo objeto valioso.",
+    "section": "hermeneutics",
+    "nature": "Contentamiento y riqueza"
+  },
+  {
+    "id": "SN-003-R39",
+    "study": "SN-003",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "1 Ti",
+      "chapter": 2,
+      "verse": 9,
+      "chapterVerses": 15,
+      "label": "1 Timoteo 2:9-10",
+      "chapterUrl": "https://ebible.org/spaRV1909/1TI02.htm",
+      "role": "principal",
+      "endVerse": 10
+    },
+    "to": {
+      "book": "Ro",
+      "chapter": 12,
+      "verse": 1,
+      "chapterVerses": 21,
+      "label": "Romanos 12:1-2",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM12.htm",
+      "role": "complementary",
+      "endVerse": 2
+    },
+    "reason": "La entrega corporal y renovación de la mente orientan la conducta.",
+    "limit": "No identifica automáticamente un adorno con conformidad al mundo.",
+    "section": "hermeneutics",
+    "nature": "Consagración y discernimiento"
+  },
+  {
+    "id": "SN-003-R40",
+    "study": "SN-003",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "1 Ti",
+      "chapter": 2,
+      "verse": 9,
+      "chapterVerses": 15,
+      "label": "1 Timoteo 2:9-10",
+      "chapterUrl": "https://ebible.org/spaRV1909/1TI02.htm",
+      "role": "principal",
+      "endVerse": 10
+    },
+    "to": {
+      "book": "1 Co",
+      "chapter": 10,
+      "verse": 23,
+      "chapterVerses": 33,
+      "label": "1 Corintios 10:23-24",
+      "chapterUrl": "https://ebible.org/spaRV1909/1CO10.htm",
+      "role": "complementary",
+      "endVerse": 24
+    },
+    "reason": "El bien del prójimo complementa la evaluación de decisiones personales.",
+    "limit": "El contexto de alimentos y culto no convierte toda joya en asunto indiferente.",
+    "section": "hermeneutics",
+    "nature": "Edificación y responsabilidad"
+  },
+  {
+    "id": "SN-003-R41",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "1 Co",
+      "chapter": 10,
+      "verse": 23,
+      "chapterVerses": 33,
+      "label": "1 Corintios 10:23-24",
+      "chapterUrl": "https://ebible.org/spaRV1909/1CO10.htm",
+      "role": "complementary",
+      "endVerse": 24
+    },
+    "to": {
+      "book": "1 Co",
+      "chapter": 10,
+      "verse": 31,
+      "chapterVerses": 33,
+      "label": "1 Corintios 10:31-33",
+      "chapterUrl": "https://ebible.org/spaRV1909/1CO10.htm",
+      "role": "complementary",
+      "endVerse": 33
+    },
+    "reason": "La edificación y el bien del prójimo se relacionan con actuar para gloria de Dios.",
+    "limit": "No establece una clasificación concreta de adornos.",
+    "section": "exegesis",
+    "nature": "Contexto de libertad y gloria de Dios"
+  },
+  {
+    "id": "SN-003-R42",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ap",
+      "chapter": 17,
+      "verse": 4,
+      "chapterVerses": 18,
+      "label": "Apocalipsis 17:4",
+      "chapterUrl": "https://ebible.org/spaRV1909/REV17.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "Ap",
+      "chapter": 18,
+      "verse": 16,
+      "chapterVerses": 24,
+      "label": "Apocalipsis 18:16",
+      "chapterUrl": "https://ebible.org/spaRV1909/REV18.htm",
+      "role": "complementary"
+    },
+    "reason": "Ambos pasajes utilizan materiales preciosos en la descripción de su riqueza.",
+    "limit": "El símbolo no constituye una prohibición universal de esos materiales.",
+    "section": "exegesis",
+    "nature": "Paralelo simbólico de Babilonia"
+  },
+  {
+    "id": "SN-003-R43",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ap",
+      "chapter": 17,
+      "verse": 4,
+      "chapterVerses": 18,
+      "label": "Apocalipsis 17:4",
+      "chapterUrl": "https://ebible.org/spaRV1909/REV17.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "Ap",
+      "chapter": 21,
+      "verse": 18,
+      "chapterVerses": 27,
+      "label": "Apocalipsis 21:18-21",
+      "chapterUrl": "https://ebible.org/spaRV1909/REV21.htm",
+      "role": "complementary",
+      "endVerse": 21
+    },
+    "reason": "Oro, piedras preciosas y perlas aparecen también en la descripción de la ciudad santa.",
+    "limit": "La imagen negativa no condena el material en sí; la positiva no autoriza toda joya.",
+    "section": "exegesis",
+    "nature": "Contraste simbólico de las dos ciudades"
+  },
+  {
+    "id": "SN-003-R44",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ez",
+      "chapter": 16,
+      "verse": 11,
+      "chapterVerses": 63,
+      "label": "Ezequiel 16:11-13",
+      "chapterUrl": "https://ebible.org/spaRV1909/EZK16.htm",
+      "role": "complementary",
+      "endVerse": 13
+    },
+    "to": {
+      "book": "Ap",
+      "chapter": 21,
+      "verse": 2,
+      "chapterVerses": 27,
+      "label": "Apocalipsis 21:2",
+      "chapterUrl": "https://ebible.org/spaRV1909/REV21.htm",
+      "role": "complementary"
+    },
+    "reason": "Ambos pasajes emplean la imagen de una ciudad personificada y adornada.",
+    "limit": "No implica una cita textual ni prescribe ornamentos personales.",
+    "section": "exegesis",
+    "nature": "Paralelo temático de ciudad adornada"
+  },
+  {
+    "id": "SN-003-R45",
+    "study": "SN-003",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "1 Ti",
+      "chapter": 2,
+      "verse": 9,
+      "chapterVerses": 15,
+      "label": "1 Timoteo 2:9-10",
+      "chapterUrl": "https://ebible.org/spaRV1909/1TI02.htm",
+      "role": "principal",
+      "endVerse": 10
+    },
+    "to": {
+      "book": "Ro",
+      "chapter": 14,
+      "verse": 3,
+      "chapterVerses": 23,
+      "label": "Romanos 14:3-4",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM14.htm",
+      "role": "complementary",
+      "endVerse": 4
+    },
+    "reason": "La exhortación a no menospreciar ni juzgar al hermano orienta la convivencia.",
+    "limit": "La analogía con adornos requiere determinar antes si se trata de una conducta prohibida.",
+    "section": "hermeneutics",
+    "nature": "Convicción y respeto mutuo"
+  },
+  {
+    "id": "SN-003-R46",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ro",
+      "chapter": 14,
+      "verse": 13,
+      "chapterVerses": 23,
+      "label": "Romanos 14:13",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM14.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "Ro",
+      "chapter": 14,
+      "verse": 19,
+      "chapterVerses": 23,
+      "label": "Romanos 14:19",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM14.htm",
+      "role": "complementary"
+    },
+    "reason": "Pablo exhorta a evitar tropiezos y procurar la paz y edificación.",
+    "limit": "El contexto inmediato es alimentos y días, no aretes.",
+    "section": "exegesis",
+    "nature": "Contexto de edificación y tropiezo"
+  },
+  {
+    "id": "SN-003-R47",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ro",
+      "chapter": 14,
+      "verse": 3,
+      "chapterVerses": 23,
+      "label": "Romanos 14:3-4",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM14.htm",
+      "role": "complementary",
+      "endVerse": 4
+    },
+    "to": {
+      "book": "Ro",
+      "chapter": 14,
+      "verse": 22,
+      "chapterVerses": 23,
+      "label": "Romanos 14:22-23",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM14.htm",
+      "role": "complementary",
+      "endVerse": 23
+    },
+    "reason": "La responsabilidad ante el Señor se relaciona con actuar conforme a la fe.",
+    "limit": "La conciencia no deroga prohibiciones expresas.",
+    "section": "exegesis",
+    "nature": "Contexto de conciencia y fe"
+  },
+  {
+    "id": "SN-003-R48",
+    "study": "SN-003",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Ro",
+      "chapter": 14,
+      "verse": 13,
+      "chapterVerses": 23,
+      "label": "Romanos 14:13",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM14.htm",
+      "role": "complementary"
+    },
+    "to": {
+      "book": "Ro",
+      "chapter": 14,
+      "verse": 22,
+      "chapterVerses": 23,
+      "label": "Romanos 14:22-23",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM14.htm",
+      "role": "complementary",
+      "endVerse": 23
+    },
+    "reason": "La advertencia contra el tropiezo se complementa con no actuar contra la convicción de fe.",
+    "limit": "No declara indiferente cualquier práctica.",
+    "section": "exegesis",
+    "nature": "Contexto de responsabilidad personal"
+  },
+  {
+    "id": "SN-003-R49",
+    "study": "SN-003",
+    "type": "indirect",
+    "status": "analyzed",
+    "from": {
+      "book": "1 Co",
+      "chapter": 10,
+      "verse": 23,
+      "chapterVerses": 33,
+      "label": "1 Corintios 10:23-24",
+      "chapterUrl": "https://ebible.org/spaRV1909/1CO10.htm",
+      "role": "complementary",
+      "endVerse": 24
+    },
+    "to": {
+      "book": "Ro",
+      "chapter": 14,
+      "verse": 19,
+      "chapterVerses": 23,
+      "label": "Romanos 14:19",
+      "chapterUrl": "https://ebible.org/spaRV1909/ROM14.htm",
+      "role": "complementary"
+    },
+    "reason": "Ambas exhortaciones orientan el discernimiento hacia el bien de los demás.",
+    "limit": "No convierten los mandatos divinos en preferencias.",
+    "section": "hermeneutics",
+    "nature": "Paralelo de edificación"
   }
 ];
 
@@ -3723,5 +5145,434 @@ export const verseCoverage = [
     "status": "analyzed",
     "section": "hermeneutics",
     "reason": "Hacer todo para gloria de Dios."
+  },
+  {
+    "study": "SN-003",
+    "book": "Ex",
+    "chapter": 32,
+    "verse": 2,
+    "endVerse": 4,
+    "chapterVerses": 35,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Adornos de hijos e hijas y elaboración del becerro."
+  },
+  {
+    "study": "SN-003",
+    "book": "Ex",
+    "chapter": 32,
+    "verse": 6,
+    "endVerse": 6,
+    "chapterVerses": 35,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Celebración cultual y relación con la cita apostólica."
+  },
+  {
+    "study": "SN-003",
+    "book": "Ex",
+    "chapter": 32,
+    "verse": 8,
+    "endVerse": 8,
+    "chapterVerses": 35,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Reprensión de la idolatría."
+  },
+  {
+    "study": "SN-003",
+    "book": "Jue",
+    "chapter": 8,
+    "verse": 24,
+    "endVerse": 27,
+    "chapterVerses": 35,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Zarcillos del botín y efod como tropiezo."
+  },
+  {
+    "study": "SN-003",
+    "book": "Ez",
+    "chapter": 16,
+    "verse": 11,
+    "endVerse": 13,
+    "chapterVerses": 63,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Adornos de Jerusalén como dones figurados."
+  },
+  {
+    "study": "SN-003",
+    "book": "Ez",
+    "chapter": 16,
+    "verse": 15,
+    "endVerse": 19,
+    "chapterVerses": 63,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Infidelidad y utilización de los bienes recibidos."
+  },
+  {
+    "study": "SN-003",
+    "book": "Ex",
+    "chapter": 35,
+    "verse": 21,
+    "endVerse": 22,
+    "chapterVerses": 35,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Disposición voluntaria y entrega de joyas."
+  },
+  {
+    "study": "SN-003",
+    "book": "Ex",
+    "chapter": 35,
+    "verse": 29,
+    "endVerse": 29,
+    "chapterVerses": 35,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Ofrenda de hombres y mujeres para la obra."
+  },
+  {
+    "study": "SN-003",
+    "book": "Gn",
+    "chapter": 35,
+    "verse": 2,
+    "endVerse": 4,
+    "chapterVerses": 29,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Purificación y entrega de dioses ajenos y adornos."
+  },
+  {
+    "study": "SN-003",
+    "book": "Gn",
+    "chapter": 24,
+    "verse": 22,
+    "endVerse": 22,
+    "chapterVerses": 67,
+    "status": "analyzed",
+    "section": "linguistic",
+    "reason": "Pendiente de Rebeca y precisión de su localización nasal."
+  },
+  {
+    "study": "SN-003",
+    "book": "Gn",
+    "chapter": 24,
+    "verse": 30,
+    "endVerse": 30,
+    "chapterVerses": 67,
+    "status": "analyzed",
+    "section": "linguistic",
+    "reason": "Pendiente de Rebeca y precisión de su localización nasal."
+  },
+  {
+    "study": "SN-003",
+    "book": "Gn",
+    "chapter": 24,
+    "verse": 47,
+    "endVerse": 47,
+    "chapterVerses": 67,
+    "status": "analyzed",
+    "section": "linguistic",
+    "reason": "Pendiente de Rebeca y precisión de su localización nasal."
+  },
+  {
+    "study": "SN-003",
+    "book": "Ex",
+    "chapter": 33,
+    "verse": 4,
+    "endVerse": 6,
+    "chapterVerses": 23,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Duelo, orden divina y despojo de adornos en Horeb."
+  },
+  {
+    "study": "SN-003",
+    "book": "Nm",
+    "chapter": 31,
+    "verse": 50,
+    "endVerse": 54,
+    "chapterVerses": 54,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Ofrenda de objetos de oro y recepción como memoria."
+  },
+  {
+    "study": "SN-003",
+    "book": "Os",
+    "chapter": 2,
+    "verse": 13,
+    "endVerse": 13,
+    "chapterVerses": 23,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Adornos en la representación profética de infidelidad."
+  },
+  {
+    "study": "SN-003",
+    "book": "Ex",
+    "chapter": 20,
+    "verse": 3,
+    "endVerse": 5,
+    "chapterVerses": 26,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Prohibición de otros dioses y su culto."
+  },
+  {
+    "study": "SN-003",
+    "book": "1 Co",
+    "chapter": 10,
+    "verse": 7,
+    "endVerse": 7,
+    "chapterVerses": 33,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Cita del episodio del becerro."
+  },
+  {
+    "study": "SN-003",
+    "book": "1 Co",
+    "chapter": 10,
+    "verse": 14,
+    "endVerse": 14,
+    "chapterVerses": 33,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Mandato de huir de la idolatría."
+  },
+  {
+    "study": "SN-003",
+    "book": "1 Ti",
+    "chapter": 2,
+    "verse": 8,
+    "endVerse": 10,
+    "chapterVerses": 15,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Presentación, decoro, moderación y buenas obras."
+  },
+  {
+    "study": "SN-003",
+    "book": "1 P",
+    "chapter": 3,
+    "verse": 1,
+    "endVerse": 7,
+    "chapterVerses": 22,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Conducta matrimonial y contraste de adorno exterior e interior."
+  },
+  {
+    "study": "SN-003",
+    "book": "Stg",
+    "chapter": 2,
+    "verse": 1,
+    "endVerse": 4,
+    "chapterVerses": 26,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Ilustración de parcialidad por riqueza y apariencia."
+  },
+  {
+    "study": "SN-003",
+    "book": "Stg",
+    "chapter": 2,
+    "verse": 8,
+    "endVerse": 9,
+    "chapterVerses": 26,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Ley del amor y pecado de acepción de personas."
+  },
+  {
+    "study": "SN-003",
+    "book": "Ro",
+    "chapter": 12,
+    "verse": 1,
+    "endVerse": 2,
+    "chapterVerses": 21,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Consagración corporal y renovación del entendimiento."
+  },
+  {
+    "study": "SN-003",
+    "book": "1 Co",
+    "chapter": 10,
+    "verse": 23,
+    "endVerse": 24,
+    "chapterVerses": 33,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Edificación y búsqueda del bien ajeno."
+  },
+  {
+    "study": "SN-003",
+    "book": "1 Co",
+    "chapter": 10,
+    "verse": 31,
+    "endVerse": 33,
+    "chapterVerses": 33,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Gloria de Dios y responsabilidad hacia los demás."
+  },
+  {
+    "study": "SN-003",
+    "book": "1 Ti",
+    "chapter": 6,
+    "verse": 6,
+    "endVerse": 10,
+    "chapterVerses": 21,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Contentamiento y advertencia sobre la riqueza."
+  },
+  {
+    "study": "SN-003",
+    "book": "Dt",
+    "chapter": 22,
+    "verse": 5,
+    "endVerse": 5,
+    "chapterVerses": 30,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Diferenciación de objetos y prendas en el precepto."
+  },
+  {
+    "study": "SN-003",
+    "book": "Dt",
+    "chapter": 1,
+    "verse": 41,
+    "endVerse": 41,
+    "chapterVerses": 46,
+    "status": "analyzed",
+    "section": "linguistic",
+    "reason": "Uso de kelí en el contexto de equipo de guerra."
+  },
+  {
+    "study": "SN-003",
+    "book": "Dt",
+    "chapter": 22,
+    "verse": 17,
+    "endVerse": 17,
+    "chapterVerses": 30,
+    "status": "analyzed",
+    "section": "linguistic",
+    "reason": "Uso de simlá como tela."
+  },
+  {
+    "study": "SN-003",
+    "book": "Jer",
+    "chapter": 4,
+    "verse": 30,
+    "endVerse": 30,
+    "chapterVerses": 31,
+    "status": "analyzed",
+    "section": "linguistic",
+    "reason": "Distinción de vestir y adornarse."
+  },
+  {
+    "study": "SN-003",
+    "book": "Is",
+    "chapter": 49,
+    "verse": 18,
+    "endVerse": 18,
+    "chapterVerses": 26,
+    "status": "analyzed",
+    "section": "linguistic",
+    "reason": "Uso figurado de labash en comparación ornamental."
+  },
+  {
+    "study": "SN-003",
+    "book": "Ap",
+    "chapter": 17,
+    "verse": 4,
+    "endVerse": 4,
+    "chapterVerses": 18,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Adornos y riqueza en la imagen de Babilonia."
+  },
+  {
+    "study": "SN-003",
+    "book": "Ap",
+    "chapter": 18,
+    "verse": 16,
+    "endVerse": 16,
+    "chapterVerses": 24,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Lujo de Babilonia en contexto de juicio."
+  },
+  {
+    "study": "SN-003",
+    "book": "Ap",
+    "chapter": 21,
+    "verse": 2,
+    "endVerse": 2,
+    "chapterVerses": 27,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Ciudad santa presentada como esposa adornada."
+  },
+  {
+    "study": "SN-003",
+    "book": "Ap",
+    "chapter": 21,
+    "verse": 18,
+    "endVerse": 21,
+    "chapterVerses": 27,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "Materiales preciosos en la imagen de la ciudad santa."
+  },
+  {
+    "study": "SN-003",
+    "book": "Ro",
+    "chapter": 14,
+    "verse": 3,
+    "endVerse": 4,
+    "chapterVerses": 23,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Respeto mutuo y responsabilidad ante el Señor."
+  },
+  {
+    "study": "SN-003",
+    "book": "Ro",
+    "chapter": 14,
+    "verse": 13,
+    "endVerse": 13,
+    "chapterVerses": 23,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Evitar tropiezos y juicios."
+  },
+  {
+    "study": "SN-003",
+    "book": "Ro",
+    "chapter": 14,
+    "verse": 19,
+    "endVerse": 19,
+    "chapterVerses": 23,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Paz y edificación."
+  },
+  {
+    "study": "SN-003",
+    "book": "Ro",
+    "chapter": 14,
+    "verse": 22,
+    "endVerse": 23,
+    "chapterVerses": 23,
+    "status": "analyzed",
+    "section": "hermeneutics",
+    "reason": "Convicción de fe y conciencia."
   }
 ];
