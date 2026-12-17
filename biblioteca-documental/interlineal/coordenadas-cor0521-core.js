@@ -8,6 +8,6 @@ function streamCheck(target,tokens,lang,L,A){
  const r=A.align(target,tokens,lang,L),matches=[...r.out].filter(([i,m])=>target[i].codes.length===1&&L.tokenDetails(tokens[m.j]).links.includes(target[i].codes[0])).length;
  return {state:r.mode==="complete-stream"&&r.out.size===target.length&&matches>=Math.min(2,target.length)?"complete-anchored":"stream-only",sourceForms:a.length,witnessForms:b.length,aligned:r.out.size,strongMatches:matches};
 }
-function choose(rec){const q=rec.candidates.filter(c=>c.labelCompatible&&c.anchorOK&&c.singleReference&&rec.completeMarkerSet&&c.globalConflicts===0&&(c.exact&&c.uniqueExact||c.accentOnly&&c.uniqueLoose&&c.twoAnchors||c.twoAnchors&&c.explicitVerse&&c.witnesses.filter(w=>w.state==="complete-anchored"&&w.sameLanguage&&w.coordinate===c.coordinate).length>=2));return q.length===1?q[0]:null}
+function choose(rec){const q=rec.candidates.filter(c=>c.labelCompatible&&c.anchorOK&&c.singleReference&&rec.completeMarkerSet&&c.globalConflicts===0&&(c.exact&&c.uniqueExact||c.accentOnly&&c.uniqueLoose&&c.twoAnchors||c.twoAnchors&&c.explicitVerse&&new Set(c.witnesses.filter(w=>w.state==="complete-anchored"&&w.sameLanguage&&w.coordinate===c.coordinate).map(w=>w.edition)).size>=2));return q.length===1?q[0]:null}
 root.SNBDA_COR0521={same,loose,id,markerSet,streamCheck,choose};
 })(globalThis);
