@@ -314,7 +314,7 @@ test("COR-05.2.3: acta exacta, recuperación acumulativa de 53 coordenadas, cuat
  await assert.rejects(J.build(P2,c,prev,{...report,activatedInReader:true},J.PARENT_SHA));
  assert.equal(await J.readActive(null,c,{read:async()=>null},P2,{},prev),null);
  const d="biblioteca-documental/interlineal/",h=fs.readFileSync(d+"consulta-0965.html","utf8"),a=fs.readFileSync(d+"consulta-cor016-app.js","utf8"),ui=fs.readFileSync(d+"activacion-cor0523.html","utf8");
- assert.match(h,/activacion-cor0523-core\.js\?v=1/);assert.match(a,/const active=next\|\|prior/);assert.match(ui,/<button id="activate" type="button">Guardar respaldo y activar/);
+ assert.match(h,/activacion-cor0523-core\.js\?v=1/);assert.match(a,/const active=latest\|\|next\|\|prior/);assert.match(ui,/<button id="activate" type="button">Guardar respaldo y activar/);
  assert.doesNotThrow(()=>new vm.Script(fs.readFileSync(d+"activacion-cor0523-app.js","utf8")));
  require("../biblioteca-documental/interlineal/remoto-cor-sync01.js");
  const R=globalThis.SNBDA_COR_SYNC_REMOTE,paths=[];
@@ -374,4 +374,46 @@ test("COR-05.2.4: inventario íntegro de 31 coordenadas y 170 bloques, cotejo si
  const dir="biblioteca-documental/interlineal/",h=fs.readFileSync(dir+"residuales-cor0524.html","utf8"),a=fs.readFileSync(dir+"residuales-cor0524-app.js","utf8");
  assert.match(h,/connect-src 'none'/);assert.match(h,/max="170"/);assert.match(h,/max="31"/);
  assert.match(a,/SN_BDA_09_COR_05_2_4_COTEJO_PRIVADO\.json/);assert.match(a,/await T\.seal\(c\.key,binding,r\)/);assert.doesNotMatch(a,/remote\.publish|fetch\(/);assert.doesNotThrow(()=>new vm.Script(a));
+});
+
+
+test("COR-05.2.4 activación: cubre todas las coordenadas sin eliminar duplicados, títulos ni reservas",async()=>{
+ for(const file of ["activacion-cor0522-core.js","candidatos-cor0523-plan.js","candidatos-cor0523-core.js","activacion-cor0523-core.js","residuales-cor0524-plan.js","residuales-cor0524-core.js","activacion-cor0524-core.js"])require("../biblioteca-documental/interlineal/"+file);
+ const N=globalThis.SNBDA_COR0523,J=globalThis.SNBDA_COR0523_ACT,F=globalThis.SNBDA_COR0524,L=globalThis.SNBDA_COR0524_ACT,crypto=require("node:crypto");
+ const files=Array.from({length:188},()=>({sha256:"synthetic"}));for(const p of F.PLAN.reserves)files[p.file].sha256=p.sourceSha256;
+ const c={o:{m:{id:N.COLLECTION,files}}},historical=Array.from({length:31072},(_,i)=>({file:-1,start:i,end:i,coords:["X.1."+(i+1)],groups:i===0?677840-1824-31071:1}));
+ const reserve=F.PLAN.reserves.map(({file,start,end,groups})=>({file,start,end,groups,coords:[]}));
+ const prev={cert:{schema:J.SCHEMA},layer:{effective:[...historical,...reserve]}},snapshots=new Map([[JSON.stringify(prev.cert),L.PARENT_SHA]]);
+ const map=new Map(F.PLAN.reserves.map(p=>[N.id(p),p]));
+ const entries=L.decisions.flatMap(d=>d.chosen.map((id,i)=>{
+  const p=map.get(id),markerLocations=Array.from({length:p.groups},(_,j)=>[p.start,p.file*10000+j]),markerNumbers=Array.from({length:p.groups},(_,j)=>j+1+(p.complete?0:1));
+  snapshots.set(JSON.stringify({locations:markerLocations,numbers:markerNumbers}),p.markerSha256);
+  return {coordinate:d.coordinate,file:p.file,start:p.start,end:p.end,groups:p.groups,originalSha256:p.sourceSha256,markerLocations,markerNumbers,markerDiagnostics:F.markerDiagnostics(markerNumbers),placement:d.chosen.length>1?(i?"after":"primary"):"only",extraParagraphs:i===0&&["HEB.2.7","MIC.2.4"].includes(d.coordinate)?[{paragraph:p.end+1,sha256:"a".repeat(64)}]:[],validation:d.validation};
+ }));
+ const cert={schema:L.SCHEMA,collection:N.COLLECTION,parentActivationSha256:L.PARENT_SHA,evidenceSha256:L.EVIDENCE_SHA,planSha256:F.PLAN_SHA,entries,excluded:L.exclusions(),counts:L.counts};
+ snapshots.set(JSON.stringify(cert),L.ACT_SHA);
+ const P={sha:async bytes=>snapshots.get(new TextDecoder().decode(bytes))||crypto.createHash("sha256").update(bytes).digest("hex")};
+ const layer=await L.verify(P,c,prev,cert,L.PARENT_SHA);
+ assert.equal(layer.covered.size,31103);assert.equal(layer.reserve.length,138);assert.equal(layer.reserve.reduce((n,r)=>n+r.groups,0),1305);
+ assert.equal(layer.effective.reduce((n,r)=>n+r.groups,0),677840);assert.equal(layer.effective.filter(r=>r.state==="cor0524-verified-coordinate").length,32);
+ assert.equal(L.decisions.length,31);assert.equal(entries.reduce((n,e)=>n+e.groups,0),519);
+ assert.equal(layer.effective.filter(r=>r.coords.includes("MIC.2.4")).length,2);
+ assert.equal(L.exclusions().filter(x=>x.reason==="duplicate-documentary-copy").length,15);
+ assert.equal(L.exclusions().filter(x=>x.reason==="separate-title").length,11);
+ assert.ok(L.exclusions().every(x=>layer.reserve.some(r=>N.id(r)===x.id)));
+ assert.equal(entries.flatMap(x=>x.extraParagraphs).length,2);
+ await assert.rejects(L.verify(P,c,prev,{...cert,entries:entries.slice(1)},L.PARENT_SHA));
+ await assert.rejects(L.verify(P,c,prev,{...cert,counts:{...L.counts,missingCoordinates:1}},L.PARENT_SHA));
+ await assert.rejects(L.verify(P,c,prev,cert,"other parent"));
+ assert.equal(await L.readActive(null,c,{read:async()=>null},P,{},prev),null);
+ const dir="biblioteca-documental/interlineal/",h=fs.readFileSync(dir+"consulta-0965.html","utf8"),a=fs.readFileSync(dir+"consulta-cor016-app.js","utf8"),ui=fs.readFileSync(dir+"activacion-cor0524.html","utf8");
+ assert.match(h,/activacion-cor0524-core\.js\?v=1/);assert.match(a,/const active=latest\|\|next\|\|prior/);
+ assert.match(a,/Texto del documento sin marcadores interlineales/);assert.match(a,/sha\(P,\{paragraph:extra.paragraph,spanish\}\)!==extra.sha256/);
+ assert.match(ui,/<button id="activate" type="button">Guardar respaldo y activar/);
+ const activator=fs.readFileSync(dir+"activacion-cor0524-app.js","utf8");assert.doesNotThrow(()=>new vm.Script(activator));assert.match(activator,/SN_BDA_09_COR_05_2_4_INFORME_ACTIVACION\.json/);
+ require("../biblioteca-documental/interlineal/remoto-cor-sync01.js");
+ const R=globalThis.SNBDA_COR_SYNC_REMOTE,paths=[];
+ const transport=async url=>{paths.push(url);if(url.endsWith(R.REPO))return {ok:true,json:async()=>({full_name:R.REPO,private:true,visibility:"private",default_branch:"main"})};if(url.endsWith("/git/ref/heads/main"))return {ok:true,json:async()=>({object:{sha:"1".repeat(40)}})};return {status:404,ok:false}};
+ await R.client("github_pat_SYNTHETIC",transport,undefined,"cor-05-2-4").availability();
+ assert.ok(paths.some(x=>x.includes("/cor-05-2-4/manifest.json?")));
 });
