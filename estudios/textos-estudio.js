@@ -20,16 +20,27 @@ const chapterId=(books,p)=>"texto-biblico-"+(books.findIndex(b=>b[0]===p.book)+1
 export function chapterHref(books,p){return "#"+chapterId(books,p);}
 function addVerses(parent,values,selected=null){for(const v of values){const line=el("p",undefined,"sn-scripture-verse");const num=el("strong",String(v.n)+" ");line.append(num,document.createTextNode(v.text));if(selected&&selected.has(v.n))line.classList.add("sn-scripture-selected");parent.append(line);}}
 export function appendPassage(parent,corpus,p){const v=passageVerses(corpus,p);if(!v)return false;const wrap=el("div",undefined,"sn-scripture-text");addVerses(wrap,v);parent.append(wrap,el("p",version,"map-state"));return true;}
-function openTarget(){const id=location.hash.slice(1);if(!id.startsWith("texto-biblico-"))return;const chapter=document.getElementById(id);if(!chapter)return;const card=document.getElementById("biblical");if(card)card.open=true;chapter.open=true;const complete=chapter.querySelector(".sn-full-chapter");if(complete)complete.open=true;requestAnimationFrame(()=>chapter.scrollIntoView({block:"start"}));}
+function openTarget(){const id=location.hash.slice(1);if(!id.startsWith("texto-biblico-"))return;const chapter=document.getElementById(id);if(!chapter)return;const card=chapter.closest(".analysis-card");if(card)card.open=true;chapter.hidden=false;chapter.open=true;const complete=chapter.querySelector(".sn-full-chapter");if(complete)complete.open=true;requestAnimationFrame(()=>chapter.scrollIntoView({block:"start"}));}
 function publicReason(p){
  let t=p.reason||"";
  // Preserva los fundamentos, omite registros de procesamiento y recuentos internos.
  t=t.replace(/^SN-00[123]\.\d+\.\s*/,"").replace(/^(?:Análisis contextual del rango y cotejo selectivo|Cotejo selectivo|Lectura contextual y cotejo selectivo) con Interlineal LBLA 09\.6\.5 y Strong español(?: de SN)?:\s*/,"").replace(/\s*Conclusión provisional y reservas (?:lingüísticas )?(?:registradas|documentadas)\.?$/,"").replace(/ con expediente del Interlineal LBLA 09\.6\.5 de SN/g,"").replace(/\s*Contexto circundante no contado\./g,"").replace(/; unidad examinada íntegramente/g,"");
  return t;
 }
+function wireStatic(wrapper){
+ const filter=wrapper.querySelector("select[data-scripture-filter]");
+ const chapters=Array.from(wrapper.querySelectorAll("[data-scripture-book]"));
+ const clear=()=>{if(filter)filter.value="";for(const ch of chapters)ch.hidden=false;};
+ if(filter)filter.addEventListener("change",()=>{for(const ch of chapters)ch.hidden=!!filter.value&&ch.dataset.scriptureBook!==filter.value;});
+ function openHash(){const hash=location.hash.slice(1);if(hash==="textos-biblicos-estudiados"){requestAnimationFrame(()=>wrapper.scrollIntoView({block:"start"}));return;}if(hash.startsWith("texto-biblico-")){clear();openTarget();}}
+ window.addEventListener("hashchange",openHash);
+ openHash();
+ return wrapper;
+}
 export function mountPassages(corpus,books,references,coverage,study){
  if(!enabledStudies.has(study))return null;
- const card=document.querySelector("#biblical .card-content");if(!card||document.getElementById("textos-biblicos-estudiados"))return null;
+ const existing=document.getElementById("textos-biblicos-estudiados");if(existing?.dataset.staticReader==="true")return wireStatic(existing);if(existing)return null;
+ const card=document.querySelector("#biblical .card-content");if(!card)return null;
  const names=new Map(books.map(([b,n],i)=>[b,{n,i}]));const chapters=new Map();
  function get(p){const k=key(p);if(!chapters.has(k))chapters.set(k,{book:p.book,chapter:p.chapter,chapterVerses:p.chapterVerses,analyzed:new Set(),related:new Set(),ranges:[],url:null});const ch=chapters.get(k);if(p.chapterUrl)ch.url=p.chapterUrl;return ch;}
  for(const p of coverage.filter(p=>p.study===study&&p.status==="analyzed")){const ch=get(p);nums(p).forEach(n=>ch.analyzed.add(n));ch.ranges.push(p);}
