@@ -4,6 +4,16 @@ const css=document.createElement("link");css.rel="stylesheet";css.href=new URL("
 const studyId=document.body.dataset.study||null;
 const readerMode=studyId==="SN-003"&&!!window.SN003_READER_VIEW;
 const mount=document.querySelector(studyId?"main #study-status":"#filters");
+let textReader=null,textCorpus=null;
+if(mount&&["SN-001","SN-002","SN-003"].includes(studyId)){
+ try{
+  const mod=await import("./textos-estudio.js");
+  const corpus=await mod.loadCorpus();
+  mod.mountPassages(corpus,books,references,verseCoverage,studyId);
+  textReader=mod;textCorpus=corpus;
+  const sheet=document.createElement("link");sheet.rel="stylesheet";sheet.href=new URL("./textos-estudio.css",import.meta.url).href;document.head.append(sheet);
+ }catch(error){console.error("No fue posible cargar los textos bíblicos",error);}
+}
 if(mount){
  const ns="http://www.w3.org/2000/svg";
  const bookIndex=new Map(books.map(([code,name,chapters],i)=>[code,{i,name,chapters}]));
@@ -67,8 +77,12 @@ if(mount){
   const arcNodes=[];
   function show(index){const g=groups[index];if(!g)return;select.value=String(index);arcNodes.forEach((n,j)=>n.setAttribute("aria-pressed",String(index===j)));detail.replaceChildren();detail.hidden=false;detail.append(el("strong",null,g.from.label+" ↔ "+g.to.label),el("p","map-state",(g.type==="direct"?"Referencia directa":"Referencia indirecta")));
     const pair=el("div","map-pair");
-    for(const p of [g.from,g.to]){const card=el("div","map-passage");card.append(el("strong",null,p.label),el("p","map-state",isMain(p)?"Pasaje principal":p.role==="complementary"?"Pasaje complementario":"Pasaje relacionado"));if(p.text&&p.version){card.append(el("p",null,p.text),el("p","map-state",p.version));}else if(!readerMode){card.append(el("p","map-state","Texto no incorporado localmente."));}if(safeUrl(p.chapterUrl)){const a=el("a",null,"Leer capítulo completo y contexto");a.href=p.chapterUrl;a.target="_blank";a.rel="noopener noreferrer";card.append(a);}pair.append(card);}detail.append(pair);
-    for(const r of g.rows){const row=el("div");row.className="map-evidence";row.append(el("p","map-state",(readerMode?"":r.study+" · ")+(r.status==="analyzed"?"Analizada":"Preliminar")),el("p",null,"Naturaleza: "+(r.nature||"Relación por precisar")),el("p",null,"Fundamento: "+r.reason),el("p",null,"Límite interpretativo: "+r.limit));const hasSupport=r.status==="analyzed"&&Number.isInteger(r.support)&&r.support>=1&&r.support<=5;if(hasSupport||!readerMode)row.append(el("p","map-state",hasSupport?"Respaldo: "+(readerMode?["","insuficiente","limitado","moderado","sólido","muy sólido"][r.support]:r.support+"/5")+(r.supportReason?" · "+r.supportReason:""):"Grado de respaldo no asignado"));const link=el("a",null,(readerMode?"Consultar ":"Consultar "+r.study+" · ")+(readerMode?({"biblical":"Fundamentos bíblicos","linguistic":"Análisis lingüístico y textual","historical":"Análisis histórico y contextual","exegesis":"Análisis exegético","hermeneutics":"Análisis hermenéutico e intertextual","positions":"Posturas interpretativas","evidence":"Evaluación de las evidencias","conclusions":"Conclusiones"}[r.section]||"Investigación"):(r.section==="biblical"?"Fundamentos bíblicos":"Análisis hermenéutico")));link.href=studyId?"../"+r.study.toLowerCase()+"/#"+r.section:"estudios/"+r.study.toLowerCase()+"/#"+r.section;row.append(link);detail.append(row);}
+    for(const p of [g.from,g.to]){const card=el("div","map-passage");card.append(el("strong",null,p.label),el("p","map-state",isMain(p)?"Pasaje principal":p.role==="complementary"?"Pasaje complementario":"Pasaje relacionado"));if(textReader&&textReader.appendPassage(card,textCorpus,p)){
+      const a=el("a",null,"Leer capítulo completo en la investigación");a.href=textReader.chapterHref(books,p);card.append(a);
+      a.addEventListener("click",()=>{const chapter=document.getElementById(a.hash.slice(1));if(chapter){const biblical=document.getElementById("biblical");if(biblical)biblical.open=true;chapter.hidden=false;chapter.open=true;const complete=chapter.querySelector(".sn-full-chapter");if(complete)complete.open=true;}});
+      if(safeUrl(p.chapterUrl)){const external=el("a",null,"Consultar edición pública");external.href=p.chapterUrl;external.target="_blank";external.rel="noopener noreferrer";const pLink=el("p");pLink.append(external);card.append(pLink);}
+    }else{if(p.text&&p.version){card.append(el("p",null,p.text),el("p","map-state",p.version));}else if(!readerMode){card.append(el("p","map-state","Texto no incorporado localmente."));}if(safeUrl(p.chapterUrl)){const a=el("a",null,"Leer capítulo completo y contexto");a.href=p.chapterUrl;a.target="_blank";a.rel="noopener noreferrer";card.append(a);}}pair.append(card);}detail.append(pair);
+    for(const r of g.rows){const row=el("div");row.className="map-evidence";row.append(el("p","map-state",(readerMode?"":r.study+" · ")+(r.status==="analyzed"?"Analizada":"Preliminar")),el("p",null,"Naturaleza: "+(r.nature||"Relación por precisar")),el("p",null,"Fundamento: "+r.reason),el("p",null,"Límite interpretativo: "+r.limit));const hasSupport=r.status==="analyzed"&&Number.isInteger(r.support)&&r.support>=1&&r.support<=5;if(hasSupport||!readerMode)row.append(el("p","map-state",hasSupport?"Respaldo: "+(readerMode?["","insuficiente","limitado","moderado","sólido","muy sólido"][r.support]:r.support+"/5")+(r.supportReason?" · "+r.supportReason:""):"Grado de respaldo no asignado"));const link=el("a",null,(readerMode?"Consultar ":"Consultar "+r.study+" · ")+((readerMode||textReader)?({"biblical":"Fundamentos bíblicos","linguistic":"Análisis lingüístico y textual","historical":"Análisis histórico y contextual","exegesis":"Análisis exegético","hermeneutics":"Análisis hermenéutico e intertextual","positions":"Posturas interpretativas","evidence":"Evaluación de las evidencias","conclusions":"Conclusiones"}[r.section]||"Investigación"):(r.section==="biblical"?"Fundamentos bíblicos":"Análisis hermenéutico")));link.href=studyId?"../"+r.study.toLowerCase()+"/#"+r.section:"estudios/"+r.study.toLowerCase()+"/#"+r.section;row.append(link);detail.append(row);}
   }
   groups.forEach((g,i)=>{
    const x1=endpoint(g.from),x2=endpoint(g.to),distance=Math.abs(x2-x1),rise=Math.min(138,Math.max(18,distance*.28+20+(i%4)*5));
