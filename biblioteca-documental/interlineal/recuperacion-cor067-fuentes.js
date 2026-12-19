@@ -1,0 +1,114 @@
+"use strict";
+(function(root){
+const S=typeof module==="object"&&module.exports?require("./segmentacion-cor05332-core.js"):root.SNBDA_COR05332;
+const HB_REF="db6c5c9b46b8f39346f10915ddb1a70dcd429901",GNT_REF="a2afca0e96e367fb2ca113395bae978115942dfb";
+const TIS_REF="795f2f4f9fe7cb98bf8736b0c5cb59c43aa9c32e";
+const TIS_FILES="MT MR LU JOH AC RO 1CO 2CO GA EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JO 2JO 3JO JUDE RE".split(" ");
+const HB_CODES="GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL".split(" ");
+const HB_FILES="Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal".split(" ");
+const NT_CODES="MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV".split(" ");
+const NT_FILES="Mt Mk Lk Jn Ac Ro 1Co 2Co Ga Eph Php Col 1Th 2Th 1Ti 2Ti Tit Phm Heb Jas 1Pe 2Pe 1Jn 2Jn 3Jn Jud Re".split(" ");
+const norm=x=>String(x??"").trim().normalize("NFC"),hex=x=>/^[a-f0-9]{64}$/.test(x||"");
+function path(book,extra=false){let i=HB_CODES.indexOf(book);if(i>=0)return {edition:"OSHB",revision:HB_REF,book:HB_FILES[i],url:"https://raw.githubusercontent.com/openscriptures/morphhb/"+HB_REF+"/wlc/"+HB_FILES[i]+".xml"};
+ i=NT_CODES.indexOf(book);if(extra&&i>=0)return {edition:"Tischendorf-2.8",revision:TIS_REF,book:TIS_FILES[i],url:"https://raw.githubusercontent.com/morphgnt/tischendorf-data/"+TIS_REF+"/word-per-line/2.8/Unicode/"+TIS_FILES[i]+".txt"};return i<0?null:{edition:"MorphGNT",revision:GNT_REF,book:String(61+i),url:"https://raw.githubusercontent.com/morphgnt/sblgnt/"+GNT_REF+"/"+(61+i)+"-"+NT_FILES[i]+"-morphgnt.txt"}}
+function hbWord(surface,lemma,morph,id){
+ const ss=norm(surface).split("/"),ls=norm(lemma).split("/"),ms=norm(morph).split("/"),lang=ms[0]?.[0]==="H"?"he":ms[0]?.[0]==="A"?"arc":null;
+ if(!lang||ss.length!==ls.length||ss.length!==ms.length||!id)return null;
+ const out=[];
+ for(let i=0;i<ss.length;i++){
+  const raw=ls[i].trim(),m=i===0?ms[i]:(lang==="he"?"H":"A")+ms[i],num=/^([1-9][0-9]{0,3})(?: [a-z])?$/.exec(raw),symbol=/^[bcdklm]$/.test(raw)?raw:null;
+  if(!ss[i]||!/^[HA][A-Za-z0-9]+$/.test(m))return null;
+  // Symbolic OSHB prefixes are kept symbolic, never mapped to invented Strong numbers.
+  if(num&&+num[1]>8674)return null;
+  const code=num?"H"+num[1]:null;
+  out.push({surface:ss[i],lemma:"",code,symbol,rawLemma:raw,morph:m,language:lang,wordId:id,segment:i,segments:ss.length,system:"OSHM"});
+ }
+ return out;
+}
+function parseHB(text,name){
+ if(/<!DOCTYPE|<!ENTITY/i.test(text))throw Error("XML externo no permitido.");
+ const doc=new DOMParser().parseFromString(text,"application/xml"),out=new Map();
+ if(doc.getElementsByTagName("parsererror").length)throw Error("XML OSHB inválido.");
+ for(const v of doc.getElementsByTagNameNS("*","verse")){
+  const ref=v.getAttribute("osisID"),m=new RegExp("^"+name+"\\.(\\d+)\\.(\\d+)$").exec(ref||"");if(!m)continue;
+  const words=[];
+  for(const child of v.children){
+   if(child.localName!=="w"){if(child.getElementsByTagNameNS("*","w").length)words.push({surface:"",blocked:true});continue}
+   const p=hbWord(child.textContent,child.getAttribute("lemma"),child.getAttribute("morph"),child.getAttribute("id"));
+   if(!p){words.push({surface:"",blocked:true});continue}words.push(...p);
+  }
+  const key=Number(m[1])+"."+Number(m[2]);if(out.has(key)){out.set(key,null);continue}out.set(key,words.length?words:null);
+ }return out;
+}
+function parseGreek(text,book){
+ const out=new Map();let prev=null,rows=[];
+ const flush=()=>{if(prev){if(out.has(prev))out.set(prev,null);else out.set(prev,rows.length?rows:null)}};
+ for(const line of text.split(/\r?\n/)){
+  if(!line.trim())continue;const p=line.trim().split(/\s+/);if(p.length!==7||!/^\d{6}$/.test(p[0])||+p[0].slice(0,2)!==+book-60||!/^[A-Z-]{2}$/.test(p[1])||!/^[A-Z1-3-]{8}$/.test(p[2]))throw Error("Formato MorphGNT inválido.");
+  const key=Number(p[0].slice(2,4))+"."+Number(p[0].slice(4,6));if(key!==prev){flush();prev=key;rows=[]}
+  rows.push({surface:p[4],lemma:p[6],code:null,symbol:null,morph:p[1]+"/"+p[2],language:"grc",wordId:p[0]+":"+rows.length,segment:0,segments:1,system:"MorphGNT-CCAT"});
+ }flush();return out;
+}
+// A local match requires a unique exact token window in both witnesses, spanning
+// the target on both sides. No matching across uncertain words or variant barriers.
+function localAlign(forms,aux){
+ const out=new Map(),conflicts=new Set();
+ const windows=(xs,n)=>{const m=new Map();for(let i=0;i+n<=xs.length;i++){const z=xs.slice(i,i+n);if(z.some(x=>!x))continue;const k=JSON.stringify(z),p=m.get(k)||[];p.push(i);m.set(k,p)}return m};
+ for(const n of [5,4,3]){
+  const A=windows(forms,n),B=windows(aux,n);
+  for(const [k,aa] of A){const bb=B.get(k);if(aa.length!==1||bb?.length!==1)continue;
+   for(let j=0;j<n;j++){if(j===0&&!(aa[0]===0&&bb[0]===0)||j===n-1&&!(aa[0]+n===forms.length&&bb[0]+n===aux.length))continue;const i=aa[0]+j,h=bb[0]+j;if(out.has(i)&&out.get(i).j!==h)conflicts.add(i);else if(!out.has(i))out.set(i,{j:h,window:n,offset:j,anchor:k})}
+  }
+ }
+ for(const i of conflicts)out.delete(i);
+ // Prevent crossing/reordered occurrences and multiple targets sharing a source.
+ const rows=[...out].sort((a,b)=>a[0]-b[0]),bad=new Set();for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++)if(rows[i][1].j>=rows[j][1].j){bad.add(rows[i][0]);bad.add(rows[j][0])}for(const i of bad)out.delete(i);
+ return out;
+}
+function parseTisch(text,book){
+ const out=new Map();let last=null,ordinal=0;
+ for(const line of text.split(/\r?\n/)){
+  if(!line.trim())continue;const p=line.trim().split(/\s+/),ref=/^(\d+):(\d+)\.(\d+)$/.exec(p[1]||"");
+  if(p[0]!==book||!ref)throw Error("Referencia Tischendorf inválida.");
+  const key=Number(ref[1])+"."+Number(ref[2]);if(key!==last){if(out.has(key))throw Error("Versículo repetido.");out.set(key,[]);last=key;ordinal=0}
+  const row=out.get(key),clean=x=>String(x||"").replace(/^[,.;··:!?]+|[,.;··:!?]+$/gu,"");if(+ref[3]!==++ordinal){row.push({surface:"",blocked:true});ordinal=+ref[3]}
+  // Grammar describes the Qere; do not project onto a discrepant Kethiv.
+  if(p.length!==10||p[8]!=="!"||!/^\d{1,4}$/.test(p[6])||+p[6]<1||+p[6]>5523||!/^[-A-Z0-9]+$/.test(p[5])||!S.strict(clean(p[4]),"grc")||S.strict(clean(p[3]),"grc")!==S.strict(clean(p[4]),"grc")||!S.strict(p[7],"grc")){row.push({surface:"",blocked:true});continue}
+  row.push({surface:clean(p[4]),lemma:p[7],code:"G"+Number(p[6]),morph:p[5],language:"grc",wordId:p[1],segment:0,segments:1,system:"Robinson"});
+ }return out;
+}
+async function open(fetcher=fetch){
+ const cache=new Map(),stats={};
+ async function get(b,extra=false){
+  const key=b+"|"+extra;
+  if(cache.has(key)){const x=cache.get(key);cache.delete(key);cache.set(key,x);return x}
+  const p=path(b,extra);if(!p)return null;
+  let result=null;const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000);
+  try{
+   const r=await fetcher(p.url,{credentials:"omit",referrerPolicy:"no-referrer",signal:ctrl.signal});if(!r.ok)throw Error("HTTP "+r.status);
+   const bytes=await r.arrayBuffer();if(!bytes.byteLength||bytes.byteLength>12*1024*1024)throw Error("Fuente externa de tamaño inválido.");
+   const sha256=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join(""),text=new TextDecoder("utf-8",{fatal:true}).decode(bytes);
+   const rows=p.edition==="OSHB"?parseHB(text,p.book):p.edition==="Tischendorf-2.8"?parseTisch(text,p.book):parseGreek(text,p.book);if(!rows.size)throw Error("Sin versículos verificables.");result={...p,sha256,rows};stats[p.edition+":books"]=(stats[p.edition+":books"]||0)+1;
+  }catch(e){stats[p.edition+":unavailable"]=(stats[p.edition+":unavailable"]||0)+1;}finally{clearTimeout(timer)}
+  cache.set(key,result);while(cache.size>6)cache.delete(cache.keys().next().value);return result;
+ }
+ async function evaluate(b,ch,vs,groups,wanted){
+  const out=new Map(),files=await Promise.all([get(b),...(NT_CODES.includes(b)?[get(b,true)]:[])]);
+  const gs=groups.filter(g=>!g.skip),ls=new Set(gs.map(x=>x.language)),l=ls.size===1?gs[0]?.language:null;if(!l||!["he","arc","grc"].includes(l))return out;
+  for(const f of files){if(!f)continue;const row=f.rows.get(Number(ch)+"."+Number(vs));if(!row)continue;
+   if(row.some(x=>!x.blocked&&x.language!==l))continue;
+   const ts=row,forms=gs.map(g=>S.letters(g.surface,l)),aux=ts.map(t=>t.blocked?"":S.letters(t.surface,l)),matches=new Map();
+   if(forms.every(Boolean)&&aux.every(Boolean)&&forms.join("")===aux.join("")){
+    for(const [id,m] of S.align(gs.map(g=>({...g,codes:g.codes||[]})),ts.map(t=>({...t,codes:t.code?[t.code]:[]})),l))if(m.whole&&m.mode==="whole-stream")matches.set(id,{j:m.j,alignment:"explicit-segment-full-stream"});
+   }
+   for(const [i,m] of localAlign(forms,aux))if(!matches.has(gs[i].id))matches.set(gs[i].id,{...m,alignment:"explicit-segment-local-window"});
+   for(const [id,m] of matches){if(!wanted.has(id))continue;const t=ts[m.j],g=gs.find(x=>x.id===id);if(!t||t.blocked)continue;
+    const exact=S.strict(g.surface,l)===S.strict(t.surface,l),w={...t,exact,source:{edition:f.edition,revision:f.revision,sha256:f.sha256,book:b,chapter:String(ch),verse:String(vs),wordId:t.wordId,segment:t.segment,segments:t.segments,rawLemma:t.rawLemma||null,system:t.system,morph:t.morph,alignment:m.alignment,window:m.window||null,anchor:m.anchor||null,exact,code:t.code||null,symbol:t.symbol||null}};
+    const xs=out.get(id)||[];xs.push(w);out.set(id,xs);stats[f.edition+":aligned"]=(stats[f.edition+":aligned"]||0)+1;stats[f.edition+":"+m.alignment]=(stats[f.edition+":"+m.alignment]||0)+1;
+   }
+  }return out;
+ }
+ return {evaluate,stats,close:()=>cache.clear()}
+}
+const api={HB_REF,GNT_REF,TIS_REF,localAlign,parseTisch,path,hbWord,parseGreek,parseHB,open};if(typeof module==="object"&&module.exports)module.exports=api;else root.SNBDA_COR067_SOURCES=api;
+})(globalThis);
