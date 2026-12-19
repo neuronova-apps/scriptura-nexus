@@ -218,6 +218,15 @@ function tahotEvidence(row,groups,wanted,sha256){
   out.set(g.id,{parts,exact,source:{edition:"STEP-TAHOT-RAW",revision:STEP_REF,sha256,alignment:"explicit-segment-span",wordId:parts.map(w=>w.wordId).join("|"),surface:g.surface,components:parts.map(w=>({surface:w.surface,lemma:w.lemma,code:w.code,rawCode:w.rawCode,affix:w.affix,root:w.root,morph:w.morph,segment:w.segment,segments:w.segments,wordId:w.wordId})),system:"STEP-TAHOT-ETCBC",exact}});
  }return out;
 }
+// Direct occurrence lookup: prefer the fully written form, then vocalized
+// normalization. Repeated occurrences are usable only when their annotations agree.
+function directHits(row,surface,lang){
+ const target=norm(surface),strict=S.strict(target,lang);if(!strict)return [];
+ const all=row.filter(w=>!w.blocked&&w.language===lang&&S.strict(w.surface,lang)===strict);
+ const exact=all.filter(w=>norm(w.surface)===target),hits=exact.length?exact:all;
+ const sig=w=>JSON.stringify([w.code||null,w.lemma||null,w.morph||null,w.symbol||null,Boolean(w.affix),Boolean(w.root),w.segment<w.segments-1]);
+ return hits.length&&new Set(hits.map(sig)).size===1?hits:[];
+}
 async function openTAHOT(fetcher=fetch,refs=new Set(),guard=()=>{},progress=()=>{},wantedFamilies=null){
  const rows=new Map(),stats={},families=new Map();
  for(const [section,a,b] of STEP_SECTIONS){guard();const books=new Set(STEP_BOOKS.slice(a,b)),wanted=new Set([...refs].filter(r=>books.has(r.split(".")[0])));if(!wanted.size&&!wantedFamilies?.size)continue;progress(section);
@@ -226,7 +235,7 @@ async function openTAHOT(fetcher=fetch,refs=new Set(),guard=()=>{},progress=()=>
    const bytes=await r.arrayBuffer();if(!bytes.byteLength||bytes.byteLength>100*1024*1024)throw Error("Tamaño TAHOT no válido.");const sha256=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
    const parsed=parseTAHOT(new TextDecoder("utf-8",{fatal:true}).decode(bytes),wanted,(ref,row)=>{familyIndex([[ref,{row,sha256}]],wantedFamilies,families);stats["STEP-TAHOT-RAW:familyVerses"]=(stats["STEP-TAHOT-RAW:familyVerses"]||0)+1});for(const [k,row] of parsed)rows.set(k,{row,sha256});stats["STEP-TAHOT-RAW:sections"]=(stats["STEP-TAHOT-RAW:sections"]||0)+1;stats["STEP-TAHOT-RAW:verses"]=(stats["STEP-TAHOT-RAW:verses"]||0)+parsed.size;
   }catch(e){stats["STEP-TAHOT-RAW:unavailable"]=(stats["STEP-TAHOT-RAW:unavailable"]||0)+1}finally{clearTimeout(timer)}
- }stats["STEP-TAHOT-RAW:families"]=families.size;return {stats,families,evaluate(ref,groups,wanted){const f=rows.get(ref);const hits=f?tahotEvidence(f.row,groups,wanted,f.sha256):new Map();for(const w of hits.values()){stats["STEP-TAHOT-RAW:aligned"]=(stats["STEP-TAHOT-RAW:aligned"]||0)+1;const k=w.parts.length>1?"compound":w.parts[0].affix?"affix":"root";stats["STEP-TAHOT-RAW:"+k]=(stats["STEP-TAHOT-RAW:"+k]||0)+1}return hits},close:()=>rows.clear()};
+ }stats["STEP-TAHOT-RAW:families"]=families.size;return {stats,families,evaluate(ref,groups,wanted){const f=rows.get(ref);const hits=f?tahotEvidence(f.row,groups,wanted,f.sha256):new Map();for(const w of hits.values()){stats["STEP-TAHOT-RAW:aligned"]=(stats["STEP-TAHOT-RAW:aligned"]||0)+1;const k=w.parts.length>1?"compound":w.parts[0].affix?"affix":"root";stats["STEP-TAHOT-RAW:"+k]=(stats["STEP-TAHOT-RAW:"+k]||0)+1}return hits},direct(ref,surface,lang){const f=rows.get(ref);if(!f)return [];return directHits(f.row,surface,lang).slice(0,4).map(w=>({edition:"STEP-TAHOT-RAW",revision:STEP_REF,sha256:f.sha256,reference:ref,alignment:"direct-residual-exact",sourceForm:w.surface,lemma:w.lemma,code:w.code||null,morph:w.morph,system:"STEP-TAHOT-ETCBC",wordId:w.wordId,rawCode:w.rawCode,affix:w.affix,root:w.root,segment:w.segment,segments:w.segments}));},close:()=>rows.clear()};
 }
 async function open(fetcher=fetch,wanted=new Set()){
  const cache=new Map(),stats={},concordance=new Map(),indexed=new Set(),lexicon=new Map();
@@ -272,7 +281,12 @@ async function open(fetcher=fetch,wanted=new Set()){
   }catch(e){stats["STEP-TBESH:unavailable"]=1}finally{clearTimeout(timer)}
   stats["concordance:forms"]=concordance.size;stats["concordance:indexed-books"]=indexed.size;
  }
- return {evaluate,stats,complete,concordance,lexicon,close:()=>{cache.clear();concordance.clear();lexicon.clear()}}
+ async function direct(b,ch,vs,surface,lang){
+  const files=await Promise.all([get(b),...(NT_CODES.includes(b)?[get(b,true)]:[])]),out=[];
+  for(const f of files){const row=f?.rows.get(Number(ch)+"."+Number(vs));if(!row)continue;for(const w of directHits(row,surface,lang).slice(0,4))out.push({edition:f.edition,revision:f.revision,sha256:f.sha256,reference:[b,ch,vs].join("."),alignment:"direct-residual-exact",sourceForm:w.surface,lemma:w.lemma||null,code:w.code||null,morph:w.morph,system:w.system,wordId:w.wordId,segment:w.segment,segments:w.segments,symbol:w.symbol||null});}
+  return out;
+ }
+ return {evaluate,direct,stats,complete,concordance,lexicon,close:()=>{cache.clear();concordance.clear();lexicon.clear()}}
 }
-const api={HB_REF,GNT_REF,TIS_REF,STEP_REF,shape,accentShape,familyIndex,anchorGapAlign,fuzzySpanAlign,stepWord,parseTAHOT,spanAlign,tahotEvidence,openTAHOT,parseSTEP,charAlign,formKey,addConcordance,localAlign,parseTisch,path,hbWord,parseGreek,parseHB,open};if(typeof module==="object"&&module.exports)module.exports=api;else root.SNBDA_COR13_SOURCES=api;
+const api={HB_REF,GNT_REF,TIS_REF,STEP_REF,shape,accentShape,familyIndex,directHits,anchorGapAlign,fuzzySpanAlign,stepWord,parseTAHOT,spanAlign,tahotEvidence,openTAHOT,parseSTEP,charAlign,formKey,addConcordance,localAlign,parseTisch,path,hbWord,parseGreek,parseHB,open};if(typeof module==="object"&&module.exports)module.exports=api;else root.SNBDA_COR13_SOURCES=api;
 })(globalThis);
