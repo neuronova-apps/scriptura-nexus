@@ -23,8 +23,11 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
   await page.locator("#studyEdition").selectOption("jfb");assert.ok(await page.locator("#jfbReader").isVisible());assert.ok(await page.locator("#expositorReader").isHidden());
   await page.locator("#studyEdition").selectOption("guzik");assert.ok(await page.locator("#guzikReader").isVisible());assert.ok(await page.locator("#expositorReader").isHidden());
   await page.locator("#studyEdition").selectOption("expositor");await page.locator("#expositor-v-1").waitFor();assert.equal(await page.locator("#expositorChapter").inputValue(),"21");
+  await page.locator("#expositorPrivate > summary").click();await page.locator("#expositorPermission").check();await page.locator("#expositorSave").click();await page.locator("#expositorPrivateStatus").filter({hasText:"Documento guardado"}).waitFor();
+  await page.reload();await page.locator("#access").waitFor({state:"hidden"});await page.locator("#studyEdition").selectOption("expositor");await page.locator("#expositor-v-1").waitFor({timeout:30000});assert.ok(await page.locator("#expositorFile").isDisabled());
   await page.locator("#sessionManagement > summary").click();await page.locator("#lock").click();await page.locator("#access").waitFor({state:"visible"});
-  assert.equal(await page.locator("#expositorOutput .expositor-verse").count(),0);assert.ok(await page.locator("#expositorFile").isDisabled());assert.deepEqual(errors,[]);
+  assert.equal(await page.locator("#expositorOutput .expositor-verse").count(),0);assert.ok(await page.locator("#expositorFile").isDisabled());
+  await page.locator("#pass").fill(pass);await page.locator("#unlock").click();await page.locator("#expositor-v-1").waitFor({timeout:30000});assert.deepEqual(errors,[]);
   console.log("Expositor: sesión, importación, segmentos, referencia, navegación, tamaño de letra, móvil y cambio de obra correctos.");
  }finally{await browser?.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
