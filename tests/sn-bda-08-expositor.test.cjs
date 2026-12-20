@@ -34,6 +34,30 @@ function fixture(canonical=books,change=()=>{}){
 }
 if(require.main===module){
  const subset=[{...books[0],chapters:2}];
+ require("../biblioteca-documental/estudio/expositor-privado.js");require("../biblioteca-documental/estudio/guzik-privado.js");require("../biblioteca-documental/estudio/privado.js");
+ const V=globalThis.SNExpositorPrivate;
+ test("Expositor: cifrado separado de JFB y Guzik, clave errónea y manipulación rechazadas",async()=>{
+  const original=new Uint8Array(fixture(subset)),key=await crypto.webcrypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]),other=await crypto.webcrypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+  const encrypted=await V.seal(key,original);assert.deepEqual(await V.unseal(key,encrypted),original);assert.notDeepEqual(encrypted,original);assert.notDeepEqual(await V.seal(key,original),encrypted);
+  await assert.rejects(V.unseal(other,encrypted));await assert.rejects(globalThis.SNGuzikPrivate.unseal(key,encrypted));await assert.rejects(globalThis.SNBDA08Private.unseal(key,encrypted));
+  await assert.rejects(V.unseal(key,await globalThis.SNGuzikPrivate.seal(key,original)));
+  const bad=encrypted.slice();bad[bad.length-1]^=1;await assert.rejects(V.unseal(key,bad))
+ });
+ test("Expositor: copia remota independiente, huella verificada y no sobrescritura",async()=>{
+  const key=await crypto.webcrypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]),original=new Uint8Array(fixture(subset)),encrypted=await V.seal(key,original);
+  let saved=null,writes=0,privateRepo=true;const hash="a".repeat(40);
+  const transport=async(url,opts)=>{
+   const reply=(x,status=200)=>({ok:status>=200&&status<300,status,json:async()=>x});
+   if(url.endsWith("/scriptura-nexus-biblioteca-privada"))return reply({full_name:"neuronova-apps/scriptura-nexus-biblioteca-privada",private:privateRepo,visibility:privateRepo?"private":"public",default_branch:"main"});
+   if(url.includes("/git/blobs/"))return reply({sha:hash,encoding:"base64",content:Buffer.from(saved).toString("base64")});
+   assert.match(url,/\/contents\/biblia-estudio-expositor\/coleccion\.bin/);
+   if(opts.method==="PUT"){writes++;saved=new Uint8Array(Buffer.from(JSON.parse(opts.body).content,"base64"));return reply({})}
+   return saved?reply({sha:hash,size:saved.length}):reply({},404)
+  };
+  const remote=V.remote("github_pat_TEST",transport);assert.equal(await remote.publish(encrypted),encrypted.length);assert.equal(writes,1);
+  assert.deepEqual(await V.unseal(key,await remote.get(await remote.meta())),original);
+  await assert.rejects(remote.publish(encrypted));assert.equal(writes,1);privateRepo=false;await assert.rejects(remote.publish(encrypted));assert.equal(writes,1)
+ });
  test("Expositor: conserva segmentos ordenados y navegación por versículo",async()=>{
   const x=await P.open(fixture(subset),subset),c=await x.chapter("GEN",1),v=c.versiculos[0];
   assert.deepEqual(v.segmentos.map(s=>s.tipo),["texto_biblico","comentario_expositor","referencia_cruzada","texto_biblico"]);assert.equal(x.verseLimit("GEN",1),2);assert.equal(v.referencias_cruzadas[0].capitulo,2);assert.equal((await x.chapter("GEN",2)).versiculos.length,1)
@@ -47,7 +71,7 @@ if(require.main===module){
   await assert.rejects(P.open(fixture(subset,(m,files)=>{const i=files.length-1;files[i][1]=json({obra_id:ID,total_claves_destino:0,por_capitulo_destino:{}});m.archivos[i].sha256=sha(files[i][1]);m.archivos[i].bytes_descomprimidos=files[i][1].length}),subset))
  });
  if(process.env.EXPOSITOR_ZIP)test("Paquete documental real: 66 libros y 31.102 versículos",async()=>{
-  const x=await P.open(fs.readFileSync(process.env.EXPOSITOR_ZIP),books);
+  const bytes=new Uint8Array(fs.readFileSync(process.env.EXPOSITOR_ZIP)),key=await crypto.webcrypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]),encrypted=await V.seal(key,bytes),decrypted=await V.unseal(key,encrypted);assert.deepEqual(decrypted,bytes);const x=await P.open(decrypted,books);
   assert.equal(x.books.length,66);assert.equal(x.books.reduce((n,b)=>n+b.capitulos,0),1189);assert.equal(x.books.reduce((n,b)=>n+b.versiculos,0),31102);assert.equal(x.books.find(b=>b.usfm==="JHN").versiculos,879);assert.equal(x.verseLimit("PSA",47),9);assert.equal(x.verseLimit("3JN",1),14)
  })
 }
