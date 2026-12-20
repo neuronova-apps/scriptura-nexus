@@ -286,7 +286,13 @@ async function open(fetcher=fetch,wanted=new Set()){
   for(const f of files){const row=f?.rows.get(Number(ch)+"."+Number(vs));if(!row)continue;for(const w of directHits(row,surface,lang).slice(0,4))out.push({edition:f.edition,revision:f.revision,sha256:f.sha256,reference:[b,ch,vs].join("."),alignment:"direct-residual-exact",sourceForm:w.surface,lemma:w.lemma||null,code:w.code||null,morph:w.morph,system:w.system,wordId:w.wordId,segment:w.segment,segments:w.segments,symbol:w.symbol||null});}
   return out;
  }
- return {evaluate,direct,stats,complete,concordance,lexicon,close:()=>{cache.clear();concordance.clear();lexicon.clear()}}
+ async function locate(books,groups){
+  const gs=groups.filter(g=>!g.skip),l=gs[0]?.language;if(!l||gs.some(g=>g.language!==l))return [];
+  const stream=gs.map(g=>S.letters(g.surface,l)).join("");if(stream.length<12)return [];
+  const hits=[];for(const b of books){const f=await get(b);if(!f)continue;for(const [ref,row] of f.rows){if(row.some(x=>x.blocked||x.language!==l))continue;const a=row.map(x=>S.letters(x.surface,l)).join("");if(a===stream)hits.push({reference:b+"."+ref,edition:f.edition,revision:f.revision,sha256:f.sha256});}}
+  return hits;
+ }
+ return {evaluate,direct,locate,stats,complete,concordance,lexicon,close:()=>{cache.clear();concordance.clear();lexicon.clear()}}
 }
 const api={HB_REF,GNT_REF,TIS_REF,STEP_REF,shape,accentShape,familyIndex,directHits,anchorGapAlign,fuzzySpanAlign,stepWord,parseTAHOT,spanAlign,tahotEvidence,openTAHOT,parseSTEP,charAlign,formKey,addConcordance,localAlign,parseTisch,path,hbWord,parseGreek,parseHB,open};if(typeof module==="object"&&module.exports)module.exports=api;else root.SNBDA_COR13_SOURCES=api;
 })(globalThis);
