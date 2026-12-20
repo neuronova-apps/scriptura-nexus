@@ -35,7 +35,7 @@ async function context(pass){
  ensure(newest&&await N.sha(P,newest.cert)===G4.PARENT,"Recupera primero COR-05.3.3.1.");
  return {c,b,latest,nodes,active,newest};
 }
-const G4=SNBDA_COR05332,PLAN4=SNBDA_COR05332_PLAN,NEW=SNBDA_COR05331_ACT,G3=SNBDA_COR0533,ACT=SNBDA_COR0532_ACT,G=SNBDA_COR0532,PLAN=SNBDA_COR0532_PLAN,Z=SNBDA_COR052,key=SNBDA_COR014.key;
+const G4=SNBDA_COR05332,PLAN4=SNBDA_COR05332_PLAN,NEW=SNBDA_COR05331_ACT,G3=SNBDA_COR0533,ACT=SNBDA_COR0532_ACT,G=SNBDA_COR0532,PLAN=SNBDA_COR0532_PLAN,Z=SNBDA_COR042,key=SNBDA_COR014.key;
 async function verifyPlan(c,b,latest){
  ensure(await N.sha(P,PLAN)===G.PLAN_SHA&&PLAN.collection===c.o.m.id&&PLAN.parentActivationSha256===L.ACT_SHA&&PLAN.unifiedSha256===A.PARENT&&PLAN.files.length===188&&PLAN.reserves.length===138,"Plan diagnóstico distinto.");
  const active=unique(latest.layer.reserve,G.id);
