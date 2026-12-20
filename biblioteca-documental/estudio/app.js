@@ -2,6 +2,7 @@
 (function(){
  const $=id=>document.getElementById(id),M=window.SNBDA08,L=window.SNBDA07Links,P=window.SNBDA08Private,C=window.SNBDA08Cache,V=window.SNPBibleVault("documentos-locales-v1"),S=window.SNBDASession,R=window.SNBDA08Reconcile;
  let rows=[],report=null,busy=false,files=[],stored=false,epoch=0;
+ window.SNBDA08StudySession={isUnlocked:()=>V.isUnlocked(),sealGuzik:bytes=>window.SNGuzikPrivate.seal(V.sessionKey(),bytes),unsealGuzik:bytes=>window.SNGuzikPrivate.unseal(V.sessionKey(),bytes)};
  const add=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
  const option=(select,value,label)=>{const e=add(select,"option",label);e.value=value;return e};
  const link=(parent,label,href)=>{const a=add(parent,"a",label);a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a};
@@ -15,6 +16,7 @@
   $("save").disabled=busy||!unlocked||!allowed||!complete||stored||files.length!==48;
   $("publish").disabled=busy||!unlocked||!allowed||!stored;
   $("recover").disabled=busy||!unlocked||!allowed||stored;
+  window.dispatchEvent(new Event("sn-study-session-change"));
  }
  function clear(){rows=[];report=null;$("verse").value="";$("reader").href="../";$("lookup").hidden=true;$("reserved").hidden=true;$("output").replaceChildren();$("fragmentOutput").replaceChildren();$("inventory").replaceChildren();$("queryStatus").textContent="";sync()}
  function chapters(){const b=M.books.find(b=>b.code===$("book").value);$("chapter").replaceChildren();$("verse").value="";if(!b)return;for(let c=1;c<=b.chapters;c++)option($("chapter"),String(c),String(c));updateReader()}
@@ -85,3 +87,4 @@
  $("download").onclick=()=>{if(!report)return;const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="SN_BDA_08_inventario_comentarios.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
  sync();init();
 })();
+
