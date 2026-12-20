@@ -39,17 +39,36 @@ test("selector y lector: cargar, consultar, cambiar de obra, cerrar documento",a
   get options(){return this.children}
   addEventListener(event,fn){listeners[event]=fn}
  }
- const ids="studyEdition jfbReader jfbManagement guzikReader guzikFile guzikOpen guzikClose guzikStatus guzikLookup guzikBook guzikChapter guzikImport guzikQueryStatus guzikOutput guzikSmaller guzikLarger book chapter verse reader lock".split(" ");
+ const ids="studyEdition jfbReader jfbManagement guzikReader guzikFile guzikOpen guzikClose guzikStatus guzikLookup guzikBook guzikChapter guzikImport guzikQueryStatus guzikOutput guzikSmaller guzikLarger guzikPermission guzikToken guzikSave guzikPublish guzikRecover guzikOpenSaved guzikLocalStatus guzikPrivateStatus book chapter verse reader lock".split(" ");
  const el=Object.fromEntries(ids.map(id=>[id,new Element()]));
  // Real select elements automatically select their first option after its value is assigned.
  const doc={getElementById:id=>el[id],createElement:tag=>{const e=new Element(tag);if(tag==="option"){let value="";Object.defineProperty(e,"value",{get:()=>value,set:v=>{value=v;for(const p of Object.values(el))if(p.children[0]===e)p.value=v}})}return e}};
  el.studyEdition.value="jfb";
- const bytes=fixture();const context={document:doc,window:{SNBDA08:{books:canonical},SNGuzikPackage:P,addEventListener:()=>{}},URLSearchParams,Uint8Array,console};
+ const bytes=fixture();let unlocked=true,saved=null;const key=await crypto.webcrypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]);require("../biblioteca-documental/estudio/guzik-privado.js");const PV=globalThis.SNGuzikPrivate;const context={document:doc,window:{SNBDA08:{books:canonical},SNGuzikPackage:P,SNGuzikPrivate:{...PV,read:async()=>saved,save:async v=>{saved=v}},SNBDA08StudySession:{isUnlocked:()=>unlocked,sealGuzik:b=>PV.seal(key,b),unsealGuzik:b=>PV.unseal(key,b)},addEventListener:(event,fn)=>{listeners[event]=fn}},URLSearchParams,Uint8Array,console};
  vm.runInNewContext(fs.readFileSync("biblioteca-documental/estudio/guzik-lector.js","utf8"),context);
- assert.equal(el.jfbReader.hidden,false);el.studyEdition.value="guzik";el.studyEdition.onchange();assert.equal(el.jfbReader.hidden,true);
+ await new Promise(resolve=>setImmediate(resolve));assert.equal(el.jfbReader.hidden,false);el.studyEdition.value="guzik";el.studyEdition.onchange();assert.equal(el.jfbReader.hidden,true);
  el.guzikFile.files=[{size:bytes.length,arrayBuffer:async()=>bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength)}];
- await el.guzikOpen.onclick();assert.equal(el.guzikLookup.hidden,false);assert.equal(el.guzikOutput.children.length,2);
+ await el.guzikOpen.onclick();assert.equal(el.guzikLookup.hidden,false);assert.equal(el.guzikOutput.children.length,2);el.guzikPermission.checked=true;el.guzikPermission.onchange();assert.equal(el.guzikSave.disabled,false);await el.guzikSave.onclick();assert.ok(saved);assert.notDeepEqual(saved,bytes);
  el.guzikChapter.value="2";el.guzikChapter.onchange();await el.guzikLookup.onsubmit({preventDefault(){}});assert.match(el.guzikQueryStatus.textContent,/No se dispone/);
  el.studyEdition.value="jfb";el.studyEdition.onchange();assert.equal(el.jfbReader.hidden,false);assert.equal(el.guzikReader.hidden,true);
- el.guzikClose.onclick();assert.equal(el.guzikLookup.hidden,true);assert.equal(el.guzikOutput.children.length,0);
+ el.guzikClose.onclick();assert.equal(el.guzikLookup.hidden,true);assert.equal(el.guzikOutput.children.length,0);el.studyEdition.value="guzik";await el.studyEdition.onchange();assert.equal(el.guzikLookup.hidden,false);unlocked=false;await listeners["sn-study-session-change"]();assert.equal(el.guzikLookup.hidden,true);assert.equal(el.guzikOutput.children.length,0);
+});
+test("cifrado dedicado Guzik: recuperación íntegra, otra clave, manipulación y separación de JFB",async()=>{
+ require("../biblioteca-documental/estudio/guzik-privado.js");require("../biblioteca-documental/estudio/privado.js");
+ const V=globalThis.SNGuzikPrivate,J=globalThis.SNBDA08Private,key=await crypto.webcrypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]),other=await crypto.webcrypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+ const original=new Uint8Array(fixture()),enc=await V.seal(key,original);
+ assert.deepEqual(await V.unseal(key,enc),original);await assert.rejects(()=>V.unseal(other,enc));await assert.rejects(()=>J.unseal(key,enc));
+ const tampered=enc.slice();tampered[tampered.length-1]^=1;await assert.rejects(()=>V.unseal(key,tampered));assert.notDeepEqual(await V.seal(key,original),enc)
+});
+test("respaldo remoto: solo destino privado Guzik, verificación de huella y no sobrescritura",async()=>{
+ const V=globalThis.SNGuzikPrivate,key=await crypto.webcrypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]),enc=await V.seal(key,new Uint8Array(fixture()));
+ let remoteBytes=null,writes=0,privateRepo=true;const sha="a".repeat(40),requests=[];
+ const transport=async(url,opts)=>{requests.push([url,opts.method]);const reply=(v,status=200)=>({ok:status>=200&&status<300,status,json:async()=>v});
+  if(url.endsWith("/scriptura-nexus-biblioteca-privada"))return reply({full_name:"neuronova-apps/scriptura-nexus-biblioteca-privada",private:privateRepo,visibility:privateRepo?"private":"public",default_branch:"main"});
+  if(url.includes("/git/blobs/"))return reply({sha,encoding:"base64",content:Buffer.from(remoteBytes).toString("base64")});
+  assert.match(url,/\/contents\/biblia-estudio-guzik\/coleccion\.bin/);
+  if(opts.method==="PUT"){writes++;remoteBytes=new Uint8Array(Buffer.from(JSON.parse(opts.body).content,"base64"));return reply({})}
+  return remoteBytes?reply({sha,size:remoteBytes.length}):reply({},404)
+ };
+ const r=V.remote("github_pat_TEST",transport);assert.equal(await r.publish(enc),enc.length);assert.equal(writes,1);assert.deepEqual(await V.unseal(key,await r.get(await r.meta())),new Uint8Array(fixture()));await assert.rejects(()=>r.publish(enc));assert.equal(writes,1);privateRepo=false;await assert.rejects(()=>r.publish(enc));assert.equal(writes,1);assert.ok(!requests.some(([u])=>u.includes("/biblia-estudio/coleccion")));
 });
