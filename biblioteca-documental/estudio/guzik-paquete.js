@@ -40,7 +40,7 @@
   if(manifest.paquete!==NAME||manifest.version!=="1.3.0"||manifest.obra?.obra_id!==ID||!Array.isArray(manifest.archivos)||manifest.archivos.length!==z.entries.size-1)fail();
   const records=new Map();
   for(const e of manifest.archivos){if(!e||e.ruta==="manifest.json"||records.has(e.ruta)||!hex.test(e.sha256)||z.entries.get(e.ruta)?.raw!==e.bytes_descomprimidos)fail();records.set(e.ruta,e.sha256)}
-  async function checked(path){guard();if(!records.has(path))fail();const data=await z.get(path);if(await sha(data)!==records.get(path))fail();guard();return data}
+  async function checked(path,check=guard){check();if(!records.has(path))fail();const data=await z.get(path);if(await sha(data)!==records.get(path))fail();check();return data}
   const idx=json(await checked("indice_libros.json")), lookup=new Map(canonical.map(x=>[x.code,x])), blocks=new Map(), seen=new Set();
   const books=idx.libros;
   if(idx.obra_id!==ID||!Array.isArray(books)||books.length!==lookup.size)fail();
@@ -78,11 +78,11 @@
   }
   if(blocks.size!==manifest.metricas?.archivos_capitulo||ids.size!==manifest.metricas?.registros_totales||[...blocks.keys()].some(path=>!records.has(path)))fail();
   progress(done,records.size);
-  async function chapter(code,number){
+  async function chapter(code,number,check=()=>{}){check();
    const item=books.find(b=>b.usfm===code)?.capitulos[number-1];
    if(!item)fail();
    if(!item.archivo)return {item,block:null};
-   const block=validateBlock(json(await checked(item.archivo)),item.archivo);
+   const block=validateBlock(json(await checked(item.archivo,check)),item.archivo);
    return {item,block}
   }
   return {books,chapter};
