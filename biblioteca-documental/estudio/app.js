@@ -2,7 +2,7 @@
 (function(){
  const $=id=>document.getElementById(id),M=window.SNBDA08,L=window.SNBDA07Links,P=window.SNBDA08Private,C=window.SNBDA08Cache,V=window.SNPBibleVault("documentos-locales-v1"),S=window.SNBDASession,R=window.SNBDA08Reconcile;
  let rows=[],report=null,busy=false,files=[],stored=false,epoch=0;
- window.SNBDA08StudySession={isUnlocked:()=>V.isUnlocked(),sealGuzik:bytes=>window.SNGuzikPrivate.seal(V.sessionKey(),bytes),unsealGuzik:bytes=>window.SNGuzikPrivate.unseal(V.sessionKey(),bytes)};
+ window.SNBDA08StudySession={isUnlocked:()=>V.isUnlocked(),sealGuzik:bytes=>window.SNGuzikPrivate.seal(V.sessionKey(),bytes),unsealGuzik:bytes=>window.SNGuzikPrivate.unseal(V.sessionKey(),bytes),sealExpositor:bytes=>window.SNExpositorPrivate.seal(V.sessionKey(),bytes),unsealExpositor:bytes=>window.SNExpositorPrivate.unseal(V.sessionKey(),bytes)};
  const add=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
  const option=(select,value,label)=>{const e=add(select,"option",label);e.value=value;return e};
  const link=(parent,label,href)=>{const a=add(parent,"a",label);a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a};
