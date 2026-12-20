@@ -1,0 +1,17 @@
+#studyEdition{max-width:100%;width:min(100%,38rem)}
+#guzikReader #guzikImport{margin-block:.7rem}
+#guzikOutput{overflow-wrap:anywhere;line-height:1.8}
+#guzikOutput:not(:empty){border-top:1px solid var(--line);margin-top:1rem;padding-top:.65rem}
+#guzikOutput article{scroll-margin-top:145px;margin-block:.5em}
+#guzikOutput h4,#guzikOutput p{margin:.35em 0;white-space:pre-wrap;font-size:inherit}
+#guzikOutput h3{font-size:1.3em;line-height:1.35}
+#guzikOutput details{font-size:.9em;margin:.3em 0}
+#guzikOutput .guzik-level-2{padding-inline-start:.45em}
+#guzikOutput .guzik-level-3,#guzikOutput .guzik-level-4,#guzikOutput .guzik-level-5{padding-inline-start:.9em}
+#guzikOutput.guzik-size-0{font-size:.875rem}
+#guzikOutput.guzik-size-1{font-size:.95rem}
+#guzikOutput.guzik-size-2{font-size:1.02rem}
+#guzikOutput.guzik-size-3{font-size:1.15rem}
+#guzikOutput.guzik-size-4{font-size:1.3rem}
+#guzikOutput.guzik-size-5{font-size:1.5rem}
+#guzikQueryStatus button{margin-inline-start:.5em}
