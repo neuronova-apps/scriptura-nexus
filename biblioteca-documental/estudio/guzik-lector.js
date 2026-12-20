@@ -7,12 +7,12 @@
  const navHref=(book,chapter,first,last)=>"../#"+new URLSearchParams({libro:book,capitulo:String(chapter),...(first?{inicio:String(first)}:{}),...(last?{fin:String(last)}:{})});
  function reader(){
   if($("studyEdition").value==="guzik")$("reader").href=documentBook?navHref($("guzikBook").value,$("guzikChapter").value):"../";
-  else $("reader").href=$("book").value&&$("chapter").value?navHref($("book").value,$("chapter").value,$("verse").value):"../";
+  else if($("studyEdition").value==="jfb")$("reader").href=$("book").value&&$("chapter").value?navHref($("book").value,$("chapter").value,$("verse").value):"../";
  }
  function switchEdition(){
   queryEpoch++;
   const guzik=$("studyEdition").value==="guzik";
-  $("jfbReader").hidden=$("jfbManagement").hidden=guzik;$("guzikReader").hidden=!guzik;reader();if(guzik&&stored&&!documentBook&&S.isUnlocked()&&!busy)return openLocal();
+  $("jfbReader").hidden=$("jfbManagement").hidden=$("studyEdition").value!=="jfb";$("guzikReader").hidden=!guzik;reader();if(guzik&&stored&&!documentBook&&S.isUnlocked()&&!busy)return openLocal();
  }
  function clearQuery(){queryEpoch++;$("guzikOutput").replaceChildren();$("guzikQueryStatus").textContent="";reader()}
  function chapters(){
