@@ -4,7 +4,7 @@
 window.SN_STUDIES = {
   "SN-001": {
     "status": "published",
-    "revisedAt": "2026-12-16",
+    "revisedAt": "2026-12-20",
     "blocks": {
       "answer": [
         {
@@ -2247,7 +2247,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Límite interpretativo",
-          "text": "El contexto sacerdotal y las referencias paralelas hacen plausible la relación de las incisiones con prácticas de duelo. No obstante, el texto masorético de Levítico 21:5 no especifica esa causa en la cláusula final. La Septuaginta y la Vulgata tampoco la expresan allí. La relación contextual no debe convertirse en una equivalencia gramatical que los testimonios textuales no contienen."
+          "text": "El contexto sacerdotal y las referencias paralelas hacen plausible la relación de las incisiones con prácticas de duelo. No obstante, el texto masorético de Levítico 21:5 no especifica esa causa en la cláusula final. La Septuaginta y la Vulgata tampoco la expresan allí. La relación contextual no debe convertirse en una equivalencia gramatical que los testimonios textuales no contienen. David Guzik, al comentar Levítico 21:5, entiende que la prohibición sacerdotal de las incisiones se extiende más allá del luto y la compara con 1 Reyes 18:28. Esta interpretación amplía el contexto de las sajaduras; no demuestra una prohibición equivalente sobre inscripciones corporales ni su aplicación universal a los cristianos."
         },
         {
           "kind": "table",
@@ -2339,7 +2339,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "1 Corintios 3:16-17: santidad de la comunidad",
-          "text": "El sustantivo ναὸς es singular y ἐστε es plural; la secuencia final οἵτινές ἐστε ὑμεῖς refuerza la identificación comunitaria. En el contexto de las divisiones y la edificación de la iglesia (3:1-23), la advertencia sobre φθείρω se dirige principalmente al daño causado a la comunidad. No se demuestra que tatuar la piel equivalga a destruir el templo mencionado."
+          "text": "El sustantivo ναὸς es singular y ἐστε es plural; la secuencia final οἵτινές ἐστε ὑμεῖς refuerza la identificación comunitaria. En el contexto de las divisiones y la edificación de la iglesia (3:1-23), la advertencia sobre φθείρω se dirige principalmente al daño causado a la comunidad. No se demuestra que tatuar la piel equivalga a destruir el templo mencionado. La Biblia de estudio del Expositor, en sus notas a estos versículos, privilegia la aplicación al cuerpo individual del creyente y a su santidad en Cristo. Esta lectura debe distinguirse de la referencia comunitaria que domina el argumento de Pablo en el capítulo. Aun bajo la aplicación individual del comentario, no se establece que una inscripción corporal equivalga necesariamente a destruir el templo."
         },
         {
           "kind": "text",
@@ -2667,6 +2667,11 @@ window.SN_STUDIES = {
               "Poole, citado por Guzik",
               "Las prácticas de cabello y barba podían vincularse con adoración y duelo.",
               "Aporta contexto para Levítico 19:27, no una explicación directa del tatuaje."
+            ],
+            [
+              "Biblia de estudio del Expositor, nota a Levítico 19:28",
+              "Relaciona las dos prácticas con el luto pagano e interpreta la prohibición como una enseñanza de esperanza más allá de la muerte para el pueblo del pacto.",
+              "La relación funeraria coincide con Guzik. La esperanza de un reencuentro es una explicación teológica adicional del comentarista; el versículo no expresa esa finalidad ni demuestra que toda marca tenga carácter funerario."
             ]
           ]
         },
@@ -3685,6 +3690,11 @@ window.SN_STUDIES = {
               "David Guzik, comentario a Levítico 19",
               "Interpretación de Levítico 19:26-31 y referencias atribuidas a Peter-Contesse, Rooker, Clarke y Poole.",
               "Comentario expositivo en Enduring Word. Las obras originales de los autores citados todavía no han sido verificadas."
+            ],
+            [
+              "Biblia de estudio del Expositor, notas a Levítico 19:28 y 1 Corintios 3:16-17",
+              "Interpretación funeraria de las marcas y esperanza del pueblo del pacto; aplicación individual de la imagen del templo.",
+              "Edición española consultada en la biblioteca documental. Son propuestas teológicas del comentario; no sustituyen el texto bíblico ni la evidencia histórica."
             ]
           ]
         },
@@ -3765,6 +3775,11 @@ window.SN_STUDIES = {
               "Rashi sobre Levítico 21:5, con referencia a Sifra",
               "Recepción rabínica de la relación entre Levítico 21:5 y 19:28.",
               "Fuente de interpretación judía; no es evidencia histórica independiente."
+            ],
+            [
+              "David Guzik, comentario a Levítico 21:5",
+              "Interpretación del alcance sacerdotal de las incisiones y comparación con 1 Reyes 18:28.",
+              "Comentario expositivo en español; no constituye una evidencia histórica independiente ni extiende el precepto por sí mismo a los tatuajes."
             ]
           ]
         },
