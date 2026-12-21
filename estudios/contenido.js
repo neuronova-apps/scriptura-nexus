@@ -4373,7 +4373,7 @@ window.SN_STUDIES = {
   },
   "SN-002": {
     "status": "published",
-    "revisedAt": "2026-12-16",
+    "revisedAt": "2026-12-20",
     "blocks": {
       "answer": [
         {
@@ -5478,7 +5478,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "1 Timoteo 2:9-10: decoro y buenas obras",
-          "text": "La exhortación se sitúa en las instrucciones sobre la oración y la conducta comunitaria. El texto pide a las mujeres una presentación decorosa con pudor y moderación, contrasta adornos elaborados, oro, perlas y ropa costosa con buenas obras propias de quienes profesan reverencia a Dios. La ostentación económica es parte del contexto explícito de la lista; no se reduce el mandato a la exposición corporal ni se convierte el significado léxico en un catálogo de prendas. Se distinguen la lectura estricta de los adornos enumerados y la lectura que enfatiza su función ostentosa; ambas deben explicar la prioridad positiva de las buenas obras."
+          "text": "La exhortación se sitúa en las instrucciones sobre la oración y la conducta comunitaria. El texto pide a las mujeres una presentación decorosa con pudor y moderación, contrasta adornos elaborados, oro, perlas y ropa costosa con buenas obras propias de quienes profesan reverencia a Dios. La ostentación económica es parte del contexto explícito de la lista; no se reduce el mandato a la exposición corporal ni se convierte el significado léxico en un catálogo de prendas. Se distinguen la lectura estricta de los adornos enumerados y la lectura que enfatiza su función ostentosa; ambas deben explicar la prioridad positiva de las buenas obras. La nota del Expositor a 2:9 señala expresamente que la preocupación desmedida por la apariencia y el vestido resulta impropia tanto en hombres como en mujeres. Este aporte favorece una consideración simétrica de la moderación; no introduce un catálogo de prendas permitidas."
         },
         {
           "kind": "text",
@@ -5595,13 +5595,18 @@ window.SN_STUDIES = {
             ],
             [
               "David Guzik",
-              "Propone preservar distinciones, reconoce prendas de uso común y menciona el culto pagano entre posibles motivos.",
-              "Distingue tipos compartidos de ropa de su uso concreto. No establece una finalidad exclusivamente ritual ni clasifica todo pantalón moderno."
+              "Propone preservar distinciones, reconoce prendas de uso común y menciona el culto pagano entre posibles motivos. En su comentario a este versículo rechaza expresamente usarlo como argumento contra todo pantalón femenino cuando se trata de una categoría de prenda compartida; considera relevante el uso deliberado que borra la distinción entre los sexos.",
+              "Distingue tipos compartidos de ropa de su uso concreto. No establece una finalidad exclusivamente ritual ni clasifica todo pantalón moderno. La intención deliberada es un criterio interpretativo del comentarista, no una condición expresada literalmente en el hebreo."
             ],
             [
               "Diccionario Bíblico Lexham",
               "Relaciona la norma con diferencias probables entre prendas de varón y mujer.",
               "Aporta contexto cultural; no demuestra una clasificación universal de prendas."
+            ],
+            [
+              "Biblia de estudio del Expositor",
+              "En su nota a Deuteronomio 22:5 sostiene que hombres y mujeres podían usar una misma clase de prenda, aunque distinguieran sus características. Aplica este razonamiento a los pantalones contemporáneos y considera legítimo su uso femenino.",
+              "Aporte directamente relacionado con la pregunta. Su apelación a Pulpit Commentary es una cita indirecta; la nota no constituye una prueba histórica independiente ni autoriza cualquier forma de vestir."
             ]
           ]
         },
@@ -5647,17 +5652,17 @@ window.SN_STUDIES = {
           "rows": [
             [
               "Lectura de cubierta textil diferenciada",
-              "1 Corintios 11:6 distingue cubrirse, cortarse y raparse; JFB local sostiene un velo adicional y Lexham documenta la plausibilidad de tocados textiles.",
+              "1 Corintios 11:6 distingue cubrirse, cortarse y raparse; JFB local sostiene un velo adicional y Lexham documenta la plausibilidad de tocados textiles. Guzik interpreta la cobertura como una señal externa de autoridad y protección en el contexto corintio, y distingue el cabello como cobertura natural.",
               "En 11:4-6 no se nombra un objeto textil concreto; 11:15 presenta la cabellera dada como cobertura. La evidencia histórica general no identifica la práctica exacta de Corinto."
             ],
             [
               "Lectura del cabello como cobertura",
-              "1 Corintios 11:15 presenta la cabellera dada ἀντὶ περιβολαίου; las traducciones permiten considerar una relación funcional estrecha.",
+              "1 Corintios 11:15 presenta la cabellera dada ἀντὶ περιβολαίου; las traducciones permiten considerar una relación funcional estrecha. La Biblia de estudio del Expositor identifica la cobertura principalmente con el cabello largo y no exige entenderla necesariamente como un tocado adicional.",
               "Debe explicar la distinción verbal de 11:6, la comparación con la rapada y 11:13."
             ],
             [
               "Lectura de señal cultural de un principio duradero",
-              "Honor, presentación, naturaleza, reciprocidad y prácticas comunitarias; Lexham contextualiza la función social de tocados y ornamentos.",
+              "Honor, presentación, naturaleza, reciprocidad y prácticas comunitarias; Lexham contextualiza la función social de tocados y ornamentos. Guzik sostiene que los principios que atribuye a la creación y a la autoridad conservan su vigencia, mientras su expresión puede variar culturalmente.",
               "Debe explicar creación, ángeles y referencia a las iglesias. El texto no prescribe expresamente un procedimiento de sustitución del signo."
             ],
             [
@@ -6399,6 +6404,27 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "SN-002.08: límites y cierre documental",
           "text": "El cierre integra las unidades SN-002.01-07 y los cotejos locales informados en 03.2, 04.1 y 05.1. No añade versículos al recuento, no reproduce los corpus privados ni certifica independientemente todos sus campos. Se preservan las reservas de etiquetado, versificación, traducciones de trabajo y motivos históricos. Las conclusiones de las unidades anteriores se conservan como antecedentes de investigación; la respuesta final prevalece sobre sus formulaciones provisionales. El cierre de esta pregunta no exige concluir la corrección general del interlineal ni altera dicho proyecto."
+        },
+        {
+          "kind": "table",
+          "label": "Comentarios complementarios sobre vestimenta y modestia",
+          "headers": [
+            "Fuente",
+            "Pasajes consultados",
+            "Alcance"
+          ],
+          "rows": [
+            [
+              "David Guzik, Estudio bíblico",
+              "Deuteronomio 22:5; 1 Corintios 11:2-16.",
+              "Comentario en español de la biblioteca documental. Se distingue su aplicación a los pantalones de la formulación hebrea. El recurso ahora contiene los pasajes neotestamentarios utilizados; Génesis 37:3 sigue ausente del documento consultado."
+            ],
+            [
+              "Biblia de estudio del Expositor",
+              "Deuteronomio 22:5; 1 Corintios 11:5-6,13-15; 1 Timoteo 2:9.",
+              "Notas expositivas de la edición española consultada en la biblioteca documental. Su interpretación de la vestimenta y del cabello se contrasta con el texto; la referencia a Pulpit Commentary permanece indirecta."
+            ]
+          ]
         }
       ],
       "hermeneutics": [
