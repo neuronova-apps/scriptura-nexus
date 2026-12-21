@@ -6593,7 +6593,7 @@ window.SN_STUDIES = {
   },
   "SN-003": {
     "status": "published",
-    "revisedAt": "2026-12-17",
+    "revisedAt": "2026-12-20",
     "blocks": {
       "answer": [
         {
@@ -7241,7 +7241,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "SN-003.02: Génesis 35:2-4, purificación antes de Betel",
-          "text": "Jacob ordena abandonar los dioses ajenos, purificarse y cambiar de vestidos; la familia entrega también los adornos de oreja. El texto no explica separadamente la razón de entregar los zarcillos. Es plausible que algunos estuvieran vinculados a prácticas religiosas ajenas o a una renuncia de bienes en aquella situación, pero no se demuestra que todos fueran amuletos ni que todo pendiente sea un dios ajeno. La entrega se sitúa en una acción concreta de purificación."
+          "text": "Jacob ordena abandonar los dioses ajenos, purificarse y cambiar de vestidos; la familia entrega también los adornos de oreja. El texto no explica separadamente la razón de entregar los zarcillos. Es plausible que algunos estuvieran vinculados a prácticas religiosas ajenas o a una renuncia de bienes en aquella situación, pero no se demuestra que todos fueran amuletos ni que todo pendiente sea un dios ajeno. La entrega se sitúa en una acción concreta de purificación. David Guzik considera probable una vinculación pagana de los pendientes entregados; la Biblia de estudio del Expositor interpreta los objetos de manos y orejas como relacionados con los dioses ajenos de la familia. Ambas lecturas ayudan a explicar el acto de purificación, pero no prueban que cada pieza tuviera función cultual ni que todos los adornos auriculares posean ese carácter."
         },
         {
           "kind": "text",
@@ -7251,7 +7251,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "SN-003.02: Éxodo 33:4-6, orden de quitar los adornos",
-          "text": "No se trata solo de una costumbre voluntaria: el versículo 5 registra una orden divina dirigida a Israel en el contexto de su obstinación. Los versículos 4 y 6 describen el duelo y el cumplimiento. La frase desde Horeb permite una lectura de continuidad en aquella etapa, pero no precisa por sí sola una duración universal para todos los creyentes. Tampoco el texto contiene una autorización explícita para volver a usar adornos; no debe inventarse una fecha de finalización."
+          "text": "No se trata solo de una costumbre voluntaria: el versículo 5 registra una orden divina dirigida a Israel en el contexto de su obstinación. Los versículos 4 y 6 describen el duelo y el cumplimiento. La frase desde Horeb permite una lectura de continuidad en aquella etapa, pero no precisa por sí sola una duración universal para todos los creyentes. Tampoco el texto contiene una autorización explícita para volver a usar adornos; no debe inventarse una fecha de finalización. Guzik interpreta el despojo como manifestación de duelo y arrepentimiento; el Expositor destaca que la gravedad de la situación no daba lugar a festividades y ornamentación. Guzik, citando a Cole, relaciona además el episodio con las posteriores ofrendas de joyas para el santuario en Éxodo 35:22. Estas explicaciones contextualizan la orden sin negar su fuerza; no permiten identificar físicamente todas las piezas entregadas ni fijar la duración de la prohibición."
         },
         {
           "kind": "text",
@@ -7311,7 +7311,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "SN-003.05: examen de la premisa de exclusividad femenina",
-          "text": "El argumento de que el hombre que lleva un arete infringe automáticamente Deuteronomio 22:5 presupone que todo arete es una prenda femenina o un signo exclusivamente femenino. Éxodo 32:2 y los testimonios históricos de SN-003.03 impiden universalizar esa premisa. El hecho de que una práctica se conozca en el mundo bíblico no prueba que sea lícita; sí constituye evidencia contra la supuesta exclusividad histórica. En una aplicación concreta se debe distinguir el adorno, su significado social acreditado y la conducta que se evalúa. No se presume una intención por apariencia."
+          "text": "El argumento de que el hombre que lleva un arete infringe automáticamente Deuteronomio 22:5 presupone que todo arete es una prenda femenina o un signo exclusivamente femenino. Éxodo 32:2 y los testimonios históricos de SN-003.03 impiden universalizar esa premisa. El hecho de que una práctica se conozca en el mundo bíblico no prueba que sea lícita; sí constituye evidencia contra la supuesta exclusividad histórica. En una aplicación concreta se debe distinguir el adorno, su significado social acreditado y la conducta que se evalúa. No se presume una intención por apariencia. Los comentarios de Guzik y del Expositor sobre Deuteronomio 22:5, contrastados en la investigación sobre vestimenta, distinguen las prendas de uso compartido de su significado y uso particular. Su razonamiento es pertinente por analogía, pero ninguno de esos comentarios clasifica directamente los aretes masculinos; no se les atribuye una autorización expresa sobre ellos."
         },
         {
           "kind": "text",
@@ -8118,7 +8118,28 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "SN-003.07: alcance del cierre y reservas",
-          "text": "Se integraron las etapas SN-003.01–06 y el marco de SN-002, con 86 versículos únicos y 24 capítulos en el inventario editorial acumulado. Se volvieron a comprobar de manera selectiva pasajes centrales en ediciones públicas y el resumen de Batten. Los versículos adicionales que aparecen en las páginas de contraste no se suman al inventario ni se consideran nuevas unidades examinadas. El resultado no equivale a una certificación exhaustiva de los textos originales, traducciones ni comentarios privados: su cotejo selectivo sigue pendiente y no se afirma haberlo realizado. Las reservas de fuentes históricas consultadas mediante extractos, de interpretación y de aplicación cultural se conservan. Las respuestas de las etapas anteriores se preservan como antecedentes, no como conclusiones finales incompatibles. El cierre es editorial con reservas y no requiere reprocesar el interlineal. No se modifica SN-002 ni ninguna otra investigación."
+          "text": "Se integraron las etapas SN-003.01–06 y el marco de SN-002, con 86 versículos únicos y 24 capítulos en el inventario editorial acumulado. Se volvieron a comprobar de manera selectiva pasajes centrales en ediciones públicas y el resumen de Batten. Los versículos adicionales que aparecen en las páginas de contraste no se suman al inventario ni se consideran nuevas unidades examinadas. El cierre original no equivalía a una certificación exhaustiva de los textos originales, traducciones ni comentarios privados. La revisión posterior incorporó el cotejo selectivo de los comentarios de Guzik y del Expositor sin certificar la totalidad del corpus documental. Las reservas de fuentes históricas consultadas mediante extractos, de interpretación y de aplicación cultural se conservan. Las respuestas de las etapas anteriores se preservan como antecedentes, no como conclusiones finales incompatibles. El cierre es editorial con reservas y no requiere reprocesar el interlineal. No se modifica SN-002 ni ninguna otra investigación."
+        },
+        {
+          "kind": "table",
+          "label": "Comentarios complementarios sobre aretes y adorno",
+          "headers": [
+            "Fuente",
+            "Pasajes consultados",
+            "Alcance y límite"
+          ],
+          "rows": [
+            [
+              "David Guzik, Estudio bíblico",
+              "Génesis 35:2-4; Éxodo 33:4-6 y 35:22; Deuteronomio 22:5; 1 Pedro 3:3-4.",
+              "Comentario expositivo en español de la biblioteca documental. Las explicaciones del contexto religioso y la moderación no sustituyen el texto bíblico. La observación atribuida a Cole se registra como cita indirecta."
+            ],
+            [
+              "Biblia de estudio del Expositor",
+              "Génesis 35:2-4; Éxodo 33:4-6; Deuteronomio 22:5; 1 Timoteo 2:9; 1 Pedro 3:3-4.",
+              "Notas expositivas de la edición española consultada en la biblioteca documental. El juicio sobre los adornos paganos y la moderación se atribuye a la obra; no prueba exclusividad femenina ni una licitud indiscriminada."
+            ]
+          ]
         }
       ],
       "positions": [
@@ -8212,6 +8233,11 @@ window.SN_STUDIES = {
               "Aplicación condicionada bajo Cristo.",
               "Convergencia de los dos textos principales y los complementarios.",
               "Permite evaluar los adornos sin universalizar una convención. No resuelve todavía la aplicación por sexo de Deuteronomio 22:5."
+            ],
+            [
+              "Lectura expositiva del adorno moderado (Guzik y Expositor).",
+              "Guzik, en 1 Pedro 3:3-4, observa que la prioridad del adorno interior no implica prohibir toda joyería del mismo modo que no significa prohibir vestirse. El Expositor, en 1 Timoteo 2:9 y 1 Pedro 3:3-4, entiende que la exhortación se dirige contra la ostentación y favorece el carácter cristiano; aplica la moderación a ambos sexos.",
+              "Aporta una interpretación explícita frente a la abstención universal de joyas. La lectura debe contrastarse con las restricciones concretas del texto; no determina que cualquier arete, diseño, material o cantidad sea apropiado."
             ]
           ]
         },
