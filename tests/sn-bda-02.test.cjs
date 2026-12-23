@@ -124,3 +124,32 @@ test("no se ocultan prosa inicial, separadores normales, código ni metadatos si
 test("la ausencia de libro nunca selecciona el primer bloque transversal y solo resuelve códigos explícitos",()=>{const a=fs.readFileSync(dir+"app.js","utf8"),src=a.slice(a.indexOf("function requestedBook("),a.indexOf("function selectMode(")),resolve=vm.runInNewContext(src+"\nrequestedBook");for(const code of [null,undefined,""," ","PENTATEUCO","ZZZ"])assert.equal(resolve(M.cat.records,code),null);assert.equal(resolve(M.cat.records,"GEN").identity,"GENESIS");assert.equal(resolve(M.cat.records,"JHN").identity,"JUAN");assert.equal(resolve(M.cat.records,"REV").identity,"APOCALIPSIS");for(const r of M.cat.records.filter(r=>r.kind==="book"))assert.equal(resolve(M.cat.records,r.readerCode).identity,r.identity);assert.equal(M.cat.records.find(r=>r.readerCode===null).identity,"PENTATEUCO");assert.match(a,/record=requestedBook\(M\.cat\.records,code\)/);assert.match(a,/if\(code&&!available\)/);assert.match(a,/function showCatalog\(\).*selectMode\(""\)/)});
 
 test("Strong agrupa diferencias tipográficas sin confundir lemas ni acepciones",()=>{const T=ctx.SNStrongStudy,vs=[{lemma:"ἀπειπόμην",text:"apeipómen; refl. pasado de un compuesto de 575 y 2036; descartarlo para uno mismo, i.e. desconocer: —renunciar."},{lemma:"ἀπειπόμην",text:"apeipómen; refl. pasado de un compuesto de 575 y 2036; descartarlo para uno mismo, i.e. desconocer:—renunciar."},{lemma:"ἀπειπόμην",text:"otro significado."},{lemma:"ἀπειπομήν",text:"otro significado."}];const before=JSON.stringify(vs),g=T.presentationGroups(vs);assert.equal(g.length,3);assert.equal(g[0].originals.length,2);assert.equal(JSON.stringify(vs),before);const d=T.definition("G550",vs[0].text);assert.equal(d.kind,"structured");assert.equal(d.transliteration,"apeipómen");assert.equal(d.meaning,"descartarlo para uno mismo, es decir, desconocer");assert.equal(d.translations,"renunciar.");assert.equal(d.references.join(","),"G575,G2036");const a=T.presentationAudit({entries:{G550:vs}});assert.equal(a.visible,3);assert.equal(a.duplicates,1);assert.equal(a.readings,4);assert.equal(a.codesWithDistinctReadings,1);assert.equal(T.presentationGroups([{lemma:"a",text:"no aceptar"},{lemma:"a",text:"aceptar"}]).length,2);assert.equal(T.presentationGroups([{lemma:"a",text:"casa."},{lemma:"a",text:"Casa."}]).length,2)});
+
+test("SN-BDA-06-COR-01: recuperación documental de lemas y rectificación editorial sin alterar fuente original",()=>{
+ const T=ctx.SNStrongStudy,base="biblioteca-documental/strong/datos/",
+  hStep=JSON.parse(fs.readFileSync(base+"step-gramatica-hebrea-1.json","utf8")).entries,
+  hStep2=Object.assign({},...[4,5].map(n=>JSON.parse(fs.readFileSync(base+"step-gramatica-hebrea-"+n+".json","utf8")).entries)),
+  gStep=JSON.parse(fs.readFileSync(base+"step-gramatica-griega.json","utf8")).entries,
+  hOs=JSON.parse(fs.readFileSync(base+"h-1.json","utf8")),
+  hOs8=Object.assign({},...[7,8].map(n=>JSON.parse(fs.readFileSync(base+"h-"+n+".json","utf8")))),
+  gOs2=Object.assign({},...[1,2].map(n=>JSON.parse(fs.readFileSync(base+"g-"+n+".json","utf8"))));
+ const r50=T.resolveLemma("H50",{lemma:"ַ",text:"(ּוׁשיִבֲא Abishúa; de 1 y 7771; sentido sintético (i.e. próspero); nombre de dos isr. :—Abisúa."},hStep.H50,hOs.H50);
+ assert.equal(r50.kind,"recovered");assert.equal(r50.displayLemma,"אֲבִישׁוּעַ");assert.equal(r50.clearPendingWarning,true);assert.match(r50.source,/TBESH.*Open Scriptures/);
+ const d50=T.definition("H50","(ּוׁשיִבֲא Abishúa; de 1 y 7771; sentido sintético (i.e. próspero); nombre de dos isr. :—Abisúa.");
+ assert.equal(d50.kind,"structured");assert.equal(d50.transliteration,"Abishúa");assert.equal(d50.origin.text,"de 1 y 7771");assert.equal(Array.from(d50.references).join(","),"H1,H7771");
+ assert.equal(d50.meaning,"sentido sintético (es decir, próspero); nombre de dos israelitas");assert.equal(d50.translations,"Abisúa.");
+ assert.match(d50.original,/^\(ּוׁשיִבֲא Abishúa/);
+ assert.equal(T.resolveLemma("H879",{lemma:"םיִלֵא רֵאְּב",text:"prueba"},hStep.H879,hOs.H879).displayLemma,hOs.H879.lemma.normalize("NFC"));
+ assert.equal(T.resolveLemma("H7887",{lemma:"ה",text:"\x16יִׁש Shiló; de 7886; en Pal.:—Silo."},hStep2.H7887,hOs8.H7887).displayLemma,hOs8.H7887.lemma.normalize("NFC"));
+ assert.equal(T.resolveLemma("G1134",{lemma:"γυναικ",text:"\x1aιος gunaikéios; de 1135; femenino:—traducción."},gStep.G1134,gOs2.G1134).displayLemma,"γυναικεῖος");
+ assert.equal(T.resolveLemma("G512",{lemma:"ἀνωφέλες",text:"anoféles; prueba"},gStep.G512,gOs2.G512).kind,"matched");
+ assert.equal(T.resolveLemma("H10",{lemma:"זז",text:"definición sintética"},hStep.H10,hOs.H10).clearPendingWarning,false);
+ const d175=T.definition("G2","Aarón; de orig. heb. [175]; sentido de prueba:—Aarón.");
+ assert.equal(d175.transliteration,"Aarón");assert.equal(d175.origin.text,"de origen hebreo [175]");assert.equal(Array.from(d175.references).join(","),"H175");
+ const dPrim=T.definition("G18","agadsós; palabra prim., sentido de prueba:—bien.");
+ assert.equal(dPrim.transliteration,"agadsós");assert.equal(dPrim.origin.text,"palabra primaria");assert.equal(dPrim.meaning,"sentido de prueba");
+ const dDirect=T.definition("H1484","gor; o (fem.) הָרֹּג gorá; var. de 1482: —cachorro.");
+ assert.equal(dDirect.kind,"structured");assert.equal(dDirect.transliteration,"gor / (femenino) gorá");assert.equal(Array.from(dDirect.references).join(","),"H1482");assert.equal(dDirect.translations,"cachorro.");
+ const dCtrl=T.definition("G1134","\x1aιος gunaikéios; de 1135; en Pal. por impl.:—traducción.");
+ assert.equal(dCtrl.transliteration,"gunaikéios");assert.equal(dCtrl.meaning,"en Palestina por implicación");assert.equal(/[\x00-\x1f]/.test(dCtrl.transliteration+dCtrl.meaning),false);
+});

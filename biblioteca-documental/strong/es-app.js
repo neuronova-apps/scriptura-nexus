@@ -97,13 +97,31 @@
   const checks=[];
   for(const group of groups){const v=group.reading;
    const state=R.readingState(code,v),reviewed=state==="documented",action=reviewed?v.lemmaReview.action:null,automatic=v.lemmaCorrection?.kind==="step-reversed-consonants";
-   if(v.lemma){const h=el("p",(action==="normalize"||(!reviewed&&automatic)?"Lema según STEP Bible: ":"Lema: ")+v.lemma);h.dir="auto";h.className="lex-meta";card.append(h)}
-   if(state==="unverified"){const note=el("p");note.hidden=true;card.append(note);checks.push({v,note})}
+   const h=el("p",v.lemma?(action==="normalize"||(!reviewed&&automatic)?"Lema según STEP Bible: ":"Lema: ")+v.lemma:"");h.dir="auto";h.className="lex-meta";if(!v.lemma)h.hidden=true;card.append(h);
+   const variantNote=el("p");variantNote.className="lex-lemma-variant";variantNote.dir="auto";variantNote.hidden=true;card.append(variantNote);
+   const needsCheck=!reviewed&&!automatic&&(state==="unverified"||T.needsLemmaRecovery(code,v));
+   if(needsCheck){const note=el("p");note.hidden=true;card.append(note);checks.push({v,state,h,variantNote,note})}
    showDefinition(card,code,v);
-
   }
   const a=el("a","Buscar este número en mis documentos");a.href="../libros/#buscar="+encodeURIComponent(code);card.append(a);study(card,code,vs);out.append(card);
-  if(checks.length){const mark=epoch,snapshot=pack,active=()=>mark===epoch&&pack===snapshot&&V.isUnlocked()&&card.isConnected;T.step(code).then(lexical=>{if(!active())return;for(const {v,note} of checks){if(R.readingState(code,v,{[code]:lexical})==="pending"){note.textContent="La escritura de esta palabra requiere confirmación.";note.hidden=false}}}).catch(()=>{if(!active())return;checks[0].note.textContent="No se pudo comprobar la escritura de esta palabra.";checks[0].note.hidden=false})}
+  if(checks.length){const mark=epoch,snapshot=pack,active=()=>mark===epoch&&pack===snapshot&&V.isUnlocked()&&card.isConnected;
+   Promise.all([T.step(code).then(r=>({ok:true,rows:r}),()=>({ok:false,rows:[]})),T.classic(code).then(r=>({ok:true,row:r}),()=>({ok:false,row:null}))]).then(([stepRes,classicRes])=>{
+    if(!active())return;
+    if(!stepRes.ok&&!classicRes.ok){const first=checks.find(c=>c.state==="unverified")||checks[0];first.note.textContent="No se pudo comprobar la escritura de esta palabra.";first.note.hidden=false;return}
+    for(const {v,state,h,variantNote,note} of checks){
+     const res=T.resolveLemma(code,v,stepRes.rows,classicRes.row);
+     if(res.kind==="recovered"&&res.backed){
+      h.textContent="Lema ("+res.source+"): "+res.displayLemma;h.hidden=false;
+      const bits=[];for(const vr of res.variants||[])bits.push("Variante en "+vr.source+": "+vr.lemma);if(res.extractedNote)bits.push("Lectura en la edición: "+res.extractedNote);
+      if(bits.length){variantNote.textContent=bits.join(" · ");variantNote.hidden=false}
+     }else if(res.kind==="matched-classic"){
+      const bits=[];for(const vr of res.variants||[])bits.push("Variante en "+vr.source+": "+vr.lemma);
+      if(bits.length){variantNote.textContent=bits.join(" · ");variantNote.hidden=false}
+     }
+     if(!res.clearPendingWarning&&state==="unverified"&&(!stepRes.ok||R.readingState(code,v,{[code]:stepRes.rows})==="pending")){note.textContent="La escritura de esta palabra requiere confirmación.";note.hidden=false}
+    }
+   })
+  }
  }$("esPages").hidden=results.length<=20;$("esPrev").disabled=page===0;$("esNext").disabled=(page+1)*20>=results.length;$("esPosition").textContent=results.length?(page*20+1)+"–"+Math.min((page+1)*20,results.length)+" de "+results.length:""}
  function b64(bytes){let s="";for(let i=0;i<bytes.length;i+=32768)s+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(s)}
  function un64(s){if(typeof s!=="string"||s.length>MAX*2)throw Error("Copia remota inválida.");const raw=atob(s.replace(/\s/g,"")),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);return bytes}
