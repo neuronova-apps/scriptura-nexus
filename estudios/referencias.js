@@ -11501,6 +11501,114 @@ export const references = [
     "nature": "Paz y santidad",
     "support": 4,
     "supportReason": "Correspondencia temática sólida con límites de contexto."
+  },
+  {
+    "id": "SN-006-R100",
+    "study": "SN-006",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Hch",
+      "chapter": 10,
+      "verse": 28,
+      "endVerse": 29,
+      "chapterVerses": 48,
+      "label": "Hechos 10:28-29",
+      "chapterUrl": "https://ebible.org/spaRV1909/ACT10.htm",
+      "text": "28. Y les dijo: Vosotros sabéis que es abominable á un varón Judío juntarse ó llegarse á extranjero; mas me ha mostrado Dios que á ningún hombre llame común ó inmundo;\n29. Por lo cual, llamado, he venido sin dudar. Así que pregunto: ¿por qué causa me habéis hecho venir?",
+      "role": "principal",
+      "version": "Reina-Valera 1909"
+    },
+    "to": {
+      "book": "Hch",
+      "chapter": 10,
+      "verse": 17,
+      "endVerse": 27,
+      "chapterVerses": 48,
+      "label": "Hechos 10:17-27",
+      "chapterUrl": "https://ebible.org/spaRV1909/ACT10.htm",
+      "text": "17. Y estando Pedro dudando dentro de sí qué sería la visión que había visto, he aquí, los hombres que habían sido enviados por Cornelio, que, preguntando por la casa de Simón, llegaron á la puerta.\n18. Y llamando, preguntaron si un Simón que tenía por sobrenombre Pedro, posaba allí.\n19. Y estando Pedro pensando en la visión, le dijo el Espíritu: He aquí, tres hombres te buscan.\n20. Levántate, pues, y desciende, y no dudes ir con ellos; porque yo los he enviado.\n21. Entonces Pedro, descendiendo á los hombres que eran enviados por Cornelio, dijo: He aquí, yo soy el que buscáis: ¿cuál es la causa por la que habéis venido?\n22. Y ellos dijeron: Cornelio, el centurión, varón justo y temeroso de Dios, y que tiene testimonio de toda la nación de los Judíos, ha recibido respuesta por un santo ángel, de hacerte venir á su casa, y oir de ti palabras.\n23. Entonces metiéndolos dentro, los hospedó. Y al día siguiente, levantándose, se fué con ellos; y le acompañaron algunos de los hermanos de Joppe.\n24. Y al otro día entraron en Cesarea. Y Cornelio los estaba esperando, habiendo llamado á sus parientes y los amigos más familiares.\n25. Y como Pedro entró, salió Cornelio á recibirle; y derribándose á sus pies, adoró.\n26. Mas Pedro le levantó, diciendo: Levántate; yo mismo también soy hombre.\n27. Y hablando con él, entró, y halló á muchos que se habían juntado.",
+      "role": "complementary",
+      "version": "Reina-Valera 1909"
+    },
+    "reason": "La orden del Espíritu y la entrada en casa de Cornelio preparan la interpretación expresa de Pedro.",
+    "limit": "No convierte la visión en un relato de consumo de una especie.",
+    "section": "exegesis",
+    "nature": "Continuidad narrativa o argumentativa inmediata",
+    "support": 5,
+    "supportReason": "La relación se encuentra en la secuencia del mismo capítulo."
+  },
+  {
+    "id": "SN-006-R101",
+    "study": "SN-006",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "Hch",
+      "chapter": 15,
+      "verse": 28,
+      "endVerse": 29,
+      "chapterVerses": 41,
+      "label": "Hechos 15:28-29",
+      "chapterUrl": "https://ebible.org/spaRV1909/ACT15.htm",
+      "text": "28. Que ha parecido bien al Espíritu Santo, y á nosotros, no imponeros ninguna carga más que estas cosas necesarias:\n29. Que os abstengáis de cosas sacrificadas á ídolos, y de sangre, y de ahogado, y de fornicación; de las cuales cosas si os guardareis, bien haréis. Pasadlo bien.",
+      "role": "principal",
+      "version": "Reina-Valera 1909"
+    },
+    "to": {
+      "book": "Hch",
+      "chapter": 15,
+      "verse": 30,
+      "endVerse": 35,
+      "chapterVerses": 41,
+      "label": "Hechos 15:30-35",
+      "chapterUrl": "https://ebible.org/spaRV1909/ACT15.htm",
+      "text": "30. Ellos entonces enviados, descendieron á Antioquía; y juntando la multitud, dieron la carta.\n31. La cual, como leyeron, fueron gozosos de la consolación.\n32. Judas también y Silas, como ellos también eran profetas, consolaron y confirmaron á los hermanos con abundancia de palabra.\n33. Y pasando allí algún tiempo, fueron enviados de los hermanos á los apóstoles en paz.\n34. Mas á Silas pareció bien el quedarse allí.\n35. Y Pablo y Bernabé se estaban en Antioquía, enseñando la palabra del Señor y anunciando el evangelio con otros muchos.",
+      "role": "complementary",
+      "version": "Reina-Valera 1909"
+    },
+    "reason": "La recepción de la carta confirma su función concreta en la iglesia gentil.",
+    "limit": "No establece un plazo de caducidad ni añade restricciones no expresadas.",
+    "section": "exegesis",
+    "nature": "Continuidad narrativa o argumentativa inmediata",
+    "support": 5,
+    "supportReason": "La relación se encuentra en la secuencia del mismo capítulo."
+  },
+  {
+    "id": "SN-006-R102",
+    "study": "SN-006",
+    "type": "direct",
+    "status": "analyzed",
+    "from": {
+      "book": "1 Ti",
+      "chapter": 4,
+      "verse": 1,
+      "endVerse": 5,
+      "chapterVerses": 16,
+      "label": "1 Timoteo 4:1-5",
+      "chapterUrl": "https://ebible.org/spaRV1909/1TI04.htm",
+      "text": "1. EMPERO el Espíritu dice manifiestamente, que en los venideros tiempos algunos apostatarán de la fe, escuchando á espíritus de error y á doctrinas de demonios;\n2. Que con hipocresía hablarán mentira, teniendo cauterizada la conciencia.\n3. Que prohibirán casarse, y mandarán abstenerse de las viandas que Dios crió para que con hacimiento de gracias participasen de ellas los fieles, y los que han conocido la verdad.\n4. Porque todo lo que Dios crió es bueno, y nada hay que desechar, tomándose con hacimiento de gracias:\n5. Porque por la palabra de Dios y por la oración es santificado.",
+      "role": "principal",
+      "version": "Reina-Valera 1909"
+    },
+    "to": {
+      "book": "1 Ti",
+      "chapter": 4,
+      "verse": 6,
+      "endVerse": 10,
+      "chapterVerses": 16,
+      "label": "1 Timoteo 4:6-10",
+      "chapterUrl": "https://ebible.org/spaRV1909/1TI04.htm",
+      "text": "6. Si esto propusieres á los hermanos, serás buen ministro de Jesucristo, criado en las palabras de la fe y de la buena doctrina, la cual has alcanzado.\n7. Mas las fábulas profanas y de viejas desecha, y ejercítate para la piedad.\n8. Porque el ejercicio corporal para poco es provechoso; mas la piedad para todo aprovecha, pues tiene promesa de esta vida presente, y de la venidera.\n9. Palabra fiel es esta, y digna de ser recibida de todos.\n10. Que por esto aun trabajamos y sufrimos oprobios, porque esperamos en el Dios viviente, el cual es Salvador de todos los hombres, mayormente de los que creen.",
+      "role": "complementary",
+      "version": "Reina-Valera 1909"
+    },
+    "reason": "La exhortación continúa la advertencia contra restricciones doctrinales y reorienta la vida hacia la piedad.",
+    "limit": "No se infiere que toda abstinencia voluntaria sea una doctrina falsa.",
+    "section": "exegesis",
+    "nature": "Continuidad narrativa o argumentativa inmediata",
+    "support": 5,
+    "supportReason": "La relación se encuentra en la secuencia del mismo capítulo."
   }
 ];
 
@@ -15349,5 +15457,44 @@ export const verseCoverage = [
     "reason": "La exhortación a buscar paz y santidad se dirige a la comunidad y advierte respecto de raíces de amargura y conductas profanas; el ejemplo de Esaú ilustra la gravedad de despreciar su herencia. La santidad se exige explícitamente, pero el pasaje no define la santidad por la abstención de cerdo.",
     "status": "analyzed",
     "section": "exegesis"
+  },
+  {
+    "study": "SN-006",
+    "book": "Hch",
+    "chapter": 10,
+    "verse": 17,
+    "endVerse": 27,
+    "chapterVerses": 48,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "La llegada de los enviados mientras Pedro reflexiona sobre la visión y la orden del Espíritu de ir sin dudar enlazan el símbolo con la entrada en casa de Cornelio. Pedro hospeda a los mensajeros y entra donde están reunidos los gentiles. La acción narrada esclarece la inclusión de personas, no registra qué especies comió Pedro.",
+    "label": "Hechos 10:17-27",
+    "chapterUrl": "https://ebible.org/spaRV1909/ACT10.htm"
+  },
+  {
+    "study": "SN-006",
+    "book": "Hch",
+    "chapter": 15,
+    "verse": 30,
+    "endVerse": 35,
+    "chapterVerses": 41,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "La carta apostólica se entrega en Antioquía; la comunidad recibe consuelo y los enviados fortalecen a los hermanos. El relato muestra recepción efectiva de la decisión, no una exigencia adicional de adoptar el catálogo de Levítico 11. El texto no determina por sí solo el alcance temporal de cada abstención; el v. 34 presenta variación textual entre ediciones.",
+    "label": "Hechos 15:30-35",
+    "chapterUrl": "https://ebible.org/spaRV1909/ACT15.htm"
+  },
+  {
+    "study": "SN-006",
+    "book": "1 Ti",
+    "chapter": 4,
+    "verse": 6,
+    "endVerse": 10,
+    "chapterVerses": 16,
+    "status": "analyzed",
+    "section": "exegesis",
+    "reason": "La exhortación a Timoteo vincula la enseñanza precedente con la buena doctrina, el rechazo de fábulas profanas, el ejercicio de la piedad y la esperanza en Dios. La piedad no se reduce a privaciones corporales. El pasaje no identifica las especies discutidas ni condena toda disciplina voluntaria.",
+    "label": "1 Timoteo 4:6-10",
+    "chapterUrl": "https://ebible.org/spaRV1909/1TI04.htm"
   }
 ];
