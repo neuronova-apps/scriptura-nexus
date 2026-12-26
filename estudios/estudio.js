@@ -4,7 +4,7 @@
  const projectedReader=id==="SN-003"&&!!window.SN003_READER_VIEW;
  const research=projectedReader?window.SN003_READER_VIEW:window.SN_STUDIES?.[id];
  const published=research?.status==="published";
- const readerMode=projectedReader||(id==="SN-004"&&published);
+ const readerMode=projectedReader||(["SN-004","SN-005"].includes(id)&&published);
  const cards=Array.from(document.querySelectorAll(".analysis-card"));
  const plan=window.SN_RESEARCH_PLAN?.[id];
  const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);return n;};
@@ -91,4 +91,4 @@
 })();
 
 // Componente compartido por los 118 subaccesos, sin duplicar las páginas.
-import("./mapa.js").catch(error=>console.error("No se pudo cargar el mapa bíblico",error));
+import(document.body.dataset.study==="SN-005"?"./mapa.js?v=sn005":"./mapa.js").catch(error=>console.error("No se pudo cargar el mapa bíblico",error));
