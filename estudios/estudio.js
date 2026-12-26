@@ -4,7 +4,7 @@
  const projectedReader=id==="SN-003"&&!!window.SN003_READER_VIEW;
  const research=projectedReader?window.SN003_READER_VIEW:window.SN_STUDIES?.[id];
  const published=research?.status==="published";
- const readerMode=projectedReader||(["SN-004","SN-005"].includes(id)&&published);
+ const readerMode=projectedReader||(["SN-004","SN-005","SN-006"].includes(id)&&published);
  const cards=Array.from(document.querySelectorAll(".analysis-card"));
  const plan=window.SN_RESEARCH_PLAN?.[id];
  const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);return n;};
@@ -60,7 +60,7 @@
   const status=document.getElementById("study-status");
   status.textContent=published?"Investigación publicada.":"Investigación en desarrollo. Las conclusiones pueden cambiar.";
   const dates=[["Publicación",research.publishedAt],["Última revisión",research.revisedAt]].filter(([,date])=>typeof date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(date));if(dates.length&&!readerMode){const meta=node("p",dates.map(([name,date])=>name+": "+date).join(" · "));meta.className="count";status.after(meta);}
-  if(readerMode)status.hidden=true;
+  if(readerMode&&id!=="SN-006")status.hidden=true;
   for(const card of cards){
    const value=research.sections?.[card.id];
    if(card.id!=="question"&&typeof value==="string"&&value.trim()){
@@ -91,4 +91,4 @@
 })();
 
 // Componente compartido por los 118 subaccesos, sin duplicar las páginas.
-import(document.body.dataset.study==="SN-006"?"./mapa.js?v=sn006-06":document.body.dataset.study==="SN-005"?"./mapa.js?v=sn005-opt01":"./mapa.js").catch(error=>console.error("No se pudo cargar el mapa bíblico",error));
+import(document.body.dataset.study==="SN-006"?"./mapa.js?v=sn006-07":document.body.dataset.study==="SN-005"?"./mapa.js?v=sn005-opt01":"./mapa.js").catch(error=>console.error("No se pudo cargar el mapa bíblico",error));
