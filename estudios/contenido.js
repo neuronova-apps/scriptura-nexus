@@ -11712,11 +11712,11 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Corpus bíblico de partida",
-          "text": "La selección de referencia comprende los textos de la Ley, la narración de Noé y la denuncia profética, además de los pasajes del Nuevo Testamento pendientes de análisis. El texto íntegro de las unidades veterotestamentarias examinadas se incorpora a continuación; los demás pasajes siguen como lecturas de trabajo."
+          "text": "La investigación ha examinado unidades de la Ley, los Profetas y el Nuevo Testamento. Las referencias de los mapas se justifican por su relación textual o temática; el análisis de conjunto y la aplicación definitiva se completarán en las etapas posteriores."
         },
         {
           "kind": "table",
-          "label": "Pasajes principales identificados · texto de lectura",
+          "label": "Pasajes principales de partida · texto de lectura",
           "headers": [
             "Pasaje",
             "Texto íntegro · Reina-Valera 1909",
@@ -11757,7 +11757,7 @@ window.SN_STUDIES = {
         },
         {
           "kind": "table",
-          "label": "Pasajes complementarios identificados",
+          "label": "Pasajes complementarios · preguntas de partida",
           "headers": [
             "Pasaje",
             "Relación propuesta",
@@ -11869,7 +11869,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Criterio de cobertura",
-          "text": "El registro distingue versículos examinados de los identificados en el mapa y de los incluidos únicamente como contexto en el lector de capítulos completos. Las conexiones del Nuevo Testamento permanecen preliminares."
+          "text": "Se distingue la cobertura explícita de las unidades examinadas de los capítulos completos disponibles como contexto. El conteo no asigna análisis a versículos de mera lectura contextual."
         },
         {
           "kind": "links",
@@ -12013,6 +12013,284 @@ window.SN_STUDIES = {
               "El horizonte del pasaje incluye reunión de naciones, regreso de hermanos, lenguaje sacerdotal, nueva creación, adoración y juicio de los rebeldes. La amplitud escatológica no autoriza a trasladar selectivamente una disposición sin explicar cómo se relacionan todos estos elementos con el nuevo pacto."
             ]
           ]
+        },
+        {
+          "kind": "links",
+          "label": "Lectura de los capítulos completos del Nuevo Testamento",
+          "items": [
+            {
+              "title": "Mateo 5 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Mt5"
+            },
+            {
+              "title": "Mateo 15 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Mt15"
+            },
+            {
+              "title": "Marcos 7 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Mr7"
+            },
+            {
+              "title": "Hechos 10 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Hch10"
+            },
+            {
+              "title": "Hechos 11 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Hch11"
+            },
+            {
+              "title": "Hechos 15 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Hch15"
+            },
+            {
+              "title": "Hechos 21 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Hch21"
+            },
+            {
+              "title": "Romanos 14 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Ro14"
+            },
+            {
+              "title": "1 Corintios 8 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#1Co8"
+            },
+            {
+              "title": "1 Corintios 10 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#1Co10"
+            },
+            {
+              "title": "Gálatas 2 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Ga2"
+            },
+            {
+              "title": "Colosenses 2 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Col2"
+            },
+            {
+              "title": "1 Timoteo 4 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#1Ti4"
+            },
+            {
+              "title": "Hebreos 9 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#He9"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Texto completo de las unidades analizadas del Nuevo Testamento",
+          "headers": [
+            "Pasaje",
+            "Texto íntegro · Reina-Valera 1909",
+            "Alcance del análisis"
+          ],
+          "rows": [
+            [
+              "Marcos 7:1-5",
+              "1. Y SE juntaron á él los Fariseos, y algunos de los escribas, que habían venido de Jerusalem;\n2. Los cuales, viendo á algunos de sus discípulos comer pan con manos comunes, es á saber, no lavadas, los condenaban.\n3. (Porque los Fariseos y todos los Judíos, teniendo la tradición de los ancianos, si muchas veces no se lavan las manos, no comen.\n4. Y volviendo de la plaza, si no se lavaren, no comen. Y otras muchas cosas hay, que tomaron para guardar, como las lavaduras de los vasos de beber, y de los jarros, y de los vasos de metal, y de los lechos.)\n5. Y le preguntaron los Fariseos y los escribas: ¿Por qué tus discípulos no andan conforme á la tradición de los ancianos, sino que comen pan con manos comunes?",
+              "La controversia comienza por comer con manos consideradas comunes, no por el consumo de una especie animal. Marcos explica la costumbre de lavarse; la pregunta de los interlocutores invoca la tradición de los ancianos."
+            ],
+            [
+              "Marcos 7:6-13",
+              "6. Y respondiendo él, les dijo: Hipócritas, bien profetizó de vosotros Isaías, como está escrito: Este pueblo con los labios me honra, mas su corazón lejos está de mí.\n7. Y en vano me honran, enseñando como doctrinas mandamientos de hombres.\n8. Porque dejando el mandamiento de Dios, tenéis la tradición de los hombres; las lavaduras de los jarros y de los vasos de beber: y hacéis otras muchas cosas semejantes.\n9. Les decía también: Bien invalidáis el mandamiento de Dios para guardar vuestra tradición.\n10. Porque Moisés dijo: Honra á tu padre y á tu madre, y: El que maldijere al padre ó á la madre, morirá de muerte.\n11. Y vosotros decís: Basta si dijere un hombre al padre ó la madre: Es Corbán (quiere decir, don mío á Dios) todo aquello con que pudiera valerte;\n12. Y no le dejáis hacer más por su padre ó por su madre,\n13. Invalidando la palabra de Dios con vuestra tradición que disteis: y muchas cosas hacéis semejantes á éstas.",
+              "Jesús cita Isaías 29:13 y acusa el reemplazo del mandato divino por tradición humana; el ejemplo del corbán concierne al deber de honrar a los padres. La crítica no equipara automáticamente la Torá con tradición humana."
+            ],
+            [
+              "Marcos 7:14-16",
+              "14. Y llamando á toda la multitud, les dijo: Oidme todos, y entended:\n15. Nada hay fuera del hombre que entre en él, que le pueda contaminar: mas lo que sale de él, aquello es lo que contamina al hombre.\n16. Si alguno tiene oídos para oir, oiga.",
+              "La máxima pública contrapone lo que entra desde fuera con lo que sale del ser humano. El v.16 figura en RV1909 y TR, pero falta en diversas ediciones críticas; la sentencia principal de v.15 no depende de él."
+            ],
+            [
+              "Marcos 7:17-19",
+              "17. Y apartado de la multitud, habiendo entrado en casa, le preguntaron sus discípulos sobre la parábola.\n18. Y díjoles: ¿También vosotros estáis así sin entendimiento? ¿No entendéis que todo lo de fuera que entra en el hombre, no le puede contaminar;\n19. Porque no entra en su corazón, sino en el vientre, y sale á la secreta? Esto decía, haciendo limpias todas las viandas.",
+              "La explicación privada distingue corazón y vientre. El participio masculino καθαρίζων es la lectura de WH/SBLGNT; el neutro καθαρίζον aparece en TR. RV1909 explicita una glosa narrativa que atribuye a Jesús limpiar los alimentos. La lectura masculina favorece esa interpretación, pero se ha propuesto también una explicación dentro del discurso sobre digestión; no debe tratarse como si las variantes resolvieran por sí solas toda la cuestión."
+            ],
+            [
+              "Marcos 7:20-23",
+              "20. Mas decía, que lo que del hombre sale, aquello contamina al hombre.\n21. Porque de dentro, del corazón de los hombres, salen los malos pensamientos, los adulterios, las fornicaciones, los homicidios,\n22. Los hurtos, las avaricias, las maldades, el engaño, las desvergüenzas, el ojo maligno, las injurias, la soberbia, la insensatez.\n23. Todas estas maldades de dentro salen, y contaminan al hombre.",
+              "El corazón origina la lista de conductas que contaminan; el criterio moral es inequívoco. El discurso sobre alimentos es general, pero no nombra al cerdo y exige contrastar la aplicación con los demás textos del nuevo pacto."
+            ],
+            [
+              "Mateo 15:1-9",
+              "1. ENTONCES llegaron á Jesús ciertos escribas y Fariseos de Jerusalem, diciendo:\n2. ¿Por qué tus discípulos traspasan la tradición de los ancianos? porque no se lavan las manos cuando comen pan.\n3. Y él respondiendo, les dijo: ¿Por qué también vosotros traspasáis el mandamiento de Dios por vuestra tradición?\n4. Porque Dios mandó, diciendo: Honra al padre y á la madre, y, El que maldijere al padre ó á la madre, muera de muerte.\n5. Mas vosotros decís: Cualquiera que dijere al padre ó á la madre: Es ya ofrenda mía á Dios todo aquello con que pudiera valerte;\n6. No deberá honrar á su padre ó á su madre con socorro. Así habéis invalidado el mandamiento de Dios por vuestra tradición.\n7. Hipócritas, bien profetizó de vosotros Isaías, diciendo:\n8. Este pueblo de labios me honra; mas su corazón lejos está de mí.\n9. Mas en vano me honran, enseñando doctrinas y mandamientos de hombres.",
+              "El paralelo sitúa el conflicto en el lavado de manos y en la autoridad de la tradición frente al mandato divino; la cita profética denuncia honra verbal sin fidelidad interior."
+            ],
+            [
+              "Mateo 15:10-14",
+              "10. Y llamando á sí las gentes, les dijo: Oid, y entended:\n11. No lo que entra en la boca contamina al hombre; mas lo que sale de la boca, esto contamina al hombre.\n12. Entonces llegándose sus discípulos, le dijeron: ¿Sabes que los Fariseos oyendo esta palabra se ofendieron?\n13. Mas respondiendo él, dijo: Toda planta que no plantó mi Padre celestial, será desarraigada.\n14. Dejadlos: son ciegos guías de ciegos; y si el ciego guiare al ciego, ambos caerán en el hoyo.",
+              "La enseñanza distingue lo ingerido de lo que sale de la boca; la reacción de los fariseos muestra el conflicto interpretativo. No menciona en este punto categorías zoológicas."
+            ],
+            [
+              "Mateo 15:15-20",
+              "15. Y respondiendo Pedro, le dijo: Decláranos esta parábola.\n16. Y Jesús dijo: ¿Aun también vosotros sois sin entendimiento?\n17. ¿No entendéis aún, que todo lo que entra en la boca, va al vientre, y es echado en la letrina?\n18. Mas lo que sale de la boca, del corazón sale; y esto contamina al hombre.\n19. Porque del corazón salen los malos pensamientos, muertes, adulterios, fornicaciones, hurtos, falsos testimonios, blasfemias.\n20. Estas cosas son las que contaminan al hombre: que comer con las manos por lavar no contamina al hombre.",
+              "Jesús explica que lo ingerido pasa por el vientre y que del corazón salen malas acciones. Mateo cierra expresamente con las manos no lavadas; no contiene la cláusula de Marcos 7:19 sobre todos los alimentos. El paralelo fija el contexto inicial sin anular la amplitud de Marcos."
+            ],
+            [
+              "Mateo 5:17-20",
+              "17. No penséis que he venido para abrogar la ley ó los profetas: no he venido para abrogar, sino á cumplir.\n18. Porque de cierto os digo, que hasta que perezca el cielo y la tierra, ni una jota ni un tilde perecerá de la ley, hasta que todas las cosas sean hechas.\n19. De manera que cualquiera que infringiere uno de estos mandamientos muy pequeños, y así enseñare á los hombres, muy pequeño será llamado en el reino de los cielos: mas cualquiera que hiciere y enseñare, éste será llamado grande en el reino de los cielos.\n20. Porque os digo, que si vuestra justicia no fuere mayor que la de los escribas y de los Fariseos, no entraréis en el reino de los cielos.",
+              "Jesús niega haber venido a abolir la Ley y los Profetas y afirma que vino a cumplirlos; exige justicia superior. La expresión cumplir debe interpretarse en el desarrollo del Nuevo Testamento, sin identificarla de manera automática con abolición indiscriminada ni perpetuidad inalterada de cada disposición."
+            ],
+            [
+              "Hechos 10:9-16",
+              "9. Y al día siguiente, yendo ellos su camino, y llegando cerca de la ciudad, Pedro subió á la azotea á orar, cerca de la hora de sexta;\n10. Y aconteció que le vino una grande hambre, y quiso comer; pero mientras disponían, sobrevínole un éxtasis;\n11. Y vió el cielo abierto, y que descendía un vaso, como un gran lienzo, que atado de los cuatro cabos era bajado á la tierra;\n12. En el cual había de todos los animales cuadrúpedos de la tierra, y reptiles, y aves del cielo.\n13. Y le vino una voz: Levántate, Pedro, mata y come.\n14. Entonces Pedro dijo: Señor, no; porque ninguna cosa común é inmunda he comido jamás.\n15. Y volvió la voz hacia él la segunda vez: Lo que Dios limpió, no lo llames tú común.\n16. Y esto fué hecho por tres veces; y el vaso volvió á ser recogido en el cielo.",
+              "Pedro ve animales diversos y recibe un mandato de matar y comer; rechaza lo común e inmundo. La voz le prohíbe llamar común lo purificado por Dios. La visión recurre a categorías alimentarias reales, pero no enumera cerdo ni registra que Pedro coma alguno."
+            ],
+            [
+              "Hechos 10:28-29",
+              "28. Y les dijo: Vosotros sabéis que es abominable á un varón Judío juntarse ó llegarse á extranjero; mas me ha mostrado Dios que á ningún hombre llame común ó inmundo;\n29. Por lo cual, llamado, he venido sin dudar. Así que pregunto: ¿por qué causa me habéis hecho venir?",
+              "Pedro da la interpretación expresa de su experiencia: Dios le mostró no considerar a ninguna persona común o inmunda; por eso entra sin objeción. El destinatario inmediato es la relación con gentiles, no una autorización dietética aislada."
+            ],
+            [
+              "Hechos 10:30-33",
+              "30. Entonces Cornelio dijo: Cuatro días ha que á esta hora yo estaba ayuno; y á la hora de nona estando orando en mi casa, he aquí, un varón se puso delante de mí en vestido resplandeciente.\n31. Y dijo: Cornelio, tu oración es oída, y tus limosnas han venido en memoria en la presencia de Dios.\n32. Envía pues á Joppe, y haz venir á un Simón, que tiene por sobrenombre Pedro; éste posa en casa de Simón, curtidor, junto á la mar; el cual venido, te hablará.\n33. Así que, luego envié á ti; y tú has hecho bien en venir. Ahora pues, todos nosotros estamos aquí en la presencia de Dios, para oir todo lo que Dios te ha mandado.",
+              "Cornelio relata la respuesta a su oración y el mandato de convocar a Pedro, y declara que todos se reúnen para escuchar lo que Dios le ordenó. Los vv.30-33 conectan la visita con el discurso y posterior recepción del Espíritu; el relato no identifica los alimentos de la casa."
+            ],
+            [
+              "Hechos 10:34-35",
+              "34. Entonces Pedro, abriendo su boca, dijo: Por verdad hallo que Dios no hace acepción de personas;\n35. Sino que de cualquiera nación que le teme y obra justicia, se agrada.",
+              "Pedro reconoce la ausencia de acepción de personas y que Dios recibe a quienes le temen y practican justicia en toda nación. El argumento explica la inclusión gentil; no presenta la conducta como sustituto de la fe."
+            ],
+            [
+              "Hechos 10:44-48",
+              "44. Estando aún hablando Pedro estas palabras, el Espíritu Santo cayó sobre todos los que oían el sermón.\n45. Y se espantaron los fieles que eran de la circuncisión, que habían venido con Pedro, de que también sobre los Gentiles se derramase el don del Espíritu Santo.\n46. Porque los oían que hablaban en lenguas, y que magnificaban á Dios.\n47. Entonces respondió Pedro: ¿Puede alguno impedir el agua, para que no sean bautizados éstos que han recibido el Espíritu Santo también como nosotros?\n48. Y les mandó bautizar en el nombre del Señor Jesús. Entonces le rogaron que se quedase por algunos días.",
+              "El Espíritu Santo desciende sobre quienes oyen, incluso gentiles; los creyentes circuncidados se sorprenden y Pedro ordena bautizarlos. La recepción divina confirma el sentido de la visión en la narración."
+            ],
+            [
+              "Hechos 11:1-3",
+              "1. Y OYERON los apóstoles y los hermanos que estaban en Judea, que también los Gentiles habían recibido la palabra de Dios.\n2. Y como Pedro subió á Jerusalem, contendían contra él los que eran de la circuncisión,\n3. Diciendo: ¿Por qué has entrado á hombres incircuncisos, y has comido con ellos?",
+              "La objeción de los circuncisos es haber entrado en casa de incircuncisos y comido con ellos. El conflicto de mesa evidencia la dimensión comunitaria; el menú no se especifica."
+            ],
+            [
+              "Hechos 11:4-10",
+              "4. Entonces comenzando Pedro, les declaró por orden lo pasado, diciendo:\n5. Estaba yo en la ciudad de Joppe orando, y vi en rapto de entendimiento una visión: un vaso, como un gran lienzo, que descendía, que por los cuatro cabos era abajado del cielo, y venía hasta mí.\n6. En el cual como puse los ojos, consideré y vi animales terrestres de cuatro pies, y fieras, y reptiles, y aves del cielo.\n7. Y oí una voz que me decía: Levántate, Pedro, mata y come.\n8. Y dije: Señor, no; porque ninguna cosa común ó inmunda entró jamás en mi boca.\n9. Entonces la voz me respondió del cielo segunda vez: Lo que Dios limpió, no lo llames tú común.\n10. Y esto fué hecho por tres veces: y volvió todo á ser tomado arriba en el cielo.",
+              "Pedro relata la visión y la orden divina. Repite el lenguaje de lo común e inmundo, pero sigue sin relatar consumo de animales; el relato prepara una explicación de la aceptación de personas."
+            ],
+            [
+              "Hechos 11:11-18",
+              "11. Y he aquí, luego sobrevinieron tres hombres á la casa donde yo estaba, enviados á mí de Cesarea.\n12. Y el Espíritu me dijo que fuese con ellos sin dudar. Y vinieron también conmigo estos seis hermanos, y entramos en casa de un varón,\n13. El cual nos contó cómo había visto un ángel en su casa, que se paró, y le dijo: Envía á Joppe, y haz venir á un Simón que tiene por sobrenombre Pedro;\n14. El cual te hablará palabras por las cuales serás salvo tú, y toda tu casa.\n15. Y como comencé á hablar, cayó el Espíritu Santo sobre ellos también, como sobre nosotros al principio.\n16. Entonces me acordé del dicho del Señor, como dijo: Juan ciertamente bautizó en agua; mas vosotros seréis bautizados en Espíritu Santo.\n17. Así que, si Dios les dió el mismo don también como á nosotros que hemos creído en el Señor Jesucristo, ¿quién era yo que pudiese estorbar á Dios?\n18. Entonces, oídas estas cosas, callaron, y glorificaron á Dios, diciendo: De manera que también á los Gentiles ha dado Dios arrepentimiento para vida.",
+              "El Espíritu guía la visita y cae sobre los oyentes; Pedro no puede impedir la obra de Dios. Quienes habían objetado reconocen que Dios concede arrepentimiento para vida a los gentiles. La narración interpreta su alcance primario."
+            ],
+            [
+              "Hechos 15:1-4",
+              "1. ENTONCES algunos que venían de Judea enseñaban á los hermanos: Que si no os circuncidáis conforme al rito de Moisés, no podéis ser salvos.\n2. Así que, suscitada una disensión y contienda no pequeña á Pablo y á Bernabé contra ellos, determinaron que subiesen Pablo y Bernabé á Jerusalem, y algunos otros de ellos, á los apóstoles y á los ancianos, sobre esta cuestión.\n3. Ellos, pues, habiendo sido acompañados de la iglesia, pasaron por la Fenicia y Samaria, contando la conversión de los Gentiles; y daban gran gozo á todos los hermanos.\n4. Y llegados á Jerusalem, fueron recibidos de la iglesia y de los apóstoles y de los ancianos: y refirieron todas las cosas que Dios había hecho con ellos.",
+              "La discusión surge de exigir circuncisión para salvación conforme a la costumbre mosaica. La iglesia envía representantes y escucha la conversión gentil."
+            ],
+            [
+              "Hechos 15:5-11",
+              "5. Mas algunos de la secta de los Fariseos, que habían creído, se levantaron, diciendo: Que es menester circuncidarlos, y mandarles que guarden la ley de Moisés.\n6. Y se juntaron los apóstoles y los ancianos para conocer de este negocio.\n7. Y habiendo habido grande contienda, levantándose Pedro, les dijo: Varones hermanos, vosotros sabéis cómo ya hace algún tiempo que Dios escogió que los Gentiles oyesen por mi boca la palabra del evangelio, y creyesen.\n8. Y Dios, que conoce los corazones, les dió testimonio, dándoles el Espíritu Santo también como á nosotros;\n9. Y ninguna diferencia hizo entre nosotros y ellos, purificando con la fe sus corazones.\n10. Ahora pues, ¿por qué tentáis á Dios, poniendo sobre la cerviz de los discípulos yugo, que ni nuestros padres ni nosotros hemos podido llevar?\n11. Antes por la gracia del Señor Jesús creemos que seremos salvos, como también ellos.",
+              "Algunos creyentes de origen fariseo exigen circuncisión y guardar la Ley de Moisés. Pedro recuerda el don del Espíritu, la purificación de corazones por fe y la salvación por gracia; el yugo no se introduce como requisito para los discípulos gentiles."
+            ],
+            [
+              "Hechos 15:12-18",
+              "12. Entonces toda la multitud calló, y oyeron á Bernabé y á Pablo, que contaban cuán grandes maravillas y señales Dios había hecho por ellos entre los Gentiles.\n13. Y después que hubieron callado, Jacobo respondió, diciendo: Varones hermanos, oidme:\n14. Simón ha contado cómo Dios primero visitó á los Gentiles, para tomar de ellos pueblo para su nombre;\n15. Y con esto concuerdan las palabras de los profetas, como está escrito:\n16. Después de esto volveré y restauraré la habitación de David, que estaba caída; y repararé sus ruinas, y la volveré á levantar;\n17. Para que el resto de los hombres busque al Señor, y todos los Gentiles, sobre los cuales es llamado mi nombre, dice el Señor, que hace todas estas cosas.\n18. Conocidas son á Dios desde el siglo todas sus obras.",
+              "Pablo y Bernabé informan de la obra divina entre gentiles; Santiago vincula su inclusión con los profetas (Amós 9:11-12). La cita sustenta la incorporación de naciones, no un catálogo de alimentos."
+            ],
+            [
+              "Hechos 15:19-21",
+              "19. Por lo cual yo juzgo, que los que de los Gentiles se convierten á Dios, no han de ser inquietados;\n20. Sino escribirles que se aparten de las contaminaciones de los ídolos, y de fornicación, y de ahogado, y de sangre.\n21. Porque Moisés desde los tiempos antiguos tiene en cada ciudad quien le predique en las sinagogas, donde es leído cada sábado.",
+              "Santiago propone no perturbar a los gentiles convertidos y pide abstenerse de contaminación idolátrica, inmoralidad sexual, animales estrangulados y sangre. La lectura de Moisés cada sábado explica el contexto; el versículo no ordena expresamente adoptar después todo Levítico 11. La relación con normas para extranjeros en Lv 17–18 es plausible, pero no se explicita como cita."
+            ],
+            [
+              "Hechos 15:22-27",
+              "22. Entonces pareció bien á los apóstoles y á los ancianos, con toda la iglesia, elegir varones de ellos, y enviarlos á Antioquía con Pablo y Bernabé: á Judas que tenía por sobrenombre Barsabas, y á Silas, varones principales entre los hermanos;\n23. Y escribir por mano de ellos: Los apóstoles y los ancianos y los hermanos, á los hermanos de los Gentiles que están en Antioquía, y en Siria, y en Cilicia, salud:\n24. Por cuanto hemos oído que algunos que han salido de nosotros, os han inquietado con palabras, trastornando vuestras almas, mandando circuncidaros y guardar la ley, á los cuales no mandamos;\n25. Nos ha parecido, congregados en uno, elegir varones, y enviarlos á vosotros con nuestros amados Bernabé y Pablo,\n26. Hombres que han expuesto sus vidas por el nombre de nuestro Señor Jesucristo.\n27. Así que, enviamos á Judas y á Silas, los cuales también por palabra os harán saber lo mismo.",
+              "La carta se dirige a hermanos gentiles de Antioquía, Siria y Cilicia. Desautoriza a quienes los inquietaron; RV1909/TR explicitan circuncisión y guarda de la ley en v.24, frase ausente de textos críticos como WH. La discusión inicial de vv.1 y 5 confirma el motivo independientemente de esa variante."
+            ],
+            [
+              "Hechos 15:28-29",
+              "28. Que ha parecido bien al Espíritu Santo, y á nosotros, no imponeros ninguna carga más que estas cosas necesarias:\n29. Que os abstengáis de cosas sacrificadas á ídolos, y de sangre, y de ahogado, y de fornicación; de las cuales cosas si os guardareis, bien haréis. Pasadlo bien.",
+              "La decisión atribuye al Espíritu Santo y a la asamblea no imponer carga adicional salvo las abstenciones enumeradas. Se nombran idolotitos, sangre, estrangulado y fornicación; no se menciona el cerdo ni se reproduce el catálogo de Levítico 11. El silencio se valora junto a la controversia explícita, no como prueba aislada."
+            ],
+            [
+              "Hechos 21:20-25",
+              "20. Y ellos como lo oyeron, glorificaron á Dios, y le dijeron: Ya ves, hermano, cuántos millares de Judíos hay que han creído; y todos son celadores de la ley:\n21. Mas fueron informados acerca de ti, que enseñas á apartarse de Moisés á todos los Judíos que están entre los Gentiles, diciéndoles que no han de circuncidar á los hijos, ni andar según la costumbre.\n22. ¿Qué hay pues? La multitud se reunirá de cierto: porque oirán que has venido.\n23. Haz pues esto que te decimos: Hay entre nosotros cuatro hombres que tienen voto sobre sí:\n24. Tomando á éstos contigo, purifícate con ellos, y gasta con ellos, para que rasuren sus cabezas, y todos entiendan que no hay nada de lo que fueron informados acerca de ti; sino que tú también andas guardando la ley.\n25. Empero cuanto á los que de los Gentiles han creído, nosotros hemos escrito haberse acordado que no guarden nada de esto; solamente que se abstengan de lo que fuere sacrificado á los ídolos, y de sangre, y de ahogado, y de fornicación.",
+              "Los ancianos distinguen creyentes judíos celosos de la ley y la decisión ya remitida a creyentes gentiles. Pablo participa en un gesto de purificación para responder a rumores; v.25 reafirma las cuatro abstenciones. No convierte la práctica judía en requisito universal de los gentiles."
+            ],
+            [
+              "Romanos 14:1-6",
+              "1. RECIBID al flaco en la fe, pero no para contiendas de disputas.\n2. Porque uno cree que se ha de comer de todas cosas: otro que es débil, come legumbres.\n3. El que come, no menosprecie al que no come: y el que no come, no juzgue al que come; porque Dios le ha levantado.\n4. ¿Tú quién eres que juzgas al siervo ajeno? para su señor está en pie, ó cae: mas se afirmará; que poderoso es el Señor para afirmarle.\n5. Uno hace diferencia entre día y día; otro juzga iguales todos los días. Cada uno esté asegurado en su ánimo.\n6. El que hace caso del día, hácelo para el Señor: y el que no hace caso del día, no lo hace para el Señor. El que come, come para el Señor, porque da gracias á Dios; y el que no come, no come para el Señor, y da gracias á Dios.",
+              "Una persona come de todo y otra verduras; Pablo ordena recibir al débil y prohíbe desprecio y juicio mutuos. Los días y los alimentos se relacionan con convicciones ante el Señor. No identifica con certeza las causas ni una carne particular."
+            ],
+            [
+              "Romanos 14:7-12",
+              "7. Porque ninguno de nosotros vive para sí, y ninguno muere para sí.\n8. Que si vivimos, para el Señor vivimos; y si morimos, para el Señor morimos. Así que, ó que vivamos, ó que muramos, del Señor somos.\n9. Porque Cristo para esto murió, y resucitó, y volvió á vivir, para ser Señor así de los muertos como de los que viven.\n10. Mas tú ¿por qué juzgas á tu hermano? ó tú también, ¿por qué menosprecias á tu hermano? porque todos hemos de estar ante el tribunal de Cristo.\n11. Porque escrito está: Vivo yo, dice el Señor, que á mí se doblará toda rodilla, y toda lengua confesará á Dios.\n12. De manera que, cada uno de nosotros dará á Dios razón de sí.",
+              "Todos pertenecen al Señor y rendirán cuenta a Dios; esta base cristológica impide que el desacuerdo alimentario se convierta en juicio sobre la identidad espiritual del otro."
+            ],
+            [
+              "Romanos 14:13-16",
+              "13. Así que, no juzguemos más los unos de los otros: antes bien juzgad de no poner tropiezo ó escándalo al hermano.\n14. Yo sé, y confío en el Señor Jesús, que de suyo nada hay inmundo: mas á aquel que piensa alguna cosa ser inmunda, para él es inmunda.\n15. Empero si por causa de la comida tu hermano es contristado, ya no andas conforme á la caridad. No arruines con tu comida á aquél por el cual Cristo murió.\n16. No sea pues blasfemado vuestro bien:",
+              "Pablo afirma que nada es común por sí mismo (κοινόν), pero reconoce la situación de quien lo considera común. El amor impide causar daño con comida; distingue su convicción sobre el alimento de la responsabilidad ante el hermano."
+            ],
+            [
+              "Romanos 14:17-23",
+              "17. Que el reino de Dios no es comida ni bebida, sino justicia y paz y gozo por el Espíritu Santo.\n18. Porque el que en esto sirve á Cristo, agrada á Dios, y es acepto á los hombres.\n19. Así que, sigamos lo que hace á la paz, y á la edificación de los unos á los otros.\n20. No destruyas la obra de Dios por causa de la comida. Todas las cosas á la verdad son limpias: mas malo es al hombre que come con escándalo.\n21. Bueno es no comer carne, ni beber vino, ni nada en que tu hermano tropiece, ó se ofenda, ó sea debilitado.\n22. ¿Tienes tú fe? Tenla para contigo delante de Dios. Bienaventurado el que no se condena á sí mismo con lo que aprueba.\n23. Mas el que hace diferencia, si comiere, es condenado, porque no comió por fe: y todo lo que no es de fe, es pecado.",
+              "El reino no consiste en comida y bebida; la paz y edificación limitan la libertad. Todas las cosas son limpias en el contexto alimentario, pero comer con tropiezo o contra convicción es malo. La fe de v.23 no equivale a permiso para cualquier acto con sinceridad."
+            ],
+            [
+              "1 Corintios 8:1-6",
+              "1. Y POR lo que hace á lo sacrificado á los ídolos, sabemos que todos tenemos ciencia. La ciencia hincha, mas la caridad edifica.\n2. Y si alguno se imagina que sabe algo, aun no sabe nada como debe saber.\n3. Mas si alguno ama á Dios, el tal es conocido de él.\n4. Acerca, pues, de las viandas que son sacrificadas á los ídolos, sabemos que el ídolo nada es en el mundo, y que no hay más de un Dios.\n5. Porque aunque haya algunos que se llamen dioses, ó en el cielo, ó en la tierra (como hay muchos dioses y muchos señores),\n6. Nosotros empero no tenemos más de un Dios, el Padre, del cual son todas las cosas, y nosotros en él: y un Señor Jesucristo, por el cual son todas las cosas, y nosotros por él.",
+              "El asunto es la comida ofrecida a ídolos. El conocimiento de un solo Dios debe someterse al amor que edifica; el ídolo no tiene la condición divina que se le atribuye."
+            ],
+            [
+              "1 Corintios 8:7-13",
+              "7. Mas no en todos hay esta ciencia: porque algunos con conciencia del ídolo hasta aquí, comen como sacrificado á ídolos; y su conciencia, siendo flaca, es contaminada.\n8. Si bien la vianda no nos hace más aceptos á Dios: porque ni que comamos, seremos más ricos; ni que no comamos, seremos más pobres.\n9. Mas mirad que esta vuestra libertad no sea tropezadero á los que son flacos.\n10. Porque si te ve alguno, á ti que tienes ciencia, que estás sentado á la mesa en el lugar de los ídolos, ¿la conciencia de aquel que es flaco, no será adelantada á comer de lo sacrificado á los ídolos?\n11. Y por tu ciencia se perderá el hermano flaco por el cual Cristo murió.\n12. De esta manera, pues, pecando contra los hermanos, é hiriendo su flaca conciencia, contra Cristo pecáis.\n13. Por lo cual, si la comida es á mi hermano ocasión de caer, jamás comeré carne por no escandalizar á mi hermano.",
+              "La conciencia de algunos se contamina por su relación previa con el ídolo; la comida no mejora ni empeora la posición ante Dios. Pablo exige no convertir la libertad en tropiezo y renunciar a comer si perjudica al hermano. El texto no es una clasificación de especies."
+            ],
+            [
+              "1 Corintios 10:14-22",
+              "14. Por tanto, amados míos, huid de la idolatría.\n15. Como á sabios hablo; juzgad vosotros lo que digo.\n16. La copa de bendición que bendecimos, ¿no es la comunión de la sangre de Cristo? El pan que partimos, ¿no es la comunión del cuerpo de Cristo?\n17. Porque un pan, es que muchos somos un cuerpo; pues todos participamos de aquel un pan.\n18. Mirad á Israel según la carne: los que comen de los sacrificios ¿no son partícipes con el altar?\n19. ¿Qué pues digo? ¿Que el ídolo es algo? ¿ó que sea algo lo que es sacrificado á los ídolos?\n20. Antes digo que lo que los Gentiles sacrifican, á los demonios lo sacrifican, y no á Dios: y no querría que vosotros fueseis partícipes con los demonios.\n21. No podéis beber la copa del Señor, y la copa de los demonios: no podéis ser partícipes de la mesa del Señor, y de la mesa de los demonios.\n22. ¿O provocaremos á celo al Señor? ¿Somos más fuertes que él?",
+              "La participación en la mesa del Señor es incompatible con la participación cultual idolátrica: Pablo distingue la carne como alimento del acto de comunión religiosa. El mandato de huir de la idolatría excluye interpretar todo como licencia irrestricta."
+            ],
+            [
+              "1 Corintios 10:23-28",
+              "23. Todo me es lícito, mas no todo conviene: todo me es lícito, mas no todo edifica.\n24. Ninguno busque su propio bien, sino el del otro.\n25. De todo lo que se vende en la carnicería, comed, sin preguntar nada por causa de la conciencia;\n26. Porque del Señor es la tierra y lo que la hinche.\n27. Y si algún infiel os llama, y queréis ir, de todo lo que se os pone delante comed, sin preguntar nada por causa de la conciencia.\n28. Mas si alguien os dijere: Esto fué sacrificado á los ídolos: no lo comáis, por causa de aquel que lo declaró, y por causa de la conciencia: porque del Señor es la tierra y lo que la hinche.",
+              "No todo lo permitido edifica; se autoriza comer lo vendido en el mercado sin investigar por motivo de conciencia y lo servido en una invitación. Si se identifica como sacrificial, pide abstención por consideración a quien informa. No enumera especies ni certifica la seguridad de todo alimento."
+            ],
+            [
+              "1 Corintios 10:29-33",
+              "29. La conciencia, digo, no tuya, sino del otro. Pues ¿por qué ha de ser juzgada mi libertad por otra conciencia?\n30. Y si yo con agradecimiento participo, ¿por qué he de ser blasfemado por lo que doy gracias?\n31. Si pues coméis, ó bebéis, ó hacéis otra cosa, hacedlo todo á gloria de Dios.\n32. Sed sin ofensa á Judíos, y á Gentiles, y á la iglesia de Dios:\n33. Como también yo en todas las cosas complazco á todos, no procurando mi propio beneficio, sino el de muchos, para que sean salvos.",
+              "La conciencia ajena y la gloria de Dios guían el ejercicio de la libertad; Pablo busca el bien del otro, evitando tropiezo a judíos, griegos y congregación. El argumento no establece mérito salvífico por abstenerse."
+            ],
+            [
+              "Gálatas 2:11-16",
+              "11. Empero viniendo Pedro á Antioquía, le resistí en la cara, porque era de condenar.\n12. Porque antes que viniesen unos de parte de Jacobo, comía con los Gentiles; mas después que vinieron, se retraía y apartaba, teniendo miedo de los que eran de la circuncisión.\n13. Y á su disimulación consentían también los otros Judíos; de tal manera que aun Bernabé fué también llevado de ellos en su simulación.\n14. Mas cuando vi que no andaban derechamente conforme á la verdad del evangelio, dije á Pedro delante de todos: Si tú, siendo Judío, vives como los Gentiles y no como Judío, ¿por qué constriñes á los Gentiles á judaizar?\n15. Nosotros Judíos naturales, y no pecadores de los Gentiles,\n16. Sabiendo que el hombre no es justificado por las obras de la ley, sino por la fe de Jesucristo, nosotros también hemos creído en Jesucristo, para que fuésemos justificados por la fe de Cristo, y no por las obras de la ley; por cuanto por las obras de la ley ninguna carne será justificada.",
+              "Pedro comía con los gentiles hasta retirarse por temor al grupo de la circuncisión; Pablo denuncia la incoherencia y la presión de judaizar, vinculándolas con la justificación por fe y no por obras de ley. El texto no informa qué alimentos se servían."
+            ],
+            [
+              "Colosenses 2:8-15",
+              "8. Mirad que ninguno os engañe por filosofías y vanas sutilezas, según las tradiciones de los hombres, conforme á los elementos del mundo, y no según Cristo:\n9. Porque en él habita toda la plenitud de la divinidad corporalmente:\n10. Y en él estáis cumplidos, el cual es la cabeza de todo principado y potestad:\n11. En el cual también sois circuncidados de circuncisión no hecha con manos, con el despojamiento del cuerpo de los pecados de la carne, en la circuncisión de Cristo;\n12. Sepultados juntamente con él en el bautismo, en el cual también resucitasteis con él, por la fe de la operación de Dios que le levantó de los muertos.\n13. Y á vosotros, estando muertos en pecados y en la incircuncisión de vuestra carne, os vivificó juntamente con él, perdonándoos todos los pecados,\n14. Rayendo la cédula de los ritos que nos era contraria, que era contra nosotros, quitándola de en medio y enclavándola en la cruz;\n15. Y despojando los principados y las potestades, sacólos á la vergüenza en público, triunfando de ellos en sí mismo.",
+              "Pablo advierte sobre enseñanzas humanas y presenta plenitud en Cristo, muerte y resurrección con él, perdón y cancelación del documento hostil de deuda. El alcance exacto de χειρόγραφον requiere interpretación; no debe identificarse sin más con toda la Torá."
+            ],
+            [
+              "Colosenses 2:16-17",
+              "16. Por tanto, nadie os juzgue en comida, ó en bebida, ó en parte de día de fiesta, ó de nueva luna, ó de sábados:\n17. Lo cual es la sombra de lo por venir; mas el cuerpo es de Cristo.",
+              "El imperativo prohíbe que alguien juzgue a los destinatarios por comida, bebida, fiesta, luna nueva o sábados; las presenta como sombra frente a la realidad de Cristo. El alcance de las prácticas se lee con vv.8-15 y 18-23, sin convertir el mandato en rechazo de toda obediencia."
+            ],
+            [
+              "Colosenses 2:18-23",
+              "18. Nadie os prive de vuestro premio, afectando humildad y culto á los ángeles, metiéndose en lo que no ha visto, vanamente hinchado en el sentido de su propia carne,\n19. Y no teniendo la cabeza, de la cual todo el cuerpo, alimentado y conjunto por las ligaduras y conjunturas, crece en aumento de Dios.\n20. Pues si sois muertos con Cristo cuanto á los rudimentos del mundo, ¿por qué como si vivieseis al mundo, os sometéis á ordenanzas,\n21. Tales como, No manejes, ni gustes, ni aun toques,\n22. (Las cuales cosas son todas para destrucción en el uso mismo), en conformidad á mandamientos y doctrinas de hombres?\n23. Tales cosas tienen á la verdad cierta reputación de sabiduría en culto voluntario, y humildad, y en duro trato del cuerpo; no en alguna honra para el saciar de la carne.",
+              "Pablo cuestiona la falsa humildad, culto y reglas de no manejar, probar o tocar, vinculadas a preceptos humanos y ascetismo. La regla del v.21 no debe igualarse mecánicamente con Levítico 11; el contexto indica la insuficiencia de tales reglas para la transformación moral."
+            ],
+            [
+              "1 Timoteo 4:1-5",
+              "1. EMPERO el Espíritu dice manifiestamente, que en los venideros tiempos algunos apostatarán de la fe, escuchando á espíritus de error y á doctrinas de demonios;\n2. Que con hipocresía hablarán mentira, teniendo cauterizada la conciencia.\n3. Que prohibirán casarse, y mandarán abstenerse de las viandas que Dios crió para que con hacimiento de gracias participasen de ellas los fieles, y los que han conocido la verdad.\n4. Porque todo lo que Dios crió es bueno, y nada hay que desechar, tomándose con hacimiento de gracias:\n5. Porque por la palabra de Dios y por la oración es santificado.",
+              "La advertencia contra doctrinas engañosas incluye prohibición de matrimonio y abstención de alimentos creados para recibirse con gratitud. La creación es buena y el alimento es santificado por palabra divina y oración. El texto no obliga a comer toda especie ni legitima sustancias peligrosas; el dominio de alimentos y la objeción sobre qué se considera alimento se examinan con los demás textos."
+            ],
+            [
+              "Hebreos 9:1-8",
+              "1. TENÍA empero también el primer pacto reglamentos del culto, y santuario mundano.\n2. Porque el tabernáculo fué hecho: el primero, en que estaban las lámparas, y la mesa, y los panes de la proposición; lo que llaman el Santuario.\n3. Tras el segundo velo estaba el tabernáculo, que llaman el Lugar Santísimo;\n4. El cual tenía un incensario de oro, y el arca del pacto cubierta de todas partes alrededor de oro; en la que estaba una urna de oro que contenía el maná, y la vara de Aarón que reverdeció, y las tablas del pacto;\n5. Y sobre ella los querubines de gloria que cubrían el propiciatorio; de las cuales cosas no se puede ahora hablar en particular.\n6. Y estas cosas así ordenadas, en el primer tabernáculo siempre entraban los sacerdotes para hacer los oficios del culto;\n7. Mas en el segundo, sólo el pontífice una vez en el año, no sin sangre, la cual ofrece por sí mismo, y por los pecados de ignorancia del pueblo:\n8. Dando en esto á entender el Espíritu Santo, que aun no estaba descubierto el camino para el santuario, entre tanto que el primer tabernáculo estuviese en pie.",
+              "Se describen las ordenanzas y el mobiliario del primer pacto, el acceso diferenciado y el ministerio sacerdotal. El Espíritu indica que el camino al santuario no se manifiesta mientras subsiste la primera tienda; es un argumento cultual, no un tratado aislado sobre dieta."
+            ],
+            [
+              "Hebreos 9:9-10",
+              "9. Lo cual era figura de aquel tiempo presente, en el cual se ofrecían presentes y sacrificios que no podían hacer perfecto, cuanto á la conciencia, al que servía con ellos;\n10. Consistiendo sólo en viandas y en bebidas, y en diversos lavamientos, y ordenanzas acerca de la carne, impuestas hasta el tiempo de la corrección.",
+              "Los dones y sacrificios no perfeccionan la conciencia; comidas, bebidas, lavamientos y ordenanzas externas están impuestos hasta el tiempo de la reforma. La temporalidad es explícita en μέχρι. El pasaje no enumera todas las leyes de alimentos ni identifica por nombre al cerdo."
+            ],
+            [
+              "Hebreos 9:11-15",
+              "11. Mas estando ya presente Cristo, pontífice de los bienes que habían de venir, por el más amplio y más perfecto tabernáculo, no hecho de manos, es á saber, no de esta creación;\n12. Y no por sangre de machos cabríos ni de becerros, mas por su propia sangre, entró una sola vez en el santuario, habiendo obtenido eterna redención.\n13. Porque si la sangre de los toros y de los machos cabríos, y la ceniza de la becerra, rociada á los inmundos, santifica para la purificación de la carne,\n14. ¿Cuánto más la sangre de Cristo, el cual por el Espíritu eterno se ofreció á sí mismo sin mancha á Dios, limpiará vuestras conciencias de las obras de muerte para que sirváis al Dios vivo?\n15. Así que, por eso es mediador del nuevo testamento, para que interviniendo muerte para la remisión de las rebeliones que había bajo del primer testamento, los que son llamados reciban la promesa de la herencia eterna.",
+              "Cristo entra con su propia sangre, obtiene redención y limpia la conciencia para servir a Dios; es mediador del nuevo pacto. El contraste esclarece el carácter provisional de las disposiciones cultuales de vv.9-10, sin resolver cada precepto por una sola etiqueta."
+            ]
+          ]
         }
       ],
       "sources": [
@@ -12109,7 +12387,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Fuentes de los siguientes análisis",
-          "text": "Se consultaron los textos de lectura públicos y las herramientas hebreas enlazadas. No se atribuye consulta a los recursos privados ni a comentarios no abiertos en esta etapa; su contraste selectivo se reserva para los análisis correspondientes."
+          "text": "Se consultaron textos públicos de lectura y herramientas hebreas y griegas enlazadas, así como una discusión filológica específica de Marcos 7:19. No se atribuye consulta de recursos privados ni se ha realizado colación exhaustiva de manuscritos. El contraste selectivo de comentarios disponibles se mantiene para las etapas siguientes."
         },
         {
           "kind": "links",
@@ -12150,6 +12428,84 @@ window.SN_STUDIES = {
             {
               "title": "Isaías 66:17 · texto y análisis morfológico",
               "url": "https://concordy.org/isa/66/17"
+            }
+          ]
+        },
+        {
+          "kind": "links",
+          "label": "Fuentes del cotejo griego y textual",
+          "items": [
+            {
+              "title": "RV1909 · USFM de dominio público, versión fijada",
+              "url": "https://github.com/BibleAquifer/ReinaValera1909/tree/84a071324be17c7c66db17dd204d7804e66d728b/spa/usfm"
+            },
+            {
+              "title": "Marcos 7:19 · SBLGNT / TR1550",
+              "url": "https://www.biblegateway.com/passage/?search=Mark+7%3A19&version=SBLGNT%3BTR1550"
+            },
+            {
+              "title": "Marcos 7:19 · variantes y ediciones",
+              "url": "https://greeknewtestament.net/mk7-19"
+            },
+            {
+              "title": "Logan Williams · The Stomach Purifies All Foods (2024), discusión sintáctica",
+              "url": "https://www.cambridge.org/core/journals/new-testament-studies/article/stomach-purifies-all-foods-jesus-anatomical-argument-in-mark-71819/FC869FEDFEB2425BEAC3029C21B5900A"
+            },
+            {
+              "title": "Hechos 10:14-15,28 · notas de traducción y contexto",
+              "url": "https://classic.net.bible.org/passage.php?passage=Act+10%3A14%2C15%2C28"
+            },
+            {
+              "title": "Hechos 15:29 · textos griegos paralelos",
+              "url": "https://biblehub.com/texts/acts/15-29.htm"
+            },
+            {
+              "title": "Romanos 14:14 · griego y morfología",
+              "url": "https://biblehub.com/text/romans/14-14.htm"
+            },
+            {
+              "title": "1 Corintios 8 · texto griego",
+              "url": "https://greekbible.com/1-corinthians/8"
+            },
+            {
+              "title": "1 Corintios 10:25 · textos griegos paralelos",
+              "url": "https://biblehub.com/texts/1_corinthians/10-25.htm"
+            },
+            {
+              "title": "Gálatas 2 · Westcott y Hort 1881",
+              "url": "https://ntarchive.org/bible/wh/galatians/2/"
+            },
+            {
+              "title": "Colosenses 2:16 · griego y morfología",
+              "url": "https://biblehub.com/text/colossians/2-16.htm"
+            },
+            {
+              "title": "1 Timoteo 4:4 · griego y morfología",
+              "url": "https://www.biblehub.com/text/1_timothy/4-4.htm"
+            },
+            {
+              "title": "Hebreos 9:10 · griego y morfología",
+              "url": "https://www.greeklab.org/interlinear.php?book=Hebrews&cap=9&verse=10"
+            },
+            {
+              "title": "Hebreos 9 · TR interlineal",
+              "url": "https://www.scripture4all.org/OnlineInterlinear/NTpdf/heb9.pdf"
+            },
+            {
+              "title": "Marcos 7:16 · nota textual SIL",
+              "url": "https://tips.translation.bible/tip_source/translators-notes-on-mark-sil-international-translation-resources-2008/page/67/"
+            },
+            {
+              "title": "Hechos 15:24 · comparación de variantes",
+              "url": "https://biblehub.com/texts/acts/15-24.htm"
+            },
+            {
+              "title": "Hebreos 9:10 · comparación de variantes",
+              "url": "https://biblehub.com/texts/hebrews/9-10.htm"
+            },
+            {
+              "title": "Mateo 5:17-20 · Westcott y Hort 1881",
+              "url": "https://www.ccel.org/w/westcott/gnt/matthew/matthew_5.htm"
             }
           ]
         }
@@ -12230,6 +12586,107 @@ window.SN_STUDIES = {
               "Expresión amplia, todo ser que se mueve; la excepción explícita del v.4 concierne a la sangre vinculada con la vida. No menciona al cerdo."
             ]
           ]
+        },
+        {
+          "kind": "text",
+          "label": "Alcance del cotejo griego",
+          "text": "Se cotejan formas griegas y variantes relevantes de ediciones públicas consultables, especialmente WH 1881, TR y SBLGNT según los testigos accesibles. La glosa española se formula en contexto, sin presuponer equivalencia exacta entre κοινός, ἀκάθαρτος y los términos hebreos. No se presenta una colación exhaustiva de manuscritos ni de la biblioteca privada."
+        },
+        {
+          "kind": "table",
+          "label": "Términos y construcciones griegas",
+          "headers": [
+            "Pasaje",
+            "Forma y lema (Strong)",
+            "Función y alcance"
+          ],
+          "rows": [
+            [
+              "Marcos 7:2,5,15,20,23; Mateo 15:11,18,20",
+              "κοινός (G2839); κοινόω (G2840)",
+              "Común, profanado o considerado impuro; el verbo declara o vuelve común/contaminado. La situación inicial es ritual, la explicación se centra en lo que procede del corazón."
+            ],
+            [
+              "Marcos 7:19",
+              "καθαρίζων / καθαρίζον (καθαρίζω G2511); πάντα τὰ βρώματα (βρῶμα G1033)",
+              "Participio presente activo masculino nominativo singular en WH y SBLGNT, neutro en TR. La lectura masculina permite la glosa narrativa atribuida a Jesús, aunque su enlace sintáctico con λέγει a distancia ha sido discutido. El neutro favorece una lectura unida al proceso digestivo. La expresión significa todos los alimentos; no enumera especies."
+            ],
+            [
+              "Marcos 7:16",
+              "εἴ τις ἔχει ὦτα ἀκούειν",
+              "RV1909 conserva el llamamiento que falta en diversas ediciones críticas. No modifica el argumento de vv.14-15 y 17-23."
+            ],
+            [
+              "Hechos 10:14-15,28; 11:8-9",
+              "κοινός (G2839), ἀκάθαρτος (G169), ἐκαθάρισεν (G2511), κοίνου (G2840)",
+              "Común e inmundo aparecen juntos. ἐκαθάρισεν es aoristo activo indicativo; μὴ κοίνου, prohibición con imperativo presente activo. La aplicación explícita en 10:28 se refiere a las personas."
+            ],
+            [
+              "Hechos 15:9,10-11",
+              "καθαρίσας (G2511), πίστις (G4102), ζυγός (G2218), χάρις (G5485)",
+              "Purificación del corazón por fe, yugo y gracia: los términos articulan la aceptación de gentiles y la salvación, no una taxonomía de carne."
+            ],
+            [
+              "Hechos 15:20,29; 21:25",
+              "ἀπέχεσθαι (G568), εἰδωλόθυτον (G1494), αἷμα (G129), πνικτός (G4156), πορνεία (G4202)",
+              "El infinitivo presente medio de abstenerse rige genitivos en la carta: ofrendas idolátricas, sangre, estrangulado e inmoralidad sexual. La lista no contiene el nombre griego del cerdo."
+            ],
+            [
+              "Romanos 14:14,20",
+              "οὐδὲν κοινὸν δι’ ἑαυτοῦ; πάντα μὲν καθαρά (G2513)",
+              "Negación de impureza inherente y afirmación de limpieza en la discusión alimentaria. La segunda parte de los versículos introduce conciencia y tropiezo, no una excepción zoológica expresa."
+            ],
+            [
+              "Romanos 14:23",
+              "διακρινόμενος (G1252), ἐκ πίστεως (G4102), ἁμαρτία (G266)",
+              "Participio presente medio de quien duda/discierne en conflicto; comer sin fe en este contexto es pecado. No significa que convicción subjetiva santifique cualquier conducta."
+            ],
+            [
+              "1 Corintios 8:7-13; 10:25-29",
+              "συνείδησις (G4893), ἐξουσία (G1849), πρόσκομμα (G4348), σκανδαλίζω (G4624)",
+              "Conciencia, libertad/derecho, tropiezo y provocar caída. La comida no acredita ante Dios; la responsabilidad por el hermano restringe la libertad."
+            ],
+            [
+              "1 Corintios 10:25",
+              "πᾶν τὸ ἐν μακέλλῳ πωλούμενον; μακέλλον (G3111)",
+              "Todo lo vendido en el mercado, con imperativo de comer en el contexto de alimentos. El participio presente medio/pasivo πωλούμενον delimita el objeto; no se indica especie ni se obliga a comprar o comer todo."
+            ],
+            [
+              "Gálatas 2:12,14,16",
+              "συνήσθιεν (G4906), Ἰουδαΐζειν (G2450), ἔργα νόμου",
+              "Comer juntos (imperfecto activo) y judaizar (infinitivo presente activo). La presión comunitaria se contrapone a la justificación por fe, sin que el texto especifique el menú."
+            ],
+            [
+              "Colosenses 2:16-17",
+              "κρινέτω (G2919), βρῶσις (G1035), πόσις (G4213), σκιά (G4639), σῶμα (G4983)",
+              "Imperativo presente activo de tercera persona con negación: que nadie juzgue. Comida o acto de comer, bebida, sombra y cuerpo/realidad de Cristo: el contexto delimita el alcance de la prohibición de juicio."
+            ],
+            [
+              "Colosenses 2:20-23",
+              "δογματίζεσθε (G1379); ἅψῃ (G680), γεύσῃ (G1089), θίγῃς (G2345)",
+              "Someterse a reglas; fórmulas negativas de tocar, gustar y manejar. El texto las conecta con mandatos humanos y apariencia de sabiduría; no equivale automáticamente a toda prohibición establecida en la Torá."
+            ],
+            [
+              "1 Timoteo 4:3-5",
+              "βρωμάτων (G1033), κτίσμα (G2938), ἀπόβλητον (G579), εὐχαριστία (G2169), ἁγιάζεται (G37)",
+              "Alimentos, creación, rechazable, acción de gracias, santificado. El presente pasivo ἁγιάζεται y la condición de recibirse con gratitud sitúan los alimentos ante Dios; no presentan una higiene automática ni un mandato de comer todo."
+            ],
+            [
+              "Hebreos 9:9-10",
+              "βρώμασιν (G1033), πόμασιν (G4188), βαπτισμοῖς (G909), δικαιώματα (G1345), μέχρι καιροῦ διορθώσεως (G1357)",
+              "Comidas, bebidas, lavamientos, ordenanzas e imposición hasta un tiempo de reforma. TR coordina ordenanzas en dativo; WH contiene nominativo neutro plural. Ambas tradiciones expresan temporalidad; el argumento se aclara en vv.11-15."
+            ],
+            [
+              "Mateo 5:17",
+              "καταλῦσαι (G2647), πληρῶσαι (G4137)",
+              "Infinitivos aoristos activos: abolir/destruir y cumplir. La negación de abolir y afirmación de cumplir exigen síntesis canónica; no resuelven por sí solas el régimen de cada disposición."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Variante textual y traducción de Marcos 7:19",
+          "text": "RV1909 incorpora la explicación «Esto decía, haciendo limpias todas las viandas». El masculino καθαρίζων coincide con WH 1881 y SBLGNT; TR1550 ofrece καθαρίζον. La lectura masculina tiene sólido respaldo crítico, pero su interpretación como observación narrativa no es la única propuesta publicada; Logan Williams (New Testament Studies, 2024) plantea leerla en la explicación corporal de Jesús. Mateo 15:20 acota su relato al lavado de manos. La conclusión no se construye únicamente sobre el inciso de Marcos: se requiere confrontar Hechos 15, Romanos 14 y las demás cartas."
         }
       ],
       "exegesis": [
@@ -12317,6 +12774,185 @@ window.SN_STUDIES = {
             [
               "Isaías 66:18-24",
               "El horizonte del pasaje incluye reunión de naciones, regreso de hermanos, lenguaje sacerdotal, nueva creación, adoración y juicio de los rebeldes. La amplitud escatológica no autoriza a trasladar selectivamente una disposición sin explicar cómo se relacionan todos estos elementos con el nuevo pacto."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Lectura de los Evangelios, Hechos y las cartas",
+          "text": "Los textos del Nuevo Testamento no deben leerse como frases independientes. Se distingue controversia por tradición, inclusión de gentiles, decisión apostólica, libertad responsable, rechazo de ascetismo y mediación de Cristo. Ninguno de los pasajes examinados menciona por nombre la carne de cerdo; su relevancia para la pregunta surge del alcance de los argumentos sobre pureza, ley y alimentos."
+        },
+        {
+          "kind": "table",
+          "label": "Secuencia exegética del Nuevo Testamento",
+          "headers": [
+            "Unidad",
+            "Resultado y límite"
+          ],
+          "rows": [
+            [
+              "Marcos 7:1-5",
+              "La controversia comienza por comer con manos consideradas comunes, no por el consumo de una especie animal. Marcos explica la costumbre de lavarse; la pregunta de los interlocutores invoca la tradición de los ancianos."
+            ],
+            [
+              "Marcos 7:6-13",
+              "Jesús cita Isaías 29:13 y acusa el reemplazo del mandato divino por tradición humana; el ejemplo del corbán concierne al deber de honrar a los padres. La crítica no equipara automáticamente la Torá con tradición humana."
+            ],
+            [
+              "Marcos 7:14-16",
+              "La máxima pública contrapone lo que entra desde fuera con lo que sale del ser humano. El v.16 figura en RV1909 y TR, pero falta en diversas ediciones críticas; la sentencia principal de v.15 no depende de él."
+            ],
+            [
+              "Marcos 7:17-19",
+              "La explicación privada distingue corazón y vientre. El participio masculino καθαρίζων es la lectura de WH/SBLGNT; el neutro καθαρίζον aparece en TR. RV1909 explicita una glosa narrativa que atribuye a Jesús limpiar los alimentos. La lectura masculina favorece esa interpretación, pero se ha propuesto también una explicación dentro del discurso sobre digestión; no debe tratarse como si las variantes resolvieran por sí solas toda la cuestión."
+            ],
+            [
+              "Marcos 7:20-23",
+              "El corazón origina la lista de conductas que contaminan; el criterio moral es inequívoco. El discurso sobre alimentos es general, pero no nombra al cerdo y exige contrastar la aplicación con los demás textos del nuevo pacto."
+            ],
+            [
+              "Mateo 15:1-9",
+              "El paralelo sitúa el conflicto en el lavado de manos y en la autoridad de la tradición frente al mandato divino; la cita profética denuncia honra verbal sin fidelidad interior."
+            ],
+            [
+              "Mateo 15:10-14",
+              "La enseñanza distingue lo ingerido de lo que sale de la boca; la reacción de los fariseos muestra el conflicto interpretativo. No menciona en este punto categorías zoológicas."
+            ],
+            [
+              "Mateo 15:15-20",
+              "Jesús explica que lo ingerido pasa por el vientre y que del corazón salen malas acciones. Mateo cierra expresamente con las manos no lavadas; no contiene la cláusula de Marcos 7:19 sobre todos los alimentos. El paralelo fija el contexto inicial sin anular la amplitud de Marcos."
+            ],
+            [
+              "Mateo 5:17-20",
+              "Jesús niega haber venido a abolir la Ley y los Profetas y afirma que vino a cumplirlos; exige justicia superior. La expresión cumplir debe interpretarse en el desarrollo del Nuevo Testamento, sin identificarla de manera automática con abolición indiscriminada ni perpetuidad inalterada de cada disposición."
+            ],
+            [
+              "Hechos 10:9-16",
+              "Pedro ve animales diversos y recibe un mandato de matar y comer; rechaza lo común e inmundo. La voz le prohíbe llamar común lo purificado por Dios. La visión recurre a categorías alimentarias reales, pero no enumera cerdo ni registra que Pedro coma alguno."
+            ],
+            [
+              "Hechos 10:28-29",
+              "Pedro da la interpretación expresa de su experiencia: Dios le mostró no considerar a ninguna persona común o inmunda; por eso entra sin objeción. El destinatario inmediato es la relación con gentiles, no una autorización dietética aislada."
+            ],
+            [
+              "Hechos 10:30-33",
+              "Cornelio relata la respuesta a su oración y el mandato de convocar a Pedro, y declara que todos se reúnen para escuchar lo que Dios le ordenó. Los vv.30-33 conectan la visita con el discurso y posterior recepción del Espíritu; el relato no identifica los alimentos de la casa."
+            ],
+            [
+              "Hechos 10:34-35",
+              "Pedro reconoce la ausencia de acepción de personas y que Dios recibe a quienes le temen y practican justicia en toda nación. El argumento explica la inclusión gentil; no presenta la conducta como sustituto de la fe."
+            ],
+            [
+              "Hechos 10:44-48",
+              "El Espíritu Santo desciende sobre quienes oyen, incluso gentiles; los creyentes circuncidados se sorprenden y Pedro ordena bautizarlos. La recepción divina confirma el sentido de la visión en la narración."
+            ],
+            [
+              "Hechos 11:1-3",
+              "La objeción de los circuncisos es haber entrado en casa de incircuncisos y comido con ellos. El conflicto de mesa evidencia la dimensión comunitaria; el menú no se especifica."
+            ],
+            [
+              "Hechos 11:4-10",
+              "Pedro relata la visión y la orden divina. Repite el lenguaje de lo común e inmundo, pero sigue sin relatar consumo de animales; el relato prepara una explicación de la aceptación de personas."
+            ],
+            [
+              "Hechos 11:11-18",
+              "El Espíritu guía la visita y cae sobre los oyentes; Pedro no puede impedir la obra de Dios. Quienes habían objetado reconocen que Dios concede arrepentimiento para vida a los gentiles. La narración interpreta su alcance primario."
+            ],
+            [
+              "Hechos 15:1-4",
+              "La discusión surge de exigir circuncisión para salvación conforme a la costumbre mosaica. La iglesia envía representantes y escucha la conversión gentil."
+            ],
+            [
+              "Hechos 15:5-11",
+              "Algunos creyentes de origen fariseo exigen circuncisión y guardar la Ley de Moisés. Pedro recuerda el don del Espíritu, la purificación de corazones por fe y la salvación por gracia; el yugo no se introduce como requisito para los discípulos gentiles."
+            ],
+            [
+              "Hechos 15:12-18",
+              "Pablo y Bernabé informan de la obra divina entre gentiles; Santiago vincula su inclusión con los profetas (Amós 9:11-12). La cita sustenta la incorporación de naciones, no un catálogo de alimentos."
+            ],
+            [
+              "Hechos 15:19-21",
+              "Santiago propone no perturbar a los gentiles convertidos y pide abstenerse de contaminación idolátrica, inmoralidad sexual, animales estrangulados y sangre. La lectura de Moisés cada sábado explica el contexto; el versículo no ordena expresamente adoptar después todo Levítico 11. La relación con normas para extranjeros en Lv 17–18 es plausible, pero no se explicita como cita."
+            ],
+            [
+              "Hechos 15:22-27",
+              "La carta se dirige a hermanos gentiles de Antioquía, Siria y Cilicia. Desautoriza a quienes los inquietaron; RV1909/TR explicitan circuncisión y guarda de la ley en v.24, frase ausente de textos críticos como WH. La discusión inicial de vv.1 y 5 confirma el motivo independientemente de esa variante."
+            ],
+            [
+              "Hechos 15:28-29",
+              "La decisión atribuye al Espíritu Santo y a la asamblea no imponer carga adicional salvo las abstenciones enumeradas. Se nombran idolotitos, sangre, estrangulado y fornicación; no se menciona el cerdo ni se reproduce el catálogo de Levítico 11. El silencio se valora junto a la controversia explícita, no como prueba aislada."
+            ],
+            [
+              "Hechos 21:20-25",
+              "Los ancianos distinguen creyentes judíos celosos de la ley y la decisión ya remitida a creyentes gentiles. Pablo participa en un gesto de purificación para responder a rumores; v.25 reafirma las cuatro abstenciones. No convierte la práctica judía en requisito universal de los gentiles."
+            ],
+            [
+              "Romanos 14:1-6",
+              "Una persona come de todo y otra verduras; Pablo ordena recibir al débil y prohíbe desprecio y juicio mutuos. Los días y los alimentos se relacionan con convicciones ante el Señor. No identifica con certeza las causas ni una carne particular."
+            ],
+            [
+              "Romanos 14:7-12",
+              "Todos pertenecen al Señor y rendirán cuenta a Dios; esta base cristológica impide que el desacuerdo alimentario se convierta en juicio sobre la identidad espiritual del otro."
+            ],
+            [
+              "Romanos 14:13-16",
+              "Pablo afirma que nada es común por sí mismo (κοινόν), pero reconoce la situación de quien lo considera común. El amor impide causar daño con comida; distingue su convicción sobre el alimento de la responsabilidad ante el hermano."
+            ],
+            [
+              "Romanos 14:17-23",
+              "El reino no consiste en comida y bebida; la paz y edificación limitan la libertad. Todas las cosas son limpias en el contexto alimentario, pero comer con tropiezo o contra convicción es malo. La fe de v.23 no equivale a permiso para cualquier acto con sinceridad."
+            ],
+            [
+              "1 Corintios 8:1-6",
+              "El asunto es la comida ofrecida a ídolos. El conocimiento de un solo Dios debe someterse al amor que edifica; el ídolo no tiene la condición divina que se le atribuye."
+            ],
+            [
+              "1 Corintios 8:7-13",
+              "La conciencia de algunos se contamina por su relación previa con el ídolo; la comida no mejora ni empeora la posición ante Dios. Pablo exige no convertir la libertad en tropiezo y renunciar a comer si perjudica al hermano. El texto no es una clasificación de especies."
+            ],
+            [
+              "1 Corintios 10:14-22",
+              "La participación en la mesa del Señor es incompatible con la participación cultual idolátrica: Pablo distingue la carne como alimento del acto de comunión religiosa. El mandato de huir de la idolatría excluye interpretar todo como licencia irrestricta."
+            ],
+            [
+              "1 Corintios 10:23-28",
+              "No todo lo permitido edifica; se autoriza comer lo vendido en el mercado sin investigar por motivo de conciencia y lo servido en una invitación. Si se identifica como sacrificial, pide abstención por consideración a quien informa. No enumera especies ni certifica la seguridad de todo alimento."
+            ],
+            [
+              "1 Corintios 10:29-33",
+              "La conciencia ajena y la gloria de Dios guían el ejercicio de la libertad; Pablo busca el bien del otro, evitando tropiezo a judíos, griegos y congregación. El argumento no establece mérito salvífico por abstenerse."
+            ],
+            [
+              "Gálatas 2:11-16",
+              "Pedro comía con los gentiles hasta retirarse por temor al grupo de la circuncisión; Pablo denuncia la incoherencia y la presión de judaizar, vinculándolas con la justificación por fe y no por obras de ley. El texto no informa qué alimentos se servían."
+            ],
+            [
+              "Colosenses 2:8-15",
+              "Pablo advierte sobre enseñanzas humanas y presenta plenitud en Cristo, muerte y resurrección con él, perdón y cancelación del documento hostil de deuda. El alcance exacto de χειρόγραφον requiere interpretación; no debe identificarse sin más con toda la Torá."
+            ],
+            [
+              "Colosenses 2:16-17",
+              "El imperativo prohíbe que alguien juzgue a los destinatarios por comida, bebida, fiesta, luna nueva o sábados; las presenta como sombra frente a la realidad de Cristo. El alcance de las prácticas se lee con vv.8-15 y 18-23, sin convertir el mandato en rechazo de toda obediencia."
+            ],
+            [
+              "Colosenses 2:18-23",
+              "Pablo cuestiona la falsa humildad, culto y reglas de no manejar, probar o tocar, vinculadas a preceptos humanos y ascetismo. La regla del v.21 no debe igualarse mecánicamente con Levítico 11; el contexto indica la insuficiencia de tales reglas para la transformación moral."
+            ],
+            [
+              "1 Timoteo 4:1-5",
+              "La advertencia contra doctrinas engañosas incluye prohibición de matrimonio y abstención de alimentos creados para recibirse con gratitud. La creación es buena y el alimento es santificado por palabra divina y oración. El texto no obliga a comer toda especie ni legitima sustancias peligrosas; el dominio de alimentos y la objeción sobre qué se considera alimento se examinan con los demás textos."
+            ],
+            [
+              "Hebreos 9:1-8",
+              "Se describen las ordenanzas y el mobiliario del primer pacto, el acceso diferenciado y el ministerio sacerdotal. El Espíritu indica que el camino al santuario no se manifiesta mientras subsiste la primera tienda; es un argumento cultual, no un tratado aislado sobre dieta."
+            ],
+            [
+              "Hebreos 9:9-10",
+              "Los dones y sacrificios no perfeccionan la conciencia; comidas, bebidas, lavamientos y ordenanzas externas están impuestos hasta el tiempo de la reforma. La temporalidad es explícita en μέχρι. El pasaje no enumera todas las leyes de alimentos ni identifica por nombre al cerdo."
+            ],
+            [
+              "Hebreos 9:11-15",
+              "Cristo entra con su propia sangre, obtiene redención y limpia la conciencia para servir a Dios; es mediador del nuevo pacto. El contraste esclarece el carácter provisional de las disposiciones cultuales de vv.9-10, sin resolver cada precepto por una sola etiqueta."
             ]
           ]
         }
@@ -12412,6 +13048,202 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Objeciones que deberán contrastarse",
           "text": "La distinción anterior al Sinaí (Gn 7–8) impide afirmar que las categorías aparecen por primera vez con Moisés, pero no demuestra una prohibición universal del cerdo. La visión de juicio de Is 66 amplía el horizonte de la profecía; no basta para imponer ni para derogar toda ley alimentaria en el nuevo pacto. La especificidad del destinatario mosaico no elimina la necesidad de investigar las obligaciones de extranjeros en textos como Lv 17."
+        },
+        {
+          "kind": "table",
+          "label": "Conexiones entre la Ley, los Evangelios y la enseñanza apostólica",
+          "headers": [
+            "Relación",
+            "Evidencia",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Levítico 11:1-8 / Marcos 7:14-23",
+              "Marcos contrasta la contaminación interior y lo ingerido; Levítico regula especies y contacto. La relación aborda directamente el fundamento de la pureza alimentaria.",
+              "Marcos no nombra al cerdo y el contexto comienza por manos no lavadas; la variante de 7:19 y la síntesis pactual requieren atención."
+            ],
+            [
+              "Marcos 7:14-23 / Mateo 15:10-20",
+              "Ambos relatos explican la contaminación procedente del corazón en contraste con lo que entra por la boca.",
+              "Mateo concluye sobre manos no lavadas y no reproduce el inciso de Marcos 7:19."
+            ],
+            [
+              "Marcos 7:14-23 / Hechos 10:9-16",
+              "Marcos y la visión de Pedro comparten vocabulario de impureza y limpieza; ambos desestabilizan presupuestos sobre contaminación.",
+              "La visión tiene una aplicación expresa a personas, no registra consumo de cerdo."
+            ],
+            [
+              "Hechos 10:9-16 / Hechos 10:28-29",
+              "Pedro explica el sentido de la visión mediante la prohibición de considerar común o inmunda a una persona.",
+              "No convierte automáticamente la visión en autorización dietética aislada."
+            ],
+            [
+              "Hechos 10:9-16 / Hechos 10:34-35",
+              "La visión prepara el reconocimiento de la imparcialidad divina y la apertura hacia toda nación.",
+              "No determina una especie comestible ni reemplaza la fe por obras."
+            ],
+            [
+              "Hechos 10:9-16 / Hechos 11:4-18",
+              "El segundo relato reproduce los elementos de la visión y explica el don del Espíritu y arrepentimiento de gentiles.",
+              "No se especifica qué se comió en la casa."
+            ],
+            [
+              "Deuteronomio 14:2-8 / Hechos 15:5-11",
+              "La asamblea debate explícitamente la imposición de la Ley de Moisés a gentiles, en contraste con la elección de Israel.",
+              "La relación es pactual; no se discute una especie animal por nombre."
+            ],
+            [
+              "Deuteronomio 14:2-8 / Hechos 15:19-21",
+              "La propuesta de Santiago contiene abstenciones concretas y no reproduce la clasificación de Deuteronomio 14.",
+              "La referencia a lectura de Moisés requiere interpretación, no implica por sí sola adoptar el catálogo completo."
+            ],
+            [
+              "Deuteronomio 14:2-8 / Hechos 15:28-29",
+              "La decisión final nombra cuatro restricciones y rechaza carga adicional, sin reproducir la lista mosaica de especies.",
+              "No convertir silencio aislado en argumento universal; considerar motivo de la carta y contexto."
+            ],
+            [
+              "Deuteronomio 14:2-8 / Hechos 21:25",
+              "Hechos 21:25 reafirma la decisión para gentiles en un marco de prácticas judías diferenciadas.",
+              "No identifica el cerdo por nombre ni prohíbe que judíos practiquen voluntariamente costumbres propias."
+            ],
+            [
+              "Marcos 7:14-23 / Romanos 14:1-6",
+              "Jesús redefine la contaminación y Pablo regula la convivencia de quienes comen de todo y quienes se abstienen.",
+              "No identificar automáticamente la controversia romana con carne de cerdo."
+            ],
+            [
+              "Marcos 7:14-23 / Romanos 14:13-23",
+              "La máxima de Marcos y la convicción paulina de que nada es común por sí mismo convergen en el tratamiento de alimentos y pureza.",
+              "La responsabilidad frente a la conciencia ajena sigue vigente; no es licencia para todo comportamiento."
+            ],
+            [
+              "Romanos 14:13-23 / 1 Corintios 8:1-13",
+              "Ambos textos subordinan el ejercicio de la libertad alimentaria al amor, la conciencia y la protección del hermano.",
+              "Corinto discute idolotitos, Roma no explica inequívocamente el origen de la abstención."
+            ],
+            [
+              "Romanos 14:13-23 / 1 Corintios 10:23-33",
+              "La paz y edificación en Romanos encuentran paralelo en la comida del mercado y la consideración de la conciencia en Corinto.",
+              "No se especifica el cerdo; el contexto corintio distingue alimento de participación idolátrica."
+            ],
+            [
+              "Romanos 14:13-23 / Gálatas 2:11-16",
+              "Gálatas denuncia la separación de mesa y la presión de judaizar; Romanos rechaza juicio y menosprecio por comida.",
+              "Conexión comunitaria indirecta: no se conoce el menú de Antioquía."
+            ],
+            [
+              "Marcos 7:14-23 / Colosenses 2:16-17",
+              "Marcos pone en cuestión el criterio externo de contaminación; Colosenses prohíbe el juicio por comida y bebida frente a la realidad de Cristo.",
+              "Colosenses no nombra al cerdo y el contexto discute presiones religiosas y ascéticas."
+            ],
+            [
+              "Marcos 7:14-23 / Colosenses 2:20-23",
+              "Los discursos cuestionan prescripciones humanas que pretenden determinar pureza o eficacia espiritual.",
+              "No equiparar cada disposición mosaica con enseñanza humana; la relación es funcional."
+            ],
+            [
+              "Marcos 7:14-23 / 1 Timoteo 4:1-5",
+              "La enseñanza sobre alimentos y corazón se relaciona con el rechazo de abstenciones impuestas como doctrina en 1 Timoteo.",
+              "La recepción agradecida tiene un contexto alimentario y no obliga a comer todo lo existente."
+            ],
+            [
+              "Levítico 11:1-8 / Hebreos 9:9-10",
+              "Hebreos reconoce temporalidad de disposiciones cultuales de comida, bebida y lavamientos; Levítico explicita una de esas áreas de regulación.",
+              "El argumento de Hebreos se centra en el santuario y la mediación de Cristo, no en una enumeración exhaustiva."
+            ],
+            [
+              "Levítico 11:1-8 / Mateo 5:17-20",
+              "Mateo afirma cumplimiento de la Ley y los Profetas: establece una condición hermenéutica para valorar Levítico.",
+              "Es una relación pactual indirecta; no demuestra ni derogación indiscriminada ni vigencia inalterada."
+            ],
+            [
+              "Marcos 7:1-13 / Marcos 7:14-23",
+              "El lavado de manos y la distinción entre tradición humana y mandato divino enmarcan la enseñanza sobre contaminación.",
+              "No identificar tradición con toda la Ley de Moisés."
+            ],
+            [
+              "Mateo 15:1-9 / Marcos 7:1-13",
+              "Los dos evangelios sitúan la controversia en el lavado ritual de manos y el ejemplo del corbán.",
+              "No reducen necesariamente toda implicación de la enseñanza al lavado."
+            ],
+            [
+              "Hechos 10:28-35 / Hechos 10:44-48",
+              "La explicación de Pedro y el don del Espíritu confirman la inclusión de gentiles.",
+              "No se describe el menú."
+            ],
+            [
+              "Hechos 11:1-3 / Hechos 11:4-18",
+              "La queja por la mesa compartida recibe respuesta en la visión y la obra del Espíritu.",
+              "La narración no hace un catálogo de especies."
+            ],
+            [
+              "Hechos 15:1-4 / Hechos 15:5-11",
+              "El debate sobre circuncisión, salvación y guardar la ley explica la respuesta de Pedro.",
+              "No se formula una oposición a toda obediencia."
+            ],
+            [
+              "Hechos 15:12-18 / Hechos 15:19-21",
+              "La inclusión de naciones concuerda con los profetas y precede a la propuesta de Santiago.",
+              "No deducir de Amós una ley dietética específica."
+            ],
+            [
+              "Hechos 15:19-21 / Hechos 15:22-29",
+              "La lista de Santiago se incorpora a la decisión dirigida a gentiles, cuyo texto rechaza carga adicional.",
+              "No suponerse que cada prohibición moral del canon aparece en una lista situacional."
+            ],
+            [
+              "Hechos 15:28-29 / Hechos 21:20-25",
+              "La instrucción para gentiles se recuerda ante prácticas judías relacionadas con la Ley.",
+              "El episodio no prescribe las costumbres de Israel a todos."
+            ],
+            [
+              "Hechos 15:5-11 / Gálatas 2:11-16",
+              "Los dos pasajes rechazan convertir observancias de la ley en requisito para la aceptación gentil.",
+              "No equiparar los episodios ni inferir la cronología de la carta."
+            ],
+            [
+              "Romanos 14:1-6 / Romanos 14:7-12",
+              "La pertenencia al Señor fundamenta la prohibición de juzgar al hermano.",
+              "No suprime la corrección de toda conducta moral."
+            ],
+            [
+              "1 Corintios 8:7-13 / 1 Corintios 10:14-22",
+              "La renuncia por amor no elimina la prohibición expresa de participación cultual idolátrica.",
+              "Alimento en el mercado y mesa ritual no son situaciones idénticas."
+            ],
+            [
+              "1 Corintios 10:14-22 / 1 Corintios 10:23-33",
+              "Pablo contrasta la participación prohibida en culto idolátrico con el consumo de comida del mercado.",
+              "No hay identificación de especie y siguen existiendo límites de conciencia."
+            ],
+            [
+              "Colosenses 2:8-15 / Colosenses 2:16-17",
+              "La prohibición de juzgar por comida se deriva del argumento sobre plenitud y triunfo de Cristo.",
+              "No equiparar sin más el documento hostil con la totalidad de la ley."
+            ],
+            [
+              "Colosenses 2:16-17 / Colosenses 2:18-23",
+              "El contexto conecta presión ritual y prescripciones humanas sin eficacia moral.",
+              "No confundir cualquier abstención voluntaria con ascetismo condenado."
+            ],
+            [
+              "Hebreos 9:1-8 / Hebreos 9:9-10",
+              "El primer santuario y sus disposiciones enmarcan la afirmación sobre alimentos, bebidas y pureza externa.",
+              "No extender sin distinción la temporalidad a toda norma ética."
+            ],
+            [
+              "Hebreos 9:9-10 / Hebreos 9:11-15",
+              "La obra de Cristo contrasta con la provisionalidad de las ordenanzas externas.",
+              "No se nombra la especie animal."
+            ],
+            [
+              "Hechos 15:28-29 / 1 Corintios 10:14-22",
+              "La abstención de idolotitos en la carta se contrasta con la prohibición paulina de comunión con ídolos.",
+              "No resuelve por sí sola el alcance histórico de las cuatro abstenciones."
+            ]
+          ]
         }
       ],
       "conclusions": [
@@ -12419,21 +13251,32 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Resultado parcial: alcance de la prohibición en el Antiguo Testamento",
           "text": "Levítico 11 y Deuteronomio 14 prohíben expresamente comer carne de cerdo a Israel, dentro de disposiciones de pureza, santidad y pertenencia al pueblo de Dios. Isaías reprueba dicho consumo junto con otras prácticas rebeldes y cultuales. La Ley prohíbe el consumo independientemente de que se realice en un rito; la profecía no autoriza a aislar la comida como motivo único del juicio. El texto no fundamenta esa restricción en una explicación sanitaria. Estos resultados responden al destinatario histórico y al sentido veterotestamentario, pero no a la vigencia de la norma para el creyente en Cristo. Esta última cuestión queda abierta al estudio del Nuevo Testamento."
+        },
+        {
+          "kind": "text",
+          "label": "Resultado parcial: evidencia del Nuevo Testamento",
+          "text": "Los pasajes examinados no reiteran nominalmente la prohibición del cerdo para creyentes gentiles. Marcos 7 distingue contaminación interior y alimentos; Hechos 10 aplica la visión a personas y Hechos 15 no impone el catálogo de especies de Levítico 11 a los gentiles, aunque sí enumera abstenciones. Romanos 14 y 1 Corintios 8–10 afirman libertad responsable y protección de la conciencia; Colosenses 2 y 1 Timoteo 4 advierten contra juicios y abstenciones religiosas improcedentes; Hebreos 9 presenta disposiciones cultuales temporales frente a la mediación de Cristo. En conjunto, estos resultados favorecen distinguir la prohibición mosaica de una obligación universal para cristianos, sin equiparar libertad con licencia, sin exigir consumo y sin declarar aún el dictamen final. Quedan por examinar los contextos históricos y las objeciones hermenéuticas y confesionales."
         }
       ]
     },
     "subquestions": {
       "Q01": {
-        "passages": "Levítico 11:1-8, 24-28, 39-47; Deuteronomio 14:1-8, 21; Levítico 17:15-16; 20:24-26; Génesis 7:2; 8:20; 9:1-4; Isaías 65:2-10; 66:15-24. Hechos 15:5-11 y Hebreos 9:9-10: pendientes.",
+        "passages": "Levítico 11:1-8, 24-28, 39-47; Deuteronomio 14:1-8, 21; Levítico 17:15-16; 20:24-26; Génesis 7:2; 8:20; 9:1-4; Isaías 65:2-10; 66:15-24. Hechos 15:1-29; 21:20-25; Hebreos 9:1-15; Mateo 5:17-20.",
         "evidence": "Destinatario explícito: hijos de Israel; fundamento: santidad, éxodo, elección y separación. El extranjero aparece en disposiciones específicas y la clasificación existe en la narración anterior al Sinaí; Isaías denuncia ritos rebeldes en los que figura el consumo de cerdo.",
-        "answer": "En el contexto mosaico, la prohibición de comer cerdo se dirige expresamente a Israel. El alcance posterior y la aplicación a los creyentes gentiles todavía no se determinan.",
-        "criteria": "Resultado parcial: texto, contexto, lenguaje e intertextualidad del Antiguo Testamento; falta contraste neotestamentario."
+        "answer": "La ley menciona a Israel como destinatario histórico; Hechos distingue la decisión apostólica para creyentes gentiles y Hebreos sitúa disposiciones cultuales en el marco de la mediación de Cristo. Falta completar la evaluación hermenéutica de continuidad y cumplimiento.",
+        "criteria": "Resultado parcial con contraste veterotestamentario y neotestamentario; pendiente síntesis pactual y evaluación final."
       },
       "Q02": {
-        "passages": "Marcos 7:14-23; Mateo 15:10-20; Hechos 10:9-16; Hechos 10:28-29; Hechos 10:34-35; Hechos 11:4-18; Hechos 15:5-11; Hechos 15:19-21; Hechos 15:28-29; Hechos 21:25; Romanos 14:1-6; Romanos 14:13-23; Gálatas 2:11-16; Colosenses 2:16-17; Colosenses 2:20-23; 1 Timoteo 4:1-5; Hebreos 9:9-10; Mateo 5:17-20."
+        "passages": "Mateo 5:17-20; 15:1-20; Marcos 7:1-23; Hechos 10:9-16, 28-35, 44-48; 11:1-18; 15:1-29; 21:20-25; Romanos 14:1-23; 1 Corintios 8:1-13; 10:14-33; Gálatas 2:11-16; Colosenses 2:8-23; 1 Timoteo 4:1-5; Hebreos 9:1-15.",
+        "evidence": "Marcos y Mateo abordan contaminación y tradición; Hechos 10-11 aplica expresamente la visión a personas. Hechos 15 y 21 exponen la decisión para gentiles. Romanos 14, Colosenses 2, 1 Timoteo 4 y Hebreos 9 aportan criterios sobre alimentos, juicio, creación y ordenanzas temporales.",
+        "answer": "Los pasajes contienen evidencia convergente contra imponer sin examen la clasificación mosaica al creyente gentil. No se apoya la conclusión en una variante textual aislada ni se afirma que Hechos 10 sea exclusivamente una autorización dietética.",
+        "criteria": "Resultado parcial lingüístico, exegético e intertextual; pendiente contraste hermenéutico y confesional."
       },
       "Q03": {
-        "passages": "Génesis 9:1-4; Hechos 15:19-21; Hechos 15:28-29; Hechos 21:25; Romanos 14:1-6; Romanos 14:13-23; 1 Corintios 8:1-13; 1 Corintios 10:23-33; Gálatas 2:11-16; Colosenses 2:16-17; Colosenses 2:20-23; 1 Timoteo 4:1-5."
+        "passages": "Génesis 9:1-4; Hechos 15:1-29; 21:20-25; Romanos 14:1-23; 1 Corintios 8:1-13; 10:14-33; Gálatas 2:11-16; Colosenses 2:8-23; 1 Timoteo 4:1-5.",
+        "evidence": "Romanos 14 y 1 Corintios 8–10 distinguen la comida, la conciencia, el amor y la prohibición de la idolatría. Hechos 15 enumera abstenciones y 1 Timoteo 4 cuestiona restricciones doctrinales de alimentos.",
+        "answer": "Una abstención personal puede responder a convicción o consideración del otro; no se convierte por sí misma en obligación universal ni condición de salvación. La libertad no permite inducir a otro a actuar contra su conciencia ni participar de idolatría.",
+        "criteria": "Resultado parcial; pendiente integrar alcance de las decisiones apostólicas y aplicaciones."
       }
     }
   }
