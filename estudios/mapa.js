@@ -1,4 +1,4 @@
-import { books, references, verseCoverage } from "./referencias.js?v=sn006-04";
+import { books, references, verseCoverage } from "./referencias.js?v=sn006-05";
 import { summarizeCoverage } from "./cobertura.js";
 const css=document.createElement("link");css.rel="stylesheet";css.href=new URL("./mapa.css",import.meta.url).href;document.head.append(css);
 const studyId=document.body.dataset.study||null;
