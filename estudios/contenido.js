@@ -10680,12 +10680,12 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Sobre el velo y el cabello",
-          "text": "La interpretación que distingue una cobertura exterior de la cabellera ofrece una explicación especialmente coherente de 11:5-7: si no se cubre, que también se corte el cabello. El versículo 15 presenta la cabellera como cobertura natural y como argumento de analogía; también se ha defendido que ella constituye la cobertura requerida. La relación exacta entre ambas no es unánime. No es responsable declarar que el velo material es obligatorio universalmente, o que el cabello sin cortar es la única cobertura, sin reconocer el paso interpretativo adicional."
+          "text": "La interpretación que distingue una cobertura exterior de la cabellera ofrece una explicación especialmente coherente de 11:5-7: si no se cubre, que también se corte el cabello. El versículo 15 presenta la cabellera como cobertura natural y como argumento de analogía; también se ha defendido que ella constituye la cobertura requerida. La relación exacta entre ambas no es unánime. No es responsable declarar que el velo material es obligatorio universalmente, o que el cabello sin cortar es la única cobertura, sin reconocer el paso interpretativo adicional. Los antecedentes de Génesis 24:65 y Números 5:18 muestran que cubrirse, descubrirse o soltarse el cabello pueden ser acciones distintas. La concordancia de ἀντί confirma posibilidades de sustitución y correspondencia; el argumento de 11:5-7 y 15 debe interpretarse conjuntamente."
         },
         {
           "kind": "text",
           "label": "Aplicación",
-          "text": "El fundamento cristológico, la honra, la interdependencia de varón y mujer, el decoro, el orden y la responsabilidad de la comunidad deben conservarse. El creyente debe examinar cómo expresarlos sin trivializar el pasaje ni equiparar una medida, moda o regla denominacional con un mandato divino explícito. Las convicciones sobre el velo o un estilo de cabello merecen respeto; no constituyen por sí solas un criterio de salvación, fidelidad o dignidad."
+          "text": "El fundamento cristológico, la honra, la interdependencia de varón y mujer, el decoro, el orden y la responsabilidad de la comunidad deben conservarse. El creyente debe examinar cómo expresarlos sin trivializar el pasaje ni equiparar una medida, moda o regla denominacional con un mandato divino explícito. Las convicciones sobre el velo o un estilo de cabello merecen respeto; no constituyen por sí solas un criterio de salvación, fidelidad o dignidad. 1 Corintios 14:29-35 también regula las intervenciones en la congregación; se lee junto con 11:5 sin convertir la cobertura ni el silencio en medidas de dignidad personal."
         }
       ],
       "concepts": [
@@ -10720,6 +10720,14 @@ window.SN_STUDIES = {
             [
               "Ámbito",
               "El texto menciona oración y profecía y apela a las iglesias; el traslado a toda la vida diaria requiere justificación."
+            ],
+            [
+              "Cubrir, descubrir y soltar el cabello",
+              "Génesis 24:65 describe una prenda; Números 5:18 admite la traducción de descubrir la cabeza o soltar el cabello. No son automáticamente acciones idénticas ni normas universales."
+            ],
+            [
+              "Modalidades de corte",
+              "Levítico 19:27 distingue el borde de la cabeza y la barba; Levítico 21:5, la calvicie provocada y el borde de la barba. Estos casos no equivalen a cualquier recorte moderno."
             ]
           ]
         },
@@ -10917,6 +10925,67 @@ window.SN_STUDIES = {
               "El contraste entre arreglo exterior y carácter interior prioriza la persona interior; no especifica la longitud del cabello."
             ]
           ]
+        },
+        {
+          "kind": "table",
+          "label": "Contrastes adicionales: velos, cortes, profecía y vocabulario",
+          "headers": [
+            "Pasaje",
+            "Texto íntegro · Reina-Valera 1909",
+            "Aporte y límite"
+          ],
+          "rows": [
+            [
+              "Génesis 24:65",
+              "65. Porque había preguntado al criado: ¿Quién es este varón que viene por el campo hacia nosotros? Y el siervo había respondido: Este es mi señor. Ella entonces tomó el velo, y cubrióse.",
+              "Rebeca se cubre con un velo al identificar a Isaac, su futuro esposo. El acto narrado muestra una cobertura material en un encuentro específico; no impone un velo permanente ni culto cristiano."
+            ],
+            [
+              "Números 5:18",
+              "18. Y hará el sacerdote estar en pie á la mujer delante de Jehová, y descubrirá la cabeza de la mujer, y pondrá sobre sus manos el presente de la recordación, que es el presente de celos: y el sacerdote tendrá en la mano las aguas amargas que acarrean maldición.",
+              "En el procedimiento sacerdotal por sospecha conyugal, el sacerdote descubre la cabeza o suelta el cabello de la mujer, según la traducción de פרע. Es un acto ritual, no una prueba por sí sola de culpabilidad ni una norma de cobertura de todas las mujeres."
+            ],
+            [
+              "Levítico 19:27",
+              "27. No cortaréis en redondo las extremidades de vuestras cabezas, ni dañarás la punta de tu barba.",
+              "La ley de santidad de Israel prohíbe redondear el borde de la cabeza y dañar el borde de la barba. Es una prohibición de una modalidad concreta de arreglo, no de todo corte ni una medida universal."
+            ],
+            [
+              "Levítico 21:5",
+              "5. No harán calva en su cabeza, ni raerán la punta de su barba, ni en su carne harán rasguños.",
+              "Dentro de las instrucciones sacerdotales, se prohíbe hacerse calvicie, afeitar el borde de la barba y practicar incisiones. Su marco incluye el duelo y la santidad sacerdotal; no se traslada directamente como norma capilar de toda la iglesia."
+            ],
+            [
+              "1 Corintios 14:29-32",
+              "29. Asimismo, los profetas hablen dos ó tres, y los demás juzguen.\n30. Y si á otro que estuviere sentado, fuere revelado, calle el primero.\n31. Porque podéis todos profetizar uno por uno, para que todos aprendan, y todos sean exhortados.\n32. Y los espíritus de los que profetizaren, sujétense á los profetas;",
+              "Pablo ordena la intervención de dos o tres profetas, la evaluación de lo dicho, la alternancia ante una revelación y el dominio de los espíritus de los profetas. El contexto demuestra regulación de turnos en la profecía, sin definir por sí solo el alcance de 14:34-35."
+            ],
+            [
+              "1 Corintios 14:34-35",
+              "34. Vuestras mujeres callen en las congregaciones; porque no les es permitido hablar, sino que estén sujetas, como también la ley dice.\n35. Y si quieren aprender alguna cosa, pregunten en casa á sus maridos; porque deshonesta cosa es hablar una mujer en la congregación.",
+              "La exhortación al silencio de las mujeres y a preguntar a los maridos en casa plantea una tensión con 11:5, que presupone oración y profecía femeninas. Se conserva el mandato y se examinan sus lecturas contextuales sin convertirlo en una regla de cabello o resolver aquí todo el ministerio femenino."
+            ],
+            [
+              "Romanos 2:14",
+              "14. Porque los Gentiles que no tienen ley, naturalmente haciendo lo que es de la ley, los tales, aunque no tengan ley, ellos son ley á sí mismos:",
+              "φύσει (dativo de φύσις) se relaciona con quienes no tienen la ley y hacen lo que ella exige; se discute su vinculación sintáctica. Evidencia que el término puede expresar una condición o modo natural en un argumento moral, no una medida biológica de longitud."
+            ],
+            [
+              "Gálatas 2:15",
+              "15. Nosotros Judíos naturales, y no pecadores de los Gentiles,",
+              "φύσει Ἰουδαῖοι califica la condición de judíos por nacimiento u origen. El uso muestra que el significado de φύσις depende del argumento; no equivale aquí a una regla de peinado."
+            ],
+            [
+              "Mateo 2:22",
+              "22. Y oyendo que Archelao reinaba en Judea en lugar de Herodes su padre, temió ir allá: mas amonestado por revelación en sueños, se fué á las partes de Galilea.",
+              "ἀντὶ τοῦ πατρὸς αὐτοῦ expresa la sucesión de Arquelao en lugar de su padre Herodes. Ilustra sustitución o reemplazo; no determina automáticamente si 11:15 sustituye el velo de 11:5-7."
+            ],
+            [
+              "Mateo 5:38",
+              "38. Oísteis que fué dicho á los antiguos: Ojo por ojo, y diente por diente.",
+              "ὀφθαλμὸν ἀντὶ ὀφθαλμοῦ y ὀδόντα ἀντὶ ὀδόντος expresan correspondencia o reciprocidad. La preposición relaciona dos elementos; este uso no resuelve por sí solo la relación de la cabellera y la cubierta."
+            ]
+          ]
         }
       ],
       "linguistic": [
@@ -10986,8 +11055,8 @@ window.SN_STUDIES = {
             ],
             [
               "φύσις · phýsis · G5449 (v. 14)",
-              "Naturaleza; en este argumento enseña lo apropiado de la distinción del cabello.",
-              "No fija una escala de longitud ni prueba por sí sola que las convenciones de cada época sean idénticas."
+              "Naturaleza; el sustantivo en nominativo es el sujeto de διδάσκει (enseña) en 11:14. En Ro 2:14 y Gá 2:15 aparece la forma φύσει, dativo adverbial.",
+              "La apelación atribuye fuerza argumentativa a la naturaleza. Sus usos paulinos abarcan condición natural y origen; no identifican el término con cualquier convención social, ni aportan una medida capilar. El contexto determina el matiz."
             ],
             [
               "κομάω · komáō · G2863 / κόμη · kómē · G2864 (vv. 14-15)",
@@ -11001,8 +11070,8 @@ window.SN_STUDIES = {
             ],
             [
               "ἀντί · antí · G473 / περιβόλαιον · peribólaion · G4018 (v. 15)",
-              "ἀντὶ περιβολαίου, para/en lugar de una envoltura o cobertura; δέδοται es perfecto pasivo de dar.",
-              "La expresión permite entender el cabello como cobertura natural. No decide sin los vv. 4-7 si sustituye toda cobertura externa."
+              "ἀντὶ περιβολαίου (preposición con genitivo), para/en lugar de una cobertura. δέδοται es perfecto pasivo de δίδωμι; sujeto: ἡ κόμη.",
+              "ἀντί puede marcar reemplazo, como Mt 2:22, o correspondencia, como Mt 5:38. La lectura de sustitución debe tomarse en serio; el contraste de 11:5-7 favorece una distinción entre cabellera y cobertura en ese contexto."
             ],
             [
               "φιλόνεικος · philóneikos · G5380 / συνήθεια · synḗtheia · G4914 (v. 16)",
@@ -11015,6 +11084,67 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Cotejo textual y versional",
           "text": "La Reina-Valera 1909 traduce 11:10 con una señal de potestad y 11:15 con el cabello en lugar de velo; la traducción NET interpreta 11:10 como un símbolo y 11:15 como cobertura, con notas que explicitan alternativas. La nota textual de NET en 11:2 registra la presencia o ausencia de la apelación a los hermanos. Esta variante no cambia la instrucción de 11:4-16. Se utilizan formas griegas puntuales y notas localizadas, no se atribuye a todas las ediciones una identidad absoluta ni se reproduce una edición moderna completa."
+        },
+        {
+          "kind": "table",
+          "label": "Contraste léxico hebreo y griego",
+          "headers": [
+            "Texto y término",
+            "Sentido contextual",
+            "Límite interpretativo"
+          ],
+          "rows": [
+            [
+              "Génesis 24:65 · צָעִיף (ṣāʿîp̄, H6809)",
+              "Sustantivo: velo, manto o envoltura. El relato identifica un objeto que Rebeca toma y usa para cubrirse.",
+              "Es evidencia de cobertura material específica; no demuestra la forma exacta de la cubierta corintia."
+            ],
+            [
+              "Números 5:18 · וּפָרַע (raíz פרע, pāraʿ, H6544)",
+              "Acción de soltar, dejar libre, descubrir o desarreglar. El objeto es la cabeza de la mujer. RV1909 y NET entienden descubrir; otras versiones, como NASB, entienden soltar el cabello. LXX: ἀποκαλύψει τὴν κεφαλήν.",
+              "La traducción antigua apoya la idea de descubrir la cabeza; el hebreo no identifica inequívocamente la prenda retirada. No justifica una acusación moral por tener la cabeza descubierta."
+            ],
+            [
+              "Levítico 19:27 · נָקַף (nāqap̄, H5362), פֵּאָה (pēʾâ, H6285), שָׁחַת (šāḥat, H7843)",
+              "La prohibición se refiere a redondear el borde de la cabeza y estropear el borde de la barba. LXX emplea κόμη (cabellera) y especifica una modalidad de arreglo.",
+              "La relación temática, y el vocabulario de cabellera en LXX, no convierten la norma mosaica en prohibición paulina de todo corte."
+            ],
+            [
+              "Levítico 21:5 · קָרַח (qāraḥ, H7139), קָרְחָה (qorḥâ, H7144), גָּלַח (gālaḥ, H1548)",
+              "Producir calva o calvicie provocada y afeitar. El texto masorético registra ketiv/qere en la forma verbal de hacer calvicie; la lectura plural se adecua a los sacerdotes destinatarios.",
+              "No se trata de calvicie fisiológica, ni de una regla general sobre longitud. La diferencia de forma escrita/leída no cambia el alcance de la prohibición."
+            ],
+            [
+              "Romanos 2:14 · φύσει",
+              "Dativo de φύσις en un argumento sobre gentiles y ley. Puede asociarse sintácticamente a su cumplimiento natural o a su condición de no tener ley por naturaleza.",
+              "No autoriza definir el término de 1 Corintios 11:14 como simple costumbre cultural."
+            ],
+            [
+              "Gálatas 2:15 · φύσει",
+              "Dativo usado respecto de la condición judía por nacimiento.",
+              "Confirma un campo semántico de naturaleza y origen; no fija los detalles de una aplicación capilar."
+            ],
+            [
+              "Mateo 2:22 · ἀντί",
+              "La sucesión de Arquelao en lugar de Herodes ejemplifica reemplazo.",
+              "No constituye una interpretación de 1 Corintios 11:15; solo constata un uso posible."
+            ],
+            [
+              "Mateo 5:38 · ἀντί",
+              "La correspondencia de ojo por ojo y diente por diente ejemplifica reciprocidad.",
+              "No todos los empleos de ἀντί exigen sustituir un objeto físico. El contexto del argumento paulino decide."
+            ],
+            [
+              "1 Corintios 14:29-35 · σιγάω (G4601), λαλέω (G2980), γυνή (G1135)",
+              "Silenciarse o guardar silencio, hablar, mujer/esposa. Los imperativos de silencio de 14:28,30 y 34 se sitúan dentro de instrucciones concretas; 14:35 menciona a los maridos.",
+              "La regulación de la palabra no equivale por sí sola a prohibición de toda oración femenina. El alcance de 14:34-35 se contrasta con 11:5; no se decide por un diccionario."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Cotejo de 1 Corintios 14:33-35",
+          "text": "La puntuación de 14:33b puede vincular la frase sobre las iglesias con la afirmación de paz o con la instrucción siguiente. Algunos testigos occidentales sitúan 14:34-35 después de 14:40; el resto de la tradición los sitúa aquí. La discusión académica sobre desplazamiento e interpolación no permite omitir los versículos por conveniencia. Se conservan en la edición base y se interpretan junto con 11:5. Se han consultado las notas NET y el estudio de Lavrinoviča sobre la evidencia manuscrita; no se afirma un cotejo directo de todos los manuscritos."
         }
       ],
       "historical": [
@@ -11063,6 +11193,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Límites de la evidencia cultural",
           "text": "No se ha demostrado que toda mujer con cabello corto o cabeza descubierta en Corinto fuese prostituta ni que todo varón de pelo largo tuviera una misma motivación. La evidencia de retratos y fuentes antiguas muestra variación. El texto de Pablo no identifica la prostitución como explicación explícita de la instrucción; esas generalizaciones no deben usarse para juzgar personas."
+        },
+        {
+          "kind": "text",
+          "label": "Antecedentes judíos y alcance histórico",
+          "text": "El velo de Rebeca y la actuación sacerdotal de Números 5 documentan contextos diferentes de la cobertura. El comentario medieval de Rashi a 5:18 interpreta la acción como desarreglo del cabello y la vincula a la deshonra de una mujer casada sin cubrir; es testimonio de recepción rabínica posterior, no prueba directa de la costumbre corintia del siglo I ni autoridad normativa para la iglesia. Las prohibiciones de Levítico se sitúan en la santidad de Israel, particularmente la regulación sacerdotal en el capítulo 21; no se generaliza que todo corte fuera cultual o pagano."
         }
       ],
       "exegesis": [
@@ -11105,6 +11240,21 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Cobertura masculina y cortes en otros contextos",
           "text": "Éxodo 28:4,36-38,40 prescribe coberturas sacerdotales para Israel. Ezequiel 44:20 ordena recortar y no dejar crecer libremente el cabello a sacerdotes de la visión. Hechos 18:18 relaciona el corte con un voto y Hechos 21:23-26 describe purificación y compromisos de otros cuatro hombres. Son marcos distintos, no preceptos directamente trasladables a la reunión corintia. La Biblia no identifica un único significado moral de cubrirse, raparse o dejar crecer el pelo fuera de contexto."
+        },
+        {
+          "kind": "text",
+          "label": "Génesis 24:65 y Números 5:18 · Diferentes usos de la cobertura",
+          "text": "El relato de Rebeca identifica una cobertura material en el encuentro con Isaac; permite reconocer la realidad bíblica del velo sin convertir un gesto narrativo en mandato general. Números 5:18 regula el acto sacerdotal de descubrir o soltar el cabello durante un procedimiento de sospecha conyugal. Los vv. 11-17 y 19-31 delimitan ese marco ritual; no contienen una regla cristiana de peinado ni autorizan inferir infidelidad de una mujer por su apariencia. Los pasajes sostienen que la cabeza cubierta o descubierta podía comunicar significados diversos."
+        },
+        {
+          "kind": "text",
+          "label": "Levítico 19:27 y 21:5 · Modalidades de corte y destinatarios",
+          "text": "Levítico 19:26-28 sitúa la prohibición en legislación de santidad de Israel: junto a prácticas de adivinación, cortes de cabeza/barba e incisiones. La cercanía temática no prueba que cualquier corte de pelo o toda barba recortada tenga finalidad ritual. Levítico 21:1-6 trata específicamente de los sacerdotes, el contacto con los muertos y su santidad. El v. 5 distingue hacer una calvicie, rasurar el borde de la barba e incidir la carne. Estos textos aportan prohibiciones expresas de prácticas particulares; no prescriben no cortar nunca el cabello femenino, tampoco una medida masculina universal. La aplicación al nuevo pacto debe justificarse a partir de 1 Corintios 11 y otros principios apostólicos."
+        },
+        {
+          "kind": "text",
+          "label": "1 Corintios 14:29-35 · La profecía y el silencio",
+          "text": "Los vv. 29-32 regulan las intervenciones de los profetas y la evaluación ordenada; el v. 33 fundamenta ese orden en la paz de Dios. Los vv. 34-35 ordenan callar y remiten a preguntar a los maridos en casa. El contraste con 11:5, donde se presupone una mujer que ora o profetiza, exige distinguir el tipo de intervención regulado: una lectura considera limitadas las preguntas o la evaluación de profetas; otra entiende que se restringen determinadas intervenciones de enseñanza o autoridad, y otra propone una discusión textual sobre la ubicación de los versículos. El alcance exacto no queda decidido por el solo sustantivo mujer ni por el verbo callar. Sigue siendo claro que la presentación en 11:5 se evalúa en relación con oración y profecía. No corresponde resolver toda la cuestión del ministerio femenino dentro de una investigación sobre cabello."
         }
       ],
       "hermeneutics": [
@@ -11146,6 +11296,26 @@ window.SN_STUDIES = {
               "Gálatas 3:28; Romanos 14:3-4,13,19,22-23",
               "Unidad en Cristo, conciencia y edificación en cuestiones legítimamente disputadas.",
               "No convierten toda enseñanza sexual o litúrgica en indiferente ni autorizan juzgar la salvación por la apariencia."
+            ],
+            [
+              "Génesis 24:65; Números 5:18",
+              "La cobertura y el cabello pueden significar pudor, relación matrimonial o exposición ritual según la escena.",
+              "Descripción y procedimiento israelita no establecen por sí solos cobertura cristiana universal."
+            ],
+            [
+              "Levítico 19:27; 21:5",
+              "Existen restricciones expresas de modalidades particulares de arreglo corporal.",
+              "No se extrapolan a centímetros, cualquier recorte femenino, calvicie natural ni normas universales sin argumento del nuevo pacto."
+            ],
+            [
+              "1 Corintios 11:5 y 14:29-35",
+              "Orden, participación y regulación de intervenciones deben leerse en conjunto.",
+              "No se deduce del silencio una medida capilar ni se borra la instrucción de 11:5."
+            ],
+            [
+              "Romanos 2:14; Gálatas 2:15; Mateo 2:22; 5:38",
+              "La concordancia muestra usos diferenciados de naturaleza y correspondencia/sustitución.",
+              "Una identidad de lexema no implica identidad de sentido en todos los pasajes."
             ]
           ]
         },
@@ -11194,6 +11364,11 @@ window.SN_STUDIES = {
               "Lectura católica de la cobertura",
               "Las notas y traducción de USCCB presentan 11:4-6 como velar/desvelar la cabeza y v. 10 como señal de autoridad.",
               "Una nota de traducción no acredita una obligación litúrgica actual universal ni sustituye el juicio textual."
+            ],
+            [
+              "Silencio y profecía femenina en la misma carta",
+              "Una interpretación contextual distingue preguntas, evaluación o enseñanza de oración y profecía; otra defiende un alcance más amplio del silencio. Existe discusión textual sobre la ubicación de 14:34-35.",
+              "El capítulo 14 se conserva en el análisis. La diferencia no resuelve por sí sola el cabello ni permite ignorar 11:5. Se reconoce el alcance limitado de la cuestión en este estudio."
             ]
           ]
         },
@@ -11252,6 +11427,31 @@ window.SN_STUDIES = {
               "Toda apariencia debe evaluarse por honra, decoro y responsabilidad.",
               "Aplicación condicionada.",
               "Sólido: 1 Co 11 y 14; 1 Ti 2; 1 P 3; Ro 14. No autoriza imponer gustos personales."
+            ],
+            [
+              "Génesis 24:65 acredita una prenda material usada por Rebeca.",
+              "Constatación narrativa expresa.",
+              "Muy sólido en ese relato; no prescribe velo para todas las mujeres."
+            ],
+            [
+              "Números 5:18 permite ambas lecturas: descubrir la cabeza o soltar cabello.",
+              "Contraste lingüístico y versional.",
+              "Sólido; evidencia un rito concreto, no una culpa deducible de la apariencia."
+            ],
+            [
+              "Levítico 19:27 y 21:5 prohíben modalidades particulares de corte en sus respectivos contextos.",
+              "Prohibiciones expresas de la legislación israelita.",
+              "Muy sólido para esos destinatarios y actos; no acredita una longitud cristiana universal."
+            ],
+            [
+              "1 Corintios 14:34-35 obliga a interpretar junto con 11:5 el alcance del silencio.",
+              "Relación textual y problema hermenéutico.",
+              "Muy sólido para la coexistencia de los textos; moderado para las explicaciones específicas del alcance."
+            ],
+            [
+              "φύσις y ἀντί tienen usos contextuales diferenciados.",
+              "Contraste léxico canónico.",
+              "Sólido para el campo semántico; el significado en 1 Co 11 se determina por el argumento completo."
             ]
           ]
         },
@@ -11276,6 +11476,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Límites y convicciones",
           "text": "La certeza sobre las instrucciones y valoraciones explícitas no se traslada automáticamente a una teoría única del velo, de la naturaleza, de los ángeles o del alcance matrimonial. Las iglesias pueden sostener convicciones disciplinarias coherentes con su lectura, pero deben distinguirlas de un mandato universal explícito. No procede inferir orientación sexual, intención, salvación o valor personal de la apariencia de alguien. La investigación busca discernir la enseñanza bíblica, no juzgar la condición espiritual individual."
+        },
+        {
+          "kind": "text",
+          "label": "Confirmación tras el contraste ampliado",
+          "text": "Los pasajes complementarios precisan, sin revertir, la respuesta sobre cabello, cobertura y honra. La Biblia diferencia acciones de cubrirse, descubrirse, soltar, cortar y rapar el cabello; existen usos narrativos, rituales y prohibiciones concretas. 1 Corintios 11:2-16 conserva su fuerza normativa de honra y decoro en la oración y profecía, pero no establece una cifra de longitud ni prohíbe expresamente todo recorte femenino. La evidencia léxica hace plausible que la cabellera sea cobertura natural, mientras la diferencia entre cubierta y corte en 11:5-7 continúa favoreciendo una cobertura exterior. No se demuestra que una de esas lecturas pueda declararse universal sin resolver la relación de los símbolos y su contexto. Esta conclusión reconoce la tensión con 14:34-35 sin convertir el estudio en respuesta definitiva sobre todos los ministerios de la mujer."
         }
       ],
       "sources": [
@@ -11369,33 +11574,87 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Alcance documental",
           "text": "Las referencias académicas se citan por sus artículos, resúmenes públicos y materiales accesibles; las posturas históricas se presentan como propuestas, no como certeza sobre toda Corinto. Los comentarios se usan por su aporte particular; no se afirma haber consultado las bibliotecas privadas ni todas las ediciones bíblicas del ecosistema SN."
+        },
+        {
+          "kind": "links",
+          "label": "Cotejos de léxico, traducción y crítica textual",
+          "items": [
+            {
+              "title": "Strong H6809 · ṣāʿîp̄, velo en Génesis 24:65",
+              "url": "https://www.blueletterbible.org/lexicon/h6809/wlc/wlc/"
+            },
+            {
+              "title": "Números 5:18 · léxico hebreo y comparación de traducciones",
+              "url": "https://biblehub.com/lexicon/numbers/5-18.htm"
+            },
+            {
+              "title": "Números 5:18 · NET, comparación de traducciones",
+              "url": "https://classic.net.bible.org/verse.php?book=Num&chapter=5&theme=false&verse=18"
+            },
+            {
+              "title": "Números 5 · Septuaginta",
+              "url": "https://www.septuagint.bible/-/arithmoi-kephalaio-5"
+            },
+            {
+              "title": "Levítico 19 · contraste de texto hebreo y griego",
+              "url": "https://bible.wrootpress.com/lxx/lev/19"
+            },
+            {
+              "title": "Levítico 21:5 · texto hebreo y análisis morfológico",
+              "url": "https://openbible.com/text/leviticus/21-5.htm"
+            },
+            {
+              "title": "Strong G5449 · φύσις, concordancia griega",
+              "url": "https://www.blueletterbible.org/lexicon/g5449/kjv/mgnt/0-2/"
+            },
+            {
+              "title": "Strong G473 · ἀντί, concordancia griega",
+              "url": "https://www.blueletterbible.org/lexicon/g473/net/mgnt/"
+            },
+            {
+              "title": "NET · 1 Corintios 14, notas exegéticas y textuales",
+              "url": "https://www.bible.com/bible/107/1CO.14.NET"
+            },
+            {
+              "title": "Aļesja Lavrinoviča (2017) · 1 Cor 14.34–5 without ‘in All the Churches of the Saints’: External Evidence",
+              "url": "https://doi.org/10.1017/S0028688516000424"
+            },
+            {
+              "title": "Curt Niccum · The Voice of the Manuscripts on the Silence of Women: The External Evidence for 1 Cor 14.34–5",
+              "url": "https://www.cambridge.org/core/journals/new-testament-studies/article/abs/voice-of-the-manuscripts-on-the-silence-of-women-the-external-evidence-for-1-cor-14345/5045B323E5B1F82A873ED1706AD64677"
+            },
+            {
+              "title": "Rashi · comentario a Números 5:18, recepción rabínica",
+              "url": "https://www.sefaria.org/Rashi_on_Numbers.5.18?lang=en"
+            }
+          ]
         }
       ]
     },
     "subquestions": {
       "Q01": {
-        "passages": "1 Corintios 11:2-16; Génesis 1:26-28; 2:18-24.",
-        "evidence": "El contraste entre cubrir y cortar en v. 6, la cobertura natural en v. 15, la valoración de honra y la relación de creación e interdependencia determinan el problema. La distinción material y la lectura del cabello como cobertura son interpretaciones contrastadas.",
-        "answer": "Pablo exige honra en la oración y profecía; reprueba la cobertura masculina y la ausencia de cobertura femenina en ese marco. El cabello como cobertura natural fundamenta la diferenciación. La cobertura exterior es una lectura sólida, aunque no única.",
+        "passages": "1 Corintios 11:2-16; Génesis 1:26-28; 2:18-24. Génesis 24:65; Números 5:18; Mateo 2:22; 5:38; 1 Corintios 14:29-35.",
+        "evidence": "El contraste entre cubrir y cortar en v. 6, la cobertura natural en v. 15, la valoración de honra y la relación de creación e interdependencia determinan el problema. La distinción material y la lectura del cabello como cobertura son interpretaciones contrastadas. La cobertura material de Rebeca y la alternativa descubrir/soltar de Números 5 distinguen prácticas. Los usos de ἀντί muestran sustitución y correspondencia; el contexto paulino, y no una glosa aislada, determina su aplicación.",
+        "answer": "Pablo exige honra en la oración y profecía; reprueba la cobertura masculina y la ausencia de cobertura femenina en ese marco. El cabello como cobertura natural fundamenta la diferenciación. La cobertura exterior es una lectura sólida, aunque no única. La relación con 1 Corintios 14:29-35 requiere distinguir el alcance de las intervenciones; no altera la valoración de honra de 11:4-6.",
         "criteria": "Mandato expreso; interpretación textual con reservas",
         "support": 4,
         "supportReason": "Sólido para el sentido inmediato; quedan abiertas la identidad exacta de la cobertura y la referencia a los ángeles."
       },
       "Q02": {
-        "passages": "1 Corintios 11:2-16; 10:23-24,31-33; 14:26,33,40; Génesis 1:26-28; 2:18-24; 1 Timoteo 2:8-10; 1 Pedro 3:3-4; Romanos 14:3-4,13,19,22-23.",
-        "evidence": "La instrucción no se basa exclusivamente en una convención local: creación, naturaleza e iglesias integran el argumento. La evidencia histórica muestra significados plurales de las cubiertas y del cabello; el canon afirma dignidad, decoro, edificación y responsabilidad.",
-        "answer": "Conservar los principios de honra, decoro, relación con Dios, dignidad e interdependencia. La forma histórica concreta debe evaluarse sin declarar irrelevante el texto ni elevar toda convención a mandato divino.",
+        "passages": "1 Corintios 11:2-16; 10:23-24,31-33; 14:26,33,40; Génesis 1:26-28; 2:18-24; 1 Timoteo 2:8-10; 1 Pedro 3:3-4; Romanos 14:3-4,13,19,22-23. Génesis 24:65; Números 5:18; Levítico 19:27; 21:5; 1 Corintios 14:29-35; Romanos 2:14; Gálatas 2:15.",
+        "evidence": "La instrucción no se basa exclusivamente en una convención local: creación, naturaleza e iglesias integran el argumento. La evidencia histórica muestra significados plurales de las cubiertas y del cabello; el canon afirma dignidad, decoro, edificación y responsabilidad. Los contextos matrimonial, sacerdotal y congregacional demuestran que un mismo gesto puede expresar significados distintos. La variedad de usos paulinos de φύσις no reduce 11:14 a una moda ni fija una medida corporal.",
+        "answer": "Conservar los principios de honra, decoro, relación con Dios, dignidad e interdependencia. La forma histórica concreta debe evaluarse sin declarar irrelevante el texto ni elevar toda convención a mandato divino. Se afianza la distinción entre los principios apostólicos y sus expresiones históricas, sin universalizar normas israelitas o deducir culpabilidad por el cabello.",
         "criteria": "Mandatos expresos y aplicación condicionada",
         "support": 4,
         "supportReason": "Sólido para los principios; la permanencia de cada símbolo externo requiere argumentación adicional."
       },
       "Q03": {
-        "passages": "1 Corintios 11:4-7,13-16; Números 6:1-5,13-18; Jueces 13:5; 16:17-19; 2 Samuel 14:25-26; Ezequiel 44:20; Hechos 18:18; 21:23-26; Deuteronomio 22:5.",
-        "evidence": "Los vocablos κομάω, κείρω y ξυράω distinguen cabellera larga, corte y rapado. El pasaje evalúa la presentación, pero no establece una medida ni dice que toda mujer deba abstenerse de todo recorte. Casos canónicos específicos muestran significados diferentes.",
+        "passages": "1 Corintios 11:4-7,13-16; Números 6:1-5,13-18; Jueces 13:5; 16:17-19; 2 Samuel 14:25-26; Ezequiel 44:20; Hechos 18:18; 21:23-26; Deuteronomio 22:5. Levítico 19:27; 21:5; Romanos 2:14; Gálatas 2:15.",
+        "evidence": "Los vocablos κομάω, κείρω y ξυράω distinguen cabellera larga, corte y rapado. El pasaje evalúa la presentación, pero no establece una medida ni dice que toda mujer deba abstenerse de todo recorte. Casos canónicos específicos muestran significados diferentes. Las prohibiciones de Levítico discriminan modalidades de arreglo y destinatarios; no equiparan todos los cortes de cabello. φύσις tampoco establece una medida capilar.",
         "answer": "No se determina una longitud universal en centímetros ni una prohibición explícita de todo corte femenino. Se mantienen las valoraciones del pasaje y su aplicación responsable; no se deduce culpa automática por una medida de cabello.",
         "criteria": "Valoración expresa; límites de la prohibición inferida",
         "support": 5,
-        "supportReason": "Muy sólido respecto de la ausencia de medidas y de una prohibición literal de todo recorte; no resuelve por sí solo cada caso contemporáneo."
+        "supportReason": "Muy sólido respecto de la ausencia de medidas y de una prohibición literal de todo recorte; no resuelve por sí solo cada caso contemporáneo. Los contrastes adicionales confirman la especificidad de las prohibiciones israelitas, sin eliminar la valoración apostólica."
       }
     }
   }
