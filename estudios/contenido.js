@@ -12011,6 +12011,21 @@ window.SN_STUDIES = {
               "Isaías 66:18-24",
               "18. Porque yo entiendo sus obras y sus pensamientos: tiempo vendrá para juntar todas las gentes y lenguas; y vendrán, y verán mi gloria.\n19. Y pondré entre ellos señal, y enviaré de los escapados de ellos á las gentes, á Tarsis, á Pul y Lud, que disparan arco, á Tubal y á Javán, á las islas apartadas que no oyeron de mí, ni vieron mi gloria; y publicarán mi gloria entre las gentes.\n20. Y traerán á todos vuestros hermanos de entre todas las naciones, por presente á Jehová, en caballos, en carros, en literas, y en mulos, y en camellos, á mi santo monte de Jerusalem, dice Jehová, al modo que los hijos de Israel traen el presente en vasos limpios á la casa de Jehová.\n21. Y tomaré también de ellos para sacerdotes y Levitas, dice Jehová.\n22. Porque como los cielos nuevos y la nueva tierra, que yo hago, permanecen delante de mí, dice Jehová, así permanecerá vuestra simiente y vuestro nombre.\n23. Y será que de mes en mes, y de sábado en sábado, vendrá toda carne á adorar delante de mí, dijo Jehová.\n24. Y saldrán, y verán los cadáveres de los hombres que se rebelaron contra mí: porque su gusano nunca morirá, ni su fuego se apagará; y serán abominables á toda carne.",
               "El horizonte del pasaje incluye reunión de naciones, regreso de hermanos, lenguaje sacerdotal, nueva creación, adoración y juicio de los rebeldes. La amplitud escatológica no autoriza a trasladar selectivamente una disposición sin explicar cómo se relacionan todos estos elementos con el nuevo pacto."
+            ],
+            [
+              "Levítico 17:7-9",
+              "7. Y nunca más sacrificarán sus sacrificios á los demonios, tras de los cuales han fornicado: tendrán esto por estatuto perpetuo por sus edades.\n8. Les dirás también: Cualquier varón de la casa de Israel, ó de los extranjeros que peregrinan entre vosotros, que ofreciere holocausto ó sacrificio,\n9. Y no lo trajere á la puerta del tabernáculo del testimonio, para hacerlo á Jehová, el tal varón será igualmente cortado de sus pueblos.",
+              "El texto prohíbe sacrificios a los demonios y exige que las ofrendas de israelitas y extranjeros residentes se presenten a Jehová en el lugar señalado. Es una regulación del culto, no un catálogo de especies ni prueba de que toda carne porcina fuese una ofrenda idolátrica."
+            ],
+            [
+              "Levítico 17:10-14",
+              "10. Y cualquier varón de la casa de Israel, ó de los extranjeros que peregrinan entre ellos, que comiere alguna sangre, yo pondré mi rostro contra la persona que comiere sangre, y le cortaré de entre su pueblo.\n11. Porque la vida de la carne en la sangre está: y yo os la he dado para expiar vuestras personas sobre el altar: por lo cual la misma sangre expiará la persona.\n12. Por tanto, he dicho á los hijos de Israel: Ninguna persona de vosotros comerá sangre, ni el extranjero que peregrina entre vosotros comerá sangre.\n13. Y cualquier varón de los hijos de Israel, ó de los extranjeros que peregrinan entre ellos, que cogiere caza de animal ó de ave que sea de comer, derramará su sangre y cubrirála con tierra:\n14. Porque el alma de toda carne, su vida, está en su sangre: por tanto he dicho á los hijos de Israel: No comeréis la sangre de ninguna carne, porque la vida de toda carne es su sangre: cualquiera que la comiere será cortado.",
+              "La prohibición del consumo de sangre alcanza al israelita y al extranjero residente; la vida de la carne y la función expiatoria de la sangre sobre el altar constituyen la razón declarada. El mandato de derramar y cubrir la sangre en la caza distingue el tratamiento de la sangre de la clasificación de especies. Su relación con Hechos 15:29 requiere examen pactual y no implica automáticamente trasladar todo Levítico 17."
+            ],
+            [
+              "Isaías 66:1-4",
+              "1. JEHOVÁ dijo así: El cielo es mi solio, y la tierra estrado de mis pies: ¿dónde está la casa que me habréis de edificar, y dónde este lugar de mi reposo?\n2. Mi mano hizo todas estas cosas, y así todas estas cosas fueron, dice Jehová: mas á aquél miraré que es pobre y humilde de espíritu, y que tiembla á mi palabra.\n3. El que sacrifica buey, como si matase un hombre; el que sacrifica oveja, como si degollase un perro; el que ofrece presente, como si ofreciese sangre de puerco; el que ofrece perfume, como si bendijese á un ídolo. Y pues escogieron sus caminos, y su alma amó sus abominaciones,\n4. También yo escogeré sus escarnios, y traeré sobre ellos lo que temieron; porque llamé, y nadie respondió; hablé, y no oyeron; antes hicieron lo malo delante de mis ojos, y escogieron lo que á mí desagrada.",
+              "El contraste entre la majestad divina, el humilde que tiembla ante su palabra y el culto del rebelde estructura el pasaje. En el v.3, la sangre de cerdo figura en una comparación con una ofrenda inaceptable, junto con otros actos reprobados; no es una orden de consumir ni una descripción inequívoca de un sacrificio porcino efectivamente realizado. El v.4 identifica la desobediencia y la elección del mal como motivo del juicio."
             ]
           ]
         },
@@ -12508,6 +12523,79 @@ window.SN_STUDIES = {
               "url": "https://www.ccel.org/w/westcott/gnt/matthew/matthew_5.htm"
             }
           ]
+        },
+        {
+          "kind": "text",
+          "label": "Alcance de las fuentes históricas",
+          "text": "Se consultaron textos antiguos en traducciones públicas y resúmenes o extractos accesibles de estudios especializados. No se afirma lectura íntegra de las publicaciones con acceso restringido ni consulta de fondos privados. Los documentos extracanónicos se citan por su valor histórico; no se incluyen en la cobertura de versículos bíblicos."
+        },
+        {
+          "kind": "links",
+          "label": "Arqueología, economía y religión antiguas",
+          "items": [
+            {
+              "title": "Pigs and the pastoral bias · Journal of Anthropological Archaeology (2017), resumen y extractos",
+              "url": "https://www.sciencedirect.com/science/article/abs/pii/S0278416517300211"
+            },
+            {
+              "title": "James E. Bennett (2019) · The Archaeology of Egypt in the Third Intermediate Period, capítulo 3",
+              "url": "https://www.cambridge.org/core/books/archaeology-of-egypt-in-the-third-intermediate-period/settlement-development-and-built-remains-of-the-third-intermediate-period/672548A74F1D42A2D406A70E2C3113D2"
+            },
+            {
+              "title": "Max D. Price (2020) · Urban Swine and Ritual Pigs in the Bronze Age, resumen",
+              "url": "https://doi.org/10.1093/oso/9780197543276.003.0005"
+            },
+            {
+              "title": "Sapir-Hen, Meiri y Finkelstein (2015) · Iron Age Pigs: New Evidence on Their Origin and Role in Forming Identity Boundaries, resumen",
+              "url": "https://doi.org/10.2458/azu_rc.57.18564"
+            },
+            {
+              "title": "Sapir-Hen, Uziel y Chalaf (2021) · Everything But The Oink, resumen",
+              "url": "https://doi.org/10.1086/714074"
+            },
+            {
+              "title": "Michael MacKinnon (2023) · Animals in Roman Religion: The Economics behind the Rituals, resumen",
+              "url": "https://doi.org/10.1093/oso/9780192883537.003.0008"
+            }
+          ]
+        },
+        {
+          "kind": "links",
+          "label": "Documentos históricos del judaísmo y del cristianismo antiguo",
+          "items": [
+            {
+              "title": "1 Macabeos 1 · testimonio histórico de la crisis religiosa",
+              "url": "https://bible.usccb.org/bible/1maccabees/1"
+            },
+            {
+              "title": "2 Macabeos 6 · Eleazar",
+              "url": "https://bible.usccb.org/bible/2maccabees/6"
+            },
+            {
+              "title": "2 Macabeos 7 · resistencia y esperanza de resurrección",
+              "url": "https://bible.usccb.org/bible/2maccabees/7"
+            },
+            {
+              "title": "Carta de Aristeas §§128-171 · traducción inglesa",
+              "url": "https://www.attalus.org/translate/aristeas1.html"
+            },
+            {
+              "title": "Filón de Alejandría · Las leyes especiales IV, §§100-104",
+              "url": "https://adfonteslibrary.org/work-st-philo-the-creation-of-magistrates"
+            },
+            {
+              "title": "Tácito · Historias V.4-5",
+              "url": "https://en.wikisource.org/wiki/The_Histories_(Tacitus)/Book_5"
+            },
+            {
+              "title": "Didaché 6 · alimentos ofrecidos a ídolos",
+              "url": "https://st-takla.org/books/en/ecf/007/0070414.html"
+            },
+            {
+              "title": "Justino Mártir · Diálogo con Trifón 47",
+              "url": "https://www.newadvent.org/fathers/01283.htm"
+            }
+          ]
         }
       ],
       "linguistic": [
@@ -12774,6 +12862,18 @@ window.SN_STUDIES = {
             [
               "Isaías 66:18-24",
               "El horizonte del pasaje incluye reunión de naciones, regreso de hermanos, lenguaje sacerdotal, nueva creación, adoración y juicio de los rebeldes. La amplitud escatológica no autoriza a trasladar selectivamente una disposición sin explicar cómo se relacionan todos estos elementos con el nuevo pacto."
+            ],
+            [
+              "Levítico 17:7-9",
+              "El texto prohíbe sacrificios a los demonios y exige que las ofrendas de israelitas y extranjeros residentes se presenten a Jehová en el lugar señalado. Es una regulación del culto, no un catálogo de especies ni prueba de que toda carne porcina fuese una ofrenda idolátrica."
+            ],
+            [
+              "Levítico 17:10-14",
+              "La prohibición del consumo de sangre alcanza al israelita y al extranjero residente; la vida de la carne y la función expiatoria de la sangre sobre el altar constituyen la razón declarada. El mandato de derramar y cubrir la sangre en la caza distingue el tratamiento de la sangre de la clasificación de especies. Su relación con Hechos 15:29 requiere examen pactual y no implica automáticamente trasladar todo Levítico 17."
+            ],
+            [
+              "Isaías 66:1-4",
+              "El contraste entre la majestad divina, el humilde que tiembla ante su palabra y el culto del rebelde estructura el pasaje. En el v.3, la sangre de cerdo figura en una comparación con una ofrenda inaceptable, junto con otros actos reprobados; no es una orden de consumir ni una descripción inequívoca de un sacrificio porcino efectivamente realizado. El v.4 identifica la desobediencia y la elección del mal como motivo del juicio."
             ]
           ]
         },
@@ -13041,6 +13141,31 @@ window.SN_STUDIES = {
               "Isaías 65:2-5 / Isaías 66:15-17",
               "Ambos contienen referencias a huertos, carne de cerdo y prácticas reprobadas; el juicio aparece en ambos contextos.",
               "La correspondencia no prueba por sí misma una regulación alimentaria universal."
+            ],
+            [
+              "Levítico 17:7-9 / 1 Corintios 10:14-22",
+              "El rechazo de sacrificios a otros poderes en Levítico y la prohibición de participar en mesas idolátricas en Pablo convergen en la lealtad exclusiva a Dios.",
+              "La relación temática no iguala los contextos cultuales ni transfiere todo el régimen levítico."
+            ],
+            [
+              "Levítico 17:10-14 / Hechos 15:28-29",
+              "La sangre se prohíbe explícitamente en ambas unidades; Levítico incluye al residente extranjero y Hechos se dirige a creyentes gentiles.",
+              "La semejanza no demuestra por sí sola que la decisión apostólica cite todo Levítico 17 ni resuelve su duración."
+            ],
+            [
+              "Levítico 17:10-14 / Génesis 9:1-4",
+              "Ambos textos vinculan la sangre con la vida; Levítico desarrolla la prohibición en el marco del altar y de Israel.",
+              "Distinguir la concesión a Noé de las disposiciones del pacto mosaico."
+            ],
+            [
+              "Isaías 66:1-4 / Isaías 66:15-17",
+              "El mismo capítulo presenta sangre porcina en la crítica del culto rebelde y carne porcina en la denuncia de quienes se purifican para los huertos.",
+              "La comparación del v.3 no equivale a una descripción de toda práctica alimentaria."
+            ],
+            [
+              "Isaías 66:1-4 / Isaías 65:2-5",
+              "Ambos pasajes asocian la transgresión cultual con referencias porcinas y el rechazo de la voluntad divina.",
+              "La denuncia profética no limita la prohibición legal al contexto idolátrico."
             ]
           ]
         },
@@ -13256,12 +13381,140 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Resultado parcial: evidencia del Nuevo Testamento",
           "text": "Los pasajes examinados no reiteran nominalmente la prohibición del cerdo para creyentes gentiles. Marcos 7 distingue contaminación interior y alimentos; Hechos 10 aplica la visión a personas y Hechos 15 no impone el catálogo de especies de Levítico 11 a los gentiles, aunque sí enumera abstenciones. Romanos 14 y 1 Corintios 8–10 afirman libertad responsable y protección de la conciencia; Colosenses 2 y 1 Timoteo 4 advierten contra juicios y abstenciones religiosas improcedentes; Hebreos 9 presenta disposiciones cultuales temporales frente a la mediación de Cristo. En conjunto, estos resultados favorecen distinguir la prohibición mosaica de una obligación universal para cristianos, sin equiparar libertad con licencia, sin exigir consumo y sin declarar aún el dictamen final. Quedan por examinar los contextos históricos y las objeciones hermenéuticas y confesionales."
+        },
+        {
+          "kind": "text",
+          "label": "Resultado parcial: contexto histórico y religioso",
+          "text": "La documentación histórica permite distinguir el carácter pactual de las reglas alimentarias de Israel, su función identitaria en épocas posteriores y las circunstancias de las mesas judías y gentiles. La prohibición mosaica no dependía exclusivamente de la participación en un rito pagano, y la evidencia extrabíblica no establece por sí misma una obligación permanente para el creyente. La síntesis sobre continuidad, cumplimiento, conciencia y el nuevo pacto sigue abierta."
+        }
+      ],
+      "historical": [
+        {
+          "kind": "text",
+          "label": "Alcance de la investigación histórica",
+          "text": "La arqueología informa sobre la cría y consumo de animales; los documentos antiguos muestran cómo distintos grupos entendían sus costumbres. Ninguno sustituye el texto bíblico como fundamento normativo. Se diferencia la práctica social de la prescripción religiosa, y la interpretación posterior de la finalidad expresamente indicada en la Escritura. Los testimonios de Macabeos, Aristeas, Filón, Tácito, la Didaché y Justino son fuentes históricas externas al canon protestante utilizado en esta investigación."
+        },
+        {
+          "kind": "table",
+          "label": "Contextos históricos y culturales de la alimentación",
+          "headers": [
+            "Ámbito y periodo",
+            "Evidencia histórica o documental",
+            "Relación bíblica y alcance"
+          ],
+          "rows": [
+            [
+              "Mesopotamia septentrional · Edad del Bronce antiguo (ca. 3000–2000 a. C.)",
+              "El estudio zooarqueológico Pigs and the pastoral bias documenta una presencia importante de cerdos en la economía de subsistencia de asentamientos del norte mesopotámico, menos visible en los documentos institucionales.",
+              "El consumo fue una práctica posible en sociedades vecinas, no una costumbre uniforme de todo el antiguo Cercano Oriente. No demuestra el motivo original de Levítico 11."
+            ],
+            [
+              "Egipto · diversas épocas",
+              "Bennett (2019) recoge evidencias de cría de cerdos en Tell el-Daba, Menfis y Amarna, y de su importancia alimentaria en determinados asentamientos del Tercer Periodo Intermedio.",
+              "El contraste con Levítico 11:44-47 muestra que la motivación bíblica del éxodo y de la santidad debe leerse en sus propios términos; no se puede deducir una prohibición egipcia general ni una dependencia directa."
+            ],
+            [
+              "Cercano Oriente · Edad del Bronce",
+              "Price (2020), capítulo 5, propone que el crecimiento urbano favoreció la cría doméstica de cerdos en ciertos lugares, mientras cambiaron sus asociaciones rituales y económicas.",
+              "El uso alimentario y el uso ritual de una especie no son idénticos. La asociación de ciertos animales con cultos ajenos puede iluminar Isaías 65 y 66, pero no convierte toda ingesta de cerdo en sacrificio pagano."
+            ],
+            [
+              "Levante meridional · Edad del Hierro",
+              "Sapir-Hen, Meiri y Finkelstein (2015) describen diferencias entre centros urbanos y zonas rurales de Filistea, evitación del cerdo en numerosos sitios y cambios en el reino septentrional.",
+              "La frecuencia de huesos porcinos no identifica automáticamente la etnia ni la religión de un asentamiento. Levítico 20:24-26 explicita una separación religiosa, no un criterio de identificación arqueológica."
+            ],
+            [
+              "Jerusalén y Judá · Edad del Hierro tardía",
+              "Sapir-Hen, Uziel y Chalaf (2021) publican el hallazgo de un esqueleto porcino joven en la Ciudad de David, probablemente no consumido, y sugieren a partir del conjunto faunístico que hubo cría y consumo ocasionales.",
+              "Una práctica detectada no anula una prescripción. Tampoco un hallazgo aislado prueba consumo generalizado o infidelidad de una persona concreta. La arqueología no permite determinar por sí sola la fecha de promulgación de la ley."
+            ],
+            [
+              "Israel · prescripción de la Torá",
+              "Levítico 11:7-8, 44-47; 20:24-26; Deuteronomio 14:1-8 presentan el cerdo entre varias especies prohibidas, en el marco de la santidad y distinción de Israel. Levítico 17:7-14 distingue sacrificio y consumo de sangre.",
+              "El motivo expresado por los textos tiene prioridad sobre explicaciones modernas. La prohibición de especie, la sangre, las prácticas de culto y la impureza por cadáver son categorías relacionadas, no intercambiables."
+            ],
+            [
+              "Israel y Judá · denuncia profética",
+              "Isaías 65:2-5; 66:1-4, 15-17 sitúan la carne o sangre porcina en un conjunto de actos reprobados, con el contraste entre escuchar a Dios y escoger prácticas abominables.",
+              "La denuncia cultual es real, pero no reduce Levítico 11:7-8 a una prohibición exclusiva de comer cerdo ofrecido en sacrificio. El significado escatológico de Isaías se evaluará bajo el nuevo pacto."
+            ],
+            [
+              "Judea · crisis macabea del siglo II a. C.",
+              "1 Macabeos 1:44-50, 62-63 relata la imposición de costumbres contrarias a la ley; 2 Macabeos 6:18-31 y 7 presentan la resistencia a la obligación de comer cerdo como fidelidad religiosa y testimonio público.",
+              "Se aprecia la gravedad identitaria de las restricciones alimentarias. El contexto es la coerción para abandonar la ley israelita, no una decisión apostólica sobre creyentes gentiles. Son testimonios históricos, no autoridad normativa del canon adoptado."
+            ],
+            [
+              "Judaísmo helenístico · Carta de Aristeas §§128-171",
+              "El discurso atribuido a Eleazar interpreta las reglas alimentarias y de pureza como protección frente a prácticas ajenas, con valor formativo para la justicia y la conducta.",
+              "La obra muestra una interpretación judía de la Torá en ambiente helenístico. Ayuda a comprender la importancia social de la mesa, pero no equivale a una explicación inspirada de cada especie ni representa todo el judaísmo."
+            ],
+            [
+              "Judaísmo de la diáspora · Filón de Alejandría, siglo I",
+              "En Las leyes especiales IV, §§100-104, Filón vincula las restricciones de animales con la disciplina del apetito y la formación de un carácter moderado.",
+              "Su razonamiento moral y filosófico ilustra la recepción judía de las leyes. No demuestra que Levítico estableciera la prohibición por una causa médica ni determina por sí mismo su vigencia cristiana."
+            ],
+            [
+              "Mundo grecorromano · economía y culto",
+              "MacKinnon (2023) integra testimonios escritos, imágenes y restos faunísticos de sacrificios romanos; los cerdos podían intervenir especialmente en ritos familiares, mientras otros animales predominaban en ciertos actos públicos.",
+              "Permite contextualizar la distinción de 1 Corintios 8 y 10 entre comida, culto idolátrico y participación en una mesa. No toda carne vendida en un mercado procedía de un sacrificio ni todo sacrificio utilizaba cerdos."
+            ],
+            [
+              "Roma · percepción externa del judaísmo",
+              "Tácito, Historias V.4-5, presenta la abstención porcina como una costumbre distintiva y ofrece una explicación ligada a su relato de los orígenes judíos.",
+              "Su explicación es una mirada romana hostil, no un diagnóstico fiable ni el motivo revelado de Levítico. El testimonio documenta la percepción externa de la diferencia religiosa."
+            ],
+            [
+              "Comunidades apostólicas · siglo I",
+              "Hechos 10–11, 15 y 21; Gálatas 2:11-16; Romanos 14; 1 Corintios 8 y 10 muestran problemas de convivencia entre personas, origen de alimentos, conciencia, mesas compartidas y abstenciones.",
+              "La inclusión de gentiles no puede separarse del contexto social de esas prácticas. Los textos distinguen comunión, idolatría y exigencias para los creyentes; no permiten reconstruir el menú de todas las comunidades."
+            ],
+            [
+              "Cristianismo antiguo · Didaché 6:2-3 y Justino, Diálogo con Trifón 47",
+              "La Didaché recomienda especial cuidado frente a lo sacrificado a ídolos; Justino, en el siglo II, acepta la convivencia con quienes observan disposiciones mosaicas si no obligan a los gentiles a observarlas como condición de salvación y reconoce discrepancias entre cristianos.",
+              "Son testimonios posapostólicos de recepción y diversidad. No prueban unanimidad, ni sustituyen Hechos 15, Romanos 14 o 1 Corintios 10 como base de la investigación. La Didaché no especifica una lista de especies permitidas."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Explicaciones históricas y sus límites",
+          "headers": [
+            "Explicación",
+            "Evaluación"
+          ],
+          "rows": [
+            [
+              "Santidad y separación pactual",
+              "Expresada en Levítico 11:44-47, 20:24-26 y Deuteronomio 14:1-3. Es el fundamento declarado por la Escritura."
+            ],
+            [
+              "Identidad y límites de convivencia",
+              "Constatable como función social en diversos testimonios, especialmente la literatura macabea y Aristeas. No explica por sí sola el origen de la ley ni su alcance en cada pacto."
+            ],
+            [
+              "Economía, ecología y formas de subsistencia",
+              "Hipótesis históricas respaldadas por datos arqueológicos regionales, pero insuficientes para establecer una causa única."
+            ],
+            [
+              "Culto, sacrificio y rechazo de la idolatría",
+              "Pertinente para Isaías 65–66 y 1 Corintios 8–10. La relación no autoriza a identificar todo consumo de cerdo con idolatría."
+            ],
+            [
+              "Higiene y salud",
+              "La Escritura no presenta una explicación médica específica de la prohibición del cerdo. No se debe convertir una hipótesis sanitaria moderna o una explicación antigua en el fundamento bíblico de un mandato. El estudio no emite recomendaciones nutricionales."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Resultado histórico",
+          "text": "La prohibición alimentaria fue una expresión concreta de fidelidad a la ley de Israel y adquirió un significado social especialmente visible durante la crisis helenística. En el mundo grecorromano la carne podía tener usos domésticos, comerciales y cultuales. Las fuentes cristianas antiguas muestran debates de convivencia y de obligación religiosa. Esta reconstrucción aclara el escenario en el que se leen los textos apostólicos, sin resolver por sí sola la continuidad de las restricciones alimentarias bajo el nuevo pacto."
         }
       ]
     },
     "subquestions": {
       "Q01": {
-        "passages": "Levítico 11:1-8, 24-28, 39-47; Deuteronomio 14:1-8, 21; Levítico 17:15-16; 20:24-26; Génesis 7:2; 8:20; 9:1-4; Isaías 65:2-10; 66:15-24. Hechos 15:1-29; 21:20-25; Hebreos 9:1-15; Mateo 5:17-20.",
+        "passages": "Levítico 11:1-8, 24-28, 39-47; Deuteronomio 14:1-8, 21; Levítico 17:7-16; 20:24-26; Génesis 7:2; 8:20; 9:1-4; Isaías 65:2-10; 66:1-4, 15-24. Hechos 15:1-29; 21:20-25; Hebreos 9:1-15; Mateo 5:17-20.",
         "evidence": "Destinatario explícito: hijos de Israel; fundamento: santidad, éxodo, elección y separación. El extranjero aparece en disposiciones específicas y la clasificación existe en la narración anterior al Sinaí; Isaías denuncia ritos rebeldes en los que figura el consumo de cerdo.",
         "answer": "La ley menciona a Israel como destinatario histórico; Hechos distingue la decisión apostólica para creyentes gentiles y Hebreos sitúa disposiciones cultuales en el marco de la mediación de Cristo. Falta completar la evaluación hermenéutica de continuidad y cumplimiento.",
         "criteria": "Resultado parcial con contraste veterotestamentario y neotestamentario; pendiente síntesis pactual y evaluación final."
@@ -13273,7 +13526,7 @@ window.SN_STUDIES = {
         "criteria": "Resultado parcial lingüístico, exegético e intertextual; pendiente contraste hermenéutico y confesional."
       },
       "Q03": {
-        "passages": "Génesis 9:1-4; Hechos 15:1-29; 21:20-25; Romanos 14:1-23; 1 Corintios 8:1-13; 10:14-33; Gálatas 2:11-16; Colosenses 2:8-23; 1 Timoteo 4:1-5.",
+        "passages": "Levítico 17:7-14; Génesis 9:1-4; Hechos 15:1-29; 21:20-25; Romanos 14:1-23; 1 Corintios 8:1-13; 10:14-33; Gálatas 2:11-16; Colosenses 2:8-23; 1 Timoteo 4:1-5.",
         "evidence": "Romanos 14 y 1 Corintios 8–10 distinguen la comida, la conciencia, el amor y la prohibición de la idolatría. Hechos 15 enumera abstenciones y 1 Timoteo 4 cuestiona restricciones doctrinales de alimentos.",
         "answer": "Una abstención personal puede responder a convicción o consideración del otro; no se convierte por sí misma en obligación universal ni condición de salvación. La libertad no permite inducir a otro a actuar contra su conciencia ni participar de idolatría.",
         "criteria": "Resultado parcial; pendiente integrar alcance de las decisiones apostólicas y aplicaciones."
