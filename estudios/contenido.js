@@ -11888,12 +11888,24 @@ window.SN_STUDIES = {
               "url": "../sn-006/capitulos.html#Gn9"
             },
             {
+              "title": "Éxodo 19 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Ex19"
+            },
+            {
               "title": "Levítico 11 · Reina-Valera 1909",
               "url": "../sn-006/capitulos.html#Lv11"
             },
             {
               "title": "Levítico 17 · Reina-Valera 1909",
               "url": "../sn-006/capitulos.html#Lv17"
+            },
+            {
+              "title": "Levítico 18 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Lv18"
+            },
+            {
+              "title": "Levítico 19 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Lv19"
             },
             {
               "title": "Levítico 20 · Reina-Valera 1909",
@@ -11910,6 +11922,10 @@ window.SN_STUDIES = {
             {
               "title": "Isaías 66 · Reina-Valera 1909",
               "url": "../sn-006/capitulos.html#Is66"
+            },
+            {
+              "title": "Jeremías 31 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Jer31"
             }
           ]
         },
@@ -11922,61 +11938,6 @@ window.SN_STUDIES = {
             "Alcance del análisis"
           ],
           "rows": [
-            [
-              "Levítico 11:1-2",
-              "1. Y HABLÓ Jehová á Moisés y á Aarón, diciéndoles:\n2. Hablad á los hijos de Israel, diciendo: Estos son los animales que comeréis de todos los animales que están sobre la tierra.",
-              "La fórmula de revelación identifica a YHWH como legislador, a Moisés y Aarón como mediadores y a los hijos de Israel como destinatarios inmediatos."
-            ],
-            [
-              "Levítico 11:3-6",
-              "3. De entre los animales, todo el de pezuña, y que tiene las pezuñas hendidas, y que rumia, éste comeréis.\n4. Estos empero no comeréis de los que rumian, y de los que tienen pezuña: el camello, porque rumia mas no tiene pezuña hendida, habéis de tenerlo por inmundo;\n5. También el conejo, porque rumia, mas no tiene pezuña, tendréislo por inmundo;\n6. Asimismo la liebre, porque rumia, mas no tiene pezuña, tendréisla por inmunda;",
-              "La autorización para comer animales terrestres combina pezuña partida y rumia; los ejemplos que reúnen solo una condición quedan excluidos. La clasificación pertenece al lenguaje observacional antiguo, no a una taxonomía zoológica moderna."
-            ],
-            [
-              "Levítico 11:7-8",
-              "7. También el puerco, porque tiene pezuñas, y es de pezuñas hendidas, mas no rumia, tendréislo por inmundo.\n8. De la carne de ellos no comeréis, ni tocaréis su cuerpo muerto: tendréislos por inmundos.",
-              "El cerdo tiene pezuña hendida, pero no rumia según la descripción legal; el texto declara su impureza para los destinatarios. Prohíbe comer la carne y tocar los cadáveres de estos animales; no formula una prohibición de tocar un cerdo vivo."
-            ],
-            [
-              "Levítico 11:24-28",
-              "24. Y por estas cosas seréis inmundos: cualquiera que tocare á sus cuerpos muertos, será inmundo hasta la tarde:\n25. Y cualquiera que llevare de sus cuerpos muertos, lavará sus vestidos, y será inmundo hasta la tarde.\n26. Todo animal de pezuña, pero que no tiene pezuña hendida, ni rumia, tendréis por inmundo: cualquiera que los tocare será inmundo.\n27. Y de todos los animales que andan á cuatro pies, tendréis por inmundo cualquiera que ande sobre sus garras: cualquiera que tocare sus cuerpos muertos, será inmundo hasta la tarde.\n28. Y el que llevare sus cuerpos muertos, lavará sus vestidos, y será inmundo hasta la tarde: habéis de tenerlos por inmundos.",
-              "El contacto con cadáveres genera impureza hasta la tarde; transportarlos exige lavado de ropa. La consecuencia ritual especificada no equivale automáticamente a una condena moral o definitiva."
-            ],
-            [
-              "Levítico 11:39-43",
-              "39. Y si algún animal que tuviereis para comer se muriere, el que tocare su cuerpo muerto será inmundo hasta la tarde:\n40. Y el que comiere de su cuerpo muerto, lavará sus vestidos, y será inmundo hasta la tarde: asimismo el que sacare su cuerpo muerto, lavará sus vestidos, y será inmundo hasta la tarde.\n41. Y todo reptil que va arrastrando sobre la tierra, es abominación; no se comerá.\n42. Todo lo que anda sobre el pecho, y todo lo que anda sobre cuatro ó más pies, de todo reptil que anda arrastrando sobre la tierra, no lo comeréis, porque es abominación.\n43. No ensuciéis vuestras personas con ningún reptil que anda arrastrando, ni os contaminéis con ellos, ni seáis inmundos por ellos.",
-              "Incluso el cadáver de un animal permitido produce impureza temporal en vv.39-40. Los vv.41-43 proscriben animales que se arrastran y la contaminación por ellos; la impureza del cadáver y la prohibición de una especie son dimensiones relacionadas, pero distintas."
-            ],
-            [
-              "Levítico 11:44-47",
-              "44. Pues que yo soy Jehová vuestro Dios, vosotros por tanto os santificaréis, y seréis santos, porque yo soy santo: así que no ensuciéis vuestras personas con ningún reptil que anduviere arrastrando sobre la tierra.\n45. Porque yo soy Jehová, que os hago subir de la tierra de Egipto para seros por Dios: seréis pues santos, porque yo soy santo.\n46. Esta es la ley de los animales y de las aves, y de todo ser viviente que se mueve en las aguas, y de todo animal que anda arrastrando sobre la tierra;\n47. Para hacer diferencia entre inmundo y limpio, y entre los animales que se pueden comer y los animales que no se pueden comer.",
-              "La motivación explícita es la santidad de YHWH, la salida de Egipto y el deber de distinguir lo comestible de lo no comestible. No se declara una justificación médica como fundamento de la norma."
-            ],
-            [
-              "Deuteronomio 14:1-3",
-              "1. HIJOS sois de Jehová vuestro Dios: no os sajaréis, ni pondréis calva sobre vuestros ojos por muerto;\n2. Porque eres pueblo santo á Jehová tu Dios, y Jehová te ha escogido para que le seas un pueblo singular de entre todos los pueblos que están sobre la haz de la tierra.\n3. Nada abominable comerás.",
-              "La filiación y elección de Israel como pueblo santo y singular enmarcan las prohibiciones; v.3 introduce el principio de no comer cosa abominable. La segunda persona singular interpela colectivamente al pueblo."
-            ],
-            [
-              "Deuteronomio 14:4-8",
-              "4. Estos son los animales que comeréis: el buey, la oveja, y la cabra,\n5. El ciervo, el corzo, y el búfalo, y el cabrío salvaje, y el unicornio, y buey salvaje, y cabra montés.\n6. Y todo animal de pezuñas, que tiene hendidura de dos uñas, y que rumiare entre los animales, ese comeréis.\n7. Empero estos no comeréis de los que rumian, ó tienen uña hendida: camello, y liebre, y conejo, porque rumian, mas no tienen uña hendida, os serán inmundos;\n8. Ni puerco: porque tiene uña hendida, mas no rumia, os será inmundo. De la carne de éstos no comeréis, ni tocaréis sus cuerpos muertos.",
-              "Los animales domésticos y silvestres autorizados contrastan con los excluidos por la misma regla de Levítico; el cerdo se identifica por nombre, y se reiteran ambas prohibiciones, consumo y contacto con cadáveres."
-            ],
-            [
-              "Deuteronomio 14:21",
-              "21. Ninguna cosa mortecina comeréis: al extranjero que está en tus poblaciones la darás, y él la comerá: ó véndela al extranjero; porque tú eres pueblo santo á Jehová tu Dios. No cocerás el cabrito en la leche de su madre.",
-              "El cadáver de un animal que murió puede entregarse al residente extranjero o venderse al forastero, mientras Israel no debe comerlo. Esta distinción refuerza el destinatario particular de esa disposición; no constituye permiso específico de comer cerdo ni exime a los extranjeros de toda ley."
-            ],
-            [
-              "Levítico 17:15-16",
-              "15. Y cualquiera persona que comiere cosa mortecina, ó despedazada por fiera, así de los naturales como de los extranjeros, lavará sus vestidos y á sí mismo se lavará con agua, y será inmundo hasta la tarde; y se limpiará.\n16. Y si no los lavare, ni lavare su carne, llevará su iniquidad.",
-              "El natural y el extranjero que comen mortecino o animal despedazado deben lavar ropa y cuerpo y permanecen impuros hasta la tarde; omitir el lavado acarrea iniquidad. La normativa también alcanza extranjeros en situaciones concretas; no debe confundirse este régimen de purificación con la autorización de Dt 14:21."
-            ],
-            [
-              "Levítico 20:24-26",
-              "24. Empero á vosotros os he dicho: Vosotros poseeréis la tierra de ellos, y yo os la daré para que la poseáis por heredad, tierra que fluye leche y miel: Yo Jehová vuestro Dios, que os he apartado de los pueblos.\n25. Por tanto, vosotros haréis diferencia entre animal limpio é inmundo, y entre ave inmunda y limpia: y no ensuciéis vuestras personas en los animales, ni en las aves, ni en ninguna cosa que va arrastrando por la tierra, las cuales os he apartado por inmundas.\n26. Habéis, pues, de serme santos, porque yo Jehová soy santo, y os he apartado de los pueblos, para que seáis míos.",
-              "La separación de Israel de los otros pueblos fundamenta el mandato de distinguir animales limpios e inmundos. Los vv.24 y 26 enmarcan el v.25 con la identidad de un pueblo apartado para Dios; la norma es religiosa y pactual."
-            ],
             [
               "Génesis 7:2",
               "2. De todo animal limpio te tomarás de siete en siete, macho y su hembra; mas de los animales que no son limpios, dos, macho y su hembra.",
@@ -11993,24 +11954,54 @@ window.SN_STUDIES = {
               "Dios bendice a Noé y sus hijos, entrega los animales a su dominio y concede como alimento lo viviente que se mueve, con la restricción expresa de la carne con su vida, la sangre. El alcance general del permiso no debe negar la distinción de Gn 7–8 ni anticipar la solución de las obligaciones posteriores."
             ],
             [
-              "Isaías 65:2-5",
-              "2. Extendí mis manos todo el día á pueblo rebelde, el cual anda por camino no bueno, en pos de sus pensamientos;\n3. Pueblo que en mi cara me provoca de continuo á ira, sacrificando en huertos, y ofreciendo perfume sobre ladrillos;\n4. Que se quedan en los sepulcros, y en los desiertos tienen la noche; que comen carne de puerco, y en sus ollas hay caldo de cosas inmundas;\n5. Que dicen: Estáte en tu lugar, no te llegues á mí, que soy más santo que tú: éstos son humo en mi furor, fuego que arde todo el día.",
-              "La denuncia caracteriza a un pueblo rebelde mediante sacrificios en huertos, ofrendas sobre ladrillos, permanencia en sepulcros, consumo de carne de cerdo y alimentos impuros, junto con una pretensión de superior santidad. El cerdo es mencionado literalmente, no como metáfora ni como único motivo de juicio."
+              "Éxodo 19:3-6",
+              "3. Y Moisés subió á Dios; y Jehová lo llamó desde el monte, diciendo: Así dirás á la casa de Jacob, y denunciarás á los hijos de Israel:\n4. Vosotros visteis lo que hice á los Egipcios, y cómo os tomé sobre alas de águilas, y os he traído á mí.\n5. Ahora pues, si diereis oído á mi voz, y guardareis mi pacto, vosotros seréis mi especial tesoro sobre todos los pueblos; porque mía es toda la tierra.\n6. Y vosotros seréis mi reino de sacerdotes, y gente santa. Estas son las palabras que dirás á los hijos de Israel.",
+              "El pacto sinaítico identifica a Israel como pueblo de propiedad peculiar, reino sacerdotal y nación santa, después de la liberación de Egipto. La relación entre pertenencia y obediencia es expresa; el llamado a la santidad no permite deducir por sí mismo la transferencia de cada estipulación del pacto."
             ],
             [
-              "Isaías 65:6-10",
-              "6. He aquí que escrito está delante de mí; no callaré, antes retornaré, y daré el pago en su seno,\n7. Por vuestras iniquidades, y las iniquidades de vuestros padres juntamente, dice Jehová, los cuales hicieron perfume sobre los montes, y sobre los collados me afrentaron: por tanto yo les mediré su obra antigua en su seno.\n8. Así ha dicho Jehová: Como si alguno hallase mosto en un racimo, y dijese: No lo desperdicies, que bendición hay en él; así haré yo por mis siervos, que no lo destruiré todo.\n9. Mas sacaré simiente de Jacob, y de Judá heredero de mis montes; y mis escogidos poseerán por heredad la tierra, y mis siervos habitarán allí.\n10. Y será Sarón para habitación de ovejas, y el valle de Achôr para majada de vacas, á mi pueblo que me buscó.",
-              "La retribución responde a las iniquidades propias y ancestrales, en particular a las prácticas cultuales; el contraste con los siervos y el remanente de Jacob y Judá sitúa la denuncia en la relación de Dios con su pueblo."
+              "Levítico 11:1-2",
+              "1. Y HABLÓ Jehová á Moisés y á Aarón, diciéndoles:\n2. Hablad á los hijos de Israel, diciendo: Estos son los animales que comeréis de todos los animales que están sobre la tierra.",
+              "La fórmula de revelación identifica a YHWH como legislador, a Moisés y Aarón como mediadores y a los hijos de Israel como destinatarios inmediatos."
             ],
             [
-              "Isaías 66:15-17",
-              "15. Porque he aquí que Jehová vendrá con fuego, y sus carros como torbellino, para tornar su ira en furor, y su reprensión en llama de fuego.\n16. Porque Jehová juzgará con fuego y con su espada á toda carne: y los muertos de Jehová serán multiplicados.\n17. Los que se santifican y los que se purifican en los huertos, unos tras otros, los que comen carne de puerco, y abominación, y ratón; juntamente serán talados, dice Jehová.",
-              "El juicio alcanza a toda carne en vv.15-16; el v.17 identifica al grupo que se consagra y purifica para los huertos y consume cerdo, cosa detestable y ratón. La sentencia recae sobre los participantes descritos en conjunto; no se limita a una comida aislada ni declara indiferente la infracción alimentaria."
+              "Levítico 11:3-6",
+              "3. De entre los animales, todo el de pezuña, y que tiene las pezuñas hendidas, y que rumia, éste comeréis.\n4. Estos empero no comeréis de los que rumian, y de los que tienen pezuña: el camello, porque rumia mas no tiene pezuña hendida, habéis de tenerlo por inmundo;\n5. También el conejo, porque rumia, mas no tiene pezuña, tendréislo por inmundo;\n6. Asimismo la liebre, porque rumia, mas no tiene pezuña, tendréisla por inmunda;",
+              "La autorización para comer animales terrestres combina pezuña partida y rumia; los ejemplos que reúnen solo una condición quedan excluidos. La clasificación pertenece al lenguaje observacional antiguo, no a una taxonomía zoológica moderna."
             ],
             [
-              "Isaías 66:18-24",
-              "18. Porque yo entiendo sus obras y sus pensamientos: tiempo vendrá para juntar todas las gentes y lenguas; y vendrán, y verán mi gloria.\n19. Y pondré entre ellos señal, y enviaré de los escapados de ellos á las gentes, á Tarsis, á Pul y Lud, que disparan arco, á Tubal y á Javán, á las islas apartadas que no oyeron de mí, ni vieron mi gloria; y publicarán mi gloria entre las gentes.\n20. Y traerán á todos vuestros hermanos de entre todas las naciones, por presente á Jehová, en caballos, en carros, en literas, y en mulos, y en camellos, á mi santo monte de Jerusalem, dice Jehová, al modo que los hijos de Israel traen el presente en vasos limpios á la casa de Jehová.\n21. Y tomaré también de ellos para sacerdotes y Levitas, dice Jehová.\n22. Porque como los cielos nuevos y la nueva tierra, que yo hago, permanecen delante de mí, dice Jehová, así permanecerá vuestra simiente y vuestro nombre.\n23. Y será que de mes en mes, y de sábado en sábado, vendrá toda carne á adorar delante de mí, dijo Jehová.\n24. Y saldrán, y verán los cadáveres de los hombres que se rebelaron contra mí: porque su gusano nunca morirá, ni su fuego se apagará; y serán abominables á toda carne.",
-              "El horizonte del pasaje incluye reunión de naciones, regreso de hermanos, lenguaje sacerdotal, nueva creación, adoración y juicio de los rebeldes. La amplitud escatológica no autoriza a trasladar selectivamente una disposición sin explicar cómo se relacionan todos estos elementos con el nuevo pacto."
+              "Levítico 11:7-8",
+              "7. También el puerco, porque tiene pezuñas, y es de pezuñas hendidas, mas no rumia, tendréislo por inmundo.\n8. De la carne de ellos no comeréis, ni tocaréis su cuerpo muerto: tendréislos por inmundos.",
+              "El cerdo tiene pezuña hendida, pero no rumia según la descripción legal; el texto declara su impureza para los destinatarios. Prohíbe comer la carne y tocar los cadáveres de estos animales; no formula una prohibición de tocar un cerdo vivo."
+            ],
+            [
+              "Levítico 11:9-12",
+              "9. Esto comeréis de todas las cosas que están en las aguas: todas las cosas que tienen aletas y escamas en las aguas de la mar, y en los ríos, aquellas comeréis;\n10. Mas todas las cosas que no tienen aletas ni escamas en la mar y en los ríos, así de todo reptil de agua como de toda cosa viviente que está en las aguas, las tendréis en abominación.\n11. Os serán, pues, en abominación: de su carne no comeréis, y abominaréis sus cuerpos muertos.\n12. Todo lo que no tuviere aletas y escamas en las aguas, tendréislo en abominación.",
+              "La distinción se aplica a los animales acuáticos: aletas y escamas son los criterios del permiso; lo que no los tiene es detestable para Israel. La clasificación no era exclusiva del cerdo. Una tesis de continuidad de las especies debe explicar el mismo criterio aplicado al conjunto."
+            ],
+            [
+              "Levítico 11:13-23",
+              "13. Y de las aves, éstas tendréis en abominación; no se comerán, serán abominación: el águila, el quebrantahuesos, el esmerejón,\n14. El milano, y el buitre según su especie;\n15. Todo cuervo según su especie;\n16. El avestruz, y la lechuza, y el laro, y el gavilán según su especie,\n17. Y el buho, y el somormujo, y el ibis,\n18. Y el calamón, y el cisne, y el onocrótalo,\n19. Y el herodión, y el caradrión, según su especie, y la abubilla, y el murciélago.\n20. Todo reptil alado que anduviere sobre cuatro pies, tendréis en abominación.\n21. Empero esto comeréis de todo reptil alado que anda sobre cuatro pies, que tuviere piernas además de sus pies para saltar con ellas sobre la tierra;\n22. Estos comeréis de ellos: la langosta según su especie, y el langostín según su especie, y el aregol según su especie, y el haghab según su especie.\n23. Todo reptil alado que tenga cuatro pies, tendréis en abominación.",
+              "Se enumeran aves y animales alados prohibidos, con excepciones entre los seres que se desplazan sobre cuatro patas según la descripción antigua. La traducción antigua de nombres y categorías no equivale a una clasificación zoológica moderna. La variedad de restricciones confirma que el cerdo pertenece a un sistema amplio."
+            ],
+            [
+              "Levítico 11:24-28",
+              "24. Y por estas cosas seréis inmundos: cualquiera que tocare á sus cuerpos muertos, será inmundo hasta la tarde:\n25. Y cualquiera que llevare de sus cuerpos muertos, lavará sus vestidos, y será inmundo hasta la tarde.\n26. Todo animal de pezuña, pero que no tiene pezuña hendida, ni rumia, tendréis por inmundo: cualquiera que los tocare será inmundo.\n27. Y de todos los animales que andan á cuatro pies, tendréis por inmundo cualquiera que ande sobre sus garras: cualquiera que tocare sus cuerpos muertos, será inmundo hasta la tarde.\n28. Y el que llevare sus cuerpos muertos, lavará sus vestidos, y será inmundo hasta la tarde: habéis de tenerlos por inmundos.",
+              "El contacto con cadáveres genera impureza hasta la tarde; transportarlos exige lavado de ropa. La consecuencia ritual especificada no equivale automáticamente a una condena moral o definitiva."
+            ],
+            [
+              "Levítico 11:29-38",
+              "29. Y estos tendréis por inmundos de los reptiles que van arrastrando sobre la tierra: la comadreja, y el ratón, y la rana según su especie,\n30. Y el erizo, y el lagarto, y el caracol, y la babosa, y el topo.\n31. Estos tendréis por inmundos de todos los reptiles: cualquiera que los tocare, cuando estuvieren muertos, será inmundo hasta la tarde.\n32. Y todo aquello sobre que cayere alguno de ellos después de muertos, será inmundo; así vaso de madera, como vestido, ó piel, ó saco, cualquier instrumento con que se hace obra, será metido en agua, y será inmundo hasta la tarde, y así será limpio.\n33. Y toda vasija de barro dentro de la cual cayere alguno de ellos, todo lo que estuviere en ella será inmundo, y quebraréis la vasija:\n34. Toda vianda que se come, sobre la cual viniere el agua de tales vasijas, será inmunda: y toda bebida que se bebiere, será en todas esas vasijas inmunda:\n35. Y todo aquello sobre que cayere algo del cuerpo muerto de ellos, será inmundo: el horno ú hornillos se derribarán; son inmundos, y por inmundos los tendréis.\n36. Con todo, la fuente y la cisterna donde se recogen aguas, serán limpias: mas lo que hubiere tocado en sus cuerpos muertos será inmundo.\n37. Y si cayere de sus cuerpos muertos sobre alguna simiente que se haya de sembrar, será limpia.\n38. Mas si se hubiere puesto agua en la simiente, y cayere de sus cuerpos muertos sobre ella, tendréisla por inmunda.",
+              "El contacto con cadáveres de pequeños animales genera impureza ritual y afecta objetos, recipientes y determinados alimentos o semillas según su condición. Se diferencian los procedimientos de purificación y las cosas que deben destruirse; estas reglas no se reducen a evitar comer ciertas especies."
+            ],
+            [
+              "Levítico 11:39-43",
+              "39. Y si algún animal que tuviereis para comer se muriere, el que tocare su cuerpo muerto será inmundo hasta la tarde:\n40. Y el que comiere de su cuerpo muerto, lavará sus vestidos, y será inmundo hasta la tarde: asimismo el que sacare su cuerpo muerto, lavará sus vestidos, y será inmundo hasta la tarde.\n41. Y todo reptil que va arrastrando sobre la tierra, es abominación; no se comerá.\n42. Todo lo que anda sobre el pecho, y todo lo que anda sobre cuatro ó más pies, de todo reptil que anda arrastrando sobre la tierra, no lo comeréis, porque es abominación.\n43. No ensuciéis vuestras personas con ningún reptil que anda arrastrando, ni os contaminéis con ellos, ni seáis inmundos por ellos.",
+              "Incluso el cadáver de un animal permitido produce impureza temporal en vv.39-40. Los vv.41-43 proscriben animales que se arrastran y la contaminación por ellos; la impureza del cadáver y la prohibición de una especie son dimensiones relacionadas, pero distintas."
+            ],
+            [
+              "Levítico 11:44-47",
+              "44. Pues que yo soy Jehová vuestro Dios, vosotros por tanto os santificaréis, y seréis santos, porque yo soy santo: así que no ensuciéis vuestras personas con ningún reptil que anduviere arrastrando sobre la tierra.\n45. Porque yo soy Jehová, que os hago subir de la tierra de Egipto para seros por Dios: seréis pues santos, porque yo soy santo.\n46. Esta es la ley de los animales y de las aves, y de todo ser viviente que se mueve en las aguas, y de todo animal que anda arrastrando sobre la tierra;\n47. Para hacer diferencia entre inmundo y limpio, y entre los animales que se pueden comer y los animales que no se pueden comer.",
+              "La motivación explícita es la santidad de YHWH, la salida de Egipto y el deber de distinguir lo comestible de lo no comestible. No se declara una justificación médica como fundamento de la norma."
             ],
             [
               "Levítico 17:7-9",
@@ -12023,9 +12014,79 @@ window.SN_STUDIES = {
               "La prohibición del consumo de sangre alcanza al israelita y al extranjero residente; la vida de la carne y la función expiatoria de la sangre sobre el altar constituyen la razón declarada. El mandato de derramar y cubrir la sangre en la caza distingue el tratamiento de la sangre de la clasificación de especies. Su relación con Hechos 15:29 requiere examen pactual y no implica automáticamente trasladar todo Levítico 17."
             ],
             [
+              "Levítico 17:15-16",
+              "15. Y cualquiera persona que comiere cosa mortecina, ó despedazada por fiera, así de los naturales como de los extranjeros, lavará sus vestidos y á sí mismo se lavará con agua, y será inmundo hasta la tarde; y se limpiará.\n16. Y si no los lavare, ni lavare su carne, llevará su iniquidad.",
+              "El natural y el extranjero que comen mortecino o animal despedazado deben lavar ropa y cuerpo y permanecen impuros hasta la tarde; omitir el lavado acarrea iniquidad. La normativa también alcanza extranjeros en situaciones concretas; no debe confundirse este régimen de purificación con la autorización de Dt 14:21."
+            ],
+            [
+              "Levítico 18:24-30",
+              "24. En ninguna de estas cosas os amancillaréis; porque en todas estas cosas se han ensuciado las gentes que yo echo de delante de vosotros:\n25. Y la tierra fué contaminada; y yo visité su maldad sobre ella, y la tierra vomitó sus moradores.\n26. Guardad, pues, vosotros mis estatutos y mis derechos, y no hagáis ninguna de todas estas abominaciones: ni el natural ni el extranjero que peregrina entre vosotros.\n27. (Porque todas estas abominaciones hicieron los hombres de la tierra, que fueron antes de vosotros, y la tierra fué contaminada:)\n28. Y la tierra no os vomitará, por haberla contaminado, como vomitó á la gente que fué antes de vosotros.\n29. Porque cualquiera que hiciere alguna de todas estas abominaciones, las personas que las hicieren, serán cortadas de entre su pueblo.\n30. Guardad, pues, mi ordenanza, no haciendo de las prácticas abominables que tuvieron lugar antes de vosotros, y no os ensuciéis en ellas: Yo Jehová vuestro Dios.",
+              "La contaminación de la tierra se vincula con las prácticas sexuales previamente enumeradas y la necesidad de que naturales y residentes extranjeros eviten las abominaciones. El paralelo con Hechos 15 es pertinente para la discusión de sus abstenciones, pero no demuestra una cita formal ni que todo el capítulo se reproduzca de manera idéntica."
+            ],
+            [
+              "Levítico 19:1-4",
+              "1. Y HABLÓ Jehová á Moisés, diciendo:\n2. Habla á toda la congregación de los hijos de Israel, y diles: Santos seréis, porque santo soy yo Jehová vuestro Dios.\n3. Cada uno temerá á su madre y á su padre, y mis sábados guardaréis: Yo Jehová vuestro Dios.\n4. No os volveréis á los ídolos, ni haréis para vosotros dioses de fundición: Yo Jehová vuestro Dios.",
+              "La santidad se dirige a toda la congregación y se expresa también en respeto a padres, sábado y rechazo de ídolos. La fórmula de santidad reaparece en 1 Pedro 1:16. Su repetición permite distinguir el fundamento moral de las normas y el modo concreto en que se prescribe su observancia."
+            ],
+            [
+              "Levítico 19:17-18",
+              "17. No aborrecerás á tu hermano en tu corazón: ingenuamente reprenderás á tu prójimo, y no consentirás sobre él pecado.\n18. No te vengarás, ni guardarás rencor á los hijos de tu pueblo: mas amarás á tu prójimo como á ti mismo: Yo Jehová.",
+              "Se prohíben el odio, la venganza y el rencor; amar al prójimo es deber expreso. Gálatas 5:14 lo cita como síntesis de la ley. La continuidad del amor se confirma por recepción apostólica, sin inferir que cada regulación ritual tenga idéntica aplicación."
+            ],
+            [
+              "Levítico 20:24-26",
+              "24. Empero á vosotros os he dicho: Vosotros poseeréis la tierra de ellos, y yo os la daré para que la poseáis por heredad, tierra que fluye leche y miel: Yo Jehová vuestro Dios, que os he apartado de los pueblos.\n25. Por tanto, vosotros haréis diferencia entre animal limpio é inmundo, y entre ave inmunda y limpia: y no ensuciéis vuestras personas en los animales, ni en las aves, ni en ninguna cosa que va arrastrando por la tierra, las cuales os he apartado por inmundas.\n26. Habéis, pues, de serme santos, porque yo Jehová soy santo, y os he apartado de los pueblos, para que seáis míos.",
+              "La separación de Israel de los otros pueblos fundamenta el mandato de distinguir animales limpios e inmundos. Los vv.24 y 26 enmarcan el v.25 con la identidad de un pueblo apartado para Dios; la norma es religiosa y pactual."
+            ],
+            [
+              "Deuteronomio 14:1-3",
+              "1. HIJOS sois de Jehová vuestro Dios: no os sajaréis, ni pondréis calva sobre vuestros ojos por muerto;\n2. Porque eres pueblo santo á Jehová tu Dios, y Jehová te ha escogido para que le seas un pueblo singular de entre todos los pueblos que están sobre la haz de la tierra.\n3. Nada abominable comerás.",
+              "La filiación y elección de Israel como pueblo santo y singular enmarcan las prohibiciones; v.3 introduce el principio de no comer cosa abominable. La segunda persona singular interpela colectivamente al pueblo."
+            ],
+            [
+              "Deuteronomio 14:4-8",
+              "4. Estos son los animales que comeréis: el buey, la oveja, y la cabra,\n5. El ciervo, el corzo, y el búfalo, y el cabrío salvaje, y el unicornio, y buey salvaje, y cabra montés.\n6. Y todo animal de pezuñas, que tiene hendidura de dos uñas, y que rumiare entre los animales, ese comeréis.\n7. Empero estos no comeréis de los que rumian, ó tienen uña hendida: camello, y liebre, y conejo, porque rumian, mas no tienen uña hendida, os serán inmundos;\n8. Ni puerco: porque tiene uña hendida, mas no rumia, os será inmundo. De la carne de éstos no comeréis, ni tocaréis sus cuerpos muertos.",
+              "Los animales domésticos y silvestres autorizados contrastan con los excluidos por la misma regla de Levítico; el cerdo se identifica por nombre, y se reiteran ambas prohibiciones, consumo y contacto con cadáveres."
+            ],
+            [
+              "Deuteronomio 14:9-20",
+              "9. Esto comeréis de todo lo que está en el agua: todo lo que tiene aleta y escama comeréis;\n10. Mas todo lo que no tuviere aleta y escama, no comeréis: inmundo os será.\n11. Toda ave limpia comeréis.\n12. Y estas son de las que no comeréis: el águila, y el azor, y el esmerejón,\n13. Y el ixio, y el buitre, y el milano según su especie,\n14. Y todo cuervo según su especie,\n15. Y el buho, y la lechuza, y el cuclillo, y el halcón según su especie,\n16. Y el herodión, y el cisne, y el ibis,\n17. Y el somormujo, y el calamón, y el corvejón,\n18. Y la cigüeña, y la garza según su especie, y la abubilla, y el murciélago.\n19. Y todo reptil alado os será inmundo: no se comerá.\n20. Toda ave limpia comeréis.",
+              "Los animales acuáticos, las aves y los seres alados completan el catálogo. El permiso y la prohibición se formulan como distinciones de comestibilidad en Israel, no como una prohibición aislada del cerdo. En una lectura de continuidad deben explicarse de manera consistente las demás especies."
+            ],
+            [
+              "Deuteronomio 14:21",
+              "21. Ninguna cosa mortecina comeréis: al extranjero que está en tus poblaciones la darás, y él la comerá: ó véndela al extranjero; porque tú eres pueblo santo á Jehová tu Dios. No cocerás el cabrito en la leche de su madre.",
+              "El cadáver de un animal que murió puede entregarse al residente extranjero o venderse al forastero, mientras Israel no debe comerlo. Esta distinción refuerza el destinatario particular de esa disposición; no constituye permiso específico de comer cerdo ni exime a los extranjeros de toda ley."
+            ],
+            [
+              "Isaías 65:2-5",
+              "2. Extendí mis manos todo el día á pueblo rebelde, el cual anda por camino no bueno, en pos de sus pensamientos;\n3. Pueblo que en mi cara me provoca de continuo á ira, sacrificando en huertos, y ofreciendo perfume sobre ladrillos;\n4. Que se quedan en los sepulcros, y en los desiertos tienen la noche; que comen carne de puerco, y en sus ollas hay caldo de cosas inmundas;\n5. Que dicen: Estáte en tu lugar, no te llegues á mí, que soy más santo que tú: éstos son humo en mi furor, fuego que arde todo el día.",
+              "La denuncia caracteriza a un pueblo rebelde mediante sacrificios en huertos, ofrendas sobre ladrillos, permanencia en sepulcros, consumo de carne de cerdo y alimentos impuros, junto con una pretensión de superior santidad. El cerdo es mencionado literalmente, no como metáfora ni como único motivo de juicio."
+            ],
+            [
+              "Isaías 65:6-10",
+              "6. He aquí que escrito está delante de mí; no callaré, antes retornaré, y daré el pago en su seno,\n7. Por vuestras iniquidades, y las iniquidades de vuestros padres juntamente, dice Jehová, los cuales hicieron perfume sobre los montes, y sobre los collados me afrentaron: por tanto yo les mediré su obra antigua en su seno.\n8. Así ha dicho Jehová: Como si alguno hallase mosto en un racimo, y dijese: No lo desperdicies, que bendición hay en él; así haré yo por mis siervos, que no lo destruiré todo.\n9. Mas sacaré simiente de Jacob, y de Judá heredero de mis montes; y mis escogidos poseerán por heredad la tierra, y mis siervos habitarán allí.\n10. Y será Sarón para habitación de ovejas, y el valle de Achôr para majada de vacas, á mi pueblo que me buscó.",
+              "La retribución responde a las iniquidades propias y ancestrales, en particular a las prácticas cultuales; el contraste con los siervos y el remanente de Jacob y Judá sitúa la denuncia en la relación de Dios con su pueblo."
+            ],
+            [
               "Isaías 66:1-4",
               "1. JEHOVÁ dijo así: El cielo es mi solio, y la tierra estrado de mis pies: ¿dónde está la casa que me habréis de edificar, y dónde este lugar de mi reposo?\n2. Mi mano hizo todas estas cosas, y así todas estas cosas fueron, dice Jehová: mas á aquél miraré que es pobre y humilde de espíritu, y que tiembla á mi palabra.\n3. El que sacrifica buey, como si matase un hombre; el que sacrifica oveja, como si degollase un perro; el que ofrece presente, como si ofreciese sangre de puerco; el que ofrece perfume, como si bendijese á un ídolo. Y pues escogieron sus caminos, y su alma amó sus abominaciones,\n4. También yo escogeré sus escarnios, y traeré sobre ellos lo que temieron; porque llamé, y nadie respondió; hablé, y no oyeron; antes hicieron lo malo delante de mis ojos, y escogieron lo que á mí desagrada.",
               "El contraste entre la majestad divina, el humilde que tiembla ante su palabra y el culto del rebelde estructura el pasaje. En el v.3, la sangre de cerdo figura en una comparación con una ofrenda inaceptable, junto con otros actos reprobados; no es una orden de consumir ni una descripción inequívoca de un sacrificio porcino efectivamente realizado. El v.4 identifica la desobediencia y la elección del mal como motivo del juicio."
+            ],
+            [
+              "Isaías 66:15-17",
+              "15. Porque he aquí que Jehová vendrá con fuego, y sus carros como torbellino, para tornar su ira en furor, y su reprensión en llama de fuego.\n16. Porque Jehová juzgará con fuego y con su espada á toda carne: y los muertos de Jehová serán multiplicados.\n17. Los que se santifican y los que se purifican en los huertos, unos tras otros, los que comen carne de puerco, y abominación, y ratón; juntamente serán talados, dice Jehová.",
+              "El juicio alcanza a toda carne en vv.15-16; el v.17 identifica al grupo que se consagra y purifica para los huertos y consume cerdo, cosa detestable y ratón. La sentencia recae sobre los participantes descritos en conjunto; no se limita a una comida aislada ni declara indiferente la infracción alimentaria."
+            ],
+            [
+              "Isaías 66:18-24",
+              "18. Porque yo entiendo sus obras y sus pensamientos: tiempo vendrá para juntar todas las gentes y lenguas; y vendrán, y verán mi gloria.\n19. Y pondré entre ellos señal, y enviaré de los escapados de ellos á las gentes, á Tarsis, á Pul y Lud, que disparan arco, á Tubal y á Javán, á las islas apartadas que no oyeron de mí, ni vieron mi gloria; y publicarán mi gloria entre las gentes.\n20. Y traerán á todos vuestros hermanos de entre todas las naciones, por presente á Jehová, en caballos, en carros, en literas, y en mulos, y en camellos, á mi santo monte de Jerusalem, dice Jehová, al modo que los hijos de Israel traen el presente en vasos limpios á la casa de Jehová.\n21. Y tomaré también de ellos para sacerdotes y Levitas, dice Jehová.\n22. Porque como los cielos nuevos y la nueva tierra, que yo hago, permanecen delante de mí, dice Jehová, así permanecerá vuestra simiente y vuestro nombre.\n23. Y será que de mes en mes, y de sábado en sábado, vendrá toda carne á adorar delante de mí, dijo Jehová.\n24. Y saldrán, y verán los cadáveres de los hombres que se rebelaron contra mí: porque su gusano nunca morirá, ni su fuego se apagará; y serán abominables á toda carne.",
+              "El horizonte del pasaje incluye reunión de naciones, regreso de hermanos, lenguaje sacerdotal, nueva creación, adoración y juicio de los rebeldes. La amplitud escatológica no autoriza a trasladar selectivamente una disposición sin explicar cómo se relacionan todos estos elementos con el nuevo pacto."
+            ],
+            [
+              "Jeremías 31:31-34",
+              "31. He aquí que vienen días, dice Jehová, en los cuales haré nuevo pacto con la casa de Jacob y con la casa de Judá:\n32. No como el pacto que hice con sus padres el día que tomé su mano para sacarlos de tierra de Egipto; porque ellos invalidaron mi pacto, bien que fuí yo un marido para ellos, dice Jehová:\n33. Mas éste es el pacto que haré con la casa de Israel después de aquellos días, dice Jehová: Daré mi ley en sus entrañas, y escribiréla en sus corazones; y seré yo á ellos por Dios, y ellos me serán por pueblo.\n34. Y no enseñará más ninguno á su prójimo, ni ninguno á su hermano, diciendo: Conoce á Jehová: porque todos me conocerán, desde el más pequeño de ellos hasta el más grande, dice Jehová: porque perdonaré la maldad de ellos, y no me acordaré más de su pecado.",
+              "Dios promete un pacto nuevo con Israel y Judá, distinto del pacto que fue quebrantado. La ley escrita en el corazón, el conocimiento de Dios y el perdón constituyen el contenido explícito de la promesa. No reduce el nuevo pacto a ausencia de ley ni enumera qué especies seguirían prohibidas; Hebreos 8 aplica la promesa a la mediación de Cristo."
             ]
           ]
         },
@@ -12062,6 +12123,18 @@ window.SN_STUDIES = {
               "url": "../sn-006/capitulos.html#Hch21"
             },
             {
+              "title": "Romanos 3 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Ro3"
+            },
+            {
+              "title": "Romanos 7 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Ro7"
+            },
+            {
+              "title": "Romanos 8 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Ro8"
+            },
+            {
               "title": "Romanos 14 · Reina-Valera 1909",
               "url": "../sn-006/capitulos.html#Ro14"
             },
@@ -12078,6 +12151,18 @@ window.SN_STUDIES = {
               "url": "../sn-006/capitulos.html#Ga2"
             },
             {
+              "title": "Gálatas 3 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Ga3"
+            },
+            {
+              "title": "Gálatas 5 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Ga5"
+            },
+            {
+              "title": "Efesios 2 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Ef2"
+            },
+            {
               "title": "Colosenses 2 · Reina-Valera 1909",
               "url": "../sn-006/capitulos.html#Col2"
             },
@@ -12086,8 +12171,20 @@ window.SN_STUDIES = {
               "url": "../sn-006/capitulos.html#1Ti4"
             },
             {
+              "title": "Hebreos 8 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#He8"
+            },
+            {
               "title": "Hebreos 9 · Reina-Valera 1909",
               "url": "../sn-006/capitulos.html#He9"
+            },
+            {
+              "title": "1 Pedro 1 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#1P1"
+            },
+            {
+              "title": "1 Pedro 2 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#1P2"
             }
           ]
         },
@@ -12100,6 +12197,26 @@ window.SN_STUDIES = {
             "Alcance del análisis"
           ],
           "rows": [
+            [
+              "Mateo 5:17-20",
+              "17. No penséis que he venido para abrogar la ley ó los profetas: no he venido para abrogar, sino á cumplir.\n18. Porque de cierto os digo, que hasta que perezca el cielo y la tierra, ni una jota ni un tilde perecerá de la ley, hasta que todas las cosas sean hechas.\n19. De manera que cualquiera que infringiere uno de estos mandamientos muy pequeños, y así enseñare á los hombres, muy pequeño será llamado en el reino de los cielos: mas cualquiera que hiciere y enseñare, éste será llamado grande en el reino de los cielos.\n20. Porque os digo, que si vuestra justicia no fuere mayor que la de los escribas y de los Fariseos, no entraréis en el reino de los cielos.",
+              "Jesús niega haber venido a abolir la Ley y los Profetas y afirma que vino a cumplirlos; exige justicia superior. La expresión cumplir debe interpretarse en el desarrollo del Nuevo Testamento, sin identificarla de manera automática con abolición indiscriminada ni perpetuidad inalterada de cada disposición."
+            ],
+            [
+              "Mateo 15:1-9",
+              "1. ENTONCES llegaron á Jesús ciertos escribas y Fariseos de Jerusalem, diciendo:\n2. ¿Por qué tus discípulos traspasan la tradición de los ancianos? porque no se lavan las manos cuando comen pan.\n3. Y él respondiendo, les dijo: ¿Por qué también vosotros traspasáis el mandamiento de Dios por vuestra tradición?\n4. Porque Dios mandó, diciendo: Honra al padre y á la madre, y, El que maldijere al padre ó á la madre, muera de muerte.\n5. Mas vosotros decís: Cualquiera que dijere al padre ó á la madre: Es ya ofrenda mía á Dios todo aquello con que pudiera valerte;\n6. No deberá honrar á su padre ó á su madre con socorro. Así habéis invalidado el mandamiento de Dios por vuestra tradición.\n7. Hipócritas, bien profetizó de vosotros Isaías, diciendo:\n8. Este pueblo de labios me honra; mas su corazón lejos está de mí.\n9. Mas en vano me honran, enseñando doctrinas y mandamientos de hombres.",
+              "El paralelo sitúa el conflicto en el lavado de manos y en la autoridad de la tradición frente al mandato divino; la cita profética denuncia honra verbal sin fidelidad interior."
+            ],
+            [
+              "Mateo 15:10-14",
+              "10. Y llamando á sí las gentes, les dijo: Oid, y entended:\n11. No lo que entra en la boca contamina al hombre; mas lo que sale de la boca, esto contamina al hombre.\n12. Entonces llegándose sus discípulos, le dijeron: ¿Sabes que los Fariseos oyendo esta palabra se ofendieron?\n13. Mas respondiendo él, dijo: Toda planta que no plantó mi Padre celestial, será desarraigada.\n14. Dejadlos: son ciegos guías de ciegos; y si el ciego guiare al ciego, ambos caerán en el hoyo.",
+              "La enseñanza distingue lo ingerido de lo que sale de la boca; la reacción de los fariseos muestra el conflicto interpretativo. No menciona en este punto categorías zoológicas."
+            ],
+            [
+              "Mateo 15:15-20",
+              "15. Y respondiendo Pedro, le dijo: Decláranos esta parábola.\n16. Y Jesús dijo: ¿Aun también vosotros sois sin entendimiento?\n17. ¿No entendéis aún, que todo lo que entra en la boca, va al vientre, y es echado en la letrina?\n18. Mas lo que sale de la boca, del corazón sale; y esto contamina al hombre.\n19. Porque del corazón salen los malos pensamientos, muertes, adulterios, fornicaciones, hurtos, falsos testimonios, blasfemias.\n20. Estas cosas son las que contaminan al hombre: que comer con las manos por lavar no contamina al hombre.",
+              "Jesús explica que lo ingerido pasa por el vientre y que del corazón salen malas acciones. Mateo cierra expresamente con las manos no lavadas; no contiene la cláusula de Marcos 7:19 sobre todos los alimentos. El paralelo fija el contexto inicial sin anular la amplitud de Marcos."
+            ],
             [
               "Marcos 7:1-5",
               "1. Y SE juntaron á él los Fariseos, y algunos de los escribas, que habían venido de Jerusalem;\n2. Los cuales, viendo á algunos de sus discípulos comer pan con manos comunes, es á saber, no lavadas, los condenaban.\n3. (Porque los Fariseos y todos los Judíos, teniendo la tradición de los ancianos, si muchas veces no se lavan las manos, no comen.\n4. Y volviendo de la plaza, si no se lavaren, no comen. Y otras muchas cosas hay, que tomaron para guardar, como las lavaduras de los vasos de beber, y de los jarros, y de los vasos de metal, y de los lechos.)\n5. Y le preguntaron los Fariseos y los escribas: ¿Por qué tus discípulos no andan conforme á la tradición de los ancianos, sino que comen pan con manos comunes?",
@@ -12126,26 +12243,6 @@ window.SN_STUDIES = {
               "El corazón origina la lista de conductas que contaminan; el criterio moral es inequívoco. El discurso sobre alimentos es general, pero no nombra al cerdo y exige contrastar la aplicación con los demás textos del nuevo pacto."
             ],
             [
-              "Mateo 15:1-9",
-              "1. ENTONCES llegaron á Jesús ciertos escribas y Fariseos de Jerusalem, diciendo:\n2. ¿Por qué tus discípulos traspasan la tradición de los ancianos? porque no se lavan las manos cuando comen pan.\n3. Y él respondiendo, les dijo: ¿Por qué también vosotros traspasáis el mandamiento de Dios por vuestra tradición?\n4. Porque Dios mandó, diciendo: Honra al padre y á la madre, y, El que maldijere al padre ó á la madre, muera de muerte.\n5. Mas vosotros decís: Cualquiera que dijere al padre ó á la madre: Es ya ofrenda mía á Dios todo aquello con que pudiera valerte;\n6. No deberá honrar á su padre ó á su madre con socorro. Así habéis invalidado el mandamiento de Dios por vuestra tradición.\n7. Hipócritas, bien profetizó de vosotros Isaías, diciendo:\n8. Este pueblo de labios me honra; mas su corazón lejos está de mí.\n9. Mas en vano me honran, enseñando doctrinas y mandamientos de hombres.",
-              "El paralelo sitúa el conflicto en el lavado de manos y en la autoridad de la tradición frente al mandato divino; la cita profética denuncia honra verbal sin fidelidad interior."
-            ],
-            [
-              "Mateo 15:10-14",
-              "10. Y llamando á sí las gentes, les dijo: Oid, y entended:\n11. No lo que entra en la boca contamina al hombre; mas lo que sale de la boca, esto contamina al hombre.\n12. Entonces llegándose sus discípulos, le dijeron: ¿Sabes que los Fariseos oyendo esta palabra se ofendieron?\n13. Mas respondiendo él, dijo: Toda planta que no plantó mi Padre celestial, será desarraigada.\n14. Dejadlos: son ciegos guías de ciegos; y si el ciego guiare al ciego, ambos caerán en el hoyo.",
-              "La enseñanza distingue lo ingerido de lo que sale de la boca; la reacción de los fariseos muestra el conflicto interpretativo. No menciona en este punto categorías zoológicas."
-            ],
-            [
-              "Mateo 15:15-20",
-              "15. Y respondiendo Pedro, le dijo: Decláranos esta parábola.\n16. Y Jesús dijo: ¿Aun también vosotros sois sin entendimiento?\n17. ¿No entendéis aún, que todo lo que entra en la boca, va al vientre, y es echado en la letrina?\n18. Mas lo que sale de la boca, del corazón sale; y esto contamina al hombre.\n19. Porque del corazón salen los malos pensamientos, muertes, adulterios, fornicaciones, hurtos, falsos testimonios, blasfemias.\n20. Estas cosas son las que contaminan al hombre: que comer con las manos por lavar no contamina al hombre.",
-              "Jesús explica que lo ingerido pasa por el vientre y que del corazón salen malas acciones. Mateo cierra expresamente con las manos no lavadas; no contiene la cláusula de Marcos 7:19 sobre todos los alimentos. El paralelo fija el contexto inicial sin anular la amplitud de Marcos."
-            ],
-            [
-              "Mateo 5:17-20",
-              "17. No penséis que he venido para abrogar la ley ó los profetas: no he venido para abrogar, sino á cumplir.\n18. Porque de cierto os digo, que hasta que perezca el cielo y la tierra, ni una jota ni un tilde perecerá de la ley, hasta que todas las cosas sean hechas.\n19. De manera que cualquiera que infringiere uno de estos mandamientos muy pequeños, y así enseñare á los hombres, muy pequeño será llamado en el reino de los cielos: mas cualquiera que hiciere y enseñare, éste será llamado grande en el reino de los cielos.\n20. Porque os digo, que si vuestra justicia no fuere mayor que la de los escribas y de los Fariseos, no entraréis en el reino de los cielos.",
-              "Jesús niega haber venido a abolir la Ley y los Profetas y afirma que vino a cumplirlos; exige justicia superior. La expresión cumplir debe interpretarse en el desarrollo del Nuevo Testamento, sin identificarla de manera automática con abolición indiscriminada ni perpetuidad inalterada de cada disposición."
-            ],
-            [
               "Hechos 10:9-16",
               "9. Y al día siguiente, yendo ellos su camino, y llegando cerca de la ciudad, Pedro subió á la azotea á orar, cerca de la hora de sexta;\n10. Y aconteció que le vino una grande hambre, y quiso comer; pero mientras disponían, sobrevínole un éxtasis;\n11. Y vió el cielo abierto, y que descendía un vaso, como un gran lienzo, que atado de los cuatro cabos era bajado á la tierra;\n12. En el cual había de todos los animales cuadrúpedos de la tierra, y reptiles, y aves del cielo.\n13. Y le vino una voz: Levántate, Pedro, mata y come.\n14. Entonces Pedro dijo: Señor, no; porque ninguna cosa común é inmunda he comido jamás.\n15. Y volvió la voz hacia él la segunda vez: Lo que Dios limpió, no lo llames tú común.\n16. Y esto fué hecho por tres veces; y el vaso volvió á ser recogido en el cielo.",
               "Pedro ve animales diversos y recibe un mandato de matar y comer; rechaza lo común e inmundo. La voz le prohíbe llamar común lo purificado por Dios. La visión recurre a categorías alimentarias reales, pero no enumera cerdo ni registra que Pedro coma alguno."
@@ -12164,6 +12261,11 @@ window.SN_STUDIES = {
               "Hechos 10:34-35",
               "34. Entonces Pedro, abriendo su boca, dijo: Por verdad hallo que Dios no hace acepción de personas;\n35. Sino que de cualquiera nación que le teme y obra justicia, se agrada.",
               "Pedro reconoce la ausencia de acepción de personas y que Dios recibe a quienes le temen y practican justicia en toda nación. El argumento explica la inclusión gentil; no presenta la conducta como sustituto de la fe."
+            ],
+            [
+              "Hechos 10:36-43",
+              "36. Envió palabra Dios á los hijos de Israel, anunciando la paz por Jesucristo; éste es el Señor de todos.\n37. Vosotros sabéis lo que fué divulgado por toda Judea; comenzando desde Galilea después del bautismo que Juan predicó,\n38. Cuanto á Jesús de Nazaret; cómo le ungió Dios de Espíritu Santo y de potencia; el cual anduvo haciendo bienes, y sanando á todos los oprimidos del diablo; porque Dios era con él.\n39. Y nosotros somos testigos de todas las cosas que hizo en la tierra de Judea, y en Jerusalem; al cual mataron colgándole en un madero.\n40. A éste levantó Dios al tercer día, é hizo que apareciese manifiesto,\n41. No á todo el pueblo, sino á los testigos que Dios antes había ordenado, es á saber, á nosotros que comimos y bebimos con él, después que resucitó de los muertos.\n42. Y nos mandó que predicásemos al pueblo, y testificásemos que él es el que Dios ha puesto por Juez de vivos y muertos.\n43. A éste dan testimonio todos los profetas, de que todos los que en él creyeren, recibirán perdón de pecados por su nombre.",
+              "El discurso de Pedro centra la visita en Jesús, su obra, muerte, resurrección, testimonio apostólico y perdón para quien cree. La visión conduce al anuncio del evangelio a Cornelio y a su casa, no a un registro del menú. Refuerza la prioridad de la inclusión por la fe."
             ],
             [
               "Hechos 10:44-48",
@@ -12221,6 +12323,21 @@ window.SN_STUDIES = {
               "Los ancianos distinguen creyentes judíos celosos de la ley y la decisión ya remitida a creyentes gentiles. Pablo participa en un gesto de purificación para responder a rumores; v.25 reafirma las cuatro abstenciones. No convierte la práctica judía en requisito universal de los gentiles."
             ],
             [
+              "Romanos 3:21-31",
+              "21. Mas ahora, sin la ley, la justicia de Dios se ha manifestado, testificada por la ley y por los profetas:\n22. La justicia de Dios por la fe de Jesucristo, para todos los que creen en él; porque no hay diferencia;\n23. Por cuanto todos pecaron, y están destituídos de la gloria de Dios;\n24. Siendo justificados gratuitamente por su gracia, por la redención que es en Cristo Jesús;\n25. Al cual Dios ha propuesto en propiciación por la fe en su sangre, para manifestación de su justicia, atento á haber pasado por alto, en su paciencia, los pecados pasados,\n26. Con la mira de manifestar su justicia en este tiempo: para que él sea el justo, y el que justifica al que es de la fe de Jesús.\n27. ¿Dónde pues está la jactancia? Es excluída. ¿Por cuál ley? ¿de las obras? No; mas por la ley de la fe.\n28. Así que, concluímos ser el hombre justificado por fe sin las obras de la ley.\n29. ¿Es Dios solamente Dios de los Judíos? ¿No es también Dios de los Gentiles? Cierto, también de los Gentiles.\n30. Porque uno es Dios, el cual justificará por la fe la circuncisión, y por medio de la fe la incircuncisión.\n31. ¿Luego deshacemos la ley por la fe? En ninguna manera; antes establecemos la ley.",
+              "La justicia de Dios se manifiesta aparte de la ley y es atestiguada por la ley y los profetas; todos pecaron y la justificación se recibe por la fe. Pablo afirma que la fe no invalida sino establece la ley. El argumento reconoce su testimonio y función, sin declarar aquí la continuidad de cada estipulación alimentaria."
+            ],
+            [
+              "Romanos 7:1-6",
+              "1. ¿IGNORÁIS, hermanos, (porque hablo con los que saben la ley) que la ley se enseñorea del hombre entre tanto que vive?\n2. Porque la mujer que está sujeta á marido, mientras el marido vive está obligada á la ley; mas muerto el marido, libre es de la ley del marido.\n3. Así que, viviendo el marido, se llamará adúltera si fuere de otro varón; mas si su marido muriere, es libre de la ley; de tal manera que no será adúltera si fuere de otro marido.\n4. Así también vosotros, hermanos míos, estáis muertos á la ley por el cuerpo de Cristo, para que seáis de otro, á saber, del que resucitó de los muertos, á fin de que fructifiquemos á Dios.\n5. Porque mientras estábamos en la carne, los afectos de los pecados que eran por la ley, obraban en nuestros miembros fructificando para muerte.\n6. Mas ahora estamos libres de la ley, habiendo muerto á aquella en la cual estábamos detenidos, para que sirvamos en novedad de espíritu, y no en vejez de letra.",
+              "La analogía matrimonial explica un cambio en la relación con la ley mediante la muerte de Cristo: morir a la ley para pertenecer al resucitado y servir en novedad de espíritu. No propone libertinaje ni declara mala la ley; el alcance de las normas se interpreta en esa relación nueva."
+            ],
+            [
+              "Romanos 8:1-4",
+              "1. AHORA pues, ninguna condenación hay para los que están en Cristo Jesús, los que no andan conforme á la carne, mas conforme al espíritu.\n2. Porque la ley del Espíritu de vida en Cristo Jesús me ha librado de la ley del pecado y de la muerte.\n3. Porque lo que era imposible á la ley, por cuanto era débil por la carne, Dios enviando á su Hijo en semejanza de carne de pecado, y á causa del pecado, condenó al pecado en la carne;\n4. Para que la justicia de la ley fuese cumplida en nosotros, que no andamos conforme á la carne, mas conforme al espíritu.",
+              "La ausencia de condenación para quienes están en Cristo se relaciona con la acción divina frente al pecado y el cumplimiento de la justa exigencia de la ley en quienes caminan conforme al Espíritu. No identifica el cumplimiento con la restauración del catálogo de especies, ni elimina la exigencia de una vida santa."
+            ],
+            [
               "Romanos 14:1-6",
               "1. RECIBID al flaco en la fe, pero no para contiendas de disputas.\n2. Porque uno cree que se ha de comer de todas cosas: otro que es débil, come legumbres.\n3. El que come, no menosprecie al que no come: y el que no come, no juzgue al que come; porque Dios le ha levantado.\n4. ¿Tú quién eres que juzgas al siervo ajeno? para su señor está en pie, ó cae: mas se afirmará; que poderoso es el Señor para afirmarle.\n5. Uno hace diferencia entre día y día; otro juzga iguales todos los días. Cada uno esté asegurado en su ánimo.\n6. El que hace caso del día, hácelo para el Señor: y el que no hace caso del día, no lo hace para el Señor. El que come, come para el Señor, porque da gracias á Dios; y el que no come, no come para el Señor, y da gracias á Dios.",
               "Una persona come de todo y otra verduras; Pablo ordena recibir al débil y prohíbe desprecio y juicio mutuos. Los días y los alimentos se relacionan con convicciones ante el Señor. No identifica con certeza las causas ni una carne particular."
@@ -12251,6 +12368,11 @@ window.SN_STUDIES = {
               "La conciencia de algunos se contamina por su relación previa con el ídolo; la comida no mejora ni empeora la posición ante Dios. Pablo exige no convertir la libertad en tropiezo y renunciar a comer si perjudica al hermano. El texto no es una clasificación de especies."
             ],
             [
+              "1 Corintios 10:1-13",
+              "1. PORQUE no quiero, hermanos, que ignoréis que nuestros padres todos estuvieron bajo la nube, y todos pasaron la mar;\n2. Y todos en Moisés fueron bautizados en la nube y en la mar;\n3. Y todos comieron la misma vianda espiritual;\n4. Y todos bebieron la misma bebida espiritual; porque bebían de la piedra espiritual que los seguía, y la piedra era Cristo:\n5. Mas de muchos de ellos no se agradó Dios; por lo cual fueron postrados en el desierto.\n6. Empero estas cosas fueron en figura de nosotros, para que no codiciemos cosas malas, como ellos codiciaron.\n7. Ni seáis honradores de ídolos, como algunos de ellos; según está escrito: Sentóse el pueblo á comer y á beber, y se levantaron á jugar.\n8. Ni forniquemos, como algunos de ellos fornicaron, y cayeron en un día veinte y tres mil.\n9. Ni tentemos á Cristo, como también algunos de ellos le tentaron, y perecieron por las serpientes.\n10. Ni murmuréis, como algunos de ellos murmuraron, y perecieron por el destructor.\n11. Y estas cosas les acontecieron en figura; y son escritas para nuestra admonición, en quienes los fines de los siglos han parado.\n12. Así que, el que piensa estar firme, mire no caiga.\n13. No os ha tomado tentación, sino humana: mas fiel es Dios, que no os dejará ser tentados más de lo que podéis llevar; antes dará también juntamente con la tentación la salida, para que podáis aguantar.",
+              "Pablo emplea los sucesos de Israel como ejemplos para la comunidad cristiana. Recuerda idolatría, deseos desordenados, inmoralidad y desobediencia; advierte contra la presunción. La ley y la historia de Israel conservan valor instructivo, pero la recepción tipológica no significa trasladar toda disposición cultual a los creyentes."
+            ],
+            [
               "1 Corintios 10:14-22",
               "14. Por tanto, amados míos, huid de la idolatría.\n15. Como á sabios hablo; juzgad vosotros lo que digo.\n16. La copa de bendición que bendecimos, ¿no es la comunión de la sangre de Cristo? El pan que partimos, ¿no es la comunión del cuerpo de Cristo?\n17. Porque un pan, es que muchos somos un cuerpo; pues todos participamos de aquel un pan.\n18. Mirad á Israel según la carne: los que comen de los sacrificios ¿no son partícipes con el altar?\n19. ¿Qué pues digo? ¿Que el ídolo es algo? ¿ó que sea algo lo que es sacrificado á los ídolos?\n20. Antes digo que lo que los Gentiles sacrifican, á los demonios lo sacrifican, y no á Dios: y no querría que vosotros fueseis partícipes con los demonios.\n21. No podéis beber la copa del Señor, y la copa de los demonios: no podéis ser partícipes de la mesa del Señor, y de la mesa de los demonios.\n22. ¿O provocaremos á celo al Señor? ¿Somos más fuertes que él?",
               "La participación en la mesa del Señor es incompatible con la participación cultual idolátrica: Pablo distingue la carne como alimento del acto de comunión religiosa. El mandato de huir de la idolatría excluye interpretar todo como licencia irrestricta."
@@ -12269,6 +12391,51 @@ window.SN_STUDIES = {
               "Gálatas 2:11-16",
               "11. Empero viniendo Pedro á Antioquía, le resistí en la cara, porque era de condenar.\n12. Porque antes que viniesen unos de parte de Jacobo, comía con los Gentiles; mas después que vinieron, se retraía y apartaba, teniendo miedo de los que eran de la circuncisión.\n13. Y á su disimulación consentían también los otros Judíos; de tal manera que aun Bernabé fué también llevado de ellos en su simulación.\n14. Mas cuando vi que no andaban derechamente conforme á la verdad del evangelio, dije á Pedro delante de todos: Si tú, siendo Judío, vives como los Gentiles y no como Judío, ¿por qué constriñes á los Gentiles á judaizar?\n15. Nosotros Judíos naturales, y no pecadores de los Gentiles,\n16. Sabiendo que el hombre no es justificado por las obras de la ley, sino por la fe de Jesucristo, nosotros también hemos creído en Jesucristo, para que fuésemos justificados por la fe de Cristo, y no por las obras de la ley; por cuanto por las obras de la ley ninguna carne será justificada.",
               "Pedro comía con los gentiles hasta retirarse por temor al grupo de la circuncisión; Pablo denuncia la incoherencia y la presión de judaizar, vinculándolas con la justificación por fe y no por obras de ley. El texto no informa qué alimentos se servían."
+            ],
+            [
+              "Gálatas 2:17-21",
+              "17. Y si buscando nosotros ser justificados en Cristo, también nosotros somos hallados pecadores, ¿es por eso Cristo ministro de pecado? En ninguna manera.\n18. Porque si las cosas que destruí, las mismas vuelvo á edificar, transgresor me hago.\n19. Porque yo por la ley soy muerto á la ley, para vivir á Dios.\n20. Con Cristo estoy juntamente crucificado, y vivo, no ya yo, mas vive Cristo en mí: y lo que ahora vivo en la carne, lo vivo en la fe del Hijo de Dios, el cual me amó, y se entregó á sí mismo por mí.\n21. No desecho la gracia de Dios: porque si por la ley fuese la justicia, entonces por demás murió Cristo.",
+              "Pablo vincula la justificación en Cristo con morir a la ley para vivir para Dios y rechaza hacer de la ley el medio de justicia. El argumento explica por qué las distinciones de mesa no deben establecer superioridad o exigir una condición adicional para la justificación."
+            ],
+            [
+              "Gálatas 3:10-14",
+              "10. Porque todos los que son de las obras de la ley, están bajo de maldición. Porque escrito está: Maldito todo aquel que no permaneciere en todas las cosas que están escritas en el libro de la ley, para hacerlas.\n11. Mas por cuanto por la ley ninguno se justifica para con Dios, queda manifiesto: Que el justo por la fe vivirá.\n12. La ley también no es de la fe; sino, El hombre que los hiciere, vivirá en ellos.\n13. Cristo nos redimió de la maldición de la ley, hecho por nosotros maldición; (porque está escrito: Maldito cualquiera que es colgado en madero:)\n14. Para que la bendición de Abraham fuese sobre los Gentiles en Cristo Jesús; para que por la fe recibamos la promesa del Espíritu.",
+              "Pablo cita la maldición por no cumplir lo escrito en la ley y presenta a Cristo como quien redime de esa maldición para que la bendición de Abraham alcance a los gentiles y se reciba el Espíritu por la fe. No equivale a negar la santidad de Dios ni permite seleccionar una sola norma como medio de justificación."
+            ],
+            [
+              "Gálatas 3:15-18",
+              "15. Hermanos, hablo como hombre: Aunque un pacto sea de hombre, con todo, siendo confirmado, nadie lo cancela, ó le añade.\n16. A Abraham fueron hechas las promesas, y á su simiente. No dice: Y á las simientes, como de muchos; sino como de uno: Y á tu simiente, la cual es Cristo.\n17. Esto pues digo: Que el contrato confirmado de Dios para con Cristo, la ley que fué hecha cuatrocientos treinta años después, no lo abroga, para invalidar la promesa.\n18. Porque si la herencia es por la ley, ya no es por la promesa: empero Dios por la promesa hizo la donación á Abraham.",
+              "La anterioridad de la promesa a Abraham respecto de la ley posterior sostiene la primacía de la promesa. La herencia no se redefine por la ley entregada más tarde. No es una declaración específica sobre especies alimentarias, pero delimita la función pactual de la ley."
+            ],
+            [
+              "Gálatas 3:19-25",
+              "19. ¿Pues de qué sirve la ley? Fué puesta por causa de las rebeliones, hasta que viniese la simiente á quien fué hecha la promesa, ordenada aquélla por los ángeles en la mano de un mediador.\n20. Y el mediador no es de uno, pero Dios es uno.\n21. ¿Luego la ley es contra las promesas de Dios? En ninguna manera: porque si la ley dada pudiera vivificar, la justicia fuera verdaderamente por la ley.\n22. Mas encerró la Escritura todo bajo pecado, para que la promesa fuese dada á los creyentes por la fe de Jesucristo.\n23. Empero antes que viniese la fe, estábamos guardados bajo la ley, encerrados para aquella fe que había de ser descubierta.\n24. De manera que la ley nuestro ayo fué para llevarnos á Cristo, para que fuésemos justificados por la fe.\n25. Mas venida la fe, ya no estamos bajo ayo;",
+              "La ley se describe en relación con las transgresiones y la llegada de la descendencia prometida; su papel de ayo se distingue de la condición posterior a la fe. El sentido temporal afecta su función dentro del argumento, sin convertir todos los mandatos antiguos en irrelevantes ni dispensar del amor y la obediencia a Dios."
+            ],
+            [
+              "Gálatas 3:26-29",
+              "26. Porque todos sois hijos de Dios por la fe en Cristo Jesús.\n27. Porque todos los que habéis sido bautizados en Cristo, de Cristo estáis vestidos.\n28. No hay Judío, ni Griego; no hay siervo, ni libre; no hay varón, ni hembra: porque todos vosotros sois uno en Cristo Jesús.\n29. Y si vosotros sois de Cristo, ciertamente la simiente de Abraham sois, y conforme á la promesa los herederos.",
+              "Los creyentes son hijos de Dios por la fe en Cristo y uno en él; pertenecen a la descendencia de Abraham en relación con la promesa. La igualdad de pertenencia no borra toda diferencia cultural, pero impide hacer de una identidad étnica o práctica alimentaria el fundamento de filiación."
+            ],
+            [
+              "Gálatas 5:1-6",
+              "1. ESTAD, pues, firmes en la libertad con que Cristo nos hizo libres, y no volváis otra vez á ser presos en el yugo de servidumbre.\n2. He aquí yo Pablo os digo, que si os circuncidareis, Cristo no os aprovechará nada.\n3. Y otra vez vuelvo á protestar á todo hombre que se circuncidare, que está obligado á hacer toda la ley.\n4. Vacíos sois de Cristo los que por la ley os justificáis; de la gracia habéis caído.\n5. Porque nosotros por el Espíritu esperamos la esperanza de la justicia por la fe.\n6. Porque en Cristo Jesús ni la circuncisión vale algo, ni la incircuncisión; sino la fe que obra por la caridad.",
+              "La circuncisión asumida como obligación justificadora compromete a cumplir toda la ley; Pablo contrapone confiar en la ley para justificarse y la fe activa por amor. El caso no trata directamente del cerdo, pero muestra el peligro de imponer selectivamente una estipulación mosaica como condición de justicia."
+            ],
+            [
+              "Gálatas 5:13-15",
+              "13. Porque vosotros, hermanos, á libertad habéis sido llamados; solamente que no uséis la libertad como ocasión á la carne, sino servíos por amor los unos á los otros.\n14. Porque toda la ley en aquesta sola palabra se cumple: Amarás á tu prójimo como á ti mismo.\n15. Y si os mordéis y os coméis los unos á los otros, mirad que también no os consumáis los unos á los otros.",
+              "La libertad cristiana no es ocasión para la carne; el servicio mutuo por amor y el amor al prójimo condensan la exigencia de la ley en este contexto. No se confunde libertad con egoísmo, desprecio de la conciencia ajena ni participación idolátrica."
+            ],
+            [
+              "Efesios 2:11-18",
+              "11. Por tanto, acordaos que en otro tiempo vosotros los Gentiles en la carne, que erais llamados incircuncisión por la que se llama circuncisión, hecha con mano en la carne;\n12. Que en aquel tiempo estabais sin Cristo, alejados de la república de Israel, y extranjeros á los pactos de la promesa, sin esperanza y sin Dios en el mundo.\n13. Mas ahora en Cristo Jesús, vosotros que en otro tiempo estabais lejos, habéis sido hechos cercanos por la sangre de Cristo.\n14. Porque él es nuestra paz, que de ambos hizo uno, derribando la pared intermedia de separación;\n15. Dirimiendo en su carne las enemistades, la ley de los mandamientos en orden á ritos, para edificar en sí mismo los dos en un nuevo hombre, haciendo la paz,\n16. Y reconciliar por la cruz con Dios á ambos en un mismo cuerpo, matando en ella las enemistades.\n17. Y vino, y anunció la paz á vosotros que estabais lejos, y á los que estaban cerca:\n18. Que por él los unos y los otros tenemos entrada por un mismo Espíritu al Padre.",
+              "Cristo es la paz entre quienes estaban separados, crea una nueva humanidad y reconcilia a ambos mediante la cruz; el texto relaciona la separación con la ley de mandamientos en ordenanzas. Su finalidad es la reconciliación, no una lista detallada de normas vigentes o abolidas."
+            ],
+            [
+              "Efesios 2:19-22",
+              "19. Así que ya no sois extranjeros ni advenedizos, sino juntamente ciudadanos con los santos, y domésticos de Dios;\n20. Edificados sobre el fundamento de los apóstoles y profetas, siendo la principal piedra del ángulo Jesucristo mismo;\n21. En el cual, compaginado todo el edificio, va creciendo para ser un templo santo en el Señor:\n22. En el cual vosotros también sois juntamente edificados, para morada de Dios en Espíritu.",
+              "Los gentiles ya no son extranjeros sino conciudadanos y miembros de la familia de Dios, edificados como templo santo. La santidad y pertenencia permanecen, ahora expresadas en una comunidad unida en Cristo; no se establece una mesa separada por especies como condición de pertenencia."
             ],
             [
               "Colosenses 2:8-15",
@@ -12291,6 +12458,11 @@ window.SN_STUDIES = {
               "La advertencia contra doctrinas engañosas incluye prohibición de matrimonio y abstención de alimentos creados para recibirse con gratitud. La creación es buena y el alimento es santificado por palabra divina y oración. El texto no obliga a comer toda especie ni legitima sustancias peligrosas; el dominio de alimentos y la objeción sobre qué se considera alimento se examinan con los demás textos."
             ],
             [
+              "Hebreos 8:6-13",
+              "6. Mas ahora tanto mejor ministerio es el suyo, cuanto es mediador de un mejor pacto, el cual ha sido formado sobre mejores promesas.\n7. Porque si aquel primero fuera sin falta, cierto no se hubiera procurado lugar de segundo.\n8. Porque reprendiéndolos dice: He aquí vienen días, dice el Señor, y consumaré para con la casa de Israel y para con la casa de Judá un nuevo pacto;\n9. No como el pacto que hice con sus padres el día que los tomé por la mano para sacarlos de la tierra de Egipto: porque ellos no permanecieron en mi pacto, y yo los menosprecié, dice el Señor.\n10. Por lo cual, este es el pacto que ordenaré á la casa de Israel después de aquellos días, dice el Señor: Daré mis leyes en el alma de ellos, y sobre el corazón de ellos las escribiré; y seré á ellos por Dios, y ellos me serán á mí por pueblo:\n11. Y ninguno enseñará á su prójimo, ni ninguno á su hermano, diciendo: Conoce al Señor: porque todos me conocerán, desde el menor de ellos hasta el mayor.\n12. Porque seré propicio á sus injusticias, y de sus pecados y de sus iniquidades no me acordaré más.\n13. Diciendo, Nuevo pacto, dió por viejo al primero; y lo que es dado por viejo y se envejece, cerca está de desvanecerse.",
+              "El ministerio de Jesús se describe como mediación de un pacto mejor; la cita extensa de Jeremías 31 afirma la inscripción interior de las leyes y el perdón, mientras el v.13 contrapone nuevo y antiguo pacto. El contraste recae sobre la relación pactual, no sobre el valor de la Escritura antigua como testimonio. Debe leerse con Hebreos 9:9-15, que trata ordenanzas cultuales y purificación."
+            ],
+            [
               "Hebreos 9:1-8",
               "1. TENÍA empero también el primer pacto reglamentos del culto, y santuario mundano.\n2. Porque el tabernáculo fué hecho: el primero, en que estaban las lámparas, y la mesa, y los panes de la proposición; lo que llaman el Santuario.\n3. Tras el segundo velo estaba el tabernáculo, que llaman el Lugar Santísimo;\n4. El cual tenía un incensario de oro, y el arca del pacto cubierta de todas partes alrededor de oro; en la que estaba una urna de oro que contenía el maná, y la vara de Aarón que reverdeció, y las tablas del pacto;\n5. Y sobre ella los querubines de gloria que cubrían el propiciatorio; de las cuales cosas no se puede ahora hablar en particular.\n6. Y estas cosas así ordenadas, en el primer tabernáculo siempre entraban los sacerdotes para hacer los oficios del culto;\n7. Mas en el segundo, sólo el pontífice una vez en el año, no sin sangre, la cual ofrece por sí mismo, y por los pecados de ignorancia del pueblo:\n8. Dando en esto á entender el Espíritu Santo, que aun no estaba descubierto el camino para el santuario, entre tanto que el primer tabernáculo estuviese en pie.",
               "Se describen las ordenanzas y el mobiliario del primer pacto, el acceso diferenciado y el ministerio sacerdotal. El Espíritu indica que el camino al santuario no se manifiesta mientras subsiste la primera tienda; es un argumento cultual, no un tratado aislado sobre dieta."
@@ -12304,6 +12476,16 @@ window.SN_STUDIES = {
               "Hebreos 9:11-15",
               "11. Mas estando ya presente Cristo, pontífice de los bienes que habían de venir, por el más amplio y más perfecto tabernáculo, no hecho de manos, es á saber, no de esta creación;\n12. Y no por sangre de machos cabríos ni de becerros, mas por su propia sangre, entró una sola vez en el santuario, habiendo obtenido eterna redención.\n13. Porque si la sangre de los toros y de los machos cabríos, y la ceniza de la becerra, rociada á los inmundos, santifica para la purificación de la carne,\n14. ¿Cuánto más la sangre de Cristo, el cual por el Espíritu eterno se ofreció á sí mismo sin mancha á Dios, limpiará vuestras conciencias de las obras de muerte para que sirváis al Dios vivo?\n15. Así que, por eso es mediador del nuevo testamento, para que interviniendo muerte para la remisión de las rebeliones que había bajo del primer testamento, los que son llamados reciban la promesa de la herencia eterna.",
               "Cristo entra con su propia sangre, obtiene redención y limpia la conciencia para servir a Dios; es mediador del nuevo pacto. El contraste esclarece el carácter provisional de las disposiciones cultuales de vv.9-10, sin resolver cada precepto por una sola etiqueta."
+            ],
+            [
+              "1 Pedro 1:13-16",
+              "13. Por lo cual, teniendo los lomos de vuestro entendimiento ceñidos, con templanza, esperad perfectamente en la gracia que os es presentada cuando Jesucristo os es manifestado:\n14. Como hijos obedientes, no conformándoos con los deseos que antes teníais estando en vuestra ignorancia;\n15. Sino como aquel que os ha llamado es santo, sed también vosotros santos en toda conversación:\n16. Porque escrito está: Sed santos, porque yo soy santo.",
+              "La exhortación a la esperanza, obediencia y santidad de toda conducta reutiliza la fórmula levítica de la santidad divina. El principio se reafirma para la comunidad cristiana; la unidad no enumera las especies de Levítico 11 ni ordena restablecerlas. Su silencio aislado no basta para demostrar derogación."
+            ],
+            [
+              "1 Pedro 2:9-10",
+              "9. Mas vosotros sois linaje escogido, real sacerdocio, gente santa, pueblo adquirido, para que anunciéis las virtudes de aquel que os ha llamado de las tinieblas á su luz admirable:\n10. Vosotros, que en el tiempo pasado no erais pueblo, mas ahora sois pueblo de Dios; que en el tiempo pasado no habíais alcanzado misericordia, mas ahora habéis alcanzado misericordia.",
+              "La comunidad recibe lenguaje de linaje escogido, sacerdocio real y nación santa, en correspondencia con Éxodo 19:5-6. La misión de anunciar las virtudes de Dios y la recepción de misericordia expresan pertenencia; no se formula una obligación alimentaria como señal de acceso."
             ]
           ]
         }
@@ -12596,6 +12778,33 @@ window.SN_STUDIES = {
               "url": "https://www.newadvent.org/fathers/01283.htm"
             }
           ]
+        },
+        {
+          "kind": "text",
+          "label": "Alcance del contraste hermenéutico",
+          "text": "Los capítulos adicionales se recuperaron del corpus público Reina-Valera 1909 ya utilizado en la investigación. Se contrastaron de forma selectiva las discusiones académicas sobre Mateo 5:17 y el trasfondo del decreto apostólico, sin identificar sus propuestas con un dictamen bíblico. En el trabajo de Taylor se consultó el resumen público; no se afirma lectura íntegra del artículo restringido."
+        },
+        {
+          "kind": "links",
+          "label": "Fuentes complementarias para continuidad y cumplimiento",
+          "items": [
+            {
+              "title": "Reina-Valera 1909 · USFM de dominio público, revisión fijada",
+              "url": "https://github.com/BibleAquifer/ReinaValera1909/tree/84a071324be17c7c66db17dd204d7804e66d728b/spa/usfm"
+            },
+            {
+              "title": "P. la G. du Toit (2018) · The fulfilment of the law according to Matthew 5:17, resumen académico",
+              "url": "https://journals.ufs.ac.za/index.php/at/article/view/3677"
+            },
+            {
+              "title": "Justin Taylor (2001) · The Jerusalem Decrees and the Incident at Antioch, resumen académico",
+              "url": "https://doi.org/10.1017/S0028688501000224"
+            },
+            {
+              "title": "Levítico 11:44 y 1 Pedro 1:16 · comparación de referencias textuales",
+              "url": "https://www.biblegateway.com/passage/?search=Leviticus+11%3A44%2C1+Peter+1%3A16&version=ESV"
+            }
+          ]
         }
       ],
       "linguistic": [
@@ -12792,50 +13001,6 @@ window.SN_STUDIES = {
           ],
           "rows": [
             [
-              "Levítico 11:1-2",
-              "La fórmula de revelación identifica a YHWH como legislador, a Moisés y Aarón como mediadores y a los hijos de Israel como destinatarios inmediatos."
-            ],
-            [
-              "Levítico 11:3-6",
-              "La autorización para comer animales terrestres combina pezuña partida y rumia; los ejemplos que reúnen solo una condición quedan excluidos. La clasificación pertenece al lenguaje observacional antiguo, no a una taxonomía zoológica moderna."
-            ],
-            [
-              "Levítico 11:7-8",
-              "El cerdo tiene pezuña hendida, pero no rumia según la descripción legal; el texto declara su impureza para los destinatarios. Prohíbe comer la carne y tocar los cadáveres de estos animales; no formula una prohibición de tocar un cerdo vivo."
-            ],
-            [
-              "Levítico 11:24-28",
-              "El contacto con cadáveres genera impureza hasta la tarde; transportarlos exige lavado de ropa. La consecuencia ritual especificada no equivale automáticamente a una condena moral o definitiva."
-            ],
-            [
-              "Levítico 11:39-43",
-              "Incluso el cadáver de un animal permitido produce impureza temporal en vv.39-40. Los vv.41-43 proscriben animales que se arrastran y la contaminación por ellos; la impureza del cadáver y la prohibición de una especie son dimensiones relacionadas, pero distintas."
-            ],
-            [
-              "Levítico 11:44-47",
-              "La motivación explícita es la santidad de YHWH, la salida de Egipto y el deber de distinguir lo comestible de lo no comestible. No se declara una justificación médica como fundamento de la norma."
-            ],
-            [
-              "Deuteronomio 14:1-3",
-              "La filiación y elección de Israel como pueblo santo y singular enmarcan las prohibiciones; v.3 introduce el principio de no comer cosa abominable. La segunda persona singular interpela colectivamente al pueblo."
-            ],
-            [
-              "Deuteronomio 14:4-8",
-              "Los animales domésticos y silvestres autorizados contrastan con los excluidos por la misma regla de Levítico; el cerdo se identifica por nombre, y se reiteran ambas prohibiciones, consumo y contacto con cadáveres."
-            ],
-            [
-              "Deuteronomio 14:21",
-              "El cadáver de un animal que murió puede entregarse al residente extranjero o venderse al forastero, mientras Israel no debe comerlo. Esta distinción refuerza el destinatario particular de esa disposición; no constituye permiso específico de comer cerdo ni exime a los extranjeros de toda ley."
-            ],
-            [
-              "Levítico 17:15-16",
-              "El natural y el extranjero que comen mortecino o animal despedazado deben lavar ropa y cuerpo y permanecen impuros hasta la tarde; omitir el lavado acarrea iniquidad. La normativa también alcanza extranjeros en situaciones concretas; no debe confundirse este régimen de purificación con la autorización de Dt 14:21."
-            ],
-            [
-              "Levítico 20:24-26",
-              "La separación de Israel de los otros pueblos fundamenta el mandato de distinguir animales limpios e inmundos. Los vv.24 y 26 enmarcan el v.25 con la identidad de un pueblo apartado para Dios; la norma es religiosa y pactual."
-            ],
-            [
               "Génesis 7:2",
               "Antes del Sinaí se distingue entre animales limpios y no limpios al disponer su entrada en el arca. El versículo no contiene una lista de especies ni una prohibición alimentaria expresa."
             ],
@@ -12848,20 +13013,44 @@ window.SN_STUDIES = {
               "Dios bendice a Noé y sus hijos, entrega los animales a su dominio y concede como alimento lo viviente que se mueve, con la restricción expresa de la carne con su vida, la sangre. El alcance general del permiso no debe negar la distinción de Gn 7–8 ni anticipar la solución de las obligaciones posteriores."
             ],
             [
-              "Isaías 65:2-5",
-              "La denuncia caracteriza a un pueblo rebelde mediante sacrificios en huertos, ofrendas sobre ladrillos, permanencia en sepulcros, consumo de carne de cerdo y alimentos impuros, junto con una pretensión de superior santidad. El cerdo es mencionado literalmente, no como metáfora ni como único motivo de juicio."
+              "Éxodo 19:3-6",
+              "El pacto sinaítico identifica a Israel como pueblo de propiedad peculiar, reino sacerdotal y nación santa, después de la liberación de Egipto. La relación entre pertenencia y obediencia es expresa; el llamado a la santidad no permite deducir por sí mismo la transferencia de cada estipulación del pacto."
             ],
             [
-              "Isaías 65:6-10",
-              "La retribución responde a las iniquidades propias y ancestrales, en particular a las prácticas cultuales; el contraste con los siervos y el remanente de Jacob y Judá sitúa la denuncia en la relación de Dios con su pueblo."
+              "Levítico 11:1-2",
+              "La fórmula de revelación identifica a YHWH como legislador, a Moisés y Aarón como mediadores y a los hijos de Israel como destinatarios inmediatos."
             ],
             [
-              "Isaías 66:15-17",
-              "El juicio alcanza a toda carne en vv.15-16; el v.17 identifica al grupo que se consagra y purifica para los huertos y consume cerdo, cosa detestable y ratón. La sentencia recae sobre los participantes descritos en conjunto; no se limita a una comida aislada ni declara indiferente la infracción alimentaria."
+              "Levítico 11:3-6",
+              "La autorización para comer animales terrestres combina pezuña partida y rumia; los ejemplos que reúnen solo una condición quedan excluidos. La clasificación pertenece al lenguaje observacional antiguo, no a una taxonomía zoológica moderna."
             ],
             [
-              "Isaías 66:18-24",
-              "El horizonte del pasaje incluye reunión de naciones, regreso de hermanos, lenguaje sacerdotal, nueva creación, adoración y juicio de los rebeldes. La amplitud escatológica no autoriza a trasladar selectivamente una disposición sin explicar cómo se relacionan todos estos elementos con el nuevo pacto."
+              "Levítico 11:7-8",
+              "El cerdo tiene pezuña hendida, pero no rumia según la descripción legal; el texto declara su impureza para los destinatarios. Prohíbe comer la carne y tocar los cadáveres de estos animales; no formula una prohibición de tocar un cerdo vivo."
+            ],
+            [
+              "Levítico 11:9-12",
+              "La distinción se aplica a los animales acuáticos: aletas y escamas son los criterios del permiso; lo que no los tiene es detestable para Israel. La clasificación no era exclusiva del cerdo. Una tesis de continuidad de las especies debe explicar el mismo criterio aplicado al conjunto."
+            ],
+            [
+              "Levítico 11:13-23",
+              "Se enumeran aves y animales alados prohibidos, con excepciones entre los seres que se desplazan sobre cuatro patas según la descripción antigua. La traducción antigua de nombres y categorías no equivale a una clasificación zoológica moderna. La variedad de restricciones confirma que el cerdo pertenece a un sistema amplio."
+            ],
+            [
+              "Levítico 11:24-28",
+              "El contacto con cadáveres genera impureza hasta la tarde; transportarlos exige lavado de ropa. La consecuencia ritual especificada no equivale automáticamente a una condena moral o definitiva."
+            ],
+            [
+              "Levítico 11:29-38",
+              "El contacto con cadáveres de pequeños animales genera impureza ritual y afecta objetos, recipientes y determinados alimentos o semillas según su condición. Se diferencian los procedimientos de purificación y las cosas que deben destruirse; estas reglas no se reducen a evitar comer ciertas especies."
+            ],
+            [
+              "Levítico 11:39-43",
+              "Incluso el cadáver de un animal permitido produce impureza temporal en vv.39-40. Los vv.41-43 proscriben animales que se arrastran y la contaminación por ellos; la impureza del cadáver y la prohibición de una especie son dimensiones relacionadas, pero distintas."
+            ],
+            [
+              "Levítico 11:44-47",
+              "La motivación explícita es la santidad de YHWH, la salida de Egipto y el deber de distinguir lo comestible de lo no comestible. No se declara una justificación médica como fundamento de la norma."
             ],
             [
               "Levítico 17:7-9",
@@ -12872,8 +13061,64 @@ window.SN_STUDIES = {
               "La prohibición del consumo de sangre alcanza al israelita y al extranjero residente; la vida de la carne y la función expiatoria de la sangre sobre el altar constituyen la razón declarada. El mandato de derramar y cubrir la sangre en la caza distingue el tratamiento de la sangre de la clasificación de especies. Su relación con Hechos 15:29 requiere examen pactual y no implica automáticamente trasladar todo Levítico 17."
             ],
             [
+              "Levítico 17:15-16",
+              "El natural y el extranjero que comen mortecino o animal despedazado deben lavar ropa y cuerpo y permanecen impuros hasta la tarde; omitir el lavado acarrea iniquidad. La normativa también alcanza extranjeros en situaciones concretas; no debe confundirse este régimen de purificación con la autorización de Dt 14:21."
+            ],
+            [
+              "Levítico 18:24-30",
+              "La contaminación de la tierra se vincula con las prácticas sexuales previamente enumeradas y la necesidad de que naturales y residentes extranjeros eviten las abominaciones. El paralelo con Hechos 15 es pertinente para la discusión de sus abstenciones, pero no demuestra una cita formal ni que todo el capítulo se reproduzca de manera idéntica."
+            ],
+            [
+              "Levítico 19:1-4",
+              "La santidad se dirige a toda la congregación y se expresa también en respeto a padres, sábado y rechazo de ídolos. La fórmula de santidad reaparece en 1 Pedro 1:16. Su repetición permite distinguir el fundamento moral de las normas y el modo concreto en que se prescribe su observancia."
+            ],
+            [
+              "Levítico 19:17-18",
+              "Se prohíben el odio, la venganza y el rencor; amar al prójimo es deber expreso. Gálatas 5:14 lo cita como síntesis de la ley. La continuidad del amor se confirma por recepción apostólica, sin inferir que cada regulación ritual tenga idéntica aplicación."
+            ],
+            [
+              "Levítico 20:24-26",
+              "La separación de Israel de los otros pueblos fundamenta el mandato de distinguir animales limpios e inmundos. Los vv.24 y 26 enmarcan el v.25 con la identidad de un pueblo apartado para Dios; la norma es religiosa y pactual."
+            ],
+            [
+              "Deuteronomio 14:1-3",
+              "La filiación y elección de Israel como pueblo santo y singular enmarcan las prohibiciones; v.3 introduce el principio de no comer cosa abominable. La segunda persona singular interpela colectivamente al pueblo."
+            ],
+            [
+              "Deuteronomio 14:4-8",
+              "Los animales domésticos y silvestres autorizados contrastan con los excluidos por la misma regla de Levítico; el cerdo se identifica por nombre, y se reiteran ambas prohibiciones, consumo y contacto con cadáveres."
+            ],
+            [
+              "Deuteronomio 14:9-20",
+              "Los animales acuáticos, las aves y los seres alados completan el catálogo. El permiso y la prohibición se formulan como distinciones de comestibilidad en Israel, no como una prohibición aislada del cerdo. En una lectura de continuidad deben explicarse de manera consistente las demás especies."
+            ],
+            [
+              "Deuteronomio 14:21",
+              "El cadáver de un animal que murió puede entregarse al residente extranjero o venderse al forastero, mientras Israel no debe comerlo. Esta distinción refuerza el destinatario particular de esa disposición; no constituye permiso específico de comer cerdo ni exime a los extranjeros de toda ley."
+            ],
+            [
+              "Isaías 65:2-5",
+              "La denuncia caracteriza a un pueblo rebelde mediante sacrificios en huertos, ofrendas sobre ladrillos, permanencia en sepulcros, consumo de carne de cerdo y alimentos impuros, junto con una pretensión de superior santidad. El cerdo es mencionado literalmente, no como metáfora ni como único motivo de juicio."
+            ],
+            [
+              "Isaías 65:6-10",
+              "La retribución responde a las iniquidades propias y ancestrales, en particular a las prácticas cultuales; el contraste con los siervos y el remanente de Jacob y Judá sitúa la denuncia en la relación de Dios con su pueblo."
+            ],
+            [
               "Isaías 66:1-4",
               "El contraste entre la majestad divina, el humilde que tiembla ante su palabra y el culto del rebelde estructura el pasaje. En el v.3, la sangre de cerdo figura en una comparación con una ofrenda inaceptable, junto con otros actos reprobados; no es una orden de consumir ni una descripción inequívoca de un sacrificio porcino efectivamente realizado. El v.4 identifica la desobediencia y la elección del mal como motivo del juicio."
+            ],
+            [
+              "Isaías 66:15-17",
+              "El juicio alcanza a toda carne en vv.15-16; el v.17 identifica al grupo que se consagra y purifica para los huertos y consume cerdo, cosa detestable y ratón. La sentencia recae sobre los participantes descritos en conjunto; no se limita a una comida aislada ni declara indiferente la infracción alimentaria."
+            ],
+            [
+              "Isaías 66:18-24",
+              "El horizonte del pasaje incluye reunión de naciones, regreso de hermanos, lenguaje sacerdotal, nueva creación, adoración y juicio de los rebeldes. La amplitud escatológica no autoriza a trasladar selectivamente una disposición sin explicar cómo se relacionan todos estos elementos con el nuevo pacto."
+            ],
+            [
+              "Jeremías 31:31-34",
+              "Dios promete un pacto nuevo con Israel y Judá, distinto del pacto que fue quebrantado. La ley escrita en el corazón, el conocimiento de Dios y el perdón constituyen el contenido explícito de la promesa. No reduce el nuevo pacto a ausencia de ley ni enumera qué especies seguirían prohibidas; Hebreos 8 aplica la promesa a la mediación de Cristo."
             ]
           ]
         },
@@ -12890,6 +13135,22 @@ window.SN_STUDIES = {
             "Resultado y límite"
           ],
           "rows": [
+            [
+              "Mateo 5:17-20",
+              "Jesús niega haber venido a abolir la Ley y los Profetas y afirma que vino a cumplirlos; exige justicia superior. La expresión cumplir debe interpretarse en el desarrollo del Nuevo Testamento, sin identificarla de manera automática con abolición indiscriminada ni perpetuidad inalterada de cada disposición."
+            ],
+            [
+              "Mateo 15:1-9",
+              "El paralelo sitúa el conflicto en el lavado de manos y en la autoridad de la tradición frente al mandato divino; la cita profética denuncia honra verbal sin fidelidad interior."
+            ],
+            [
+              "Mateo 15:10-14",
+              "La enseñanza distingue lo ingerido de lo que sale de la boca; la reacción de los fariseos muestra el conflicto interpretativo. No menciona en este punto categorías zoológicas."
+            ],
+            [
+              "Mateo 15:15-20",
+              "Jesús explica que lo ingerido pasa por el vientre y que del corazón salen malas acciones. Mateo cierra expresamente con las manos no lavadas; no contiene la cláusula de Marcos 7:19 sobre todos los alimentos. El paralelo fija el contexto inicial sin anular la amplitud de Marcos."
+            ],
             [
               "Marcos 7:1-5",
               "La controversia comienza por comer con manos consideradas comunes, no por el consumo de una especie animal. Marcos explica la costumbre de lavarse; la pregunta de los interlocutores invoca la tradición de los ancianos."
@@ -12911,22 +13172,6 @@ window.SN_STUDIES = {
               "El corazón origina la lista de conductas que contaminan; el criterio moral es inequívoco. El discurso sobre alimentos es general, pero no nombra al cerdo y exige contrastar la aplicación con los demás textos del nuevo pacto."
             ],
             [
-              "Mateo 15:1-9",
-              "El paralelo sitúa el conflicto en el lavado de manos y en la autoridad de la tradición frente al mandato divino; la cita profética denuncia honra verbal sin fidelidad interior."
-            ],
-            [
-              "Mateo 15:10-14",
-              "La enseñanza distingue lo ingerido de lo que sale de la boca; la reacción de los fariseos muestra el conflicto interpretativo. No menciona en este punto categorías zoológicas."
-            ],
-            [
-              "Mateo 15:15-20",
-              "Jesús explica que lo ingerido pasa por el vientre y que del corazón salen malas acciones. Mateo cierra expresamente con las manos no lavadas; no contiene la cláusula de Marcos 7:19 sobre todos los alimentos. El paralelo fija el contexto inicial sin anular la amplitud de Marcos."
-            ],
-            [
-              "Mateo 5:17-20",
-              "Jesús niega haber venido a abolir la Ley y los Profetas y afirma que vino a cumplirlos; exige justicia superior. La expresión cumplir debe interpretarse en el desarrollo del Nuevo Testamento, sin identificarla de manera automática con abolición indiscriminada ni perpetuidad inalterada de cada disposición."
-            ],
-            [
               "Hechos 10:9-16",
               "Pedro ve animales diversos y recibe un mandato de matar y comer; rechaza lo común e inmundo. La voz le prohíbe llamar común lo purificado por Dios. La visión recurre a categorías alimentarias reales, pero no enumera cerdo ni registra que Pedro coma alguno."
             ],
@@ -12941,6 +13186,10 @@ window.SN_STUDIES = {
             [
               "Hechos 10:34-35",
               "Pedro reconoce la ausencia de acepción de personas y que Dios recibe a quienes le temen y practican justicia en toda nación. El argumento explica la inclusión gentil; no presenta la conducta como sustituto de la fe."
+            ],
+            [
+              "Hechos 10:36-43",
+              "El discurso de Pedro centra la visita en Jesús, su obra, muerte, resurrección, testimonio apostólico y perdón para quien cree. La visión conduce al anuncio del evangelio a Cornelio y a su casa, no a un registro del menú. Refuerza la prioridad de la inclusión por la fe."
             ],
             [
               "Hechos 10:44-48",
@@ -12987,6 +13236,18 @@ window.SN_STUDIES = {
               "Los ancianos distinguen creyentes judíos celosos de la ley y la decisión ya remitida a creyentes gentiles. Pablo participa en un gesto de purificación para responder a rumores; v.25 reafirma las cuatro abstenciones. No convierte la práctica judía en requisito universal de los gentiles."
             ],
             [
+              "Romanos 3:21-31",
+              "La justicia de Dios se manifiesta aparte de la ley y es atestiguada por la ley y los profetas; todos pecaron y la justificación se recibe por la fe. Pablo afirma que la fe no invalida sino establece la ley. El argumento reconoce su testimonio y función, sin declarar aquí la continuidad de cada estipulación alimentaria."
+            ],
+            [
+              "Romanos 7:1-6",
+              "La analogía matrimonial explica un cambio en la relación con la ley mediante la muerte de Cristo: morir a la ley para pertenecer al resucitado y servir en novedad de espíritu. No propone libertinaje ni declara mala la ley; el alcance de las normas se interpreta en esa relación nueva."
+            ],
+            [
+              "Romanos 8:1-4",
+              "La ausencia de condenación para quienes están en Cristo se relaciona con la acción divina frente al pecado y el cumplimiento de la justa exigencia de la ley en quienes caminan conforme al Espíritu. No identifica el cumplimiento con la restauración del catálogo de especies, ni elimina la exigencia de una vida santa."
+            ],
+            [
               "Romanos 14:1-6",
               "Una persona come de todo y otra verduras; Pablo ordena recibir al débil y prohíbe desprecio y juicio mutuos. Los días y los alimentos se relacionan con convicciones ante el Señor. No identifica con certeza las causas ni una carne particular."
             ],
@@ -13011,6 +13272,10 @@ window.SN_STUDIES = {
               "La conciencia de algunos se contamina por su relación previa con el ídolo; la comida no mejora ni empeora la posición ante Dios. Pablo exige no convertir la libertad en tropiezo y renunciar a comer si perjudica al hermano. El texto no es una clasificación de especies."
             ],
             [
+              "1 Corintios 10:1-13",
+              "Pablo emplea los sucesos de Israel como ejemplos para la comunidad cristiana. Recuerda idolatría, deseos desordenados, inmoralidad y desobediencia; advierte contra la presunción. La ley y la historia de Israel conservan valor instructivo, pero la recepción tipológica no significa trasladar toda disposición cultual a los creyentes."
+            ],
+            [
               "1 Corintios 10:14-22",
               "La participación en la mesa del Señor es incompatible con la participación cultual idolátrica: Pablo distingue la carne como alimento del acto de comunión religiosa. El mandato de huir de la idolatría excluye interpretar todo como licencia irrestricta."
             ],
@@ -13025,6 +13290,42 @@ window.SN_STUDIES = {
             [
               "Gálatas 2:11-16",
               "Pedro comía con los gentiles hasta retirarse por temor al grupo de la circuncisión; Pablo denuncia la incoherencia y la presión de judaizar, vinculándolas con la justificación por fe y no por obras de ley. El texto no informa qué alimentos se servían."
+            ],
+            [
+              "Gálatas 2:17-21",
+              "Pablo vincula la justificación en Cristo con morir a la ley para vivir para Dios y rechaza hacer de la ley el medio de justicia. El argumento explica por qué las distinciones de mesa no deben establecer superioridad o exigir una condición adicional para la justificación."
+            ],
+            [
+              "Gálatas 3:10-14",
+              "Pablo cita la maldición por no cumplir lo escrito en la ley y presenta a Cristo como quien redime de esa maldición para que la bendición de Abraham alcance a los gentiles y se reciba el Espíritu por la fe. No equivale a negar la santidad de Dios ni permite seleccionar una sola norma como medio de justificación."
+            ],
+            [
+              "Gálatas 3:15-18",
+              "La anterioridad de la promesa a Abraham respecto de la ley posterior sostiene la primacía de la promesa. La herencia no se redefine por la ley entregada más tarde. No es una declaración específica sobre especies alimentarias, pero delimita la función pactual de la ley."
+            ],
+            [
+              "Gálatas 3:19-25",
+              "La ley se describe en relación con las transgresiones y la llegada de la descendencia prometida; su papel de ayo se distingue de la condición posterior a la fe. El sentido temporal afecta su función dentro del argumento, sin convertir todos los mandatos antiguos en irrelevantes ni dispensar del amor y la obediencia a Dios."
+            ],
+            [
+              "Gálatas 3:26-29",
+              "Los creyentes son hijos de Dios por la fe en Cristo y uno en él; pertenecen a la descendencia de Abraham en relación con la promesa. La igualdad de pertenencia no borra toda diferencia cultural, pero impide hacer de una identidad étnica o práctica alimentaria el fundamento de filiación."
+            ],
+            [
+              "Gálatas 5:1-6",
+              "La circuncisión asumida como obligación justificadora compromete a cumplir toda la ley; Pablo contrapone confiar en la ley para justificarse y la fe activa por amor. El caso no trata directamente del cerdo, pero muestra el peligro de imponer selectivamente una estipulación mosaica como condición de justicia."
+            ],
+            [
+              "Gálatas 5:13-15",
+              "La libertad cristiana no es ocasión para la carne; el servicio mutuo por amor y el amor al prójimo condensan la exigencia de la ley en este contexto. No se confunde libertad con egoísmo, desprecio de la conciencia ajena ni participación idolátrica."
+            ],
+            [
+              "Efesios 2:11-18",
+              "Cristo es la paz entre quienes estaban separados, crea una nueva humanidad y reconcilia a ambos mediante la cruz; el texto relaciona la separación con la ley de mandamientos en ordenanzas. Su finalidad es la reconciliación, no una lista detallada de normas vigentes o abolidas."
+            ],
+            [
+              "Efesios 2:19-22",
+              "Los gentiles ya no son extranjeros sino conciudadanos y miembros de la familia de Dios, edificados como templo santo. La santidad y pertenencia permanecen, ahora expresadas en una comunidad unida en Cristo; no se establece una mesa separada por especies como condición de pertenencia."
             ],
             [
               "Colosenses 2:8-15",
@@ -13043,6 +13344,10 @@ window.SN_STUDIES = {
               "La advertencia contra doctrinas engañosas incluye prohibición de matrimonio y abstención de alimentos creados para recibirse con gratitud. La creación es buena y el alimento es santificado por palabra divina y oración. El texto no obliga a comer toda especie ni legitima sustancias peligrosas; el dominio de alimentos y la objeción sobre qué se considera alimento se examinan con los demás textos."
             ],
             [
+              "Hebreos 8:6-13",
+              "El ministerio de Jesús se describe como mediación de un pacto mejor; la cita extensa de Jeremías 31 afirma la inscripción interior de las leyes y el perdón, mientras el v.13 contrapone nuevo y antiguo pacto. El contraste recae sobre la relación pactual, no sobre el valor de la Escritura antigua como testimonio. Debe leerse con Hebreos 9:9-15, que trata ordenanzas cultuales y purificación."
+            ],
+            [
               "Hebreos 9:1-8",
               "Se describen las ordenanzas y el mobiliario del primer pacto, el acceso diferenciado y el ministerio sacerdotal. El Espíritu indica que el camino al santuario no se manifiesta mientras subsiste la primera tienda; es un argumento cultual, no un tratado aislado sobre dieta."
             ],
@@ -13053,6 +13358,14 @@ window.SN_STUDIES = {
             [
               "Hebreos 9:11-15",
               "Cristo entra con su propia sangre, obtiene redención y limpia la conciencia para servir a Dios; es mediador del nuevo pacto. El contraste esclarece el carácter provisional de las disposiciones cultuales de vv.9-10, sin resolver cada precepto por una sola etiqueta."
+            ],
+            [
+              "1 Pedro 1:13-16",
+              "La exhortación a la esperanza, obediencia y santidad de toda conducta reutiliza la fórmula levítica de la santidad divina. El principio se reafirma para la comunidad cristiana; la unidad no enumera las especies de Levítico 11 ni ordena restablecerlas. Su silencio aislado no basta para demostrar derogación."
+            ],
+            [
+              "1 Pedro 2:9-10",
+              "La comunidad recibe lenguaje de linaje escogido, sacerdocio real y nación santa, en correspondencia con Éxodo 19:5-6. La misión de anunciar las virtudes de Dios y la recepción de misericordia expresan pertenencia; no se formula una obligación alimentaria como señal de acceso."
             ]
           ]
         }
@@ -13369,6 +13682,294 @@ window.SN_STUDIES = {
               "No resuelve por sí sola el alcance histórico de las cuatro abstenciones."
             ]
           ]
+        },
+        {
+          "kind": "text",
+          "label": "Criterio de continuidad y cumplimiento",
+          "text": "Para determinar la vigencia de una disposición se examinan su destinatario original, fundamento explícito, lugar dentro del pacto, recepción en los Evangelios y enseñanza apostólica, y función en la vida cristiana. La autoridad de la Escritura no se identifica automáticamente con la aplicación jurídica idéntica de cada estipulación de un pacto a otro. Tampoco se presupone que todo mandato anterior ha caducado. La distinción entre principios morales, prácticas cultuales y disposiciones comunitarias es una herramienta de análisis, no una clasificación explícita y exhaustiva que deba imponerse al texto."
+        },
+        {
+          "kind": "table",
+          "label": "Continuidad, cumplimiento y alcance pactual",
+          "headers": [
+            "Eje hermenéutico",
+            "Evidencia bíblica",
+            "Resultado y límite"
+          ],
+          "rows": [
+            [
+              "Creación, Noé y distinción de animales",
+              "Génesis 7:2; 8:20; 9:1-4",
+              "La distinción limpio/no limpio precede a Sinaí y tiene función sacrificial explícita; el permiso alimentario posterior al diluvio y su restricción de sangre deben leerse conjuntamente. No se identifica una prohibición pre-sinaítica expresa del cerdo."
+            ],
+            [
+              "Destinatario y fundamento del Sinaí",
+              "Éxodo 19:3-6; Levítico 11:1-47; 20:24-26; Deuteronomio 14:1-21",
+              "Israel recibe disposiciones amplias de alimentación y pureza. Dios fundamenta la distinción en su propia santidad y en la separación del pueblo. El alcance es histórico-pactual, no una prohibición universal demostrada por el mero hecho de estar escrita."
+            ],
+            [
+              "Consistencia del catálogo de especies",
+              "Levítico 11:3-23, 29-47; Deuteronomio 14:4-20",
+              "No resulta metodológicamente coherente exigir la prohibición del cerdo por la sola autoridad del catálogo y omitir sin justificación los demás criterios de especies, contacto con cadáveres y procedimientos de limpieza. Debe explicarse por qué cada mandamiento se conserva o cambia de aplicación."
+            ],
+            [
+              "Continuidad de la santidad",
+              "Levítico 11:44-47; 19:1-4; 20:24-26; 1 Pedro 1:13-16; 2:9-10",
+              "El llamado a la santidad permanece y se reafirma en el Nuevo Testamento. La fórmula levítica se aplica a toda la conducta; la permanencia del fundamento no prueba por sí sola que el catálogo alimentario de Israel conserve su forma de aplicación."
+            ],
+            [
+              "Promesa y nuevo pacto",
+              "Jeremías 31:31-34; Hebreos 8:6-13; 9:9-15",
+              "La ley escrita en el corazón afirma continuidad de la voluntad divina. La promesa de un pacto distinto y la mediación de Cristo señalan cambio real en el orden pactual. Hebreos sitúa las disposiciones de comidas, bebidas y lavamientos en el ámbito cultual temporal; no identifica toda obligación ética con esas disposiciones."
+            ],
+            [
+              "Cumplimiento de la ley y los profetas",
+              "Mateo 5:17-20; Romanos 3:21-31; 8:1-4",
+              "Jesús afirma venir a cumplir, no a abolir; Pablo afirma que la fe establece la ley y que su justa exigencia se cumple en quienes viven conforme al Espíritu. Ni el cumplimiento equivale sin examen a repetición literal de toda norma ni autoriza a descartar las Escrituras anteriores. Mateo 5 debe contrastarse con el conjunto del Evangelio y del testimonio apostólico."
+            ],
+            [
+              "Función y relación con la ley",
+              "Romanos 7:1-6; Gálatas 2:17-21; 3:10-29; 5:1-6",
+              "La promesa, la redención y la fe ocupan posición decisiva. Pablo distingue la condición bajo el ayo y la filiación en Cristo; el servicio es en novedad de espíritu. El argumento no convierte la obediencia en irrelevante, pero rechaza la ley como medio de justificación."
+            ],
+            [
+              "Contaminación y enseñanza de Jesús",
+              "Marcos 7:1-23; Mateo 15:1-20",
+              "La controversia parte de manos no lavadas según tradición; Jesús sitúa la contaminación moral en lo que sale del corazón. La interpretación de Marcos 7:19 debe atender a la sintaxis y a las variantes ya examinadas. La conclusión no depende de una sola traducción de ese participio ni ignora el contexto de Mateo."
+            ],
+            [
+              "Inclusión de los gentiles",
+              "Hechos 10:9-16, 28-48; 11:1-18; Gálatas 2:11-21; Efesios 2:11-22",
+              "La interpretación expresa de Pedro se refiere a personas; el evangelio y la recepción del Espíritu confirman la inclusión. La reconciliación en Cristo no depende de una distinción étnica en la mesa. No se deduce de la visión, por sí sola, una autorización explícita para comer un animal en particular."
+            ],
+            [
+              "Decisión de Jerusalén y abstenciones",
+              "Hechos 15:5-29; 21:20-25; Levítico 17:7-16; 18:24-30; Génesis 9:1-4",
+              "La decisión rechaza imponer la circuncisión y el yugo de la ley a los gentiles, e incluye cuatro abstenciones. Los paralelos con la sangre, el culto y los residentes extranjeros son relevantes, pero la carta no cita como tal la totalidad de Levítico 17-18 ni el catálogo de Levítico 11. Hechos 15:21 no establece expresamente una obligación de incorporar toda la ley de forma progresiva. El alcance y duración de las cuatro abstenciones requieren una evaluación específica."
+            ],
+            [
+              "Libertad, gratitud y juicio",
+              "Romanos 14:1-23; Colosenses 2:8-23; 1 Timoteo 4:1-5",
+              "Los alimentos no son criterio autosuficiente para juzgar la condición espiritual del hermano. La recepción agradecida se distingue de imposiciones doctrinales y de la autosuficiencia ascética. Estos pasajes no nombran el cerdo; su alcance se infiere en conjunto, no por confundir cualquier selección personal de alimentos con una doctrina prohibida."
+            ],
+            [
+              "Conciencia, idolatría y amor",
+              "1 Corintios 8:1-13; 10:1-33; Gálatas 5:13-15; Levítico 19:17-18",
+              "La libertad no permite comunión con ídolos ni inducir a otro a actuar contra su conciencia. La abstención responsable puede ser expresión de amor. Pablo distingue el alimento adquirido sin investigación del acto de participar en un culto y de una situación donde alguien advierte su origen sacrificial."
+            ],
+            [
+              "Denuncia profética y juicio",
+              "Isaías 65:2-10; 66:1-4, 15-24",
+              "Los pasajes condenan rebeldía concreta y prácticas cultuales junto con el consumo de cerdo. Su alcance escatológico no puede neutralizarse, pero tampoco autoriza aplicar selectivamente el v.17 sin considerar el conjunto de la profecía, su destinatario y su relación con los textos del nuevo pacto."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Prueba de interpretaciones alternativas",
+          "headers": [
+            "Planteamiento examinado",
+            "Respuesta y cuestión aún abierta"
+          ],
+          "rows": [
+            [
+              "Toda distinción limpio/inmundo era alimentaria y universal desde Noé.",
+              "Génesis 7 y 8 muestran distinción, no una prohibición alimentaria de cerdo; Génesis 9 concede alimento y explicita la sangre. Se requiere evidencia adicional para imponer un catálogo universal anterior a Moisés."
+            ],
+            [
+              "Cumplir la ley significa mantener todas las disposiciones en idéntica forma.",
+              "Mateo 5:17-20 afirma la autoridad de la Escritura y su cumplimiento, pero Jeremías 31, Hebreos 8-9 y Gálatas 3 obligan a explicar el cambio pactual. No se resuelve por un solo sentido del verbo cumplir."
+            ],
+            [
+              "La visión de Pedro es exclusivamente sobre animales o exclusivamente sobre alimentos.",
+              "Hechos 10:28 y 11:18 explicitan la inclusión de personas; las imágenes alimentarias forman parte de la visión. No se debe negar la fuerza de esa imagen ni convertirla en un relato de consumo de cerdo."
+            ],
+            [
+              "Hechos 15:21 implica que los gentiles aprenderán y observarán toda la ley.",
+              "El versículo menciona la lectura de Moisés en las sinagogas; la relación causal se discute. El decreto explícito de 15:19-29 no exige allí el catálogo de especies ni instituye un calendario de incorporación progresiva. La interpretación debe explicar esta diferencia."
+            ],
+            [
+              "La prohibición de sangre en Hechos 15 implica toda la clasificación de Levítico.",
+              "El decreto distingue sangre, ahogado, alimentos idolátricos e inmoralidad sexual. Un paralelo con Levítico 17-18 no incluye necesariamente Levítico 11. Se debe evaluar cada abstención según su contexto sin declarar que todas son idénticas en naturaleza y duración."
+            ],
+            [
+              "Romanos 14 únicamente trata alimentos vegetarianos o días de ayuno, por lo que no aporta al cerdo.",
+              "El pasaje describe distintas convicciones sobre comer, abstenerse y considerar días, sin precisar por nombre todos los alimentos discutidos. Su principio de conciencia y no juzgar es pertinente, aunque no demuestra que el caso histórico específico fuera el cerdo."
+            ],
+            [
+              "Si se admite libertad alimentaria, toda comida y circunstancia son legítimas.",
+              "1 Corintios 8-10 y Hechos 15 impiden ese salto: idolatría, conciencia, amor y las abstenciones apostólicas limitan el ejercicio de libertad. La cuestión de la especie no equivale a la cuestión del culto."
+            ],
+            [
+              "La santidad exige necesariamente mantener las especies prohibidas por Israel.",
+              "La recepción de la santidad en 1 Pedro 1:13-16 y 2:9-10 reafirma el fundamento y la identidad sin reiterar el catálogo. La continuidad de la santidad no es prueba suficiente de continuidad idéntica de sus expresiones rituales."
+            ],
+            [
+              "El consumo de cerdo en Isaías prueba por sí solo una prohibición cristiana universal.",
+              "Isaías 66:1-4 y 15-24 sitúa el juicio dentro de un cuadro de culto rebelde, purificación ilícita, reunión de pueblos y nueva creación. La lectura debe integrar esos elementos y su recepción canónica antes de universalizar una estipulación específica. La denuncia no se descarta como irrelevante."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Relaciones bíblicas añadidas en el análisis del nuevo pacto",
+          "headers": [
+            "Pasajes relacionados",
+            "Evidencia",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Éxodo 19:3-6 / Levítico 20:24-26",
+              "La elección y santidad de Israel en Sinaí fundamentan la separación expresa de Levítico.",
+              "No identifica el régimen de la iglesia con cada aspecto del pacto sinaítico."
+            ],
+            [
+              "Éxodo 19:3-6 / 1 Pedro 2:9-10",
+              "Éxodo 19:5-6 y 1 Pedro 2:9-10 comparten lenguaje de sacerdocio, nación santa y pueblo adquirido.",
+              "La recepción del lenguaje no es reproducción explícita de toda estipulación."
+            ],
+            [
+              "Levítico 11:9-12 / Deuteronomio 14:9-20",
+              "Ambas leyes adoptan aletas y escamas como criterio para animales acuáticos.",
+              "El paralelo legal no resuelve su aplicación después de Cristo."
+            ],
+            [
+              "Levítico 11:13-23 / Deuteronomio 14:9-20",
+              "Los dos catálogos contienen distinciones de aves y seres alados, además de animales terrestres y acuáticos.",
+              "Los nombres antiguos y las traducciones requieren cautela; no se presupone identidad exacta de cada lista."
+            ],
+            [
+              "Levítico 11:29-38 / Levítico 11:24-28",
+              "Ambas unidades describen efectos de contacto con cadáveres, con disposiciones sobre limpieza y objetos.",
+              "No confundir ingestión de una especie con las consecuencias del contacto ritual."
+            ],
+            [
+              "Levítico 18:24-30 / Hechos 15:28-29",
+              "Levítico 18 incorpora al residente extranjero en restricciones de conducta sexual, como posible trasfondo de la abstención apostólica.",
+              "No hay cita explícita; la relación con Levítico 17-18 es una posibilidad interpretativa, no una derivación demostrada."
+            ],
+            [
+              "Levítico 19:1-4 / 1 Pedro 1:13-16",
+              "La fórmula de santidad divina de Levítico 19:2 reaparece expresamente en la exhortación de 1 Pedro.",
+              "El apóstol exhorta a la conducta santa, sin reiterar todas las regulaciones cercanas a la fórmula."
+            ],
+            [
+              "1 Pedro 1:13-16 / Levítico 11:44-47",
+              "La misma fórmula de santidad figura en las reglas alimentarias levíticas y en la exhortación cristiana.",
+              "La cita puede remitir a varias formulaciones levíticas; no prueba traslado del catálogo alimentario."
+            ],
+            [
+              "Levítico 19:17-18 / Gálatas 5:13-15",
+              "Gálatas 5:14 cita explícitamente el amor al prójimo requerido por Levítico 19:18.",
+              "La recepción clara de un principio no demuestra la aplicación idéntica de todas las regulaciones."
+            ],
+            [
+              "Deuteronomio 14:9-20 / Deuteronomio 14:2-8",
+              "El mismo capítulo amplía las categorías prohibidas tras establecer pertenencia y reglas para animales terrestres.",
+              "No seleccionar exclusivamente una especie sin explicar el criterio del resto."
+            ],
+            [
+              "Jeremías 31:31-34 / Hebreos 8:6-13",
+              "Hebreos 8 cita la promesa del nuevo pacto de Jeremías 31 y la aplica al argumento sobre la mediación.",
+              "El texto no detalla por nombre todas las normas que cambian de aplicación."
+            ],
+            [
+              "Hebreos 8:6-13 / Hebreos 9:9-10",
+              "La contraposición de pactos antecede al argumento sobre alimentos, bebidas y lavamientos impuestos hasta el tiempo de reforma.",
+              "No equiparar sin distinción toda exigencia moral con ordenanzas cultuales."
+            ],
+            [
+              "Hechos 10:36-43 / Hechos 10:44-48",
+              "El mensaje sobre Jesús y el perdón antecede a la recepción del Espíritu y el bautismo de los oyentes.",
+              "El relato no indica qué comieron Pedro o sus anfitriones."
+            ],
+            [
+              "Romanos 3:21-31 / Gálatas 2:17-21",
+              "Pablo distingue la justicia por fe de las obras de la ley y describe su relación con Cristo como fundamento de vida.",
+              "Los argumentos sobre justificación no mencionan el cerdo por nombre."
+            ],
+            [
+              "Romanos 3:21-31 / Mateo 5:17-20",
+              "Ambas unidades afirman el valor de la ley desde su relación con la misión de Cristo o la fe.",
+              "No son formulaciones idénticas; Mateo trata el cumplimiento y Pablo la justicia."
+            ],
+            [
+              "Romanos 7:1-6 / Romanos 8:1-4",
+              "El servicio en novedad de espíritu y el cumplimiento de la exigencia de la ley mediante el Espíritu forman parte del argumento de Romanos.",
+              "No eliminar la obligación de obedecer a Dios ni identificarla sin más con el régimen ritual."
+            ],
+            [
+              "Romanos 7:1-6 / Gálatas 2:17-21",
+              "Romanos 7 y Gálatas 2 hablan de morir a la ley en relación con Cristo y vivir para Dios.",
+              "La analogía de Romanos y la controversia de Gálatas tienen contextos distintos."
+            ],
+            [
+              "1 Corintios 10:1-13 / 1 Corintios 10:14-22",
+              "Los ejemplos de Israel anteceden a la exhortación de huir de la idolatría y evitar participación en sus mesas.",
+              "La recepción instructiva de narraciones no traslada automáticamente cada regla ceremonial."
+            ],
+            [
+              "Gálatas 2:17-21 / Gálatas 2:11-16",
+              "El argumento de morir a la ley y vivir por Cristo continúa la respuesta a la justificación por la fe y el problema de la mesa en Antioquía.",
+              "No identifica las prácticas dietéticas concretas de aquella mesa."
+            ],
+            [
+              "Gálatas 3:10-14 / Gálatas 3:15-18",
+              "La redención de la maldición y la bendición de Abraham anteceden a la prioridad de la promesa frente a la ley posterior.",
+              "No deducir de ello que la ley fuera inútil o contraria a Dios."
+            ],
+            [
+              "Gálatas 3:15-18 / Gálatas 3:19-25",
+              "La prioridad de la promesa prepara la pregunta sobre la finalidad y temporalidad de la ley.",
+              "El ayo es una imagen argumentativa; no es una lista normativa de alimentos."
+            ],
+            [
+              "Gálatas 3:19-25 / Gálatas 3:26-29",
+              "La llegada de la fe contrasta con estar bajo el ayo y conduce a la filiación en Cristo.",
+              "El cambio de condición no es una autorización para pecar."
+            ],
+            [
+              "Gálatas 3:26-29 / Efesios 2:11-18",
+              "La unidad en Cristo de judíos y gentiles converge con la reconciliación de ambos mediante la cruz.",
+              "No niega diferencias culturales que no se impongan como requisitos de pertenencia."
+            ],
+            [
+              "Gálatas 5:1-6 / Gálatas 3:10-14",
+              "Gálatas 5:3 exige toda la ley a quien asume la circuncisión en ese marco; Gálatas 3:10 advierte sobre la maldición de incumplimiento.",
+              "No confundir una observancia voluntaria con buscar justificación por la ley."
+            ],
+            [
+              "Gálatas 5:1-6 / Hechos 15:5-11",
+              "Ambos textos abordan la circuncisión y el problema de imponer la ley como obligación al gentil.",
+              "El decreto apostólico contiene abstenciones que deben estudiarse aparte."
+            ],
+            [
+              "Gálatas 5:13-15 / Romanos 14:13-23",
+              "El servicio por amor limita el uso de la libertad cuando puede dañar la conciencia de otro.",
+              "La renuncia voluntaria no convierte una especie en intrínsecamente impura para todos."
+            ],
+            [
+              "Efesios 2:11-18 / Efesios 2:19-22",
+              "La reconciliación de ambos pueblos conduce a la ciudadanía común y edificación de un templo santo.",
+              "La metáfora del templo no implica reedificar el culto levítico."
+            ],
+            [
+              "Efesios 2:19-22 / 1 Pedro 2:9-10",
+              "Ambas unidades describen al pueblo creyente mediante pertenencia y santidad.",
+              "No establecen un catálogo de alimentos como requisito de ciudadanía."
+            ],
+            [
+              "1 Pedro 1:13-16 / 1 Timoteo 4:1-5",
+              "La santidad de conducta de 1 Pedro y la recepción agradecida de alimentos en 1 Timoteo muestran ámbitos diferentes de obediencia.",
+              "No se contrapone santidad con abstención legítima ni se equipara toda dieta con ascetismo."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Balance hermenéutico provisional",
+          "text": "La comparación del canon ofrece evidencia convergente de que la ley alimentaria mosaica fue normativa para Israel y de que el nuevo pacto modifica la relación de los creyentes con las disposiciones del anterior. La santidad, fidelidad a Dios, obediencia y amor permanecen; la categoría ritual de una especie no se convierte automáticamente en obligación universal bajo el nuevo pacto. No se identifica un mandato neotestamentario explícito que nombre y prohíba el cerdo al creyente gentil. Esta constatación no es aún la respuesta definitiva: requiere contrastar las interpretaciones confesionales, la distinción entre observancia voluntaria y obligación doctrinal, y el alcance de las abstenciones apostólicas. No se decide la condición espiritual de una persona por su elección alimentaria."
         }
       ],
       "conclusions": [
@@ -13386,6 +13987,11 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Resultado parcial: contexto histórico y religioso",
           "text": "La documentación histórica permite distinguir el carácter pactual de las reglas alimentarias de Israel, su función identitaria en épocas posteriores y las circunstancias de las mesas judías y gentiles. La prohibición mosaica no dependía exclusivamente de la participación en un rito pagano, y la evidencia extrabíblica no establece por sí misma una obligación permanente para el creyente. La síntesis sobre continuidad, cumplimiento, conciencia y el nuevo pacto sigue abierta."
+        },
+        {
+          "kind": "text",
+          "label": "Resultado parcial: continuidad y cumplimiento",
+          "text": "La continuidad de la santidad y del llamado a la obediencia es explícita, mientras que la promesa del nuevo pacto, la mediación de Cristo y la enseñanza apostólica exigen distinguir la función y aplicación de las estipulaciones mosaicas. La evidencia examinada favorece no convertir la prohibición porcina de Israel en condición universal de pertenencia o justificación de los creyentes. La conclusión se mantiene provisional hasta contrastar las posturas interpretativas y evaluar la totalidad del argumento, particularmente las abstenciones apostólicas y la libertad responsable."
         }
       ],
       "historical": [
@@ -13514,22 +14120,22 @@ window.SN_STUDIES = {
     },
     "subquestions": {
       "Q01": {
-        "passages": "Levítico 11:1-8, 24-28, 39-47; Deuteronomio 14:1-8, 21; Levítico 17:7-16; 20:24-26; Génesis 7:2; 8:20; 9:1-4; Isaías 65:2-10; 66:1-4, 15-24. Hechos 15:1-29; 21:20-25; Hebreos 9:1-15; Mateo 5:17-20.",
+        "passages": "Levítico 11:1-8, 24-28, 39-47; Deuteronomio 14:1-8, 21; Levítico 17:7-16; 20:24-26; Génesis 7:2; 8:20; 9:1-4; Isaías 65:2-10; 66:1-4, 15-24. Hechos 15:1-29; 21:20-25; Hebreos 9:1-15; Mateo 5:17-20. Éxodo 19:3-6; Levítico 11:9-23, 29-38; 18:24-30; 19:1-4, 17-18; Deuteronomio 14:9-20; Jeremías 31:31-34; Hebreos 8:6-13; 1 Pedro 1:13-16; 2:9-10.",
         "evidence": "Destinatario explícito: hijos de Israel; fundamento: santidad, éxodo, elección y separación. El extranjero aparece en disposiciones específicas y la clasificación existe en la narración anterior al Sinaí; Isaías denuncia ritos rebeldes en los que figura el consumo de cerdo.",
-        "answer": "La ley menciona a Israel como destinatario histórico; Hechos distingue la decisión apostólica para creyentes gentiles y Hebreos sitúa disposiciones cultuales en el marco de la mediación de Cristo. Falta completar la evaluación hermenéutica de continuidad y cumplimiento.",
-        "criteria": "Resultado parcial con contraste veterotestamentario y neotestamentario; pendiente síntesis pactual y evaluación final."
+        "answer": "El destinatario histórico es Israel; Jeremías y Hebreos describen un pacto distinto con continuidad de la voluntad divina. La santidad permanece, pero la aplicación idéntica del catálogo alimentario no se deduce de su fundamento pactual. Pendiente contraste confesional y síntesis definitiva.",
+        "criteria": "Resultado parcial con contraste pactual, exegético e intertextual; pendiente evaluación final."
       },
       "Q02": {
-        "passages": "Mateo 5:17-20; 15:1-20; Marcos 7:1-23; Hechos 10:9-16, 28-35, 44-48; 11:1-18; 15:1-29; 21:20-25; Romanos 14:1-23; 1 Corintios 8:1-13; 10:14-33; Gálatas 2:11-16; Colosenses 2:8-23; 1 Timoteo 4:1-5; Hebreos 9:1-15.",
+        "passages": "Mateo 5:17-20; 15:1-20; Marcos 7:1-23; Hechos 10:9-16, 28-35, 44-48; 11:1-18; 15:1-29; 21:20-25; Romanos 14:1-23; 1 Corintios 8:1-13; 10:14-33; Gálatas 2:11-16; Colosenses 2:8-23; 1 Timoteo 4:1-5; Hebreos 9:1-15. Hechos 10:36-43; Romanos 3:21-31; 7:1-6; 8:1-4; Gálatas 2:17-21; 3:10-29; Efesios 2:11-22; Hebreos 8:6-13.",
         "evidence": "Marcos y Mateo abordan contaminación y tradición; Hechos 10-11 aplica expresamente la visión a personas. Hechos 15 y 21 exponen la decisión para gentiles. Romanos 14, Colosenses 2, 1 Timoteo 4 y Hebreos 9 aportan criterios sobre alimentos, juicio, creación y ordenanzas temporales.",
         "answer": "Los pasajes contienen evidencia convergente contra imponer sin examen la clasificación mosaica al creyente gentil. No se apoya la conclusión en una variante textual aislada ni se afirma que Hechos 10 sea exclusivamente una autorización dietética.",
-        "criteria": "Resultado parcial lingüístico, exegético e intertextual; pendiente contraste hermenéutico y confesional."
+        "criteria": "Resultado parcial lingüístico, exegético, intertextual y hermenéutico; pendiente contraste confesional."
       },
       "Q03": {
-        "passages": "Levítico 17:7-14; Génesis 9:1-4; Hechos 15:1-29; 21:20-25; Romanos 14:1-23; 1 Corintios 8:1-13; 10:14-33; Gálatas 2:11-16; Colosenses 2:8-23; 1 Timoteo 4:1-5.",
+        "passages": "Levítico 17:7-14; Génesis 9:1-4; Hechos 15:1-29; 21:20-25; Romanos 14:1-23; 1 Corintios 8:1-13; 10:14-33; Gálatas 2:11-16; Colosenses 2:8-23; 1 Timoteo 4:1-5. Levítico 19:17-18; 1 Corintios 10:1-13; Gálatas 5:1-6, 13-15.",
         "evidence": "Romanos 14 y 1 Corintios 8–10 distinguen la comida, la conciencia, el amor y la prohibición de la idolatría. Hechos 15 enumera abstenciones y 1 Timoteo 4 cuestiona restricciones doctrinales de alimentos.",
         "answer": "Una abstención personal puede responder a convicción o consideración del otro; no se convierte por sí misma en obligación universal ni condición de salvación. La libertad no permite inducir a otro a actuar contra su conciencia ni participar de idolatría.",
-        "criteria": "Resultado parcial; pendiente integrar alcance de las decisiones apostólicas y aplicaciones."
+        "criteria": "Resultado parcial; pendiente contraste doctrinal de las abstenciones apostólicas y aplicaciones definitivas."
       }
     }
   }
