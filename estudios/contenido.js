@@ -10665,6 +10665,739 @@ window.SN_STUDIES = {
       }
     },
     "publishedAt": "2026-12-17"
+  },
+  "SN-005": {
+    "status": "published",
+    "publishedAt": "2026-12-26",
+    "revisedAt": "2026-12-26",
+    "blocks": {
+      "answer": [
+        {
+          "kind": "text",
+          "label": "Respuesta bíblica",
+          "text": "1 Corintios 11:2-16 sí contiene instrucciones apostólicas sobre la presentación de varones y mujeres al orar y profetizar: Pablo reprueba la deshonra asociada a la cabeza del varón cubierta y de la mujer descubierta, y presenta el cabello largo como deshonra para el varón y gloria para la mujer. Por tanto, no puede tratarse como un tema sin relevancia bíblica. Sin embargo, Pablo no fija una medida de longitud ni expresa una prohibición de todo corte de cabello femenino. Tampoco afirma que cualquier varón de cabello largo o mujer de cabello corto sea necesariamente culpable de pecado por el solo hecho de su apariencia."
+        },
+        {
+          "kind": "text",
+          "label": "Sobre el velo y el cabello",
+          "text": "La interpretación que distingue una cobertura exterior de la cabellera ofrece una explicación especialmente coherente de 11:5-7: si no se cubre, que también se corte el cabello. El versículo 15 presenta la cabellera como cobertura natural y como argumento de analogía; también se ha defendido que ella constituye la cobertura requerida. La relación exacta entre ambas no es unánime. No es responsable declarar que el velo material es obligatorio universalmente, o que el cabello sin cortar es la única cobertura, sin reconocer el paso interpretativo adicional."
+        },
+        {
+          "kind": "text",
+          "label": "Aplicación",
+          "text": "El fundamento cristológico, la honra, la interdependencia de varón y mujer, el decoro, el orden y la responsabilidad de la comunidad deben conservarse. El creyente debe examinar cómo expresarlos sin trivializar el pasaje ni equiparar una medida, moda o regla denominacional con un mandato divino explícito. Las convicciones sobre el velo o un estilo de cabello merecen respeto; no constituyen por sí solas un criterio de salvación, fidelidad o dignidad."
+        }
+      ],
+      "concepts": [
+        {
+          "kind": "table",
+          "label": "Distinciones necesarias",
+          "headers": [
+            "Concepto",
+            "Delimitación"
+          ],
+          "rows": [
+            [
+              "Cabello largo o corto",
+              "Calificación comparativa del crecimiento del cabello; no existe en el pasaje un límite métrico."
+            ],
+            [
+              "Cortar, trasquilar, rapar",
+              "Acciones distintas de llevar la cabellera larga. 11:6 menciona cortar y rasurar con verbos diferentes."
+            ],
+            [
+              "Cobertura",
+              "La cabeza cubierta o descubierta en 11:4-7,13; el cabello como cobertura en 11:15. La relación entre cobertura textil, arreglo capilar y cobertura natural debe argumentarse."
+            ],
+            [
+              "Honra y deshonra",
+              "Valoración moral y relacional del comportamiento en el contexto de oración y profecía; no equivale automáticamente a una sentencia sobre la salvación."
+            ],
+            [
+              "Naturaleza y costumbre",
+              "φύσις en 11:14 y συνήθεια en 11:16 son conceptos diferenciados. Es necesario determinar qué presupone el razonamiento de Pablo y no identificar naturaleza con cualquier moda."
+            ],
+            [
+              "Ámbito",
+              "El texto menciona oración y profecía y apela a las iglesias; el traslado a toda la vida diaria requiere justificación."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Criterio de investigación",
+          "text": "Se estudia primero la unidad literaria de 1 Corintios 11:2-16; después las alusiones y paralelos del canon, el griego, los testimonios históricos y las interpretaciones actuales. El canon protestante de 66 libros constituye la autoridad normativa. Las notas, comentarios y documentos de iglesias son fuentes auxiliares, no normas añadidas a las Escrituras."
+        }
+      ],
+      "biblical": [
+        {
+          "kind": "table",
+          "label": "Pasaje principal · Reina-Valera 1909",
+          "headers": [
+            "Pasaje",
+            "Texto íntegro",
+            "Función en el argumento"
+          ],
+          "rows": [
+            [
+              "1 Corintios 11:2-3",
+              "2. Y os alabo, hermanos, que en todo os acordáis de mí, y retenéis las instrucciones mías, de la manera que os enseñé.\n3. Mas quiero que sepáis, que Cristo es la cabeza de todo varón; y el varón es la cabeza de la mujer; y Dios la cabeza de Cristo.",
+              "Pablo alaba la conservación de sus enseñanzas y presenta una relación de cabeza entre Cristo, varón, mujer y Dios. El sentido relacional de cabeza no se resuelve por una sola acepción léxica."
+            ],
+            [
+              "1 Corintios 11:4-6",
+              "4. Todo varón que ora ó profetiza cubierta la cabeza, afrenta su cabeza.\n5. Mas toda mujer que ora ó profetiza no cubierta su cabeza, afrenta su cabeza; porque lo mismo es que si se rayese.\n6. Porque si la mujer no se cubre, trasquílese también: y si es deshonesto á la mujer trasquilarse ó raerse, cúbrase.",
+              "La oración y profecía son el ámbito inmediato; cubrir o descubrir la cabeza afecta la honra. El contraste con trasquilar y rapar favorece distinguir la cobertura del cabello, aunque existe una lectura alternativa."
+            ],
+            [
+              "1 Corintios 11:7-10",
+              "7. Porque el varón no ha de cubrir la cabeza, porque es imagen y gloria de Dios: mas la mujer es gloria del varón.\n8. Porque el varón no es de la mujer, sino la mujer del varón.\n9. Porque tampoco el varón fué criado por causa de la mujer, sino la mujer por causa del varón.\n10. Por lo cual, la mujer debe tener señal de potestad sobre su cabeza, por causa de los ángeles.",
+              "La argumentación apela a imagen, gloria y creación, y exige autoridad sobre la cabeza por causa de los ángeles. El texto no explica exhaustivamente el significado de los ángeles ni especifica de quién es la autoridad."
+            ],
+            [
+              "1 Corintios 11:11-12",
+              "11. Mas ni el varón sin la mujer, ni la mujer sin el varón, en el Señor.\n12. Porque como la mujer es del varón, así también el varón es por la mujer: empero todo de Dios.",
+              "La interdependencia en el Señor y la procedencia de todo de Dios delimitan una lectura de superioridad humana."
+            ],
+            [
+              "1 Corintios 11:13-16",
+              "13. Juzgad vosotros mismos: ¿es honesto orar la mujer á Dios no cubierta?\n14. La misma naturaleza ¿no os enseña que al hombre sea deshonesto criar cabello?\n15. Por el contrario, á la mujer criar el cabello le es honroso; porque en lugar de velo le es dado el cabello.\n16. Con todo eso, si alguno parece ser contencioso, nosotros no tenemos tal costumbre, ni las iglesias de Dios.",
+              "Juzgar lo apropiado, la naturaleza, honra y deshonra del cabello, la cobertura natural y la práctica de las iglesias forman la conclusión. No establece centímetros ni frecuencia de corte."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Antecedentes del Antiguo Testamento",
+          "headers": [
+            "Pasaje",
+            "Texto íntegro",
+            "Relación y límite"
+          ],
+          "rows": [
+            [
+              "Génesis 1:26-28",
+              "26. Y dijo Dios: Hagamos al hombre á nuestra imagen, conforme á nuestra semejanza; y señoree en los peces de la mar, y en las aves de los cielos, y en las bestias, y en toda la tierra, y en todo animal que anda arrastrando sobre la tierra.\n27. Y crió Dios al hombre á su imagen, á imagen de Dios lo crió; varón y hembra los crió.\n28. Y los bendijo Dios; y díjoles Dios: Fructificad y multiplicad, y henchid la tierra, y sojuzgadla, y señoread en los peces de la mar, y en las aves de los cielos, y en todas las bestias que se mueven sobre la tierra.",
+              "Varón y mujer comparten imagen divina y mandato creador; fundamenta la dignidad de ambos sin resolver por sí mismo el símbolo litúrgico."
+            ],
+            [
+              "Génesis 2:18-24",
+              "18. Y dijo Jehová Dios: No es bueno que el hombre esté solo; haréle ayuda idónea para él.\n19. Formó, pues, Jehová Dios de la tierra toda bestia del campo, y toda ave de los cielos, y trájolas á Adam, para que viese cómo les había de llamar; y todo lo que Adam llamó á los animales vivientes, ese es su nombre.\n20. Y puso Adam nombres á toda bestia y ave de los cielos y á todo animal del campo: mas para Adam no halló ayuda que estuviese idónea para él.\n21. Y Jehová Dios hizo caer sueño sobre Adam, y se quedó dormido: entonces tomó una de sus costillas, y cerró la carne en su lugar;\n22. Y de la costilla que Jehová Dios tomó del hombre, hizo una mujer, y trájola al hombre.\n23. Y dijo Adam: Esto es ahora hueso de mis huesos, y carne de mi carne: ésta será llamada Varona, porque del varón fué tomada.\n24. Por tanto, dejará el hombre á su padre y á su madre, y allegarse ha á su mujer, y serán una sola carne.",
+              "La formación de la mujer del varón y la unión matrimonial iluminan 1 Corintios 11:8-9; no prescriben longitud del cabello ni cobertura."
+            ],
+            [
+              "Éxodo 28:4",
+              "4. Los vestidos que harán son estos: el racional, y el ephod, y el manto, y la túnica labrada, la mitra, y el cinturón. Hagan, pues, los sagrados vestidos á Aarón tu hermano, y á sus hijos, para que sean mis sacerdotes.",
+              "Las vestiduras sacerdotales incluyen mitra; se trata de legislación y función cultual específicas de Israel."
+            ],
+            [
+              "Éxodo 28:36-38",
+              "36. Harás además una plancha de oro fino, y grabarás en ella grabadura de sello, SANTIDAD Á JEHOVÁ.\n37. Y la pondrás con un cordón de jacinto, y estará sobre la mitra; por el frente anterior de la mitra estará.\n38. Y estará sobre la frente de Aarón: y llevará Aarón el pecado de las cosas santas, que los hijos de Israel hubieren consagrado en todas sus santas ofrendas; y sobre su frente estará continuamente para que hayan gracia delante de Jehová.",
+              "La lámina santa sobre la mitra de Aarón muestra una cobertura masculina prescrita en un contexto distinto del corintio."
+            ],
+            [
+              "Éxodo 28:40",
+              "40. Y para los hijos de Aarón harás túnicas; también les harás cintos, y les formarás chapeos (tiaras) para honra y hermosura.",
+              "Los hijos de Aarón reciben tiaras para honra y hermosura; no constituye una norma para la oración cristiana."
+            ],
+            [
+              "Números 6:1-5",
+              "1. Y HABLÓ Jehová á Moisés, diciendo:\n2. Habla á los hijos de Israel, y diles: El hombre, ó la mujer, cuando se apartare haciendo voto de Nazareo, para dedicarse á Jehová,\n3. Se abstendrá de vino y de sidra; vinagre de vino, ni vinagre de sidra no beberá, ni beberá algún licor de uvas, ni tampoco comerá uvas frescas ni secas.\n4. Todo el tiempo de su nazareato, de todo lo que se hace de vid de vino, desde los granillos hasta el hollejo, no comerá.\n5. Todo el tiempo del voto de su nazareato no pasará navaja sobre su cabeza, hasta que sean cumplidos los días de su apartamiento á Jehová: santo será; dejará crecer las guedejas del cabello de su cabeza.",
+              "La consagración nazarea podía corresponder a varón o mujer; dejar crecer el cabello era un requisito temporal del voto."
+            ],
+            [
+              "Números 6:13-18",
+              "13. Esta es, pues, la ley del Nazareo el día que se cumpliere el tiempo de su nazareato: Vendrá á la puerta del tabernáculo del testimonio;\n14. Y ofrecerá su ofrenda á Jehová, un cordero de un año sin tacha en holocausto, y una cordera de un año sin defecto en expiación, y un carnero sin defecto por sacrificio de paces:\n15. Además un canastillo de cenceñas, tortas de flor de harina amasadas con aceite, y hojaldres cenceñas untadas con aceite, y su presente, y sus libaciones.\n16. Y el sacerdote lo ofrecerá delante de Jehová, y hará su expiación y su holocausto:\n17. Y ofrecerá el carnero en sacrificio de paces á Jehová, con el canastillo de las cenceñas; ofrecerá asimismo el sacerdote su presente, y sus libaciones.\n18. Entonces el Nazareo raerá á la puerta del tabernáculo del testimonio la cabeza de su nazareato, y tomará los cabellos de la cabeza de su nazareato, y los pondrá sobre el fuego que está debajo del sacrificio de las paces.",
+              "Al concluir el voto se especifican sacrificios y afeitado; el cabello largo no era una condición permanente de virtud."
+            ],
+            [
+              "Jueces 13:5",
+              "5. Porque tú te harás embarazada, y parirás un hijo: y no subirá navaja sobre su cabeza, porque aquel niño será Nazareo á Dios desde el vientre, y él comenzará á salvar á Israel de mano de los Filisteos.",
+              "El mandato de no pasar navaja por la cabeza de Sansón identifica su nazareato desde el nacimiento."
+            ],
+            [
+              "Jueces 16:17-19",
+              "17. Descubrióle pues todo su corazón, y díjole: Nunca á mi cabeza llegó navaja; porque soy Nazareo de Dios desde el vientre de mi madre. Si fuere rapado, mi fuerza se apartará de mí, y seré debilitado, y como todos los hombres.\n18. Y viendo Dalila que él le había descubierto todo su corazón, envió á llamar á los príncipes de los Filisteos, diciendo: Venid esta vez, porque él me ha descubierto todo su corazón. Y los príncipes de los Filisteos vinieron á ella, trayendo en su mano el dinero.\n19. Y ella hizo que él se durmiese sobre sus rodillas; y llamado un hombre, rapóle siete guedejas de su cabeza, y comenzó á afligirlo, pues su fuerza se apartó de él.",
+              "Sansón vincula su cabello con la consagración; el relato no convierte la longitud en fuente autónoma de poder ni norma de todos los creyentes."
+            ],
+            [
+              "2 Samuel 14:25-26",
+              "25. Y no había en todo Israel hombre tan hermoso como Absalom, de alabar en gran manera: desde la planta de su pie hasta la mollera no había en él defecto.\n26. Y cuando se cortaba el cabello, (lo cual hacía al fin de cada año, pues le causaba molestia, y por eso se lo cortaba), pesaba el cabello de su cabeza doscientos siclos de peso real.",
+              "Se describe el aspecto y corte periódico de Absalón. Es información narrativa, no aprobación moral de su conducta."
+            ],
+            [
+              "Ezequiel 44:20",
+              "20. Y no raparán su cabeza, ni dejarán crecer el cabello; sino que lo recortarán trasquilando sus cabezas.",
+              "La instrucción sacerdotal de no raparse ni dejar crecer libremente el cabello prescribe recorte en ese contexto; no fija medida universal."
+            ],
+            [
+              "Deuteronomio 22:5",
+              "5. No vestirá la mujer hábito de hombre, ni el hombre vestirá ropa de mujer; porque abominación es á Jehová tu Dios cualquiera que esto hace.",
+              "Prohíbe una forma de presentación cruzada según las categorías del texto; no menciona longitud del cabello ni establece por sí solo una equivalencia con los peinados actuales."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Contraste apostólico",
+          "headers": [
+            "Pasaje",
+            "Texto íntegro",
+            "Relación y límite"
+          ],
+          "rows": [
+            [
+              "Hechos 18:18",
+              "18. Mas Pablo habiéndose detenido aún allí muchos días, después se despidió de los hermanos, y navegó á Siria, y con él Priscila y Aquila, habiéndose trasquilado la cabeza en Cencreas, porque tenía voto.",
+              "La narración relaciona corte de cabello y voto en Cencreas. No especifica todos los detalles del voto ni prescribe la práctica para toda la iglesia."
+            ],
+            [
+              "Hechos 21:23-26",
+              "23. Haz pues esto que te decimos: Hay entre nosotros cuatro hombres que tienen voto sobre sí:\n24. Tomando á éstos contigo, purifícate con ellos, y gasta con ellos, para que rasuren sus cabezas, y todos entiendan que no hay nada de lo que fueron informados acerca de ti; sino que tú también andas guardando la ley.\n25. Empero cuanto á los que de los Gentiles han creído, nosotros hemos escrito haberse acordado que no guarden nada de esto; solamente que se abstengan de lo que fuere sacrificado á los ídolos, y de sangre, y de ahogado, y de fornicación.\n26. Entonces Pablo tomó consigo aquellos hombres, y al día siguiente, habiéndose purificado con ellos, entró en el templo, para anunciar el cumplimiento de los días de la purificación, hasta ser ofrecida ofrenda por cada uno de ellos.",
+              "Cuatro varones tenían voto; Pablo participa en purificación y gastos. No se afirma que Pablo se afeitara en esa ocasión."
+            ],
+            [
+              "1 Corintios 10:23-24",
+              "23. Todo me es lícito, mas no todo conviene: todo me es lícito, mas no todo edifica.\n24. Ninguno busque su propio bien, sino el del otro.",
+              "La edificación y el bien del prójimo orientan la libertad, no suprimen un mandato apostólico claro."
+            ],
+            [
+              "1 Corintios 10:31-33",
+              "31. Si pues coméis, ó bebéis, ó hacéis otra cosa, hacedlo todo á gloria de Dios.\n32. Sed sin ofensa á Judíos, y á Gentiles, y á la iglesia de Dios:\n33. Como también yo en todas las cosas complazco á todos, no procurando mi propio beneficio, sino el de muchos, para que sean salvos.",
+              "Glorificar a Dios y considerar al prójimo orienta la aplicación de la apariencia sin convertir cualquier preferencia social en mandato."
+            ],
+            [
+              "1 Corintios 14:26",
+              "26. ¿Qué hay pues, hermanos? Cuando os juntáis, cada uno de vosotros tiene salmo, tiene doctrina, tiene lengua, tiene revelación, tiene interpretación: hágase todo para edificación.",
+              "La edificación regula las contribuciones de la reunión cristiana; contextualiza la oración y la profecía."
+            ],
+            [
+              "1 Corintios 14:33",
+              "33. Porque Dios no es Dios de disensión, sino de paz; como en todas las iglesias de los santos.",
+              "Dios es Dios de paz; la referencia a las iglesias muestra sensibilidad por el orden comunitario."
+            ],
+            [
+              "1 Corintios 14:40",
+              "40. Empero hágase todo decentemente y con orden.",
+              "El decoro y orden son principios explícitos del culto; no detallan una medida capilar."
+            ],
+            [
+              "Gálatas 3:28",
+              "28. No hay Judío, ni Griego; no hay siervo, ni libre; no hay varón, ni hembra: porque todos vosotros sois uno en Cristo Jesús.",
+              "La unidad en Cristo relativiza distinciones como criterio de pertenencia salvífica; no elimina automáticamente toda instrucción sobre conducta."
+            ],
+            [
+              "Romanos 14:3-4",
+              "3. El que come, no menosprecie al que no come: y el que no come, no juzgue al que come; porque Dios le ha levantado.\n4. ¿Tú quién eres que juzgas al siervo ajeno? para su señor está en pie, ó cae: mas se afirmará; que poderoso es el Señor para afirmarle.",
+              "Pablo prohíbe despreciar o juzgar al hermano en asuntos discutidos; no autoriza relativizar enseñanzas claras."
+            ],
+            [
+              "Romanos 14:13",
+              "13. Así que, no juzguemos más los unos de los otros: antes bien juzgad de no poner tropiezo ó escándalo al hermano.",
+              "La responsabilidad de no poner tropiezo orienta el discernimiento sin legitimar cualquier exigencia humana."
+            ],
+            [
+              "Romanos 14:19",
+              "19. Así que, sigamos lo que hace á la paz, y á la edificación de los unos á los otros.",
+              "Buscar paz y edificación mutua constituye un principio aplicable a desacuerdos legítimos."
+            ],
+            [
+              "Romanos 14:22-23",
+              "22. ¿Tienes tú fe? Tenla para contigo delante de Dios. Bienaventurado el que no se condena á sí mismo con lo que aprueba.\n23. Mas el que hace diferencia, si comiere, es condenado, porque no comió por fe: y todo lo que no es de fe, es pecado.",
+              "La conciencia y la fe importan en decisiones disputadas, sin que la conciencia sustituya las Escrituras."
+            ],
+            [
+              "1 Timoteo 2:8-10",
+              "8. Quiero, pues, que los hombres oren en todo lugar, levantando manos limpias, sin ira ni contienda.\n9. Asimismo también las mujeres, ataviándose en hábito honesto, con vergüenza y modestia; no con cabellos encrespados, ú oro, ó perlas, ó vestidos costosos,\n10. Sino de buenas obras, como conviene á mujeres que profesan piedad.",
+              "La oración de los varones y la modestia, sensatez y buenas obras de las mujeres establecen prioridades de presentación; no prescriben medidas de cabello."
+            ],
+            [
+              "1 Pedro 3:3-4",
+              "3. El adorno de las cuales no sea exterior con encrespamiento del cabello, y atavío de oro, ni en compostura de ropas;\n4. Sino el hombre del corazón que está encubierto, en incorruptible ornato de espíritu agradable y pacífico, lo cual es de grande estima delante de Dios.",
+              "El contraste entre arreglo exterior y carácter interior prioriza la persona interior; no especifica la longitud del cabello."
+            ]
+          ]
+        }
+      ],
+      "linguistic": [
+        {
+          "kind": "table",
+          "label": "Vocabulario y gramática griega de 1 Corintios 11",
+          "headers": [
+            "Término",
+            "Uso contextual",
+            "Implicación y límite"
+          ],
+          "rows": [
+            [
+              "παράδοσις · parádosis · G3862 (v. 2)",
+              "Enseñanza transmitida; plural παραδόσεις, objeto de retener.",
+              "No permite equiparar toda costumbre posterior con tradición apostólica."
+            ],
+            [
+              "κεφαλή · kephalḗ · G2776 (vv. 3-7,10)",
+              "Cabeza física y metáfora relacional; en v. 3 se repite en tres relaciones.",
+              "Las propuestas de autoridad, fuente u origen y preeminencia requieren interpretación del argumento; no se deducen de una equivalencia léxica aislada."
+            ],
+            [
+              "ἀνήρ / γυνή · anḗr / gynḗ · G435 / G1135",
+              "Pueden designar varón y mujer o marido y esposa; el uso depende del contexto.",
+              "El alcance matrimonial o general de la instrucción es discutido; el texto no identifica explícitamente a cada mujer como casada."
+            ],
+            [
+              "κατὰ κεφαλῆς ἔχων (v. 4)",
+              "Expresión elíptica: teniendo algo hacia abajo desde la cabeza. No nombra el objeto.",
+              "Favorece la idea de algo que cubre; no decide por sí sola entre prenda y arreglo."
+            ],
+            [
+              "ἀκατακάλυπτος · akatakályptos · G177 (vv. 5,13)",
+              "Adjetivo: descubierto, sin cubierta.",
+              "No significa léxicamente «cabello cortado»; su significado concreto depende de la situación."
+            ],
+            [
+              "κατακαλύπτω · katakalýptō · G2619 (vv. 6,7)",
+              "Cubrir. κατακαλυπτέσθω en v. 6 es imperativo de tercera persona; κατακαλύπτεσθαι en v. 7, infinitivo.",
+              "Es una instrucción efectiva, no una mera descripción. Su objeto concreto se discute."
+            ],
+            [
+              "κείρω · keírō · G2751 / ξυράω · xyráō · G3587 (vv. 5-6)",
+              "Cortar o esquilar y rasurar, respectivamente; κειράσθω es imperativo aoristo medio.",
+              "La distinción frente a cubrir hace plausible una cobertura diferente del cabello. No determina qué recorte moderno equivale al acto vergonzoso del v. 6."
+            ],
+            [
+              "καταισχύνω · kataischýnō · G2617 / αἰσχρός · aischrós · G150",
+              "Deshonrar o avergonzar (vv. 4-5); vergonzoso (v. 6).",
+              "Expresan una valoración real; no contienen por sí solos una definición de pecado universal para todo caso."
+            ],
+            [
+              "εἰκών · eikṓn · G1504 / δόξα · dóxa · G1391 (v. 7)",
+              "Imagen y gloria; δόξα vuelve en v. 15 como gloria de la mujer.",
+              "El texto no niega la imagen de Dios en la mujer; Génesis 1:27 impide esa inferencia."
+            ],
+            [
+              "ἐξουσία · exousía · G1849 (v. 10)",
+              "Autoridad, potestad o derecho. ἐξουσίαν ἔχειν: tener autoridad.",
+              "«Señal de potestad» añade una explicación interpretativa; el sustantivo señal no aparece en el griego. Puede referirse al ejercicio de autoridad de la mujer o a una señal de orden relacional."
+            ],
+            [
+              "ἄγγελος · ángelos · G32 (v. 10)",
+              "Plural ἀγγέλους, ángeles o mensajeros; la razón se introduce con διά + acusativo.",
+              "Pablo no desarrolla aquí el motivo; no hay base suficiente para convertirlo en una doctrina de protección mágica del cabello."
+            ],
+            [
+              "φύσις · phýsis · G5449 (v. 14)",
+              "Naturaleza; en este argumento enseña lo apropiado de la distinción del cabello.",
+              "No fija una escala de longitud ni prueba por sí sola que las convenciones de cada época sean idénticas."
+            ],
+            [
+              "κομάω · komáō · G2863 / κόμη · kómē · G2864 (vv. 14-15)",
+              "Llevar o dejar crecer cabellera larga; sustantivo cabellera. κομᾷ es subjuntivo presente en las dos condiciones.",
+              "No significa inequívocamente «jamás cortar»; el mismo verbo se usa respecto de ambos sexos."
+            ],
+            [
+              "ἀτιμία · atimía · G819 / δόξα (vv. 14-15)",
+              "Contraste entre deshonra y gloria.",
+              "La valoración paulina no puede omitirse, pero no cuantifica la longitud."
+            ],
+            [
+              "ἀντί · antí · G473 / περιβόλαιον · peribólaion · G4018 (v. 15)",
+              "ἀντὶ περιβολαίου, para/en lugar de una envoltura o cobertura; δέδοται es perfecto pasivo de dar.",
+              "La expresión permite entender el cabello como cobertura natural. No decide sin los vv. 4-7 si sustituye toda cobertura externa."
+            ],
+            [
+              "φιλόνεικος · philóneikos · G5380 / συνήθεια · synḗtheia · G4914 (v. 16)",
+              "Contencioso, hábito o costumbre; τοιαύτην remite a una práctica de la discusión.",
+              "La apelación a las iglesias limita la lectura aislada de Corinto; el referente exacto de «tal costumbre» es debatido."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Cotejo textual y versional",
+          "text": "La Reina-Valera 1909 traduce 11:10 con una señal de potestad y 11:15 con el cabello en lugar de velo; la traducción NET interpreta 11:10 como un símbolo y 11:15 como cobertura, con notas que explicitan alternativas. La nota textual de NET en 11:2 registra la presencia o ausencia de la apelación a los hermanos. Esta variante no cambia la instrucción de 11:4-16. Se utilizan formas griegas puntuales y notas localizadas, no se atribuye a todas las ediciones una identidad absoluta ni se reproduce una edición moderna completa."
+        }
+      ],
+      "historical": [
+        {
+          "kind": "text",
+          "label": "Corinto y la presentación en el culto",
+          "text": "La ciudad era una colonia romana con población y prácticas diversas. Los retratos y testimonios antiguos deben situarse según su procedencia, época, género y función. No describen por igual a personas libres, esclavizadas, casadas, solteras ni a todos los grupos que participaban en el culto cristiano."
+        },
+        {
+          "kind": "table",
+          "label": "Evidencia histórica contrastada",
+          "headers": [
+            "Fuente",
+            "Aporte",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "David W. J. Gill, Tyndale Bulletin 41 (1990)",
+              "Examina retratos romanos para entender las coberturas y el estatus en Corinto. Propone que la cabeza cubierta del varón puede relacionarse con convenciones romanas de honor.",
+              "La imagen de una toga o una mujer con cabeza descubierta no demuestra que todos los cristianos siguieran esa práctica."
+            ],
+            [
+              "Mark Finney, JSNT 33 (2010)",
+              "Interpreta la presentación de la cabeza dentro de las relaciones públicas de honra, estatus y reputación comunitaria.",
+              "Su propuesta reconstruye el contexto; no constituye una afirmación expresa del texto bíblico ni resuelve la longitud."
+            ],
+            [
+              "Philip B. Payne, CBE International",
+              "Defiende una lectura del problema en relación con la cabellera masculina y el cabello femenino suelto, frente a la lectura del velo.",
+              "Es una hipótesis interpretativa que debe explicar el contraste de 11:6 y la cobertura natural de 11:15."
+            ],
+            [
+              "Callie Callon, HTR 117 (2024)",
+              "Propone que el mandato se dirigía principalmente a esposas libres o libertas, considerando la esclavitud y la interpretación antigua de Génesis.",
+              "Es una hipótesis debatida, no consenso; no se extiende sin justificación a todas las mujeres."
+            ],
+            [
+              "Francis Watson, NTS 46 (2000)",
+              "Lee la interdependencia y la participación de las mujeres en oración y profecía como elementos centrales; considera probable la cobertura textil.",
+              "Una lectura teológica no convierte su reconstrucción del símbolo en la única histórica posible."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Límites de la evidencia cultural",
+          "text": "No se ha demostrado que toda mujer con cabello corto o cabeza descubierta en Corinto fuese prostituta ni que todo varón de pelo largo tuviera una misma motivación. La evidencia de retratos y fuentes antiguas muestra variación. El texto de Pablo no identifica la prostitución como explicación explícita de la instrucción; esas generalizaciones no deben usarse para juzgar personas."
+        }
+      ],
+      "exegesis": [
+        {
+          "kind": "text",
+          "label": "11:2-3 · Tradición y cabeza",
+          "text": "La alabanza por conservar las enseñanzas introduce una corrección concreta. Cristo, varón, mujer y Dios se relacionan mediante la metáfora de cabeza. No se puede deducir una inferioridad ontológica de la mujer: el propio pasaje afirma reciprocidad (vv. 11-12) y Génesis 1:27 incluye a ambos en la imagen divina. La relación Dios-Cristo no es una justificación para negar la dignidad igual de las personas."
+        },
+        {
+          "kind": "text",
+          "label": "11:4-6 · Orar, profetizar y cubrir",
+          "text": "Pablo presupone que varones y mujeres oran o profetizan y regula la manera de hacerlo. El v. 5 compara la mujer descubierta con la rapada; el v. 6 razona condicionalmente: si no se cubre, que también corte el cabello; si cortarlo o rasurarlo es vergonzoso, que se cubra. La distinción de acciones proporciona el argumento más fuerte a favor de una cobertura diferenciada del propio cabello. La lectura capilar alternativa puede explicar la comparación como tipos de presentación, pero debe justificar esa distinción. El contexto no es una orden de cortar o rapar por castigo."
+        },
+        {
+          "kind": "text",
+          "label": "11:7-10 · Creación, gloria y potestad",
+          "text": "Pablo fundamenta su instrucción en la creación y la relación de origen de Génesis 2, no únicamente en preferencias de moda. La alusión a los ángeles permanece sin explicación completa. La formulación «tener autoridad sobre la cabeza» no especifica explícitamente un objeto material ni de quién procede la autoridad. Un símbolo de orden relacional y la autoridad de la mujer para participar son lecturas que merecen contraste; no conviene convertirlas en certezas dogmáticas."
+        },
+        {
+          "kind": "text",
+          "label": "11:11-12 · El contrapeso dentro del argumento",
+          "text": "La mujer procede del varón en la narración creadora; el varón viene mediante la mujer en la generación humana; todo procede de Dios. Esta reciprocidad en el Señor impide absolutizar unilateralmente 11:7-9 y confirma que la aplicación no puede consistir en degradar a las mujeres."
+        },
+        {
+          "kind": "text",
+          "label": "11:13-15 · Naturaleza y cabellera",
+          "text": "Pablo solicita juicio de los lectores y apela a la naturaleza como apoyo de la diferencia entre deshonra y gloria. La cabellera femenina es dada como cobertura natural. La lectura de analogía entiende el cabello como apoyo del uso de una cobertura material; la lectura de sustitución entiende que es la cobertura suficiente. El contraste del v. 6 favorece la primera, pero la preposición ἀντί y el v. 15 sostienen la discusión. La alusión a la naturaleza merece tomarse en serio sin convertirla en una regla biológica sobre centímetros, pues el texto no expone esa medida."
+        },
+        {
+          "kind": "text",
+          "label": "11:16 · Controversia e iglesias",
+          "text": "La exhortación termina apelando a la práctica de las iglesias, no a una preferencia privada corintia. Se discute si «tal costumbre» remite a la contención, a la conducta contraria o a una práctica respecto de la cobertura. El versículo no revoca sin más los vv. 4-15 ni acredita que todos los detalles culturales deban repetirse de modo idéntico."
+        },
+        {
+          "kind": "text",
+          "label": "Nazareato y narraciones",
+          "text": "Números 6:1-5 permite el voto a varones y mujeres y exige que la navaja no pase por la cabeza durante el tiempo de separación. Los vv. 13-18 regulan su final. Jueces 13:5 y 16:17-19 sitúan a Sansón en un caso particular. Esto impide afirmar que toda cabellera larga masculina sea intrínsecamente pecaminosa en toda época bíblica, pero no elimina la instrucción apostólica en su propio contexto. Absalón (2 Samuel 14:25-26) ilustra una práctica descrita y no una norma."
+        },
+        {
+          "kind": "text",
+          "label": "Cobertura masculina y cortes en otros contextos",
+          "text": "Éxodo 28:4,36-38,40 prescribe coberturas sacerdotales para Israel. Ezequiel 44:20 ordena recortar y no dejar crecer libremente el cabello a sacerdotes de la visión. Hechos 18:18 relaciona el corte con un voto y Hechos 21:23-26 describe purificación y compromisos de otros cuatro hombres. Son marcos distintos, no preceptos directamente trasladables a la reunión corintia. La Biblia no identifica un único significado moral de cubrirse, raparse o dejar crecer el pelo fuera de contexto."
+        }
+      ],
+      "hermeneutics": [
+        {
+          "kind": "table",
+          "label": "Coherencia del canon y aplicación",
+          "headers": [
+            "Fundamento",
+            "Principio",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Génesis 1:26-28; 2:18-24",
+              "Dignidad compartida, origen y relación entre varón y mujer.",
+              "No determina una longitud ni una prenda."
+            ],
+            [
+              "Éxodo 28; Números 6; Ezequiel 44",
+              "El significado de la presentación corporal depende de su contexto normativo.",
+              "No traslada directamente legislación sacerdotal o votos al nuevo pacto."
+            ],
+            [
+              "Deuteronomio 22:5",
+              "La diferenciación de presentación puede ser relevante para la conducta.",
+              "No identifica peinados específicos ni convierte una moda local en norma sin más."
+            ],
+            [
+              "1 Corintios 10:23-24,31-33; 14:26,33,40",
+              "Gloria de Dios, responsabilidad, edificación, paz y orden en la comunidad.",
+              "La libertad no invalida un mandato; el orden no permite imponer como divinas todas las preferencias."
+            ],
+            [
+              "1 Timoteo 2:8-10; 1 Pedro 3:3-4",
+              "Decoro, buenas obras y carácter interior orientan la presentación.",
+              "No contienen una prohibición métrica del cabello ni una regla de no recortarlo."
+            ],
+            [
+              "Gálatas 3:28; Romanos 14:3-4,13,19,22-23",
+              "Unidad en Cristo, conciencia y edificación en cuestiones legítimamente disputadas.",
+              "No convierten toda enseñanza sexual o litúrgica en indiferente ni autorizan juzgar la salvación por la apariencia."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Distinción entre principio y expresión",
+          "text": "La instrucción no debe reducirse a una costumbre irrelevante pues Pablo invoca creación, naturaleza e iglesias. Tampoco puede extenderse automáticamente a cualquier longitud y contexto sin demostrar la correspondencia del símbolo antiguo con los usos contemporáneos. Una aplicación responsable conserva la enseñanza que se desprende del texto y explicita dónde comienza la inferencia."
+        }
+      ],
+      "positions": [
+        {
+          "kind": "table",
+          "label": "Posturas sobre la cobertura y la longitud",
+          "headers": [
+            "Lectura",
+            "Argumentos",
+            "Objeción o reserva"
+          ],
+          "rows": [
+            [
+              "Velo material vigente en la oración y culto",
+              "Distingue el cubrirse de cortar/rasurar en vv. 5-7, apela a creación y a iglesias. Ejemplo: Free Church of Scotland (Continuing), notas sobre culto.",
+              "Debe explicar por qué el símbolo exacto se mantiene normativamente en todos los contextos y cómo se relaciona con v. 15."
+            ],
+            [
+              "Cabello largo sin cortar como cobertura",
+              "David K. Bernard, en una lectura pentecostal apostólica, vincula v. 15 con la diferenciación y la autoridad; considera suficiente la cabellera no cortada.",
+              "Debe demostrar que κομάω significa no cortar nunca y resolver el contraste entre cubrir y cortar de v. 6; la medida ni la frecuencia se explicitan."
+            ],
+            [
+              "Cobertura material como expresión cultural del principio",
+              "David Guzik distingue la cobertura cultural de la cabellera natural; la honra y diferenciación se aplican sin fijar medidas universales.",
+              "La apelación a creación e iglesias impide desechar el mandato como simple moda. Debe demostrar cómo se conserva el principio en el presente."
+            ],
+            [
+              "Arreglo capilar en vez de prenda",
+              "Philip B. Payne propone que la vergüenza se relaciona con cabello masculino largo y cabello femenino suelto; recurre a datos históricos.",
+              "Debe justificar el significado contextual de cubrir y el contraste con corte/rasurado; la reconstrucción es discutida."
+            ],
+            [
+              "Énfasis matrimonial e interdependencia",
+              "Callon cuestiona el alcance de todas las mujeres y propone esposas libres/libertas. Watson destaca la reciprocidad y participación en el culto.",
+              "Son lecturas en discusión; ni la gramática ni la evidencia histórica permiten cerrar por sí solas todo el alcance."
+            ],
+            [
+              "Lectura católica de la cobertura",
+              "Las notas y traducción de USCCB presentan 11:4-6 como velar/desvelar la cabeza y v. 10 como señal de autoridad.",
+              "Una nota de traducción no acredita una obligación litúrgica actual universal ni sustituye el juicio textual."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Evaluación transversal",
+          "text": "Las lecturas coinciden en que Pablo considera significativa la honra en la oración y profecía; divergen sobre el signo material y la extensión de la regla. Cada una debe explicar los vv. 4-7 y 14-16 conjuntamente, la interdependencia de los vv. 11-12 y los casos canónicos distintos. La investigación no presenta un comentario individual como doctrina oficial de todas las iglesias de su tradición."
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "table",
+          "label": "Valoración de afirmaciones",
+          "headers": [
+            "Afirmación",
+            "Naturaleza",
+            "Grado y límite"
+          ],
+          "rows": [
+            [
+              "Pablo regula la presentación de varones y mujeres que oran y profetizan.",
+              "Mandato y valoración expresos.",
+              "Muy sólido: vv. 4-7,13."
+            ],
+            [
+              "El cabello largo masculino es descrito como deshonra y el femenino como gloria.",
+              "Valoración expresa.",
+              "Muy sólido: vv. 14-15; no especifica longitud."
+            ],
+            [
+              "La mujer no debe realizar ningún recorte de su cabello.",
+              "Prohibición inferida.",
+              "Limitado: v. 6 y 15 se aducen, pero el verbo de cabellera larga no establece no cortar jamás."
+            ],
+            [
+              "La cobertura es una prenda distinta de la cabellera.",
+              "Interpretación textual.",
+              "Sólido, con reservas: el contraste de v. 6 la favorece; v. 15 permite otras interpretaciones."
+            ],
+            [
+              "El velo textil es obligatorio para toda mujer cristiana en todo contexto.",
+              "Aplicación inferida.",
+              "Moderado o limitado según el alcance: 11:4-7 regula oración y profecía, no explicita uso permanente ni resuelve todas las mujeres."
+            ],
+            [
+              "Dios condena necesariamente a una persona por una medida concreta del cabello.",
+              "Afirmación no determinada por el texto.",
+              "Insuficiente: no hay medida ni criterio de salvación basado en ella."
+            ],
+            [
+              "La naturaleza significa únicamente una convención social sin valor normativo.",
+              "Inferencia no demostrada.",
+              "Limitado: Pablo invoca también creación y práctica de iglesias."
+            ],
+            [
+              "Toda apariencia debe evaluarse por honra, decoro y responsabilidad.",
+              "Aplicación condicionada.",
+              "Sólido: 1 Co 11 y 14; 1 Ti 2; 1 P 3; Ro 14. No autoriza imponer gustos personales."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Alcance del respaldo",
+          "text": "La valoración se aplica a proposiciones concretas y a sus fundamentos; no es una encuesta ni un porcentaje de probabilidad. El testimonio histórico enriquece las hipótesis, pero no resuelve la ambigüedad textual por mayoría de autores."
+        }
+      ],
+      "conclusions": [
+        {
+          "kind": "text",
+          "label": "Conclusión principal",
+          "text": "La Biblia no guarda silencio sobre la cabellera: 1 Corintios 11:14-15 contrasta explícitamente deshonra y gloria, y el contexto vincula la presentación con la oración, profecía y honra. La afirmación de que cualquier estilo capilar carece de relevancia espiritual no representa el texto. Sin embargo, no se demuestra un límite métrico universal, la prohibición expresa de cualquier corte femenino ni una condenación automática por llevar una longitud determinada."
+        },
+        {
+          "kind": "text",
+          "label": "Respuestas concretas",
+          "text": "El varón no debe ignorar el sentido de la deshonra descrita por Pablo; debe discernir su presentación en el marco de la enseñanza apostólica. La mujer puede examinar si su corte preserva los principios de honra y decoro; la prohibición de cualquier recorte no se formula explícitamente en el texto. La calvicie, una enfermedad, una necesidad laboral o de higiene no son por sí mismas evidencia de desobediencia moral. Quien opta por una cobertura material en la oración tiene un fundamento textual serio; quien sostiene la aplicación contextual debe ofrecer una justificación que respete la instrucción y no la desestime."
+        },
+        {
+          "kind": "text",
+          "label": "Límites y convicciones",
+          "text": "La certeza sobre las instrucciones y valoraciones explícitas no se traslada automáticamente a una teoría única del velo, de la naturaleza, de los ángeles o del alcance matrimonial. Las iglesias pueden sostener convicciones disciplinarias coherentes con su lectura, pero deben distinguirlas de un mandato universal explícito. No procede inferir orientación sexual, intención, salvación o valor personal de la apariencia de alguien. La investigación busca discernir la enseñanza bíblica, no juzgar la condición espiritual individual."
+        }
+      ],
+      "sources": [
+        {
+          "kind": "links",
+          "label": "Texto bíblico y recursos lingüísticos",
+          "items": [
+            {
+              "title": "Reina-Valera 1909 · corpus público BibleAquifer",
+              "url": "https://github.com/BibleAquifer/ReinaValera1909"
+            },
+            {
+              "title": "Reina-Valera 1909 · 1 Corintios 11",
+              "url": "https://ebible.org/spaRV1909/1CO11.htm"
+            },
+            {
+              "title": "NET Bible · 1 Corintios 11:2-16, notas textuales y explicativas",
+              "url": "https://classic.net.bible.org/passage.php?passage=1Co+11%3A2-16"
+            },
+            {
+              "title": "Texto griego SBLGNT y TR1550 · consulta paralela",
+              "url": "https://www.biblegateway.com/passage/?search=1+Corinthians+11%2CI+Corinthios+11%2C%CE%A0%CE%A1%CE%9F%CE%A3+%CE%9A%CE%9F%CE%A1%CE%99%CE%9D%CE%98%CE%99%CE%9F%CE%A5%CE%A3+%CE%91%CE%84+11&version=SBLGNT%3BTR1550"
+            },
+            {
+              "title": "Strong G2619 · κατακαλύπτω",
+              "url": "https://biblehub.com/greek/strongs_2619.htm"
+            },
+            {
+              "title": "STEPBible · consulta de textos y vocabulario",
+              "url": "https://www.stepbible.org/"
+            }
+          ]
+        },
+        {
+          "kind": "links",
+          "label": "Estudios históricos y académicos",
+          "items": [
+            {
+              "title": "D. W. J. Gill (1990). The Importance of Roman Portraiture for Head-Coverings in 1 Corinthians 11:2-16",
+              "url": "https://doi.org/10.53751/001c.30525"
+            },
+            {
+              "title": "Mark Finney (2010). Honour, Head-coverings and Headship: 1 Corinthians 11.2-16 in its Social Context",
+              "url": "https://doi.org/10.1177/0142064X10376002"
+            },
+            {
+              "title": "Francis Watson (2000). The Authority of the Voice: A Theological Reading of 1 Cor 11.2-16",
+              "url": "https://doi.org/10.1017/S0028688500000308"
+            },
+            {
+              "title": "Callie Callon (2024). Authority Over Whose Head?",
+              "url": "https://doi.org/10.1017/S0017816024000300"
+            },
+            {
+              "title": "Philip B. Payne. Wild Hair and Gender Equality in 1 Corinthians 11:2-16",
+              "url": "https://www.cbeinternational.org/resource/wild-hair-and-gender-equality-1-corinthians-112-16/"
+            }
+          ]
+        },
+        {
+          "kind": "links",
+          "label": "Comentarios y posturas identificadas",
+          "items": [
+            {
+              "title": "David Guzik · Comentario de 1 Corintios 11 (español)",
+              "url": "https://enduringword.com/bible-commentary/es/1-corinthians-11/"
+            },
+            {
+              "title": "David K. Bernard · Hair (Apostolic Information Service)",
+              "url": "https://www.apostolic.edu/hair/"
+            },
+            {
+              "title": "Free Church of Scotland (Continuing) · Headship and Worship: Notes on 1 Corinthians 11:2-16",
+              "url": "https://www.westminsterconfession.org/resources/worship/headship-and-worship-notes-on-1-corinthians-112-16/"
+            },
+            {
+              "title": "USCCB · 1 Corinthians 11, texto y notas",
+              "url": "https://bible.usccb.org/bible/1corinthians/11"
+            },
+            {
+              "title": "Investigación relacionada: vestimenta y pantalones",
+              "url": "../sn-002/"
+            },
+            {
+              "title": "Investigación relacionada: maquillaje y adornos",
+              "url": "../sn-004/"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Alcance documental",
+          "text": "Las referencias académicas se citan por sus artículos, resúmenes públicos y materiales accesibles; las posturas históricas se presentan como propuestas, no como certeza sobre toda Corinto. Los comentarios se usan por su aporte particular; no se afirma haber consultado las bibliotecas privadas ni todas las ediciones bíblicas del ecosistema SN."
+        }
+      ]
+    },
+    "subquestions": {
+      "Q01": {
+        "passages": "1 Corintios 11:2-16; Génesis 1:26-28; 2:18-24.",
+        "evidence": "El contraste entre cubrir y cortar en v. 6, la cobertura natural en v. 15, la valoración de honra y la relación de creación e interdependencia determinan el problema. La distinción material y la lectura del cabello como cobertura son interpretaciones contrastadas.",
+        "answer": "Pablo exige honra en la oración y profecía; reprueba la cobertura masculina y la ausencia de cobertura femenina en ese marco. El cabello como cobertura natural fundamenta la diferenciación. La cobertura exterior es una lectura sólida, aunque no única.",
+        "criteria": "Mandato expreso; interpretación textual con reservas",
+        "support": 4,
+        "supportReason": "Sólido para el sentido inmediato; quedan abiertas la identidad exacta de la cobertura y la referencia a los ángeles."
+      },
+      "Q02": {
+        "passages": "1 Corintios 11:2-16; 10:23-24,31-33; 14:26,33,40; Génesis 1:26-28; 2:18-24; 1 Timoteo 2:8-10; 1 Pedro 3:3-4; Romanos 14:3-4,13,19,22-23.",
+        "evidence": "La instrucción no se basa exclusivamente en una convención local: creación, naturaleza e iglesias integran el argumento. La evidencia histórica muestra significados plurales de las cubiertas y del cabello; el canon afirma dignidad, decoro, edificación y responsabilidad.",
+        "answer": "Conservar los principios de honra, decoro, relación con Dios, dignidad e interdependencia. La forma histórica concreta debe evaluarse sin declarar irrelevante el texto ni elevar toda convención a mandato divino.",
+        "criteria": "Mandatos expresos y aplicación condicionada",
+        "support": 4,
+        "supportReason": "Sólido para los principios; la permanencia de cada símbolo externo requiere argumentación adicional."
+      },
+      "Q03": {
+        "passages": "1 Corintios 11:4-7,13-16; Números 6:1-5,13-18; Jueces 13:5; 16:17-19; 2 Samuel 14:25-26; Ezequiel 44:20; Hechos 18:18; 21:23-26; Deuteronomio 22:5.",
+        "evidence": "Los vocablos κομάω, κείρω y ξυράω distinguen cabellera larga, corte y rapado. El pasaje evalúa la presentación, pero no establece una medida ni dice que toda mujer deba abstenerse de todo recorte. Casos canónicos específicos muestran significados diferentes.",
+        "answer": "No se determina una longitud universal en centímetros ni una prohibición explícita de todo corte femenino. Se mantienen las valoraciones del pasaje y su aplicación responsable; no se deduce culpa automática por una medida de cabello.",
+        "criteria": "Valoración expresa; límites de la prohibición inferida",
+        "support": 5,
+        "supportReason": "Muy sólido respecto de la ausencia de medidas y de una prohibición literal de todo recorte; no resuelve por sí solo cada caso contemporáneo."
+      }
+    }
   }
 };
 
