@@ -11657,6 +11657,330 @@ window.SN_STUDIES = {
         "supportReason": "Muy sólido respecto de la ausencia de medidas y de una prohibición literal de todo recorte; no resuelve por sí solo cada caso contemporáneo. Los contrastes adicionales confirman la especificidad de las prohibiciones israelitas, sin eliminar la valoración apostólica."
       }
     }
+  },
+  "SN-006": {
+    "status": "draft",
+    "revisedAt": "2026-12-26",
+    "blocks": {
+      "concepts": [
+        {
+          "kind": "text",
+          "label": "Delimitación de la pregunta",
+          "text": "¿Constituye el consumo de carne de cerdo una transgresión bíblica para el creyente bajo el nuevo pacto? El examen se concentra en la prohibición alimentaria de Levítico 11 y Deuteronomio 14, su destinatario y finalidad, y en los textos del Nuevo Testamento pertinentes para determinar su alcance. Se distingue el juicio sobre una práctica de cualquier juicio sobre la salvación, condición espiritual o dignidad de una persona."
+        },
+        {
+          "kind": "table",
+          "label": "Conceptos que deben distinguirse",
+          "headers": [
+            "Concepto",
+            "Alcance de la investigación"
+          ],
+          "rows": [
+            [
+              "Carne de cerdo",
+              "Alimento procedente del animal mencionado expresamente en Levítico 11:7-8 y Deuteronomio 14:8. Se distinguen consumo, contacto con cadáver y otras prácticas rituales."
+            ],
+            [
+              "Limpio e inmundo",
+              "Categorías de clasificación alimentaria y pureza según los textos de Israel. No se presupone que toda impureza ritual equivalga a culpa moral personal ni que el término tenga idéntico sentido en todo pasaje."
+            ],
+            [
+              "Ley mosaica y pacto",
+              "Se examinarán destinatarios, función, contexto y continuidad o transformación de las disposiciones bajo el nuevo pacto; la cuestión no se resolverá por una etiqueta previa de ley moral, ceremonial o civil."
+            ],
+            [
+              "Contaminación",
+              "Se contrastará la contaminación externa, ritual, ética y relacional según el contexto de cada pasaje. Se verificará la terminología hebrea y griega antes de identificar equivalencias."
+            ],
+            [
+              "Obligación y conciencia",
+              "Mandato divino explícito, aplicación inferida, convicción personal y preferencia dietética son categorías distintas. No se deducirá de una opción alimentaria una condición salvífica."
+            ],
+            [
+              "Elección alimentaria contemporánea",
+              "Se distinguirán motivos religiosos, culturales, éticos y sanitarios. La investigación examina el fundamento bíblico, no prescribe una dieta ni sustituye orientación médica."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Criterio de lectura",
+          "text": "El fundamento normativo son los 66 libros del canon protestante. Se comenzará por la lectura contextual y la gramática de los textos; después se contrastarán pasajes, textos originales, versiones, contextos históricos y posturas interpretativas. Se separarán afirmaciones expresas, inferencias, objeciones y límites. La ausencia de una prohibición en un pasaje no constituye por sí sola autorización universal; tampoco su presencia en una disposición antigua demuestra sin examen que cada detalle conserve idéntico alcance."
+        }
+      ],
+      "biblical": [
+        {
+          "kind": "text",
+          "label": "Corpus bíblico de partida",
+          "text": "Los siguientes pasajes se han identificado por su pertinencia y se han cotejado con la edición Reina-Valera 1909 disponible como corpus público. Constituyen un inventario inicial de lectura, no resultados de análisis exegético ni respuestas doctrinales. Las referencias del mapa permanecen preliminares hasta verificar su fundamento y clasificación."
+        },
+        {
+          "kind": "table",
+          "label": "Pasajes principales identificados · texto de lectura",
+          "headers": [
+            "Pasaje",
+            "Texto íntegro · Reina-Valera 1909",
+            "Pregunta de examen"
+          ],
+          "rows": [
+            [
+              "Levítico 11:1-8",
+              "1. Y HABLÓ Jehová á Moisés y á Aarón, diciéndoles:\n2. Hablad á los hijos de Israel, diciendo: Estos son los animales que comeréis de todos los animales que están sobre la tierra.\n3. De entre los animales, todo el de pezuña, y que tiene las pezuñas hendidas, y que rumia, éste comeréis.\n4. Estos empero no comeréis de los que rumian, y de los que tienen pezuña: el camello, porque rumia mas no tiene pezuña hendida, habéis de tenerlo por inmundo;\n5. También el conejo, porque rumia, mas no tiene pezuña, tendréislo por inmundo;\n6. Asimismo la liebre, porque rumia, mas no tiene pezuña, tendréisla por inmunda;\n7. También el puerco, porque tiene pezuñas, y es de pezuñas hendidas, mas no rumia, tendréislo por inmundo.\n8. De la carne de ellos no comeréis, ni tocaréis su cuerpo muerto: tendréislos por inmundos.",
+              "Identificar destinatarios, clasificación de animales terrestres, mención del cerdo y alcance de comer y tocar cadáveres."
+            ],
+            [
+              "Deuteronomio 14:2-8",
+              "2. Porque eres pueblo santo á Jehová tu Dios, y Jehová te ha escogido para que le seas un pueblo singular de entre todos los pueblos que están sobre la haz de la tierra.\n3. Nada abominable comerás.\n4. Estos son los animales que comeréis: el buey, la oveja, y la cabra,\n5. El ciervo, el corzo, y el búfalo, y el cabrío salvaje, y el unicornio, y buey salvaje, y cabra montés.\n6. Y todo animal de pezuñas, que tiene hendidura de dos uñas, y que rumiare entre los animales, ese comeréis.\n7. Empero estos no comeréis de los que rumian, ó tienen uña hendida: camello, y liebre, y conejo, porque rumian, mas no tienen uña hendida, os serán inmundos;\n8. Ni puerco: porque tiene uña hendida, mas no rumia, os será inmundo. De la carne de éstos no comeréis, ni tocaréis sus cuerpos muertos.",
+              "Examinar identidad del pueblo santo, criterio de animales permitidos y prohibición específica del cerdo."
+            ],
+            [
+              "Marcos 7:14-23",
+              "14. Y llamando á toda la multitud, les dijo: Oidme todos, y entended:\n15. Nada hay fuera del hombre que entre en él, que le pueda contaminar: mas lo que sale de él, aquello es lo que contamina al hombre.\n16. Si alguno tiene oídos para oir, oiga.\n17. Y apartado de la multitud, habiendo entrado en casa, le preguntaron sus discípulos sobre la parábola.\n18. Y díjoles: ¿También vosotros estáis así sin entendimiento? ¿No entendéis que todo lo de fuera que entra en el hombre, no le puede contaminar;\n19. Porque no entra en su corazón, sino en el vientre, y sale á la secreta? Esto decía, haciendo limpias todas las viandas.\n20. Mas decía, que lo que del hombre sale, aquello contamina al hombre.\n21. Porque de dentro, del corazón de los hombres, salen los malos pensamientos, los adulterios, las fornicaciones, los homicidios,\n22. Los hurtos, las avaricias, las maldades, el engaño, las desvergüenzas, el ojo maligno, las injurias, la soberbia, la insensatez.\n23. Todas estas maldades de dentro salen, y contaminan al hombre.",
+              "Cotejar la enseñanza sobre contaminación y la cláusula de v.19; determinar su sintaxis, contexto y alcance."
+            ],
+            [
+              "Hechos 10:9-16",
+              "9. Y al día siguiente, yendo ellos su camino, y llegando cerca de la ciudad, Pedro subió á la azotea á orar, cerca de la hora de sexta;\n10. Y aconteció que le vino una grande hambre, y quiso comer; pero mientras disponían, sobrevínole un éxtasis;\n11. Y vió el cielo abierto, y que descendía un vaso, como un gran lienzo, que atado de los cuatro cabos era bajado á la tierra;\n12. En el cual había de todos los animales cuadrúpedos de la tierra, y reptiles, y aves del cielo.\n13. Y le vino una voz: Levántate, Pedro, mata y come.\n14. Entonces Pedro dijo: Señor, no; porque ninguna cosa común é inmunda he comido jamás.\n15. Y volvió la voz hacia él la segunda vez: Lo que Dios limpió, no lo llames tú común.\n16. Y esto fué hecho por tres veces; y el vaso volvió á ser recogido en el cielo.",
+              "Examinar la visión de Pedro, los animales y las categorías común/impuro, antes de determinar su significado."
+            ],
+            [
+              "Romanos 14:1-6",
+              "1. RECIBID al flaco en la fe, pero no para contiendas de disputas.\n2. Porque uno cree que se ha de comer de todas cosas: otro que es débil, come legumbres.\n3. El que come, no menosprecie al que no come: y el que no come, no juzgue al que come; porque Dios le ha levantado.\n4. ¿Tú quién eres que juzgas al siervo ajeno? para su señor está en pie, ó cae: mas se afirmará; que poderoso es el Señor para afirmarle.\n5. Uno hace diferencia entre día y día; otro juzga iguales todos los días. Cada uno esté asegurado en su ánimo.\n6. El que hace caso del día, hácelo para el Señor: y el que no hace caso del día, no lo hace para el Señor. El que come, come para el Señor, porque da gracias á Dios; y el que no come, no come para el Señor, y da gracias á Dios.",
+              "Delimitar el desacuerdo entre quienes comen de todo y quienes comen legumbres, sin identificar automáticamente su causa."
+            ],
+            [
+              "Romanos 14:13-23",
+              "13. Así que, no juzguemos más los unos de los otros: antes bien juzgad de no poner tropiezo ó escándalo al hermano.\n14. Yo sé, y confío en el Señor Jesús, que de suyo nada hay inmundo: mas á aquel que piensa alguna cosa ser inmunda, para él es inmunda.\n15. Empero si por causa de la comida tu hermano es contristado, ya no andas conforme á la caridad. No arruines con tu comida á aquél por el cual Cristo murió.\n16. No sea pues blasfemado vuestro bien:\n17. Que el reino de Dios no es comida ni bebida, sino justicia y paz y gozo por el Espíritu Santo.\n18. Porque el que en esto sirve á Cristo, agrada á Dios, y es acepto á los hombres.\n19. Así que, sigamos lo que hace á la paz, y á la edificación de los unos á los otros.\n20. No destruyas la obra de Dios por causa de la comida. Todas las cosas á la verdad son limpias: mas malo es al hombre que come con escándalo.\n21. Bueno es no comer carne, ni beber vino, ni nada en que tu hermano tropiece, ó se ofenda, ó sea debilitado.\n22. ¿Tienes tú fe? Tenla para contigo delante de Dios. Bienaventurado el que no se condena á sí mismo con lo que aprueba.\n23. Mas el que hace diferencia, si comiere, es condenado, porque no comió por fe: y todo lo que no es de fe, es pecado.",
+              "Examinar κοινός, limpio, tropiezo, conciencia y fe; distinguir elección y obligación."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Pasajes complementarios identificados",
+          "headers": [
+            "Pasaje",
+            "Relación propuesta",
+            "Qué debe verificarse"
+          ],
+          "rows": [
+            [
+              "Levítico 20:24-26",
+              "Directa · Ley y destinatarios",
+              "Contrastar separación de Israel, santidad y distinción de animales limpios e inmundos."
+            ],
+            [
+              "Génesis 9:1-4",
+              "Indirecta · Ley y destinatarios; Obligación, conciencia y decisión",
+              "Examinar el permiso alimentario anterior al pacto sinaítico y la restricción relativa a la sangre, sin inferir todavía su alcance jurídico."
+            ],
+            [
+              "Isaías 65:2-5",
+              "Directa · Ley y destinatarios",
+              "Identificar el consumo de cerdo junto a las prácticas censuradas en la denuncia profética; establecer la función de cada elemento."
+            ],
+            [
+              "Isaías 66:15-17",
+              "Directa · Ley y destinatarios",
+              "Estudiar el cerdo en el juicio profético y el contexto de ritos en los huertos; distinguir una valoración explícita y su alcance."
+            ],
+            [
+              "Mateo 15:10-20",
+              "Directa · Nuevo pacto e interpretación",
+              "Contrastar la narración paralela sobre lo que contamina y la controversia del lavado de manos."
+            ],
+            [
+              "Hechos 10:28-29",
+              "Directa · Nuevo pacto e interpretación",
+              "Contrastar la interpretación de Pedro sobre personas y su entrada en casa de Cornelio."
+            ],
+            [
+              "Hechos 10:34-35",
+              "Directa · Nuevo pacto e interpretación",
+              "Examinar la afirmación sobre la aceptación de personas de las naciones en relación con la visión."
+            ],
+            [
+              "Hechos 11:4-18",
+              "Directa · Nuevo pacto e interpretación",
+              "Comparar el relato de Pedro y la reacción de los creyentes, distinguiendo el símbolo y la interpretación narrativa."
+            ],
+            [
+              "Hechos 15:5-11",
+              "Indirecta · Ley y destinatarios; Nuevo pacto e interpretación",
+              "Examinar la discusión acerca de circuncisión y guardar la Ley de Moisés, sin confundir justificación y conducta."
+            ],
+            [
+              "Hechos 15:19-21",
+              "Directa · Nuevo pacto e interpretación; Obligación, conciencia y decisión",
+              "Examinar la propuesta dirigida a los gentiles y el motivo de las abstenciones enumeradas."
+            ],
+            [
+              "Hechos 15:28-29",
+              "Directa · Nuevo pacto e interpretación; Obligación, conciencia y decisión",
+              "Identificar las restricciones en la carta final y su alcance; contrastarlas con los alimentos de Levítico 11."
+            ],
+            [
+              "Hechos 21:25",
+              "Directa · Nuevo pacto e interpretación; Obligación, conciencia y decisión",
+              "Contrastar la reafirmación posterior de las instrucciones a los gentiles."
+            ],
+            [
+              "1 Corintios 8:1-13",
+              "Directa · Obligación, conciencia y decisión",
+              "Comparar el problema específico de los alimentos sacrificados a ídolos y la conciencia del hermano."
+            ],
+            [
+              "1 Corintios 10:23-33",
+              "Directa · Obligación, conciencia y decisión",
+              "Examinar los alimentos del mercado, la mesa del no creyente, la conciencia y la gloria de Dios; no identificar sin evidencia toda carne con cerdo."
+            ],
+            [
+              "Gálatas 2:11-16",
+              "Indirecta · Nuevo pacto e interpretación; Obligación, conciencia y decisión",
+              "Examinar la mesa compartida con gentiles, las presiones de separación y la justificación."
+            ],
+            [
+              "Colosenses 2:16-17",
+              "Directa · Nuevo pacto e interpretación; Obligación, conciencia y decisión",
+              "Examinar el juicio en comida y bebida y la relación entre sombra y realidad en Cristo."
+            ],
+            [
+              "Colosenses 2:20-23",
+              "Directa · Nuevo pacto e interpretación; Obligación, conciencia y decisión",
+              "Distinguir las reglas de no tocar o gustar y su relación con mandamientos humanos y ascetismo."
+            ],
+            [
+              "1 Timoteo 4:1-5",
+              "Directa · Nuevo pacto e interpretación; Obligación, conciencia y decisión",
+              "Examinar el reproche a quienes ordenan abstenerse de alimentos, el alcance de lo creado y la acción de gracias."
+            ],
+            [
+              "Hebreos 9:9-10",
+              "Directa · Ley y destinatarios; Nuevo pacto e interpretación",
+              "Examinar las ordenanzas sobre comidas, bebidas y lavamientos dentro del argumento relativo al santuario y el pacto."
+            ],
+            [
+              "Mateo 5:17-20",
+              "Indirecta · Nuevo pacto e interpretación",
+              "Contrastar la relación de Jesús con la Ley y los Profetas; distinguir cumplimiento de abolición y examinar el alcance de las disposiciones específicas."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Criterio de cobertura",
+          "text": "Las unidades seleccionadas deben analizarse en sus capítulos completos. Por ahora solo se han identificado las coordenadas y realizado cotejo textual inicial de la edición base. Los textos complementarios y sus enlaces son materiales de estudio; no se contabilizan como versículos analizados hasta registrar una justificación exegética verificable."
+        }
+      ],
+      "sources": [
+        {
+          "kind": "links",
+          "label": "Texto bíblico de partida y capítulos completos",
+          "items": [
+            {
+              "title": "Reina-Valera 1909 · corpus público BibleAquifer",
+              "url": "https://github.com/BibleAquifer/ReinaValera1909"
+            },
+            {
+              "title": "Levítico 11 · capítulo completo",
+              "url": "https://ebible.org/spaRV1909/LEV11.htm"
+            },
+            {
+              "title": "Deuteronomio 14 · capítulo completo",
+              "url": "https://ebible.org/spaRV1909/DEU14.htm"
+            },
+            {
+              "title": "Levítico 20 · capítulo completo",
+              "url": "https://ebible.org/spaRV1909/LEV20.htm"
+            },
+            {
+              "title": "Génesis 9 · capítulo completo",
+              "url": "https://ebible.org/spaRV1909/GEN09.htm"
+            },
+            {
+              "title": "Isaías 65 · capítulo completo",
+              "url": "https://ebible.org/spaRV1909/ISA65.htm"
+            },
+            {
+              "title": "Isaías 66 · capítulo completo",
+              "url": "https://ebible.org/spaRV1909/ISA66.htm"
+            },
+            {
+              "title": "Marcos 7 · capítulo completo",
+              "url": "https://ebible.org/spaRV1909/MRK07.htm"
+            },
+            {
+              "title": "Mateo 15 · capítulo completo",
+              "url": "https://ebible.org/spaRV1909/MAT15.htm"
+            },
+            {
+              "title": "Hechos 10 · capítulo completo",
+              "url": "https://ebible.org/spaRV1909/ACT10.htm"
+            },
+            {
+              "title": "Hechos 11 · capítulo completo",
+              "url": "https://ebible.org/spaRV1909/ACT11.htm"
+            },
+            {
+              "title": "Hechos 15 · capítulo completo",
+              "url": "https://ebible.org/spaRV1909/ACT15.htm"
+            },
+            {
+              "title": "Hechos 21 · capítulo completo",
+              "url": "https://ebible.org/spaRV1909/ACT21.htm"
+            },
+            {
+              "title": "Romanos 14 · capítulo completo",
+              "url": "https://ebible.org/spaRV1909/ROM14.htm"
+            },
+            {
+              "title": "1 Corintios 8 · capítulo completo",
+              "url": "https://ebible.org/spaRV1909/1CO08.htm"
+            },
+            {
+              "title": "1 Corintios 10 · capítulo completo",
+              "url": "https://ebible.org/spaRV1909/1CO10.htm"
+            },
+            {
+              "title": "Gálatas 2 · capítulo completo",
+              "url": "https://ebible.org/spaRV1909/GAL02.htm"
+            },
+            {
+              "title": "Colosenses 2 · capítulo completo",
+              "url": "https://ebible.org/spaRV1909/COL02.htm"
+            },
+            {
+              "title": "1 Timoteo 4 · capítulo completo",
+              "url": "https://ebible.org/spaRV1909/1TI04.htm"
+            },
+            {
+              "title": "Hebreos 9 · capítulo completo",
+              "url": "https://ebible.org/spaRV1909/HEB09.htm"
+            },
+            {
+              "title": "Mateo 5 · capítulo completo",
+              "url": "https://ebible.org/spaRV1909/MAT05.htm"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Fuentes de los siguientes análisis",
+          "text": "El cotejo de textos originales, ediciones, recursos léxicos, comentarios y documentos doctrinales se realizará de forma selectiva en las etapas correspondientes. Su inclusión dependerá de su pertinencia y acceso verificable; los recursos complementarios no sustituyen el canon. No se afirma haber consultado bibliotecas privadas ni obras no disponibles."
+        }
+      ]
+    },
+    "subquestions": {
+      "Q01": {
+        "passages": "Levítico 11:1-8; Deuteronomio 14:2-8; Levítico 20:24-26; Génesis 9:1-4; Isaías 65:2-5; Isaías 66:15-17; Hechos 15:5-11; Hebreos 9:9-10."
+      },
+      "Q02": {
+        "passages": "Marcos 7:14-23; Mateo 15:10-20; Hechos 10:9-16; Hechos 10:28-29; Hechos 10:34-35; Hechos 11:4-18; Hechos 15:5-11; Hechos 15:19-21; Hechos 15:28-29; Hechos 21:25; Romanos 14:1-6; Romanos 14:13-23; Gálatas 2:11-16; Colosenses 2:16-17; Colosenses 2:20-23; 1 Timoteo 4:1-5; Hebreos 9:9-10; Mateo 5:17-20."
+      },
+      "Q03": {
+        "passages": "Génesis 9:1-4; Hechos 15:19-21; Hechos 15:28-29; Hechos 21:25; Romanos 14:1-6; Romanos 14:13-23; 1 Corintios 8:1-13; 1 Corintios 10:23-33; Gálatas 2:11-16; Colosenses 2:16-17; Colosenses 2:20-23; 1 Timoteo 4:1-5."
+      }
+    }
   }
 };
 
