@@ -11658,7 +11658,7 @@ window.SN_STUDIES = {
       }
     }
   },
-  "SN-006": {
+  "SN-006":  {
     "status": "draft",
     "revisedAt": "2026-12-26",
     "blocks": {
@@ -11712,7 +11712,7 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Corpus bíblico de partida",
-          "text": "Los siguientes pasajes se han identificado por su pertinencia y se han cotejado con la edición Reina-Valera 1909 disponible como corpus público. Constituyen un inventario inicial de lectura, no resultados de análisis exegético ni respuestas doctrinales. Las referencias del mapa permanecen preliminares hasta verificar su fundamento y clasificación."
+          "text": "La selección de referencia comprende los textos de la Ley, la narración de Noé y la denuncia profética, además de los pasajes del Nuevo Testamento pendientes de análisis. El texto íntegro de las unidades veterotestamentarias examinadas se incorpora a continuación; los demás pasajes siguen como lecturas de trabajo."
         },
         {
           "kind": "table",
@@ -11869,7 +11869,150 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Criterio de cobertura",
-          "text": "Las unidades seleccionadas deben analizarse en sus capítulos completos. Por ahora solo se han identificado las coordenadas y realizado cotejo textual inicial de la edición base. Los textos complementarios y sus enlaces son materiales de estudio; no se contabilizan como versículos analizados hasta registrar una justificación exegética verificable."
+          "text": "El registro distingue versículos examinados de los identificados en el mapa y de los incluidos únicamente como contexto en el lector de capítulos completos. Las conexiones del Nuevo Testamento permanecen preliminares."
+        },
+        {
+          "kind": "links",
+          "label": "Lectura de los capítulos completos del Antiguo Testamento",
+          "items": [
+            {
+              "title": "Génesis 7 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Gn7"
+            },
+            {
+              "title": "Génesis 8 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Gn8"
+            },
+            {
+              "title": "Génesis 9 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Gn9"
+            },
+            {
+              "title": "Levítico 11 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Lv11"
+            },
+            {
+              "title": "Levítico 17 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Lv17"
+            },
+            {
+              "title": "Levítico 20 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Lv20"
+            },
+            {
+              "title": "Deuteronomio 14 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Dt14"
+            },
+            {
+              "title": "Isaías 65 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Is65"
+            },
+            {
+              "title": "Isaías 66 · Reina-Valera 1909",
+              "url": "../sn-006/capitulos.html#Is66"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Texto completo de las unidades analizadas del Antiguo Testamento",
+          "headers": [
+            "Pasaje",
+            "Texto íntegro · Reina-Valera 1909",
+            "Alcance del análisis"
+          ],
+          "rows": [
+            [
+              "Levítico 11:1-2",
+              "1. Y HABLÓ Jehová á Moisés y á Aarón, diciéndoles:\n2. Hablad á los hijos de Israel, diciendo: Estos son los animales que comeréis de todos los animales que están sobre la tierra.",
+              "La fórmula de revelación identifica a YHWH como legislador, a Moisés y Aarón como mediadores y a los hijos de Israel como destinatarios inmediatos."
+            ],
+            [
+              "Levítico 11:3-6",
+              "3. De entre los animales, todo el de pezuña, y que tiene las pezuñas hendidas, y que rumia, éste comeréis.\n4. Estos empero no comeréis de los que rumian, y de los que tienen pezuña: el camello, porque rumia mas no tiene pezuña hendida, habéis de tenerlo por inmundo;\n5. También el conejo, porque rumia, mas no tiene pezuña, tendréislo por inmundo;\n6. Asimismo la liebre, porque rumia, mas no tiene pezuña, tendréisla por inmunda;",
+              "La autorización para comer animales terrestres combina pezuña partida y rumia; los ejemplos que reúnen solo una condición quedan excluidos. La clasificación pertenece al lenguaje observacional antiguo, no a una taxonomía zoológica moderna."
+            ],
+            [
+              "Levítico 11:7-8",
+              "7. También el puerco, porque tiene pezuñas, y es de pezuñas hendidas, mas no rumia, tendréislo por inmundo.\n8. De la carne de ellos no comeréis, ni tocaréis su cuerpo muerto: tendréislos por inmundos.",
+              "El cerdo tiene pezuña hendida, pero no rumia según la descripción legal; el texto declara su impureza para los destinatarios. Prohíbe comer la carne y tocar los cadáveres de estos animales; no formula una prohibición de tocar un cerdo vivo."
+            ],
+            [
+              "Levítico 11:24-28",
+              "24. Y por estas cosas seréis inmundos: cualquiera que tocare á sus cuerpos muertos, será inmundo hasta la tarde:\n25. Y cualquiera que llevare de sus cuerpos muertos, lavará sus vestidos, y será inmundo hasta la tarde.\n26. Todo animal de pezuña, pero que no tiene pezuña hendida, ni rumia, tendréis por inmundo: cualquiera que los tocare será inmundo.\n27. Y de todos los animales que andan á cuatro pies, tendréis por inmundo cualquiera que ande sobre sus garras: cualquiera que tocare sus cuerpos muertos, será inmundo hasta la tarde.\n28. Y el que llevare sus cuerpos muertos, lavará sus vestidos, y será inmundo hasta la tarde: habéis de tenerlos por inmundos.",
+              "El contacto con cadáveres genera impureza hasta la tarde; transportarlos exige lavado de ropa. La consecuencia ritual especificada no equivale automáticamente a una condena moral o definitiva."
+            ],
+            [
+              "Levítico 11:39-43",
+              "39. Y si algún animal que tuviereis para comer se muriere, el que tocare su cuerpo muerto será inmundo hasta la tarde:\n40. Y el que comiere de su cuerpo muerto, lavará sus vestidos, y será inmundo hasta la tarde: asimismo el que sacare su cuerpo muerto, lavará sus vestidos, y será inmundo hasta la tarde.\n41. Y todo reptil que va arrastrando sobre la tierra, es abominación; no se comerá.\n42. Todo lo que anda sobre el pecho, y todo lo que anda sobre cuatro ó más pies, de todo reptil que anda arrastrando sobre la tierra, no lo comeréis, porque es abominación.\n43. No ensuciéis vuestras personas con ningún reptil que anda arrastrando, ni os contaminéis con ellos, ni seáis inmundos por ellos.",
+              "Incluso el cadáver de un animal permitido produce impureza temporal en vv.39-40. Los vv.41-43 proscriben animales que se arrastran y la contaminación por ellos; la impureza del cadáver y la prohibición de una especie son dimensiones relacionadas, pero distintas."
+            ],
+            [
+              "Levítico 11:44-47",
+              "44. Pues que yo soy Jehová vuestro Dios, vosotros por tanto os santificaréis, y seréis santos, porque yo soy santo: así que no ensuciéis vuestras personas con ningún reptil que anduviere arrastrando sobre la tierra.\n45. Porque yo soy Jehová, que os hago subir de la tierra de Egipto para seros por Dios: seréis pues santos, porque yo soy santo.\n46. Esta es la ley de los animales y de las aves, y de todo ser viviente que se mueve en las aguas, y de todo animal que anda arrastrando sobre la tierra;\n47. Para hacer diferencia entre inmundo y limpio, y entre los animales que se pueden comer y los animales que no se pueden comer.",
+              "La motivación explícita es la santidad de YHWH, la salida de Egipto y el deber de distinguir lo comestible de lo no comestible. No se declara una justificación médica como fundamento de la norma."
+            ],
+            [
+              "Deuteronomio 14:1-3",
+              "1. HIJOS sois de Jehová vuestro Dios: no os sajaréis, ni pondréis calva sobre vuestros ojos por muerto;\n2. Porque eres pueblo santo á Jehová tu Dios, y Jehová te ha escogido para que le seas un pueblo singular de entre todos los pueblos que están sobre la haz de la tierra.\n3. Nada abominable comerás.",
+              "La filiación y elección de Israel como pueblo santo y singular enmarcan las prohibiciones; v.3 introduce el principio de no comer cosa abominable. La segunda persona singular interpela colectivamente al pueblo."
+            ],
+            [
+              "Deuteronomio 14:4-8",
+              "4. Estos son los animales que comeréis: el buey, la oveja, y la cabra,\n5. El ciervo, el corzo, y el búfalo, y el cabrío salvaje, y el unicornio, y buey salvaje, y cabra montés.\n6. Y todo animal de pezuñas, que tiene hendidura de dos uñas, y que rumiare entre los animales, ese comeréis.\n7. Empero estos no comeréis de los que rumian, ó tienen uña hendida: camello, y liebre, y conejo, porque rumian, mas no tienen uña hendida, os serán inmundos;\n8. Ni puerco: porque tiene uña hendida, mas no rumia, os será inmundo. De la carne de éstos no comeréis, ni tocaréis sus cuerpos muertos.",
+              "Los animales domésticos y silvestres autorizados contrastan con los excluidos por la misma regla de Levítico; el cerdo se identifica por nombre, y se reiteran ambas prohibiciones, consumo y contacto con cadáveres."
+            ],
+            [
+              "Deuteronomio 14:21",
+              "21. Ninguna cosa mortecina comeréis: al extranjero que está en tus poblaciones la darás, y él la comerá: ó véndela al extranjero; porque tú eres pueblo santo á Jehová tu Dios. No cocerás el cabrito en la leche de su madre.",
+              "El cadáver de un animal que murió puede entregarse al residente extranjero o venderse al forastero, mientras Israel no debe comerlo. Esta distinción refuerza el destinatario particular de esa disposición; no constituye permiso específico de comer cerdo ni exime a los extranjeros de toda ley."
+            ],
+            [
+              "Levítico 17:15-16",
+              "15. Y cualquiera persona que comiere cosa mortecina, ó despedazada por fiera, así de los naturales como de los extranjeros, lavará sus vestidos y á sí mismo se lavará con agua, y será inmundo hasta la tarde; y se limpiará.\n16. Y si no los lavare, ni lavare su carne, llevará su iniquidad.",
+              "El natural y el extranjero que comen mortecino o animal despedazado deben lavar ropa y cuerpo y permanecen impuros hasta la tarde; omitir el lavado acarrea iniquidad. La normativa también alcanza extranjeros en situaciones concretas; no debe confundirse este régimen de purificación con la autorización de Dt 14:21."
+            ],
+            [
+              "Levítico 20:24-26",
+              "24. Empero á vosotros os he dicho: Vosotros poseeréis la tierra de ellos, y yo os la daré para que la poseáis por heredad, tierra que fluye leche y miel: Yo Jehová vuestro Dios, que os he apartado de los pueblos.\n25. Por tanto, vosotros haréis diferencia entre animal limpio é inmundo, y entre ave inmunda y limpia: y no ensuciéis vuestras personas en los animales, ni en las aves, ni en ninguna cosa que va arrastrando por la tierra, las cuales os he apartado por inmundas.\n26. Habéis, pues, de serme santos, porque yo Jehová soy santo, y os he apartado de los pueblos, para que seáis míos.",
+              "La separación de Israel de los otros pueblos fundamenta el mandato de distinguir animales limpios e inmundos. Los vv.24 y 26 enmarcan el v.25 con la identidad de un pueblo apartado para Dios; la norma es religiosa y pactual."
+            ],
+            [
+              "Génesis 7:2",
+              "2. De todo animal limpio te tomarás de siete en siete, macho y su hembra; mas de los animales que no son limpios, dos, macho y su hembra.",
+              "Antes del Sinaí se distingue entre animales limpios y no limpios al disponer su entrada en el arca. El versículo no contiene una lista de especies ni una prohibición alimentaria expresa."
+            ],
+            [
+              "Génesis 8:20",
+              "20. Y edificó Noé un altar á Jehová, y tomó de todo animal limpio y de toda ave limpia, y ofreció holocausto en el altar.",
+              "Noé ofrece en holocausto animales y aves limpios. La distinción anterior al Sinaí tiene aquí una función sacrificial explícita; no demuestra por sí sola que ya existiera la prohibición de carne de cerdo."
+            ],
+            [
+              "Génesis 9:1-4",
+              "1. Y BENDIJO Dios á Noé y á sus hijos, y díjoles: Fructificad, y multiplicad, y henchid la tierra:\n2. Y vuestro temor y vuestro pavor será sobre todo animal de la tierra, y sobre toda ave de los cielos, en todo lo que se moverá en la tierra, y en todos los peces del mar: en vuestra mano son entregados.\n3. Todo lo que se mueve y vive, os será para mantenimiento: así como las legumbres y hierbas, os lo he dado todo.\n4. Empero carne con su vida, que es su sangre, no comeréis.",
+              "Dios bendice a Noé y sus hijos, entrega los animales a su dominio y concede como alimento lo viviente que se mueve, con la restricción expresa de la carne con su vida, la sangre. El alcance general del permiso no debe negar la distinción de Gn 7–8 ni anticipar la solución de las obligaciones posteriores."
+            ],
+            [
+              "Isaías 65:2-5",
+              "2. Extendí mis manos todo el día á pueblo rebelde, el cual anda por camino no bueno, en pos de sus pensamientos;\n3. Pueblo que en mi cara me provoca de continuo á ira, sacrificando en huertos, y ofreciendo perfume sobre ladrillos;\n4. Que se quedan en los sepulcros, y en los desiertos tienen la noche; que comen carne de puerco, y en sus ollas hay caldo de cosas inmundas;\n5. Que dicen: Estáte en tu lugar, no te llegues á mí, que soy más santo que tú: éstos son humo en mi furor, fuego que arde todo el día.",
+              "La denuncia caracteriza a un pueblo rebelde mediante sacrificios en huertos, ofrendas sobre ladrillos, permanencia en sepulcros, consumo de carne de cerdo y alimentos impuros, junto con una pretensión de superior santidad. El cerdo es mencionado literalmente, no como metáfora ni como único motivo de juicio."
+            ],
+            [
+              "Isaías 65:6-10",
+              "6. He aquí que escrito está delante de mí; no callaré, antes retornaré, y daré el pago en su seno,\n7. Por vuestras iniquidades, y las iniquidades de vuestros padres juntamente, dice Jehová, los cuales hicieron perfume sobre los montes, y sobre los collados me afrentaron: por tanto yo les mediré su obra antigua en su seno.\n8. Así ha dicho Jehová: Como si alguno hallase mosto en un racimo, y dijese: No lo desperdicies, que bendición hay en él; así haré yo por mis siervos, que no lo destruiré todo.\n9. Mas sacaré simiente de Jacob, y de Judá heredero de mis montes; y mis escogidos poseerán por heredad la tierra, y mis siervos habitarán allí.\n10. Y será Sarón para habitación de ovejas, y el valle de Achôr para majada de vacas, á mi pueblo que me buscó.",
+              "La retribución responde a las iniquidades propias y ancestrales, en particular a las prácticas cultuales; el contraste con los siervos y el remanente de Jacob y Judá sitúa la denuncia en la relación de Dios con su pueblo."
+            ],
+            [
+              "Isaías 66:15-17",
+              "15. Porque he aquí que Jehová vendrá con fuego, y sus carros como torbellino, para tornar su ira en furor, y su reprensión en llama de fuego.\n16. Porque Jehová juzgará con fuego y con su espada á toda carne: y los muertos de Jehová serán multiplicados.\n17. Los que se santifican y los que se purifican en los huertos, unos tras otros, los que comen carne de puerco, y abominación, y ratón; juntamente serán talados, dice Jehová.",
+              "El juicio alcanza a toda carne en vv.15-16; el v.17 identifica al grupo que se consagra y purifica para los huertos y consume cerdo, cosa detestable y ratón. La sentencia recae sobre los participantes descritos en conjunto; no se limita a una comida aislada ni declara indiferente la infracción alimentaria."
+            ],
+            [
+              "Isaías 66:18-24",
+              "18. Porque yo entiendo sus obras y sus pensamientos: tiempo vendrá para juntar todas las gentes y lenguas; y vendrán, y verán mi gloria.\n19. Y pondré entre ellos señal, y enviaré de los escapados de ellos á las gentes, á Tarsis, á Pul y Lud, que disparan arco, á Tubal y á Javán, á las islas apartadas que no oyeron de mí, ni vieron mi gloria; y publicarán mi gloria entre las gentes.\n20. Y traerán á todos vuestros hermanos de entre todas las naciones, por presente á Jehová, en caballos, en carros, en literas, y en mulos, y en camellos, á mi santo monte de Jerusalem, dice Jehová, al modo que los hijos de Israel traen el presente en vasos limpios á la casa de Jehová.\n21. Y tomaré también de ellos para sacerdotes y Levitas, dice Jehová.\n22. Porque como los cielos nuevos y la nueva tierra, que yo hago, permanecen delante de mí, dice Jehová, así permanecerá vuestra simiente y vuestro nombre.\n23. Y será que de mes en mes, y de sábado en sábado, vendrá toda carne á adorar delante de mí, dijo Jehová.\n24. Y saldrán, y verán los cadáveres de los hombres que se rebelaron contra mí: porque su gusano nunca morirá, ni su fuego se apagará; y serán abominables á toda carne.",
+              "El horizonte del pasaje incluye reunión de naciones, regreso de hermanos, lenguaje sacerdotal, nueva creación, adoración y juicio de los rebeldes. La amplitud escatológica no autoriza a trasladar selectivamente una disposición sin explicar cómo se relacionan todos estos elementos con el nuevo pacto."
+            ]
+          ]
         }
       ],
       "sources": [
@@ -11966,13 +12109,325 @@ window.SN_STUDIES = {
         {
           "kind": "text",
           "label": "Fuentes de los siguientes análisis",
-          "text": "El cotejo de textos originales, ediciones, recursos léxicos, comentarios y documentos doctrinales se realizará de forma selectiva en las etapas correspondientes. Su inclusión dependerá de su pertinencia y acceso verificable; los recursos complementarios no sustituyen el canon. No se afirma haber consultado bibliotecas privadas ni obras no disponibles."
+          "text": "Se consultaron los textos de lectura públicos y las herramientas hebreas enlazadas. No se atribuye consulta a los recursos privados ni a comentarios no abiertos en esta etapa; su contraste selectivo se reserva para los análisis correspondientes."
+        },
+        {
+          "kind": "links",
+          "label": "Cotejo textual y lingüístico",
+          "items": [
+            {
+              "title": "RV1909, archivos USFM con identificadores Strong · revisión fijada",
+              "url": "https://github.com/BibleAquifer/ReinaValera1909/tree/84a071324be17c7c66db17dd204d7804e66d728b/spa/usfm"
+            },
+            {
+              "title": "Levítico 11 · texto hebreo y análisis",
+              "url": "https://www.biblestudytools.com/interlinear-bible/nas/leviticus/11.html"
+            },
+            {
+              "title": "Levítico 11:7-8 · hebreo masorético",
+              "url": "https://www.sefaria.org/Leviticus.11.8?lang2=he&with=all"
+            },
+            {
+              "title": "Deuteronomio 14 · texto hebreo",
+              "url": "https://www.chabad.org/torah-texts/9978/Tanakh-The-Hebrew-Bible/Torah-The-Pentateuch/Devarim-Deuteronomy/Chapter-14"
+            },
+            {
+              "title": "Génesis 7 · interlineal",
+              "url": "https://www.biblestudytools.com/interlinear-bible/nas/genesis/passage/?q=genesis+7%3A1-9"
+            },
+            {
+              "title": "Génesis 9 · interlineal",
+              "url": "https://www.biblestudytools.com/interlinear-bible/kjv/genesis/9.html"
+            },
+            {
+              "title": "Isaías 65:4 · análisis hebreo y morfología",
+              "url": "https://biblehub.com/text/isaiah/65-4.htm"
+            },
+            {
+              "title": "Isaías 65:4 · variantes de lectura",
+              "url": "https://www.bibelsite.com/interlinear/isaiah/65-4.htm"
+            },
+            {
+              "title": "Isaías 66:17 · texto y análisis morfológico",
+              "url": "https://concordy.org/isa/66/17"
+            }
+          ]
+        }
+      ],
+      "linguistic": [
+        {
+          "kind": "text",
+          "label": "Alcance del cotejo hebreo",
+          "text": "Se contrastan las formas hebreas relevantes del texto masorético con RV1909 y los identificadores léxicos Strong. Las glosas son traducciones de trabajo contextualizadas; un número Strong no sustituye el análisis gramatical. No se ha efectuado una colación exhaustiva de manuscritos ni de las ediciones privadas del portal."
+        },
+        {
+          "kind": "table",
+          "label": "Términos y construcciones hebreas",
+          "headers": [
+            "Pasaje",
+            "Forma y lema (Strong)",
+            "Función y alcance"
+          ],
+          "rows": [
+            [
+              "Levítico 11:7; Deuteronomio 14:8; Isaías 65:4; 66:17",
+              "חֲזִיר (ḥazir, H2386); הַחֲזִיר",
+              "Sustantivo masculino, cerdo; con artículo en las cuatro menciones. Isaías especifica carne de cerdo, no una denominación metafórica."
+            ],
+            [
+              "Levítico 11:7; Deuteronomio 14:8",
+              "טָמֵא (tame, H2931); טָמֵא הוּא לָכֶם",
+              "Adjetivo predicativo: impuro para vosotros. לָכֶם es preposición con sufijo de segunda persona plural; indica los destinatarios, sin resolver por sí mismo el alcance futuro de la disposición."
+            ],
+            [
+              "Levítico 11:8; Deuteronomio 14:8",
+              "מִבְּשָׂרָם לֹא תֹאכֵלוּ; בָּשָׂר (H1320), אָכַל (H398)",
+              "La negación לֹא y el yiqtol Qal de segunda persona plural expresan prohibición de comer de su carne; la norma no depende de un uso ritual concreto."
+            ],
+            [
+              "Levítico 11:8; Deuteronomio 14:8,21",
+              "נְבֵלָה (nevelah, H5038); נָגַע (H5060)",
+              "Cadáver o animal muerto; en la cláusula de contacto, לֹא תִגָּעוּ prohíbe tocar esos cadáveres. No se refiere al animal vivo en general."
+            ],
+            [
+              "Levítico 11:3,7; Deuteronomio 14:6,8",
+              "פַּרְסָה (parsah, H6541), גֵּרָה (gerah, H1625)",
+              "Pezuña y bolo rumiante. La pezuña hendida sin rumia no satisface las dos condiciones. La ley clasifica animales, no desarrolla un tratado de biología."
+            ],
+            [
+              "Levítico 11:47; 20:25",
+              "טָהוֹר (tahor, H2889), בָּדַל (badal, H914)",
+              "Limpio; distinguir o separar. El infinitivo hifil לְהַבְדִּיל de Lv 11:47 expresa finalidad; Lv 20:25 emplea la misma raíz para la distinción de animales."
+            ],
+            [
+              "Levítico 11:44-45; Deuteronomio 14:2,21",
+              "קָדוֹשׁ (qadosh, H6918), קָדַשׁ (qadash, H6942); סְגֻלָּה (segullah, H5459)",
+              "Santo, santificarse y posesión especial. Los mandatos se enmarcan en la consagración de Israel a YHWH."
+            ],
+            [
+              "Deuteronomio 14:3; Isaías 66:17",
+              "תּוֹעֵבָה (toevah, H8441); שֶׁקֶץ (sheqets, H8263)",
+              "Vocabulario de lo detestable; no son el mismo lema ni sinónimos técnicos absolutos de טָמֵא. Su fuerza se establece por contexto."
+            ],
+            [
+              "Isaías 65:4; 66:17",
+              "הָאֹכְלִים / אֹכְלֵי בְּשַׂר הַחֲזִיר",
+              "Participios Qal masculinos plurales de אָכַל, el segundo en estado constructo: identifican a quienes comen carne de cerdo dentro de la serie de prácticas censuradas."
+            ],
+            [
+              "Isaías 65:4",
+              "פִּגּוּל (piggul, H6292), מָרָק (maraq, H6564)",
+              "Alimento ofensivo o descalificado; la lectura tradicional de caldo presenta una diferencia textual ketiv/qere. El sentido de la mención de cerdo no depende de resolverla."
+            ],
+            [
+              "Isaías 66:17",
+              "הַמִּתְקַדְּשִׁים; הַמִּטַּהֲרִים (H6942, H2891)",
+              "Participios hitpael masculinos plurales de santificarse y purificarse; describen actos rituales del grupo. La expresión sobre uno en medio tiene dificultades interpretativas que no cambian la identificación del consumo."
+            ],
+            [
+              "Génesis 9:3-4",
+              "כָּל־רֶמֶשׂ (kol remes, H3605/H7431); דָּם (dam, H1818)",
+              "Expresión amplia, todo ser que se mueve; la excepción explícita del v.4 concierne a la sangre vinculada con la vida. No menciona al cerdo."
+            ]
+          ]
+        }
+      ],
+      "exegesis": [
+        {
+          "kind": "text",
+          "label": "Lectura de la Ley y los Profetas",
+          "text": "Los mandatos deben examinarse conforme a su destinatario, género y función. La prohibición del cerdo es explícita en ambos códigos legales; las denuncias de Isaías no son una mera repetición aislada del precepto, sino una acusación contra prácticas de rebelión."
+        },
+        {
+          "kind": "table",
+          "label": "Secuencia exegética",
+          "headers": [
+            "Unidad",
+            "Resultado y límite"
+          ],
+          "rows": [
+            [
+              "Levítico 11:1-2",
+              "La fórmula de revelación identifica a YHWH como legislador, a Moisés y Aarón como mediadores y a los hijos de Israel como destinatarios inmediatos."
+            ],
+            [
+              "Levítico 11:3-6",
+              "La autorización para comer animales terrestres combina pezuña partida y rumia; los ejemplos que reúnen solo una condición quedan excluidos. La clasificación pertenece al lenguaje observacional antiguo, no a una taxonomía zoológica moderna."
+            ],
+            [
+              "Levítico 11:7-8",
+              "El cerdo tiene pezuña hendida, pero no rumia según la descripción legal; el texto declara su impureza para los destinatarios. Prohíbe comer la carne y tocar los cadáveres de estos animales; no formula una prohibición de tocar un cerdo vivo."
+            ],
+            [
+              "Levítico 11:24-28",
+              "El contacto con cadáveres genera impureza hasta la tarde; transportarlos exige lavado de ropa. La consecuencia ritual especificada no equivale automáticamente a una condena moral o definitiva."
+            ],
+            [
+              "Levítico 11:39-43",
+              "Incluso el cadáver de un animal permitido produce impureza temporal en vv.39-40. Los vv.41-43 proscriben animales que se arrastran y la contaminación por ellos; la impureza del cadáver y la prohibición de una especie son dimensiones relacionadas, pero distintas."
+            ],
+            [
+              "Levítico 11:44-47",
+              "La motivación explícita es la santidad de YHWH, la salida de Egipto y el deber de distinguir lo comestible de lo no comestible. No se declara una justificación médica como fundamento de la norma."
+            ],
+            [
+              "Deuteronomio 14:1-3",
+              "La filiación y elección de Israel como pueblo santo y singular enmarcan las prohibiciones; v.3 introduce el principio de no comer cosa abominable. La segunda persona singular interpela colectivamente al pueblo."
+            ],
+            [
+              "Deuteronomio 14:4-8",
+              "Los animales domésticos y silvestres autorizados contrastan con los excluidos por la misma regla de Levítico; el cerdo se identifica por nombre, y se reiteran ambas prohibiciones, consumo y contacto con cadáveres."
+            ],
+            [
+              "Deuteronomio 14:21",
+              "El cadáver de un animal que murió puede entregarse al residente extranjero o venderse al forastero, mientras Israel no debe comerlo. Esta distinción refuerza el destinatario particular de esa disposición; no constituye permiso específico de comer cerdo ni exime a los extranjeros de toda ley."
+            ],
+            [
+              "Levítico 17:15-16",
+              "El natural y el extranjero que comen mortecino o animal despedazado deben lavar ropa y cuerpo y permanecen impuros hasta la tarde; omitir el lavado acarrea iniquidad. La normativa también alcanza extranjeros en situaciones concretas; no debe confundirse este régimen de purificación con la autorización de Dt 14:21."
+            ],
+            [
+              "Levítico 20:24-26",
+              "La separación de Israel de los otros pueblos fundamenta el mandato de distinguir animales limpios e inmundos. Los vv.24 y 26 enmarcan el v.25 con la identidad de un pueblo apartado para Dios; la norma es religiosa y pactual."
+            ],
+            [
+              "Génesis 7:2",
+              "Antes del Sinaí se distingue entre animales limpios y no limpios al disponer su entrada en el arca. El versículo no contiene una lista de especies ni una prohibición alimentaria expresa."
+            ],
+            [
+              "Génesis 8:20",
+              "Noé ofrece en holocausto animales y aves limpios. La distinción anterior al Sinaí tiene aquí una función sacrificial explícita; no demuestra por sí sola que ya existiera la prohibición de carne de cerdo."
+            ],
+            [
+              "Génesis 9:1-4",
+              "Dios bendice a Noé y sus hijos, entrega los animales a su dominio y concede como alimento lo viviente que se mueve, con la restricción expresa de la carne con su vida, la sangre. El alcance general del permiso no debe negar la distinción de Gn 7–8 ni anticipar la solución de las obligaciones posteriores."
+            ],
+            [
+              "Isaías 65:2-5",
+              "La denuncia caracteriza a un pueblo rebelde mediante sacrificios en huertos, ofrendas sobre ladrillos, permanencia en sepulcros, consumo de carne de cerdo y alimentos impuros, junto con una pretensión de superior santidad. El cerdo es mencionado literalmente, no como metáfora ni como único motivo de juicio."
+            ],
+            [
+              "Isaías 65:6-10",
+              "La retribución responde a las iniquidades propias y ancestrales, en particular a las prácticas cultuales; el contraste con los siervos y el remanente de Jacob y Judá sitúa la denuncia en la relación de Dios con su pueblo."
+            ],
+            [
+              "Isaías 66:15-17",
+              "El juicio alcanza a toda carne en vv.15-16; el v.17 identifica al grupo que se consagra y purifica para los huertos y consume cerdo, cosa detestable y ratón. La sentencia recae sobre los participantes descritos en conjunto; no se limita a una comida aislada ni declara indiferente la infracción alimentaria."
+            ],
+            [
+              "Isaías 66:18-24",
+              "El horizonte del pasaje incluye reunión de naciones, regreso de hermanos, lenguaje sacerdotal, nueva creación, adoración y juicio de los rebeldes. La amplitud escatológica no autoriza a trasladar selectivamente una disposición sin explicar cómo se relacionan todos estos elementos con el nuevo pacto."
+            ]
+          ]
+        }
+      ],
+      "hermeneutics": [
+        {
+          "kind": "table",
+          "label": "Relaciones intertextuales en el Antiguo Testamento",
+          "headers": [
+            "Relación",
+            "Evidencia",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Levítico 11:1-8 / Deuteronomio 14:2-8",
+              "La misma identificación del cerdo, criterio de pezuña y rumia, y prohibición de comer y tocar cadáveres aparecen en ambos textos.",
+              "El paralelo establece el mandato mosaico, no su vigencia posterior."
+            ],
+            [
+              "Levítico 11:1-8 / Levítico 20:24-26",
+              "Levítico 20 vincula explícitamente la distinción de animales con la separación de Israel entre los pueblos y su santidad.",
+              "No convierte todas las categorías de impureza en pecados morales universales."
+            ],
+            [
+              "Levítico 11:1-8 / Génesis 9:1-4",
+              "Génesis 9 concede alimento animal a Noé y sus hijos, exceptuando la sangre; sirve de antecedente para distinguir contextos de revelación.",
+              "El permiso no nombra al cerdo ni resuelve la relación entre pactos; la conexión es contextual."
+            ],
+            [
+              "Levítico 11:1-8 / Isaías 65:2-5",
+              "Isaías menciona literalmente la carne de cerdo junto con actividades cultuales censuradas y una falsa pretensión de santidad.",
+              "No reducir la denuncia a la dieta ni afirmar que solo prohíbe comer en rituales."
+            ],
+            [
+              "Levítico 11:1-8 / Isaías 66:15-17",
+              "La profecía describe el juicio de quienes participan en ritos de purificación en los huertos y consumen cerdo y otros animales detestables.",
+              "La proyección escatológica no determina por sí sola la obligación alimentaria bajo el nuevo pacto."
+            ],
+            [
+              "Levítico 11:7-8 / Levítico 11:24-28",
+              "Los efectos del contacto se precisan como impureza temporal y lavado.",
+              "No se prescribe aquí una condena salvífica ni se prohíbe tocar animales vivos."
+            ],
+            [
+              "Levítico 11:7-8 / Levítico 11:39-43",
+              "La impureza temporal existe incluso si muere un animal comestible; la prohibición de especies se distingue del estado ritual.",
+              "No hacer idénticas todas las normas de contacto y consumo."
+            ],
+            [
+              "Levítico 11:1-8 / Levítico 11:44-47",
+              "La conclusión del capítulo vincula la distinción comestible/no comestible con santidad y éxodo.",
+              "No confundir finalidad expresada con hipótesis sanitarias."
+            ],
+            [
+              "Deuteronomio 14:2-8 / Deuteronomio 14:21",
+              "La disposición sobre mortecinos diferencia a Israel y al extranjero mediante su identidad de pueblo santo.",
+              "No es permiso explícito para comer cerdo ni regla sobre todos los extranjeros."
+            ],
+            [
+              "Deuteronomio 14:21 / Levítico 17:15-16",
+              "Ambos textos regulan el mortecino; Levítico explicita la purificación del natural y del extranjero.",
+              "Distinguir prohibición, ámbito y consecuencia ritual; no armonizar por suposición."
+            ],
+            [
+              "Génesis 7:2 / Génesis 8:20",
+              "La clasificación del arca se vincula narrativamente con la ofrenda de animales limpios.",
+              "El texto no identifica especies prohibidas para el consumo."
+            ],
+            [
+              "Génesis 8:20 / Génesis 9:1-4",
+              "La distinción sacrificial precede al permiso alimentario con excepción relativa a la sangre.",
+              "No deducir automáticamente una prohibición no formulada."
+            ],
+            [
+              "Isaías 65:2-5 / Isaías 65:6-10",
+              "La denuncia se prolonga en la retribución de iniquidades y en la preservación de los siervos.",
+              "No aislar el alimento como única causa de juicio."
+            ],
+            [
+              "Isaías 66:15-17 / Isaías 66:18-24",
+              "La reunión de pueblos y la adoración futura sitúan el juicio en un horizonte más amplio.",
+              "No decidir la vigencia del código alimentario sin el examen neotestamentario."
+            ],
+            [
+              "Isaías 65:2-5 / Isaías 66:15-17",
+              "Ambos contienen referencias a huertos, carne de cerdo y prácticas reprobadas; el juicio aparece en ambos contextos.",
+              "La correspondencia no prueba por sí misma una regulación alimentaria universal."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Objeciones que deberán contrastarse",
+          "text": "La distinción anterior al Sinaí (Gn 7–8) impide afirmar que las categorías aparecen por primera vez con Moisés, pero no demuestra una prohibición universal del cerdo. La visión de juicio de Is 66 amplía el horizonte de la profecía; no basta para imponer ni para derogar toda ley alimentaria en el nuevo pacto. La especificidad del destinatario mosaico no elimina la necesidad de investigar las obligaciones de extranjeros en textos como Lv 17."
+        }
+      ],
+      "conclusions": [
+        {
+          "kind": "text",
+          "label": "Resultado parcial: alcance de la prohibición en el Antiguo Testamento",
+          "text": "Levítico 11 y Deuteronomio 14 prohíben expresamente comer carne de cerdo a Israel, dentro de disposiciones de pureza, santidad y pertenencia al pueblo de Dios. Isaías reprueba dicho consumo junto con otras prácticas rebeldes y cultuales. La Ley prohíbe el consumo independientemente de que se realice en un rito; la profecía no autoriza a aislar la comida como motivo único del juicio. El texto no fundamenta esa restricción en una explicación sanitaria. Estos resultados responden al destinatario histórico y al sentido veterotestamentario, pero no a la vigencia de la norma para el creyente en Cristo. Esta última cuestión queda abierta al estudio del Nuevo Testamento."
         }
       ]
     },
     "subquestions": {
       "Q01": {
-        "passages": "Levítico 11:1-8; Deuteronomio 14:2-8; Levítico 20:24-26; Génesis 9:1-4; Isaías 65:2-5; Isaías 66:15-17; Hechos 15:5-11; Hebreos 9:9-10."
+        "passages": "Levítico 11:1-8, 24-28, 39-47; Deuteronomio 14:1-8, 21; Levítico 17:15-16; 20:24-26; Génesis 7:2; 8:20; 9:1-4; Isaías 65:2-10; 66:15-24. Hechos 15:5-11 y Hebreos 9:9-10: pendientes.",
+        "evidence": "Destinatario explícito: hijos de Israel; fundamento: santidad, éxodo, elección y separación. El extranjero aparece en disposiciones específicas y la clasificación existe en la narración anterior al Sinaí; Isaías denuncia ritos rebeldes en los que figura el consumo de cerdo.",
+        "answer": "En el contexto mosaico, la prohibición de comer cerdo se dirige expresamente a Israel. El alcance posterior y la aplicación a los creyentes gentiles todavía no se determinan.",
+        "criteria": "Resultado parcial: texto, contexto, lenguaje e intertextualidad del Antiguo Testamento; falta contraste neotestamentario."
       },
       "Q02": {
         "passages": "Marcos 7:14-23; Mateo 15:10-20; Hechos 10:9-16; Hechos 10:28-29; Hechos 10:34-35; Hechos 11:4-18; Hechos 15:5-11; Hechos 15:19-21; Hechos 15:28-29; Hechos 21:25; Romanos 14:1-6; Romanos 14:13-23; Gálatas 2:11-16; Colosenses 2:16-17; Colosenses 2:20-23; 1 Timoteo 4:1-5; Hebreos 9:9-10; Mateo 5:17-20."
