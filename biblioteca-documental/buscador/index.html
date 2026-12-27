@@ -50,8 +50,8 @@
 
       <div id="sessionBanner" class="session-banner" role="status" aria-live="polite">
         <div class="session-summary">
-          <span id="publicStatusPill" class="status-pill status-ready">Públicos: 3/3 listos</span>
-          <span id="privateStatusPill" class="status-pill status-locked">Privados: comprobando sesión…</span>
+          <span id="publicStatusPill" class="status-pill status-ready">Fuentes públicas disponibles</span>
+          <span id="privateStatusPill" class="status-pill status-locked">Biblioteca privada: comprobando…</span>
         </div>
         <div class="session-actions">
           <a id="unlockLink" class="primary-action btn-compact" href="../dispositivos/central/?destino=buscador" hidden>Iniciar sesión privada</a>
@@ -159,7 +159,7 @@
         <h2 id="resultsHeading">Resultados</h2>
         <div class="results-head-actions">
           <button type="button" id="continueBtn" class="btn-compact" hidden>Continuar pendientes</button>
-          <span id="elapsedMeta" class="elapsed-meta"></span>
+          <span id="elapsedMeta" class="elapsed-meta" hidden></span>
         </div>
       </div>
 
@@ -168,7 +168,6 @@
       <div id="warningBanner" class="notice-banner notice-info" hidden></div>
 
       <div id="domainChips" class="domain-chips" aria-label="Filtrar resultados por recurso"></div>
-      <div id="coverageStrip" class="coverage-strip" hidden></div>
       <div id="resultsList" class="results-list"></div>
 
       <nav id="paginationBar" class="pagination-bar" aria-label="Paginación de resultados" hidden>
@@ -177,11 +176,13 @@
         <span id="pageInfo" class="page-info">Página 1 de 1</span>
         <button type="button" id="nextPageBtn" class="btn-compact">Siguiente</button>
         <button type="button" id="lastPageBtn" class="btn-compact">Última</button>
+        <button type="button" id="backToTopBtn" class="btn-compact">Volver arriba</button>
       </nav>
 
-      <details id="diagPanel" class="filters-panel">
-        <summary>Diagnóstico técnico de validación (sin texto ni datos privados)</summary>
-        <p class="buscador-lead">Genera un resumen anonimizado (estado de almacenes, conteos por recurso, tiempos y memoria) sin incluir consultas, versículos, documentos ni credenciales.</p>
+      <details id="maintenancePanel" class="filters-panel">
+        <summary>Opciones de mantenimiento</summary>
+        <p id="coverageStrip" class="coverage-strip" hidden></p>
+        <p class="buscador-lead">Resumen técnico anonimizado (estado de almacenes, conteos, tiempos y memoria) sin consultas, textos bíblicos, documentos ni credenciales.</p>
         <div class="actions">
           <button type="button" id="diagRefreshBtn" class="btn-compact">Actualizar diagnóstico</button>
           <button type="button" id="diagCopyBtn" class="btn-compact">Copiar resumen técnico</button>

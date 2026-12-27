@@ -30,6 +30,41 @@ function checkAbort(signal) {
   if (signal?.aborted) throw makeAbortErr();
 }
 
+function yieldMainThread() {
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+/**
+ * Caché LRU acotada en memoria (solo durante la sesión autorizada; se limpia al bloquear).
+ */
+export class BoundedLruCache {
+  constructor(maxEntries = 24) {
+    this.maxEntries = Math.max(1, maxEntries);
+    this._map = new Map();
+  }
+  get size() {
+    return this._map.size;
+  }
+  get(key) {
+    if (!this._map.has(key)) return undefined;
+    const val = this._map.get(key);
+    this._map.delete(key);
+    this._map.set(key, val);
+    return val;
+  }
+  set(key, val) {
+    if (this._map.has(key)) this._map.delete(key);
+    this._map.set(key, val);
+    while (this._map.size > this.maxEntries) {
+      const oldest = this._map.keys().next().value;
+      this._map.delete(oldest);
+    }
+  }
+  clear() {
+    this._map.clear();
+  }
+}
+
 function bookName(code) {
   return BOOK_BY_CODE[code]?.name || code;
 }
@@ -530,6 +565,7 @@ export function createStudyCommentsProvider(bridge, libraryBaseUrl, indexBuilder
   const JFB_KEY = "sn-priv-study-jfb:v1";
   const GUZIK_ZIP_KEY = "sn-priv-study-guzik:v1";
   const EXP_ZIP_KEY = "sn-priv-study-exp:v1";
+  const zipChapterCache = new BoundedLruCache(180);
 
   async function ensureJfb() {
     return indexBuilder.getOrBuild(
@@ -635,7 +671,10 @@ export function createStudyCommentsProvider(bridge, libraryBaseUrl, indexBuilder
       const any = bridge.storePresence.study || bridge.storePresence.guzik || bridge.storePresence.expositor;
       return any ? ProviderAvailability.READY : ProviderAvailability.INDEX_MISSING;
     },
-    clearCaches: () => indexBuilder.deleteByPrefix("sn-priv-study-"),
+    clearCaches() {
+      zipChapterCache.clear();
+      indexBuilder.deleteByPrefix("sn-priv-study-");
+    },
     async execute(query, signal) {
       const t0 = performance.now();
       checkAbort(signal);
@@ -709,17 +748,24 @@ export function createStudyCommentsProvider(bridge, libraryBaseUrl, indexBuilder
         for (const cp of targetPaths) {
           checkAbort(signal);
           scanned++;
+          if (scanned % 25 === 0) await yieldMainThread();
           const m = /^capitulos\/([A-Z0-9]{3})\/[A-Z0-9]{3}_(\d{3})(?:_(\d{3}))?\.json$/i.exec(cp);
           const b = m[1].toUpperCase();
           const c1 = parseInt(m[2], 10);
-          let obj = null;
-          try {
-            obj = JSON.parse(DEC.decode(await zip.get(cp)));
-          } catch {
-            continue;
+          const cKey = `${spec.work}:${cp}`;
+          let cached = zipChapterCache.get(cKey);
+          if (!cached) {
+            let obj = null;
+            try {
+              obj = JSON.parse(DEC.decode(await zip.get(cp)));
+            } catch {
+              continue;
+            }
+            const text = extractZipChapterText(obj, spec.isExp);
+            cached = { text, norm: normalize(`${bookName(b)} ${c1} ${text}`, SearchLang.ES, false) };
+            zipChapterCache.set(cKey, cached);
           }
-          const text = extractZipChapterText(obj, spec.isExp);
-          const norm = normalize(`${bookName(b)} ${c1} ${text}`, SearchLang.ES, false);
+          const { text, norm } = cached;
           if (!evaluateEntry(norm, query, { bookId: b, chapter: c1 })) continue;
           const refLabel = `${bookName(b)} ${c1}`;
           hits.push(createHit({
@@ -971,6 +1017,7 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
           forcePartial = true;
           break;
         }
+        if (scanned > 0 && scanned % 5 === 0) await yieldMainThread();
         const fMeta = state.opened.m.files[fi];
         let rawBytes = null;
         try {
@@ -1026,6 +1073,7 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
  */
 export function createOriginalTextsProvider(bridge, libraryBaseUrl, indexBuilder) {
   const READER_KEY = "sn-priv-orig-reader:v1";
+  const origBookCache = new BoundedLruCache(24);
 
   async function ensureReader() {
     return indexBuilder.getOrBuild(
@@ -1050,6 +1098,7 @@ export function createOriginalTextsProvider(bridge, libraryBaseUrl, indexBuilder
       return bridge.storePresence.originals ? ProviderAvailability.READY : ProviderAvailability.INDEX_MISSING;
     },
     clearCaches() {
+      origBookCache.clear();
       const r = indexBuilder.get(READER_KEY);
       try { r?.close?.(); } catch {}
       indexBuilder.deleteByPrefix("sn-priv-orig-");
@@ -1097,8 +1146,14 @@ export function createOriginalTextsProvider(bridge, libraryBaseUrl, indexBuilder
           forcePartial = true;
           break;
         }
+        if (scanned > 0 && scanned % 2 === 0) await yieldMainThread();
         try {
-          const data = await M.load(reader, job.edId, job.book);
+          const bkKey = `${job.edId}:${job.book}`;
+          let data = origBookCache.get(bkKey);
+          if (!data) {
+            data = await M.load(reader, job.edId, job.book);
+            origBookCache.set(bkKey, data);
+          }
           scanned++;
           for (const [ch, rows] of data.chapters.entries()) {
             for (const row of rows) {
@@ -1154,6 +1209,7 @@ export function createOriginalTextsProvider(bridge, libraryBaseUrl, indexBuilder
  */
 export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
   const LXX_READER_KEY = "sn-priv-lxx-reader:v1";
+  const lxxBookCache = new BoundedLruCache(12);
 
   async function ensureReader() {
     return indexBuilder.getOrBuild(
@@ -1179,6 +1235,7 @@ export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
       return bridge.storePresence.lxx ? ProviderAvailability.READY : ProviderAvailability.INDEX_MISSING;
     },
     clearCaches() {
+      lxxBookCache.clear();
       const r = indexBuilder.get(LXX_READER_KEY);
       try { r?.close?.(); } catch {}
       indexBuilder.deleteByPrefix("sn-priv-lxx-");
@@ -1213,8 +1270,13 @@ export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
           forcePartial = true;
           break;
         }
+        if (scanned > 0 && scanned % 2 === 0) await yieldMainThread();
         try {
-          const idx = await reader.book(book);
+          let idx = lxxBookCache.get(book);
+          if (!idx) {
+            idx = await reader.book(book);
+            lxxBookCache.set(book, idx);
+          }
           scanned++;
           for (const [coord, recs] of idx.verses.entries()) {
             const [, ch, vs] = coord.split(".");

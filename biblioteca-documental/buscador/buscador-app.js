@@ -57,6 +57,7 @@ const els = {
   prevPageBtn: $("prevPageBtn"),
   nextPageBtn: $("nextPageBtn"),
   lastPageBtn: $("lastPageBtn"),
+  backToTopBtn: $("backToTopBtn"),
   pageInfo: $("pageInfo"),
   themeToggle: $("themeToggle"),
   fontDown: $("fontDown"),
@@ -170,18 +171,18 @@ function readUiAnchor() {
 
 function updateSessionBanner() {
   const st = bridge.status();
-  els.publicStatusPill.textContent = "Públicos: 3/3 listos";
-
-  const bibleLabel = st.bibleUnlocked
-    ? `Biblias: ${st.bibleEditions.length}`
-    : "Biblias: bloqueadas";
-  const docsLabel = st.docsUnlocked
-    ? `Documentos: ${st.docsTotalEntries}`
-    : "Documentos: bloqueados";
-  const storesLabel = `Almacenes cifrados: ${st.activeStores ?? 0}/${st.totalStores ?? 11}`;
+  els.publicStatusPill.textContent = "Fuentes públicas disponibles";
 
   const anyUnlocked = st.bibleUnlocked || st.docsUnlocked;
-  els.privateStatusPill.textContent = `Privados · ${bibleLabel} · ${docsLabel} · ${storesLabel}`;
+  if (st.bibleUnlocked && st.docsUnlocked) {
+    els.privateStatusPill.textContent = "Biblioteca privada abierta";
+  } else if (st.bibleUnlocked) {
+    els.privateStatusPill.textContent = "Biblias abiertas · Documentos cerrados";
+  } else if (st.docsUnlocked) {
+    els.privateStatusPill.textContent = "Documentos abiertos · Biblias cerradas";
+  } else {
+    els.privateStatusPill.textContent = "Biblioteca privada cerrada";
+  }
   els.privateStatusPill.className = `status-pill ${anyUnlocked ? "status-ready" : "status-locked"}`;
   els.unlockLink.hidden = st.bibleUnlocked && st.docsUnlocked;
   els.lockPrivateBtn.hidden = !anyUnlocked;
@@ -302,16 +303,16 @@ function renderSnapshot(snap) {
   if (currentPage >= totalPages) currentPage = totalPages - 1;
   if (currentPage < 0) currentPage = 0;
 
-  // Estado principal
-  const baseProgress = `${snap.completedProviders}/${snap.totalProviders} recursos`;
+  // Estado principal limpio para lectura e investigación
+  const hitLabel = `${snap.hits.length} ${snap.hits.length === 1 ? "coincidencia" : "coincidencias"}`;
   if (!snap.isFinished) {
-    els.statusLine.textContent = `Buscando… ${baseProgress} · ${snap.hits.length} coincidencias provisionales.`;
+    els.statusLine.textContent = `Buscando… ${hitLabel} provisionales.`;
   } else if (snap.isTimedOut) {
-    els.statusLine.textContent = `Tiempo límite alcanzado (${baseProgress}) · ${snap.hits.length} coincidencias obtenidas. Usa «Continuar pendientes» para ampliar el margen.`;
+    els.statusLine.textContent = `La búsqueda alcanzó el tiempo límite · ${hitLabel} obtenidas. Usa «Continuar pendientes» para ampliar el margen.`;
   } else if (snap.isCancelled) {
-    els.statusLine.textContent = `Consulta cancelada (${baseProgress}) · ${snap.hits.length} coincidencias previas.`;
+    els.statusLine.textContent = `Consulta cancelada · ${hitLabel} previas.`;
   } else {
-    els.statusLine.textContent = `Completado · ${snap.hits.length} coincidencias en ${baseProgress}.`;
+    els.statusLine.textContent = `${hitLabel} encontradas.`;
   }
   els.elapsedMeta.textContent = `${snap.totalElapsedMs} ms`;
   els.cancelBtn.hidden = snap.isFinished;
@@ -606,6 +607,9 @@ function bindEvents() {
   els.lastPageBtn.addEventListener("click", () => {
     const filtered = getFilteredHits(latestSnapshot);
     gotoPage(Math.max(0, Math.ceil(filtered.length / PAGE_SIZE) - 1));
+  });
+  els.backToTopBtn?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
   els.lockPrivateBtn.addEventListener("click", () => {

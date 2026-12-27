@@ -453,7 +453,11 @@ export function createStrongPublicProvider(strongBaseUrl, indexBuilder) {
           if (signal?.aborted) throw Object.assign(new Error("Cancelado"), { name: "AbortError" });
           const rows = await loadShard(fMeta.file);
           scanned++;
+          let rowIdx = 0;
           for (const r of rows) {
+            if ((++rowIdx & 255) === 0 && signal?.aborted) {
+              throw Object.assign(new Error("Cancelado"), { name: "AbortError" });
+            }
             let ok = false;
             let exact = false;
             if (qStrong.length && !collectPositiveTerms(query).length) {
