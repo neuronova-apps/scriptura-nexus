@@ -91,4 +91,4 @@
 })();
 
 // Componente compartido por los 118 subaccesos, sin duplicar las páginas.
-import(document.body.dataset.study==="SN-008"?"./mapa.js?v=sn008-02":document.body.dataset.study==="SN-007"?"./mapa.js?v=sn007-07":document.body.dataset.study==="SN-006"?"./mapa.js?v=sn006-07":document.body.dataset.study==="SN-005"?"./mapa.js?v=sn005-opt01":"./mapa.js").catch(error=>console.error("No se pudo cargar el mapa bíblico",error));
+import(document.body.dataset.study==="SN-008"?"./mapa.js?v=sn008-03":document.body.dataset.study==="SN-007"?"./mapa.js?v=sn007-07":document.body.dataset.study==="SN-006"?"./mapa.js?v=sn006-07":document.body.dataset.study==="SN-005"?"./mapa.js?v=sn005-opt01":"./mapa.js").catch(error=>console.error("No se pudo cargar el mapa bíblico",error));
