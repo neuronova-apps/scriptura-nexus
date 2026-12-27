@@ -11,10 +11,10 @@ import {
   clipSnippet,
   createBatch,
   createHit,
-} from "../core/contracts.js?v=010823-fix1";
-import { normalize, strongTokenMatch } from "../core/normalizer.js?v=010823-fix1";
-import { BOOK_BY_CODE, collectPositiveTerms, evalAst, formatBibleRef } from "../core/query-parser.js?v=010823-fix1";
-import { readEncryptedIndex, writeEncryptedIndex } from "../core/encrypted-index.js?v=010823-fix1";
+} from "../core/contracts.js?v=01083-1";
+import { normalize, strongTokenMatch } from "../core/normalizer.js?v=01083-1";
+import { BOOK_BY_CODE, collectPositiveTerms, evalAst, formatBibleRef } from "../core/query-parser.js?v=01083-1";
+import { readEncryptedIndex, writeEncryptedIndex } from "../core/encrypted-index.js?v=01083-1";
 
 const DEC = new TextDecoder("utf-8", { fatal: false });
 const ENC = new TextEncoder();
@@ -797,6 +797,14 @@ export function createStudyCommentsProvider(bridge, libraryBaseUrl, indexBuilder
       zipChapterCache.clear();
       cursor.reset("");
       indexBuilder.deleteByPrefix("sn-priv-study-");
+    },
+    // Paginación real bajo demanda sobre todas las coincidencias acumuladas de Biblia de estudio (sin tope de 500)
+    getPage(offset = 0, limit = 25) {
+      const start = Math.max(0, offset);
+      return {
+        total: cursor.hits.length,
+        hits: cursor.hits.slice(start, start + limit),
+      };
     },
     async execute(query, signal, onProgress) {
       const t0 = performance.now();

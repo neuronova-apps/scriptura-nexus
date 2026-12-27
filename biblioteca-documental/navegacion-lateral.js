@@ -22,4 +22,23 @@
       button.focus();
     }
   });
+  // SN-INV-01.08.3: acceso al buscador integral en la barra utilitaria de los módulos existentes (sin alterar #libraryGeneralNav).
+  const util = document.querySelector(".library-utility-nav");
+  if (util && typeof util.querySelectorAll === "function") {
+    const anchors = [...util.querySelectorAll("a")];
+    const hasBuscador = anchors.some((a) => /\/buscador(\/|$)/.test(a.getAttribute("href") || "") || a.textContent?.trim() === "Buscador");
+    if (!hasBuscador) {
+      const central = anchors.find((a) => (a.getAttribute("href") || "").includes("dispositivos/central"));
+      const home = anchors.find((a) => (a.textContent || "").trim() === "Inicio de SN");
+      const baseHref = central
+        ? central.getAttribute("href").replace(/dispositivos\/central\/?.*$/, "")
+        : home
+          ? `${home.getAttribute("href")}biblioteca-documental/`
+          : "";
+      const link = document.createElement("a");
+      link.href = `${baseHref}buscador/`;
+      link.textContent = "Buscador";
+      util.insertBefore(link, util.firstChild);
+    }
+  }
 })();

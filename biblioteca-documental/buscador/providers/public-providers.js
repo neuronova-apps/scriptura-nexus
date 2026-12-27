@@ -9,9 +9,9 @@ import {
   clipSnippet,
   createBatch,
   createHit,
-} from "../core/contracts.js?v=010823-fix1";
-import { normalize, strongTokenMatch } from "../core/normalizer.js?v=010823-fix1";
-import { CANON_BOOKS, collectPositiveTerms, evalAst } from "../core/query-parser.js?v=010823-fix1";
+} from "../core/contracts.js?v=01083-1";
+import { normalize, strongTokenMatch } from "../core/normalizer.js?v=01083-1";
+import { CANON_BOOKS, collectPositiveTerms, evalAst } from "../core/query-parser.js?v=01083-1";
 
 const RESEARCH_CACHE_KEY = "sn-research:v1";
 const HECHOS_CACHE_KEY = "sn-hechos:v1";

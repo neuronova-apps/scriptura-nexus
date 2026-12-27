@@ -1,6 +1,6 @@
 // SN-INV-01.08 · Analizador de consultas (66 libros, rangos intercapítulo, frases exactas, Strong, morfología y AST booleano NOT > AND > OR).
-import { SearchLang, SearchMode } from "./contracts.js?v=010823-fix1";
-import { canonicalizeStrongCode, detectLanguage, normalize } from "./normalizer.js?v=010823-fix1";
+import { SearchLang, SearchMode } from "./contracts.js?v=01083-1";
+import { canonicalizeStrongCode, detectLanguage, normalize } from "./normalizer.js?v=01083-1";
 
 export const CANON_BOOKS = Object.freeze([
   ["GEN", "Génesis", ["genesis", "gen", "gn"]],
@@ -276,12 +276,12 @@ export function collectPositiveTerms(query) {
 export function parseQuery(rawInput, opts = {}) {
   const raw = String(rawInput ?? "").trim();
   const filters = {
-    domains: opts.filters?.domains || [],
-    scope: opts.filters?.scope || "all", // all | public | private
-    bookIds: opts.filters?.bookIds || [],
-    language: opts.filters?.language || SearchLang.AUTO,
-    includePrivate: opts.filters?.includePrivate !== false,
-    includeTechnical: Boolean(opts.filters?.includeTechnical),
+    domains: opts.filters?.domains || opts.domains || [],
+    scope: opts.filters?.scope || opts.scope || "all", // all | public | private
+    bookIds: opts.filters?.bookIds || opts.bookIds || [],
+    language: opts.filters?.language || opts.language || SearchLang.AUTO,
+    includePrivate: (opts.filters?.includePrivate ?? opts.includePrivate) !== false,
+    includeTechnical: Boolean(opts.filters?.includeTechnical ?? opts.includeTechnical),
   };
   const exactDiacritics = Boolean(opts.exactDiacritics);
   const foldFinalLetters = opts.foldFinalLetters !== false;
@@ -357,6 +357,9 @@ export function parseQuery(rawInput, opts = {}) {
 
   const hasExplicitBoolean = tokens.some((t) => t.type === "OP" || t.type === "LPAREN" || t.type === "RPAREN");
   if (hasExplicitBoolean) modes.add(SearchMode.BOOLEAN);
+  if (opts.modeOverride && Object.values(SearchMode).includes(opts.modeOverride)) {
+    modes.add(opts.modeOverride);
+  }
   if (!modes.size && tokens.length) modes.add(SearchMode.TEXT);
 
   const ast = buildAst(tokens, warnings);

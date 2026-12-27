@@ -8,16 +8,16 @@ import {
   DOMAIN_META,
   ExclusiveIndexBuilder,
   ResultCompleteness,
-} from "./core/contracts.js?v=010823-fix1";
-import { FederatedSearchCoordinator } from "./core/coordinator.js?v=010823-fix1";
-import { CANON_BOOKS } from "./core/query-parser.js?v=010823-fix1";
+} from "./core/contracts.js?v=01083-1";
+import { FederatedSearchCoordinator } from "./core/coordinator.js?v=01083-1";
+import { CANON_BOOKS } from "./core/query-parser.js?v=01083-1";
 import {
   createHechosProvider,
   createResearchProvider,
   createStrongPublicProvider,
-} from "./providers/public-providers.js?v=010823-fix1";
-import { PrivateSessionBridge, createPrivateProviders } from "./providers/private-providers.js?v=010823-fix1";
-import { clearEncryptedIndexes, getEncryptedIndexMeta } from "./core/encrypted-index.js?v=010823-fix1";
+} from "./providers/public-providers.js?v=01083-1";
+import { PrivateSessionBridge, createPrivateProviders } from "./providers/private-providers.js?v=01083-1";
+import { clearEncryptedIndexes, getEncryptedIndexMeta } from "./core/encrypted-index.js?v=01083-1";
 
 const PAGE_SIZE = 25;
 const ANCHOR_KEY = "sn-inv-buscador-anchor-v1";
@@ -145,14 +145,16 @@ function readUiOptions({ timeoutMs = 0, sliceBudgetMs = 4500, resume = false } =
   const bookVal = els.bookFilter.value;
   const modeVal = els.modeFilter.value;
   return {
-    scope: els.scopeFilter.value,
-    domains: domainVal ? [domainVal] : [],
-    language: els.langFilter.value,
-    bookIds: bookVal ? [bookVal] : [],
+    filters: {
+      scope: els.scopeFilter.value,
+      domains: domainVal ? [domainVal] : [],
+      language: els.langFilter.value,
+      bookIds: bookVal ? [bookVal] : [],
+      includePrivate: els.scopeFilter.value !== "public",
+      includeTechnical: els.includeTechFilter.checked,
+    },
     modeOverride: modeVal || null,
     exactDiacritics: els.diacriticsFilter.value === "1",
-    includePrivate: els.scopeFilter.value !== "public",
-    includeTechnical: els.includeTechFilter.checked,
     sortMode: els.sortFilter.value,
     timeoutMs,
     sliceBudgetMs,
@@ -424,7 +426,7 @@ function renderSnapshot(snap) {
         head.appendChild(el(
           "span",
           "result-group-meta",
-          `${totalDom} ${totalDom === 1 ? "coincidencia" : "coincidencias"}${batch ? ` · ${Math.round(batch.elapsedMs || 0)} ms` : ""}`
+          `${totalDom} ${totalDom === 1 ? "coincidencia" : "coincidencias"}`
         ));
         els.resultsList.appendChild(head);
       }
@@ -439,7 +441,7 @@ function renderSnapshot(snap) {
   // Paginación
   if (paged.total > PAGE_SIZE) {
     els.paginationBar.hidden = false;
-    els.pageInfo.textContent = `Página ${currentPage + 1} de ${totalPages} (${paged.total} resultados${paged.onDemand ? " bajo demanda" : ""})`;
+    els.pageInfo.textContent = `Página ${currentPage + 1} de ${totalPages} (${paged.total} resultados)`;
     els.firstPageBtn.disabled = currentPage === 0;
     els.prevPageBtn.disabled = currentPage === 0;
     els.nextPageBtn.disabled = currentPage >= totalPages - 1;
