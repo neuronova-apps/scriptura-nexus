@@ -32,6 +32,6 @@ test("cadena completa reutiliza registros locales y comprueba todos los padres",
 test("los scripts reales necesarios cargan en orden sin errores",()=>{
  const vm=require("node:vm"),path=require("node:path"),base="biblioteca-documental/dispositivos/central",html=fs.readFileSync(base+"/index.html","utf8");
  const ctx={crypto:require("node:crypto").webcrypto,TextEncoder,TextDecoder,Uint8Array,ArrayBuffer,Blob,URL,URLSearchParams,atob,btoa,fetch:()=>{throw Error("red prohibida")},console};ctx.window=ctx;vm.createContext(ctx);
- for(const m of html.matchAll(/<script src="([^"?]+)[^"]*"/g)){const p=path.resolve(base,m[1]);if(p.endsWith("/app.js")||p.endsWith("/navegacion-lateral.js"))continue;vm.runInContext(fs.readFileSync(p,"utf8"),ctx,{filename:p})}
+ for(const m of html.matchAll(/<script src="([^"?]+)[^"]*"/g)){const p=path.resolve(base,m[1]);const baseName=path.basename(p);if(baseName==="app.js"||baseName==="navegacion-lateral.js")continue;vm.runInContext(fs.readFileSync(p,"utf8"),ctx,{filename:p})}
  assert.equal(typeof ctx.SNBDAAllCorrections.restore,"function");assert.equal(typeof ctx.SNBDA_COR13_R06.readActive,"function");assert.equal(typeof ctx.SNGuzikPackage.open,"function");assert.equal(typeof ctx.SNExpositorPackage.open,"function");assert.equal(typeof ctx.SNTO08Pilot.recoverLatest,"function");
 });
