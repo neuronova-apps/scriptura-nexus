@@ -934,10 +934,14 @@ test("SN-INV-01.08.3: paginación >500 en Biblia de estudio, índice cifrado Str
     return req;
   };
   let origCalls = 0;
-  const htmlFiles = ["<p>G559 ἀπό</p>", "<p>G3056 λόγος</p>"];
+  // Formato HTML real del Interlineal LBLA: enteros sin prefijo en `<span lang="en-US">`; `font-size:10pt` es etiqueta de versículo.
+  const htmlFiles = [
+    '<p><span style="font-size:10pt">16:10</span> <span>Saludad a Apeles</span> <span lang="el">Ἀπελλῆν</span> <span lang="en-US">559</span></p>',
+    '<p><span style="font-size:10pt">559</span> <span>En el principio</span> <span lang="el">λόγος</span> <span lang="en-US">3056</span></p>',
+  ];
   putIdb("sn-bda-interlineal-privado-v1", "data", "originals", new Uint8Array([9]));
   globalThis.SNBDA09Custody = {
-    open: async () => ({ m: { id: "il-test", files: [{ name: "a.html" }, { name: "b.html" }] } }),
+    open: async () => ({ m: { id: "il-test", files: [{ name: "romanos.html" }, { name: "juan.html" }] } }),
     original: async (_k, _b, _o, fi) => { origCalls++; return new TextEncoder().encode(htmlFiles[fi]); },
   };
   globalThis.SNBDA09IndexCache = null;
@@ -947,8 +951,10 @@ test("SN-INV-01.08.3: paginación >500 en Biblia de estudio, índice cifrado Str
     const il1 = Object.fromEntries(createPrivateProviders(bridge, "../", new ExclusiveIndexBuilder()).map((p) => [p.domain, p]))[SearchDomain.INTERLINEAR];
     const r1 = await il1.execute(parseQuery("G559"));
     assert.equal(r1.hits.length, 1);
+    assert.equal(r1.hits[0].target.resourceId, "romanos.html");
+    assert.ok(r1.hits[0].strongCodes.includes("G559"));
     assert.equal(origCalls, 2);
-    const meta = await getEncryptedIndexMeta("il-strong-index-v1");
+    const meta = await getEncryptedIndexMeta("il-strong-index-v2");
     assert.equal(meta.exists, true);
     assert.ok(meta.sizeBytes > 0);
     // Nueva instancia (simula recarga sin RAM) lee el índice cifrado y solo descifra el archivo que contiene G559
@@ -961,6 +967,35 @@ test("SN-INV-01.08.3: paginación >500 en Biblia de estudio, índice cifrado Str
     globalThis.SNBDA09Custody = oldIlP;
     globalThis.SNBDA09IndexCache = oldIlC;
     globalThis.indexedDB.open = origDbOpen;
+  }
+
+  // 2b) Textos originales con esquema real SNTO05 (`strong_trad`, `dStrong`, `strong_original`, `morph`, `source_analyses`)
+  const oldOrig = globalThis.SNTO04.openReader;
+  const oldLoad = globalThis.SNTO05.load;
+  const oldEd = globalThis.SNTO05.edition;
+  globalThis.SNTO04.openReader = async () => ({ list: () => [], json: async () => ({}), close() {} });
+  globalThis.SNTO05.edition = (id) => ({ id, language: id.includes("HEB") || id === "TAHOT" ? "he" : "gr", books: id === "TAGNT" ? ["ROM"] : [] });
+  globalThis.SNTO05.load = async () => ({
+    book: "ROM",
+    chapters: new Map([["16", [
+      { verse: "10", text: "ἀσπάσασθε Ἀπελλῆν", omitted: false, tokens: [{ surface_nfc: "Ἀπελλῆν", strong_trad: "G0559", dStrong: ["G0559"], strong_original: "G0559", morph: "N:N-M-P", gloss_es: "Apeles", source_analyses: [{ code: "G0559", sourceCode: "G0559", morph: "N-ASM" }] }] },
+      { verse: "11", text: "ἀσπάσασθε Ἡρῳδίωνα", omitted: false, tokens: [{ surface_nfc: "Ἡρῳδίωνα", strong_trad: "G2267", morph: "N:N-M-P" }] },
+    ]]]),
+  });
+  try {
+    const bridge = makeFakeBridge(bKey, dKey);
+    bridge.storePresence.originals = true;
+    const origProv = Object.fromEntries(createPrivateProviders(bridge, "../", new ExclusiveIndexBuilder()).map((p) => [p.domain, p]))[SearchDomain.ORIGINAL_TEXTS];
+    const rOrig = await origProv.execute(parseQuery("G559"));
+    assert.equal(rOrig.hits.length, 1);
+    assert.equal(rOrig.hits[0].target.bookId, "ROM");
+    assert.equal(rOrig.hits[0].target.chapter, 16);
+    assert.equal(rOrig.hits[0].target.verseStart, 10);
+    assert.ok(rOrig.hits[0].strongCodes.includes("G559"));
+  } finally {
+    globalThis.SNTO04.openReader = oldOrig;
+    globalThis.SNTO05.load = oldLoad;
+    globalThis.SNTO05.edition = oldEd;
   }
 
   // 3) Modalidades restantes reconocidas correctamente por parseQuery

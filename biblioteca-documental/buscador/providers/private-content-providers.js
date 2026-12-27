@@ -11,10 +11,10 @@ import {
   clipSnippet,
   createBatch,
   createHit,
-} from "../core/contracts.js?v=01083-1";
-import { normalize, strongTokenMatch } from "../core/normalizer.js?v=01083-1";
-import { BOOK_BY_CODE, collectPositiveTerms, evalAst, formatBibleRef } from "../core/query-parser.js?v=01083-1";
-import { readEncryptedIndex, writeEncryptedIndex } from "../core/encrypted-index.js?v=01083-1";
+} from "../core/contracts.js?v=01101-val1";
+import { normalize, strongTokenMatch } from "../core/normalizer.js?v=01101-val1";
+import { BOOK_BY_CODE, collectPositiveTerms, evalAst, formatBibleRef } from "../core/query-parser.js?v=01101-val1";
+import { readEncryptedIndex, writeEncryptedIndex } from "../core/encrypted-index.js?v=01101-val1";
 
 const DEC = new TextDecoder("utf-8", { fatal: false });
 const ENC = new TextEncoder();
@@ -1074,9 +1074,74 @@ export function createHistoryProvider(bridge, libraryBaseUrl, indexBuilder) {
  * 5. Interlineal LBLA (`sn-bda-interlineal-privado-v1` + `sn-bda-interlineal-indice-v1`).
  *    Acceso directo por archivo para referencias bíblicas; escaneo progresivo con cancelación para texto/Strong/morfología.
  */
+const NT_BOOKS = new Set([
+  "MAT", "MRK", "LUK", "JHN", "ACT", "ROM", "1CO", "2CO", "GAL", "EPH",
+  "PHP", "COL", "1TH", "2TH", "1TI", "2TI", "TIT", "PHM", "HEB", "JAS",
+  "1PE", "2PE", "1JN", "2JN", "3JN", "JUD", "REV",
+]);
+
+function flatStrList(v) {
+  if (Array.isArray(v)) {
+    const out = [];
+    for (const x of v) {
+      if (typeof x === "string" && x.trim()) out.push(x.trim());
+    }
+    return out;
+  }
+  return typeof v === "string" && v.trim() ? [v.trim()] : [];
+}
+
+/**
+ * Extrae códigos Strong reales de los HTML del Interlineal LBLA:
+ * 1) Códigos explícitos con prefijo H/G (p. ej. G559, H0050).
+ * 2) Enteros sin prefijo en nodos `<span>` con `lang="en-US"`/`lang="x-tl"` (formato real del corpus),
+ *    asignando prefijo G (≤5624) en NT/griego y H (≤8674) en AT/hebreo-arameo, excluyendo etiquetas `10pt`.
+ */
+function extractInterlinearStrongCodes(rawHtml, fileCoordHint = "") {
+  const found = new Set();
+  const html = String(rawHtml || "");
+  if (!html) return found;
+
+  // 1) Prefijados explícitos
+  const explicitRe = /\b([HG])0*([1-9]\d{0,3})\b/gi;
+  let em;
+  while ((em = explicitRe.exec(html))) {
+    const p = em[1].toUpperCase();
+    const num = Number(em[2]);
+    if (num <= (p === "G" ? 5624 : 8674)) found.add(`${p}${num}`);
+  }
+
+  // 2) Determinar familia lingüística del archivo (G para NT/griego, H para AT/hebreo-arameo)
+  const hintBook = fileCoordHint ? fileCoordHint.split(".")[0].toUpperCase() : "";
+  let prefix = "";
+  if (hintBook && NT_BOOKS.has(hintBook)) {
+    prefix = "G";
+  } else if (hintBook && BOOK_BY_CODE[hintBook]) {
+    prefix = "H";
+  } else {
+    const grcCount = (html.match(/\p{Script=Greek}/gu) || []).length;
+    const heCount = (html.match(/\p{Script=Hebrew}/gu) || []).length;
+    if (grcCount > 0 || heCount > 0) prefix = grcCount >= heCount ? "G" : "H";
+  }
+  if (!prefix) return found;
+
+  const maxCode = prefix === "G" ? 5624 : 8674;
+  const hasLangAttrs = /lang\s*=\s*["'](?:en-US|x-tl)["']/i.test(html);
+  const spanRe = /<span\b([^>]*)>\s*([1-9]\d{0,3})\s*<\/span>/gi;
+  let sm;
+  while ((sm = spanRe.exec(html))) {
+    const attrs = sm[1] || "";
+    if (/font-size\s*:\s*10pt/i.test(attrs)) continue; // etiqueta de versículo
+    if (hasLangAttrs && !/lang\s*=\s*["'](?:en-US|x-tl)["']/i.test(attrs)) continue;
+    const num = Number(sm[2]);
+    if (num >= 1 && num <= maxCode) found.add(`${prefix}${num}`);
+  }
+  return found;
+}
+
 export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) {
   const OPEN_KEY = "sn-priv-il-open:v1";
-  const IL_IDX_NAME = "il-strong-index-v1";
+  const IL_IDX_NAME = "il-strong-index-v2";
   const cursor = new ResumableCursor();
   // Índice ligero en RAM + persistencia cifrada compacta (< 4 MiB AES-GCM + gzip): solo Strong por archivo
   const strongIndex = new Map();
@@ -1090,8 +1155,12 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
     if (!key) return;
     const obj = await readEncryptedIndex(key, IL_IDX_NAME);
     if (obj && typeof obj === "object") {
-      for (const [fi, arr] of Object.entries(obj)) {
-        if (Array.isArray(arr)) strongIndex.set(Number(fi), new Set(arr));
+      for (const [fi, val] of Object.entries(obj)) {
+        if (typeof val === "string") {
+          strongIndex.set(Number(fi), new Set(val ? val.split(",") : []));
+        } else if (Array.isArray(val)) {
+          strongIndex.set(Number(fi), new Set(val));
+        }
       }
     }
   }
@@ -1101,7 +1170,7 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
     const key = bridge.docsVault?.sessionKey?.();
     if (!key) return;
     const obj = {};
-    for (const [fi, set] of strongIndex.entries()) obj[fi] = [...set];
+    for (const [fi, set] of strongIndex.entries()) obj[fi] = [...set].join(",");
     const ok = await writeEncryptedIndex(key, IL_IDX_NAME, obj);
     if (ok) strongIdxDirty = false;
   }
@@ -1211,23 +1280,25 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
         let rawBytes = null;
         try {
           rawBytes = await P.original(key, state.blob, state.opened, fi);
-          const text = stripHtmlText(DEC.decode(rawBytes));
+          const rawHtml = DEC.decode(rawBytes);
+          const fileCoords = state.firstCoordByFile?.get(fi) || "";
           if (!strongIndex.has(fi)) {
-            const foundSet = new Set();
-            const re = /\b([HG])0*(\d{1,4})\b/gi;
-            let sm;
-            while ((sm = re.exec(text))) foundSet.add(sm[1].toUpperCase() + Number(sm[2]));
-            strongIndex.set(fi, foundSet);
+            strongIndex.set(fi, extractInterlinearStrongCodes(rawHtml, fileCoords));
             strongIdxDirty = true;
           }
+          const strongSet = strongIndex.get(fi);
+          const strongField = strongSet?.size ? [...strongSet].join(" ") : "";
+          const text = stripHtmlText(rawHtml);
           const norm = normalize(text, SearchLang.AUTO, false);
-          if (evaluateEntry(norm, query)) {
-            const fileCoords = state.firstCoordByFile?.get(fi) || "";
+          if (evaluateEntry(norm, query, { strongField })) {
             const [b, ch, vs] = fileCoords ? fileCoords.split(".") : ["", "", ""];
             if (isPlainBookAllowed(b, query)) {
               const url = fileCoords
                 ? `${libraryBaseUrl}interlineal/consulta-0965.html?v=ui9-opt2#pasaje=${encodeURIComponent(fileCoords)}`
                 : `${libraryBaseUrl}interlineal/consulta-0965.html?v=ui9-opt2`;
+              const matchedCodes = qStrongs.length
+                ? [...new Set([...qStrongs.map((c) => c.toUpperCase()), ...extractStrongCodes(strongField)])].slice(0, 8)
+                : extractStrongCodes(strongField);
               cursor.pushHit(createHit({
                 hitId: `il:${fi}:${fileCoords || fMeta.name}`,
                 domain: SearchDomain.INTERLINEAR,
@@ -1235,9 +1306,9 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
                 title: fileCoords ? `${bookName(b)} ${ch}:${vs} · ${fMeta.name}` : fMeta.name,
                 snippet: makeSnippet(text, posTerms, 230),
                 canonicalRef: fileCoords ? `${bookName(b)} ${ch}:${vs}` : null,
-                strongCodes: extractStrongCodes(text),
-                score: query.bibleRefs.length ? 0.94 : 0.75,
-                matchReasons: [query.bibleRefs.length ? "exact_ref" : "body"],
+                strongCodes: matchedCodes,
+                score: query.bibleRefs.length ? 0.94 : qStrongs.length ? 0.88 : 0.75,
+                matchReasons: [query.bibleRefs.length ? "exact_ref" : qStrongs.length ? "strong" : "body"],
                 url,
                 target: { domain: SearchDomain.INTERLINEAR, resourceId: fMeta.name, bookId: b || null, chapter: ch ? Number(ch) : null, verseStart: vs ? Number(vs) : null },
                 langTag: "es",
@@ -1360,9 +1431,38 @@ export function createOriginalTextsProvider(bridge, libraryBaseUrl, indexBuilder
               for (const [ch, rows] of data.chapters.entries()) {
                 for (const row of rows) {
                   if (row.omitted) continue;
-                  const tokenStrongs = (row.tokens || []).map((t) => t?.strong || t?.strong_orig || "").filter(Boolean).join(" ");
-                  const tokenMorph = (row.tokens || []).map((t) => t?.morph || t?.morphology || t?.morph_orig || "").filter(Boolean).join(" ");
-                  const tokenGloss = (row.tokens || []).map((t) => t?.gloss || t?.gloss_es || t?.lemma || t?.translit || "").filter(Boolean).join(" ");
+                  const sSet = new Set();
+                  const mSet = new Set();
+                  const gParts = [];
+                  for (const t of row.tokens || []) {
+                    if (!t) continue;
+                    for (const v of [
+                      ...flatStrList(t.strong_trad),
+                      ...flatStrList(t.dStrong),
+                      ...flatStrList(t.strong_original),
+                      ...flatStrList(t.strong),
+                      ...flatStrList(t.strong_orig),
+                    ]) sSet.add(v);
+                    for (const v of [...flatStrList(t.morph), ...flatStrList(t.morphology), ...flatStrList(t.morph_orig)]) mSet.add(v);
+                    if (Array.isArray(t.source_analyses)) {
+                      for (const a of t.source_analyses) {
+                        for (const v of [...flatStrList(a?.code), ...flatStrList(a?.sourceCode)]) sSet.add(v);
+                        for (const v of flatStrList(a?.morph)) mSet.add(v);
+                      }
+                    }
+                    for (const v of [
+                      ...flatStrList(t.gloss_es),
+                      ...flatStrList(t.gloss_en),
+                      ...flatStrList(t.gloss),
+                      ...flatStrList(t.transliteration),
+                      ...flatStrList(t.surface_nfc),
+                      ...flatStrList(t.surface_form),
+                      ...flatStrList(t.lemma),
+                    ]) gParts.push(v);
+                  }
+                  const tokenStrongs = [...sSet].join(" ");
+                  const tokenMorph = [...mSet].join(" ");
+                  const tokenGloss = gParts.join(" ");
                   const text = row.text || tokenGloss;
                   const hay = normalize(`${row.text} ${tokenGloss} ${tokenStrongs} ${tokenMorph}`, SearchLang.AUTO, false);
                   approx += (text.length + hay.length + tokenStrongs.length + tokenMorph.length) * 2 + 64;

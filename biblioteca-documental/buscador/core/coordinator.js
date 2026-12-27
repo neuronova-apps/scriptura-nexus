@@ -11,8 +11,8 @@ import {
   ResultCompleteness,
   createBatch,
   isCompleteBatch,
-} from "./contracts.js?v=01083-1";
-import { parseQuery } from "./query-parser.js?v=01083-1";
+} from "./contracts.js?v=01101-val1";
+import { parseQuery } from "./query-parser.js?v=01101-val1";
 
 export class SearchSessionState {
   constructor() {

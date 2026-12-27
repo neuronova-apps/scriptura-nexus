@@ -8,16 +8,16 @@ import {
   DOMAIN_META,
   ExclusiveIndexBuilder,
   ResultCompleteness,
-} from "./core/contracts.js?v=01083-1";
-import { FederatedSearchCoordinator } from "./core/coordinator.js?v=01083-1";
-import { CANON_BOOKS } from "./core/query-parser.js?v=01083-1";
+} from "./core/contracts.js?v=01101-val1";
+import { FederatedSearchCoordinator } from "./core/coordinator.js?v=01101-val1";
+import { CANON_BOOKS } from "./core/query-parser.js?v=01101-val1";
 import {
   createHechosProvider,
   createResearchProvider,
   createStrongPublicProvider,
-} from "./providers/public-providers.js?v=01083-1";
-import { PrivateSessionBridge, createPrivateProviders } from "./providers/private-providers.js?v=01083-1";
-import { clearEncryptedIndexes, getEncryptedIndexMeta } from "./core/encrypted-index.js?v=01083-1";
+} from "./providers/public-providers.js?v=01101-val1";
+import { PrivateSessionBridge, createPrivateProviders } from "./providers/private-providers.js?v=01101-val1";
+import { clearEncryptedIndexes, getEncryptedIndexMeta } from "./core/encrypted-index.js?v=01101-val1";
 
 const PAGE_SIZE = 25;
 const ANCHOR_KEY = "sn-inv-buscador-anchor-v1";
@@ -94,13 +94,14 @@ let scrollToRestore = null;
 let autoContinueTimer = null;
 let autoContinueStopped = false;
 let lastScannedSum = -1;
-let lastCompactIdxMeta = { "il-strong-index-v1": { exists: false, sizeBytes: 0, gzip: false, updatedAt: null } };
+const IL_COMPACT_IDX_NAME = "il-strong-index-v2";
+let lastCompactIdxMeta = { [IL_COMPACT_IDX_NAME]: { exists: false, sizeBytes: 0, gzip: false, updatedAt: null } };
 const providerByDomain = new Map(privateProviders.map((p) => [p.domain, p]));
 
 async function refreshCompactIndexMeta() {
   try {
-    const meta = await getEncryptedIndexMeta("il-strong-index-v1");
-    lastCompactIdxMeta = { "il-strong-index-v1": meta };
+    const meta = await getEncryptedIndexMeta(IL_COMPACT_IDX_NAME);
+    lastCompactIdxMeta = { [IL_COMPACT_IDX_NAME]: meta };
   } catch {
     // conserva el último valor conocido
   }

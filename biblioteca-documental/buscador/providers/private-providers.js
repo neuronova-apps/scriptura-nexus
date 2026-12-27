@@ -14,9 +14,9 @@ import {
   clipSnippet,
   createBatch,
   createHit,
-} from "../core/contracts.js?v=01083-1";
-import { normalize } from "../core/normalizer.js?v=01083-1";
-import { collectPositiveTerms, formatBibleRef } from "../core/query-parser.js?v=01083-1";
+} from "../core/contracts.js?v=01101-val1";
+import { normalize } from "../core/normalizer.js?v=01101-val1";
+import { collectPositiveTerms, formatBibleRef } from "../core/query-parser.js?v=01101-val1";
 import {
   ByteBudgetLruCache,
   ResumableCursor,
@@ -30,7 +30,7 @@ import {
   createStudyCommentsProvider,
   evaluateEntry,
   idbHasReadOnly,
-} from "./private-content-providers.js?v=01083-1";
+} from "./private-content-providers.js?v=01101-val1";
 
 const BIBLE_CODES = ["LBLA", "NBLA", "RVR1960", "RVC", "RVA2015", "NVI", "NTV", "TLA", "DHH94I", "DHHS94"];
 
