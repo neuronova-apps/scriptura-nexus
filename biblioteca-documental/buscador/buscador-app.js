@@ -120,7 +120,7 @@ function populateFilters() {
   }
 }
 
-function readUiOptions(timeoutMs = currentTimeoutMs) {
+function readUiOptions({ timeoutMs = 0, sliceBudgetMs = 4500, resume = false } = {}) {
   const domainVal = els.domainFilter.value;
   const bookVal = els.bookFilter.value;
   const modeVal = els.modeFilter.value;
@@ -135,7 +135,9 @@ function readUiOptions(timeoutMs = currentTimeoutMs) {
     includeTechnical: els.includeTechFilter.checked,
     sortMode: els.sortFilter.value,
     timeoutMs,
-    limitPerProvider: 250,
+    sliceBudgetMs,
+    resume,
+    limitPerProvider: domainVal ? 2000 : 500,
   };
 }
 
@@ -282,7 +284,9 @@ function renderDomainChips(snap) {
   for (const meta of DOMAIN_META) {
     const count = snap.facetCountsByDomain[meta.id] || 0;
     if (!count) continue;
-    const btn = el("button", "domain-chip", `${meta.label} (${count})`);
+    const est = snap.batches?.[meta.id]?.totalEstimated || count;
+    const label = est > count ? `${meta.label} (${count} de ${est})` : `${meta.label} (${count})`;
+    const btn = el("button", "domain-chip", label);
     btn.type = "button";
     btn.setAttribute("aria-pressed", String(selectedChipDomain === meta.id));
     btn.addEventListener("click", () => {
@@ -319,7 +323,8 @@ function renderSnapshot(snap) {
 
   const hasPending = snap.isTimedOut || Object.values(snap.batches || {}).some((b) =>
     b.completeness === ResultCompleteness.TIMED_OUT ||
-    b.completeness === ResultCompleteness.PENDING_SCAN
+    b.completeness === ResultCompleteness.PENDING_SCAN ||
+    (b.totalEstimated || 0) > (b.hits?.length || 0)
   );
   els.continueBtn.hidden = !hasPending;
 
@@ -490,7 +495,7 @@ function scheduleRender(snap) {
   }
 }
 
-function runSearch({ resetPage = true, timeoutMs = 15000 } = {}) {
+function runSearch({ resetPage = true, timeoutMs = 0, sliceBudgetMs = 4500, resume = false } = {}) {
   const raw = els.input.value.trim();
   if (!raw) {
     coordinator.cancelCurrent();
@@ -513,7 +518,7 @@ function runSearch({ resetPage = true, timeoutMs = 15000 } = {}) {
   currentTimeoutMs = timeoutMs;
   if (resetPage) currentPage = 0;
   saveUiAnchor(scrollToRestore ?? 0);
-  const opts = readUiOptions(timeoutMs);
+  const opts = readUiOptions({ timeoutMs, sliceBudgetMs, resume });
   coordinator.search(raw, opts, scheduleRender);
 }
 
@@ -522,7 +527,7 @@ function bindEvents() {
     e.preventDefault();
     selectedChipDomain = "";
     scrollToRestore = null;
-    runSearch({ resetPage: true, timeoutMs: 15000 });
+    runSearch({ resetPage: true, timeoutMs: 0, sliceBudgetMs: 4500, resume: false });
   });
 
   els.cancelBtn.addEventListener("click", () => {
@@ -547,7 +552,7 @@ function bindEvents() {
   });
 
   els.continueBtn.addEventListener("click", () => {
-    runSearch({ resetPage: false, timeoutMs: 45000 });
+    runSearch({ resetPage: false, timeoutMs: 0, sliceBudgetMs: 15000, resume: true });
   });
 
   for (const chip of document.querySelectorAll(".chip-btn[data-insert]")) {

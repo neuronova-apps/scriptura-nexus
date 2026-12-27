@@ -165,10 +165,10 @@ function makeSnippet(rawText, posTerms, maxLen = 220) {
   const clean = String(rawText || "").replace(/\s+/g, " ").trim();
   if (!clean) return "";
   if (!posTerms?.length) return clipSnippet(clean, maxLen);
-  const norm = normalize(clean, SearchLang.AUTO, false);
+  const low = clean.toLowerCase();
   let at = -1;
   for (const t of posTerms) {
-    const i = norm.indexOf(t);
+    const i = low.indexOf(t);
     if (i >= 0 && (at < 0 || i < at)) at = i;
   }
   if (at < 0) return clipSnippet(clean, maxLen);
@@ -245,11 +245,14 @@ function finalizeBatch({ query, domain, hits, facets = {}, elapsedMs, scannedUni
   const limited = hits.slice(0, query.limitPerProvider);
   const truncated = limited.length < hits.length;
   const incomplete = forcePartial || (totalUnits > 0 && scannedUnits < totalUnits);
-  const completeness = incomplete
-    ? ResultCompleteness.PENDING_SCAN
-    : truncated
-      ? (query.requireCompleteForBoolean ? ResultCompleteness.PROVISIONAL : ResultCompleteness.TRUNCATED_LIMIT)
-      : ResultCompleteness.COMPLETE;
+  const emptyZero = !forcePartial && totalUnits === 0 && scannedUnits === 0;
+  const completeness = emptyZero
+    ? ResultCompleteness.ERROR
+    : incomplete
+      ? ResultCompleteness.PENDING_SCAN
+      : truncated
+        ? (query.requireCompleteForBoolean ? ResultCompleteness.PROVISIONAL : ResultCompleteness.TRUNCATED_LIMIT)
+        : ResultCompleteness.COMPLETE;
   const booleanState = !query.requireCompleteForBoolean
     ? BooleanEvaluationState.NOT_APPLICABLE
     : completeness === ResultCompleteness.COMPLETE
@@ -280,15 +283,20 @@ function stripYaml(md) {
   return String(md || "").replace(/^\uFEFF?---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, "").trim();
 }
 
-function stripHtmlText(html) {
-  if (typeof DOMParser !== "undefined") {
-    const doc = new DOMParser().parseFromString(html, "text/html");
-    for (const bad of doc.querySelectorAll("script,style,noscript,template")) bad.remove();
-    return (doc.body?.textContent || "").replace(/\s+/g, " ").trim();
-  }
+const STRIP_BLOCKS_RE = /<(head|script|style|noscript|template)\b[\s\S]*?<\/\1>/gi;
+const STRIP_TAGS_RE = /<[^>]+>/g;
+const HTML_ENT_RE = /&(?:nbsp|amp|lt|gt|quot|apos|#39|#(\d+)|#x([0-9a-f]+));/gi;
+const ENT_MAP = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", "#39": "'" };
+
+export function stripHtmlText(html) {
   return String(html || "")
-    .replace(/<(script|style|noscript|template)\b[\s\S]*?<\/\1>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
+    .replace(STRIP_BLOCKS_RE, " ")
+    .replace(STRIP_TAGS_RE, " ")
+    .replace(HTML_ENT_RE, (m, dec, hex) => {
+      if (dec) return String.fromCodePoint(parseInt(dec, 10));
+      if (hex) return String.fromCodePoint(parseInt(hex, 16));
+      return ENT_MAP[m.slice(1, -1).toLowerCase()] || " ";
+    })
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -342,23 +350,28 @@ export function createStrongEsPrivateProvider(bridge, libraryBaseUrl, indexBuild
           const pack = JSON.parse(DEC.decode(plain));
           if (globalThis.SNStrongES?.validate) globalThis.SNStrongES.validate(pack);
           const rows = [];
+          const byCode = new Map();
+          let count = 0;
           for (const [code, variants] of Object.entries(pack?.entries || {})) {
+            if (++count % 1000 === 0) await yieldMainThread();
             const lemma = (variants || []).map((v) => v.lemma).filter(Boolean).join(" / ");
             const body = (variants || []).map((v) => v.text).filter(Boolean).join(" ");
-            rows.push({
+            const row = {
               code,
               isHebrew: code.startsWith("H"),
               lemma,
               body,
               normHay: normalize(`${code} ${lemma} ${body}`, SearchLang.AUTO, false),
-            });
+            };
+            rows.push(row);
+            byCode.set(code.toUpperCase(), row);
           }
-          return rows;
+          return { rows, byCode };
         } finally {
           plain.fill(0);
         }
       },
-      (v) => Array.isArray(v)
+      (v) => Array.isArray(v?.rows)
     );
   }
 
@@ -381,19 +394,13 @@ export function createStrongEsPrivateProvider(bridge, libraryBaseUrl, indexBuild
       if (!bridge.storePresence.strongEs) {
         return createBatch({ queryId: query.queryId, domain: SearchDomain.STRONG, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
       }
-      const rows = await ensureEntries();
+      const { rows, byCode } = await ensureEntries();
       checkAbort(signal);
       const posTerms = collectPositiveTerms(query);
       const hits = [];
       const facets = { "Strong Español (H)": 0, "Strong Español (G)": 0 };
       const qStrong = query.strongCodes;
-      for (const r of rows) {
-        checkAbort(signal);
-        if (query.filters.language === SearchLang.HE && !r.isHebrew) continue;
-        if (query.filters.language === SearchLang.GRC && r.isHebrew) continue;
-        const ok = evaluateEntry(r.normHay, query, { strongField: `${r.code} ${r.body}` });
-        if (!ok) continue;
-        const exact = qStrong.some((c) => c.toUpperCase() === r.code.toUpperCase());
+      const pushHit = (r, exact) => {
         hits.push(createHit({
           hitId: `strong:${r.code}`,
           domain: SearchDomain.STRONG,
@@ -409,6 +416,36 @@ export function createStrongEsPrivateProvider(bridge, libraryBaseUrl, indexBuild
           isPrivate: true,
         }));
         facets[r.isHebrew ? "Strong Español (H)" : "Strong Español (G)"]++;
+      };
+
+      // Ruta rápida O(1) para consulta exacta por código Strong (ej. G559, H50)
+      if (qStrong.length > 0 && !posTerms.length && !query.requireCompleteForBoolean) {
+        for (const c of qStrong) {
+          const exactRow = byCode.get(c.toUpperCase());
+          if (exactRow) pushHit(exactRow, true);
+        }
+        return finalizeBatch({
+          query,
+          domain: SearchDomain.STRONG,
+          hits,
+          facets,
+          elapsedMs: performance.now() - t0,
+          scannedUnits: qStrong.length,
+          totalUnits: qStrong.length,
+        });
+      }
+
+      const hasStrongFilter = qStrong.length > 0;
+      let idx = 0;
+      for (const r of rows) {
+        if ((++idx & 511) === 0) checkAbort(signal);
+        if (query.filters.language === SearchLang.HE && !r.isHebrew) continue;
+        if (query.filters.language === SearchLang.GRC && r.isHebrew) continue;
+        const ok = evaluateEntry(r.normHay, query, hasStrongFilter ? { strongField: `${r.code} ${r.body}` } : {});
+        if (!ok) continue;
+        const exact = hasStrongFilter && qStrong.some((c) => c.toUpperCase() === r.code.toUpperCase());
+        pushHit(r, exact);
+        if (hits.length >= query.limitPerProvider) break;
       }
       return finalizeBatch({
         query,
@@ -727,6 +764,8 @@ export function createStudyCommentsProvider(bridge, libraryBaseUrl, indexBuilder
         { active: bridge.storePresence.guzik, key: GUZIK_ZIP_KEY, db: "sn-bda-guzik-privado-v1", helper: globalThis.SNGuzikPrivate, label: "David Guzik", work: "guzik", isExp: false },
         { active: bridge.storePresence.expositor, key: EXP_ZIP_KEY, db: "sn-bda-expositor-privado-v1", helper: globalThis.SNExpositorPrivate, label: "Expositor", work: "expositor", isExp: true },
       ];
+      const budgetMs = query.sliceBudgetMs ?? 4000;
+      let forcePartial = false;
       for (const spec of zipSpecs) {
         if (!spec.active) continue;
         const zip = await ensureZip(spec.key, spec.db, spec.helper);
@@ -746,7 +785,7 @@ export function createStudyCommentsProvider(bridge, libraryBaseUrl, indexBuilder
         });
         total += targetPaths.length;
         for (const cp of targetPaths) {
-          checkAbort(signal);
+          if (signal?.aborted) { forcePartial = true; break; }
           scanned++;
           if (scanned % 25 === 0) await yieldMainThread();
           const m = /^capitulos\/([A-Z0-9]{3})\/[A-Z0-9]{3}_(\d{3})(?:_(\d{3}))?\.json$/i.exec(cp);
@@ -783,7 +822,10 @@ export function createStudyCommentsProvider(bridge, libraryBaseUrl, indexBuilder
             isPrivate: true,
           }));
           facets[spec.label]++;
+          if (hits.length >= query.limitPerProvider) { forcePartial = true; break; }
+          if (budgetMs > 0 && performance.now() - t0 > budgetMs) { forcePartial = true; break; }
         }
+        if (forcePartial) break;
       }
 
       return finalizeBatch({
@@ -794,6 +836,7 @@ export function createStudyCommentsProvider(bridge, libraryBaseUrl, indexBuilder
         elapsedMs: performance.now() - t0,
         scannedUnits: scanned,
         totalUnits: total,
+        forcePartial,
       });
     },
   };
@@ -1010,6 +1053,7 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
         ? [...targetFiles].sort((a, b) => a - b)
         : Array.from({ length: totalFiles }, (_, i) => i);
 
+      const budgetMs = query.sliceBudgetMs ?? 3500;
       let scanned = 0;
       let forcePartial = false;
       for (const fi of fileList) {
@@ -1017,7 +1061,7 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
           forcePartial = true;
           break;
         }
-        if (scanned > 0 && scanned % 5 === 0) await yieldMainThread();
+        if (scanned > 0 && scanned % 4 === 0) await yieldMainThread();
         const fMeta = state.opened.m.files[fi];
         let rawBytes = null;
         try {
@@ -1047,7 +1091,11 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
             langTag: "es",
             isPrivate: true,
           }));
-          if (hits.length >= query.limitPerProvider) break;
+          if (hits.length >= query.limitPerProvider) { forcePartial = true; break; }
+          if (budgetMs > 0 && performance.now() - t0 > budgetMs && scanned < fileList.length) {
+            forcePartial = true;
+            break;
+          }
         } catch {
           scanned++;
         } finally {
@@ -1141,6 +1189,7 @@ export function createOriginalTextsProvider(bridge, libraryBaseUrl, indexBuilder
       }
       total = jobs.length;
 
+      const budgetMs = query.sliceBudgetMs ?? 3500;
       for (const job of jobs) {
         if (signal?.aborted) {
           forcePartial = true;
@@ -1180,14 +1229,18 @@ export function createOriginalTextsProvider(bridge, libraryBaseUrl, indexBuilder
                 isPrivate: true,
               }));
               facets[job.edId] = (facets[job.edId] || 0) + 1;
-              if (hits.length >= query.limitPerProvider) break;
+              if (hits.length >= query.limitPerProvider) { forcePartial = true; break; }
             }
-            if (hits.length >= query.limitPerProvider) break;
+            if (forcePartial || hits.length >= query.limitPerProvider) break;
           }
         } catch {
           scanned++;
         }
-        if (hits.length >= query.limitPerProvider) break;
+        if (forcePartial || hits.length >= query.limitPerProvider) break;
+        if (budgetMs > 0 && performance.now() - t0 > budgetMs && scanned < total) {
+          forcePartial = true;
+          break;
+        }
       }
 
       return finalizeBatch({
@@ -1262,6 +1315,7 @@ export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
         return true;
       });
 
+      const budgetMs = query.sliceBudgetMs ?? 3500;
       const hits = [];
       let scanned = 0;
       let forcePartial = false;
@@ -1302,12 +1356,16 @@ export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
               langTag: "grc",
               isPrivate: true,
             }));
-            if (hits.length >= query.limitPerProvider) break;
+            if (hits.length >= query.limitPerProvider) { forcePartial = true; break; }
           }
         } catch {
           scanned++;
         }
-        if (hits.length >= query.limitPerProvider) break;
+        if (forcePartial || hits.length >= query.limitPerProvider) break;
+        if (budgetMs > 0 && performance.now() - t0 > budgetMs && scanned < targetBooks.length) {
+          forcePartial = true;
+          break;
+        }
       }
 
       return finalizeBatch({
@@ -1326,6 +1384,8 @@ export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
 /**
  * 8. Traducciones de textos originales (TAHOT, Hebrew OT+, Greek OT+) sobre `sn-to-08-pilot-private-v1`.
  */
+const PILOT_AAD = ENC.encode("SN-TO-08-PILOT-PRIVATE-1");
+
 export function createPilotTranslationsProvider(bridge, libraryBaseUrl, indexBuilder) {
   const CACHE_KEY = "sn-priv-pilot:v1";
 
@@ -1334,18 +1394,38 @@ export function createPilotTranslationsProvider(bridge, libraryBaseUrl, indexBui
       CACHE_KEY,
       async () => {
         const key = bridge.docsVault?.sessionKey?.();
-        const P = globalThis.SNTO08Pilot;
-        if (!key || !P?.local) return [];
-        const res = await P.local(key, () => {
-          if (!bridge.isDocsUnlocked()) throw new Error("Sesión cerrada.");
-        });
-        const pkg = res?.package;
+        if (!key) throw new Error("Sesión documental cerrada.");
+        // Lectura directa + conversión segura de Uint8Array (evita fallos instanceof entre ámbitos y validación referencial lenta en cada búsqueda)
+        const rec = await idbGetReadOnly("sn-to-08-pilot-private-v1", "data", "collection");
+        let pkg = null;
+        const encBytes = safeUint8(rec?.bytes ?? rec);
+        if (encBytes && encBytes.length >= 29) {
+          const raw = new Uint8Array(
+            await crypto.subtle.decrypt(
+              { name: "AES-GCM", iv: encBytes.subarray(0, 12), additionalData: PILOT_AAD },
+              key,
+              encBytes.subarray(12)
+            )
+          );
+          try {
+            pkg = JSON.parse(DEC.decode(raw));
+          } finally {
+            raw.fill(0);
+          }
+        } else if (globalThis.SNTO08Pilot?.local) {
+          const res = await globalThis.SNTO08Pilot.local(key, () => {
+            if (!bridge.isDocsUnlocked()) throw new Error("Sesión cerrada.");
+          });
+          pkg = res?.package || null;
+        }
         if (!pkg) return [];
         const out = [];
         for (const r of pkg.rows || []) {
-          const literal = r.literal || r.literal_es || r.translation || r.text || "";
-          const note = r.reservation || r.note || r.observation || "";
-          const text = `${literal} ${note}`.trim();
+          const literal = typeof r.literal === "string" ? r.literal : (r.literal_es || r.translation || r.text || "");
+          const notesStr = Array.isArray(r.notes)
+            ? r.notes.join(" ")
+            : (typeof r.note === "string" ? r.note : (typeof r.reservation === "string" ? r.reservation : ""));
+          const text = `${literal} ${notesStr} ${r.hebrew_coordinate || ""}`.trim();
           out.push({
             id: `${r.edition}:${r.book}.${r.chapter}.${r.verse}`,
             edition: r.edition,
@@ -1354,6 +1434,25 @@ export function createPilotTranslationsProvider(bridge, libraryBaseUrl, indexBui
             verse: String(r.verse || ""),
             literal,
             normHay: normalize(`${bookName(r.book)} ${r.chapter}:${r.verse} ${r.edition} ${text}`, SearchLang.ES, false),
+          });
+        }
+        for (const c of pkg.contrasts || []) {
+          const obs = [
+            c?.detail?.specific_observation,
+            c?.detail?.spanish_reference_note,
+            c?.detail?.interpretation_limits,
+            c?.lxx_warning,
+          ].filter((s) => typeof s === "string").join(" ");
+          if (!obs || !c?.coordinate) continue;
+          const [b, ch, vs] = String(c.coordinate).split(".");
+          out.push({
+            id: `contrast:${c.coordinate}`,
+            edition: "CONTRASTE",
+            book: b || "",
+            chapter: Number(ch) || null,
+            verse: String(vs || ""),
+            literal: obs,
+            normHay: normalize(`${bookName(b)} ${ch}:${vs} contraste ${obs}`, SearchLang.ES, false),
           });
         }
         return out;
@@ -1382,6 +1481,17 @@ export function createPilotTranslationsProvider(bridge, libraryBaseUrl, indexBui
         return createBatch({ queryId: query.queryId, domain: SearchDomain.PILOT_TRANSLATIONS, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
       }
       const rows = await ensureRows();
+      if (!rows.length) {
+        return createBatch({
+          queryId: query.queryId,
+          domain: SearchDomain.PILOT_TRANSLATIONS,
+          completeness: ResultCompleteness.ERROR,
+          exhausted: false,
+          scannedUnits: 0,
+          totalUnits: 0,
+          warning: "Traducciones originales: no se pudieron extraer registros del almacén local.",
+        });
+      }
       checkAbort(signal);
       const posTerms = collectPositiveTerms(query);
       const hits = [];
@@ -1392,17 +1502,18 @@ export function createPilotTranslationsProvider(bridge, libraryBaseUrl, indexBui
         if (!evaluateEntry(r.normHay, query, { bookId: r.book, chapter: r.chapter, verse: r.verse })) continue;
         const refLabel = `${bookName(r.book)} ${r.chapter}:${r.verse}`;
         const lang = r.edition === "GRK_OT_PLUS" ? "gr" : "he";
+        const edParam = r.edition === "CONTRASTE" ? "TAHOT" : r.edition;
         hits.push(createHit({
           hitId: `pilot:${r.id}`,
           domain: SearchDomain.PILOT_TRANSLATIONS,
-          sourceLabel: `Traducción · ${r.edition}`,
+          sourceLabel: r.edition === "CONTRASTE" ? "Contraste textual" : `Traducción · ${r.edition}`,
           title: `${refLabel} (${r.edition})`,
           snippet: makeSnippet(r.literal, posTerms, 230),
           canonicalRef: refLabel,
           score: query.bibleRefs.length ? 0.94 : 0.76,
           matchReasons: [query.bibleRefs.length ? "exact_ref" : "body"],
-          url: `${libraryBaseUrl}#idioma=${lang}&edicion=${r.edition}&libro=${r.book}&capitulo=${r.chapter}&inicio=${encodeURIComponent(r.verse)}`,
-          target: { domain: SearchDomain.PILOT_TRANSLATIONS, resourceId: r.edition, bookId: r.book, chapter: r.chapter, verseStart: parseInt(r.verse, 10) || null },
+          url: `${libraryBaseUrl}#idioma=${lang}&edicion=${edParam}&libro=${r.book}&capitulo=${r.chapter}&inicio=${encodeURIComponent(r.verse)}`,
+          target: { domain: SearchDomain.PILOT_TRANSLATIONS, resourceId: edParam, bookId: r.book, chapter: r.chapter, verseStart: parseInt(r.verse, 10) || null },
           langTag: "es",
           isPrivate: true,
         }));

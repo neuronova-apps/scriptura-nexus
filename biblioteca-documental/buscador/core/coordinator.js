@@ -1,4 +1,8 @@
-// SN-INV-01.08 · Orquestador federado en JS: concurrencia acotada, AbortController, entrega progresiva, timeout distinto de cancelación, integridad booleana y purga privada al bloquear.
+// SN-INV-01.08.2.1 · Orquestador federado optimizado (estilo APK 52):
+// - Proveedores públicos inmediatos en paralelo; proveedores privados pesados con concurrencia acotada (maxConcurrent = 2).
+// - Emisión progresiva (`onProgress`) para mostrar resultados parciales antes de completar escaneos extensos.
+// - Nunca descarta resultados parciales en límite de tiempo ni en cancelación; distingue timeout/pending/cancel/error.
+// - Purga inmediata de resultados y cachés privados al bloquear o cerrar sesión (`SN-SES-02`).
 import {
   BooleanEvaluationState,
   DOMAIN_LABEL,
@@ -118,6 +122,7 @@ export class FederatedSearchCoordinator {
   constructor(providers, opts = {}) {
     this.providers = [...providers];
     this.session = opts.session || new SearchSessionState();
+    this.maxConcurrentPrivate = Math.max(1, opts.maxConcurrentPrivate ?? 2);
     this._querySeq = 0;
     this._controller = null;
     this._closed = false;
@@ -154,6 +159,9 @@ export class FederatedSearchCoordinator {
       ...opts,
       queryId: ++this._querySeq,
     });
+    // Preserva parámetros de presupuesto progresivo y continuación
+    parsed.sliceBudgetMs = opts.sliceBudgetMs ?? 4000;
+    parsed.resume = Boolean(opts.resume);
     this.execute(parsed, opts.sortMode || this.session.sortMode, onUpdate);
     return parsed;
   }
@@ -171,20 +179,21 @@ export class FederatedSearchCoordinator {
     const eligible = this._selectEligible(query);
     const providerKeys = eligible.map((p, i) => `${p.domain}:${p.scope}:${i}`);
     const providerBatches = new Map();
+    const settled = new Set();
     const warnings = [...(query.warnings || [])];
     let finalized = false;
     let timedOut = false;
 
     const emit = (forceFinal = false) => {
       if (controller.signal.aborted && !forceFinal) return;
-      const allDone = providerBatches.size >= eligible.length;
+      const allDone = settled.size >= eligible.length;
       if (allDone && finalized && !forceFinal) return;
       if (allDone) finalized = true;
       const batches = mergeDomainBatches(providerBatches);
       const snap = this._buildSnapshot({
         query,
         batches,
-        completedCount: providerBatches.size,
+        completedCount: settled.size,
         totalProviders: eligible.length,
         finished: allDone || forceFinal,
         cancelled: controller.signal.aborted && !timedOut,
@@ -203,14 +212,16 @@ export class FederatedSearchCoordinator {
       return controller;
     }
 
-    const runnable = [];
+    const runnablePublic = [];
+    const runnablePrivate = [];
     for (let i = 0; i < eligible.length; i++) {
       const p = eligible[i];
       const pKey = providerKeys[i];
       let avail = ProviderAvailability.UNAVAILABLE;
       try { avail = p.availability(); } catch {}
       if (avail === ProviderAvailability.READY) {
-        runnable.push({ provider: p, pKey });
+        if (p.scope === "private") runnablePrivate.push({ provider: p, pKey });
+        else runnablePublic.push({ provider: p, pKey });
       } else {
         const comp =
           avail === ProviderAvailability.REQUIRES_UNLOCK
@@ -235,9 +246,11 @@ export class FederatedSearchCoordinator {
           truncated: false,
           warning: msg,
         }));
+        settled.add(pKey);
       }
     }
 
+    const runnable = [...runnablePublic, ...runnablePrivate];
     if (!runnable.length) {
       emit(true);
       return controller;
@@ -249,20 +262,24 @@ export class FederatedSearchCoordinator {
           timedOut = true;
           controller.abort();
           for (const { provider: p, pKey } of runnable) {
-            if (!providerBatches.has(pKey)) {
+            if (!settled.has(pKey)) {
+              const prev = providerBatches.get(pKey);
               const msg = `${p.displayName}: tiempo límite alcanzado (${query.timeoutMs} ms).`;
               warnings.push(msg);
+              // Conserva resultados parciales ya emitidos por el proveedor
               providerBatches.set(pKey, createBatch({
+                ...(prev || {}),
                 queryId: query.queryId,
                 domain: p.domain,
-                hits: [],
-                totalEstimated: 0,
+                hits: prev?.hits || [],
+                totalEstimated: prev?.totalEstimated || prev?.hits?.length || 0,
                 elapsedMs: Math.round(performance.now() - startMs),
                 completeness: ResultCompleteness.TIMED_OUT,
                 exhausted: false,
-                truncated: false,
+                truncated: true,
                 warning: msg,
               }));
+              settled.add(pKey);
             }
           }
           finalized = true;
@@ -278,51 +295,75 @@ export class FederatedSearchCoordinator {
       }
     }, { once: true });
 
-    const ordered = [...runnable].sort((a, b) => (a.provider.priority || 2) - (b.provider.priority || 2));
-    for (const { provider, pKey } of ordered) {
+    const runOne = ({ provider, pKey }) => {
       const pStart = performance.now();
-      Promise.resolve()
+      const onProgress = (partialBatch) => {
+        if (controller.signal.aborted || settled.has(pKey)) return;
+        const sanitized = this._sanitizeBatch(partialBatch, query);
+        providerBatches.set(pKey, sanitized);
+        emit(false);
+      };
+      return Promise.resolve()
         .then(() => {
           if (controller.signal.aborted) {
             throw Object.assign(new Error("Consulta cancelada"), { name: "SearchCancelledError" });
           }
-          return provider.execute(query, controller.signal);
+          return provider.execute(query, controller.signal, onProgress);
         })
         .then((rawBatch) => {
+          if (settled.has(pKey)) return;
           const sanitized = this._sanitizeBatch(rawBatch, query);
           if (sanitized.warning) warnings.push(sanitized.warning);
-          if (!providerBatches.has(pKey)) {
-            providerBatches.set(pKey, sanitized);
-            if (providerBatches.size >= eligible.length && timer) clearTimeout(timer);
-            emit(false);
-          }
+          providerBatches.set(pKey, sanitized);
+          settled.add(pKey);
+          if (settled.size >= eligible.length && timer) clearTimeout(timer);
+          emit(false);
         })
         .catch((err) => {
+          if (settled.has(pKey)) return;
           const isAbort = err?.name === "AbortError" || err?.name === "SearchCancelledError" || controller.signal.aborted;
+          const prev = providerBatches.get(pKey);
           const comp = isAbort ? ResultCompleteness.CANCELLED : ResultCompleteness.ERROR;
           const msg = isAbort
             ? `${provider.displayName}: consulta cancelada.`
             : `${provider.displayName}: error aislado (${err?.message || err}).`;
           if (!isAbort) warnings.push(msg);
-          if (!providerBatches.has(pKey)) {
-            providerBatches.set(pKey, createBatch({
-              queryId: query.queryId,
-              domain: provider.domain,
-              hits: [],
-              totalEstimated: 0,
-              elapsedMs: Math.round(performance.now() - pStart),
-              completeness: comp,
-              exhausted: false,
-              truncated: false,
-              warning: msg,
-            }));
-            if (providerBatches.size >= eligible.length && timer) clearTimeout(timer);
-            emit(false);
-          }
+          providerBatches.set(pKey, createBatch({
+            ...(prev || {}),
+            queryId: query.queryId,
+            domain: provider.domain,
+            hits: prev?.hits || [],
+            totalEstimated: prev?.totalEstimated || prev?.hits?.length || 0,
+            elapsedMs: Math.round(performance.now() - pStart),
+            completeness: comp,
+            exhausted: false,
+            truncated: Boolean(prev?.hits?.length),
+            warning: msg,
+          }));
+          settled.add(pKey);
+          if (settled.size >= eligible.length && timer) clearTimeout(timer);
+          emit(false);
         });
-    }
+    };
 
-    // Emitir estado inicial inmediato con proveedores bloqueados/listos.
+    // 1) Proveedores públicos inmediatos en paralelo (sin esperar descifrados)
+    for (const item of runnablePublic) runOne(item);
+
+    // 2) Proveedores privados pesados en cola con concurrencia acotada (evita inanición de CPU/RAM)
+    const queue = [...runnablePrivate].sort((a, b) => (a.provider.priority || 2) - (b.provider.priority || 2));
+    let activeWorkers = 0;
+    const pump = () => {
+      while (activeWorkers < this.maxConcurrentPrivate && queue.length && !controller.signal.aborted) {
+        const next = queue.shift();
+        activeWorkers++;
+        runOne(next).finally(() => {
+          activeWorkers--;
+          pump();
+        });
+      }
+    };
+    pump();
+
     emit(false);
     return controller;
   }
