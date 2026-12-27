@@ -1,5 +1,5 @@
 // SN-INV-01.08 · Normalización Unicode multilingüe fiel (ES con distinción estricta `n` vs `ñ`, HE/ARC RTL, GRC politónico, transliteración y códigos Strong).
-import { SearchLang } from "./contracts.js";
+import { SearchLang } from "./contracts.js?v=010823-fix1";
 
 const ENYE_SENTINEL = "\uE001";
 const COMBINING_MARKS_RE = /\p{M}+/gu;

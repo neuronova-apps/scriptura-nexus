@@ -161,6 +161,32 @@ export async function writeEncryptedIndex(cryptoKey, name, payloadObj) {
   }
 }
 
+export async function getEncryptedIndexMeta(name) {
+  if (!name) return { exists: false, sizeBytes: 0, gzip: false, updatedAt: null };
+  const db = await openDb(false);
+  if (!db) return { exists: false, sizeBytes: 0, gzip: false, updatedAt: null };
+  try {
+    const rec = await new Promise((resolve) => {
+      try {
+        const q = db.transaction(STORE_NAME).objectStore(STORE_NAME).get(name);
+        q.onsuccess = () => resolve(q.result ?? null);
+        q.onerror = () => resolve(null);
+      } catch {
+        resolve(null);
+      }
+    });
+    if (!rec?.bytes) return { exists: false, sizeBytes: 0, gzip: false, updatedAt: null };
+    return {
+      exists: true,
+      sizeBytes: rec.sizeBytes ?? (rec.bytes.byteLength || 0),
+      gzip: Boolean(rec.gzip),
+      updatedAt: rec.updatedAt || null,
+    };
+  } finally {
+    try { db.close(); } catch {}
+  }
+}
+
 export async function clearEncryptedIndexes() {
   const db = await openDb(false);
   if (!db) return false;

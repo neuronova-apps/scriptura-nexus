@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Buscador bibliográfico integral | Scriptura Nexus</title>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../navegacion.css?v=1">
   <link rel="stylesheet" href="../navegacion-lateral.css?v=1">
-  <link rel="stylesheet" href="buscador.css?v=1">
+  <link rel="stylesheet" href="buscador.css?v=010823-fix1">
   <script src="../navegacion-lateral.js?v=1" defer></script>
 </head>
 <body class="study-page buscador-page">
@@ -181,12 +183,14 @@
 
       <details id="maintenancePanel" class="filters-panel">
         <summary>Opciones de mantenimiento</summary>
+        <p id="buildVersionLabel" class="coverage-strip"></p>
         <p id="coverageStrip" class="coverage-strip" hidden></p>
         <p class="buscador-lead">Resumen técnico anonimizado (estado de almacenes, conteos, tiempos y memoria) sin consultas, textos bíblicos, documentos ni credenciales.</p>
         <div class="actions">
           <button type="button" id="diagRefreshBtn" class="btn-compact">Actualizar diagnóstico</button>
           <button type="button" id="diagCopyBtn" class="btn-compact">Copiar resumen técnico</button>
           <button type="button" id="clearCompactIdxBtn" class="btn-compact">Limpiar índices auxiliares</button>
+          <button type="button" id="reloadCodeBtn" class="btn-compact">Recargar código</button>
         </div>
         <pre id="diagOutput" class="diag-output"></pre>
       </details>
@@ -224,6 +228,6 @@
   <script src="../textos-originales/lxx-privado.js?v=1" defer></script>
   <script src="../textos-originales/pilot.js?v=09466-cor01-w" defer></script>
   <script src="../../estudios/contenido.js" defer></script>
-  <script type="module" src="buscador-app.js?v=2"></script>
+  <script type="module" src="buscador-app.js?v=010823-fix1"></script>
 </body>
 </html>

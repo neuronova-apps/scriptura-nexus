@@ -1,21 +1,23 @@
 // SN-INV-01.08 · Interfaz del buscador bibliográfico integral de SN Web.
 // Privacidad: sessionStorage guarda EXCLUSIVAMENTE parámetros de consulta/filtros/página/scrollY (jamás resultados descifrados).
 import {
+  BUSCADOR_ASSET_VERSION,
+  BUSCADOR_BUILD_VERSION,
   BooleanEvaluationState,
   DOMAIN_LABEL,
   DOMAIN_META,
   ExclusiveIndexBuilder,
   ResultCompleteness,
-} from "./core/contracts.js";
-import { FederatedSearchCoordinator } from "./core/coordinator.js";
-import { CANON_BOOKS } from "./core/query-parser.js";
+} from "./core/contracts.js?v=010823-fix1";
+import { FederatedSearchCoordinator } from "./core/coordinator.js?v=010823-fix1";
+import { CANON_BOOKS } from "./core/query-parser.js?v=010823-fix1";
 import {
   createHechosProvider,
   createResearchProvider,
   createStrongPublicProvider,
-} from "./providers/public-providers.js";
-import { PrivateSessionBridge, createPrivateProviders } from "./providers/private-providers.js";
-import { clearEncryptedIndexes } from "./core/encrypted-index.js";
+} from "./providers/public-providers.js?v=010823-fix1";
+import { PrivateSessionBridge, createPrivateProviders } from "./providers/private-providers.js?v=010823-fix1";
+import { clearEncryptedIndexes, getEncryptedIndexMeta } from "./core/encrypted-index.js?v=010823-fix1";
 
 const PAGE_SIZE = 25;
 const ANCHOR_KEY = "sn-inv-buscador-anchor-v1";
@@ -66,6 +68,8 @@ const els = {
   diagRefreshBtn: $("diagRefreshBtn"),
   diagCopyBtn: $("diagCopyBtn"),
   clearCompactIdxBtn: $("clearCompactIdxBtn"),
+  reloadCodeBtn: $("reloadCodeBtn"),
+  buildVersionLabel: $("buildVersionLabel"),
   diagOutput: $("diagOutput"),
 };
 
@@ -90,7 +94,17 @@ let scrollToRestore = null;
 let autoContinueTimer = null;
 let autoContinueStopped = false;
 let lastScannedSum = -1;
+let lastCompactIdxMeta = { "il-strong-index-v1": { exists: false, sizeBytes: 0, gzip: false, updatedAt: null } };
 const providerByDomain = new Map(privateProviders.map((p) => [p.domain, p]));
+
+async function refreshCompactIndexMeta() {
+  try {
+    const meta = await getEncryptedIndexMeta("il-strong-index-v1");
+    lastCompactIdxMeta = { "il-strong-index-v1": meta };
+  } catch {
+    // conserva el último valor conocido
+  }
+}
 
 function applyTheme(mode) {
   if (mode === "light" || mode === "dark") {
@@ -274,7 +288,8 @@ function getFilteredHits(snap) {
 
 function getPagedView(snap) {
   if (!snap) return { total: 0, hits: [], onDemand: false };
-  const prov = selectedChipDomain ? providerByDomain.get(selectedChipDomain) : null;
+  const activeDomain = selectedChipDomain || els.domainFilter.value || "";
+  const prov = activeDomain ? providerByDomain.get(activeDomain) : null;
   if (prov && typeof prov.getPage === "function") {
     const start = currentPage * PAGE_SIZE;
     const pg = prov.getPage(start, PAGE_SIZE);
@@ -390,8 +405,7 @@ function renderSnapshot(snap) {
 
   // Lista paginada (bajo demanda para Biblias/Concordancia cuando se filtra por ese recurso)
   els.resultsList.replaceChildren();
-  const pageView = getPagedView(snap);
-  const pageHits = pageView.hits;
+  const pageHits = paged.hits;
 
   if (!pageHits.length) {
     const msg = snap.isFinished
@@ -462,8 +476,11 @@ function buildDiagnosticSummary() {
   }
   return {
     schema: "SN-INV-01-08-1-VAL-METRICS",
+    buildVersion: BUSCADOR_BUILD_VERSION,
+    assetVersion: BUSCADOR_ASSET_VERSION,
     origin: location.origin,
     timestamp: new Date().toISOString(),
+    compactIndexes: lastCompactIdxMeta,
     vaults: {
       bibleUnlocked: st.bibleUnlocked,
       bibleEditionsCount: st.bibleEditions.length,
@@ -717,11 +734,13 @@ function bindEvents() {
 
   els.diagRefreshBtn?.addEventListener("click", async () => {
     await bridge.refreshInventory().catch(() => null);
+    await refreshCompactIndexMeta();
     updateSessionBanner();
     updateDiagnostics();
   });
 
   els.diagCopyBtn?.addEventListener("click", async () => {
+    await refreshCompactIndexMeta();
     const text = JSON.stringify(buildDiagnosticSummary(), null, 2);
     if (els.diagOutput) els.diagOutput.textContent = text;
     try {
@@ -735,8 +754,35 @@ function bindEvents() {
 
   els.clearCompactIdxBtn?.addEventListener("click", async () => {
     const ok = await clearEncryptedIndexes();
+    await refreshCompactIndexMeta();
+    updateDiagnostics();
     els.clearCompactIdxBtn.textContent = ok ? "Índices limpiados" : "Sin índices locales";
     setTimeout(() => { els.clearCompactIdxBtn.textContent = "Limpiar índices auxiliares"; }, 2200);
+  });
+
+  els.reloadCodeBtn?.addEventListener("click", async () => {
+    // Limpieza selectiva SOLO de CacheStorage de /buscador/ — jamás toca IndexedDB, bibliotecas privadas ni SN-SES-02.
+    try {
+      if (typeof caches !== "undefined" && caches.keys) {
+        const names = await caches.keys();
+        for (const name of names) {
+          const cache = await caches.open(name);
+          const reqs = await cache.keys();
+          for (const req of reqs) {
+            if (req.url.includes("/biblioteca-documental/buscador/")) {
+              await cache.delete(req);
+            }
+          }
+        }
+      }
+    } catch {
+      // ignora si CacheStorage no está disponible
+    }
+    saveUiAnchor(window.scrollY);
+    const nextUrl = new URL(location.href);
+    nextUrl.searchParams.set("v", BUSCADOR_ASSET_VERSION);
+    nextUrl.searchParams.set("_r", String(Date.now()));
+    location.replace(nextUrl.toString());
   });
 
   bridge.onLock(() => {
@@ -753,12 +799,16 @@ function bindEvents() {
 }
 
 async function init() {
+  if (els.buildVersionLabel) {
+    els.buildVersionLabel.textContent = `Versión desplegada: ${BUSCADOR_BUILD_VERSION} (${BUSCADOR_ASSET_VERSION})`;
+  }
   populateFilters();
   bindEvents();
 
   // Inicializar estado de sesión privada (SN-SES-02) sin bloquear el buscador público
   updateSessionBanner();
   await bridge.init().catch(() => null);
+  await refreshCompactIndexMeta();
   updateSessionBanner();
   updateDiagnostics();
 

@@ -11,10 +11,10 @@ import {
   clipSnippet,
   createBatch,
   createHit,
-} from "../core/contracts.js";
-import { normalize, strongTokenMatch } from "../core/normalizer.js";
-import { BOOK_BY_CODE, collectPositiveTerms, evalAst, formatBibleRef } from "../core/query-parser.js";
-import { readEncryptedIndex, writeEncryptedIndex } from "../core/encrypted-index.js";
+} from "../core/contracts.js?v=010823-fix1";
+import { normalize, strongTokenMatch } from "../core/normalizer.js?v=010823-fix1";
+import { BOOK_BY_CODE, collectPositiveTerms, evalAst, formatBibleRef } from "../core/query-parser.js?v=010823-fix1";
+import { readEncryptedIndex, writeEncryptedIndex } from "../core/encrypted-index.js?v=010823-fix1";
 
 const DEC = new TextDecoder("utf-8", { fatal: false });
 const ENC = new TextEncoder();

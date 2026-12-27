@@ -1,6 +1,6 @@
 // SN-INV-01.08 · Analizador de consultas (66 libros, rangos intercapítulo, frases exactas, Strong, morfología y AST booleano NOT > AND > OR).
-import { SearchLang, SearchMode } from "./contracts.js";
-import { canonicalizeStrongCode, detectLanguage, normalize } from "./normalizer.js";
+import { SearchLang, SearchMode } from "./contracts.js?v=010823-fix1";
+import { canonicalizeStrongCode, detectLanguage, normalize } from "./normalizer.js?v=010823-fix1";
 
 export const CANON_BOOKS = Object.freeze([
   ["GEN", "Génesis", ["genesis", "gen", "gn"]],

@@ -1,4 +1,7 @@
-// SN-INV-01.08 · Contratos comunes del buscador bibliográfico integral (ES modules, cero dependencias externas).
+// SN-INV-01.08.2.3-FIX · Contratos comunes del buscador bibliográfico integral (ES modules, cero dependencias externas).
+
+export const BUSCADOR_BUILD_VERSION = "SN-INV-01.08.2.3-fix1";
+export const BUSCADOR_ASSET_VERSION = "010823-fix1";
 
 export const SearchDomain = Object.freeze({
   BIBLE: "BIBLE",
