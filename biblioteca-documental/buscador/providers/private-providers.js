@@ -405,10 +405,13 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
       }
 
       if (typeof onProgress === "function" && pos < editions.length && bibleCursor.hits.length > 0) {
+        const preview = bibleCursor.hits.slice(0, query.limitPerProvider);
+        const pUnits = Math.max(0, editions.length - pos);
+        const uMatches = Math.max(0, bibleCursor.hits.length - preview.length);
         onProgress(createBatch({
           queryId: query.queryId,
           domain: SearchDomain.BIBLE,
-          hits: bibleCursor.hits.slice(0, query.limitPerProvider),
+          hits: preview,
           totalEstimated: bibleCursor.hits.length,
           countByFacet: { ...bibleCursor.facets },
           elapsedMs: performance.now() - t0,
@@ -417,6 +420,9 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
           truncated: true,
           scannedUnits: pos,
           totalUnits: editions.length,
+          pendingUnits: pUnits,
+          unloadedMatches: uMatches,
+          pendingCount: pUnits + uMatches,
         }));
       }
       if (budgetMs > 0 && performance.now() - t0 > budgetMs && pos < editions.length) break;
@@ -425,7 +431,9 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
     bibleCursor.nextIdx = pos;
     const partial = pos < editions.length;
     const limited = bibleCursor.hits.slice(0, query.limitPerProvider);
-    const truncated = partial || limited.length < bibleCursor.hits.length;
+    const pendingUnits = Math.max(0, editions.length - pos);
+    const unloadedMatches = Math.max(0, bibleCursor.hits.length - limited.length);
+    const truncated = partial || unloadedMatches > 0;
     return createBatch({
       queryId: query.queryId,
       domain: SearchDomain.BIBLE,
@@ -445,7 +453,9 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
         : partial ? BooleanEvaluationState.PENDING_PROCESSING : truncated ? BooleanEvaluationState.PROVISIONAL : BooleanEvaluationState.COMPLETE,
       scannedUnits: pos,
       totalUnits: editions.length,
-      pendingCount: Math.max(0, bibleCursor.hits.length - limited.length) + Math.max(0, editions.length - pos),
+      pendingUnits,
+      unloadedMatches,
+      pendingCount: pendingUnits + unloadedMatches,
     });
   }
 
@@ -477,6 +487,14 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
       bridge.clearDecryptedMemory();
     },
     execute: (query, signal, onProgress) => getOrStartBibleRun(query, signal, onProgress),
+    // Paginación real bajo demanda sobre TODAS las coincidencias encontradas (sin tope de 500)
+    getPage(offset = 0, limit = 25) {
+      const start = Math.max(0, offset);
+      return {
+        total: bibleCursor.hits.length,
+        hits: bibleCursor.hits.slice(start, start + limit),
+      };
+    },
   };
 
   // 2. Concordancia (reutiliza exactamente el mismo escaneo in-flight de Biblias — cero descifrados duplicados)
@@ -489,6 +507,19 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
     clearCaches() {
       resetCursors();
       bridge.clearDecryptedMemory();
+    },
+    getPage(offset = 0, limit = 25) {
+      const start = Math.max(0, offset);
+      return {
+        total: bibleCursor.hits.length,
+        hits: bibleCursor.hits.slice(start, start + limit).map((h) => ({
+          ...h,
+          hitId: `conc:${h.hitId}`,
+          domain: SearchDomain.CONCORDANCE,
+          sourceLabel: `Concordancia · ${h.sourceLabel}`,
+          score: h.score - 0.02,
+        })),
+      };
     },
     async execute(query, signal, onProgress) {
       const b = await getOrStartBibleRun(query, signal, onProgress);
@@ -588,6 +619,8 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
       docCursor.nextIdx = i;
       const partial = i < entries.length;
       const limited = docCursor.hits.slice(0, query.limitPerProvider);
+      const pendingUnits = Math.max(0, entries.length - i);
+      const unloadedMatches = Math.max(0, docCursor.hits.length - limited.length);
       return createBatch({
         queryId: query.queryId,
         domain: SearchDomain.DOCUMENTS,
@@ -597,15 +630,17 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
         elapsedMs: performance.now() - t0,
         completeness: partial
           ? ResultCompleteness.PENDING_SCAN
-          : limited.length < docCursor.hits.length ? ResultCompleteness.TRUNCATED_LIMIT : ResultCompleteness.COMPLETE,
-        exhausted: !partial && limited.length >= docCursor.hits.length,
-        truncated: partial || limited.length < docCursor.hits.length,
+          : unloadedMatches > 0 ? ResultCompleteness.TRUNCATED_LIMIT : ResultCompleteness.COMPLETE,
+        exhausted: !partial && unloadedMatches === 0,
+        truncated: partial || unloadedMatches > 0,
         booleanState: !query.requireCompleteForBoolean
           ? BooleanEvaluationState.NOT_APPLICABLE
-          : partial ? BooleanEvaluationState.PENDING_PROCESSING : BooleanEvaluationState.COMPLETE,
+          : partial ? BooleanEvaluationState.PENDING_PROCESSING : unloadedMatches > 0 ? BooleanEvaluationState.PROVISIONAL : BooleanEvaluationState.COMPLETE,
         scannedUnits: i,
         totalUnits: entries.length,
-        pendingCount: Math.max(0, entries.length - i) + Math.max(0, docCursor.hits.length - limited.length),
+        pendingUnits,
+        unloadedMatches,
+        pendingCount: pendingUnits + unloadedMatches,
       });
     },
   };

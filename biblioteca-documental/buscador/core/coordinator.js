@@ -111,6 +111,8 @@ function mergeDomainBatches(providerBatches) {
       truncated: Boolean(prev.truncated || b.truncated || !bothComplete),
       scannedUnits: (prev.scannedUnits || 0) + (b.scannedUnits || 0),
       totalUnits: (prev.totalUnits || 0) + (b.totalUnits || 0),
+      pendingUnits: (prev.pendingUnits || 0) + (b.pendingUnits || 0),
+      unloadedMatches: (prev.unloadedMatches || 0) + (b.unloadedMatches || 0),
       pendingCount: (prev.pendingCount || 0) + (b.pendingCount || 0),
       warning: warn,
     });
@@ -395,11 +397,13 @@ export class FederatedSearchCoordinator {
     let rawHitsTotal = 0;
     let matchedTotal = 0;
     let pendingUnitsTotal = 0;
+    let unloadedMatchesTotal = 0;
     for (const [dom, b] of batches.entries()) {
       batchObj[dom] = b;
       rawHitsTotal += (b.hits || []).length;
       matchedTotal += Math.max(b.totalEstimated || 0, (b.hits || []).length);
-      pendingUnitsTotal += b.pendingCount || 0;
+      pendingUnitsTotal += b.pendingUnits ?? Math.max(0, (b.totalUnits || 0) - (b.scannedUnits || 0));
+      unloadedMatchesTotal += b.unloadedMatches ?? Math.max(0, (b.totalEstimated || 0) - (b.hits || []).length);
       for (const h of b.hits || []) {
         if (!query.filters.includePrivate && h.isPrivate) continue;
         const prev = dedup.get(h.hitId);
@@ -482,6 +486,7 @@ export class FederatedSearchCoordinator {
         dedupedRemoved: Math.max(0, rawHitsTotal - ranked.length),
         matchedTotal,
         pendingUnitsTotal,
+        unloadedMatchesTotal,
       },
       facetCountsByDomain: countBy(ranked, (h) => h.domain),
       facetCountsBySource: countBy(ranked, (h) => h.sourceLabel),

@@ -14,6 +14,7 @@ import {
 } from "../core/contracts.js";
 import { normalize, strongTokenMatch } from "../core/normalizer.js";
 import { BOOK_BY_CODE, collectPositiveTerms, evalAst, formatBibleRef } from "../core/query-parser.js";
+import { readEncryptedIndex, writeEncryptedIndex } from "../core/encrypted-index.js";
 
 const DEC = new TextDecoder("utf-8", { fatal: false });
 const ENC = new TextEncoder();
@@ -340,6 +341,8 @@ function finalizeBatch({ query, domain, hits, facets = {}, elapsedMs, scannedUni
         ? BooleanEvaluationState.PENDING_PROCESSING
         : BooleanEvaluationState.PROVISIONAL;
 
+  const pendingUnits = Math.max(0, totalUnits - scannedUnits);
+  const unloadedMatches = Math.max(0, hits.length - limited.length);
   return createBatch({
     queryId: query.queryId,
     domain,
@@ -353,7 +356,9 @@ function finalizeBatch({ query, domain, hits, facets = {}, elapsedMs, scannedUni
     booleanState,
     scannedUnits,
     totalUnits,
-    pendingCount: Math.max(0, hits.length - limited.length) + Math.max(0, totalUnits - scannedUnits),
+    pendingUnits,
+    unloadedMatches,
+    pendingCount: pendingUnits + unloadedMatches,
     warning,
   });
 }
@@ -1063,9 +1068,35 @@ export function createHistoryProvider(bridge, libraryBaseUrl, indexBuilder) {
  */
 export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) {
   const OPEN_KEY = "sn-priv-il-open:v1";
+  const IL_IDX_NAME = "il-strong-index-v1";
   const cursor = new ResumableCursor();
-  // Índice ligero en RAM (solo Strong por archivo, ~100 KB máx. para 188 archivos; se limpia al bloquear)
+  // Índice ligero en RAM + persistencia cifrada compacta (< 4 MiB AES-GCM + gzip): solo Strong por archivo
   const strongIndex = new Map();
+  let strongIdxLoaded = false;
+  let strongIdxDirty = false;
+
+  async function ensureStrongIndexLoaded() {
+    if (strongIdxLoaded) return;
+    strongIdxLoaded = true;
+    const key = bridge.docsVault?.sessionKey?.();
+    if (!key) return;
+    const obj = await readEncryptedIndex(key, IL_IDX_NAME);
+    if (obj && typeof obj === "object") {
+      for (const [fi, arr] of Object.entries(obj)) {
+        if (Array.isArray(arr)) strongIndex.set(Number(fi), new Set(arr));
+      }
+    }
+  }
+
+  async function persistStrongIndex() {
+    if (!strongIdxDirty || !strongIndex.size) return;
+    const key = bridge.docsVault?.sessionKey?.();
+    if (!key) return;
+    const obj = {};
+    for (const [fi, set] of strongIndex.entries()) obj[fi] = [...set];
+    const ok = await writeEncryptedIndex(key, IL_IDX_NAME, obj);
+    if (ok) strongIdxDirty = false;
+  }
 
   async function ensureOpened() {
     return indexBuilder.getOrBuild(
@@ -1115,6 +1146,8 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
     clearCaches() {
       cursor.reset("");
       strongIndex.clear();
+      strongIdxLoaded = false;
+      strongIdxDirty = false;
       indexBuilder.deleteByPrefix("sn-priv-il-");
     },
     async execute(query, signal, onProgress) {
@@ -1133,6 +1166,7 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
         return createBatch({ queryId: query.queryId, domain: SearchDomain.INTERLINEAR, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
       }
 
+      await ensureStrongIndexLoaded();
       cursor.prepare(query);
       const posTerms = collectPositiveTerms(query);
       const totalFiles = state.opened.m.files.length;
@@ -1176,6 +1210,7 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
             let sm;
             while ((sm = re.exec(text))) foundSet.add(sm[1].toUpperCase() + Number(sm[2]));
             strongIndex.set(fi, foundSet);
+            strongIdxDirty = true;
           }
           const norm = normalize(text, SearchLang.AUTO, false);
           if (evaluateEntry(norm, query)) {
@@ -1225,6 +1260,7 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
       }
       cursor.nextIdx = pos;
       if (pos < fileList.length) forcePartial = true;
+      await persistStrongIndex().catch(() => null);
 
       return finalizeBatch({
         query,

@@ -132,20 +132,32 @@ export function createBatch(fields) {
     typeof fields.exhausted === "boolean"
       ? fields.exhausted
       : completeness === ResultCompleteness.COMPLETE && !truncated;
+  const hits = Array.isArray(fields.hits) ? fields.hits : [];
+  const totalEstimated = Number.isFinite(fields.totalEstimated) ? fields.totalEstimated : hits.length;
+  const scannedUnits = fields.scannedUnits || 0;
+  const totalUnits = fields.totalUnits || 0;
+  const pendingUnits = Number.isFinite(fields.pendingUnits)
+    ? Math.max(0, fields.pendingUnits)
+    : Math.max(0, totalUnits - scannedUnits);
+  const unloadedMatches = Number.isFinite(fields.unloadedMatches)
+    ? Math.max(0, fields.unloadedMatches)
+    : Math.max(0, totalEstimated - hits.length);
   return {
     queryId: fields.queryId,
     domain: fields.domain,
-    hits: Array.isArray(fields.hits) ? fields.hits : [],
-    totalEstimated: Number.isFinite(fields.totalEstimated) ? fields.totalEstimated : (fields.hits?.length || 0),
+    hits,
+    totalEstimated,
     countByFacet: fields.countByFacet || {},
     elapsedMs: Math.max(0, Math.round(fields.elapsedMs || 0)),
     completeness,
     exhausted,
     truncated,
     booleanState: fields.booleanState || BooleanEvaluationState.NOT_APPLICABLE,
-    scannedUnits: fields.scannedUnits || 0,
-    totalUnits: fields.totalUnits || 0,
-    pendingCount: fields.pendingCount || 0,
+    scannedUnits,
+    totalUnits,
+    pendingUnits,
+    unloadedMatches,
+    pendingCount: Number.isFinite(fields.pendingCount) ? fields.pendingCount : (pendingUnits + unloadedMatches),
     warning: fields.warning || null,
   };
 }

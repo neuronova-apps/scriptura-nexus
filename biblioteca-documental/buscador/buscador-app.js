@@ -15,6 +15,7 @@ import {
   createStrongPublicProvider,
 } from "./providers/public-providers.js";
 import { PrivateSessionBridge, createPrivateProviders } from "./providers/private-providers.js";
+import { clearEncryptedIndexes } from "./core/encrypted-index.js";
 
 const PAGE_SIZE = 25;
 const ANCHOR_KEY = "sn-inv-buscador-anchor-v1";
@@ -64,6 +65,7 @@ const els = {
   fontUp: $("fontUp"),
   diagRefreshBtn: $("diagRefreshBtn"),
   diagCopyBtn: $("diagCopyBtn"),
+  clearCompactIdxBtn: $("clearCompactIdxBtn"),
   diagOutput: $("diagOutput"),
 };
 
@@ -82,9 +84,13 @@ let selectedChipDomain = "";
 let currentPage = 0;
 let renderTimer = null;
 let pendingRender = false;
-let currentTimeoutMs = 15000;
+let currentTimeoutMs = 0;
 let activeQueryText = "";
 let scrollToRestore = null;
+let autoContinueTimer = null;
+let autoContinueStopped = false;
+let lastScannedSum = -1;
+const providerByDomain = new Map(privateProviders.map((p) => [p.domain, p]));
 
 function applyTheme(mode) {
   if (mode === "light" || mode === "dark") {
@@ -266,6 +272,19 @@ function getFilteredHits(snap) {
   return snap.hits.filter((h) => h.domain === selectedChipDomain);
 }
 
+function getPagedView(snap) {
+  if (!snap) return { total: 0, hits: [], onDemand: false };
+  const prov = selectedChipDomain ? providerByDomain.get(selectedChipDomain) : null;
+  if (prov && typeof prov.getPage === "function") {
+    const start = currentPage * PAGE_SIZE;
+    const pg = prov.getPage(start, PAGE_SIZE);
+    if (pg.total > 0) return { total: pg.total, hits: pg.hits, onDemand: true };
+  }
+  const filtered = getFilteredHits(snap);
+  const start = currentPage * PAGE_SIZE;
+  return { total: filtered.length, hits: filtered.slice(start, start + PAGE_SIZE), onDemand: false };
+}
+
 function renderDomainChips(snap) {
   els.domainChips.replaceChildren();
   if (!snap || !snap.hits.length) return;
@@ -284,8 +303,13 @@ function renderDomainChips(snap) {
   for (const meta of DOMAIN_META) {
     const count = snap.facetCountsByDomain[meta.id] || 0;
     if (!count) continue;
-    const est = snap.batches?.[meta.id]?.totalEstimated || count;
-    const label = est > count ? `${meta.label} (${count} de ${est})` : `${meta.label} (${count})`;
+    const b = snap.batches?.[meta.id];
+    const est = b?.totalEstimated || count;
+    const pUnits = b?.pendingUnits || 0;
+    const suffix = pUnits > 0 ? "…" : "";
+    const label = est > count
+      ? `${meta.label} (${count} de ${est}${suffix})`
+      : `${meta.label} (${count}${suffix})`;
     const btn = el("button", "domain-chip", label);
     btn.type = "button";
     btn.setAttribute("aria-pressed", String(selectedChipDomain === meta.id));
@@ -302,31 +326,32 @@ function renderDomainChips(snap) {
 function renderSnapshot(snap) {
   if (!snap) return;
 
-  const filtered = getFilteredHits(snap);
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const paged = getPagedView(snap);
+  const totalPages = Math.max(1, Math.ceil(paged.total / PAGE_SIZE));
   if (currentPage >= totalPages) currentPage = totalPages - 1;
   if (currentPage < 0) currentPage = 0;
 
+  const pendingUnitsSum = Object.values(snap.batches || {}).reduce((s, b) => s + (b.pendingUnits || 0), 0);
+  const unloadedSum = Object.values(snap.batches || {}).reduce((s, b) => s + (b.unloadedMatches || 0), 0);
+  const willAutoContinue = snap.isFinished && !snap.isCancelled && !autoContinueStopped && pendingUnitsSum > 0;
+
   // Estado principal limpio para lectura e investigación
   const hitLabel = `${snap.hits.length} ${snap.hits.length === 1 ? "coincidencia" : "coincidencias"}`;
-  if (!snap.isFinished) {
-    els.statusLine.textContent = `Buscando… ${hitLabel} provisionales.`;
+  if (!snap.isFinished || willAutoContinue) {
+    els.statusLine.textContent = `Buscando en los recursos pendientes… ${hitLabel} hasta ahora.`;
   } else if (snap.isTimedOut) {
-    els.statusLine.textContent = `La búsqueda alcanzó el tiempo límite · ${hitLabel} obtenidas. Usa «Continuar pendientes» para ampliar el margen.`;
+    els.statusLine.textContent = `La búsqueda alcanzó el tiempo límite · ${hitLabel} obtenidas.`;
   } else if (snap.isCancelled) {
     els.statusLine.textContent = `Consulta cancelada · ${hitLabel} previas.`;
+  } else if (unloadedSum > 0) {
+    els.statusLine.textContent = `${snap.reconciliation?.matchedTotal || snap.hits.length} coincidencias totales · mostrando las primeras ${snap.hits.length} (selecciona el recurso para paginar todas).`;
   } else {
     els.statusLine.textContent = `${hitLabel} encontradas.`;
   }
   els.elapsedMeta.textContent = `${snap.totalElapsedMs} ms`;
-  els.cancelBtn.hidden = snap.isFinished;
+  els.cancelBtn.hidden = snap.isFinished && !willAutoContinue;
 
-  const hasPending = snap.isTimedOut || Object.values(snap.batches || {}).some((b) =>
-    b.completeness === ResultCompleteness.TIMED_OUT ||
-    b.completeness === ResultCompleteness.PENDING_SCAN ||
-    (b.totalEstimated || 0) > (b.hits?.length || 0)
-  );
-  els.continueBtn.hidden = !hasPending;
+  els.continueBtn.hidden = !(pendingUnitsSum > 0 && (autoContinueStopped || snap.isCancelled));
 
   // Aviso booleano explícito
   if (snap.query?.requireCompleteForBoolean && !snap.booleanIntegrityOk) {
@@ -363,10 +388,10 @@ function renderSnapshot(snap) {
 
   renderDomainChips(snap);
 
-  // Lista paginada
+  // Lista paginada (bajo demanda para Biblias/Concordancia cuando se filtra por ese recurso)
   els.resultsList.replaceChildren();
-  const start = currentPage * PAGE_SIZE;
-  const pageHits = filtered.slice(start, start + PAGE_SIZE);
+  const pageView = getPagedView(snap);
+  const pageHits = pageView.hits;
 
   if (!pageHits.length) {
     const msg = snap.isFinished
@@ -398,9 +423,9 @@ function renderSnapshot(snap) {
   }
 
   // Paginación
-  if (filtered.length > PAGE_SIZE) {
+  if (paged.total > PAGE_SIZE) {
     els.paginationBar.hidden = false;
-    els.pageInfo.textContent = `Página ${currentPage + 1} de ${totalPages} (${filtered.length} resultados)`;
+    els.pageInfo.textContent = `Página ${currentPage + 1} de ${totalPages} (${paged.total} resultados${paged.onDemand ? " bajo demanda" : ""})`;
     els.firstPageBtn.disabled = currentPage === 0;
     els.prevPageBtn.disabled = currentPage === 0;
     els.nextPageBtn.disabled = currentPage >= totalPages - 1;
@@ -430,6 +455,8 @@ function buildDiagnosticSummary() {
       elapsedMs: Math.round(b.elapsedMs || 0),
       scannedUnits: b.scannedUnits || 0,
       totalUnits: b.totalUnits || 0,
+      pendingUnits: b.pendingUnits ?? Math.max(0, (b.totalUnits || 0) - (b.scannedUnits || 0)),
+      unloadedMatches: b.unloadedMatches ?? Math.max(0, (b.totalEstimated || 0) - (b.hits?.length || 0)),
       hasWarning: Boolean(b.warning),
     };
   }
@@ -473,6 +500,13 @@ function updateDiagnostics() {
   els.diagOutput.textContent = JSON.stringify(buildDiagnosticSummary(), null, 2);
 }
 
+function stopAutoContinue() {
+  if (autoContinueTimer) {
+    clearTimeout(autoContinueTimer);
+    autoContinueTimer = null;
+  }
+}
+
 function scheduleRender(snap) {
   latestSnapshot = snap;
   if (snap.isFinished) {
@@ -482,6 +516,26 @@ function scheduleRender(snap) {
     }
     pendingRender = false;
     renderSnapshot(snap);
+
+    // Continuación automática y progresiva mientras haya unidades pendientes y avance real
+    const pendingUnitsSum = Object.values(snap.batches || {}).reduce((s, b) => s + (b.pendingUnits || 0), 0);
+    const scannedSum = Object.values(snap.batches || {}).reduce((s, b) => s + (b.scannedUnits || 0), 0);
+    if (!snap.isCancelled && !autoContinueStopped && pendingUnitsSum > 0 && activeQueryText) {
+      if (scannedSum > lastScannedSum) {
+        lastScannedSum = scannedSum;
+        stopAutoContinue();
+        autoContinueTimer = setTimeout(() => {
+          autoContinueTimer = null;
+          if (!autoContinueStopped && activeQueryText) {
+            runSearch({ resetPage: false, timeoutMs: 0, sliceBudgetMs: 6500, resume: true });
+          }
+        }, 120);
+      } else {
+        // Sin avance en la última pasada: detiene automáticamente para evitar ciclos infinitos
+        autoContinueStopped = true;
+        renderSnapshot(snap);
+      }
+    }
     return;
   }
   pendingRender = true;
@@ -515,6 +569,11 @@ function runSearch({ resetPage = true, timeoutMs = 0, sliceBudgetMs = 4500, resu
     saveUiAnchor(0);
     return;
   }
+  if (!resume) {
+    stopAutoContinue();
+    autoContinueStopped = false;
+    lastScannedSum = -1;
+  }
   activeQueryText = raw;
   currentTimeoutMs = timeoutMs;
   if (resetPage) currentPage = 0;
@@ -532,10 +591,14 @@ function bindEvents() {
   });
 
   els.cancelBtn.addEventListener("click", () => {
+    autoContinueStopped = true;
+    stopAutoContinue();
     coordinator.cancelCurrent();
   });
 
   els.clearBtn.addEventListener("click", () => {
+    autoContinueStopped = true;
+    stopAutoContinue();
     els.input.value = "";
     els.scopeFilter.value = "all";
     els.domainFilter.value = "";
@@ -553,6 +616,8 @@ function bindEvents() {
   });
 
   els.continueBtn.addEventListener("click", () => {
+    autoContinueStopped = false;
+    lastScannedSum = -1;
     runSearch({ resetPage: false, timeoutMs: 0, sliceBudgetMs: 12000, resume: true });
   });
 
@@ -611,14 +676,16 @@ function bindEvents() {
   els.prevPageBtn.addEventListener("click", () => gotoPage(currentPage - 1));
   els.nextPageBtn.addEventListener("click", () => gotoPage(currentPage + 1));
   els.lastPageBtn.addEventListener("click", () => {
-    const filtered = getFilteredHits(latestSnapshot);
-    gotoPage(Math.max(0, Math.ceil(filtered.length / PAGE_SIZE) - 1));
+    const paged = getPagedView(latestSnapshot);
+    gotoPage(Math.max(0, Math.ceil(paged.total / PAGE_SIZE) - 1));
   });
   els.backToTopBtn?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
   els.lockPrivateBtn.addEventListener("click", () => {
+    autoContinueStopped = true;
+    stopAutoContinue();
     bridge.lockAll();
     const purged = coordinator.revokePrivateAccess();
     updateSessionBanner();
@@ -666,7 +733,15 @@ function bindEvents() {
     }
   });
 
+  els.clearCompactIdxBtn?.addEventListener("click", async () => {
+    const ok = await clearEncryptedIndexes();
+    els.clearCompactIdxBtn.textContent = ok ? "Índices limpiados" : "Sin índices locales";
+    setTimeout(() => { els.clearCompactIdxBtn.textContent = "Limpiar índices auxiliares"; }, 2200);
+  });
+
   bridge.onLock(() => {
+    autoContinueStopped = true;
+    stopAutoContinue();
     coordinator.revokePrivateAccess();
     updateSessionBanner();
     if (coordinator.session.latestSnapshot) {
