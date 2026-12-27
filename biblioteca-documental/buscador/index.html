@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Buscador bibliográfico integral | Scriptura Nexus</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../navegacion.css?v=1">
+  <link rel="stylesheet" href="../navegacion-lateral.css?v=1">
+  <link rel="stylesheet" href="buscador.css?v=1">
+  <script src="../navegacion-lateral.js?v=1" defer></script>
+</head>
+<body class="study-page buscador-page">
+  <header>
+    <button type="button" class="library-nav-toggle" aria-controls="libraryGeneralNav" aria-expanded="true" hidden>Menú</button>
+    <nav class="module-nav" id="libraryGeneralNav" data-library-nav="general" aria-label="Módulos de la biblioteca">
+      <a href="../">Biblia</a>
+      <a href="../libros/">Documentos bíblicos</a>
+      <a href="../strong/">Strong</a>
+      <a href="../diccionario/">Diccionario bíblico</a>
+      <a href="../estudio/">Biblia de estudio</a>
+      <a href="../interlineal/consulta-0943.html?v=ui9-opt2">Interlineal LBLA</a>
+      <a href="../historia/">Historia de la fe cristiana</a>
+    </nav>
+    <div class="library-header-meta">
+      <p class="brand">Scriptura Nexus · Buscador integral</p>
+      <nav class="library-utility-nav" aria-label="Gestión y navegación">
+        <a href="./" aria-current="page">Buscador</a>
+        <a href="../dispositivos/central/">Acceso privado</a>
+        <a href="../../">Inicio de SN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="buscador-main">
+    <section class="buscador-hero-panel" aria-labelledby="buscadorTitle">
+      <div class="buscador-top-row">
+        <div>
+          <h1 id="buscadorTitle">Buscador bibliográfico integral</h1>
+          <p class="buscador-lead">Consulta en un solo lugar las investigaciones, Hechos y expansión, Strong y tus recursos privados autorizados.</p>
+        </div>
+        <div class="buscador-visual-tools" aria-label="Preferencias visuales">
+          <button type="button" id="fontDown" title="Reducir tamaño de letra">A−</button>
+          <button type="button" id="fontUp" title="Aumentar tamaño de letra">A+</button>
+          <button type="button" id="themeToggle" title="Cambiar tema visual">Tema: Auto</button>
+        </div>
+      </div>
+
+      <div id="sessionBanner" class="session-banner" role="status" aria-live="polite">
+        <div class="session-summary">
+          <span id="publicStatusPill" class="status-pill status-ready">Públicos: 3/3 listos</span>
+          <span id="privateStatusPill" class="status-pill status-locked">Privados: comprobando sesión…</span>
+        </div>
+        <div class="session-actions">
+          <a id="unlockLink" class="primary-action btn-compact" href="../dispositivos/central/?destino=buscador" hidden>Iniciar sesión privada</a>
+          <button type="button" id="lockPrivateBtn" class="btn-compact" hidden>Cerrar sesión privada</button>
+        </div>
+      </div>
+
+      <form id="searchForm" class="search-form" novalidate>
+        <div class="search-input-row">
+          <label class="sr-only" for="queryInput">Buscar en Scriptura Nexus</label>
+          <input
+            id="queryInput"
+            type="search"
+            placeholder="Ej. pacto, G559, 1 Juan 2:15-17, gracia Y NO ley, &quot;nuevo pacto&quot;, שנה"
+            autocorrect="off"
+            autocapitalize="off"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button type="submit" id="searchBtn" class="primary-action">Buscar</button>
+          <button type="button" id="cancelBtn" hidden>Cancelar</button>
+          <button type="button" id="clearBtn">Limpiar</button>
+        </div>
+
+        <div class="operator-chips" aria-label="Operadores de búsqueda">
+          <span class="chip-label">Insertar:</span>
+          <button type="button" class="chip-btn" data-insert=" Y ">Y</button>
+          <button type="button" class="chip-btn" data-insert=" O ">O</button>
+          <button type="button" class="chip-btn" data-insert=" NO ">NO</button>
+          <button type="button" class="chip-btn" data-insert='""' data-cursor="-1">&ldquo;frase exacta&rdquo;</button>
+          <span class="chip-sep" aria-hidden="true"></span>
+          <span class="chip-label">Ejemplos:</span>
+          <button type="button" class="chip-btn chip-example" data-query="pacto">pacto</button>
+          <button type="button" class="chip-btn chip-example" data-query="G559">G559</button>
+          <button type="button" class="chip-btn chip-example" data-query="1 Juan 2:15-17">1 Juan 2:15-17</button>
+          <button type="button" class="chip-btn chip-example" data-query="gracia Y NO ley">gracia Y NO ley</button>
+        </div>
+
+        <details id="filtersPanel" class="filters-panel">
+          <summary>Filtros avanzados y orden</summary>
+          <div class="fields buscador-filters">
+            <label>Ámbito
+              <select id="scopeFilter">
+                <option value="all">Todos los autorizados</option>
+                <option value="public">Solo públicos</option>
+                <option value="private">Solo privados</option>
+              </select>
+            </label>
+            <label>Recurso
+              <select id="domainFilter">
+                <option value="">Todos los recursos</option>
+              </select>
+            </label>
+            <label>Idioma
+              <select id="langFilter">
+                <option value="AUTO">Automático</option>
+                <option value="ES">Español</option>
+                <option value="HE">Hebreo</option>
+                <option value="ARC">Arameo</option>
+                <option value="GRC">Griego</option>
+                <option value="TRANSLIT">Transliteración</option>
+              </select>
+            </label>
+            <label>Libro bíblico
+              <select id="bookFilter">
+                <option value="">Todos los libros (66)</option>
+              </select>
+            </label>
+            <label>Modalidad
+              <select id="modeFilter">
+                <option value="">Automática</option>
+                <option value="TEXT">Texto</option>
+                <option value="EXACT_PHRASE">Frase exacta</option>
+                <option value="BOOLEAN">Booleana</option>
+                <option value="BIBLE_REF">Referencia bíblica</option>
+                <option value="LEXICAL">Léxica / Strong</option>
+                <option value="MORPHOLOGICAL">Morfológica</option>
+                <option value="THEMATIC">Temática</option>
+              </select>
+            </label>
+            <label>Acentos y signos
+              <select id="diacriticsFilter">
+                <option value="0">Flexible (preserva ñ)</option>
+                <option value="1">Exactos</option>
+              </select>
+            </label>
+            <label>Ordenar resultados
+              <select id="sortFilter">
+                <option value="BY_DOMAIN">Agrupados por recurso</option>
+                <option value="RELEVANCE">Relevancia</option>
+                <option value="CANONICAL_ORDER">Orden canónico</option>
+              </select>
+            </label>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="includeTechFilter">
+            Incluir secciones técnicas de Hechos y expansión cristiana
+          </label>
+        </details>
+      </form>
+    </section>
+
+    <section class="buscador-results-panel" aria-labelledby="resultsHeading">
+      <div class="results-head">
+        <h2 id="resultsHeading">Resultados</h2>
+        <div class="results-head-actions">
+          <button type="button" id="continueBtn" class="btn-compact" hidden>Continuar pendientes</button>
+          <span id="elapsedMeta" class="elapsed-meta"></span>
+        </div>
+      </div>
+
+      <p id="statusLine" class="local-state" role="status" aria-live="polite">Escribe una palabra, frase, referencia bíblica o código Strong para comenzar.</p>
+      <div id="booleanBanner" class="notice-banner notice-warn" role="alert" hidden></div>
+      <div id="warningBanner" class="notice-banner notice-info" hidden></div>
+
+      <div id="domainChips" class="domain-chips" aria-label="Filtrar resultados por recurso"></div>
+      <div id="coverageStrip" class="coverage-strip" hidden></div>
+      <div id="resultsList" class="results-list"></div>
+
+      <nav id="paginationBar" class="pagination-bar" aria-label="Paginación de resultados" hidden>
+        <button type="button" id="firstPageBtn" class="btn-compact">Primera</button>
+        <button type="button" id="prevPageBtn" class="btn-compact">Anterior</button>
+        <span id="pageInfo" class="page-info">Página 1 de 1</span>
+        <button type="button" id="nextPageBtn" class="btn-compact">Siguiente</button>
+        <button type="button" id="lastPageBtn" class="btn-compact">Última</button>
+      </nav>
+
+      <details id="diagPanel" class="filters-panel">
+        <summary>Diagnóstico técnico de validación (sin texto ni datos privados)</summary>
+        <p class="buscador-lead">Genera un resumen anonimizado (estado de almacenes, conteos por recurso, tiempos y memoria) sin incluir consultas, versículos, documentos ni credenciales.</p>
+        <div class="actions">
+          <button type="button" id="diagRefreshBtn" class="btn-compact">Actualizar diagnóstico</button>
+          <button type="button" id="diagCopyBtn" class="btn-compact">Copiar resumen técnico</button>
+        </div>
+        <pre id="diagOutput" class="diag-output"></pre>
+      </details>
+    </section>
+  </main>
+
+  <footer>Scriptura Nexus · Búsqueda local federada · Los contenidos privados permanecen cifrados en tu dispositivo</footer>
+
+  <script src="../bible-core.js" defer></script>
+  <script src="../vault.js?v=042r3" defer></script>
+  <script src="../model.js" defer></script>
+  <script src="../session.js?v=ses02-1" defer></script>
+  <script src="../libros/catalog.js" defer></script>
+  <script src="../libros/model.js" defer></script>
+  <script src="../strong/es-model.js" defer></script>
+  <script src="../strong/es-morphology.js?v=080" defer></script>
+  <script src="../diccionario/inventario.js" defer></script>
+  <script src="../diccionario/extraccion.js" defer></script>
+  <script src="../diccionario/enlaces.js?v=094" defer></script>
+  <script src="../diccionario/privado.js" defer></script>
+  <script src="../diccionario/catalogo-cache.js" defer></script>
+  <script src="../estudio/modelo.js" defer></script>
+  <script src="../estudio/privado.js" defer></script>
+  <script src="../estudio/cache.js" defer></script>
+  <script src="../estudio/guzik-paquete.js" defer></script>
+  <script src="../estudio/guzik-privado.js" defer></script>
+  <script src="../estudio/expositor-paquete.js" defer></script>
+  <script src="../estudio/expositor-privado.js" defer></script>
+  <script src="../historia/modelo.js" defer></script>
+  <script src="../historia/indices.js" defer></script>
+  <script src="../interlineal/custodia.js" defer></script>
+  <script src="../interlineal/catalogo-cache.js" defer></script>
+  <script src="../textos-originales/importacion.js?v=4" defer></script>
+  <script src="../textos-originales/lector.js?v=2" defer></script>
+  <script src="../textos-originales/lxx-privado.js?v=1" defer></script>
+  <script src="../textos-originales/pilot.js?v=09466-cor01-w" defer></script>
+  <script src="../../estudios/contenido.js" defer></script>
+  <script type="module" src="buscador-app.js?v=2"></script>
+</body>
+</html>

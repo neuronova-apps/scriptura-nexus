@@ -1,0 +1,1360 @@
+// SN-INV-01.08.1 · Proveedores privados con búsqueda EFECTIVA dentro del contenido local cifrado.
+// Reutiliza los módulos nativos de SN Web (vault.js, SNBDA07*, SNBDA08*, SNGuzik*, SNExpositor*,
+// SNBDA10*, SNBDA09*, SNTO04, SNTO05, SNTOCOR04LXX, SNTO08Pilot, SNStrongES) sin duplicar almacenes
+// ni persistir jamás texto descifrado fuera de la memoria de la sesión autorizada (SN-SES-02).
+import {
+  BooleanEvaluationState,
+  ProviderAvailability,
+  ResultCompleteness,
+  SearchDomain,
+  SearchLang,
+  clipSnippet,
+  createBatch,
+  createHit,
+} from "../core/contracts.js";
+import { normalize, strongTokenMatch } from "../core/normalizer.js";
+import { BOOK_BY_CODE, collectPositiveTerms, evalAst, formatBibleRef } from "../core/query-parser.js";
+
+const DEC = new TextDecoder("utf-8", { fatal: false });
+const ENC = new TextEncoder();
+
+const ORIGINAL_EDITIONS = ["TAHOT", "HEB_OT_PLUS", "GRK_OT_PLUS", "TAGNT", "GRK_NT_WH_PLUS"];
+const LXX_BOOKS = "GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL".split(" ");
+const STRONG_ES_AAD = ENC.encode("SN-BDA-STRONG-ES-1|Editorial Caribe 2002");
+
+function makeAbortErr() {
+  return Object.assign(new Error("Consulta cancelada"), { name: "AbortError" });
+}
+
+function checkAbort(signal) {
+  if (signal?.aborted) throw makeAbortErr();
+}
+
+function bookName(code) {
+  return BOOK_BY_CODE[code]?.name || code;
+}
+
+/**
+ * Lectura estrictamente de solo lectura sobre IndexedDB: nunca crea bases vacías.
+ */
+export function idbGetReadOnly(dbName, storeName, key) {
+  if (typeof indexedDB === "undefined") return Promise.resolve(null);
+  return new Promise((resolve) => {
+    let aborted = false;
+    try {
+      const req = indexedDB.open(dbName);
+      req.onupgradeneeded = () => {
+        aborted = true;
+        try { req.transaction?.abort(); } catch {}
+        resolve(null);
+      };
+      req.onsuccess = () => {
+        if (aborted) {
+          try { req.result.close(); } catch {}
+          return resolve(null);
+        }
+        const db = req.result;
+        try {
+          if (!db.objectStoreNames.contains(storeName)) {
+            db.close();
+            return resolve(null);
+          }
+          const getReq = db.transaction(storeName).objectStore(storeName).get(key);
+          getReq.onsuccess = () => {
+            db.close();
+            resolve(getReq.result ?? null);
+          };
+          getReq.onerror = () => {
+            db.close();
+            resolve(null);
+          };
+        } catch {
+          try { db.close(); } catch {}
+          resolve(null);
+        }
+      };
+      req.onerror = () => resolve(null);
+      req.onblocked = () => resolve(null);
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+export function idbHasReadOnly(dbName, storeName = "data", key = null) {
+  if (typeof indexedDB === "undefined") return Promise.resolve(false);
+  return new Promise((resolve) => {
+    let aborted = false;
+    try {
+      const req = indexedDB.open(dbName);
+      req.onupgradeneeded = () => {
+        aborted = true;
+        try { req.transaction?.abort(); } catch {}
+        resolve(false);
+      };
+      req.onsuccess = () => {
+        if (aborted) {
+          try { req.result.close(); } catch {}
+          return resolve(false);
+        }
+        const db = req.result;
+        try {
+          if (!db.objectStoreNames.contains(storeName)) {
+            db.close();
+            return resolve(false);
+          }
+          const os = db.transaction(storeName).objectStore(storeName);
+          const q = key != null ? os.count(key) : os.count();
+          q.onsuccess = () => {
+            db.close();
+            resolve(q.result > 0);
+          };
+          q.onerror = () => {
+            db.close();
+            resolve(false);
+          };
+        } catch {
+          try { db.close(); } catch {}
+          resolve(false);
+        }
+      };
+      req.onerror = () => resolve(false);
+      req.onblocked = () => resolve(false);
+    } catch {
+      resolve(false);
+    }
+  });
+}
+
+function makeSnippet(rawText, posTerms, maxLen = 220) {
+  const clean = String(rawText || "").replace(/\s+/g, " ").trim();
+  if (!clean) return "";
+  if (!posTerms?.length) return clipSnippet(clean, maxLen);
+  const norm = normalize(clean, SearchLang.AUTO, false);
+  let at = -1;
+  for (const t of posTerms) {
+    const i = norm.indexOf(t);
+    if (i >= 0 && (at < 0 || i < at)) at = i;
+  }
+  if (at < 0) return clipSnippet(clean, maxLen);
+  const start = Math.max(0, at - 45);
+  return clipSnippet((start > 0 ? "…" : "") + clean.slice(start, start + maxLen), maxLen);
+}
+
+/**
+ * Evaluador común (texto, frase exacta, booleano NOT>AND>OR, Strong, morfología y referencias bíblicas).
+ */
+export function evaluateEntry(normHay, query, { strongField = "", morphField = "", bookId = "", chapter = null, verse = null } = {}) {
+  const matchRef = (ref) => {
+    if (bookId && ref.bookId !== bookId) return false;
+    if (bookId) {
+      if (ref.chapter != null && chapter != null && Number(chapter) !== ref.chapter) {
+        if (ref.endChapter != null) {
+          const chNum = Number(chapter);
+          if (chNum < ref.chapter || chNum > ref.endChapter) return false;
+        } else {
+          return false;
+        }
+      }
+      if (ref.verseStart != null && verse != null) {
+        const vNum = parseInt(String(verse), 10);
+        const vEnd = ref.verseEnd ?? ref.verseStart;
+        if (Number.isInteger(vNum) && (vNum < ref.verseStart || vNum > vEnd)) return false;
+      }
+      return true;
+    }
+    return normHay.includes(normalize(ref.canonicalName, SearchLang.ES, false));
+  };
+
+  if (query.requireCompleteForBoolean && query.booleanAst) {
+    return evalAst(query.booleanAst, (leaf) => {
+      switch (leaf.type) {
+        case "TERM":
+        case "PHRASE":
+          return normHay.includes(leaf.normalized);
+        case "STRONG":
+          return strongField
+            ? strongTokenMatch(strongField, leaf.canonical)
+            : strongTokenMatch(normHay.toUpperCase(), leaf.canonical);
+        case "MORPH":
+          return morphField
+            ? morphField.toUpperCase().includes(leaf.normalized.toUpperCase())
+            : normHay.includes(leaf.normalized.toLowerCase());
+        case "REF":
+          return matchRef(leaf.ref);
+        default:
+          return false;
+      }
+    });
+  }
+
+  const posTerms = collectPositiveTerms(query);
+  const strongOk = !query.strongCodes.length || query.strongCodes.every((c) =>
+    strongField ? strongTokenMatch(strongField, c) : strongTokenMatch(normHay.toUpperCase(), c)
+  );
+  const morphOk = !query.morphTerms?.length || query.morphTerms.every((m) =>
+    morphField
+      ? morphField.toUpperCase().includes(m.toUpperCase())
+      : normHay.includes(m.toLowerCase())
+  );
+  const refOk = !query.bibleRefs.length || query.bibleRefs.some(matchRef);
+
+  if (!posTerms.length && !query.strongCodes.length && !query.morphTerms?.length && !query.bibleRefs.length) {
+    return false;
+  }
+  return strongOk && morphOk && refOk && posTerms.every((t) => normHay.includes(t));
+}
+
+function finalizeBatch({ query, domain, hits, facets = {}, elapsedMs, scannedUnits, totalUnits, forcePartial = false, warning = null }) {
+  hits.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title, "es"));
+  const limited = hits.slice(0, query.limitPerProvider);
+  const truncated = limited.length < hits.length;
+  const incomplete = forcePartial || (totalUnits > 0 && scannedUnits < totalUnits);
+  const completeness = incomplete
+    ? ResultCompleteness.PENDING_SCAN
+    : truncated
+      ? (query.requireCompleteForBoolean ? ResultCompleteness.PROVISIONAL : ResultCompleteness.TRUNCATED_LIMIT)
+      : ResultCompleteness.COMPLETE;
+  const booleanState = !query.requireCompleteForBoolean
+    ? BooleanEvaluationState.NOT_APPLICABLE
+    : completeness === ResultCompleteness.COMPLETE
+      ? BooleanEvaluationState.COMPLETE
+      : incomplete
+        ? BooleanEvaluationState.PENDING_PROCESSING
+        : BooleanEvaluationState.PROVISIONAL;
+
+  return createBatch({
+    queryId: query.queryId,
+    domain,
+    hits: limited,
+    totalEstimated: hits.length,
+    countByFacet: facets,
+    elapsedMs,
+    completeness,
+    exhausted: completeness === ResultCompleteness.COMPLETE,
+    truncated: truncated || incomplete,
+    booleanState,
+    scannedUnits,
+    totalUnits,
+    pendingCount: Math.max(0, hits.length - limited.length) + Math.max(0, totalUnits - scannedUnits),
+    warning,
+  });
+}
+
+function stripYaml(md) {
+  return String(md || "").replace(/^\uFEFF?---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, "").trim();
+}
+
+function stripHtmlText(html) {
+  if (typeof DOMParser !== "undefined") {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    for (const bad of doc.querySelectorAll("script,style,noscript,template")) bad.remove();
+    return (doc.body?.textContent || "").replace(/\s+/g, " ").trim();
+  }
+  return String(html || "")
+    .replace(/<(script|style|noscript|template)\b[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function extractStrongCodes(text) {
+  const out = new Set();
+  const re = /\b([HG])0*(\d{1,4})\b/gi;
+  let m;
+  while ((m = re.exec(String(text || ""))) && out.size < 8) {
+    out.add(m[1].toUpperCase() + Number(m[2]));
+  }
+  return [...out];
+}
+
+function isPlainBookAllowed(bookId, query) {
+  return !query.filters.bookIds?.length || (bookId && query.filters.bookIds.includes(bookId));
+}
+
+function safeUint8(val) {
+  if (!val) return null;
+  if (val instanceof Uint8Array) return val;
+  if (val instanceof ArrayBuffer) return new Uint8Array(val);
+  if (ArrayBuffer.isView(val)) return new Uint8Array(val.buffer, val.byteOffset, val.byteLength);
+  return null;
+}
+
+/**
+ * 1. Strong privado en español (Nueva concordancia Strong exhaustiva, Editorial Caribe 2002)
+ *    + lectura complementaria del inventario morfológico español STEP (`step-morfologia-es.json`).
+ */
+export function createStrongEsPrivateProvider(bridge, libraryBaseUrl, indexBuilder) {
+  const CACHE_KEY = "sn-priv-strong-es:v1";
+
+  async function ensureEntries() {
+    return indexBuilder.getOrBuild(
+      CACHE_KEY,
+      async () => {
+        const key = bridge.docsVault?.sessionKey?.();
+        if (!key) throw new Error("Sesión documental cerrada.");
+        const raw = await idbGetReadOnly("sn-bda-strong-es-private-v1", "data", "edition");
+        const bytes = safeUint8(raw);
+        if (!bytes || bytes.length < 29) return [];
+        const plain = new Uint8Array(
+          await crypto.subtle.decrypt(
+            { name: "AES-GCM", iv: bytes.slice(0, 12), additionalData: STRONG_ES_AAD },
+            key,
+            bytes.slice(12)
+          )
+        );
+        try {
+          const pack = JSON.parse(DEC.decode(plain));
+          if (globalThis.SNStrongES?.validate) globalThis.SNStrongES.validate(pack);
+          const rows = [];
+          for (const [code, variants] of Object.entries(pack?.entries || {})) {
+            const lemma = (variants || []).map((v) => v.lemma).filter(Boolean).join(" / ");
+            const body = (variants || []).map((v) => v.text).filter(Boolean).join(" ");
+            rows.push({
+              code,
+              isHebrew: code.startsWith("H"),
+              lemma,
+              body,
+              normHay: normalize(`${code} ${lemma} ${body}`, SearchLang.AUTO, false),
+            });
+          }
+          return rows;
+        } finally {
+          plain.fill(0);
+        }
+      },
+      (v) => Array.isArray(v)
+    );
+  }
+
+  return {
+    domain: SearchDomain.STRONG,
+    displayName: "Strong español (Caribe 2002)",
+    scope: "private",
+    priority: 1,
+    availability() {
+      if (!bridge.isDocsUnlocked()) return ProviderAvailability.REQUIRES_UNLOCK;
+      return bridge.storePresence.strongEs ? ProviderAvailability.READY : ProviderAvailability.INDEX_MISSING;
+    },
+    clearCaches: () => indexBuilder.deleteByPrefix("sn-priv-strong-es:"),
+    async execute(query, signal) {
+      const t0 = performance.now();
+      checkAbort(signal);
+      if (!bridge.isDocsUnlocked()) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.STRONG, completeness: ResultCompleteness.REQUIRES_UNLOCK, exhausted: false });
+      }
+      if (!bridge.storePresence.strongEs) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.STRONG, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
+      }
+      const rows = await ensureEntries();
+      checkAbort(signal);
+      const posTerms = collectPositiveTerms(query);
+      const hits = [];
+      const facets = { "Strong Español (H)": 0, "Strong Español (G)": 0 };
+      const qStrong = query.strongCodes;
+      for (const r of rows) {
+        checkAbort(signal);
+        if (query.filters.language === SearchLang.HE && !r.isHebrew) continue;
+        if (query.filters.language === SearchLang.GRC && r.isHebrew) continue;
+        const ok = evaluateEntry(r.normHay, query, { strongField: `${r.code} ${r.body}` });
+        if (!ok) continue;
+        const exact = qStrong.some((c) => c.toUpperCase() === r.code.toUpperCase());
+        hits.push(createHit({
+          hitId: `strong:${r.code}`,
+          domain: SearchDomain.STRONG,
+          sourceLabel: r.isHebrew ? "Strong Español · Hebreo" : "Strong Español · Griego",
+          title: `${r.code} · ${r.lemma || "(sin lema)"}`,
+          snippet: makeSnippet(r.body, posTerms, 230),
+          strongCodes: [r.code, ...extractStrongCodes(r.body).filter((c) => c !== r.code)].slice(0, 6),
+          score: exact ? 1.0 : 0.84,
+          matchReasons: [exact ? "exact_code" : "body"],
+          url: `${libraryBaseUrl}strong/#${encodeURIComponent(r.code)}`,
+          target: { domain: SearchDomain.STRONG, resourceId: r.code },
+          langTag: r.isHebrew ? "he" : "grc",
+          isPrivate: true,
+        }));
+        facets[r.isHebrew ? "Strong Español (H)" : "Strong Español (G)"]++;
+      }
+      return finalizeBatch({
+        query,
+        domain: SearchDomain.STRONG,
+        hits,
+        facets,
+        elapsedMs: performance.now() - t0,
+        scannedUnits: rows.length,
+        totalUnits: rows.length,
+      });
+    },
+  };
+}
+
+/**
+ * 2. Diccionario bíblico (Lexham + Índice temático de Strong) sobre `sn-bda-diccionario-privado-v1`.
+ */
+export function createDictionaryProvider(bridge, libraryBaseUrl, indexBuilder) {
+  const CACHE_KEY = "sn-priv-dict:v1";
+
+  async function ensureCatalog() {
+    return indexBuilder.getOrBuild(
+      CACHE_KEY,
+      async () => {
+        const key = bridge.docsVault?.sessionKey?.();
+        const P = globalThis.SNBDA07Private;
+        const C = globalThis.SNBDA07Cache;
+        const E = globalThis.SNBDA07Extraction;
+        if (!key || !P) throw new Error("Módulo de diccionario no disponible.");
+        const colBytes = safeUint8(await idbGetReadOnly("sn-bda-diccionario-privado-v1", "data", "collection"));
+        if (!colBytes) return [];
+
+        let records = null;
+        // Reutiliza el catálogo derivado cifrado si existe y corresponde a la huella actual
+        const cachedBytes = safeUint8(await idbGetReadOnly("sn-bda-diccionario-privado-v1", "data", "catalogue"));
+        if (cachedBytes && C?.decode) {
+          try {
+            const binding = await P.sha(colBytes);
+            const cat = await C.decode(key, binding, cachedBytes);
+            records = cat?.records || null;
+          } catch {
+            records = null;
+          }
+        }
+        if (!records) {
+          const packed = await P.unseal(key, colBytes);
+          const unpacked = await P.unpack(packed);
+          const parsedItems = [];
+          for (let i = 0; i < unpacked.files.length; i++) {
+            const f = unpacked.files[i];
+            const meta = unpacked.rows[i];
+            const html = await f.text();
+            if (E?.parse && typeof DOMParser !== "undefined") {
+              const doc = new DOMParser().parseFromString(html, "text/html");
+              parsedItems.push({ ...E.parse(doc, meta.work), file: f.name });
+            } else {
+              parsedItems.push({ work: meta.work, file: f.name, articles: [{ title: f.name.replace(/\.html?$/i, ""), blocks: [{ kind: "paragraph", text: stripHtmlText(html) }] }], fragments: [] });
+            }
+          }
+          if (E?.catalog) {
+            records = E.catalog(parsedItems);
+          } else {
+            records = [];
+            for (const p of parsedItems) {
+              for (const a of p.articles || []) {
+                records.push({ work: p.work, kind: "article", title: a.title, blocks: a.blocks || [], sources: [{ file: p.file }] });
+              }
+            }
+          }
+        }
+        return (records || []).map((r, i) => {
+          const body = (r.blocks || []).map((b) => b.text || "").join(" ").replace(/\s+/g, " ").trim();
+          const title = String(r.title || "").trim();
+          return {
+            id: `${r.work}:${i}`,
+            work: r.work,
+            kind: r.kind || "article",
+            title,
+            body,
+            normTitle: normalize(title, SearchLang.ES, false),
+            normHay: normalize(`${title} ${body}`, SearchLang.AUTO, false),
+            strongs: extractStrongCodes(`${title} ${body}`),
+          };
+        });
+      },
+      (v) => Array.isArray(v)
+    );
+  }
+
+  return {
+    domain: SearchDomain.DICTIONARY,
+    displayName: "Diccionario bíblico",
+    scope: "private",
+    priority: 2,
+    availability() {
+      if (!bridge.isDocsUnlocked()) return ProviderAvailability.REQUIRES_UNLOCK;
+      return bridge.storePresence.dictionary ? ProviderAvailability.READY : ProviderAvailability.INDEX_MISSING;
+    },
+    clearCaches: () => indexBuilder.deleteByPrefix("sn-priv-dict:"),
+    async execute(query, signal) {
+      const t0 = performance.now();
+      checkAbort(signal);
+      if (!bridge.isDocsUnlocked()) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.DICTIONARY, completeness: ResultCompleteness.REQUIRES_UNLOCK, exhausted: false });
+      }
+      if (!bridge.storePresence.dictionary) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.DICTIONARY, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
+      }
+      const items = await ensureCatalog();
+      checkAbort(signal);
+      const posTerms = collectPositiveTerms(query);
+      const qNorm = normalize(query.rawText, SearchLang.ES, false);
+      const hits = [];
+      const facets = { "Diccionario Lexham": 0, "Índice temático de Strong": 0 };
+      for (const r of items) {
+        checkAbort(signal);
+        if (!evaluateEntry(r.normHay, query, { strongField: r.strongs.join(" ") })) continue;
+        const label = r.work === "thematic" ? "Índice temático de Strong" : "Diccionario Lexham";
+        const exactTitle = qNorm && r.normTitle === qNorm;
+        const titleHit = posTerms.length > 0 && posTerms.every((t) => r.normTitle.includes(t));
+        hits.push(createHit({
+          hitId: `dict:${r.id}`,
+          domain: SearchDomain.DICTIONARY,
+          sourceLabel: label,
+          title: r.title || (r.kind === "fragment" ? "Fragmento documental" : "Artículo"),
+          snippet: makeSnippet(r.body, posTerms, 230),
+          strongCodes: r.strongs,
+          score: exactTitle ? 0.98 : titleHit ? 0.88 : 0.72,
+          matchReasons: [exactTitle ? "exact_title" : titleHit ? "title" : "body"],
+          url: `${libraryBaseUrl}diccionario/#buscar=${encodeURIComponent(r.title || query.rawText)}`,
+          target: { domain: SearchDomain.DICTIONARY, resourceId: r.id },
+          langTag: "es",
+          isPrivate: true,
+        }));
+        facets[label]++;
+      }
+      return finalizeBatch({
+        query,
+        domain: SearchDomain.DICTIONARY,
+        hits,
+        facets,
+        elapsedMs: performance.now() - t0,
+        scannedUnits: items.length,
+        totalUnits: items.length,
+      });
+    },
+  };
+}
+
+/**
+ * 3. Biblia de estudio (JFB + David Guzik + Expositor) con búsqueda real en las tres colecciones cifradas.
+ */
+export function createStudyCommentsProvider(bridge, libraryBaseUrl, indexBuilder) {
+  const JFB_KEY = "sn-priv-study-jfb:v1";
+  const GUZIK_ZIP_KEY = "sn-priv-study-guzik:v1";
+  const EXP_ZIP_KEY = "sn-priv-study-exp:v1";
+
+  async function ensureJfb() {
+    return indexBuilder.getOrBuild(
+      JFB_KEY,
+      async () => {
+        const key = bridge.docsVault?.sessionKey?.();
+        const P = globalThis.SNBDA08Private;
+        const C = globalThis.SNBDA08Cache;
+        if (!key || !P) return [];
+        const colBytes = safeUint8(await idbGetReadOnly("sn-bda-estudio-privado-v1", "data", "collection"));
+        if (!colBytes) return [];
+        let rows = null;
+        const cachedBytes = safeUint8(await idbGetReadOnly("sn-bda-estudio-privado-v1", "data", "catalogue"));
+        if (cachedBytes && C?.decode) {
+          try {
+            const binding = await P.sha(colBytes);
+            const cat = await C.decode(key, binding, cachedBytes);
+            rows = cat?.rows || null;
+          } catch {
+            rows = null;
+          }
+        }
+        if (!rows) {
+          const packed = await P.unseal(key, colBytes);
+          const unpacked = await P.unpack(packed);
+          rows = [];
+          for (let i = 0; i < unpacked.files.length; i++) {
+            const f = unpacked.files[i];
+            const txt = stripHtmlText(await f.text());
+            rows.push({ text: txt, loc: null, sources: [{ file: f.name, ordinal: 0 }], reason: "sin-coordenada-confirmada" });
+          }
+        }
+        return rows.map((r, i) => {
+          const text = String(r.text || "").replace(/\s+/g, " ").trim();
+          const bookId = r.loc?.book || "";
+          const ch = r.loc?.chapter || null;
+          const v1 = r.loc?.first ? parseInt(r.loc.first, 10) : null;
+          return {
+            id: `jfb:${i}`,
+            bookId,
+            chapter: ch,
+            endChapter: r.loc?.endChapter || ch,
+            verse: Number.isInteger(v1) ? v1 : null,
+            refLabel: bookId ? `${bookName(bookId)} ${ch}${r.loc?.first ? ":" + r.loc.first : ""}${r.loc?.last && r.loc.last !== r.loc.first ? "–" + r.loc.last : ""}` : "JFB · fragmento",
+            text,
+            normHay: normalize(`${bookId ? bookName(bookId) + " " + ch : ""} ${text}`, SearchLang.ES, false),
+          };
+        });
+      },
+      (v) => Array.isArray(v)
+    );
+  }
+
+  async function ensureZip(cacheKey, dbName, privHelper) {
+    return indexBuilder.getOrBuild(
+      cacheKey,
+      async () => {
+        const key = bridge.docsVault?.sessionKey?.();
+        const Z = globalThis.SNGuzikPackage;
+        if (!key || !privHelper?.unseal || !Z?.zip) return null;
+        const encBytes = safeUint8(await idbGetReadOnly(dbName, "data", "collection"));
+        if (!encBytes) return null;
+        const raw = await privHelper.unseal(key, encBytes);
+        return Z.zip(raw);
+      },
+      (v) => v == null || Boolean(v?.entries)
+    );
+  }
+
+  function extractZipChapterText(obj, isExpositor) {
+    const parts = [];
+    if (isExpositor) {
+      for (const v of obj?.versiculos || []) {
+        const segs = (v.segmentos || []).map((s) => s.texto || "").join(" ");
+        if (segs) parts.push(`${v.versiculo}. ${segs}`);
+      }
+    } else {
+      const walk = (node) => {
+        if (!node) return;
+        if (typeof node === "string") { parts.push(node); return; }
+        if (Array.isArray(node)) { for (const x of node) walk(x); return; }
+        if (typeof node === "object") {
+          for (const k of ["titulo", "texto", "comentario", "contenido", "encabezado", "resumen"]) {
+            if (typeof node[k] === "string") parts.push(node[k]);
+          }
+          for (const k of ["secciones", "bloques", "parrafos", "versiculos", "items", "hijos"]) {
+            if (Array.isArray(node[k])) walk(node[k]);
+          }
+        }
+      };
+      walk(obj);
+    }
+    return parts.join(" ").replace(/\s+/g, " ").trim();
+  }
+
+  return {
+    domain: SearchDomain.STUDY_COMMENTS,
+    displayName: "Biblia de estudio",
+    scope: "private",
+    priority: 2,
+    availability() {
+      if (!bridge.isDocsUnlocked()) return ProviderAvailability.REQUIRES_UNLOCK;
+      const any = bridge.storePresence.study || bridge.storePresence.guzik || bridge.storePresence.expositor;
+      return any ? ProviderAvailability.READY : ProviderAvailability.INDEX_MISSING;
+    },
+    clearCaches: () => indexBuilder.deleteByPrefix("sn-priv-study-"),
+    async execute(query, signal) {
+      const t0 = performance.now();
+      checkAbort(signal);
+      if (!bridge.isDocsUnlocked()) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.STUDY_COMMENTS, completeness: ResultCompleteness.REQUIRES_UNLOCK, exhausted: false });
+      }
+      const hasAny = bridge.storePresence.study || bridge.storePresence.guzik || bridge.storePresence.expositor;
+      if (!hasAny) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.STUDY_COMMENTS, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
+      }
+
+      const posTerms = collectPositiveTerms(query);
+      const hits = [];
+      const facets = { "Jamieson-Fausset-Brown": 0, "David Guzik": 0, "Expositor": 0 };
+      let scanned = 0;
+      let total = 0;
+
+      // 1) JFB
+      if (bridge.storePresence.study) {
+        const jfbRows = await ensureJfb();
+        total += jfbRows.length;
+        for (const r of jfbRows) {
+          checkAbort(signal);
+          scanned++;
+          if (!isPlainBookAllowed(r.bookId, query)) continue;
+          if (!evaluateEntry(r.normHay, query, { bookId: r.bookId, chapter: r.chapter, verse: r.verse })) continue;
+          const url = r.bookId
+            ? `${libraryBaseUrl}estudio/#obra=jfb&libro=${r.bookId}&capitulo=${r.chapter}`
+            : `${libraryBaseUrl}estudio/#obra=jfb`;
+          hits.push(createHit({
+            hitId: `study:${r.id}`,
+            domain: SearchDomain.STUDY_COMMENTS,
+            sourceLabel: "Jamieson-Fausset-Brown",
+            title: r.refLabel,
+            snippet: makeSnippet(r.text, posTerms, 230),
+            canonicalRef: r.bookId ? r.refLabel : null,
+            score: query.bibleRefs.length ? 0.92 : 0.76,
+            matchReasons: [query.bibleRefs.length ? "exact_ref" : "body"],
+            url,
+            target: { domain: SearchDomain.STUDY_COMMENTS, resourceId: r.id, bookId: r.bookId || null, chapter: r.chapter, verseStart: r.verse },
+            langTag: "es",
+            isPrivate: true,
+          }));
+          facets["Jamieson-Fausset-Brown"]++;
+        }
+      }
+
+      // 2) David Guzik & 3) Expositor (ZIP de capítulos JSON con enrutamiento por libro/capítulo)
+      const zipSpecs = [
+        { active: bridge.storePresence.guzik, key: GUZIK_ZIP_KEY, db: "sn-bda-guzik-privado-v1", helper: globalThis.SNGuzikPrivate, label: "David Guzik", work: "guzik", isExp: false },
+        { active: bridge.storePresence.expositor, key: EXP_ZIP_KEY, db: "sn-bda-expositor-privado-v1", helper: globalThis.SNExpositorPrivate, label: "Expositor", work: "expositor", isExp: true },
+      ];
+      for (const spec of zipSpecs) {
+        if (!spec.active) continue;
+        const zip = await ensureZip(spec.key, spec.db, spec.helper);
+        if (!zip) continue;
+        const chapterPaths = [...zip.entries.keys()].filter((p) => p.startsWith("capitulos/") && p.endsWith(".json"));
+        const targetPaths = chapterPaths.filter((p) => {
+          const m = /^capitulos\/([A-Z0-9]{3})\/[A-Z0-9]{3}_(\d{3})(?:_(\d{3}))?\.json$/i.exec(p);
+          if (!m) return false;
+          const b = m[1].toUpperCase();
+          const c1 = parseInt(m[2], 10);
+          const c2 = m[3] ? parseInt(m[3], 10) : c1;
+          if (!isPlainBookAllowed(b, query)) return false;
+          if (query.bibleRefs.length > 0 && !posTerms.length && !query.requireCompleteForBoolean) {
+            return query.bibleRefs.some((r) => r.bookId === b && r.chapter >= c1 && r.chapter <= c2);
+          }
+          return true;
+        });
+        total += targetPaths.length;
+        for (const cp of targetPaths) {
+          checkAbort(signal);
+          scanned++;
+          const m = /^capitulos\/([A-Z0-9]{3})\/[A-Z0-9]{3}_(\d{3})(?:_(\d{3}))?\.json$/i.exec(cp);
+          const b = m[1].toUpperCase();
+          const c1 = parseInt(m[2], 10);
+          let obj = null;
+          try {
+            obj = JSON.parse(DEC.decode(await zip.get(cp)));
+          } catch {
+            continue;
+          }
+          const text = extractZipChapterText(obj, spec.isExp);
+          const norm = normalize(`${bookName(b)} ${c1} ${text}`, SearchLang.ES, false);
+          if (!evaluateEntry(norm, query, { bookId: b, chapter: c1 })) continue;
+          const refLabel = `${bookName(b)} ${c1}`;
+          hits.push(createHit({
+            hitId: `study:${spec.work}:${b}.${c1}`,
+            domain: SearchDomain.STUDY_COMMENTS,
+            sourceLabel: spec.label,
+            title: `${refLabel} (${spec.label})`,
+            snippet: makeSnippet(text, posTerms, 230),
+            canonicalRef: refLabel,
+            score: query.bibleRefs.length ? 0.93 : 0.77,
+            matchReasons: [query.bibleRefs.length ? "exact_ref" : "body"],
+            url: `${libraryBaseUrl}estudio/#obra=${spec.work}&libro=${b}&capitulo=${c1}`,
+            target: { domain: SearchDomain.STUDY_COMMENTS, resourceId: `${spec.work}:${b}.${c1}`, bookId: b, chapter: c1 },
+            langTag: "es",
+            isPrivate: true,
+          }));
+          facets[spec.label]++;
+        }
+      }
+
+      return finalizeBatch({
+        query,
+        domain: SearchDomain.STUDY_COMMENTS,
+        hits,
+        facets,
+        elapsedMs: performance.now() - t0,
+        scannedUnits: scanned,
+        totalUnits: total,
+      });
+    },
+  };
+}
+
+/**
+ * 4. Historia de la fe cristiana: 37 documentos + Diccionario de la Historia de la Iglesia Lexham
+ *    + 10 índices temáticos (`sn-bda-hfc-private-v1` + `sn-bda-hfc-indices-v1`).
+ */
+export function createHistoryProvider(bridge, libraryBaseUrl, indexBuilder) {
+  const CACHE_KEY = "sn-priv-history:v1";
+
+  async function ensureHistory() {
+    return indexBuilder.getOrBuild(
+      CACHE_KEY,
+      async () => {
+        const key = bridge.docsVault?.sessionKey?.();
+        const M = globalThis.SNBDA10;
+        const I = globalThis.SNBDA102;
+        if (!key) return [];
+        const items = [];
+        const hfcBlob = await idbGetReadOnly("sn-bda-hfc-private-v1", "data", "collection-accepted")
+          || await idbGetReadOnly("sn-bda-hfc-private-v1", "data", "collection");
+        if (hfcBlob && M?.open) {
+          const pkg = await M.open(key, hfcBlob);
+          for (const r of pkg.rows || []) {
+            const rawText = M.source(r);
+            const isHtml = r.kind === "lexham-historia";
+            const clean = isHtml ? stripHtmlText(rawText) : stripYaml(rawText);
+            items.push({
+              id: r.code || r.name,
+              kind: r.kind,
+              code: r.code || "",
+              title: r.title || r.name,
+              body: clean,
+              normTitle: normalize(`${r.code || ""} ${r.title || r.name}`, SearchLang.ES, false),
+              normHay: normalize(`${r.code || ""} ${r.title || r.name} ${clean}`, SearchLang.AUTO, false),
+            });
+          }
+        }
+        const idxBlob = await idbGetReadOnly("sn-bda-hfc-indices-v1", "data", "indices");
+        if (idxBlob && I?.open && I?.sources) {
+          const pkg = await I.open(key, idxBlob);
+          const map = I.sources(pkg);
+          for (const [name, obj] of map.entries()) {
+            const clean = JSON.stringify(obj).replace(/[{}[\]"]+/g, " ").replace(/\s+/g, " ").trim();
+            items.push({
+              id: `idx:${name}`,
+              kind: "hfc-indice",
+              code: "",
+              title: name.replace(/^SN_HFC_RD_0\d_/, "").replace(/\.json$/i, "").replace(/_/g, " "),
+              body: clean,
+              normTitle: normalize(name, SearchLang.ES, false),
+              normHay: normalize(`${name} ${clean}`, SearchLang.AUTO, false),
+            });
+          }
+        }
+        return items;
+      },
+      (v) => Array.isArray(v)
+    );
+  }
+
+  return {
+    domain: SearchDomain.HISTORY,
+    displayName: "Historia de la fe cristiana",
+    scope: "private",
+    priority: 1,
+    availability() {
+      if (!bridge.isDocsUnlocked()) return ProviderAvailability.REQUIRES_UNLOCK;
+      return (bridge.storePresence.history || bridge.storePresence.historyIndices)
+        ? ProviderAvailability.READY
+        : ProviderAvailability.INDEX_MISSING;
+    },
+    clearCaches: () => indexBuilder.deleteByPrefix("sn-priv-history:"),
+    async execute(query, signal) {
+      const t0 = performance.now();
+      checkAbort(signal);
+      if (!bridge.isDocsUnlocked()) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.HISTORY, completeness: ResultCompleteness.REQUIRES_UNLOCK, exhausted: false });
+      }
+      if (!bridge.storePresence.history && !bridge.storePresence.historyIndices) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.HISTORY, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
+      }
+      const items = await ensureHistory();
+      checkAbort(signal);
+      const posTerms = collectPositiveTerms(query);
+      const hits = [];
+      const facets = { "Documentos doctrinales": 0, "Bloques históricos": 0, "Diccionario Lexham H.I.": 0, "Índices temáticos": 0 };
+      for (const r of items) {
+        checkAbort(signal);
+        if (!evaluateEntry(r.normHay, query)) continue;
+        const label = r.kind === "lexham-historia"
+          ? "Diccionario Lexham H.I."
+          : r.kind === "hfc-bloque"
+            ? "Bloques históricos"
+            : r.kind === "hfc-indice"
+              ? "Índices temáticos"
+              : "Documentos doctrinales";
+        const titleHit = posTerms.length > 0 && posTerms.every((t) => r.normTitle.includes(t));
+        hits.push(createHit({
+          hitId: `hfc:${r.id}`,
+          domain: SearchDomain.HISTORY,
+          sourceLabel: label,
+          title: r.code ? `${r.code} · ${r.title}` : r.title,
+          snippet: makeSnippet(r.body, posTerms, 230),
+          score: titleHit ? 0.9 : r.kind === "hfc-indice" ? 0.72 : 0.79,
+          matchReasons: [titleHit ? "title" : "body"],
+          url: r.code
+            ? `${libraryBaseUrl}historia/#doc=${encodeURIComponent(r.code)}`
+            : `${libraryBaseUrl}historia/#buscar=${encodeURIComponent(query.rawText)}`,
+          target: { domain: SearchDomain.HISTORY, resourceId: r.id },
+          langTag: "es",
+          isPrivate: true,
+        }));
+        facets[label]++;
+      }
+      return finalizeBatch({
+        query,
+        domain: SearchDomain.HISTORY,
+        hits,
+        facets,
+        elapsedMs: performance.now() - t0,
+        scannedUnits: items.length,
+        totalUnits: items.length,
+      });
+    },
+  };
+}
+
+/**
+ * 5. Interlineal LBLA (`sn-bda-interlineal-privado-v1` + `sn-bda-interlineal-indice-v1`).
+ *    Acceso directo por archivo para referencias bíblicas; escaneo progresivo con cancelación para texto/Strong/morfología.
+ */
+export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) {
+  const OPEN_KEY = "sn-priv-il-open:v1";
+
+  async function ensureOpened() {
+    return indexBuilder.getOrBuild(
+      OPEN_KEY,
+      async () => {
+        const key = bridge.docsVault?.sessionKey?.();
+        const P = globalThis.SNBDA09Custody;
+        const C = globalThis.SNBDA09IndexCache;
+        if (!key || !P?.open) return null;
+        const blob = await idbGetReadOnly("sn-bda-interlineal-privado-v1", "data", "originals");
+        if (!blob) return null;
+        const opened = await P.open(key, blob);
+        let byCoord = null;
+        let rows = null;
+        if (C?.unseal) {
+          const sealed = await idbGetReadOnly("sn-bda-interlineal-indice-v1", "catalog", `${opened.m.id}|09.3-index-3`);
+          if (sealed) {
+            rows = await C.unseal(key, `${opened.m.id}|09.3-index-3`, sealed);
+            byCoord = new Map();
+            for (const r of rows || []) {
+              for (const co of r.coords || []) {
+                const list = byCoord.get(co) || [];
+                list.push(r);
+                byCoord.set(co, list);
+              }
+            }
+          }
+        }
+        return { blob, opened, rows, byCoord };
+      },
+      (v) => v == null || Boolean(v?.opened?.m?.files?.length)
+    );
+  }
+
+  return {
+    domain: SearchDomain.INTERLINEAR,
+    displayName: "Interlineal LBLA",
+    scope: "private",
+    priority: 2,
+    availability() {
+      if (!bridge.isDocsUnlocked()) return ProviderAvailability.REQUIRES_UNLOCK;
+      return bridge.storePresence.interlinear ? ProviderAvailability.READY : ProviderAvailability.INDEX_MISSING;
+    },
+    clearCaches: () => indexBuilder.deleteByPrefix("sn-priv-il-"),
+    async execute(query, signal) {
+      const t0 = performance.now();
+      checkAbort(signal);
+      if (!bridge.isDocsUnlocked()) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.INTERLINEAR, completeness: ResultCompleteness.REQUIRES_UNLOCK, exhausted: false });
+      }
+      if (!bridge.storePresence.interlinear) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.INTERLINEAR, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
+      }
+      const key = bridge.docsVault?.sessionKey?.();
+      const P = globalThis.SNBDA09Custody;
+      const state = await ensureOpened();
+      if (!state || !key) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.INTERLINEAR, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
+      }
+
+      const posTerms = collectPositiveTerms(query);
+      const hits = [];
+      const totalFiles = state.opened.m.files.length;
+      const targetFiles = new Set();
+
+      // Enrutamiento rápido si la consulta indica versículos exactos y el catálogo existe
+      if (state.byCoord && query.bibleRefs.length > 0 && !posTerms.length && !query.requireCompleteForBoolean) {
+        for (const ref of query.bibleRefs) {
+          const v1 = ref.verseStart ?? 1;
+          const v2 = ref.verseEnd ?? v1;
+          for (let v = v1; v <= Math.min(v2, v1 + 30); v++) {
+            const list = state.byCoord.get(`${ref.bookId}.${ref.chapter}.${v}`);
+            if (list) for (const r of list) targetFiles.add(r.file);
+          }
+        }
+      }
+      const fileList = targetFiles.size > 0
+        ? [...targetFiles].sort((a, b) => a - b)
+        : Array.from({ length: totalFiles }, (_, i) => i);
+
+      let scanned = 0;
+      let forcePartial = false;
+      for (const fi of fileList) {
+        if (signal?.aborted) {
+          forcePartial = true;
+          break;
+        }
+        const fMeta = state.opened.m.files[fi];
+        let rawBytes = null;
+        try {
+          rawBytes = await P.original(key, state.blob, state.opened, fi);
+          scanned++;
+          const text = stripHtmlText(DEC.decode(rawBytes));
+          const norm = normalize(text, SearchLang.AUTO, false);
+          if (!evaluateEntry(norm, query)) continue;
+          const fileCoords = state.rows?.find((r) => r.file === fi && r.coords?.length)?.coords?.[0] || "";
+          const [b, ch, vs] = fileCoords ? fileCoords.split(".") : ["", "", ""];
+          if (!isPlainBookAllowed(b, query)) continue;
+          const url = fileCoords
+            ? `${libraryBaseUrl}interlineal/consulta-0965.html?v=ui9-opt2#pasaje=${encodeURIComponent(fileCoords)}`
+            : `${libraryBaseUrl}interlineal/consulta-0965.html?v=ui9-opt2`;
+          hits.push(createHit({
+            hitId: `il:${fi}:${fileCoords || fMeta.name}`,
+            domain: SearchDomain.INTERLINEAR,
+            sourceLabel: "Interlineal LBLA",
+            title: fileCoords ? `${bookName(b)} ${ch}:${vs} · ${fMeta.name}` : fMeta.name,
+            snippet: makeSnippet(text, posTerms, 230),
+            canonicalRef: fileCoords ? `${bookName(b)} ${ch}:${vs}` : null,
+            strongCodes: extractStrongCodes(text),
+            score: query.bibleRefs.length ? 0.94 : 0.75,
+            matchReasons: [query.bibleRefs.length ? "exact_ref" : "body"],
+            url,
+            target: { domain: SearchDomain.INTERLINEAR, resourceId: fMeta.name, bookId: b || null, chapter: ch ? Number(ch) : null, verseStart: vs ? Number(vs) : null },
+            langTag: "es",
+            isPrivate: true,
+          }));
+          if (hits.length >= query.limitPerProvider) break;
+        } catch {
+          scanned++;
+        } finally {
+          rawBytes?.fill?.(0);
+        }
+      }
+
+      return finalizeBatch({
+        query,
+        domain: SearchDomain.INTERLINEAR,
+        hits,
+        elapsedMs: performance.now() - t0,
+        scannedUnits: scanned,
+        totalUnits: fileList.length,
+        forcePartial,
+      });
+    },
+  };
+}
+
+/**
+ * 6. Textos originales (las cinco ediciones: `TAHOT`, `HEB_OT_PLUS`, `GRK_OT_PLUS`, `TAGNT`, `GRK_NT_WH_PLUS`) sobre `sn-to-04-originales-v1`.
+ */
+export function createOriginalTextsProvider(bridge, libraryBaseUrl, indexBuilder) {
+  const READER_KEY = "sn-priv-orig-reader:v1";
+
+  async function ensureReader() {
+    return indexBuilder.getOrBuild(
+      READER_KEY,
+      async () => {
+        const key = bridge.docsVault?.sessionKey?.();
+        const T = globalThis.SNTO04;
+        if (!key || !T?.openReader) return null;
+        return T.openReader(key);
+      },
+      (v) => v == null || typeof v?.json === "function"
+    );
+  }
+
+  return {
+    domain: SearchDomain.ORIGINAL_TEXTS,
+    displayName: "Textos originales",
+    scope: "private",
+    priority: 2,
+    availability() {
+      if (!bridge.isDocsUnlocked()) return ProviderAvailability.REQUIRES_UNLOCK;
+      return bridge.storePresence.originals ? ProviderAvailability.READY : ProviderAvailability.INDEX_MISSING;
+    },
+    clearCaches() {
+      const r = indexBuilder.get(READER_KEY);
+      try { r?.close?.(); } catch {}
+      indexBuilder.deleteByPrefix("sn-priv-orig-");
+    },
+    async execute(query, signal) {
+      const t0 = performance.now();
+      checkAbort(signal);
+      if (!bridge.isDocsUnlocked()) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.ORIGINAL_TEXTS, completeness: ResultCompleteness.REQUIRES_UNLOCK, exhausted: false });
+      }
+      if (!bridge.storePresence.originals) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.ORIGINAL_TEXTS, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
+      }
+      const reader = await ensureReader();
+      const M = globalThis.SNTO05;
+      if (!reader || !M?.load || !M?.edition) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.ORIGINAL_TEXTS, completeness: ResultCompleteness.ERROR, exhausted: false, warning: "Lector de textos originales no cargado." });
+      }
+
+      const posTerms = collectPositiveTerms(query);
+      const hits = [];
+      const facets = {};
+      let scanned = 0;
+      let total = 0;
+      let forcePartial = false;
+
+      const jobs = [];
+      for (const edId of ORIGINAL_EDITIONS) {
+        const ed = M.edition(edId);
+        if (query.filters.language === SearchLang.HE && ed.language !== "he") continue;
+        if (query.filters.language === SearchLang.ARC && ed.language !== "he") continue;
+        if (query.filters.language === SearchLang.GRC && ed.language !== "gr") continue;
+        for (const book of ed.books) {
+          if (!isPlainBookAllowed(book, query)) continue;
+          if (query.bibleRefs.length > 0 && !posTerms.length && !query.requireCompleteForBoolean) {
+            if (!query.bibleRefs.some((r) => r.bookId === book)) continue;
+          }
+          jobs.push({ edId, ed, book });
+        }
+      }
+      total = jobs.length;
+
+      for (const job of jobs) {
+        if (signal?.aborted) {
+          forcePartial = true;
+          break;
+        }
+        try {
+          const data = await M.load(reader, job.edId, job.book);
+          scanned++;
+          for (const [ch, rows] of data.chapters.entries()) {
+            for (const row of rows) {
+              if (row.omitted) continue;
+              const tokenStrongs = (row.tokens || []).map((t) => t?.strong || t?.strong_orig || "").filter(Boolean).join(" ");
+              const tokenMorph = (row.tokens || []).map((t) => t?.morph || t?.morphology || t?.morph_orig || "").filter(Boolean).join(" ");
+              const tokenGloss = (row.tokens || []).map((t) => t?.gloss || t?.gloss_es || t?.lemma || t?.translit || "").filter(Boolean).join(" ");
+              const hay = normalize(`${row.text} ${tokenGloss} ${tokenStrongs} ${tokenMorph}`, SearchLang.AUTO, query.exactDiacritics);
+              if (!evaluateEntry(hay, query, { strongField: tokenStrongs, morphField: tokenMorph, bookId: job.book, chapter: Number(ch), verse: row.verse })) continue;
+              const refLabel = `${bookName(job.book)} ${ch}:${row.verse}`;
+              hits.push(createHit({
+                hitId: `orig:${job.edId}:${job.book}.${ch}.${row.verse}`,
+                domain: SearchDomain.ORIGINAL_TEXTS,
+                sourceLabel: job.edId,
+                title: `${refLabel} (${job.edId})`,
+                snippet: clipSnippet(row.text || tokenGloss, 220),
+                canonicalRef: refLabel,
+                strongCodes: extractStrongCodes(tokenStrongs),
+                score: query.bibleRefs.length ? 0.96 : 0.78,
+                matchReasons: [query.bibleRefs.length ? "exact_ref" : query.strongCodes.length ? "strong" : "body"],
+                url: `${libraryBaseUrl}#idioma=${job.ed.language}&edicion=${job.edId}&libro=${job.book}&capitulo=${ch}&inicio=${encodeURIComponent(row.verse)}`,
+                target: { domain: SearchDomain.ORIGINAL_TEXTS, resourceId: job.edId, bookId: job.book, chapter: Number(ch), verseStart: parseInt(row.verse, 10) || null },
+                langTag: job.ed.language === "he" ? "he" : "grc",
+                isPrivate: true,
+              }));
+              facets[job.edId] = (facets[job.edId] || 0) + 1;
+              if (hits.length >= query.limitPerProvider) break;
+            }
+            if (hits.length >= query.limitPerProvider) break;
+          }
+        } catch {
+          scanned++;
+        }
+        if (hits.length >= query.limitPerProvider) break;
+      }
+
+      return finalizeBatch({
+        query,
+        domain: SearchDomain.ORIGINAL_TEXTS,
+        hits,
+        facets,
+        elapsedMs: performance.now() - t0,
+        scannedUnits: scanned,
+        totalUnits: total,
+        forcePartial,
+      });
+    },
+  };
+}
+
+/**
+ * 7. Septuaginta LXX (39 libros, 474.814 registros V3 + `GRK_OT_PLUS`).
+ */
+export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
+  const LXX_READER_KEY = "sn-priv-lxx-reader:v1";
+
+  async function ensureReader() {
+    return indexBuilder.getOrBuild(
+      LXX_READER_KEY,
+      async () => {
+        const key = bridge.docsVault?.sessionKey?.();
+        const L = globalThis.SNTOCOR04LXX;
+        const T = globalThis.SNTO04;
+        if (!key || !L?.openReader || !T) return null;
+        return L.openReader(key, T);
+      },
+      (v) => v == null || typeof v?.book === "function"
+    );
+  }
+
+  return {
+    domain: SearchDomain.LXX,
+    displayName: "Septuaginta LXX",
+    scope: "private",
+    priority: 2,
+    availability() {
+      if (!bridge.isDocsUnlocked()) return ProviderAvailability.REQUIRES_UNLOCK;
+      return bridge.storePresence.lxx ? ProviderAvailability.READY : ProviderAvailability.INDEX_MISSING;
+    },
+    clearCaches() {
+      const r = indexBuilder.get(LXX_READER_KEY);
+      try { r?.close?.(); } catch {}
+      indexBuilder.deleteByPrefix("sn-priv-lxx-");
+    },
+    async execute(query, signal) {
+      const t0 = performance.now();
+      checkAbort(signal);
+      if (!bridge.isDocsUnlocked()) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.LXX, completeness: ResultCompleteness.REQUIRES_UNLOCK, exhausted: false });
+      }
+      if (!bridge.storePresence.lxx) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.LXX, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
+      }
+      const reader = await ensureReader();
+      if (!reader) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.LXX, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
+      }
+      const posTerms = collectPositiveTerms(query);
+      const targetBooks = LXX_BOOKS.filter((b) => {
+        if (!isPlainBookAllowed(b, query)) return false;
+        if (query.bibleRefs.length > 0 && !posTerms.length && !query.requireCompleteForBoolean) {
+          return query.bibleRefs.some((r) => r.bookId === b);
+        }
+        return true;
+      });
+
+      const hits = [];
+      let scanned = 0;
+      let forcePartial = false;
+      for (const book of targetBooks) {
+        if (signal?.aborted) {
+          forcePartial = true;
+          break;
+        }
+        try {
+          const idx = await reader.book(book);
+          scanned++;
+          for (const [coord, recs] of idx.verses.entries()) {
+            const [, ch, vs] = coord.split(".");
+            const forms = recs.map((r) => r.form).join(" ");
+            const strongs = recs.map((r) => r.strong_orig || "").filter(Boolean).join(" ");
+            const morphs = recs.map((r) => r.morph_lxx || r.morph_orig || "").filter(Boolean).join(" ");
+            const meta = recs.map((r) => `${r.lemma || ""} ${r.translit_form || ""} ${r.gloss_es || ""} ${r.lex_meaning_en || ""}`).join(" ");
+            const hay = normalize(`${forms} ${meta} ${strongs} ${morphs}`, SearchLang.AUTO, query.exactDiacritics);
+            if (!evaluateEntry(hay, query, { strongField: strongs, morphField: morphs, bookId: book, chapter: Number(ch), verse: vs })) continue;
+            const refLabel = `${bookName(book)} ${ch}:${vs}`;
+            hits.push(createHit({
+              hitId: `lxx:${coord}`,
+              domain: SearchDomain.LXX,
+              sourceLabel: "Septuaginta LXX",
+              title: `${refLabel} (LXX)`,
+              snippet: clipSnippet(forms, 220),
+              canonicalRef: refLabel,
+              strongCodes: extractStrongCodes(strongs),
+              score: query.bibleRefs.length ? 0.95 : 0.77,
+              matchReasons: [query.bibleRefs.length ? "exact_ref" : "body"],
+              url: `${libraryBaseUrl}#idioma=gr&edicion=GRK_OT_PLUS&libro=${book}&capitulo=${ch}&inicio=${encodeURIComponent(vs)}`,
+              target: { domain: SearchDomain.LXX, resourceId: "GRK_OT_PLUS", bookId: book, chapter: Number(ch), verseStart: parseInt(vs, 10) || null },
+              langTag: "grc",
+              isPrivate: true,
+            }));
+            if (hits.length >= query.limitPerProvider) break;
+          }
+        } catch {
+          scanned++;
+        }
+        if (hits.length >= query.limitPerProvider) break;
+      }
+
+      return finalizeBatch({
+        query,
+        domain: SearchDomain.LXX,
+        hits,
+        elapsedMs: performance.now() - t0,
+        scannedUnits: scanned,
+        totalUnits: targetBooks.length,
+        forcePartial,
+      });
+    },
+  };
+}
+
+/**
+ * 8. Traducciones de textos originales (TAHOT, Hebrew OT+, Greek OT+) sobre `sn-to-08-pilot-private-v1`.
+ */
+export function createPilotTranslationsProvider(bridge, libraryBaseUrl, indexBuilder) {
+  const CACHE_KEY = "sn-priv-pilot:v1";
+
+  async function ensureRows() {
+    return indexBuilder.getOrBuild(
+      CACHE_KEY,
+      async () => {
+        const key = bridge.docsVault?.sessionKey?.();
+        const P = globalThis.SNTO08Pilot;
+        if (!key || !P?.local) return [];
+        const res = await P.local(key, () => {
+          if (!bridge.isDocsUnlocked()) throw new Error("Sesión cerrada.");
+        });
+        const pkg = res?.package;
+        if (!pkg) return [];
+        const out = [];
+        for (const r of pkg.rows || []) {
+          const literal = r.literal || r.literal_es || r.translation || r.text || "";
+          const note = r.reservation || r.note || r.observation || "";
+          const text = `${literal} ${note}`.trim();
+          out.push({
+            id: `${r.edition}:${r.book}.${r.chapter}.${r.verse}`,
+            edition: r.edition,
+            book: r.book,
+            chapter: Number(r.chapter) || null,
+            verse: String(r.verse || ""),
+            literal,
+            normHay: normalize(`${bookName(r.book)} ${r.chapter}:${r.verse} ${r.edition} ${text}`, SearchLang.ES, false),
+          });
+        }
+        return out;
+      },
+      (v) => Array.isArray(v)
+    );
+  }
+
+  return {
+    domain: SearchDomain.PILOT_TRANSLATIONS,
+    displayName: "Traducciones originales",
+    scope: "private",
+    priority: 2,
+    availability() {
+      if (!bridge.isDocsUnlocked()) return ProviderAvailability.REQUIRES_UNLOCK;
+      return bridge.storePresence.pilot ? ProviderAvailability.READY : ProviderAvailability.INDEX_MISSING;
+    },
+    clearCaches: () => indexBuilder.deleteByPrefix("sn-priv-pilot:"),
+    async execute(query, signal) {
+      const t0 = performance.now();
+      checkAbort(signal);
+      if (!bridge.isDocsUnlocked()) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.PILOT_TRANSLATIONS, completeness: ResultCompleteness.REQUIRES_UNLOCK, exhausted: false });
+      }
+      if (!bridge.storePresence.pilot) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.PILOT_TRANSLATIONS, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
+      }
+      const rows = await ensureRows();
+      checkAbort(signal);
+      const posTerms = collectPositiveTerms(query);
+      const hits = [];
+      const facets = {};
+      for (const r of rows) {
+        checkAbort(signal);
+        if (!isPlainBookAllowed(r.book, query)) continue;
+        if (!evaluateEntry(r.normHay, query, { bookId: r.book, chapter: r.chapter, verse: r.verse })) continue;
+        const refLabel = `${bookName(r.book)} ${r.chapter}:${r.verse}`;
+        const lang = r.edition === "GRK_OT_PLUS" ? "gr" : "he";
+        hits.push(createHit({
+          hitId: `pilot:${r.id}`,
+          domain: SearchDomain.PILOT_TRANSLATIONS,
+          sourceLabel: `Traducción · ${r.edition}`,
+          title: `${refLabel} (${r.edition})`,
+          snippet: makeSnippet(r.literal, posTerms, 230),
+          canonicalRef: refLabel,
+          score: query.bibleRefs.length ? 0.94 : 0.76,
+          matchReasons: [query.bibleRefs.length ? "exact_ref" : "body"],
+          url: `${libraryBaseUrl}#idioma=${lang}&edicion=${r.edition}&libro=${r.book}&capitulo=${r.chapter}&inicio=${encodeURIComponent(r.verse)}`,
+          target: { domain: SearchDomain.PILOT_TRANSLATIONS, resourceId: r.edition, bookId: r.book, chapter: r.chapter, verseStart: parseInt(r.verse, 10) || null },
+          langTag: "es",
+          isPrivate: true,
+        }));
+        facets[r.edition] = (facets[r.edition] || 0) + 1;
+      }
+      return finalizeBatch({
+        query,
+        domain: SearchDomain.PILOT_TRANSLATIONS,
+        hits,
+        facets,
+        elapsedMs: performance.now() - t0,
+        scannedUnits: rows.length,
+        totalUnits: rows.length,
+      });
+    },
+  };
+}
