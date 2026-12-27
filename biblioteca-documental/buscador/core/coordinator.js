@@ -392,8 +392,14 @@ export class FederatedSearchCoordinator {
   _buildSnapshot({ query, batches, completedCount, totalProviders, finished, cancelled, timedOut, warnings, elapsedMs, sortMode }) {
     const dedup = new Map();
     const batchObj = {};
+    let rawHitsTotal = 0;
+    let matchedTotal = 0;
+    let pendingUnitsTotal = 0;
     for (const [dom, b] of batches.entries()) {
       batchObj[dom] = b;
+      rawHitsTotal += (b.hits || []).length;
+      matchedTotal += Math.max(b.totalEstimated || 0, (b.hits || []).length);
+      pendingUnitsTotal += b.pendingCount || 0;
       for (const h of b.hits || []) {
         if (!query.filters.includePrivate && h.isPrivate) continue;
         const prev = dedup.get(h.hitId);
@@ -470,6 +476,13 @@ export class FederatedSearchCoordinator {
       query,
       hits: ranked,
       batches: batchObj,
+      reconciliation: {
+        rawHitsTotal,
+        visibleHits: ranked.length,
+        dedupedRemoved: Math.max(0, rawHitsTotal - ranked.length),
+        matchedTotal,
+        pendingUnitsTotal,
+      },
       facetCountsByDomain: countBy(ranked, (h) => h.domain),
       facetCountsBySource: countBy(ranked, (h) => h.sourceLabel),
       completedProviders: completedCount ?? batches.size,

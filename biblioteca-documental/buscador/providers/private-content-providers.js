@@ -34,6 +34,85 @@ function yieldMainThread() {
   return new Promise((resolve) => setTimeout(resolve, 0));
 }
 
+export function querySig(query) {
+  return [
+    query.normalizedText || "",
+    query.filters?.language || "",
+    (query.filters?.bookIds || []).join(","),
+    query.exactDiacritics ? "1" : "0",
+    query.requireCompleteForBoolean ? "1" : "0",
+  ].join("|");
+}
+
+/**
+ * Caché LRU con presupuesto efectivo en BYTES (solo en RAM durante la sesión; se limpia al bloquear).
+ */
+export class ByteBudgetLruCache {
+  constructor(maxBytes = 12 * 1024 * 1024) {
+    this.maxBytes = Math.max(1024, maxBytes);
+    this.currentBytes = 0;
+    this._map = new Map(); // key -> { val, bytes }
+  }
+  get size() {
+    return this._map.size;
+  }
+  get(key) {
+    if (!this._map.has(key)) return undefined;
+    const entry = this._map.get(key);
+    this._map.delete(key);
+    this._map.set(key, entry);
+    return entry.val;
+  }
+  set(key, val, approxBytes = 1024) {
+    const bytes = Math.max(1, Math.round(approxBytes));
+    if (this._map.has(key)) {
+      this.currentBytes -= this._map.get(key).bytes;
+      this._map.delete(key);
+    }
+    this._map.set(key, { val, bytes });
+    this.currentBytes += bytes;
+    while (this.currentBytes > this.maxBytes && this._map.size > 1) {
+      const oldestKey = this._map.keys().next().value;
+      const oldest = this._map.get(oldestKey);
+      this.currentBytes -= oldest.bytes;
+      this._map.delete(oldestKey);
+    }
+  }
+  clear() {
+    this._map.clear();
+    this.currentBytes = 0;
+  }
+}
+
+/**
+ * Cursor reanudable sin duplicados para que «Continuar pendientes» avance desde la última unidad procesada.
+ */
+export class ResumableCursor {
+  constructor() {
+    this.reset("");
+  }
+  reset(sig = "") {
+    this.sig = sig;
+    this.nextIdx = 0;
+    this.hits = [];
+    this.hitIds = new Set();
+    this.facets = {};
+    this.jfbDone = false;
+  }
+  prepare(query) {
+    const sig = querySig(query);
+    if (!query.resume || this.sig !== sig) this.reset(sig);
+    return this;
+  }
+  pushHit(hit, facetKey = null) {
+    if (!hit || this.hitIds.has(hit.hitId)) return false;
+    this.hitIds.add(hit.hitId);
+    this.hits.push(hit);
+    if (facetKey) this.facets[facetKey] = (this.facets[facetKey] || 0) + 1;
+    return true;
+  }
+}
+
 /**
  * Caché LRU acotada en memoria (solo durante la sesión autorizada; se limpia al bloquear).
  */
@@ -602,7 +681,8 @@ export function createStudyCommentsProvider(bridge, libraryBaseUrl, indexBuilder
   const JFB_KEY = "sn-priv-study-jfb:v1";
   const GUZIK_ZIP_KEY = "sn-priv-study-guzik:v1";
   const EXP_ZIP_KEY = "sn-priv-study-exp:v1";
-  const zipChapterCache = new BoundedLruCache(180);
+  const zipChapterCache = new ByteBudgetLruCache(6 * 1024 * 1024);
+  const cursor = new ResumableCursor();
 
   async function ensureJfb() {
     return indexBuilder.getOrBuild(
@@ -710,9 +790,10 @@ export function createStudyCommentsProvider(bridge, libraryBaseUrl, indexBuilder
     },
     clearCaches() {
       zipChapterCache.clear();
+      cursor.reset("");
       indexBuilder.deleteByPrefix("sn-priv-study-");
     },
-    async execute(query, signal) {
+    async execute(query, signal, onProgress) {
       const t0 = performance.now();
       checkAbort(signal);
       if (!bridge.isDocsUnlocked()) {
@@ -723,25 +804,18 @@ export function createStudyCommentsProvider(bridge, libraryBaseUrl, indexBuilder
         return createBatch({ queryId: query.queryId, domain: SearchDomain.STUDY_COMMENTS, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
       }
 
+      cursor.prepare(query);
       const posTerms = collectPositiveTerms(query);
-      const hits = [];
-      const facets = { "Jamieson-Fausset-Brown": 0, "David Guzik": 0, "Expositor": 0 };
-      let scanned = 0;
-      let total = 0;
-
-      // 1) JFB
-      if (bridge.storePresence.study) {
-        const jfbRows = await ensureJfb();
-        total += jfbRows.length;
+      const jfbRows = bridge.storePresence.study ? await ensureJfb() : [];
+      if (!cursor.jfbDone) {
         for (const r of jfbRows) {
           checkAbort(signal);
-          scanned++;
           if (!isPlainBookAllowed(r.bookId, query)) continue;
           if (!evaluateEntry(r.normHay, query, { bookId: r.bookId, chapter: r.chapter, verse: r.verse })) continue;
           const url = r.bookId
             ? `${libraryBaseUrl}estudio/#obra=jfb&libro=${r.bookId}&capitulo=${r.chapter}`
             : `${libraryBaseUrl}estudio/#obra=jfb`;
-          hits.push(createHit({
+          cursor.pushHit(createHit({
             hitId: `study:${r.id}`,
             domain: SearchDomain.STUDY_COMMENTS,
             sourceLabel: "Jamieson-Fausset-Brown",
@@ -754,60 +828,62 @@ export function createStudyCommentsProvider(bridge, libraryBaseUrl, indexBuilder
             target: { domain: SearchDomain.STUDY_COMMENTS, resourceId: r.id, bookId: r.bookId || null, chapter: r.chapter, verseStart: r.verse },
             langTag: "es",
             isPrivate: true,
-          }));
-          facets["Jamieson-Fausset-Brown"]++;
+          }), "Jamieson-Fausset-Brown");
         }
+        cursor.jfbDone = true;
       }
 
-      // 2) David Guzik & 3) Expositor (ZIP de capítulos JSON con enrutamiento por libro/capítulo)
+      // Lista plana reanudable de capítulos Guzik + Expositor
       const zipSpecs = [
         { active: bridge.storePresence.guzik, key: GUZIK_ZIP_KEY, db: "sn-bda-guzik-privado-v1", helper: globalThis.SNGuzikPrivate, label: "David Guzik", work: "guzik", isExp: false },
         { active: bridge.storePresence.expositor, key: EXP_ZIP_KEY, db: "sn-bda-expositor-privado-v1", helper: globalThis.SNExpositorPrivate, label: "Expositor", work: "expositor", isExp: true },
       ];
-      const budgetMs = query.sliceBudgetMs ?? 4000;
-      let forcePartial = false;
+      const zipJobs = [];
       for (const spec of zipSpecs) {
         if (!spec.active) continue;
         const zip = await ensureZip(spec.key, spec.db, spec.helper);
         if (!zip) continue;
-        const chapterPaths = [...zip.entries.keys()].filter((p) => p.startsWith("capitulos/") && p.endsWith(".json"));
-        const targetPaths = chapterPaths.filter((p) => {
-          const m = /^capitulos\/([A-Z0-9]{3})\/[A-Z0-9]{3}_(\d{3})(?:_(\d{3}))?\.json$/i.exec(p);
-          if (!m) return false;
+        for (const cp of zip.entries.keys()) {
+          if (!cp.startsWith("capitulos/") || !cp.endsWith(".json")) continue;
+          const m = /^capitulos\/([A-Z0-9]{3})\/[A-Z0-9]{3}_(\d{3})(?:_(\d{3}))?\.json$/i.exec(cp);
+          if (!m) continue;
           const b = m[1].toUpperCase();
           const c1 = parseInt(m[2], 10);
           const c2 = m[3] ? parseInt(m[3], 10) : c1;
-          if (!isPlainBookAllowed(b, query)) return false;
+          if (!isPlainBookAllowed(b, query)) continue;
           if (query.bibleRefs.length > 0 && !posTerms.length && !query.requireCompleteForBoolean) {
-            return query.bibleRefs.some((r) => r.bookId === b && r.chapter >= c1 && r.chapter <= c2);
+            if (!query.bibleRefs.some((r) => r.bookId === b && r.chapter >= c1 && r.chapter <= c2)) continue;
           }
-          return true;
-        });
-        total += targetPaths.length;
-        for (const cp of targetPaths) {
-          if (signal?.aborted) { forcePartial = true; break; }
-          scanned++;
-          if (scanned % 25 === 0) await yieldMainThread();
-          const m = /^capitulos\/([A-Z0-9]{3})\/[A-Z0-9]{3}_(\d{3})(?:_(\d{3}))?\.json$/i.exec(cp);
-          const b = m[1].toUpperCase();
-          const c1 = parseInt(m[2], 10);
-          const cKey = `${spec.work}:${cp}`;
-          let cached = zipChapterCache.get(cKey);
-          if (!cached) {
-            let obj = null;
-            try {
-              obj = JSON.parse(DEC.decode(await zip.get(cp)));
-            } catch {
-              continue;
-            }
-            const text = extractZipChapterText(obj, spec.isExp);
-            cached = { text, norm: normalize(`${bookName(b)} ${c1} ${text}`, SearchLang.ES, false) };
-            zipChapterCache.set(cKey, cached);
+          zipJobs.push({ spec, zip, cp, b, c1 });
+        }
+      }
+
+      const totalUnits = jfbRows.length + zipJobs.length;
+      const budgetMs = query.sliceBudgetMs ?? 4000;
+      let forcePartial = false;
+      let j = cursor.nextIdx;
+      while (j < zipJobs.length) {
+        if (signal?.aborted) { forcePartial = true; break; }
+        if (j > cursor.nextIdx && (j - cursor.nextIdx) % 20 === 0) await yieldMainThread();
+        const { spec, zip, cp, b, c1 } = zipJobs[j++];
+        const cKey = `${spec.work}:${cp}`;
+        let cached = zipChapterCache.get(cKey);
+        if (!cached) {
+          let obj = null;
+          try {
+            obj = JSON.parse(DEC.decode(await zip.get(cp)));
+          } catch {
+            continue;
           }
-          const { text, norm } = cached;
-          if (!evaluateEntry(norm, query, { bookId: b, chapter: c1 })) continue;
+          const text = extractZipChapterText(obj, spec.isExp);
+          const norm = normalize(`${bookName(b)} ${c1} ${text}`, SearchLang.ES, false);
+          cached = { text, norm };
+          zipChapterCache.set(cKey, cached, (text.length + norm.length) * 2 + 64);
+        }
+        const { text, norm } = cached;
+        if (evaluateEntry(norm, query, { bookId: b, chapter: c1 })) {
           const refLabel = `${bookName(b)} ${c1}`;
-          hits.push(createHit({
+          cursor.pushHit(createHit({
             hitId: `study:${spec.work}:${b}.${c1}`,
             domain: SearchDomain.STUDY_COMMENTS,
             sourceLabel: spec.label,
@@ -820,22 +896,36 @@ export function createStudyCommentsProvider(bridge, libraryBaseUrl, indexBuilder
             target: { domain: SearchDomain.STUDY_COMMENTS, resourceId: `${spec.work}:${b}.${c1}`, bookId: b, chapter: c1 },
             langTag: "es",
             isPrivate: true,
-          }));
-          facets[spec.label]++;
-          if (hits.length >= query.limitPerProvider) { forcePartial = true; break; }
-          if (budgetMs > 0 && performance.now() - t0 > budgetMs) { forcePartial = true; break; }
+          }), spec.label);
         }
-        if (forcePartial) break;
+        if (typeof onProgress === "function" && j % 60 === 0) {
+          onProgress(finalizeBatch({
+            query,
+            domain: SearchDomain.STUDY_COMMENTS,
+            hits: [...cursor.hits],
+            facets: { ...cursor.facets },
+            elapsedMs: performance.now() - t0,
+            scannedUnits: jfbRows.length + j,
+            totalUnits,
+            forcePartial: true,
+          }));
+        }
+        if (budgetMs > 0 && performance.now() - t0 > budgetMs && j < zipJobs.length) {
+          forcePartial = true;
+          break;
+        }
       }
+      cursor.nextIdx = j;
+      if (j < zipJobs.length) forcePartial = true;
 
       return finalizeBatch({
         query,
         domain: SearchDomain.STUDY_COMMENTS,
-        hits,
-        facets,
+        hits: [...cursor.hits],
+        facets: { ...cursor.facets },
         elapsedMs: performance.now() - t0,
-        scannedUnits: scanned,
-        totalUnits: total,
+        scannedUnits: jfbRows.length + j,
+        totalUnits,
         forcePartial,
       });
     },
@@ -973,6 +1063,9 @@ export function createHistoryProvider(bridge, libraryBaseUrl, indexBuilder) {
  */
 export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) {
   const OPEN_KEY = "sn-priv-il-open:v1";
+  const cursor = new ResumableCursor();
+  // Índice ligero en RAM (solo Strong por archivo, ~100 KB máx. para 188 archivos; se limpia al bloquear)
+  const strongIndex = new Map();
 
   async function ensureOpened() {
     return indexBuilder.getOrBuild(
@@ -986,22 +1079,25 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
         if (!blob) return null;
         const opened = await P.open(key, blob);
         let byCoord = null;
-        let rows = null;
+        let firstCoordByFile = new Map();
         if (C?.unseal) {
           const sealed = await idbGetReadOnly("sn-bda-interlineal-indice-v1", "catalog", `${opened.m.id}|09.3-index-3`);
           if (sealed) {
-            rows = await C.unseal(key, `${opened.m.id}|09.3-index-3`, sealed);
+            const rows = await C.unseal(key, `${opened.m.id}|09.3-index-3`, sealed);
             byCoord = new Map();
             for (const r of rows || []) {
+              if (!firstCoordByFile.has(r.file) && r.coords?.length) {
+                firstCoordByFile.set(r.file, r.coords[0]);
+              }
               for (const co of r.coords || []) {
                 const list = byCoord.get(co) || [];
-                list.push(r);
+                list.push(r.file);
                 byCoord.set(co, list);
               }
             }
           }
         }
-        return { blob, opened, rows, byCoord };
+        return { blob, opened, byCoord, firstCoordByFile };
       },
       (v) => v == null || Boolean(v?.opened?.m?.files?.length)
     );
@@ -1016,8 +1112,12 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
       if (!bridge.isDocsUnlocked()) return ProviderAvailability.REQUIRES_UNLOCK;
       return bridge.storePresence.interlinear ? ProviderAvailability.READY : ProviderAvailability.INDEX_MISSING;
     },
-    clearCaches: () => indexBuilder.deleteByPrefix("sn-priv-il-"),
-    async execute(query, signal) {
+    clearCaches() {
+      cursor.reset("");
+      strongIndex.clear();
+      indexBuilder.deleteByPrefix("sn-priv-il-");
+    },
+    async execute(query, signal, onProgress) {
       const t0 = performance.now();
       checkAbort(signal);
       if (!bridge.isDocsUnlocked()) {
@@ -1033,19 +1133,18 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
         return createBatch({ queryId: query.queryId, domain: SearchDomain.INTERLINEAR, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
       }
 
+      cursor.prepare(query);
       const posTerms = collectPositiveTerms(query);
-      const hits = [];
       const totalFiles = state.opened.m.files.length;
       const targetFiles = new Set();
 
-      // Enrutamiento rápido si la consulta indica versículos exactos y el catálogo existe
       if (state.byCoord && query.bibleRefs.length > 0 && !posTerms.length && !query.requireCompleteForBoolean) {
         for (const ref of query.bibleRefs) {
           const v1 = ref.verseStart ?? 1;
           const v2 = ref.verseEnd ?? v1;
           for (let v = v1; v <= Math.min(v2, v1 + 30); v++) {
             const list = state.byCoord.get(`${ref.bookId}.${ref.chapter}.${v}`);
-            if (list) for (const r of list) targetFiles.add(r.file);
+            if (list) for (const fi of list) targetFiles.add(fi);
           }
         }
       }
@@ -1054,61 +1153,85 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
         : Array.from({ length: totalFiles }, (_, i) => i);
 
       const budgetMs = query.sliceBudgetMs ?? 3500;
-      let scanned = 0;
       let forcePartial = false;
-      for (const fi of fileList) {
-        if (signal?.aborted) {
-          forcePartial = true;
-          break;
+      let pos = cursor.nextIdx;
+      const qStrongs = query.strongCodes;
+      while (pos < fileList.length) {
+        if (signal?.aborted) { forcePartial = true; break; }
+        if (pos > cursor.nextIdx && (pos - cursor.nextIdx) % 3 === 0) await yieldMainThread();
+        const fi = fileList[pos++];
+        // Salto rápido por índice compacto Strong ya aprendido en sesión
+        if (qStrongs.length && !posTerms.length && !query.requireCompleteForBoolean && strongIndex.has(fi)) {
+          const cachedSet = strongIndex.get(fi);
+          if (!qStrongs.every((c) => cachedSet.has(c.toUpperCase()))) continue;
         }
-        if (scanned > 0 && scanned % 4 === 0) await yieldMainThread();
         const fMeta = state.opened.m.files[fi];
         let rawBytes = null;
         try {
           rawBytes = await P.original(key, state.blob, state.opened, fi);
-          scanned++;
           const text = stripHtmlText(DEC.decode(rawBytes));
+          if (!strongIndex.has(fi)) {
+            const foundSet = new Set();
+            const re = /\b([HG])0*(\d{1,4})\b/gi;
+            let sm;
+            while ((sm = re.exec(text))) foundSet.add(sm[1].toUpperCase() + Number(sm[2]));
+            strongIndex.set(fi, foundSet);
+          }
           const norm = normalize(text, SearchLang.AUTO, false);
-          if (!evaluateEntry(norm, query)) continue;
-          const fileCoords = state.rows?.find((r) => r.file === fi && r.coords?.length)?.coords?.[0] || "";
-          const [b, ch, vs] = fileCoords ? fileCoords.split(".") : ["", "", ""];
-          if (!isPlainBookAllowed(b, query)) continue;
-          const url = fileCoords
-            ? `${libraryBaseUrl}interlineal/consulta-0965.html?v=ui9-opt2#pasaje=${encodeURIComponent(fileCoords)}`
-            : `${libraryBaseUrl}interlineal/consulta-0965.html?v=ui9-opt2`;
-          hits.push(createHit({
-            hitId: `il:${fi}:${fileCoords || fMeta.name}`,
-            domain: SearchDomain.INTERLINEAR,
-            sourceLabel: "Interlineal LBLA",
-            title: fileCoords ? `${bookName(b)} ${ch}:${vs} · ${fMeta.name}` : fMeta.name,
-            snippet: makeSnippet(text, posTerms, 230),
-            canonicalRef: fileCoords ? `${bookName(b)} ${ch}:${vs}` : null,
-            strongCodes: extractStrongCodes(text),
-            score: query.bibleRefs.length ? 0.94 : 0.75,
-            matchReasons: [query.bibleRefs.length ? "exact_ref" : "body"],
-            url,
-            target: { domain: SearchDomain.INTERLINEAR, resourceId: fMeta.name, bookId: b || null, chapter: ch ? Number(ch) : null, verseStart: vs ? Number(vs) : null },
-            langTag: "es",
-            isPrivate: true,
-          }));
-          if (hits.length >= query.limitPerProvider) { forcePartial = true; break; }
-          if (budgetMs > 0 && performance.now() - t0 > budgetMs && scanned < fileList.length) {
+          if (evaluateEntry(norm, query)) {
+            const fileCoords = state.firstCoordByFile?.get(fi) || "";
+            const [b, ch, vs] = fileCoords ? fileCoords.split(".") : ["", "", ""];
+            if (isPlainBookAllowed(b, query)) {
+              const url = fileCoords
+                ? `${libraryBaseUrl}interlineal/consulta-0965.html?v=ui9-opt2#pasaje=${encodeURIComponent(fileCoords)}`
+                : `${libraryBaseUrl}interlineal/consulta-0965.html?v=ui9-opt2`;
+              cursor.pushHit(createHit({
+                hitId: `il:${fi}:${fileCoords || fMeta.name}`,
+                domain: SearchDomain.INTERLINEAR,
+                sourceLabel: "Interlineal LBLA",
+                title: fileCoords ? `${bookName(b)} ${ch}:${vs} · ${fMeta.name}` : fMeta.name,
+                snippet: makeSnippet(text, posTerms, 230),
+                canonicalRef: fileCoords ? `${bookName(b)} ${ch}:${vs}` : null,
+                strongCodes: extractStrongCodes(text),
+                score: query.bibleRefs.length ? 0.94 : 0.75,
+                matchReasons: [query.bibleRefs.length ? "exact_ref" : "body"],
+                url,
+                target: { domain: SearchDomain.INTERLINEAR, resourceId: fMeta.name, bookId: b || null, chapter: ch ? Number(ch) : null, verseStart: vs ? Number(vs) : null },
+                langTag: "es",
+                isPrivate: true,
+              }));
+            }
+          }
+          if (typeof onProgress === "function" && (pos - cursor.nextIdx) % 4 === 0 && cursor.hits.length) {
+            onProgress(finalizeBatch({
+              query,
+              domain: SearchDomain.INTERLINEAR,
+              hits: [...cursor.hits],
+              elapsedMs: performance.now() - t0,
+              scannedUnits: pos,
+              totalUnits: fileList.length,
+              forcePartial: true,
+            }));
+          }
+          if (budgetMs > 0 && performance.now() - t0 > budgetMs && pos < fileList.length) {
             forcePartial = true;
             break;
           }
         } catch {
-          scanned++;
+          // continúa al siguiente archivo sin abortar todo el corpus
         } finally {
           rawBytes?.fill?.(0);
         }
       }
+      cursor.nextIdx = pos;
+      if (pos < fileList.length) forcePartial = true;
 
       return finalizeBatch({
         query,
         domain: SearchDomain.INTERLINEAR,
-        hits,
+        hits: [...cursor.hits],
         elapsedMs: performance.now() - t0,
-        scannedUnits: scanned,
+        scannedUnits: pos,
         totalUnits: fileList.length,
         forcePartial,
       });
@@ -1120,21 +1243,8 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
  * 6. Textos originales (las cinco ediciones: `TAHOT`, `HEB_OT_PLUS`, `GRK_OT_PLUS`, `TAGNT`, `GRK_NT_WH_PLUS`) sobre `sn-to-04-originales-v1`.
  */
 export function createOriginalTextsProvider(bridge, libraryBaseUrl, indexBuilder) {
-  const READER_KEY = "sn-priv-orig-reader:v1";
-  const origBookCache = new BoundedLruCache(24);
-
-  async function ensureReader() {
-    return indexBuilder.getOrBuild(
-      READER_KEY,
-      async () => {
-        const key = bridge.docsVault?.sessionKey?.();
-        const T = globalThis.SNTO04;
-        if (!key || !T?.openReader) return null;
-        return T.openReader(key);
-      },
-      (v) => v == null || typeof v?.json === "function"
-    );
-  }
+  const origBookCache = new ByteBudgetLruCache(12 * 1024 * 1024);
+  const cursor = new ResumableCursor();
 
   return {
     domain: SearchDomain.ORIGINAL_TEXTS,
@@ -1147,11 +1257,10 @@ export function createOriginalTextsProvider(bridge, libraryBaseUrl, indexBuilder
     },
     clearCaches() {
       origBookCache.clear();
-      const r = indexBuilder.get(READER_KEY);
-      try { r?.close?.(); } catch {}
+      cursor.reset("");
       indexBuilder.deleteByPrefix("sn-priv-orig-");
     },
-    async execute(query, signal) {
+    async execute(query, signal, onProgress) {
       const t0 = performance.now();
       checkAbort(signal);
       if (!bridge.isDocsUnlocked()) {
@@ -1160,19 +1269,15 @@ export function createOriginalTextsProvider(bridge, libraryBaseUrl, indexBuilder
       if (!bridge.storePresence.originals) {
         return createBatch({ queryId: query.queryId, domain: SearchDomain.ORIGINAL_TEXTS, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
       }
-      const reader = await ensureReader();
+      const key = bridge.docsVault?.sessionKey?.();
+      const T = globalThis.SNTO04;
       const M = globalThis.SNTO05;
-      if (!reader || !M?.load || !M?.edition) {
+      if (!key || !T?.openReader || !M?.load || !M?.edition) {
         return createBatch({ queryId: query.queryId, domain: SearchDomain.ORIGINAL_TEXTS, completeness: ResultCompleteness.ERROR, exhausted: false, warning: "Lector de textos originales no cargado." });
       }
 
+      cursor.prepare(query);
       const posTerms = collectPositiveTerms(query);
-      const hits = [];
-      const facets = {};
-      let scanned = 0;
-      let total = 0;
-      let forcePartial = false;
-
       const jobs = [];
       for (const edId of ORIGINAL_EDITIONS) {
         const ed = M.edition(edId);
@@ -1187,70 +1292,95 @@ export function createOriginalTextsProvider(bridge, libraryBaseUrl, indexBuilder
           jobs.push({ edId, ed, book });
         }
       }
-      total = jobs.length;
 
       const budgetMs = query.sliceBudgetMs ?? 3500;
-      for (const job of jobs) {
-        if (signal?.aborted) {
-          forcePartial = true;
-          break;
-        }
-        if (scanned > 0 && scanned % 2 === 0) await yieldMainThread();
-        try {
-          const bkKey = `${job.edId}:${job.book}`;
-          let data = origBookCache.get(bkKey);
-          if (!data) {
-            data = await M.load(reader, job.edId, job.book);
-            origBookCache.set(bkKey, data);
-          }
-          scanned++;
-          for (const [ch, rows] of data.chapters.entries()) {
-            for (const row of rows) {
-              if (row.omitted) continue;
-              const tokenStrongs = (row.tokens || []).map((t) => t?.strong || t?.strong_orig || "").filter(Boolean).join(" ");
-              const tokenMorph = (row.tokens || []).map((t) => t?.morph || t?.morphology || t?.morph_orig || "").filter(Boolean).join(" ");
-              const tokenGloss = (row.tokens || []).map((t) => t?.gloss || t?.gloss_es || t?.lemma || t?.translit || "").filter(Boolean).join(" ");
-              const hay = normalize(`${row.text} ${tokenGloss} ${tokenStrongs} ${tokenMorph}`, SearchLang.AUTO, query.exactDiacritics);
-              if (!evaluateEntry(hay, query, { strongField: tokenStrongs, morphField: tokenMorph, bookId: job.book, chapter: Number(ch), verse: row.verse })) continue;
-              const refLabel = `${bookName(job.book)} ${ch}:${row.verse}`;
-              hits.push(createHit({
-                hitId: `orig:${job.edId}:${job.book}.${ch}.${row.verse}`,
+      let forcePartial = false;
+      let pos = cursor.nextIdx;
+      // Abre el lector solo durante la pasada y lo cierra en `finally` (libera ~96 MB de RAM inmediatamente)
+      const reader = await T.openReader(key);
+      if (!reader) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.ORIGINAL_TEXTS, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
+      }
+      try {
+        while (pos < jobs.length) {
+          if (signal?.aborted) { forcePartial = true; break; }
+          if (pos > cursor.nextIdx && (pos - cursor.nextIdx) % 2 === 0) await yieldMainThread();
+          const job = jobs[pos++];
+          try {
+            const bkKey = `${job.edId}:${job.book}`;
+            let compact = origBookCache.get(bkKey);
+            if (!compact) {
+              const data = await M.load(reader, job.edId, job.book);
+              compact = [];
+              let approx = 0;
+              for (const [ch, rows] of data.chapters.entries()) {
+                for (const row of rows) {
+                  if (row.omitted) continue;
+                  const tokenStrongs = (row.tokens || []).map((t) => t?.strong || t?.strong_orig || "").filter(Boolean).join(" ");
+                  const tokenMorph = (row.tokens || []).map((t) => t?.morph || t?.morphology || t?.morph_orig || "").filter(Boolean).join(" ");
+                  const tokenGloss = (row.tokens || []).map((t) => t?.gloss || t?.gloss_es || t?.lemma || t?.translit || "").filter(Boolean).join(" ");
+                  const text = row.text || tokenGloss;
+                  const hay = normalize(`${row.text} ${tokenGloss} ${tokenStrongs} ${tokenMorph}`, SearchLang.AUTO, false);
+                  approx += (text.length + hay.length + tokenStrongs.length + tokenMorph.length) * 2 + 64;
+                  compact.push({ ch: Number(ch), chStr: String(ch), verse: row.verse, text, tokenStrongs, tokenMorph, hay });
+                }
+              }
+              origBookCache.set(bkKey, compact, approx);
+            }
+            for (const row of compact) {
+              const hay = query.exactDiacritics ? normalize(`${row.text} ${row.tokenStrongs} ${row.tokenMorph}`, SearchLang.AUTO, true) : row.hay;
+              if (!evaluateEntry(hay, query, { strongField: row.tokenStrongs, morphField: row.tokenMorph, bookId: job.book, chapter: row.ch, verse: row.verse })) continue;
+              const refLabel = `${bookName(job.book)} ${row.chStr}:${row.verse}`;
+              cursor.pushHit(createHit({
+                hitId: `orig:${job.edId}:${job.book}.${row.chStr}.${row.verse}`,
                 domain: SearchDomain.ORIGINAL_TEXTS,
                 sourceLabel: job.edId,
                 title: `${refLabel} (${job.edId})`,
-                snippet: clipSnippet(row.text || tokenGloss, 220),
+                snippet: clipSnippet(row.text, 220),
                 canonicalRef: refLabel,
-                strongCodes: extractStrongCodes(tokenStrongs),
+                strongCodes: extractStrongCodes(row.tokenStrongs),
                 score: query.bibleRefs.length ? 0.96 : 0.78,
                 matchReasons: [query.bibleRefs.length ? "exact_ref" : query.strongCodes.length ? "strong" : "body"],
-                url: `${libraryBaseUrl}#idioma=${job.ed.language}&edicion=${job.edId}&libro=${job.book}&capitulo=${ch}&inicio=${encodeURIComponent(row.verse)}`,
-                target: { domain: SearchDomain.ORIGINAL_TEXTS, resourceId: job.edId, bookId: job.book, chapter: Number(ch), verseStart: parseInt(row.verse, 10) || null },
+                url: `${libraryBaseUrl}#idioma=${job.ed.language}&edicion=${job.edId}&libro=${job.book}&capitulo=${row.chStr}&inicio=${encodeURIComponent(row.verse)}`,
+                target: { domain: SearchDomain.ORIGINAL_TEXTS, resourceId: job.edId, bookId: job.book, chapter: row.ch, verseStart: parseInt(row.verse, 10) || null },
                 langTag: job.ed.language === "he" ? "he" : "grc",
                 isPrivate: true,
-              }));
-              facets[job.edId] = (facets[job.edId] || 0) + 1;
-              if (hits.length >= query.limitPerProvider) { forcePartial = true; break; }
+              }), job.edId);
             }
-            if (forcePartial || hits.length >= query.limitPerProvider) break;
+          } catch {
+            // continúa al siguiente libro
           }
-        } catch {
-          scanned++;
+          if (typeof onProgress === "function" && (pos - cursor.nextIdx) % 4 === 0 && cursor.hits.length) {
+            onProgress(finalizeBatch({
+              query,
+              domain: SearchDomain.ORIGINAL_TEXTS,
+              hits: [...cursor.hits],
+              facets: { ...cursor.facets },
+              elapsedMs: performance.now() - t0,
+              scannedUnits: pos,
+              totalUnits: jobs.length,
+              forcePartial: true,
+            }));
+          }
+          if (budgetMs > 0 && performance.now() - t0 > budgetMs && pos < jobs.length) {
+            forcePartial = true;
+            break;
+          }
         }
-        if (forcePartial || hits.length >= query.limitPerProvider) break;
-        if (budgetMs > 0 && performance.now() - t0 > budgetMs && scanned < total) {
-          forcePartial = true;
-          break;
-        }
+      } finally {
+        try { reader.close?.(); } catch {}
       }
+      cursor.nextIdx = pos;
+      if (pos < jobs.length) forcePartial = true;
 
       return finalizeBatch({
         query,
         domain: SearchDomain.ORIGINAL_TEXTS,
-        hits,
-        facets,
+        hits: [...cursor.hits],
+        facets: { ...cursor.facets },
         elapsedMs: performance.now() - t0,
-        scannedUnits: scanned,
-        totalUnits: total,
+        scannedUnits: pos,
+        totalUnits: jobs.length,
         forcePartial,
       });
     },
@@ -1261,22 +1391,8 @@ export function createOriginalTextsProvider(bridge, libraryBaseUrl, indexBuilder
  * 7. Septuaginta LXX (39 libros, 474.814 registros V3 + `GRK_OT_PLUS`).
  */
 export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
-  const LXX_READER_KEY = "sn-priv-lxx-reader:v1";
-  const lxxBookCache = new BoundedLruCache(12);
-
-  async function ensureReader() {
-    return indexBuilder.getOrBuild(
-      LXX_READER_KEY,
-      async () => {
-        const key = bridge.docsVault?.sessionKey?.();
-        const L = globalThis.SNTOCOR04LXX;
-        const T = globalThis.SNTO04;
-        if (!key || !L?.openReader || !T) return null;
-        return L.openReader(key, T);
-      },
-      (v) => v == null || typeof v?.book === "function"
-    );
-  }
+  const lxxBookCache = new ByteBudgetLruCache(8 * 1024 * 1024);
+  const cursor = new ResumableCursor();
 
   return {
     domain: SearchDomain.LXX,
@@ -1289,11 +1405,10 @@ export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
     },
     clearCaches() {
       lxxBookCache.clear();
-      const r = indexBuilder.get(LXX_READER_KEY);
-      try { r?.close?.(); } catch {}
+      cursor.reset("");
       indexBuilder.deleteByPrefix("sn-priv-lxx-");
     },
-    async execute(query, signal) {
+    async execute(query, signal, onProgress) {
       const t0 = performance.now();
       checkAbort(signal);
       if (!bridge.isDocsUnlocked()) {
@@ -1302,10 +1417,14 @@ export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
       if (!bridge.storePresence.lxx) {
         return createBatch({ queryId: query.queryId, domain: SearchDomain.LXX, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
       }
-      const reader = await ensureReader();
-      if (!reader) {
+      const key = bridge.docsVault?.sessionKey?.();
+      const L = globalThis.SNTOCOR04LXX;
+      const T = globalThis.SNTO04;
+      if (!key || !L?.openReader || !T) {
         return createBatch({ queryId: query.queryId, domain: SearchDomain.LXX, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
       }
+
+      cursor.prepare(query);
       const posTerms = collectPositiveTerms(query);
       const targetBooks = LXX_BOOKS.filter((b) => {
         if (!isPlainBookAllowed(b, query)) return false;
@@ -1316,64 +1435,87 @@ export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
       });
 
       const budgetMs = query.sliceBudgetMs ?? 3500;
-      const hits = [];
-      let scanned = 0;
       let forcePartial = false;
-      for (const book of targetBooks) {
-        if (signal?.aborted) {
-          forcePartial = true;
-          break;
-        }
-        if (scanned > 0 && scanned % 2 === 0) await yieldMainThread();
-        try {
-          let idx = lxxBookCache.get(book);
-          if (!idx) {
-            idx = await reader.book(book);
-            lxxBookCache.set(book, idx);
-          }
-          scanned++;
-          for (const [coord, recs] of idx.verses.entries()) {
-            const [, ch, vs] = coord.split(".");
-            const forms = recs.map((r) => r.form).join(" ");
-            const strongs = recs.map((r) => r.strong_orig || "").filter(Boolean).join(" ");
-            const morphs = recs.map((r) => r.morph_lxx || r.morph_orig || "").filter(Boolean).join(" ");
-            const meta = recs.map((r) => `${r.lemma || ""} ${r.translit_form || ""} ${r.gloss_es || ""} ${r.lex_meaning_en || ""}`).join(" ");
-            const hay = normalize(`${forms} ${meta} ${strongs} ${morphs}`, SearchLang.AUTO, query.exactDiacritics);
-            if (!evaluateEntry(hay, query, { strongField: strongs, morphField: morphs, bookId: book, chapter: Number(ch), verse: vs })) continue;
-            const refLabel = `${bookName(book)} ${ch}:${vs}`;
-            hits.push(createHit({
-              hitId: `lxx:${coord}`,
-              domain: SearchDomain.LXX,
-              sourceLabel: "Septuaginta LXX",
-              title: `${refLabel} (LXX)`,
-              snippet: clipSnippet(forms, 220),
-              canonicalRef: refLabel,
-              strongCodes: extractStrongCodes(strongs),
-              score: query.bibleRefs.length ? 0.95 : 0.77,
-              matchReasons: [query.bibleRefs.length ? "exact_ref" : "body"],
-              url: `${libraryBaseUrl}#idioma=gr&edicion=GRK_OT_PLUS&libro=${book}&capitulo=${ch}&inicio=${encodeURIComponent(vs)}`,
-              target: { domain: SearchDomain.LXX, resourceId: "GRK_OT_PLUS", bookId: book, chapter: Number(ch), verseStart: parseInt(vs, 10) || null },
-              langTag: "grc",
-              isPrivate: true,
-            }));
-            if (hits.length >= query.limitPerProvider) { forcePartial = true; break; }
-          }
-        } catch {
-          scanned++;
-        }
-        if (forcePartial || hits.length >= query.limitPerProvider) break;
-        if (budgetMs > 0 && performance.now() - t0 > budgetMs && scanned < targetBooks.length) {
-          forcePartial = true;
-          break;
-        }
+      let pos = cursor.nextIdx;
+      // Abre el lector solo durante la pasada y lo cierra en `finally` (libera ~96 MB de RAM inmediatamente)
+      const reader = await L.openReader(key, T);
+      if (!reader) {
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.LXX, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
       }
+      try {
+        while (pos < targetBooks.length) {
+          if (signal?.aborted) { forcePartial = true; break; }
+          if (pos > cursor.nextIdx && (pos - cursor.nextIdx) % 2 === 0) await yieldMainThread();
+          const book = targetBooks[pos++];
+          try {
+            let compact = lxxBookCache.get(book);
+            if (!compact) {
+              const idx = await reader.book(book);
+              compact = [];
+              let approx = 0;
+              for (const [coord, recs] of idx.verses.entries()) {
+                const [, ch, vs] = coord.split(".");
+                const forms = recs.map((r) => r.form).join(" ");
+                const strongs = recs.map((r) => r.strong_orig || "").filter(Boolean).join(" ");
+                const morphs = recs.map((r) => r.morph_lxx || r.morph_orig || "").filter(Boolean).join(" ");
+                const meta = recs.map((r) => `${r.lemma || ""} ${r.translit_form || ""} ${r.gloss_es || ""} ${r.lex_meaning_en || ""}`).join(" ");
+                const hay = normalize(`${forms} ${meta} ${strongs} ${morphs}`, SearchLang.AUTO, false);
+                approx += (forms.length + hay.length + strongs.length + morphs.length) * 2 + 64;
+                compact.push({ coord, ch: Number(ch), chStr: ch, vs, forms, strongs, morphs, hay });
+              }
+              lxxBookCache.set(book, compact, approx);
+            }
+            for (const row of compact) {
+              const hay = query.exactDiacritics ? normalize(`${row.forms} ${row.strongs} ${row.morphs}`, SearchLang.AUTO, true) : row.hay;
+              if (!evaluateEntry(hay, query, { strongField: row.strongs, morphField: row.morphs, bookId: book, chapter: row.ch, verse: row.vs })) continue;
+              const refLabel = `${bookName(book)} ${row.chStr}:${row.vs}`;
+              cursor.pushHit(createHit({
+                hitId: `lxx:${row.coord}`,
+                domain: SearchDomain.LXX,
+                sourceLabel: "Septuaginta LXX",
+                title: `${refLabel} (LXX)`,
+                snippet: clipSnippet(row.forms, 220),
+                canonicalRef: refLabel,
+                strongCodes: extractStrongCodes(row.strongs),
+                score: query.bibleRefs.length ? 0.95 : 0.77,
+                matchReasons: [query.bibleRefs.length ? "exact_ref" : "body"],
+                url: `${libraryBaseUrl}#idioma=gr&edicion=GRK_OT_PLUS&libro=${book}&capitulo=${row.chStr}&inicio=${encodeURIComponent(row.vs)}`,
+                target: { domain: SearchDomain.LXX, resourceId: "GRK_OT_PLUS", bookId: book, chapter: row.ch, verseStart: parseInt(row.vs, 10) || null },
+                langTag: "grc",
+                isPrivate: true,
+              }));
+            }
+          } catch {
+            // continúa al siguiente libro
+          }
+          if (typeof onProgress === "function" && (pos - cursor.nextIdx) % 3 === 0 && cursor.hits.length) {
+            onProgress(finalizeBatch({
+              query,
+              domain: SearchDomain.LXX,
+              hits: [...cursor.hits],
+              elapsedMs: performance.now() - t0,
+              scannedUnits: pos,
+              totalUnits: targetBooks.length,
+              forcePartial: true,
+            }));
+          }
+          if (budgetMs > 0 && performance.now() - t0 > budgetMs && pos < targetBooks.length) {
+            forcePartial = true;
+            break;
+          }
+        }
+      } finally {
+        try { reader.close?.(); } catch {}
+      }
+      cursor.nextIdx = pos;
+      if (pos < targetBooks.length) forcePartial = true;
 
       return finalizeBatch({
         query,
         domain: SearchDomain.LXX,
-        hits,
+        hits: [...cursor.hits],
         elapsedMs: performance.now() - t0,
-        scannedUnits: scanned,
+        scannedUnits: pos,
         totalUnits: targetBooks.length,
         forcePartial,
       });

@@ -18,6 +18,8 @@ import {
 import { normalize } from "../core/normalizer.js";
 import { collectPositiveTerms, formatBibleRef } from "../core/query-parser.js";
 import {
+  ByteBudgetLruCache,
+  ResumableCursor,
   createDictionaryProvider,
   createHistoryProvider,
   createInterlinearProvider,
@@ -89,9 +91,9 @@ export class PrivateSessionBridge {
       lxx: false,
       pilot: false,
     };
-    this._loadedBibles = new Map();
+    this._loadedBibles = new ByteBudgetLruCache(36 * 1024 * 1024);
     this._inflightBibles = new Map();
-    this._loadedDocs = new Map();
+    this._loadedDocs = new ByteBudgetLruCache(14 * 1024 * 1024);
     this._inflightDocs = new Map();
     this._onLockCallbacks = new Set();
   }
@@ -214,7 +216,8 @@ export class PrivateSessionBridge {
 
   async loadBibleEdition(code) {
     if (!this.isBibleUnlocked()) return null;
-    if (this._loadedBibles.has(code)) return this._loadedBibles.get(code);
+    const cached = this._loadedBibles.get(code);
+    if (cached) return cached;
     if (this._inflightBibles.has(code)) return this._inflightBibles.get(code);
     const p = (async () => {
       const row = this.bibleEntries.find((e) => e.id === code);
@@ -225,8 +228,13 @@ export class PrivateSessionBridge {
       if (packed.code !== code) return null;
       const validated = await globalThis.SNBDA.validate(packed.raw, packed.bundle, packed.origin);
       const normVerses = buildNormVerses(validated.data, globalThis.SNPBibleCore);
-      const out = { code, data: validated.data, normVerses };
-      if (this.isBibleUnlocked()) this._loadedBibles.set(code, out);
+      let approxBytes = 0;
+      for (let i = 0; i < normVerses.length; i++) {
+        approxBytes += (normVerses[i].text.length + normVerses[i].norm.length) * 2 + 64;
+      }
+      // Descarta el árbol JSON crudo (`validated.data`) de inmediato: ahorra ~350+ MB en RAM con 10 Biblias.
+      const out = { code, data: null, normVerses };
+      if (this.isBibleUnlocked()) this._loadedBibles.set(code, out, approxBytes);
       return out;
     })().finally(() => {
       this._inflightBibles.delete(code);
@@ -237,18 +245,16 @@ export class PrivateSessionBridge {
 
   async loadDocRecord(entry) {
     if (!this.isDocsUnlocked()) return null;
-    if (this._loadedDocs.has(entry.id)) return this._loadedDocs.get(entry.id);
+    const cached = this._loadedDocs.get(entry.id);
+    if (cached) return cached;
     if (this._inflightDocs.has(entry.id)) return this._inflightDocs.get(entry.id);
     const p = (async () => {
       const bytes = await this.docsVault.get(entry.id, entry.bytes);
       if (!bytes) return null;
       const text = new TextDecoder("utf-8", { fatal: false }).decode(bytes);
-      const val = {
-        id: entry.id,
-        text,
-        normText: normalize(text, SearchLang.ES, false),
-      };
-      if (this.isDocsUnlocked()) this._loadedDocs.set(entry.id, val);
+      const normText = normalize(text, SearchLang.ES, false);
+      const val = { id: entry.id, text, normText };
+      if (this.isDocsUnlocked()) this._loadedDocs.set(entry.id, val, (text.length + normText.length) * 2 + 64);
       return val;
     })().finally(() => {
       this._inflightDocs.delete(entry.id);
@@ -262,12 +268,14 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
   const libPrefix = libraryBaseUrl;
   let sharedBibleQueryId = -1;
   let sharedBiblePromise = null;
-  let docCursor = { sig: "", nextIdx: 0, hits: [], facets: {} };
+  const bibleCursor = new ResumableCursor();
+  const docCursor = new ResumableCursor();
 
   function resetCursors() {
     sharedBibleQueryId = -1;
     sharedBiblePromise = null;
-    docCursor = { sig: "", nextIdx: 0, hits: [], facets: {} };
+    bibleCursor.reset("");
+    docCursor.reset("");
   }
 
   async function runBibleScan(query, signal, onProgress) {
@@ -276,22 +284,50 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
     if (!bridge.isBibleUnlocked()) {
       return createBatch({ queryId: query.queryId, domain: SearchDomain.BIBLE, completeness: ResultCompleteness.REQUIRES_UNLOCK, exhausted: false });
     }
-    const hits = [];
-    const facets = {};
+    bibleCursor.prepare(query);
     const core = globalThis.SNPBibleCore;
     const posTerms = collectPositiveTerms(query);
     const bookFilter = query.filters.bookIds?.length ? new Set(query.filters.bookIds) : null;
     const budgetMs = query.sliceBudgetMs ?? 4500;
-    let scanned = 0;
+    let pos = bibleCursor.nextIdx;
 
-    for (const edRow of editions) {
+    while (pos < editions.length) {
       if (signal?.aborted) throw Object.assign(new Error("Cancelado"), { name: "AbortError" });
-      if (scanned > 0) await yieldFrame();
+      if (pos > bibleCursor.nextIdx) await yieldFrame();
+      const edRow = editions[pos++];
       const loaded = await bridge.loadBibleEdition(edRow.id).catch(() => null);
-      scanned++;
-      if (!loaded || !core) continue;
+      if (!loaded || (!core && !loaded.normVerses?.length)) continue;
 
-      if (query.bibleRefs.length > 0 && !posTerms.length && !query.requireCompleteForBoolean) {
+      if (Array.isArray(loaded.normVerses) && loaded.normVerses.length) {
+        // Ruta única compacta pre-normalizada (sirve tanto texto/booleano como referencias bíblicas sin retener `validated.data`)
+        for (const v of loaded.normVerses) {
+          if (bookFilter && !bookFilter.has(v.book)) continue;
+          const hay = query.exactDiacritics ? normalize(v.text, SearchLang.ES, true) : v.norm;
+          if (!evaluateEntry(hay, query, { bookId: v.book, chapter: v.chInt, verse: v.vLabel })) continue;
+          const isRefOnly = query.bibleRefs.length > 0 && !posTerms.length && !query.requireCompleteForBoolean;
+          const hash = new URLSearchParams({
+            edicion: edRow.id,
+            libro: v.book,
+            capitulo: v.chapter,
+            ...(v.vLabel ? { inicio: v.vLabel } : {}),
+          });
+          bibleCursor.pushHit(createHit({
+            hitId: `bible:${edRow.id}:${v.selector}:${v.vLabel}`,
+            domain: SearchDomain.BIBLE,
+            sourceLabel: edRow.id,
+            title: `${v.book} ${v.chapter}:${v.labels.join(", ")} (${edRow.id})`,
+            snippet: clipSnippet(v.text),
+            canonicalRef: isRefOnly ? formatBibleRef(query.bibleRefs[0]) : `${v.book}.${v.chapter}.${v.vLabel}`,
+            score: isRefOnly ? 0.99 : 0.78,
+            matchReasons: [isRefOnly ? "exact_ref" : "body"],
+            url: `${libPrefix}#${hash.toString()}`,
+            target: { domain: SearchDomain.BIBLE, resourceId: edRow.id, bookId: v.book, chapter: v.chInt, verseStart: v.vInt },
+            langTag: "es",
+            isPrivate: true,
+          }), edRow.id);
+        }
+      } else if (loaded.data && query.bibleRefs.length > 0 && !posTerms.length && !query.requireCompleteForBoolean) {
+        // Respaldo compatible con mocks que proveen `data.raw.books` sin `normVerses`
         for (const ref of query.bibleRefs) {
           const bk = loaded.data.index?.books?.[ref.bookId];
           if (!bk) continue;
@@ -319,7 +355,7 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
             ...(vStart != null ? { inicio: String(vStart) } : {}),
             ...(vEnd != null && vEnd !== vStart ? { fin: String(vEnd) } : {}),
           });
-          hits.push(createHit({
+          bibleCursor.pushHit(createHit({
             hitId: `bible:${edRow.id}:${ref.bookId}.${ref.chapter}.${vStart ?? 0}`,
             domain: SearchDomain.BIBLE,
             sourceLabel: edRow.id,
@@ -332,41 +368,9 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
             target: { domain: SearchDomain.BIBLE, resourceId: edRow.id, bookId: ref.bookId, chapter: ref.chapter, verseStart: vStart },
             langTag: "es",
             isPrivate: true,
-          }));
-          facets[edRow.id] = (facets[edRow.id] || 0) + 1;
+          }), edRow.id);
         }
-      } else if (Array.isArray(loaded.normVerses) && loaded.normVerses.length) {
-        // Ruta rápida pre-normalizada (cero `fold()` repetidos en memoria)
-        for (const v of loaded.normVerses) {
-          if (bookFilter && !bookFilter.has(v.book)) continue;
-          const hay = query.exactDiacritics ? normalize(v.text, SearchLang.ES, true) : v.norm;
-          const ok = evaluateEntry(hay, query, { bookId: v.book, chapter: v.chInt, verse: v.vLabel });
-          if (!ok) continue;
-          const hash = new URLSearchParams({
-            edicion: edRow.id,
-            libro: v.book,
-            capitulo: v.chapter,
-            ...(v.vLabel ? { inicio: v.vLabel } : {}),
-          });
-          hits.push(createHit({
-            hitId: `bible:${edRow.id}:${v.selector}:${v.vLabel}`,
-            domain: SearchDomain.BIBLE,
-            sourceLabel: edRow.id,
-            title: `${v.book} ${v.chapter}:${v.labels.join(", ")} (${edRow.id})`,
-            snippet: clipSnippet(v.text),
-            canonicalRef: `${v.book}.${v.chapter}.${v.vLabel}`,
-            score: 0.78,
-            matchReasons: ["body"],
-            url: `${libPrefix}#${hash.toString()}`,
-            target: { domain: SearchDomain.BIBLE, resourceId: edRow.id, bookId: v.book, chapter: v.chInt, verseStart: v.vInt },
-            langTag: "es",
-            isPrivate: true,
-          }));
-          facets[edRow.id] = (facets[edRow.id] || 0) + 1;
-          if (hits.length >= query.limitPerProvider) break;
-        }
-      } else {
-        // Respaldo compatible con pruebas que proveen mocks sin `normVerses`
+      } else if (loaded.data && core) {
         const onlyBook = query.filters.bookIds?.length === 1 ? query.filters.bookIds[0] : "";
         const searchTerms = query.requireCompleteForBoolean && posTerms.length
           ? posTerms
@@ -383,7 +387,7 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
           const normT = normalize(h.text || "", SearchLang.ES, query.exactDiacritics);
           const vLabel = (h.labels || [])[0] || "";
           if (!evaluateEntry(normT, query, { bookId: h.book, chapter: parseInt(h.chapter, 10) || null, verse: vLabel })) continue;
-          hits.push(createHit({
+          bibleCursor.pushHit(createHit({
             hitId: `bible:${edRow.id}:${h.selector}`,
             domain: SearchDomain.BIBLE,
             sourceLabel: edRow.id,
@@ -396,39 +400,38 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
             target: { domain: SearchDomain.BIBLE, resourceId: edRow.id, bookId: h.book, chapter: parseInt(h.chapter, 10) || null, verseStart: parseInt(vLabel, 10) || null },
             langTag: "es",
             isPrivate: true,
-          }));
-          facets[edRow.id] = (facets[edRow.id] || 0) + 1;
+          }), edRow.id);
         }
       }
 
-      if (typeof onProgress === "function" && scanned < editions.length && hits.length > 0) {
+      if (typeof onProgress === "function" && pos < editions.length && bibleCursor.hits.length > 0) {
         onProgress(createBatch({
           queryId: query.queryId,
           domain: SearchDomain.BIBLE,
-          hits: hits.slice(0, query.limitPerProvider),
-          totalEstimated: hits.length,
-          countByFacet: { ...facets },
+          hits: bibleCursor.hits.slice(0, query.limitPerProvider),
+          totalEstimated: bibleCursor.hits.length,
+          countByFacet: { ...bibleCursor.facets },
           elapsedMs: performance.now() - t0,
           completeness: ResultCompleteness.PENDING_SCAN,
           exhausted: false,
           truncated: true,
-          scannedUnits: scanned,
+          scannedUnits: pos,
           totalUnits: editions.length,
         }));
       }
-      if (hits.length >= query.limitPerProvider) break;
-      if (budgetMs > 0 && performance.now() - t0 > budgetMs && scanned < editions.length) break;
+      if (budgetMs > 0 && performance.now() - t0 > budgetMs && pos < editions.length) break;
     }
 
-    const partial = scanned < editions.length;
-    const limited = hits.slice(0, query.limitPerProvider);
-    const truncated = partial || limited.length < hits.length;
+    bibleCursor.nextIdx = pos;
+    const partial = pos < editions.length;
+    const limited = bibleCursor.hits.slice(0, query.limitPerProvider);
+    const truncated = partial || limited.length < bibleCursor.hits.length;
     return createBatch({
       queryId: query.queryId,
       domain: SearchDomain.BIBLE,
       hits: limited,
-      totalEstimated: hits.length,
-      countByFacet: facets,
+      totalEstimated: bibleCursor.hits.length,
+      countByFacet: { ...bibleCursor.facets },
       elapsedMs: performance.now() - t0,
       completeness: partial
         ? ResultCompleteness.PENDING_SCAN
@@ -440,9 +443,9 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
       booleanState: !query.requireCompleteForBoolean
         ? BooleanEvaluationState.NOT_APPLICABLE
         : partial ? BooleanEvaluationState.PENDING_PROCESSING : truncated ? BooleanEvaluationState.PROVISIONAL : BooleanEvaluationState.COMPLETE,
-      scannedUnits: scanned,
+      scannedUnits: pos,
       totalUnits: editions.length,
-      pendingCount: Math.max(0, hits.length - limited.length) + Math.max(0, editions.length - scanned),
+      pendingCount: Math.max(0, bibleCursor.hits.length - limited.length) + Math.max(0, editions.length - pos),
     });
   }
 
@@ -519,7 +522,7 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
       return bridge.docsEntries.length > 0 ? ProviderAvailability.READY : ProviderAvailability.INDEX_MISSING;
     },
     clearCaches() {
-      docCursor = { sig: "", nextIdx: 0, hits: [], facets: {} };
+      docCursor.reset("");
       bridge.clearDecryptedMemory();
     },
     async execute(query, signal, onProgress) {
@@ -528,10 +531,7 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
         return createBatch({ queryId: query.queryId, domain: SearchDomain.DOCUMENTS, completeness: ResultCompleteness.REQUIRES_UNLOCK, exhausted: false });
       }
       const entries = bridge.docsEntries;
-      const sig = `${query.normalizedText}|${(query.filters.bookIds || []).join(",")}|${query.exactDiacritics ? 1 : 0}`;
-      if (!query.resume || docCursor.sig !== sig) {
-        docCursor = { sig, nextIdx: 0, hits: [], facets: {} };
-      }
+      docCursor.prepare(query);
       const posTerms = collectPositiveTerms(query);
       const catRows = globalThis.SNBDADocs?.cat?.records || [];
       const byId = new Map(catRows.map((d) => [d.identity, d]));
@@ -555,7 +555,7 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
         const firstT = posTerms[0] || "";
         const at = firstT ? doc.normText.indexOf(firstT) : 0;
         const rawSlice = doc.text.slice(Math.max(0, at - 40), Math.max(0, at) + 200).replace(/#{1,6}\s+/g, " ");
-        docCursor.hits.push(createHit({
+        docCursor.pushHit(createHit({
           hitId: `doc:${entry.id}`,
           domain: SearchDomain.DOCUMENTS,
           sourceLabel: groupLabel,
@@ -567,8 +567,7 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
           target: { domain: SearchDomain.DOCUMENTS, resourceId: entry.id, bookId: meta?.readerCode || null },
           langTag: "es",
           isPrivate: true,
-        }));
-        docCursor.facets[groupLabel] = (docCursor.facets[groupLabel] || 0) + 1;
+        }), groupLabel);
         if (typeof onProgress === "function" && docCursor.hits.length % 10 === 0) {
           onProgress(createBatch({
             queryId: query.queryId,

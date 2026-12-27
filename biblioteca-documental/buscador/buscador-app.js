@@ -462,6 +462,7 @@ function buildDiagnosticSummary() {
       booleanIntegrityOk: snap.booleanIntegrityOk,
       booleanState: snap.booleanState,
       totalHits: snap.hits?.length || 0,
+      reconciliation: snap.reconciliation || null,
       domains: domainStats,
     } : null,
   };
@@ -552,7 +553,7 @@ function bindEvents() {
   });
 
   els.continueBtn.addEventListener("click", () => {
-    runSearch({ resetPage: false, timeoutMs: 0, sliceBudgetMs: 15000, resume: true });
+    runSearch({ resetPage: false, timeoutMs: 0, sliceBudgetMs: 12000, resume: true });
   });
 
   for (const chip of document.querySelectorAll(".chip-btn[data-insert]")) {
