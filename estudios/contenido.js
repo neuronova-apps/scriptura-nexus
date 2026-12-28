@@ -10736,252 +10736,50 @@ window.SN_STUDIES = {
       ],
       "biblical": [
         {
-          "kind": "table",
-          "label": "Pasaje principal · Reina-Valera 1909",
-          "headers": [
-            "Pasaje",
-            "Texto íntegro",
-            "Función en el argumento"
-          ],
-          "rows": [
-            [
-              "1 Corintios 11:2-3",
-              "2. Y os alabo, hermanos, que en todo os acordáis de mí, y retenéis las instrucciones mías, de la manera que os enseñé.\n3. Mas quiero que sepáis, que Cristo es la cabeza de todo varón; y el varón es la cabeza de la mujer; y Dios la cabeza de Cristo.",
-              "Pablo alaba la conservación de sus enseñanzas y presenta una relación de cabeza entre Cristo, varón, mujer y Dios. El sentido relacional de cabeza no se resuelve por una sola acepción léxica."
-            ],
-            [
-              "1 Corintios 11:4-6",
-              "4. Todo varón que ora ó profetiza cubierta la cabeza, afrenta su cabeza.\n5. Mas toda mujer que ora ó profetiza no cubierta su cabeza, afrenta su cabeza; porque lo mismo es que si se rayese.\n6. Porque si la mujer no se cubre, trasquílese también: y si es deshonesto á la mujer trasquilarse ó raerse, cúbrase.",
-              "La oración y profecía son el ámbito inmediato; cubrir o descubrir la cabeza afecta la honra. El contraste con trasquilar y rapar favorece distinguir la cobertura del cabello, aunque existe una lectura alternativa."
-            ],
-            [
-              "1 Corintios 11:7-10",
-              "7. Porque el varón no ha de cubrir la cabeza, porque es imagen y gloria de Dios: mas la mujer es gloria del varón.\n8. Porque el varón no es de la mujer, sino la mujer del varón.\n9. Porque tampoco el varón fué criado por causa de la mujer, sino la mujer por causa del varón.\n10. Por lo cual, la mujer debe tener señal de potestad sobre su cabeza, por causa de los ángeles.",
-              "La argumentación apela a imagen, gloria y creación, y exige autoridad sobre la cabeza por causa de los ángeles. El texto no explica exhaustivamente el significado de los ángeles ni especifica de quién es la autoridad."
-            ],
-            [
-              "1 Corintios 11:11-12",
-              "11. Mas ni el varón sin la mujer, ni la mujer sin el varón, en el Señor.\n12. Porque como la mujer es del varón, así también el varón es por la mujer: empero todo de Dios.",
-              "La interdependencia en el Señor y la procedencia de todo de Dios delimitan una lectura de superioridad humana."
-            ],
-            [
-              "1 Corintios 11:13-16",
-              "13. Juzgad vosotros mismos: ¿es honesto orar la mujer á Dios no cubierta?\n14. La misma naturaleza ¿no os enseña que al hombre sea deshonesto criar cabello?\n15. Por el contrario, á la mujer criar el cabello le es honroso; porque en lugar de velo le es dado el cabello.\n16. Con todo eso, si alguno parece ser contencioso, nosotros no tenemos tal costumbre, ni las iglesias de Dios.",
-              "Juzgar lo apropiado, la naturaleza, honra y deshonra del cabello, la cobertura natural y la práctica de las iglesias forman la conclusión. No establece centímetros ni frecuencia de corte."
-            ]
-          ]
+          "kind": "text",
+          "label": "Cómo utilizar estos fundamentos",
+          "text": "Aquí se explica cómo se construye la respuesta bíblica. Los pasajes, capítulos completos y explicaciones particulares se consultan en Textos bíblicos analizados, sin reproducirlos nuevamente. Allí puedes elegir NBLA u otra edición disponible en tu biblioteca privada; la RV1909 queda como respaldo público."
         },
         {
-          "kind": "table",
-          "label": "Antecedentes del Antiguo Testamento",
-          "headers": [
-            "Pasaje",
-            "Texto íntegro",
-            "Relación y límite"
-          ],
-          "rows": [
-            [
-              "Génesis 1:26-28",
-              "26. Y dijo Dios: Hagamos al hombre á nuestra imagen, conforme á nuestra semejanza; y señoree en los peces de la mar, y en las aves de los cielos, y en las bestias, y en toda la tierra, y en todo animal que anda arrastrando sobre la tierra.\n27. Y crió Dios al hombre á su imagen, á imagen de Dios lo crió; varón y hembra los crió.\n28. Y los bendijo Dios; y díjoles Dios: Fructificad y multiplicad, y henchid la tierra, y sojuzgadla, y señoread en los peces de la mar, y en las aves de los cielos, y en todas las bestias que se mueven sobre la tierra.",
-              "Varón y mujer comparten imagen divina y mandato creador; fundamenta la dignidad de ambos sin resolver por sí mismo el símbolo litúrgico."
-            ],
-            [
-              "Génesis 2:18-24",
-              "18. Y dijo Jehová Dios: No es bueno que el hombre esté solo; haréle ayuda idónea para él.\n19. Formó, pues, Jehová Dios de la tierra toda bestia del campo, y toda ave de los cielos, y trájolas á Adam, para que viese cómo les había de llamar; y todo lo que Adam llamó á los animales vivientes, ese es su nombre.\n20. Y puso Adam nombres á toda bestia y ave de los cielos y á todo animal del campo: mas para Adam no halló ayuda que estuviese idónea para él.\n21. Y Jehová Dios hizo caer sueño sobre Adam, y se quedó dormido: entonces tomó una de sus costillas, y cerró la carne en su lugar;\n22. Y de la costilla que Jehová Dios tomó del hombre, hizo una mujer, y trájola al hombre.\n23. Y dijo Adam: Esto es ahora hueso de mis huesos, y carne de mi carne: ésta será llamada Varona, porque del varón fué tomada.\n24. Por tanto, dejará el hombre á su padre y á su madre, y allegarse ha á su mujer, y serán una sola carne.",
-              "La formación de la mujer del varón y la unión matrimonial iluminan 1 Corintios 11:8-9; no prescriben longitud del cabello ni cobertura."
-            ],
-            [
-              "Éxodo 28:4",
-              "4. Los vestidos que harán son estos: el racional, y el ephod, y el manto, y la túnica labrada, la mitra, y el cinturón. Hagan, pues, los sagrados vestidos á Aarón tu hermano, y á sus hijos, para que sean mis sacerdotes.",
-              "Las vestiduras sacerdotales incluyen mitra; se trata de legislación y función cultual específicas de Israel."
-            ],
-            [
-              "Éxodo 28:36-38",
-              "36. Harás además una plancha de oro fino, y grabarás en ella grabadura de sello, SANTIDAD Á JEHOVÁ.\n37. Y la pondrás con un cordón de jacinto, y estará sobre la mitra; por el frente anterior de la mitra estará.\n38. Y estará sobre la frente de Aarón: y llevará Aarón el pecado de las cosas santas, que los hijos de Israel hubieren consagrado en todas sus santas ofrendas; y sobre su frente estará continuamente para que hayan gracia delante de Jehová.",
-              "La lámina santa sobre la mitra de Aarón muestra una cobertura masculina prescrita en un contexto distinto del corintio."
-            ],
-            [
-              "Éxodo 28:40",
-              "40. Y para los hijos de Aarón harás túnicas; también les harás cintos, y les formarás chapeos (tiaras) para honra y hermosura.",
-              "Los hijos de Aarón reciben tiaras para honra y hermosura; no constituye una norma para la oración cristiana."
-            ],
-            [
-              "Números 6:1-5",
-              "1. Y HABLÓ Jehová á Moisés, diciendo:\n2. Habla á los hijos de Israel, y diles: El hombre, ó la mujer, cuando se apartare haciendo voto de Nazareo, para dedicarse á Jehová,\n3. Se abstendrá de vino y de sidra; vinagre de vino, ni vinagre de sidra no beberá, ni beberá algún licor de uvas, ni tampoco comerá uvas frescas ni secas.\n4. Todo el tiempo de su nazareato, de todo lo que se hace de vid de vino, desde los granillos hasta el hollejo, no comerá.\n5. Todo el tiempo del voto de su nazareato no pasará navaja sobre su cabeza, hasta que sean cumplidos los días de su apartamiento á Jehová: santo será; dejará crecer las guedejas del cabello de su cabeza.",
-              "La consagración nazarea podía corresponder a varón o mujer; dejar crecer el cabello era un requisito temporal del voto."
-            ],
-            [
-              "Números 6:13-18",
-              "13. Esta es, pues, la ley del Nazareo el día que se cumpliere el tiempo de su nazareato: Vendrá á la puerta del tabernáculo del testimonio;\n14. Y ofrecerá su ofrenda á Jehová, un cordero de un año sin tacha en holocausto, y una cordera de un año sin defecto en expiación, y un carnero sin defecto por sacrificio de paces:\n15. Además un canastillo de cenceñas, tortas de flor de harina amasadas con aceite, y hojaldres cenceñas untadas con aceite, y su presente, y sus libaciones.\n16. Y el sacerdote lo ofrecerá delante de Jehová, y hará su expiación y su holocausto:\n17. Y ofrecerá el carnero en sacrificio de paces á Jehová, con el canastillo de las cenceñas; ofrecerá asimismo el sacerdote su presente, y sus libaciones.\n18. Entonces el Nazareo raerá á la puerta del tabernáculo del testimonio la cabeza de su nazareato, y tomará los cabellos de la cabeza de su nazareato, y los pondrá sobre el fuego que está debajo del sacrificio de las paces.",
-              "Al concluir el voto se especifican sacrificios y afeitado; el cabello largo no era una condición permanente de virtud."
-            ],
-            [
-              "Jueces 13:5",
-              "5. Porque tú te harás embarazada, y parirás un hijo: y no subirá navaja sobre su cabeza, porque aquel niño será Nazareo á Dios desde el vientre, y él comenzará á salvar á Israel de mano de los Filisteos.",
-              "El mandato de no pasar navaja por la cabeza de Sansón identifica su nazareato desde el nacimiento."
-            ],
-            [
-              "Jueces 16:17-19",
-              "17. Descubrióle pues todo su corazón, y díjole: Nunca á mi cabeza llegó navaja; porque soy Nazareo de Dios desde el vientre de mi madre. Si fuere rapado, mi fuerza se apartará de mí, y seré debilitado, y como todos los hombres.\n18. Y viendo Dalila que él le había descubierto todo su corazón, envió á llamar á los príncipes de los Filisteos, diciendo: Venid esta vez, porque él me ha descubierto todo su corazón. Y los príncipes de los Filisteos vinieron á ella, trayendo en su mano el dinero.\n19. Y ella hizo que él se durmiese sobre sus rodillas; y llamado un hombre, rapóle siete guedejas de su cabeza, y comenzó á afligirlo, pues su fuerza se apartó de él.",
-              "Sansón vincula su cabello con la consagración; el relato no convierte la longitud en fuente autónoma de poder ni norma de todos los creyentes."
-            ],
-            [
-              "2 Samuel 14:25-26",
-              "25. Y no había en todo Israel hombre tan hermoso como Absalom, de alabar en gran manera: desde la planta de su pie hasta la mollera no había en él defecto.\n26. Y cuando se cortaba el cabello, (lo cual hacía al fin de cada año, pues le causaba molestia, y por eso se lo cortaba), pesaba el cabello de su cabeza doscientos siclos de peso real.",
-              "Se describe el aspecto y corte periódico de Absalón. Es información narrativa, no aprobación moral de su conducta."
-            ],
-            [
-              "Ezequiel 44:20",
-              "20. Y no raparán su cabeza, ni dejarán crecer el cabello; sino que lo recortarán trasquilando sus cabezas.",
-              "La instrucción sacerdotal de no raparse ni dejar crecer libremente el cabello prescribe recorte en ese contexto; no fija medida universal."
-            ],
-            [
-              "Deuteronomio 22:5",
-              "5. No vestirá la mujer hábito de hombre, ni el hombre vestirá ropa de mujer; porque abominación es á Jehová tu Dios cualquiera que esto hace.",
-              "Prohíbe una forma de presentación cruzada según las categorías del texto; no menciona longitud del cabello ni establece por sí solo una equivalencia con los peinados actuales."
-            ]
-          ]
+          "kind": "text",
+          "label": "Fundamento directo: 1 Corintios 11:2-16",
+          "text": "Los vv. 2-3 introducen la enseñanza y las relaciones de cabeza; los vv. 4-6 tratan la honra en oración y profecía y el contraste entre cubrirse y cortarse; los vv. 7-10 apelan a la creación; los vv. 11-12 destacan la interdependencia en el Señor; los vv. 13-16 tratan naturaleza, cabello, cobertura y práctica de las iglesias. Es el pasaje principal y debe interpretarse íntegramente antes de formular conclusiones sobre longitud, corte o velo."
         },
         {
-          "kind": "table",
-          "label": "Contraste apostólico",
-          "headers": [
-            "Pasaje",
-            "Texto íntegro",
-            "Relación y límite"
-          ],
-          "rows": [
-            [
-              "Hechos 18:18",
-              "18. Mas Pablo habiéndose detenido aún allí muchos días, después se despidió de los hermanos, y navegó á Siria, y con él Priscila y Aquila, habiéndose trasquilado la cabeza en Cencreas, porque tenía voto.",
-              "La narración relaciona corte de cabello y voto en Cencreas. No especifica todos los detalles del voto ni prescribe la práctica para toda la iglesia."
-            ],
-            [
-              "Hechos 21:23-26",
-              "23. Haz pues esto que te decimos: Hay entre nosotros cuatro hombres que tienen voto sobre sí:\n24. Tomando á éstos contigo, purifícate con ellos, y gasta con ellos, para que rasuren sus cabezas, y todos entiendan que no hay nada de lo que fueron informados acerca de ti; sino que tú también andas guardando la ley.\n25. Empero cuanto á los que de los Gentiles han creído, nosotros hemos escrito haberse acordado que no guarden nada de esto; solamente que se abstengan de lo que fuere sacrificado á los ídolos, y de sangre, y de ahogado, y de fornicación.\n26. Entonces Pablo tomó consigo aquellos hombres, y al día siguiente, habiéndose purificado con ellos, entró en el templo, para anunciar el cumplimiento de los días de la purificación, hasta ser ofrecida ofrenda por cada uno de ellos.",
-              "Cuatro varones tenían voto; Pablo participa en purificación y gastos. No se afirma que Pablo se afeitara en esa ocasión."
-            ],
-            [
-              "1 Corintios 10:23-24",
-              "23. Todo me es lícito, mas no todo conviene: todo me es lícito, mas no todo edifica.\n24. Ninguno busque su propio bien, sino el del otro.",
-              "La edificación y el bien del prójimo orientan la libertad, no suprimen un mandato apostólico claro."
-            ],
-            [
-              "1 Corintios 10:31-33",
-              "31. Si pues coméis, ó bebéis, ó hacéis otra cosa, hacedlo todo á gloria de Dios.\n32. Sed sin ofensa á Judíos, y á Gentiles, y á la iglesia de Dios:\n33. Como también yo en todas las cosas complazco á todos, no procurando mi propio beneficio, sino el de muchos, para que sean salvos.",
-              "Glorificar a Dios y considerar al prójimo orienta la aplicación de la apariencia sin convertir cualquier preferencia social en mandato."
-            ],
-            [
-              "1 Corintios 14:26",
-              "26. ¿Qué hay pues, hermanos? Cuando os juntáis, cada uno de vosotros tiene salmo, tiene doctrina, tiene lengua, tiene revelación, tiene interpretación: hágase todo para edificación.",
-              "La edificación regula las contribuciones de la reunión cristiana; contextualiza la oración y la profecía."
-            ],
-            [
-              "1 Corintios 14:33",
-              "33. Porque Dios no es Dios de disensión, sino de paz; como en todas las iglesias de los santos.",
-              "Dios es Dios de paz; la referencia a las iglesias muestra sensibilidad por el orden comunitario."
-            ],
-            [
-              "1 Corintios 14:40",
-              "40. Empero hágase todo decentemente y con orden.",
-              "El decoro y orden son principios explícitos del culto; no detallan una medida capilar."
-            ],
-            [
-              "Gálatas 3:28",
-              "28. No hay Judío, ni Griego; no hay siervo, ni libre; no hay varón, ni hembra: porque todos vosotros sois uno en Cristo Jesús.",
-              "La unidad en Cristo relativiza distinciones como criterio de pertenencia salvífica; no elimina automáticamente toda instrucción sobre conducta."
-            ],
-            [
-              "Romanos 14:3-4",
-              "3. El que come, no menosprecie al que no come: y el que no come, no juzgue al que come; porque Dios le ha levantado.\n4. ¿Tú quién eres que juzgas al siervo ajeno? para su señor está en pie, ó cae: mas se afirmará; que poderoso es el Señor para afirmarle.",
-              "Pablo prohíbe despreciar o juzgar al hermano en asuntos discutidos; no autoriza relativizar enseñanzas claras."
-            ],
-            [
-              "Romanos 14:13",
-              "13. Así que, no juzguemos más los unos de los otros: antes bien juzgad de no poner tropiezo ó escándalo al hermano.",
-              "La responsabilidad de no poner tropiezo orienta el discernimiento sin legitimar cualquier exigencia humana."
-            ],
-            [
-              "Romanos 14:19",
-              "19. Así que, sigamos lo que hace á la paz, y á la edificación de los unos á los otros.",
-              "Buscar paz y edificación mutua constituye un principio aplicable a desacuerdos legítimos."
-            ],
-            [
-              "Romanos 14:22-23",
-              "22. ¿Tienes tú fe? Tenla para contigo delante de Dios. Bienaventurado el que no se condena á sí mismo con lo que aprueba.\n23. Mas el que hace diferencia, si comiere, es condenado, porque no comió por fe: y todo lo que no es de fe, es pecado.",
-              "La conciencia y la fe importan en decisiones disputadas, sin que la conciencia sustituya las Escrituras."
-            ],
-            [
-              "1 Timoteo 2:8-10",
-              "8. Quiero, pues, que los hombres oren en todo lugar, levantando manos limpias, sin ira ni contienda.\n9. Asimismo también las mujeres, ataviándose en hábito honesto, con vergüenza y modestia; no con cabellos encrespados, ú oro, ó perlas, ó vestidos costosos,\n10. Sino de buenas obras, como conviene á mujeres que profesan piedad.",
-              "La oración de los varones y la modestia, sensatez y buenas obras de las mujeres establecen prioridades de presentación; no prescriben medidas de cabello."
-            ],
-            [
-              "1 Pedro 3:3-4",
-              "3. El adorno de las cuales no sea exterior con encrespamiento del cabello, y atavío de oro, ni en compostura de ropas;\n4. Sino el hombre del corazón que está encubierto, en incorruptible ornato de espíritu agradable y pacífico, lo cual es de grande estima delante de Dios.",
-              "El contraste entre arreglo exterior y carácter interior prioriza la persona interior; no especifica la longitud del cabello."
-            ]
-          ]
+          "kind": "text",
+          "label": "Cabello, coberturas y adornos en otros contextos",
+          "text": "Los antecedentes sobre velos, vestiduras sacerdotales, votos, formas de corte, peinados y modestia muestran que la presentación de la cabeza puede tener finalidades distintas. Ayudan a distinguir el cabello de una cobertura material y las prácticas particulares de una instrucción general; no constituyen por sí solos una norma universal sobre longitud, corte o velo."
         },
         {
-          "kind": "table",
-          "label": "Contrastes adicionales: velos, cortes, profecía y vocabulario",
-          "headers": [
-            "Pasaje",
-            "Texto íntegro · Reina-Valera 1909",
-            "Aporte y límite"
-          ],
-          "rows": [
-            [
-              "Génesis 24:65",
-              "65. Porque había preguntado al criado: ¿Quién es este varón que viene por el campo hacia nosotros? Y el siervo había respondido: Este es mi señor. Ella entonces tomó el velo, y cubrióse.",
-              "Rebeca se cubre con un velo al identificar a Isaac, su futuro esposo. El acto narrado muestra una cobertura material en un encuentro específico; no impone un velo permanente ni culto cristiano."
-            ],
-            [
-              "Números 5:18",
-              "18. Y hará el sacerdote estar en pie á la mujer delante de Jehová, y descubrirá la cabeza de la mujer, y pondrá sobre sus manos el presente de la recordación, que es el presente de celos: y el sacerdote tendrá en la mano las aguas amargas que acarrean maldición.",
-              "En el procedimiento sacerdotal por sospecha conyugal, el sacerdote descubre la cabeza o suelta el cabello de la mujer, según la traducción de פרע. Es un acto ritual, no una prueba por sí sola de culpabilidad ni una norma de cobertura de todas las mujeres."
-            ],
-            [
-              "Levítico 19:27",
-              "27. No cortaréis en redondo las extremidades de vuestras cabezas, ni dañarás la punta de tu barba.",
-              "La ley de santidad de Israel prohíbe redondear el borde de la cabeza y dañar el borde de la barba. Es una prohibición de una modalidad concreta de arreglo, no de todo corte ni una medida universal."
-            ],
-            [
-              "Levítico 21:5",
-              "5. No harán calva en su cabeza, ni raerán la punta de su barba, ni en su carne harán rasguños.",
-              "Dentro de las instrucciones sacerdotales, se prohíbe hacerse calvicie, afeitar el borde de la barba y practicar incisiones. Su marco incluye el duelo y la santidad sacerdotal; no se traslada directamente como norma capilar de toda la iglesia."
-            ],
-            [
-              "1 Corintios 14:29-32",
-              "29. Asimismo, los profetas hablen dos ó tres, y los demás juzguen.\n30. Y si á otro que estuviere sentado, fuere revelado, calle el primero.\n31. Porque podéis todos profetizar uno por uno, para que todos aprendan, y todos sean exhortados.\n32. Y los espíritus de los que profetizaren, sujétense á los profetas;",
-              "Pablo ordena la intervención de dos o tres profetas, la evaluación de lo dicho, la alternancia ante una revelación y el dominio de los espíritus de los profetas. El contexto demuestra regulación de turnos en la profecía, sin definir por sí solo el alcance de 14:34-35."
-            ],
-            [
-              "1 Corintios 14:34-35",
-              "34. Vuestras mujeres callen en las congregaciones; porque no les es permitido hablar, sino que estén sujetas, como también la ley dice.\n35. Y si quieren aprender alguna cosa, pregunten en casa á sus maridos; porque deshonesta cosa es hablar una mujer en la congregación.",
-              "La exhortación al silencio de las mujeres y a preguntar a los maridos en casa plantea una tensión con 11:5, que presupone oración y profecía femeninas. Se conserva el mandato y se examinan sus lecturas contextuales sin convertirlo en una regla de cabello o resolver aquí todo el ministerio femenino."
-            ],
-            [
-              "Romanos 2:14",
-              "14. Porque los Gentiles que no tienen ley, naturalmente haciendo lo que es de la ley, los tales, aunque no tengan ley, ellos son ley á sí mismos:",
-              "φύσει (dativo de φύσις) se relaciona con quienes no tienen la ley y hacen lo que ella exige; se discute su vinculación sintáctica. Evidencia que el término puede expresar una condición o modo natural en un argumento moral, no una medida biológica de longitud."
-            ],
-            [
-              "Gálatas 2:15",
-              "15. Nosotros Judíos naturales, y no pecadores de los Gentiles,",
-              "φύσει Ἰουδαῖοι califica la condición de judíos por nacimiento u origen. El uso muestra que el significado de φύσις depende del argumento; no equivale aquí a una regla de peinado."
-            ],
-            [
-              "Mateo 2:22",
-              "22. Y oyendo que Archelao reinaba en Judea en lugar de Herodes su padre, temió ir allá: mas amonestado por revelación en sueños, se fué á las partes de Galilea.",
-              "ἀντὶ τοῦ πατρὸς αὐτοῦ expresa la sucesión de Arquelao en lugar de su padre Herodes. Ilustra sustitución o reemplazo; no determina automáticamente si 11:15 sustituye el velo de 11:5-7."
-            ],
-            [
-              "Mateo 5:38",
-              "38. Oísteis que fué dicho á los antiguos: Ojo por ojo, y diente por diente.",
-              "ὀφθαλμὸν ἀντὶ ὀφθαλμοῦ y ὀδόντα ἀντὶ ὀδόντος expresan correspondencia o reciprocidad. La preposición relaciona dos elementos; este uso no resuelve por sí solo la relación de la cabellera y la cubierta."
-            ]
+          "kind": "text",
+          "label": "Contexto de la argumentación de Pablo",
+          "text": "Los relatos de la creación, la diferenciación de la presentación y las instrucciones sobre intervenciones en la reunión cristiana ayudan a entender las relaciones entre varones y mujeres, el decoro y el ámbito de oración y profecía de 1 Corintios 11. No prescriben una medida del cabello ni resuelven separadamente qué cobertura se requiere."
+        },
+        {
+          "kind": "text",
+          "label": "Principios y contrastes lingüísticos",
+          "text": "Los principios de conciencia, edificación, unidad y honra a Dios orientan la aplicación de la enseñanza, sin reemplazarla. Los pasajes que ilustran el uso de phýsis (naturaleza) y antí (correspondencia o sustitución) aportan contraste lingüístico: su relación con el cabello es indirecta y no deciden por sí mismos la interpretación de 1 Corintios 11:14-15."
+        },
+        {
+          "kind": "links",
+          "label": "Leer los textos y su relación con la pregunta",
+          "items": [
+            {
+              "title": "Pasaje principal: 1 Corintios 11:2-16",
+              "url": "#texto-biblico-46-11"
+            },
+            {
+              "title": "Cabello, velos y adornos en otros contextos",
+              "url": "#textos-cabello-cobertura"
+            },
+            {
+              "title": "Contexto de la argumentación de Pablo",
+              "url": "#textos-contexto-pablo"
+            },
+            {
+              "title": "Principios y contrastes lingüísticos",
+              "url": "#textos-principios"
+            }
           ]
         }
       ],
