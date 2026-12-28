@@ -275,54 +275,66 @@ export class PassageGuideCoordinator {
         limitPerProvider: 500,
         requireCompleteForBoolean: false,
       };
-      const batch = await prov.execute(sq, ac.signal);
-      const hits = (batch?.hits || []).filter((h) => {
-        if (spec.sectionId === "comments_exact") return !/guzik/i.test(h.sourceLabel || "");
-        if (spec.sectionId === "comments_chapter") return /guzik/i.test(h.sourceLabel || "");
-        return true;
-      });
-      const items = hits.map((h) => createPassageItem({
-        itemId: `pg:${spec.sectionId}:${h.hitId}`,
-        sectionId: spec.sectionId,
-        domain: h.domain,
-        relationType: spec.relationType,
-        anchorPrecision: spec.sectionId === "comments_chapter"
-          ? AnchorPrecision.CHAPTER_GROUPED
-          : spec.sectionId === "dictionary" || spec.sectionId === "documents_history"
-            ? AnchorPrecision.OUTGOING_LINK
-            : spec.sectionId === "research_sn"
-              ? AnchorPrecision.THEMATIC_CONNECTION
-              : AnchorPrecision.EXACT_VERSE,
-        sourceLabel: h.sourceLabel,
-        title: h.title,
-        snippet: h.snippet,
-        matchedRangeLabel: h.canonicalRef || rangeLabel,
-        scopeNote: spec.sectionId === "comments_chapter"
-          ? "Anclaje de capítulo completo"
-          : spec.sectionId === "documents_history"
-            ? "Mención documental"
-            : spec.sectionId === "research_sn"
-              ? "Conexión temática documentada"
-              : null,
-        provenance: (h.matchReasons || []).join(","),
-        evidenceRef: h.hitId,
-        strongCodes: h.strongCodes || [],
-        langTag: h.langTag || "es",
-        isPrivate: Boolean(h.isPrivate),
-        target: h.target || {},
-      }));
-      this._fullItems.set(spec.sectionId, items);
-      const page = items.slice(0, DEFAULT_PAGE_SIZE);
-      this._sections.set(spec.sectionId, createPassageSection({
-        ...spec,
-        items: page,
-        totalCount: items.length,
-        loadedCount: page.length,
-        completeness: batch?.completeness || "COMPLETE",
-        availability: avail,
-        elapsedMs: Math.round(performance.now() - st0),
-        warning: batch?.warnings?.[0] || null,
-      }));
+      try {
+        const batch = await prov.execute(sq, ac.signal);
+        const hits = (batch?.hits || []).filter((h) => {
+          if (spec.sectionId === "comments_exact") return !/guzik/i.test(h.sourceLabel || "");
+          if (spec.sectionId === "comments_chapter") return /guzik/i.test(h.sourceLabel || "");
+          return true;
+        });
+        const items = hits.map((h) => createPassageItem({
+          itemId: `pg:${spec.sectionId}:${h.hitId}`,
+          sectionId: spec.sectionId,
+          domain: h.domain,
+          relationType: spec.relationType,
+          anchorPrecision: spec.sectionId === "comments_chapter"
+            ? AnchorPrecision.CHAPTER_GROUPED
+            : spec.sectionId === "dictionary" || spec.sectionId === "documents_history"
+              ? AnchorPrecision.OUTGOING_LINK
+              : spec.sectionId === "research_sn"
+                ? AnchorPrecision.THEMATIC_CONNECTION
+                : AnchorPrecision.EXACT_VERSE,
+          sourceLabel: h.sourceLabel,
+          title: h.title,
+          snippet: h.snippet,
+          matchedRangeLabel: h.canonicalRef || rangeLabel,
+          scopeNote: spec.sectionId === "comments_chapter"
+            ? "Anclaje de capítulo completo"
+            : spec.sectionId === "documents_history"
+              ? "Mención documental"
+              : spec.sectionId === "research_sn"
+                ? "Conexión temática documentada"
+                : null,
+          provenance: (h.matchReasons || []).join(","),
+          evidenceRef: h.hitId,
+          strongCodes: h.strongCodes || [],
+          langTag: h.langTag || "es",
+          isPrivate: Boolean(h.isPrivate),
+          target: h.target || {},
+        }));
+        this._fullItems.set(spec.sectionId, items);
+        const page = items.slice(0, DEFAULT_PAGE_SIZE);
+        this._sections.set(spec.sectionId, createPassageSection({
+          ...spec,
+          items: page,
+          totalCount: items.length,
+          loadedCount: page.length,
+          completeness: batch?.completeness || "COMPLETE",
+          availability: avail,
+          elapsedMs: Math.round(performance.now() - st0),
+          warning: batch?.warnings?.[0] || batch?.warning || null,
+        }));
+      } catch (err) {
+        this._sections.set(spec.sectionId, createPassageSection({
+          ...spec,
+          items: [],
+          totalCount: 0,
+          completeness: "ERROR",
+          availability: avail,
+          elapsedMs: Math.round(performance.now() - st0),
+          warning: err?.message || `Error al consultar ${spec.title}.`,
+        }));
+      }
       emit(false);
     };
 

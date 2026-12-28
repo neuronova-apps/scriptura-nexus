@@ -8,7 +8,7 @@ import {
 } from "../providers/public-providers.js?v=0306-1";
 import { PrivateSessionBridge, createPrivateProviders } from "../providers/private-providers.js?v=0306-1";
 import { BibleBookRegistry, LinkRelationType, PassageScope, parsePassageReference } from "./passage-contracts.js?v=0306-1";
-import { PassageGuideCoordinator, formatPassageRangeLabel } from "./passage-guide-coordinator.js?v=0306-1";
+import { PassageGuideCoordinator, formatPassageRangeLabel } from "./passage-guide-coordinator.js?v=0306-2";
 
 const ANCHOR_KEY = "sn-inv-passage-anchor-v1";
 const THEME_KEY = "sn-buscador-theme";
@@ -307,9 +307,10 @@ async function init() {
 
   const indexBuilder = new ExclusiveIndexBuilder();
   const baseUrl = new URL("../", window.location.href).href;
+  const siteBaseUrl = new URL("../../", window.location.href).href;
   const provMap = {
-    RESEARCH: createResearchProvider(baseUrl),
-    STRONG: createStrongPublicProvider(baseUrl),
+    RESEARCH: createResearchProvider(siteBaseUrl, indexBuilder),
+    STRONG: createStrongPublicProvider(baseUrl, indexBuilder),
   };
 
   try {
