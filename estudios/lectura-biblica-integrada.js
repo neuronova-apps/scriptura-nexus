@@ -90,16 +90,24 @@
     const doc=container.ownerDocument;
     const node=(tag,value)=>{const n=doc.createElement(tag);if(value)n.textContent=value;return n};
     let revision=0,reader=null;
-    const entries=blocks.map(block=>{
+    let entries=[];
+    function register(block){
       const fallback=block.querySelector("[data-sn-bible-public]");
       if(!fallback)throw Error("Falta texto público de respaldo");
       const label=node("p");label.className="sn-bible-version";label.setAttribute("role","status");
       const content=node("div");content.className="sn-bible-literal";content.hidden=true;
       block.insertBefore(label,fallback);block.insertBefore(content,fallback);
-      return {block,fallback,label,content};
-    });
+      const entry={block,fallback,label,content,rendered:null};
+      entries.push(entry);reset(entry);
+    }
+    function syncEntries(){
+      entries=entries.filter(e=>{if(container.contains(e.block))return true;reset(e);return false});
+      const known=new Set(entries.map(e=>e.block));
+      for(const block of container.querySelectorAll('[data-sn-bible-passage]'))if(!known.has(block))register(block);
+    }
+    blocks.forEach(register);
     function reset(entry,message=""){
-      entry.content.replaceChildren();entry.content.hidden=true;entry.fallback.hidden=false;
+      entry.rendered=null;entry.content.replaceChildren();entry.content.hidden=true;entry.fallback.hidden=false;
       entry.label.textContent=names[PUBLIC]+(message?" · "+message:"");
     }
     function resetAll(message){revision++;entries.forEach(e=>reset(e,message))}
@@ -108,14 +116,18 @@
     selector.value="NBLA";
     function visible(e){
       let parent=e.block;
-      while(parent&&parent!==container){if(parent.tagName==="DETAILS"&&!parent.open)return false;parent=parent.parentElement}
+      while(parent&&parent!==container){if(parent.hidden||parent.tagName==="DETAILS"&&!parent.open)return false;parent=parent.parentElement}
       return true;
     }
-    async function render(){
+    let lastCode=null;
+    async function render(force=false){
+      syncEntries();
       const code=selector.value,mark=++revision;
-      entries.forEach(e=>reset(e,code===PUBLIC?"":"Respaldo público"));
-      if(code===PUBLIC)return;
-      const active=entries.filter(visible);
+      if(code!==lastCode||force===true)entries.forEach(e=>reset(e,code===PUBLIC?"":"Respaldo público"));
+      lastCode=code;
+      if(code===PUBLIC){entries.forEach(e=>{if(e.label.textContent!==names[PUBLIC])reset(e)});return;}
+      for(const e of entries)if(!visible(e)&&e.rendered)reset(e,"Respaldo público");
+      const active=entries.filter(e=>visible(e)&&e.rendered!==code);
       if(!active.length)return;
       active.forEach(e=>reset(e,"Cargando "+code+"…"));
       try{
@@ -130,22 +142,28 @@
           try{
             const groups=reader.passage(data,d.book,d.chapter,d.verses||"",d.occurrence||"");
             const fragment=doc.createDocumentFragment();
+            const highlight=requested(d.highlightVerses||"");
+            const context=requested(d.contextVerses||"");
             for(const group of groups){
               if(groups.length>1)fragment.append(node("p",group.selector));
               for(const row of group.rows){
                 const p=node("p"),label=node("strong",row.labels.join(", ")+" ");
+                p.className="sn-scripture-verse";
+                const covered=row.labels.flatMap(numbers);
+                if(highlight&&covered.some(n=>highlight.has(n)))p.classList.add("sn-scripture-selected");
+                if(context&&covered.every(n=>context.has(n)))p.dataset.context="true";
                 p.append(label,doc.createTextNode(row.text));fragment.append(p);
               }
             }
             e.content.replaceChildren(fragment);e.label.textContent=names[code]+" ("+code+")";
-            e.fallback.hidden=true;e.content.hidden=false;
+            e.fallback.hidden=true;e.content.hidden=false;e.rendered=code;
           }catch{reset(e,code+" no contiene íntegramente este pasaje")}
         }
       }catch{if(mark===revision)active.forEach(e=>reset(e,code+" no disponible aquí. Comprueba el acceso a la biblioteca local y vuelve a intentar."))}
     }
     selector.addEventListener("change",render);
-    container.addEventListener("toggle",e=>{if(e.target.tagName==="DETAILS"&&e.target.open)render()},true);
-    container.querySelector("[data-sn-bible-retry]")?.addEventListener("click",render);
+    container.addEventListener("toggle",e=>{if(e.target.tagName==="DETAILS")render()},true);
+    container.querySelector("[data-sn-bible-retry]")?.addEventListener("click",()=>render(true));
     root.addEventListener("pagehide",()=>{reader?.clear();resetAll("Respaldo público")});
     root.addEventListener("pageshow",e=>{if(e.persisted)render()});
     render();
