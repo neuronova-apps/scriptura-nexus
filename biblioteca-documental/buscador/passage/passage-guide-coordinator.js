@@ -341,6 +341,7 @@ export class PassageGuideCoordinator {
     const p1 = specs.filter((s) => s.priority === 1);
     const p2 = specs.filter((s) => s.priority !== 1);
     await Promise.all(p1.map((s) => runSpec(s).catch(() => {})));
+    // P2 (incluye strong_lexicon) corre tras P1 para reutilizar sin descifrado extra los Strong/tokens ya recuperados
     await Promise.all(p2.map((s) => runSpec(s).catch(() => {})));
     emit(true);
     return q;

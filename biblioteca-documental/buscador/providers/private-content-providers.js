@@ -1484,8 +1484,10 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
           const strongField = strongSet?.size ? [...strongSet].join(" ") : "";
           const text = stripHtmlText(rawHtml);
           const norm = normalize(text, SearchLang.AUTO, false);
-          if (evaluateEntry(norm, query, { strongField })) {
-            const [b, ch, vs] = fileCoords ? fileCoords.split(".") : ["", "", ""];
+          const [fb, fch, fvs] = fileCoords ? fileCoords.split(".") : ["", "", ""];
+          const ilPreselected = targetFiles.size > 0 && query.bibleRefs.length > 0 && !posTerms.length && !query.requireCompleteForBoolean;
+          if (ilPreselected || evaluateEntry(norm, query, { strongField, bookId: fb, chapter: fch ? parseInt(fch, 10) : null, verse: fvs || null })) {
+            const [b, ch, vs] = [fb, fch, fvs];
             if (isPlainBookAllowed(b, query)) {
               const url = fileCoords
                 ? `${libraryBaseUrl}interlineal/consulta-0965.html?v=ui9-opt2#pasaje=${encodeURIComponent(fileCoords)}`

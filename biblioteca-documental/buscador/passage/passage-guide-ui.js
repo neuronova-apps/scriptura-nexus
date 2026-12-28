@@ -8,7 +8,7 @@ import {
 } from "../providers/public-providers.js?v=0306-1";
 import { PrivateSessionBridge, createPrivateProviders } from "../providers/private-providers.js?v=0306-1";
 import { BibleBookRegistry, LinkRelationType, PassageScope, parsePassageReference } from "./passage-contracts.js?v=0306-1";
-import { PassageGuideCoordinator, formatPassageRangeLabel } from "./passage-guide-coordinator.js?v=0306-2";
+import { PassageGuideCoordinator, formatPassageRangeLabel } from "./passage-guide-coordinator.js?v=0306-3";
 
 const ANCHOR_KEY = "sn-inv-passage-anchor-v1";
 const THEME_KEY = "sn-buscador-theme";
@@ -190,9 +190,9 @@ function renderSnapshot(snap) {
     title.textContent = sec.title;
     const count = document.createElement("span");
     count.className = "pg-section-count";
-    count.textContent = sec.completeness === "PENDING_SCAN"
+    count.textContent = sec.completeness === "PENDING_SCAN" && sec.loadedCount === 0
       ? "Buscando…"
-      : `${sec.loadedCount}/${sec.totalCount} · ${sec.elapsedMs} ms`;
+      : `${sec.loadedCount}/${sec.totalCount}${sec.completeness === "PENDING_SCAN" ? " (parcial)" : ""} · ${sec.elapsedMs} ms`;
     summary.append(badge, title, count);
     details.appendChild(summary);
 
@@ -328,6 +328,26 @@ async function init() {
   coordinator = new PassageGuideCoordinator({
     providers: provMap,
     stepData: globalThis.SNBDAStepCoordinates || null,
+    // Reutiliza los códigos Strong ya recuperados en Textos originales / LXX / Interlineal (cero descifrados extra)
+    lexicalTokenLoader: async () => {
+      const tokens = [];
+      for (const sid of ["originals", "lxx", "interlinear"]) {
+        const items = coordinator?._fullItems?.get(sid) || [];
+        for (const it of items) {
+          for (const sc of it.strongCodes || []) {
+            tokens.push({
+              sourceEdition: it.sourceLabel,
+              coordinate: it.matchedRangeLabel,
+              lang: sc.startsWith("H") ? "HE" : "GRC",
+              surfaceForm: "",
+              strongCode: sc,
+              glossEs: it.snippet ? it.snippet.slice(0, 72) : "",
+            });
+          }
+        }
+      }
+      return tokens;
+    },
   });
 
   els.scope.addEventListener("change", syncScopeVisibility);
