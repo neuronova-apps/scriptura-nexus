@@ -1,0 +1,14 @@
+/* Scoped to the integrated Bible reader. The existing research layout is preserved. */
+.study-page [data-sn-bible-passage] [hidden],
+.study-page [data-pertinence-group][hidden]{display:none!important}
+.sn-bible-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.7rem 0 1rem}
+.sn-bible-controls select{font:inherit;max-width:100%}
+.sn-bible-controls button{font:inherit;cursor:pointer}
+.sn-bible-controls p{flex-basis:100%;margin:.15rem 0;color:var(--muted,currentColor);font-size:.88rem}
+.sn-pertinence-group{margin:1.2rem 0}
+.sn-pertinence-group>h3{margin:.6rem 0}
+.sn-pertinence-group>p{margin:.4rem 0 .7rem}
+[data-analyzed-verses]>h4{margin:.8rem 0 .3rem;font-size:.95rem}
+.sn-bible-version{font-size:.86rem;line-height:1.4;opacity:.9;margin:.55rem 0!important}
+.sn-bible-literal{white-space:pre-line;line-height:1.7;overflow-wrap:anywhere}
+.sn-bible-literal .sn-scripture-verse{white-space:pre-line!important;text-align:left}
