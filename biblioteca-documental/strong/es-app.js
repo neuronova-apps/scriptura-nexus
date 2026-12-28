@@ -21,17 +21,17 @@
  function concordance(card,code,body,active){
   const C=window.SNStrongConcordance;if(!C)return;
   const section=el("div");section.className="lex-context";section.append(el("h4","Apariciones en los textos originales"));
-  const button=el("button","Consultar apariciones"),cancel=el("button","Cancelar"),message=el("p"),out=el("div");button.type=cancel.type="button";cancel.hidden=true;message.setAttribute("role","status");
-  section.append(el("p","Consulta directamente la fuente anotada de STEP Bible. La primera consulta puede requerir descargar varios archivos públicos. No utiliza tus documentos privados."),button,cancel,message,out);
+  const button=el("button","Consultar apariciones"),remoteBtn=el("button","Consultar fuente remota STEP (opcional)"),cancel=el("button","Cancelar"),message=el("p"),out=el("div");button.type=remoteBtn.type=cancel.type="button";remoteBtn.hidden=true;cancel.hidden=true;message.setAttribute("role","status");
+  section.append(el("p","Consulta primero tu biblioteca cifrada local (sin conexión). La fuente remota de STEP solo se usa si la solicitas explícitamente."),button,remoteBtn,cancel,message,out);
   body.append(section);let stopped=false;
   cancel.onclick=()=>{stopped=true;message.textContent="Cancelando consulta…";cancel.disabled=true};
-  button.onclick=async()=>{if(!active())return;stopped=false;button.disabled=true;cancel.hidden=false;cancel.disabled=false;out.replaceChildren();
+  async function runConcordance(forceRemote=false){if(!active())return;stopped=false;button.disabled=true;remoteBtn.disabled=true;remoteBtn.hidden=true;cancel.hidden=false;cancel.disabled=false;out.replaceChildren();
    try{
-    const data=await C.query(code,()=>active()&&!stopped,(part,i,total)=>{if(active())message.textContent="Consultando corpus "+(i+1)+" de "+total+"…"});
+    const data=await C.query(code,()=>active()&&!stopped,(part,i,total)=>{if(active())message.textContent=(forceRemote?"Consultando corpus remoto ":"Consultando corpus local ")+(i+1)+" de "+total+"…"},{preferLocal:!forceRemote,allowRemoteFallback:forceRemote});
     if(!active()||stopped)return;
     const morph=window.SNStrongMorphology;let morphData=null;
     if(morph){message.textContent="Interpretando los códigos morfológicos en español…";try{morphData=await morph.inventory()}catch{/* Keep the concordance available, with the raw codes. */}}
-    if(!active()||stopped)return;message.textContent=data.hits.length.toLocaleString("es-PE")+" registros de palabras en "+data.refs.toLocaleString("es-PE")+" referencias de la fuente. Incluye variantes; no equivale a un recuento de una única edición.";
+    if(!active()||stopped)return;const srcLabel=data.source==="local_encrypted_index"?" · Índice cifrado local sin conexión":" · Fuente STEP remota";message.textContent=data.hits.length.toLocaleString("es-PE")+" registros de palabras en "+data.refs.toLocaleString("es-PE")+" referencias de la fuente. Incluye variantes; no equivale a un recuento de una única edición"+srcLabel+".";
     const rows=el("div"),nav=el("div"),prev=el("button","Anterior"),next=el("button","Siguiente"),pos=el("span");prev.type=next.type="button";nav.className="actions";nav.append(prev,pos,next);let p=0;out.append(rows,nav);
     const names=Object.fromEntries((window.SNBDADocsCatalog?.records||[]).filter(r=>r.readerCode).map(r=>[r.readerCode,r.name]));
     const codeMap={Gen:"GEN",Exo:"EXO",Lev:"LEV",Num:"NUM",Deu:"DEU",Jos:"JOS",Jdg:"JDG",Rut:"RUT","1Sa":"1SA","2Sa":"2SA","1Ki":"1KI","2Ki":"2KI","1Ch":"1CH","2Ch":"2CH",Ezr:"EZR",Neh:"NEH",Est:"EST",Job:"JOB",Psa:"PSA",Pro:"PRO",Ecc:"ECC",Sng:"SNG",Isa:"ISA",Jer:"JER",Lam:"LAM",Ezk:"EZK",Dan:"DAN",Hos:"HOS",Jol:"JOL",Amo:"AMO",Oba:"OBA",Jon:"JON",Mic:"MIC",Nam:"NAM",Hab:"HAB",Zep:"ZEP",Hag:"HAG",Zec:"ZEC",Mal:"MAL",Mat:"MAT",Mrk:"MRK",Luk:"LUK",Jhn:"JHN",Act:"ACT",Rom:"ROM","1Co":"1CO","2Co":"2CO",Gal:"GAL",Eph:"EPH",Php:"PHP",Col:"COL","1Th":"1TH","2Th":"2TH","1Ti":"1TI","2Ti":"2TI",Tit:"TIT",Phm:"PHM",Heb:"HEB",Jas:"JAS","1Pe":"1PE","2Pe":"2PE","1Jn":"1JN","2Jn":"2JN","3Jn":"3JN",Jud:"JUD",Rev:"REV"};
@@ -53,9 +53,11 @@
     const notes=el("details");notes.append(el("summary","Alcance de la consulta"),el("p","Fuente: STEP Bible, "+(code[0]==="H"?"TAHOT":"TAGNT")+" (CC BY 4.0). Coordenadas de la fuente; no se han equiparado automáticamente con cada traducción española. El filtro griego utiliza las etiquetas de las ocho ediciones explícitas, incluidas las marcas de desplazamiento; no reconstruye el orden ni la ortografía de cada edición. Las variantes sin asociación a una edición seleccionable se incluyen solo en la consulta general. Los campos morfológicos se traducen desde TEHMC y TEGMC (STEP Bible, CC BY 4.0). En hebreo y arameo se separan los segmentos que la fuente identifica; la acción, voz, tiempo y modo orientativos dependen del contexto. Los códigos no identificados se conservan sin inferencias. Los grupos léxicos griegos unidos se explican por separado cuando STEP los distingue; esto no constituye una segmentación de morfemas. Las lecturas Ketiv alternativas sin palabra primaria no se cuentan como apariciones primarias."));
     for(const r of data.reports)notes.append(el("p",r.title+": "+r.rows.toLocaleString("es-PE")+" registros examinados; "+r.untagged.toLocaleString("es-PE")+" sin número clásico admitido; "+r.invalid+" registros con formato insuficiente; "+(r.omitted||0)+" posiciones sin palabra primaria (alternativas Ketiv)."));
     out.append(notes);
-   }catch(e){if(active())message.textContent=stopped?"Consulta cancelada.":"No se completó la consulta: "+e.message+". No se presentan recuentos parciales como definitivos."}
-   finally{button.disabled=false;cancel.hidden=true}
-  };
+   }catch(e){if(active()){if(stopped){message.textContent="Consulta cancelada."}else{message.textContent="No se completó la consulta: "+e.message+". No se presentan recuentos parciales como definitivos.";if(!forceRemote)remoteBtn.hidden=false}}}
+   finally{button.disabled=false;remoteBtn.disabled=false;cancel.hidden=true}
+  }
+  button.onclick=()=>runConcordance(false);
+  remoteBtn.onclick=()=>runConcordance(true);
  }
  function study(card,code,vs){
   const detail=el("details"),body=el("div");detail.className="lex-study";detail.append(el("summary","Ampliar estudio de la palabra"),body);card.append(detail);

@@ -8,16 +8,17 @@ import {
   DOMAIN_META,
   ExclusiveIndexBuilder,
   ResultCompleteness,
-} from "./core/contracts.js?v=01101-val1";
-import { FederatedSearchCoordinator } from "./core/coordinator.js?v=01101-val1";
-import { CANON_BOOKS } from "./core/query-parser.js?v=01101-val1";
+} from "./core/contracts.js?v=0209-1";
+import { FederatedSearchCoordinator } from "./core/coordinator.js?v=0209-1";
+import { CANON_BOOKS } from "./core/query-parser.js?v=0209-1";
 import {
   createHechosProvider,
   createResearchProvider,
   createStrongPublicProvider,
-} from "./providers/public-providers.js?v=01101-val1";
-import { PrivateSessionBridge, createPrivateProviders } from "./providers/private-providers.js?v=01101-val1";
-import { clearEncryptedIndexes, getEncryptedIndexMeta } from "./core/encrypted-index.js?v=01101-val1";
+} from "./providers/public-providers.js?v=0209-1";
+import { PrivateSessionBridge, createPrivateProviders } from "./providers/private-providers.js?v=0209-1";
+import { clearEncryptedIndexes, getEncryptedIndexMeta } from "./core/encrypted-index.js?v=0209-1";
+import { FACET_OPTIONS, groupLemmaInflectedForms, hasActiveLinguisticFilters } from "./core/linguistic-research.js?v=0209-1";
 
 const PAGE_SIZE = 25;
 const ANCHOR_KEY = "sn-inv-buscador-anchor-v1";
@@ -44,6 +45,25 @@ const els = {
   diacriticsFilter: $("diacriticsFilter"),
   sortFilter: $("sortFilter"),
   includeTechFilter: $("includeTechFilter"),
+  lingFiltersPanel: $("lingFiltersPanel"),
+  editionFilter: $("editionFilter"),
+  lemmaFilter: $("lemmaFilter"),
+  formFilter: $("formFilter"),
+  rootFilter: $("rootFilter"),
+  strongFilter: $("strongFilter"),
+  facetPos: $("facetPos"),
+  facetGender: $("facetGender"),
+  facetNumber: $("facetNumber"),
+  facetPerson: $("facetPerson"),
+  facetCase: $("facetCase"),
+  facetTense: $("facetTense"),
+  facetMood: $("facetMood"),
+  facetVoice: $("facetVoice"),
+  facetStem: $("facetStem"),
+  facetState: $("facetState"),
+  lemmaFormsBtn: $("lemmaFormsBtn"),
+  clearLingBtn: $("clearLingBtn"),
+  lemmaFormsBox: $("lemmaFormsBox"),
   publicStatusPill: $("publicStatusPill"),
   privateStatusPill: $("privateStatusPill"),
   unlockLink: $("unlockLink"),
@@ -95,13 +115,23 @@ let autoContinueTimer = null;
 let autoContinueStopped = false;
 let lastScannedSum = -1;
 const IL_COMPACT_IDX_NAME = "il-strong-index-v2";
-let lastCompactIdxMeta = { [IL_COMPACT_IDX_NAME]: { exists: false, sizeBytes: 0, gzip: false, updatedAt: null } };
+const STRONG_OCC_IDX_NAME = "sn-web-strong-occ-v1";
+let lastCompactIdxMeta = {
+  [IL_COMPACT_IDX_NAME]: { exists: false, sizeBytes: 0, gzip: false, updatedAt: null },
+  [STRONG_OCC_IDX_NAME]: { exists: false, sizeBytes: 0, gzip: false, updatedAt: null },
+};
 const providerByDomain = new Map(privateProviders.map((p) => [p.domain, p]));
 
 async function refreshCompactIndexMeta() {
   try {
-    const meta = await getEncryptedIndexMeta(IL_COMPACT_IDX_NAME);
-    lastCompactIdxMeta = { [IL_COMPACT_IDX_NAME]: meta };
+    const [ilMeta, occMeta] = await Promise.all([
+      getEncryptedIndexMeta(IL_COMPACT_IDX_NAME),
+      getEncryptedIndexMeta(STRONG_OCC_IDX_NAME),
+    ]);
+    lastCompactIdxMeta = {
+      [IL_COMPACT_IDX_NAME]: ilMeta,
+      [STRONG_OCC_IDX_NAME]: occMeta,
+    };
   } catch {
     // conserva el último valor conocido
   }
@@ -139,20 +169,110 @@ function populateFilters() {
     opt.textContent = name;
     els.bookFilter.appendChild(opt);
   }
+  const fillSelect = (selectEl, values) => {
+    if (!selectEl) return;
+    for (const v of values) {
+      const opt = document.createElement("option");
+      opt.value = v;
+      opt.textContent = v;
+      selectEl.appendChild(opt);
+    }
+  };
+  fillSelect(els.facetPos, FACET_OPTIONS.pos);
+  fillSelect(els.facetGender, FACET_OPTIONS.gender);
+  fillSelect(els.facetNumber, FACET_OPTIONS.number);
+  fillSelect(els.facetPerson, FACET_OPTIONS.person);
+  fillSelect(els.facetCase, FACET_OPTIONS.case);
+  fillSelect(els.facetTense, FACET_OPTIONS.tense);
+  fillSelect(els.facetMood, FACET_OPTIONS.mood);
+  fillSelect(els.facetVoice, FACET_OPTIONS.voice);
+  fillSelect(els.facetStem, FACET_OPTIONS.stem);
+  fillSelect(els.facetState, FACET_OPTIONS.state);
+}
+
+function updateFacetVisibility() {
+  const lang = els.langFilter?.value || "AUTO";
+  const ed = els.editionFilter?.value || "";
+  const isSemitic = lang === "HE" || lang === "ARC" || ed === "TAHOT" || ed === "HEB_OT_PLUS";
+  const isGreek = lang === "GRC" || ed === "GRK_OT_PLUS" || ed === "TAGNT" || ed === "GRK_NT_WH_PLUS";
+  for (const node of document.querySelectorAll(".facet-greek")) {
+    node.classList.toggle("ling-hidden", isSemitic && !isGreek);
+  }
+  for (const node of document.querySelectorAll(".facet-semitic")) {
+    node.classList.toggle("ling-hidden", isGreek && !isSemitic);
+  }
+}
+
+function readMorphAxes() {
+  const axes = {};
+  const add = (axis, elNode) => {
+    const val = elNode?.value?.trim();
+    if (val) axes[axis] = [val];
+  };
+  add("Categoría", els.facetPos);
+  add("Género", els.facetGender);
+  add("Número", els.facetNumber);
+  add("Persona", els.facetPerson);
+  const lang = els.langFilter?.value || "AUTO";
+  const ed = els.editionFilter?.value || "";
+  const isSemitic = lang === "HE" || lang === "ARC" || ed === "TAHOT" || ed === "HEB_OT_PLUS";
+  const isGreek = lang === "GRC" || ed === "GRK_OT_PLUS" || ed === "TAGNT" || ed === "GRK_NT_WH_PLUS";
+  if (!isSemitic || isGreek) {
+    add("Caso", els.facetCase);
+    add("Tiempo", els.facetTense);
+    add("Modo", els.facetMood);
+    add("Voz", els.facetVoice);
+  }
+  if (!isGreek || isSemitic) {
+    add("Patrón verbal", els.facetStem);
+    add("Estado", els.facetState);
+  }
+  return axes;
+}
+
+function clearLinguisticControls() {
+  if (els.editionFilter) els.editionFilter.value = "";
+  if (els.lemmaFilter) els.lemmaFilter.value = "";
+  if (els.formFilter) els.formFilter.value = "";
+  if (els.rootFilter) els.rootFilter.value = "";
+  if (els.strongFilter) els.strongFilter.value = "";
+  for (const sel of [
+    els.facetPos, els.facetGender, els.facetNumber, els.facetPerson,
+    els.facetCase, els.facetTense, els.facetMood, els.facetVoice,
+    els.facetStem, els.facetState,
+  ]) {
+    if (sel) sel.value = "";
+  }
+  if (els.lemmaFormsBox) {
+    els.lemmaFormsBox.hidden = true;
+    els.lemmaFormsBox.replaceChildren();
+  }
+  updateFacetVisibility();
 }
 
 function readUiOptions({ timeoutMs = 0, sliceBudgetMs = 4500, resume = false } = {}) {
   const domainVal = els.domainFilter.value;
   const bookVal = els.bookFilter.value;
   const modeVal = els.modeFilter.value;
+  const edVal = els.editionFilter?.value || "";
+  const lemVal = els.lemmaFilter?.value?.trim() || "";
+  const frmVal = els.formFilter?.value?.trim() || "";
+  const rtVal = els.rootFilter?.value?.trim() || "";
+  const stVal = els.strongFilter?.value?.trim() || "";
   return {
     filters: {
       scope: els.scopeFilter.value,
       domains: domainVal ? [domainVal] : [],
+      editions: edVal ? [edVal] : [],
       language: els.langFilter.value,
       bookIds: bookVal ? [bookVal] : [],
       includePrivate: els.scopeFilter.value !== "public",
       includeTechnical: els.includeTechFilter.checked,
+      lemmas: lemVal ? [lemVal] : [],
+      forms: frmVal ? [frmVal] : [],
+      roots: rtVal ? [rtVal] : [],
+      strongCodes: stVal ? [stVal] : [],
+      morphAxes: readMorphAxes(),
     },
     modeOverride: modeVal || null,
     exactDiacritics: els.diacriticsFilter.value === "1",
@@ -177,6 +297,12 @@ function saveUiAnchor(scrollY = window.scrollY) {
     diacritics: els.diacriticsFilter.value,
     sort: els.sortFilter.value,
     includeTech: els.includeTechFilter.checked,
+    edition: els.editionFilter?.value || "",
+    lemma: els.lemmaFilter?.value?.trim() || "",
+    form: els.formFilter?.value?.trim() || "",
+    root: els.rootFilter?.value?.trim() || "",
+    strong: els.strongFilter?.value?.trim() || "",
+    morphAxes: readMorphAxes(),
     page: currentPage,
     scrollY: Math.max(0, Math.round(scrollY)),
   };
@@ -572,7 +698,9 @@ function scheduleRender(snap) {
 
 function runSearch({ resetPage = true, timeoutMs = 0, sliceBudgetMs = 4500, resume = false } = {}) {
   const raw = els.input.value.trim();
-  if (!raw) {
+  const opts = readUiOptions({ timeoutMs, sliceBudgetMs, resume });
+  const hasLing = hasActiveLinguisticFilters(opts.filters);
+  if (!raw && !hasLing) {
     coordinator.cancelCurrent();
     latestSnapshot = null;
     selectedChipDomain = "";
@@ -594,11 +722,10 @@ function runSearch({ resetPage = true, timeoutMs = 0, sliceBudgetMs = 4500, resu
     autoContinueStopped = false;
     lastScannedSum = -1;
   }
-  activeQueryText = raw;
+  activeQueryText = raw || "(filtros lingüísticos)";
   currentTimeoutMs = timeoutMs;
   if (resetPage) currentPage = 0;
   saveUiAnchor(scrollToRestore ?? 0);
-  const opts = readUiOptions({ timeoutMs, sliceBudgetMs, resume });
   coordinator.search(raw, opts, scheduleRender);
 }
 
@@ -628,6 +755,7 @@ function bindEvents() {
     els.diacriticsFilter.value = "0";
     els.sortFilter.value = "BY_DOMAIN";
     els.includeTechFilter.checked = false;
+    clearLinguisticControls();
     selectedChipDomain = "";
     scrollToRestore = null;
     try { sessionStorage.removeItem(ANCHOR_KEY); } catch {}
@@ -674,17 +802,104 @@ function bindEvents() {
     els.diacriticsFilter,
     els.sortFilter,
     els.includeTechFilter,
-  ];
+    els.editionFilter,
+    els.facetPos,
+    els.facetGender,
+    els.facetNumber,
+    els.facetPerson,
+    els.facetCase,
+    els.facetTense,
+    els.facetMood,
+    els.facetVoice,
+    els.facetStem,
+    els.facetState,
+  ].filter(Boolean);
   for (const ctrl of reRunOnChange) {
     ctrl.addEventListener("change", () => {
       if (ctrl === els.domainFilter) selectedChipDomain = "";
-      if (els.input.value.trim()) {
+      if (ctrl === els.langFilter || ctrl === els.editionFilter) updateFacetVisibility();
+      const optsNow = readUiOptions();
+      if (els.input.value.trim() || hasActiveLinguisticFilters(optsNow.filters)) {
         runSearch({ resetPage: true });
       } else {
         saveUiAnchor(0);
       }
     });
   }
+
+  els.clearLingBtn?.addEventListener("click", () => {
+    clearLinguisticControls();
+    if (els.input.value.trim()) runSearch({ resetPage: true });
+  });
+
+  els.lemmaFormsBtn?.addEventListener("click", async () => {
+    const lemma = els.lemmaFilter?.value?.trim() || els.input.value.trim();
+    if (!els.lemmaFormsBox) return;
+    els.lemmaFormsBox.hidden = false;
+    if (!lemma) {
+      els.lemmaFormsBox.textContent = "Escribe un lema en el campo «Lema» o en la barra superior para consultar sus formas flexionadas documentadas.";
+      return;
+    }
+    const st = bridge.status();
+    if (!st.docsUnlocked) {
+      els.lemmaFormsBox.textContent = "Inicia tu sesión privada para consultar las formas flexionadas documentadas en la biblioteca local.";
+      return;
+    }
+    els.lemmaFormsBox.textContent = `Buscando formas flexionadas documentadas de «${lemma}»…`;
+    const key = bridge.docsVault?.sessionKey?.();
+    const L = globalThis.SNTOCOR04LXX;
+    const T = globalThis.SNTO04;
+    if (!key || !L?.openReader || !T) {
+      els.lemmaFormsBox.textContent = "El lector local de la Septuaginta no está disponible en esta página.";
+      return;
+    }
+    const edSel = els.editionFilter?.value || "";
+    const isGrk = !edSel || edSel === "GRK_OT_PLUS" || edSel === "TAGNT" || edSel === "GRK_NT_WH_PLUS";
+    if (!isGrk) {
+      els.lemmaFormsBox.textContent = "Consulta de formas flexionadas desde textos originales disponible en el buscador para lemas griegos (LXX/NT); usa el campo Lema para filtrar cualquier edición.";
+      return;
+    }
+    try {
+      const reader = await L.openReader(key, T);
+      try {
+        const books = els.bookFilter.value ? [els.bookFilter.value] : "GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL".split(" ");
+        const records = [];
+        for (const b of books) {
+          const idx = await reader.book(b);
+          for (const [coord, recs] of idx.verses.entries()) {
+            for (const r of recs) {
+              if (r.lemma && r.form) records.push({ form: r.form, lemma: r.lemma, ref: coord });
+            }
+          }
+        }
+        const groups = groupLemmaInflectedForms(records, lemma, "GRC", 40, 2);
+        els.lemmaFormsBox.replaceChildren();
+        if (!groups.length) {
+          els.lemmaFormsBox.textContent = `Sin formas flexionadas documentadas para el lema «${lemma}» en los libros revisados de LXX.`;
+          return;
+        }
+        els.lemmaFormsBox.appendChild(el("strong", "", `Formas flexionadas documentadas de «${lemma}» (${groups.length}):`));
+        const list = el("div", "lemma-forms-list");
+        for (const g of groups) {
+          const sample = g.sampleRefs[0] || "";
+          const [b, ch, vs] = sample ? sample.split(".") : ["", "", ""];
+          const chip = el("a", "lemma-form-chip", `${g.form} (${g.count})`);
+          chip.setAttribute("dir", "auto");
+          chip.href = sample ? `../#idioma=gr&edicion=GRK_OT_PLUS&libro=${b}&capitulo=${ch}&inicio=${encodeURIComponent(vs)}` : "#";
+          chip.addEventListener("click", (ev) => {
+            if (!sample) ev.preventDefault();
+            else saveUiAnchor(window.scrollY);
+          });
+          list.appendChild(chip);
+        }
+        els.lemmaFormsBox.appendChild(list);
+      } finally {
+        try { reader?.close?.(); } catch {}
+      }
+    } catch {
+      els.lemmaFormsBox.textContent = "No fue posible consultar las formas flexionadas en este momento.";
+    }
+  });
 
   const gotoPage = (p) => {
     currentPage = p;
@@ -806,6 +1021,7 @@ async function init() {
     els.buildVersionLabel.textContent = `Versión desplegada: ${BUSCADOR_BUILD_VERSION} (${BUSCADOR_ASSET_VERSION})`;
   }
   populateFilters();
+  updateFacetVisibility();
   bindEvents();
 
   // Inicializar estado de sesión privada (SN-SES-02) sin bloquear el buscador público
@@ -824,8 +1040,8 @@ async function init() {
   if (urlQ) {
     els.input.value = urlQ;
     runSearch({ resetPage: true });
-  } else if (saved?.q) {
-    els.input.value = saved.q;
+  } else if (saved?.q || saved?.lemma || saved?.form || saved?.root || saved?.strong || (saved?.morphAxes && Object.keys(saved.morphAxes).length)) {
+    els.input.value = saved.q || "";
     els.scopeFilter.value = saved.scope || "all";
     els.domainFilter.value = saved.domain || "";
     selectedChipDomain = saved.chipDomain || "";
@@ -835,6 +1051,29 @@ async function init() {
     els.diacriticsFilter.value = saved.diacritics || "0";
     els.sortFilter.value = saved.sort || "BY_DOMAIN";
     els.includeTechFilter.checked = Boolean(saved.includeTech);
+    if (els.editionFilter) els.editionFilter.value = saved.edition || "";
+    if (els.lemmaFilter) els.lemmaFilter.value = saved.lemma || "";
+    if (els.formFilter) els.formFilter.value = saved.form || "";
+    if (els.rootFilter) els.rootFilter.value = saved.root || "";
+    if (els.strongFilter) els.strongFilter.value = saved.strong || "";
+    if (saved.morphAxes && typeof saved.morphAxes === "object") {
+      const pick = (elNode, axis) => {
+        if (!elNode) return;
+        const arr = saved.morphAxes[axis];
+        elNode.value = Array.isArray(arr) ? (arr[0] || "") : (arr || "");
+      };
+      pick(els.facetPos, "Categoría");
+      pick(els.facetGender, "Género");
+      pick(els.facetNumber, "Número");
+      pick(els.facetPerson, "Persona");
+      pick(els.facetCase, "Caso");
+      pick(els.facetTense, "Tiempo");
+      pick(els.facetMood, "Modo");
+      pick(els.facetVoice, "Voz");
+      pick(els.facetStem, "Patrón verbal");
+      pick(els.facetState, "Estado");
+    }
+    updateFacetVisibility();
     currentPage = Number.isInteger(saved.page) ? saved.page : 0;
     scrollToRestore = Number.isFinite(saved.scrollY) ? saved.scrollY : null;
     runSearch({ resetPage: false });

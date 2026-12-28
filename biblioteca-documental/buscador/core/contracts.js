@@ -1,7 +1,7 @@
 // SN-INV-01.10.1-VAL · Contratos comunes del buscador bibliográfico integral (ES modules, cero dependencias externas).
 
-export const BUSCADOR_BUILD_VERSION = "SN-INV-01.10.1-val1";
-export const BUSCADOR_ASSET_VERSION = "01101-val1";
+export const BUSCADOR_BUILD_VERSION = "SN-INV-02.09-1";
+export const BUSCADOR_ASSET_VERSION = "0209-1";
 
 export const SearchDomain = Object.freeze({
   BIBLE: "BIBLE",

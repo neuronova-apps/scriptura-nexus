@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../navegacion.css?v=1">
   <link rel="stylesheet" href="../navegacion-lateral.css?v=1">
-  <link rel="stylesheet" href="buscador.css?v=01101-val1">
+  <link rel="stylesheet" href="buscador.css?v=0209-1">
   <script src="../navegacion-lateral.js?v=1" defer></script>
 </head>
 <body class="study-page buscador-page">
@@ -153,6 +153,90 @@
             Incluir secciones técnicas de Hechos y expansión cristiana
           </label>
         </details>
+
+        <details id="lingFiltersPanel" class="filters-panel">
+          <summary>Filtros lingüísticos avanzados</summary>
+          <p class="ling-note">Los filtros combinados se aplican sobre la misma palabra y sistema morfológico (sin mezclar griego con hebreo/arameo). Las raíces históricas provienen únicamente del Interlineal LBLA documentado.</p>
+          <div class="fields buscador-filters">
+            <label>Edición original
+              <select id="editionFilter">
+                <option value="">Todas las ediciones</option>
+                <option value="TAHOT">TAHOT (hebreo/arameo AT)</option>
+                <option value="HEB_OT_PLUS">Hebrew OT+</option>
+                <option value="GRK_OT_PLUS">Greek OT+ (LXX)</option>
+                <option value="TAGNT">TAGNT (griego NT)</option>
+                <option value="GRK_NT_WH_PLUS">Greek NT WH+</option>
+              </select>
+            </label>
+            <label>Lema
+              <input id="lemmaFilter" type="text" placeholder="Ej. λόγος, יוֹסֵף" autocapitalize="off" autocomplete="off" spellcheck="false" dir="auto">
+            </label>
+            <label>Forma flexionada
+              <input id="formFilter" type="text" placeholder="Ej. λόγον, ἀόρατος" autocapitalize="off" autocomplete="off" spellcheck="false" dir="auto">
+            </label>
+            <label>Raíz histórica (LBLA)
+              <input id="rootFilter" type="text" placeholder="Ej. יסף, γινομαι" autocapitalize="off" autocomplete="off" spellcheck="false" dir="auto">
+            </label>
+            <label>Strong
+              <input id="strongFilter" type="text" placeholder="Ej. G3056, H50" autocapitalize="off" autocomplete="off" spellcheck="false">
+            </label>
+            <label>Categoría
+              <select id="facetPos">
+                <option value="">Cualquiera</option>
+              </select>
+            </label>
+            <label>Género
+              <select id="facetGender">
+                <option value="">Cualquiera</option>
+              </select>
+            </label>
+            <label>Número
+              <select id="facetNumber">
+                <option value="">Cualquiera</option>
+              </select>
+            </label>
+            <label>Persona
+              <select id="facetPerson">
+                <option value="">Cualquiera</option>
+              </select>
+            </label>
+            <label class="facet-greek">Caso (griego)
+              <select id="facetCase">
+                <option value="">Cualquiera</option>
+              </select>
+            </label>
+            <label class="facet-greek">Tiempo (griego)
+              <select id="facetTense">
+                <option value="">Cualquiera</option>
+              </select>
+            </label>
+            <label class="facet-greek">Modo (griego)
+              <select id="facetMood">
+                <option value="">Cualquiera</option>
+              </select>
+            </label>
+            <label class="facet-greek">Voz (griego)
+              <select id="facetVoice">
+                <option value="">Cualquiera</option>
+              </select>
+            </label>
+            <label class="facet-semitic">Patrón verbal (hebreo/arameo)
+              <select id="facetStem">
+                <option value="">Cualquiera</option>
+              </select>
+            </label>
+            <label class="facet-semitic">Estado (hebreo/arameo)
+              <select id="facetState">
+                <option value="">Cualquiera</option>
+              </select>
+            </label>
+          </div>
+          <div class="actions ling-actions">
+            <button type="button" id="lemmaFormsBtn" class="btn-compact">Ver formas flexionadas del lema</button>
+            <button type="button" id="clearLingBtn" class="btn-compact">Limpiar filtros lingüísticos</button>
+          </div>
+          <div id="lemmaFormsBox" class="lemma-forms-box" hidden></div>
+        </details>
       </form>
     </section>
 
@@ -228,6 +312,6 @@
   <script src="../textos-originales/lxx-privado.js?v=1" defer></script>
   <script src="../textos-originales/pilot.js?v=09466-cor01-w" defer></script>
   <script src="../../estudios/contenido.js" defer></script>
-  <script type="module" src="buscador-app.js?v=01101-val1"></script>
+  <script type="module" src="buscador-app.js?v=0209-1"></script>
 </body>
 </html>

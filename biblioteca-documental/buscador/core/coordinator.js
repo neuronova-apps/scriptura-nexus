@@ -11,8 +11,8 @@ import {
   ResultCompleteness,
   createBatch,
   isCompleteBatch,
-} from "./contracts.js?v=01101-val1";
-import { parseQuery } from "./query-parser.js?v=01101-val1";
+} from "./contracts.js?v=0209-1";
+import { parseQuery } from "./query-parser.js?v=0209-1";
 
 export class SearchSessionState {
   constructor() {
@@ -209,7 +209,15 @@ export class FederatedSearchCoordinator {
       onUpdate(snap);
     };
 
-    if (!eligible.length || !query.parsedTokens.length) {
+    const hasLingFilters = Boolean(
+      query.filters?.lemmas?.length ||
+      query.filters?.forms?.length ||
+      query.filters?.roots?.length ||
+      query.filters?.strongCodes?.length ||
+      query.filters?.morphSystem ||
+      Object.values(query.filters?.morphAxes || {}).some((v) => (Array.isArray(v) ? v.length > 0 : Boolean(v)))
+    );
+    if (!eligible.length || (!query.parsedTokens.length && !hasLingFilters)) {
       emit(true);
       return controller;
     }

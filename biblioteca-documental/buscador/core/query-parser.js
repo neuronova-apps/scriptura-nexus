@@ -1,6 +1,6 @@
 // SN-INV-01.08 · Analizador de consultas (66 libros, rangos intercapítulo, frases exactas, Strong, morfología y AST booleano NOT > AND > OR).
-import { SearchLang, SearchMode } from "./contracts.js?v=01101-val1";
-import { canonicalizeStrongCode, detectLanguage, normalize } from "./normalizer.js?v=01101-val1";
+import { SearchLang, SearchMode } from "./contracts.js?v=0209-1";
+import { canonicalizeStrongCode, detectLanguage, normalize } from "./normalizer.js?v=0209-1";
 
 export const CANON_BOOKS = Object.freeze([
   ["GEN", "Génesis", ["genesis", "gen", "gn"]],
@@ -87,7 +87,8 @@ const BIBLE_REF_RE = new RegExp(
   "gi"
 );
 const SN_STUDY_ID_RE = /^SN-\d{3,4}(?:\.\d+)?$/i;
-const MORPH_RE = /^(?:[HG]:[A-Za-z0-9/\\-]+|[A-Z]{1,3}-[A-Z0-9]{2,5}(?:-[A-Z0-9]{1,3})?)$/;
+const MORPH_RE = /^(?:[HAG]:[A-Za-z0-9/\\-]+|[A-Z]{1,3}-[A-Z0-9]{2,5}(?:-[A-Z0-9]{1,3})*|[HA](?:R[a-z]?|T[acdijmnor]|C|c|D|V[A-Za-z][a-z0-9]{2,5}|N[acgopt][a-z]{1,4}|A[aco][a-z]{3,4}|S(?:[dnh]|p[123][bfm][sp])|P(?:i|p[123][bfm][sp]))(?:\/{1,2}[A-Za-z0-9-]+)*)$/;
+const ROBINSON_FALLBACK_RE = /^[A-Z]{1,3}-[A-Z0-9]{2,5}(?:-[A-Z0-9]{1,3})*$/;
 
 function foldPreserveLen(text) {
   let out = "";
@@ -123,7 +124,7 @@ function splitQuotes(input, warnings) {
   return out;
 }
 
-function tokenizeFragment(frag, hintLang, exactDiacritics, foldFinalLetters, tokens, strongCodes, morphTerms, modes) {
+function tokenizeFragment(frag, hintLang, exactDiacritics, foldFinalLetters, tokens, strongCodes, morphTerms, modes, morphRegistry = null) {
   const spaced = frag.replace(/([()!])/g, " $1 ").replace(/&&/g, " && ").replace(/\|\|/g, " || ");
   for (const rawPiece of spaced.split(/\s+/)) {
     const piece = rawPiece.trim();
@@ -154,11 +155,32 @@ function tokenizeFragment(frag, hintLang, exactDiacritics, foldFinalLetters, tok
       }
       continue;
     }
-    if (!SN_STUDY_ID_RE.test(piece) && MORPH_RE.test(piece)) {
-      tokens.push({ type: "MORPH", raw: piece, normalized: piece });
-      morphTerms.push(piece);
-      modes.add(SearchMode.MORPHOLOGICAL);
+    if (/^(?:lema|lemma|forma|form|raiz|raíz|root|lxx|morf_lxx|morf_orig|tr|translit):/i.test(piece)) {
+      const idxColon = piece.indexOf(":");
+      const val = piece.slice(idxColon + 1).trim();
+      if (val) {
+        tokens.push({ type: "TERM", raw: piece, normalized: normalize(val, SearchLang.AUTO, exactDiacritics, foldFinalLetters), lang: detectLanguage(val, hintLang) });
+        modes.add(SearchMode.LEXICAL);
+      }
       continue;
+    }
+    if (!SN_STUDY_ID_RE.test(piece)) {
+      const regMorph = morphRegistry?.normalizeQueryMorphToken?.(piece) || null;
+      if (regMorph) {
+        tokens.push({ type: "MORPH", raw: piece, normalized: regMorph });
+        morphTerms.push(regMorph);
+        modes.add(SearchMode.MORPHOLOGICAL);
+        continue;
+      }
+      const useFallback = morphRegistry
+        ? (piece.startsWith("H:") || piece.startsWith("A:") || piece.startsWith("G:") || ROBINSON_FALLBACK_RE.test(piece))
+        : MORPH_RE.test(piece);
+      if (useFallback) {
+        tokens.push({ type: "MORPH", raw: piece, normalized: piece });
+        morphTerms.push(piece);
+        modes.add(SearchMode.MORPHOLOGICAL);
+        continue;
+      }
     }
     const strong = canonicalizeStrongCode(piece);
     if (strong) {
@@ -277,17 +299,33 @@ export function parseQuery(rawInput, opts = {}) {
   const raw = String(rawInput ?? "").trim();
   const filters = {
     domains: opts.filters?.domains || opts.domains || [],
+    editions: opts.filters?.editions || opts.editions || [],
     scope: opts.filters?.scope || opts.scope || "all", // all | public | private
     bookIds: opts.filters?.bookIds || opts.bookIds || [],
     language: opts.filters?.language || opts.language || SearchLang.AUTO,
     includePrivate: (opts.filters?.includePrivate ?? opts.includePrivate) !== false,
     includeTechnical: Boolean(opts.filters?.includeTechnical ?? opts.includeTechnical),
+    lemmas: Array.isArray(opts.filters?.lemmas) ? opts.filters.lemmas.map((x) => String(x).trim()).filter(Boolean) : [],
+    forms: Array.isArray(opts.filters?.forms) ? opts.filters.forms.map((x) => String(x).trim()).filter(Boolean) : [],
+    roots: Array.isArray(opts.filters?.roots) ? opts.filters.roots.map((x) => String(x).trim()).filter(Boolean) : [],
+    strongCodes: Array.isArray(opts.filters?.strongCodes) ? opts.filters.strongCodes.map((x) => canonicalizeStrongCode(x)).filter(Boolean) : [],
+    morphAxes: opts.filters?.morphAxes && typeof opts.filters.morphAxes === "object" ? opts.filters.morphAxes : {},
+    morphSystem: opts.filters?.morphSystem || null,
   };
   const exactDiacritics = Boolean(opts.exactDiacritics);
   const foldFinalLetters = opts.foldFinalLetters !== false;
+  const morphRegistry = opts.morphRegistry || null;
   const warnings = [];
 
-  if (!raw) {
+  const hasFilterLing =
+    filters.lemmas.length > 0 ||
+    filters.forms.length > 0 ||
+    filters.roots.length > 0 ||
+    filters.strongCodes.length > 0 ||
+    Object.values(filters.morphAxes).some((v) => (Array.isArray(v) ? v.length > 0 : Boolean(v))) ||
+    Boolean(filters.morphSystem);
+
+  if (!raw && !hasFilterLing) {
     return {
       queryId: opts.queryId || 0,
       rawText: "",
@@ -333,7 +371,7 @@ export function parseQuery(rawInput, opts = {}) {
     while ((m = BIBLE_REF_RE.exec(folded)) !== null) {
       const prefix = seg.text.slice(cursor, m.index);
       if (prefix.trim()) {
-        tokenizeFragment(prefix, filters.language, exactDiacritics, foldFinalLetters, tokens, strongCodes, morphTerms, modes);
+        tokenizeFragment(prefix, filters.language, exactDiacritics, foldFinalLetters, tokens, strongCodes, morphTerms, modes, morphRegistry);
       }
       const bookKey = m[1].toLowerCase().replace(/\./g, "");
       const spec = BOOK_MAP.get(bookKey);
@@ -351,12 +389,22 @@ export function parseQuery(rawInput, opts = {}) {
     }
     const tail = seg.text.slice(cursor);
     if (tail.trim()) {
-      tokenizeFragment(tail, filters.language, exactDiacritics, foldFinalLetters, tokens, strongCodes, morphTerms, modes);
+      tokenizeFragment(tail, filters.language, exactDiacritics, foldFinalLetters, tokens, strongCodes, morphTerms, modes, morphRegistry);
     }
   }
 
   const hasExplicitBoolean = tokens.some((t) => t.type === "OP" || t.type === "LPAREN" || t.type === "RPAREN");
   if (hasExplicitBoolean) modes.add(SearchMode.BOOLEAN);
+  if (filters.strongCodes.length) {
+    for (const sc of filters.strongCodes) strongCodes.push(sc);
+    modes.add(SearchMode.LEXICAL);
+  }
+  if (filters.lemmas.length || filters.forms.length || filters.roots.length) {
+    modes.add(SearchMode.LEXICAL);
+  }
+  if (Object.values(filters.morphAxes).some((v) => (Array.isArray(v) ? v.length > 0 : Boolean(v))) || filters.morphSystem) {
+    modes.add(SearchMode.MORPHOLOGICAL);
+  }
   if (opts.modeOverride && Object.values(SearchMode).includes(opts.modeOverride)) {
     modes.add(opts.modeOverride);
   }

@@ -37,8 +37,37 @@
   state.books.add(r.book);state.rows++;if(!r.ids.length)state.untagged++;
   if(r.ids.includes(code))state.hits.push(r);
  }
- async function query(code,active=()=>true,progress=()=>{}){
+ let localProvider=null;
+ function setLocalProvider(fn){localProvider=typeof fn==="function"?fn:null}
+ async function queryLocal(code,active=()=>true,progress=()=>{},opts={}){
+  if(root.SNStrongES?.disposition && root.SNStrongES.disposition(code)!=="expected")throw Error("Número fuera de la edición disponible.");
+  const src=opts.localSource||localProvider;
+  if(!src)throw Error("Biblioteca privada local no disponible para consulta sin conexión.");
+  if(!active())throw Error("Consulta cancelada.");
+  const res=await src(code,active,progress,opts);
+  if(!res)throw Error("Índice local cifrado no disponible.");
+  return {
+   hits:Array.isArray(res.hits)?res.hits:[],
+   reports:Array.isArray(res.reports)?res.reports:[],
+   refs:typeof res.refs==="number"?res.refs:new Set((res.hits||[]).map(r=>r.reference)).size,
+   countByEdition:res.countByEdition||{},
+   complete:res.complete!==false,
+   source:"local_encrypted_index",
+   revision:res.revision||revision
+  };
+ }
+ async function query(code,active=()=>true,progress=()=>{},opts={}){
   if(root.SNStrongES.disposition(code)!=="expected")throw Error("Número fuera de la edición disponible.");
+  const preferLocal=opts.preferLocal!==false;
+  const allowRemote=opts.allowRemoteFallback===true;
+  if(preferLocal&&(opts.localSource||localProvider)){
+   try{return await queryLocal(code,active,progress,opts)}catch(err){
+    if(String(err?.message||"").includes("cancelada")||!allowRemote)throw err;
+   }
+  }
+  if(!allowRemote&&opts.requireLocal){
+   throw Error("Biblioteca privada local no disponible para consulta sin conexión.");
+  }
   const prefix=code[0],parts=files(prefix),hits=[],reports=[];
   for(const part of parts){
    if(!active())throw Error("Consulta cancelada.");
@@ -55,7 +84,7 @@
     hits.push(...state.hits);reports.push({title:part.title,rows:state.rows,invalid:state.invalid,omitted:state.omitted,untagged:state.untagged,books:[...state.books]});
    }finally{clearTimeout(timer)}
   }
-  return {hits,reports,refs:new Set(hits.map(r=>r.reference)).size,revision};
+  return {hits,reports,refs:new Set(hits.map(r=>r.reference)).size,revision,source:"remote_step",complete:true};
  }
- root.SNStrongConcordance={files,tags,parse,scanLine,query,revision,editionLabels,editionTags,filter};
+ root.SNStrongConcordance={files,tags,parse,scanLine,query,queryLocal,setLocalProvider,revision,editionLabels,editionTags,filter};
 })(typeof window==="undefined"?globalThis:window);

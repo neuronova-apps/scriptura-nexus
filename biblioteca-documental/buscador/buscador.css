@@ -404,6 +404,63 @@
   text-align: center;
 }
 
+.ling-note {
+  margin: 0.35rem 0 0.6rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.ling-actions {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.lemma-forms-box {
+  margin-top: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.lemma-forms-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+}
+
+.lemma-form-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--sn-soft);
+  color: var(--ink);
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+
+.lemma-form-chip:hover {
+  border-color: var(--accent);
+}
+
+.ling-hidden {
+  display: none !important;
+}
+
+.page-info-legacy {
+  font-size: 0.88rem;
+  color: var(--muted);
+  min-width: 8rem;
+  text-align: center;
+}
+
 .diag-output {
   margin: 0.5rem 0 0;
   padding: 0.7rem;

@@ -11,10 +11,25 @@ import {
   clipSnippet,
   createBatch,
   createHit,
-} from "../core/contracts.js?v=01101-val1";
-import { normalize, strongTokenMatch } from "../core/normalizer.js?v=01101-val1";
-import { BOOK_BY_CODE, collectPositiveTerms, evalAst, formatBibleRef } from "../core/query-parser.js?v=01101-val1";
-import { readEncryptedIndex, writeEncryptedIndex } from "../core/encrypted-index.js?v=01101-val1";
+} from "../core/contracts.js?v=0209-1";
+import { normalize, strongTokenMatch, canonicalizeStrongCode } from "../core/normalizer.js?v=0209-1";
+import { BOOK_BY_CODE, collectPositiveTerms, evalAst, formatBibleRef } from "../core/query-parser.js?v=0209-1";
+import { readEncryptedIndex, writeEncryptedIndex } from "../core/encrypted-index.js?v=0209-1";
+import {
+  ORIGINAL_EDITIONS_ORDER,
+  buildStrongOccIndex,
+  loadEncryptedStrongOccIndex,
+  queryStrongOccIndex,
+  saveEncryptedStrongOccIndex,
+} from "../core/strong-occ-index.js?v=0209-1";
+import {
+  SEMITIC_ONLY_AXES,
+  groupLemmaInflectedForms,
+  hasActiveLinguisticFilters,
+  tokenMatchesLinguisticFilters,
+} from "../core/linguistic-research.js?v=0209-1";
+import { canonicalAxisName, MorphSystem } from "../core/linguistic-model.js?v=0209-1";
+import { MorphCodeRegistry } from "../core/morph-registry.js?v=0209-1";
 
 const DEC = new TextDecoder("utf-8", { fatal: false });
 const ENC = new TextEncoder();
@@ -36,10 +51,21 @@ function yieldMainThread() {
 }
 
 export function querySig(query) {
+  const f = query.filters || {};
+  const axesSig = Object.entries(f.morphAxes || {})
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([k, v]) => `${k}=${Array.isArray(v) ? v.join("+") : v}`)
+    .join(";");
   return [
     query.normalizedText || "",
-    query.filters?.language || "",
-    (query.filters?.bookIds || []).join(","),
+    f.language || "",
+    (f.editions || []).join(","),
+    (f.bookIds || []).join(","),
+    (f.lemmas || []).join(","),
+    (f.forms || []).join(","),
+    (f.roots || []).join(","),
+    (f.strongCodes || []).join(","),
+    axesSig,
     query.exactDiacritics ? "1" : "0",
     query.requireCompleteForBoolean ? "1" : "0",
   ].join("|");
@@ -1131,8 +1157,10 @@ function extractInterlinearStrongCodes(rawHtml, fileCoordHint = "") {
   let sm;
   while ((sm = spanRe.exec(html))) {
     const attrs = sm[1] || "";
-    if (/font-size\s*:\s*10pt/i.test(attrs)) continue; // etiqueta de versículo
-    if (hasLangAttrs && !/lang\s*=\s*["'](?:en-US|x-tl)["']/i.test(attrs)) continue;
+    const hasStrongLang = /lang\s*=\s*["'](?:en-US|x-tl)["']/i.test(attrs);
+    // Las etiquetas de versículo/capítulo NO tienen lang="en-US"/"x-tl"; los códigos Strong reales SÍ tienen font-size:10pt + lang="en-US"|"x-tl".
+    if (hasLangAttrs && !hasStrongLang) continue;
+    if (!hasLangAttrs && /font-size\s*:\s*10pt/i.test(attrs)) continue;
     const num = Number(sm[2]);
     if (num >= 1 && num <= maxCode) found.add(`${prefix}${num}`);
   }
@@ -1155,12 +1183,24 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
     if (!key) return;
     const obj = await readEncryptedIndex(key, IL_IDX_NAME);
     if (obj && typeof obj === "object") {
-      for (const [fi, val] of Object.entries(obj)) {
-        if (typeof val === "string") {
-          strongIndex.set(Number(fi), new Set(val ? val.split(",") : []));
-        } else if (Array.isArray(val)) {
-          strongIndex.set(Number(fi), new Set(val));
+      let validCount = 0;
+      const entries = Object.entries(obj);
+      for (const [fi, val] of entries) {
+        const set = typeof val === "string"
+          ? new Set(val ? val.split(",").filter(Boolean).map((c) => canonicalizeStrongCode(c) || c.toUpperCase()) : [])
+          : Array.isArray(val)
+            ? new Set(val.map((c) => canonicalizeStrongCode(c) || String(c).toUpperCase()))
+            : null;
+        if (!set) continue;
+        // Evita aceptar entradas vacías persistidas por versiones antiguas/corruptas
+        if (set.size > 0) {
+          strongIndex.set(Number(fi), set);
+          validCount++;
         }
+      }
+      if (entries.length > 0 && validCount === 0) {
+        strongIndex.clear();
+        strongIdxDirty = true;
       }
     }
   }
@@ -1274,7 +1314,7 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
         // Salto rápido por índice compacto Strong ya aprendido en sesión
         if (qStrongs.length && !posTerms.length && !query.requireCompleteForBoolean && strongIndex.has(fi)) {
           const cachedSet = strongIndex.get(fi);
-          if (!qStrongs.every((c) => cachedSet.has(c.toUpperCase()))) continue;
+          if (!qStrongs.every((c) => cachedSet.has((canonicalizeStrongCode(c) || c).toUpperCase()))) continue;
         }
         const fMeta = state.opened.m.files[fi];
         let rawBytes = null;
@@ -1357,9 +1397,28 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
 /**
  * 6. Textos originales (las cinco ediciones: `TAHOT`, `HEB_OT_PLUS`, `GRK_OT_PLUS`, `TAGNT`, `GRK_NT_WH_PLUS`) sobre `sn-to-04-originales-v1`.
  */
+let sharedMorphRegistryPromise = null;
+function loadSharedMorphRegistry(libraryBaseUrl) {
+  if (!sharedMorphRegistryPromise) {
+    sharedMorphRegistryPromise = fetch(`${libraryBaseUrl}strong/datos/step-morfologia-es.json`, { cache: "force-cache" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => (json ? MorphCodeRegistry.fromDataset(json, false) : null))
+      .catch(() => null);
+  }
+  return sharedMorphRegistryPromise;
+}
+
 export function createOriginalTextsProvider(bridge, libraryBaseUrl, indexBuilder) {
   const origBookCache = new ByteBudgetLruCache(12 * 1024 * 1024);
   const cursor = new ResumableCursor();
+  let strongOccMem = null;
+  let strongOccChecked = false;
+  let strongOccRev = null;
+
+  function expectedStrongOccRev(M) {
+    const sig = ORIGINAL_EDITIONS_ORDER.map((id) => `${id}:${M.edition(id)?.books?.length || 0}`).join("|");
+    return `sn-to-04:${sig}`;
+  }
 
   return {
     domain: SearchDomain.ORIGINAL_TEXTS,
@@ -1373,6 +1432,9 @@ export function createOriginalTextsProvider(bridge, libraryBaseUrl, indexBuilder
     clearCaches() {
       origBookCache.clear();
       cursor.reset("");
+      strongOccMem = null;
+      strongOccChecked = false;
+      strongOccRev = null;
       indexBuilder.deleteByPrefix("sn-priv-orig-");
     },
     async execute(query, signal, onProgress) {
@@ -1393,8 +1455,138 @@ export function createOriginalTextsProvider(bridge, libraryBaseUrl, indexBuilder
 
       cursor.prepare(query);
       const posTerms = collectPositiveTerms(query);
+      const hasLing = hasActiveLinguisticFilters(query.filters);
+      const morphReg = hasLing ? await loadSharedMorphRegistry(libraryBaseUrl) : null;
+      const targetRev = expectedStrongOccRev(M);
+      const isPureStrongQuery =
+        query.strongCodes.length === 1 &&
+        !posTerms.length &&
+        !hasLing &&
+        !query.requireCompleteForBoolean &&
+        !query.bibleRefs.length &&
+        !query.morphTerms?.length;
+
+      // SN-INV-02.07 · Ruta rápida cifrada local `sn-web-strong-occ-v1` (0 peticiones remotas,
+      // 5 ediciones independientes, hidratación solo de la página visible).
+      if (isPureStrongQuery) {
+        if (!strongOccChecked || strongOccRev !== targetRev) {
+          strongOccChecked = true;
+          strongOccRev = targetRev;
+          strongOccMem = await loadEncryptedStrongOccIndex(key, targetRev).catch(() => null);
+          if (!strongOccMem && !signal?.aborted) {
+            const buildRdr = await T.openReader(key).catch(() => null);
+            if (buildRdr) {
+              try {
+                if (typeof onProgress === "function") {
+                  onProgress(createBatch({
+                    queryId: query.queryId,
+                    domain: SearchDomain.ORIGINAL_TEXTS,
+                    hits: [],
+                    totalEstimated: 0,
+                    completeness: ResultCompleteness.PENDING_SCAN,
+                    exhausted: false,
+                    warning: "Construyendo índice local cifrado de apariciones Strong…",
+                  }));
+                }
+                const built = await buildStrongOccIndex({ reader: buildRdr, loader: M, revision: targetRev, signal });
+                if (built.complete && !signal?.aborted) {
+                  await saveEncryptedStrongOccIndex(key, built).catch(() => false);
+                  strongOccMem = built;
+                }
+              } finally {
+                try { buildRdr.close?.(); } catch {}
+              }
+            }
+          }
+        }
+        if (strongOccMem) {
+          const allowedEds = ORIGINAL_EDITIONS_ORDER.filter((edId) => {
+            const ed = M.edition(edId);
+            if (!ed) return false;
+            if (query.filters.language === SearchLang.HE && ed.language !== "he") return false;
+            if (query.filters.language === SearchLang.ARC && ed.language !== "he") return false;
+            if (query.filters.language === SearchLang.GRC && ed.language !== "gr") return false;
+            return true;
+          });
+          const res = queryStrongOccIndex(strongOccMem, query.strongCodes[0], {
+            editions: allowedEds,
+            bookIds: query.filters.bookIds || [],
+          });
+          const offset = query.offset || 0;
+          const pageLimit = query.limitPerProvider || 40;
+          const slice = res.matches.slice(offset, offset + pageLimit);
+          const hits = [];
+          if (slice.length) {
+            const rdr = await T.openReader(key);
+            if (rdr) {
+              try {
+                const needBooks = new Map();
+                for (const m of slice) {
+                  const bk = `${m.edition}:${m.book}`;
+                  if (!needBooks.has(bk)) needBooks.set(bk, { edId: m.edition, book: m.book, coords: new Set() });
+                  needBooks.get(bk).coords.add(`${m.chapter}:${m.verse}`);
+                }
+                const rowText = new Map();
+                for (const item of needBooks.values()) {
+                  if (signal?.aborted) break;
+                  const ed = M.edition(item.edId);
+                  const data = await M.load(rdr, item.edId, item.book);
+                  for (const [ch, rows] of data.chapters.entries()) {
+                    for (const row of rows) {
+                      const ck = `${Number(ch)}:${parseInt(row.verse, 10) || 0}`;
+                      if (item.coords.has(ck)) {
+                        rowText.set(`${item.edId}:${item.book}:${ck}`, { text: row.text || "", verse: row.verse, ch: String(ch), lang: ed.language });
+                      }
+                    }
+                  }
+                }
+                for (const m of slice) {
+                  const info = rowText.get(`${m.edition}:${m.book}:${m.chapter}:${m.verse}`);
+                  const refLabel = `${bookName(m.book)} ${m.chapter}:${info?.verse || m.verse}`;
+                  hits.push(createHit({
+                    hitId: `orig:${m.edition}:${m.book}.${m.chapter}.${info?.verse || m.verse}`,
+                    domain: SearchDomain.ORIGINAL_TEXTS,
+                    sourceLabel: m.edition,
+                    title: `${refLabel} (${m.edition})`,
+                    snippet: clipSnippet(info?.text || "", 220),
+                    canonicalRef: refLabel,
+                    strongCodes: [m.code],
+                    score: 0.88,
+                    matchReasons: ["strong"],
+                    url: `${libraryBaseUrl}#idioma=${info?.lang || "gr"}&edicion=${m.edition}&libro=${m.book}&capitulo=${m.chapter}&inicio=${encodeURIComponent(info?.verse || m.verse)}`,
+                    target: { domain: SearchDomain.ORIGINAL_TEXTS, resourceId: m.edition, bookId: m.book, chapter: m.chapter, verseStart: m.verse },
+                    langTag: info?.lang === "he" ? "he" : "grc",
+                    isPrivate: true,
+                  }));
+                }
+              } finally {
+                try { rdr.close?.(); } catch {}
+              }
+            }
+          }
+          const truncated = offset + hits.length < res.total;
+          return createBatch({
+            queryId: query.queryId,
+            domain: SearchDomain.ORIGINAL_TEXTS,
+            hits,
+            totalEstimated: res.total,
+            countByFacet: res.countByEdition,
+            elapsedMs: performance.now() - t0,
+            completeness: signal?.aborted ? ResultCompleteness.CANCELLED : truncated ? ResultCompleteness.TRUNCATED_LIMIT : ResultCompleteness.COMPLETE,
+            exhausted: !truncated && !signal?.aborted,
+            truncated,
+            scannedUnits: strongOccMem.processedUnits,
+            totalUnits: strongOccMem.totalUnits,
+            pendingUnits: 0,
+            unloadedMatches: Math.max(0, res.total - hits.length - offset),
+          });
+        }
+      }
+
       const jobs = [];
+      const edFilter = Array.isArray(query.filters.editions) ? query.filters.editions.filter(Boolean) : [];
       for (const edId of ORIGINAL_EDITIONS) {
+        if (edFilter.length && !edFilter.includes(edId)) continue;
         const ed = M.edition(edId);
         if (query.filters.language === SearchLang.HE && ed.language !== "he") continue;
         if (query.filters.language === SearchLang.ARC && ed.language !== "he") continue;
@@ -1466,14 +1658,33 @@ export function createOriginalTextsProvider(bridge, libraryBaseUrl, indexBuilder
                   const text = row.text || tokenGloss;
                   const hay = normalize(`${row.text} ${tokenGloss} ${tokenStrongs} ${tokenMorph}`, SearchLang.AUTO, false);
                   approx += (text.length + hay.length + tokenStrongs.length + tokenMorph.length) * 2 + 64;
-                  compact.push({ ch: Number(ch), chStr: String(ch), verse: row.verse, text, tokenStrongs, tokenMorph, hay });
+                  compact.push({ ch: Number(ch), chStr: String(ch), verse: row.verse, text, tokenStrongs, tokenMorph, hay, tokens: row.tokens || [] });
                 }
               }
               origBookCache.set(bkKey, compact, approx);
             }
+            const edLang = job.ed.language === "he" ? SearchLang.HE : SearchLang.GRC;
+            const hintSys = job.ed.language === "he" ? MorphSystem.TEHMC : MorphSystem.TEGMC;
             for (const row of compact) {
-              const hay = query.exactDiacritics ? normalize(`${row.text} ${row.tokenStrongs} ${row.tokenMorph}`, SearchLang.AUTO, true) : row.hay;
-              if (!evaluateEntry(hay, query, { strongField: row.tokenStrongs, morphField: row.tokenMorph, bookId: job.book, chapter: row.ch, verse: row.verse })) continue;
+              if (hasLing) {
+                const tokHit = (row.tokens || []).some((tok) =>
+                  tokenMatchesLinguisticFilters(tok, query.filters, {
+                    lang: edLang,
+                    morphRegistry: morphReg,
+                    hintSystem: hintSys,
+                    exactDiacritics: query.exactDiacritics,
+                    foldFinalLetters: query.foldFinalLetters,
+                  })
+                );
+                if (!tokHit) continue;
+                if (posTerms.length) {
+                  const hay = query.exactDiacritics ? normalize(`${row.text} ${row.tokenStrongs} ${row.tokenMorph}`, SearchLang.AUTO, true) : row.hay;
+                  if (!evaluateEntry(hay, query, { strongField: row.tokenStrongs, morphField: row.tokenMorph, bookId: job.book, chapter: row.ch, verse: row.verse })) continue;
+                }
+              } else {
+                const hay = query.exactDiacritics ? normalize(`${row.text} ${row.tokenStrongs} ${row.tokenMorph}`, SearchLang.AUTO, true) : row.hay;
+                if (!evaluateEntry(hay, query, { strongField: row.tokenStrongs, morphField: row.tokenMorph, bookId: job.book, chapter: row.ch, verse: row.verse })) continue;
+              }
               const refLabel = `${bookName(job.book)} ${row.chStr}:${row.verse}`;
               cursor.pushHit(createHit({
                 hitId: `orig:${job.edId}:${job.book}.${row.chStr}.${row.verse}`,
@@ -1570,6 +1781,25 @@ export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
 
       cursor.prepare(query);
       const posTerms = collectPositiveTerms(query);
+      const hasLing = hasActiveLinguisticFilters(query.filters);
+      // Anti-colisión: Septuaginta LXX es estrictamente griega.
+      const hasSemiticFacet = query.filters.language === SearchLang.HE ||
+        query.filters.language === SearchLang.ARC ||
+        Boolean(query.filters.roots?.length) ||
+        Object.keys(query.filters.morphAxes || {}).some((k) => SEMITIC_ONLY_AXES.has(canonicalAxisName(k)));
+      if (hasLing && hasSemiticFacet) {
+        return createBatch({
+          queryId: query.queryId,
+          domain: SearchDomain.LXX,
+          hits: [],
+          totalEstimated: 0,
+          elapsedMs: performance.now() - t0,
+          completeness: ResultCompleteness.COMPLETE,
+          exhausted: true,
+          truncated: false,
+        });
+      }
+      const morphReg = hasLing ? await loadSharedMorphRegistry(libraryBaseUrl) : null;
       const targetBooks = LXX_BOOKS.filter((b) => {
         if (!isPlainBookAllowed(b, query)) return false;
         if (query.bibleRefs.length > 0 && !posTerms.length && !query.requireCompleteForBoolean) {
@@ -1605,13 +1835,30 @@ export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
                 const meta = recs.map((r) => `${r.lemma || ""} ${r.translit_form || ""} ${r.gloss_es || ""} ${r.lex_meaning_en || ""}`).join(" ");
                 const hay = normalize(`${forms} ${meta} ${strongs} ${morphs}`, SearchLang.AUTO, false);
                 approx += (forms.length + hay.length + strongs.length + morphs.length) * 2 + 64;
-                compact.push({ coord, ch: Number(ch), chStr: ch, vs, forms, strongs, morphs, hay });
+                compact.push({ coord, ch: Number(ch), chStr: ch, vs, forms, strongs, morphs, hay, recs });
               }
               lxxBookCache.set(book, compact, approx);
             }
             for (const row of compact) {
-              const hay = query.exactDiacritics ? normalize(`${row.forms} ${row.strongs} ${row.morphs}`, SearchLang.AUTO, true) : row.hay;
-              if (!evaluateEntry(hay, query, { strongField: row.strongs, morphField: row.morphs, bookId: book, chapter: row.ch, verse: row.vs })) continue;
+              if (hasLing) {
+                const tokHit = (row.recs || []).some((rec) =>
+                  tokenMatchesLinguisticFilters(rec, query.filters, {
+                    lang: SearchLang.GRC,
+                    morphRegistry: morphReg,
+                    hintSystem: MorphSystem.TEGMC,
+                    exactDiacritics: query.exactDiacritics,
+                    foldFinalLetters: query.foldFinalLetters,
+                  })
+                );
+                if (!tokHit) continue;
+                if (posTerms.length) {
+                  const hay = query.exactDiacritics ? normalize(`${row.forms} ${row.strongs} ${row.morphs}`, SearchLang.AUTO, true) : row.hay;
+                  if (!evaluateEntry(hay, query, { strongField: row.strongs, morphField: row.morphs, bookId: book, chapter: row.ch, verse: row.vs })) continue;
+                }
+              } else {
+                const hay = query.exactDiacritics ? normalize(`${row.forms} ${row.strongs} ${row.morphs}`, SearchLang.AUTO, true) : row.hay;
+                if (!evaluateEntry(hay, query, { strongField: row.strongs, morphField: row.morphs, bookId: book, chapter: row.ch, verse: row.vs })) continue;
+              }
               const refLabel = `${bookName(book)} ${row.chStr}:${row.vs}`;
               cursor.pushHit(createHit({
                 hitId: `lxx:${row.coord}`,
