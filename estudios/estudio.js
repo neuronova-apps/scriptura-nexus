@@ -31,7 +31,7 @@
  }
  function renderBlock(block,section){
   if(!block||typeof block!=="object")return null;
-  const folded=["SN-008","SN-009"].includes(id)&&block.collapsed===true;
+  const folded=["SN-008","SN-009","SN-010"].includes(id)&&block.collapsed===true;
   const wrap=node(folded?"details":"section");wrap.className="editorial-block";
   if(folded){
    const toggle=node("summary"),label=node("span",block.label||"Consultar contenido"),indicator=node("span","+");
@@ -42,7 +42,7 @@
   else if(block.kind==="table"&&Array.isArray(block.headers)&&Array.isArray(block.rows)){
    const sc=node("div");sc.className="editorial-table-scroll";sc.tabIndex=0;sc.setAttribute("aria-label",block.label||"Tabla de investigación");
    const t=node("table"),head=node("thead"),tr=node("tr");for(const h of block.headers){const th=node("th",h);th.scope="col";tr.append(th);}head.append(tr);t.append(head);
-   const body=node("tbody");for(const row of block.rows){if(!Array.isArray(row)||row.length!==block.headers.length)continue;const r=node("tr");for(const cell of row)r.append(node("td",cell));body.append(r);if(section==="biblical"){const passage=scriptureRow(block,row);if(passage)body.append(passage);}}t.append(body);sc.append(t);wrap.append(sc);
+   const body=node("tbody");for(const row of block.rows){if(!Array.isArray(row)||row.length!==block.headers.length)continue;const r=node("tr");for(const [i,cell] of row.entries()){const td=node("td",cell);if(id==="SN-010"&&i===0&&block.readings?.[cell]){const reading=block.readings[cell];const links=node("p");for(const [label,href] of [["Leer pasaje en NBLA",reading.reader],["Capítulo completo en NBLA",reading.chapter],["Capítulo público (RV1909)",reading.public]]){const a=node("a",label);a.href=href;if(href.startsWith("https://")){a.target="_blank";a.rel="noopener noreferrer";}else{a.dataset.sn010Reading="true";}if(links.childNodes.length)links.append(document.createTextNode(" · "));links.append(a);}td.append(links);const details=node("details"),summary=node("summary","Lectura pública (RV1909)");details.append(summary);for(const verse of reading.text.split("\n"))details.append(node("p",verse));td.append(details);}r.append(td);}body.append(r);if(section==="biblical"){const passage=scriptureRow(block,row);if(passage)body.append(passage);}}t.append(body);sc.append(t);wrap.append(sc);
   }else if(block.kind==="links"&&Array.isArray(block.items)){
    const list=node("ul");for(const item of block.items){if(!item||typeof item.url!=="string"||!(/^(https:\/\/|\.\.\/|#)/i.test(item.url)))continue;const li=node("li"),a=node("a",item.title||item.url);a.href=item.url;if(item.url.startsWith("https://")){a.target="_blank";a.rel="noopener noreferrer";}li.append(a);list.append(li);}wrap.append(list);
   }else return null;
@@ -81,13 +81,14 @@
  if(subquestions.length){
   const questionCard=cards.find(c=>c.id==="question"), evidenceCard=cards.find(c=>c.id==="evidence");
   const planned=node("section");planned.className="editorial-block research-plan";
-  planned.append(node("h3",readerMode?"Preguntas complementarias":"Subcuestiones de investigación"));if(!readerMode&&!published)planned.append(node("p","Preguntas orientadoras que delimitan matices pertinentes. No son conclusiones y podrán precisarse durante el análisis."));
-  const list=node("ol");for(const sq of subquestions){const li=node("li",readerMode?sq.question:sq.id+". "+sq.question);list.append(li);}planned.append(list);questionCard.querySelector(".card-content").append(planned);
+  planned.append(node("h3",readerMode||id==="SN-010"?"Preguntas complementarias":"Subcuestiones de investigación"));if(!readerMode&&!published)planned.append(node("p","Preguntas orientadoras que delimitan matices pertinentes. No son conclusiones y podrán precisarse durante el análisis."));
+  const list=node("ol");for(const sq of subquestions){const li=node("li",readerMode||id==="SN-010"?sq.question:sq.id+". "+sq.question);list.append(li);}planned.append(list);questionCard.querySelector(".card-content").append(planned);
   const evidence=research?.subquestions||{};
-  const table=renderBlock({kind:"table",label:published?"Respuestas a las preguntas complementarias":"Matriz de análisis por subcuestión",headers:[readerMode?"Pregunta":"Código y subcuestión","Fundamentos bíblicos","Evidencias y objeciones","Respuesta y límites",readerMode?"Naturaleza de la evidencia":"Criterio C01–C08","Grado de respaldo"],rows:subquestions.map(sq=>{const row=evidence[sq.id]||{};const field=k=>typeof row[k]==="string"&&row[k].trim()?row[k]:"Pendiente de análisis";return [readerMode?sq.question:sq.id+". "+sq.question,field("passages"),field("evidence"),field("answer"),field("criteria"),Number.isInteger(row.support)&&row.support>=1&&row.support<=5&&typeof row.supportReason==="string"&&row.supportReason.trim()?(readerMode?row.supportReason:row.support+"/5 · "+row.supportReason):"No asignado"];})});
+  const table=renderBlock({kind:"table",label:published?"Respuestas a las preguntas complementarias":"Matriz de análisis por subcuestión",headers:[readerMode||id==="SN-010"?"Pregunta":"Código y subcuestión","Fundamentos bíblicos","Evidencias y objeciones","Respuesta y límites",readerMode||id==="SN-010"?"Naturaleza de la evidencia":"Criterio C01–C08","Grado de respaldo"],rows:subquestions.map(sq=>{const row=evidence[sq.id]||{};const field=k=>typeof row[k]==="string"&&row[k].trim()?row[k]:"Pendiente de análisis";return [readerMode||id==="SN-010"?sq.question:sq.id+". "+sq.question,field("passages"),field("evidence"),field("answer"),field("criteria"),Number.isInteger(row.support)&&row.support>=1&&row.support<=5&&typeof row.supportReason==="string"&&row.supportReason.trim()?(readerMode?row.supportReason:row.support+"/5 · "+row.supportReason):"No asignado"];})});
   if(table){if(!readerMode&&!published)table.prepend(node("p","Cada fila se completará con evidencia verificable del canon protestante, contraargumentos pertinentes y una valoración justificada. No se asignan resultados anticipados."));evidenceCard.querySelector(".card-content").append(table);}
  }
  if(readerMode)for(const card of cards){const state=card.querySelector("[data-state]");if(state)state.hidden=true;}
+ if(id==="SN-010"){const selector=document.getElementById("sn010-edition");if(selector){selector.addEventListener("change",()=>{for(const link of document.querySelectorAll("[data-sn010-reading]")){link.href=link.getAttribute("href").replace(/edicion=[^&]+/,"edicion="+selector.value);link.textContent=link.textContent.replace(/ en \S+$/," en "+selector.value);}});}}
  document.getElementById("study-actions").hidden=false;
  document.getElementById("expand").addEventListener("click",()=>cards.forEach(card=>card.open=true));
  document.getElementById("collapse").addEventListener("click",()=>cards.forEach(card=>card.open=false));
@@ -96,4 +97,4 @@
 })();
 
 // Componente compartido por los 118 subaccesos, sin duplicar las páginas.
-import(document.body.dataset.study==="SN-009"?"./mapa.js?v=sn009-07":document.body.dataset.study==="SN-008"?"./mapa.js?v=sn008-07":document.body.dataset.study==="SN-007"?"./mapa.js?v=sn007-07":document.body.dataset.study==="SN-006"?"./mapa.js?v=sn006-07":document.body.dataset.study==="SN-005"?"./mapa.js?v=sn005-opt01":"./mapa.js").catch(error=>console.error("No se pudo cargar el mapa bíblico",error));
+import(document.body.dataset.study==="SN-010"?"./mapa.js?v=sn010-01":document.body.dataset.study==="SN-009"?"./mapa.js?v=sn009-07":document.body.dataset.study==="SN-008"?"./mapa.js?v=sn008-07":document.body.dataset.study==="SN-007"?"./mapa.js?v=sn007-07":document.body.dataset.study==="SN-006"?"./mapa.js?v=sn006-07":document.body.dataset.study==="SN-005"?"./mapa.js?v=sn005-opt01":"./mapa.js").catch(error=>console.error("No se pudo cargar el mapa bíblico",error));
