@@ -119,7 +119,13 @@
     function resetAll(message){revision++;entries.forEach(e=>reset(e,message))}
     selector.replaceChildren();
     for(const code of [...CODES,PUBLIC]){const o=node("option",names[code]+" ("+code+")");o.value=code;selector.append(o)}
-    selector.value="NBLA";
+    const preference=selector.dataset.snBiblePreference;
+    function restorePreference(){
+      let saved=null;
+      if(preference)try{saved=root.sessionStorage.getItem(preference)}catch{}
+      selector.value=[...CODES,PUBLIC].includes(saved)?saved:"NBLA";
+    }
+    restorePreference();
     function visible(e){
       let parent=e.block;
       while(parent&&parent!==container){if(parent.hidden||parent.tagName==="DETAILS"&&!parent.open)return false;parent=parent.parentElement}
@@ -175,11 +181,14 @@
         }
       }catch{if(mark===revision)active.forEach(e=>reset(e,code+" no disponible aquí. Comprueba el acceso a la biblioteca local y vuelve a intentar."))}
     }
-    selector.addEventListener("change",render);
+    selector.addEventListener("change",()=>{
+      if(preference)try{root.sessionStorage.setItem(preference,selector.value)}catch{}
+      render();
+    });
     container.addEventListener("toggle",e=>{if(e.target.tagName==="DETAILS")render()},true);
     container.querySelector("[data-sn-bible-retry]")?.addEventListener("click",()=>render(true));
     root.addEventListener("pagehide",()=>{reader?.clear();resetAll("Respaldo público")});
-    root.addEventListener("pageshow",e=>{if(e.persisted)render()});
+    root.addEventListener("pageshow",e=>{if(e.persisted){if(preference)restorePreference();render()}});
     render();
     return {refresh:render};
   }
