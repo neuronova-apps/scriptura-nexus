@@ -10,7 +10,7 @@ import { PrivateSessionBridge, createPrivateProviders } from "../providers/priva
 import { BibleBookRegistry, LinkRelationType, PassageScope, parsePassageReference } from "./passage-contracts.js?v=0306-1";
 import { PassageGuideCoordinator, formatPassageRangeLabel } from "./passage-guide-coordinator.js?v=0502-1";
 import { CROSS_REF_LAYERS, CROSS_REF_SECTION_IDS } from "./cross-refs-layers.js?v=0502-1";
-import { createEditorialRefsLoader } from "./jfb-refs-loader.js?v=0502-1";
+import { createEditorialRefsLoader } from "./jfb-refs-loader.js?v=0503-1";
 
 const ANCHOR_KEY = "sn-inv-passage-anchor-v1";
 const THEME_KEY = "sn-buscador-theme";
