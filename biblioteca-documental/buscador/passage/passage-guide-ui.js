@@ -283,6 +283,14 @@ function renderSnapshot(snap) {
       link.textContent = "Abrir en fuente";
       link.addEventListener("click", () => saveAnchor());
       foot.appendChild(link);
+      if (sec.sectionId === "strong_lexicon" && item.strongCodes?.length) {
+        const wLink = document.createElement("a");
+        wLink.className = "pg-item-link";
+        wLink.href = `palabra.html?q=${encodeURIComponent(item.strongCodes[0])}`;
+        wLink.textContent = `Guía por palabra (${item.strongCodes[0]})`;
+        wLink.addEventListener("click", () => saveAnchor());
+        foot.appendChild(wLink);
+      }
       const refTag = document.createElement("span");
       refTag.className = "pg-item-meta";
       refTag.textContent = item.matchedRangeLabel;
