@@ -14,9 +14,10 @@ import {
   clipSnippet,
   createBatch,
   createHit,
-} from "../core/contracts.js?v=0209-1";
-import { normalize } from "../core/normalizer.js?v=0209-1";
-import { collectPositiveTerms, formatBibleRef } from "../core/query-parser.js?v=0209-1";
+} from "../core/contracts.js?v=0306-1";
+import { normalize } from "../core/normalizer.js?v=0306-1";
+import { collectPositiveTerms, formatBibleRef } from "../core/query-parser.js?v=0306-1";
+import { BibleBookRegistry, refIntersectsPassage } from "../passage/passage-contracts.js?v=0306-1";
 import {
   ByteBudgetLruCache,
   ResumableCursor,
@@ -30,7 +31,7 @@ import {
   createStudyCommentsProvider,
   evaluateEntry,
   idbHasReadOnly,
-} from "./private-content-providers.js?v=0209-1";
+} from "./private-content-providers.js?v=0306-1";
 
 const BIBLE_CODES = ["LBLA", "NBLA", "RVR1960", "RVC", "RVA2015", "NVI", "NTV", "TLA", "DHH94I", "DHHS94"];
 
@@ -270,6 +271,7 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
   let sharedBiblePromise = null;
   const bibleCursor = new ResumableCursor();
   const docCursor = new ResumableCursor();
+  const docRefsCache = new Map();
 
   function resetCursors() {
     sharedBibleQueryId = -1;
@@ -554,6 +556,7 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
     },
     clearCaches() {
       docCursor.reset("");
+      docRefsCache.clear();
       bridge.clearDecryptedMemory();
     },
     async execute(query, signal, onProgress) {
@@ -567,6 +570,7 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
       const catRows = globalThis.SNBDADocs?.cat?.records || [];
       const byId = new Map(catRows.map((d) => [d.identity, d]));
       const budgetMs = query.sliceBudgetMs ?? 4500;
+      const isPureRef = query.bibleRefs.length > 0 && !posTerms.length && !query.requireCompleteForBoolean;
       let i = docCursor.nextIdx;
 
       while (i < entries.length) {
@@ -579,6 +583,47 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
         }
         const doc = await bridge.loadDocRecord(entry).catch(() => null);
         if (!doc) continue;
+        if (isPureRef) {
+          let refs = docRefsCache.get(entry.id);
+          if (!refs) {
+            refs = [];
+            const seen = new Set();
+            const re = /\b([1-3]?\s*[A-Za-zÁÉÍÓÚáéíóúÑñ]{2,14}\.?)\s+(\d{1,3})\s*:\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?/g;
+            let m;
+            while ((m = re.exec(doc.text)) && refs.length < 256) {
+              const bk = BibleBookRegistry.normalize(m[1]);
+              if (!bk) continue;
+              const ch = Number(m[2]);
+              const v1 = Number(m[3]);
+              const v2 = m[4] ? Number(m[4]) : v1;
+              if (ch < 1 || ch > 150 || v1 < 1 || v2 < v1) continue;
+              const k = `${bk}.${ch}.${v1}-${v2}`;
+              if (seen.has(k)) continue;
+              seen.add(k);
+              refs.push({ bookId: bk, chapter: ch, verseStart: v1, verseEnd: v2, label: m[0].trim() });
+            }
+            docRefsCache.set(entry.id, refs);
+          }
+          const matched = refs.find((er) => query.bibleRefs.some((qr) => refIntersectsPassage(qr, er.bookId, er.chapter, er.verseStart, er.chapter, er.verseEnd)));
+          if (!matched) continue;
+          const title = (meta?.name || entry.id).replace(/^#+\s*/, "");
+          const groupLabel = meta?.group || "Documentos bíblicos";
+          docCursor.pushHit(createHit({
+            hitId: `doc-ref:${entry.id}`,
+            domain: SearchDomain.DOCUMENTS,
+            sourceLabel: groupLabel,
+            title,
+            snippet: `Menciona la referencia ${matched.label} (${groupLabel})`,
+            canonicalRef: matched.label,
+            score: 0.80,
+            matchReasons: ["thematic_ref"],
+            url: `${libPrefix}libros/#buscar=${encodeURIComponent(formatBibleRef(query.bibleRefs[0]))}`,
+            target: { domain: SearchDomain.DOCUMENTS, resourceId: entry.id, bookId: meta?.readerCode || null },
+            langTag: "es",
+            isPrivate: true,
+          }), groupLabel);
+          continue;
+        }
         const normHay = `${normalize(meta?.name || "", SearchLang.ES, false)} ${doc.normText}`;
         if (!evaluateEntry(normHay, query, { bookId: meta?.readerCode || "" })) continue;
         const title = (meta?.name || entry.id).replace(/^#+\s*/, "");

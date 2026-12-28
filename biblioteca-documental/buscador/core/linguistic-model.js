@@ -2,8 +2,8 @@
 // Espejo contractual exacto de LinguisticModel.kt (Android).
 // Preserva la independencia documental de cada edición y no deduce equivalencias no verificadas.
 
-import { SearchLang } from "./contracts.js?v=0209-1";
-import { normalize } from "./normalizer.js?v=0209-1";
+import { SearchLang } from "./contracts.js?v=0306-1";
+import { normalize } from "./normalizer.js?v=0306-1";
 
 export const MorphSystem = Object.freeze({
   TEHMC: "TEHMC",

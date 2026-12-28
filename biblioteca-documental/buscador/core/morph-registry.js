@@ -1,9 +1,9 @@
 // SN-INV-02.03 · Registro exacto de códigos morfológicos (TEHMC + TEGMC) y decodificación
 // conservadora de Robinson. Reutiliza directamente datos/step-morfologia-es.json (sin duplicación).
 
-import { SearchLang } from "./contracts.js?v=0209-1";
-import { canonicalizeStrongCode } from "./normalizer.js?v=0209-1";
-import { MorphSystem, createMorphAnalysis, createMorphPart } from "./linguistic-model.js?v=0209-1";
+import { SearchLang } from "./contracts.js?v=0306-1";
+import { canonicalizeStrongCode } from "./normalizer.js?v=0306-1";
+import { MorphSystem, createMorphAnalysis, createMorphPart } from "./linguistic-model.js?v=0306-1";
 
 export const EXPECTED_MORPH_REVISION = "02843f07cbb5009e00999a7c0efead6430dbb6e7";
 export const EXPECTED_TEHMC_COUNT = 921;

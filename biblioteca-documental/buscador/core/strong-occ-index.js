@@ -2,8 +2,8 @@
 // Almacena exclusivamente punteros delta `(bookIdx, chapter, verse)` por edición independiente
 // sobre `sn-to-04-originales-v1`, sin duplicar textos bíblicos y sin descargas remotas.
 
-import { readEncryptedIndex, writeEncryptedIndex, getEncryptedIndexMeta } from "./encrypted-index.js?v=0209-1";
-import { canonicalizeStrongCode } from "./normalizer.js?v=0209-1";
+import { readEncryptedIndex, writeEncryptedIndex, getEncryptedIndexMeta } from "./encrypted-index.js?v=0306-1";
+import { canonicalizeStrongCode } from "./normalizer.js?v=0306-1";
 
 export const STRONG_OCC_INDEX_NAME = "sn-web-strong-occ-v1";
 export const STRONG_OCC_SCHEMA_VERSION = 1;

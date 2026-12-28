@@ -11,25 +11,27 @@ import {
   clipSnippet,
   createBatch,
   createHit,
-} from "../core/contracts.js?v=0209-1";
-import { normalize, strongTokenMatch, canonicalizeStrongCode } from "../core/normalizer.js?v=0209-1";
-import { BOOK_BY_CODE, collectPositiveTerms, evalAst, formatBibleRef } from "../core/query-parser.js?v=0209-1";
-import { readEncryptedIndex, writeEncryptedIndex } from "../core/encrypted-index.js?v=0209-1";
+} from "../core/contracts.js?v=0306-1";
+import { normalize, strongTokenMatch, canonicalizeStrongCode } from "../core/normalizer.js?v=0306-1";
+import { BOOK_BY_CODE, collectPositiveTerms, evalAst, formatBibleRef } from "../core/query-parser.js?v=0306-1";
+import { readEncryptedIndex, writeEncryptedIndex } from "../core/encrypted-index.js?v=0306-1";
 import {
   ORIGINAL_EDITIONS_ORDER,
   buildStrongOccIndex,
   loadEncryptedStrongOccIndex,
   queryStrongOccIndex,
   saveEncryptedStrongOccIndex,
-} from "../core/strong-occ-index.js?v=0209-1";
+} from "../core/strong-occ-index.js?v=0306-1";
 import {
   SEMITIC_ONLY_AXES,
   groupLemmaInflectedForms,
   hasActiveLinguisticFilters,
   tokenMatchesLinguisticFilters,
-} from "../core/linguistic-research.js?v=0209-1";
-import { canonicalAxisName, MorphSystem } from "../core/linguistic-model.js?v=0209-1";
-import { MorphCodeRegistry } from "../core/morph-registry.js?v=0209-1";
+} from "../core/linguistic-research.js?v=0306-1";
+import { canonicalAxisName, MorphSystem } from "../core/linguistic-model.js?v=0306-1";
+import { MorphCodeRegistry } from "../core/morph-registry.js?v=0306-1";
+import { refIntersectsPassage, BibleBookRegistry } from "../passage/passage-contracts.js?v=0306-1";
+import { buildDictRefsIndex, loadEncryptedDictRefs, lookupDictRefs, saveEncryptedDictRefs } from "../passage/dict-refs-index.js?v=0306-1";
 
 const DEC = new TextDecoder("utf-8", { fatal: false });
 const ENC = new TextEncoder();
@@ -575,6 +577,7 @@ export function createStrongEsPrivateProvider(bridge, libraryBaseUrl, indexBuild
  */
 export function createDictionaryProvider(bridge, libraryBaseUrl, indexBuilder) {
   const CACHE_KEY = "sn-priv-dict:v1";
+  let dictRefsMem = null;
 
   async function ensureCatalog() {
     return indexBuilder.getOrBuild(
@@ -626,6 +629,14 @@ export function createDictionaryProvider(bridge, libraryBaseUrl, indexBuilder) {
             }
           }
         }
+        // Construye/persiste índice inverso compacto cifrado `dict-refs-v1` (ref.ly → entryId, <= 0,5 MiB)
+        if (!dictRefsMem) {
+          try { dictRefsMem = await loadEncryptedDictRefs(key); } catch { dictRefsMem = null; }
+        }
+        if (!dictRefsMem && Array.isArray(records)) {
+          dictRefsMem = buildDictRefsIndex(records);
+          try { await saveEncryptedDictRefs(key, dictRefsMem); } catch {}
+        }
         return (records || []).map((r, i) => {
           const body = (r.blocks || []).map((b) => b.text || "").join(" ").replace(/\s+/g, " ").trim();
           const title = String(r.title || "").trim();
@@ -654,7 +665,10 @@ export function createDictionaryProvider(bridge, libraryBaseUrl, indexBuilder) {
       if (!bridge.isDocsUnlocked()) return ProviderAvailability.REQUIRES_UNLOCK;
       return bridge.storePresence.dictionary ? ProviderAvailability.READY : ProviderAvailability.INDEX_MISSING;
     },
-    clearCaches: () => indexBuilder.deleteByPrefix("sn-priv-dict:"),
+    clearCaches: () => {
+      dictRefsMem = null;
+      indexBuilder.deleteByPrefix("sn-priv-dict:");
+    },
     async execute(query, signal) {
       const t0 = performance.now();
       checkAbort(signal);
@@ -670,6 +684,45 @@ export function createDictionaryProvider(bridge, libraryBaseUrl, indexBuilder) {
       const qNorm = normalize(query.rawText, SearchLang.ES, false);
       const hits = [];
       const facets = { "Diccionario Lexham": 0, "Índice temático de Strong": 0 };
+      const isPureRef = query.bibleRefs.length > 0 && !posTerms.length && !query.requireCompleteForBoolean;
+      if (isPureRef && dictRefsMem) {
+        const seenIds = new Set();
+        for (const qRef of query.bibleRefs) {
+          const match = lookupDictRefs(dictRefsMem, qRef);
+          for (const ei of match.uniqueEntryIds) {
+            if (seenIds.has(ei)) continue;
+            seenIds.add(ei);
+            const r = items[ei];
+            if (!r) continue;
+            const label = r.work === "thematic" ? "Índice temático de Strong" : "Diccionario Lexham";
+            hits.push(createHit({
+              hitId: `dict:${r.id}`,
+              domain: SearchDomain.DICTIONARY,
+              sourceLabel: label,
+              title: r.title || (r.kind === "fragment" ? "Fragmento documental" : "Artículo"),
+              snippet: makeSnippet(r.body, posTerms, 230),
+              canonicalRef: formatBibleRef(qRef),
+              strongCodes: r.strongs,
+              score: 0.84,
+              matchReasons: ["outgoing_ref"],
+              url: `${libraryBaseUrl}diccionario/#buscar=${encodeURIComponent(r.title || query.rawText)}`,
+              target: { domain: SearchDomain.DICTIONARY, resourceId: r.id },
+              langTag: "es",
+              isPrivate: true,
+            }));
+            facets[label]++;
+          }
+        }
+        return finalizeBatch({
+          query,
+          domain: SearchDomain.DICTIONARY,
+          hits,
+          facets,
+          elapsedMs: performance.now() - t0,
+          scannedUnits: items.length,
+          totalUnits: items.length,
+        });
+      }
       for (const r of items) {
         checkAbort(signal);
         if (!evaluateEntry(r.normHay, query, { strongField: r.strongs.join(" ") })) continue;
@@ -905,6 +958,7 @@ export function createStudyCommentsProvider(bridge, libraryBaseUrl, indexBuilder
         if (signal?.aborted) { forcePartial = true; break; }
         if (j > cursor.nextIdx && (j - cursor.nextIdx) % 20 === 0) await yieldMainThread();
         const { spec, zip, cp, b, c1 } = zipJobs[j++];
+        const isPureRef = query.bibleRefs.length > 0 && !posTerms.length && !query.requireCompleteForBoolean;
         const cKey = `${spec.work}:${cp}`;
         let cached = zipChapterCache.get(cKey);
         if (!cached) {
@@ -916,11 +970,39 @@ export function createStudyCommentsProvider(bridge, libraryBaseUrl, indexBuilder
           }
           const text = extractZipChapterText(obj, spec.isExp);
           const norm = normalize(`${bookName(b)} ${c1} ${text}`, SearchLang.ES, false);
-          cached = { text, norm };
-          zipChapterCache.set(cKey, cached, (text.length + norm.length) * 2 + 64);
+          const expVerses = spec.isExp && Array.isArray(obj?.versiculos)
+            ? obj.versiculos.map((v) => ({
+                vNum: parseInt(v.versiculo, 10) || 0,
+                vLabel: String(v.versiculo || ""),
+                text: (v.segmentos || []).map((s) => s.texto || "").join(" ").replace(/\s+/g, " ").trim(),
+              })).filter((x) => x.vNum > 0 && x.text)
+            : null;
+          cached = { text, norm, expVerses };
+          const expBytes = expVerses ? expVerses.reduce((a, x) => a + x.text.length * 2 + 24, 0) : 0;
+          zipChapterCache.set(cKey, cached, (text.length + norm.length) * 2 + expBytes + 64);
         }
-        const { text, norm } = cached;
-        if (evaluateEntry(norm, query, { bookId: b, chapter: c1 })) {
+        const { text, norm, expVerses } = cached;
+        // Expositor posee anclaje exacto por versículo: devolver únicamente los versículos intersectados
+        if (spec.isExp && isPureRef && expVerses && expVerses.length) {
+          for (const ev of expVerses) {
+            if (!query.bibleRefs.some((r) => refIntersectsPassage(r, b, c1, ev.vNum, c1, ev.vNum))) continue;
+            const refLabel = `${bookName(b)} ${c1}:${ev.vLabel}`;
+            cursor.pushHit(createHit({
+              hitId: `study:expositor:${b}.${c1}.${ev.vLabel}`,
+              domain: SearchDomain.STUDY_COMMENTS,
+              sourceLabel: spec.label,
+              title: `${refLabel} (${spec.label})`,
+              snippet: makeSnippet(ev.text, posTerms, 230),
+              canonicalRef: refLabel,
+              score: 0.94,
+              matchReasons: ["exact_ref"],
+              url: `${libraryBaseUrl}estudio/#obra=expositor&libro=${b}&capitulo=${c1}&versiculo=${encodeURIComponent(ev.vLabel)}`,
+              target: { domain: SearchDomain.STUDY_COMMENTS, resourceId: `expositor:${b}.${c1}.${ev.vLabel}`, bookId: b, chapter: c1, verseStart: ev.vNum },
+              langTag: "es",
+              isPrivate: true,
+            }), spec.label);
+          }
+        } else if (evaluateEntry(norm, query, { bookId: b, chapter: c1 })) {
           const refLabel = `${bookName(b)} ${c1}`;
           cursor.pushHit(createHit({
             hitId: `study:${spec.work}:${b}.${c1}`,
@@ -929,8 +1011,9 @@ export function createStudyCommentsProvider(bridge, libraryBaseUrl, indexBuilder
             title: `${refLabel} (${spec.label})`,
             snippet: makeSnippet(text, posTerms, 230),
             canonicalRef: refLabel,
-            score: query.bibleRefs.length ? 0.93 : 0.77,
-            matchReasons: [query.bibleRefs.length ? "exact_ref" : "body"],
+            score: query.bibleRefs.length ? (spec.isExp ? 0.93 : 0.85) : 0.77,
+            // Guzik es anclaje de capítulo completo: distinguir explícitamente de exact_ref
+            matchReasons: [query.bibleRefs.length ? (spec.isExp ? "exact_ref" : "chapter_ref") : "body"],
             url: `${libraryBaseUrl}estudio/#obra=${spec.work}&libro=${b}&capitulo=${c1}`,
             target: { domain: SearchDomain.STUDY_COMMENTS, resourceId: `${spec.work}:${b}.${c1}`, bookId: b, chapter: c1 },
             langTag: "es",
@@ -975,6 +1058,28 @@ export function createStudyCommentsProvider(bridge, libraryBaseUrl, indexBuilder
  * 4. Historia de la fe cristiana: 37 documentos + Diccionario de la Historia de la Iglesia Lexham
  *    + 10 índices temáticos (`sn-bda-hfc-private-v1` + `sn-bda-hfc-indices-v1`).
  */
+const ES_DOC_REF_RE = /\b([1-3]?\s*[A-Za-zÁÉÍÓÚáéíóúÑñ]{2,14}\.?)\s+(\d{1,3})\s*:\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?/g;
+function extractDocBibleRefs(text, cap = 256) {
+  const out = [];
+  const seen = new Set();
+  const s = String(text || "");
+  ES_DOC_REF_RE.lastIndex = 0;
+  let m;
+  while ((m = ES_DOC_REF_RE.exec(s)) && out.length < cap) {
+    const bookId = BibleBookRegistry.normalize(m[1]);
+    if (!bookId) continue;
+    const ch = Number(m[2]);
+    const v1 = Number(m[3]);
+    const v2 = m[4] ? Number(m[4]) : v1;
+    if (ch < 1 || ch > 150 || v1 < 1 || v2 < v1) continue;
+    const key = `${bookId}.${ch}.${v1}-${v2}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ bookId, chapter: ch, verseStart: v1, verseEnd: v2, label: m[0].trim() });
+  }
+  return out;
+}
+
 export function createHistoryProvider(bridge, libraryBaseUrl, indexBuilder) {
   const CACHE_KEY = "sn-priv-history:v1";
 
@@ -1001,6 +1106,7 @@ export function createHistoryProvider(bridge, libraryBaseUrl, indexBuilder) {
               code: r.code || "",
               title: r.title || r.name,
               body: clean,
+              refs: extractDocBibleRefs(clean),
               normTitle: normalize(`${r.code || ""} ${r.title || r.name}`, SearchLang.ES, false),
               normHay: normalize(`${r.code || ""} ${r.title || r.name} ${clean}`, SearchLang.AUTO, false),
             });
@@ -1055,8 +1161,38 @@ export function createHistoryProvider(bridge, libraryBaseUrl, indexBuilder) {
       const posTerms = collectPositiveTerms(query);
       const hits = [];
       const facets = { "Documentos doctrinales": 0, "Bloques históricos": 0, "Diccionario Lexham H.I.": 0, "Índices temáticos": 0 };
+      const isPureRef = query.bibleRefs.length > 0 && !posTerms.length && !query.requireCompleteForBoolean;
       for (const r of items) {
         checkAbort(signal);
+        if (isPureRef) {
+          const hitRef = (r.refs || []).find((er) => query.bibleRefs.some((qr) => refIntersectsPassage(qr, er.bookId, er.chapter, er.verseStart, er.chapter, er.verseEnd)));
+          if (!hitRef) continue;
+          const label = r.kind === "lexham-historia"
+            ? "Diccionario Lexham H.I."
+            : r.kind === "hfc-bloque"
+              ? "Bloques históricos"
+              : r.kind === "hfc-indice"
+                ? "Índices temáticos"
+                : "Documentos doctrinales";
+          hits.push(createHit({
+            hitId: `hfc-ref:${r.id}`,
+            domain: SearchDomain.HISTORY,
+            sourceLabel: label,
+            title: r.code ? `${r.code} · ${r.title}` : r.title,
+            snippet: `Estudio histórico que cita ${hitRef.label}`,
+            canonicalRef: hitRef.label,
+            score: 0.79,
+            matchReasons: ["thematic_ref"],
+            url: r.code
+              ? `${libraryBaseUrl}historia/#doc=${encodeURIComponent(r.code)}`
+              : `${libraryBaseUrl}historia/#buscar=${encodeURIComponent(query.rawText)}`,
+            target: { domain: SearchDomain.HISTORY, resourceId: r.id },
+            langTag: "es",
+            isPrivate: true,
+          }));
+          facets[label]++;
+          continue;
+        }
         if (!evaluateEntry(r.normHay, query)) continue;
         const label = r.kind === "lexham-historia"
           ? "Diccionario Lexham H.I."
@@ -1290,12 +1426,30 @@ export function createInterlinearProvider(bridge, libraryBaseUrl, indexBuilder) 
       const targetFiles = new Set();
 
       if (state.byCoord && query.bibleRefs.length > 0 && !posTerms.length && !query.requireCompleteForBoolean) {
-        for (const ref of query.bibleRefs) {
-          const v1 = ref.verseStart ?? 1;
-          const v2 = ref.verseEnd ?? v1;
-          for (let v = v1; v <= Math.min(v2, v1 + 30); v++) {
-            const list = state.byCoord.get(`${ref.bookId}.${ref.chapter}.${v}`);
-            if (list) for (const fi of list) targetFiles.add(fi);
+        // Sin tope `v1 + 30`: soporta capítulos completos (ej. Salmo 119) y rangos intercapítulo
+        const hasBroadOrLong = query.bibleRefs.some((ref) =>
+          ref.verseStart == null || ref.endChapter != null || ((ref.verseEnd ?? ref.verseStart) - ref.verseStart) > 30
+        );
+        if (hasBroadOrLong) {
+          for (const [coord, list] of state.byCoord.entries()) {
+            const parts = String(coord).split(".");
+            if (parts.length < 3) continue;
+            const cb = parts[0];
+            const cc = parseInt(parts[1], 10);
+            const cv = parseInt(parts[2], 10);
+            if (!Number.isFinite(cc) || !Number.isFinite(cv)) continue;
+            if (query.bibleRefs.some((ref) => refIntersectsPassage(ref, cb, cc, cv, cc, cv))) {
+              for (const fi of list) targetFiles.add(fi);
+            }
+          }
+        } else {
+          for (const ref of query.bibleRefs) {
+            const v1 = ref.verseStart;
+            const v2 = ref.verseEnd ?? v1;
+            for (let v = v1; v <= v2; v++) {
+              const list = state.byCoord.get(`${ref.bookId}.${ref.chapter}.${v}`);
+              if (list) for (const fi of list) targetFiles.add(fi);
+            }
           }
         }
       }
@@ -1665,7 +1819,12 @@ export function createOriginalTextsProvider(bridge, libraryBaseUrl, indexBuilder
             }
             const edLang = job.ed.language === "he" ? SearchLang.HE : SearchLang.GRC;
             const hintSys = job.ed.language === "he" ? MorphSystem.TEHMC : MorphSystem.TEGMC;
+            const origRefOnly = query.bibleRefs.length > 0 && !posTerms.length && !query.requireCompleteForBoolean;
             for (const row of compact) {
+              if (origRefOnly) {
+                const vNum = parseInt(row.verse, 10);
+                if (!query.bibleRefs.some((r) => refIntersectsPassage(r, job.book, row.ch, Number.isFinite(vNum) ? vNum : null, row.ch, Number.isFinite(vNum) ? vNum : null))) continue;
+              }
               if (hasLing) {
                 const tokHit = (row.tokens || []).some((tok) =>
                   tokenMatchesLinguisticFilters(tok, query.filters, {
@@ -1839,7 +1998,12 @@ export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
               }
               lxxBookCache.set(book, compact, approx);
             }
+            const lxxRefOnly = query.bibleRefs.length > 0 && !posTerms.length && !query.requireCompleteForBoolean;
             for (const row of compact) {
+              if (lxxRefOnly) {
+                const vNum = parseInt(row.vs, 10);
+                if (!query.bibleRefs.some((r) => refIntersectsPassage(r, book, row.ch, Number.isFinite(vNum) ? vNum : null, row.ch, Number.isFinite(vNum) ? vNum : null))) continue;
+              }
               if (hasLing) {
                 const tokHit = (row.recs || []).some((rec) =>
                   tokenMatchesLinguisticFilters(rec, query.filters, {

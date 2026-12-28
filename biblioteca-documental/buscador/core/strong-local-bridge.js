@@ -6,7 +6,7 @@ import {
   loadEncryptedStrongOccIndex,
   queryStrongOccIndex,
   saveEncryptedStrongOccIndex,
-} from "./strong-occ-index.js?v=0209-1";
+} from "./strong-occ-index.js?v=0306-1";
 
 function expectedRev(M) {
   const sig = ORIGINAL_EDITIONS_ORDER.map((id) => `${id}:${M.edition(id)?.books?.length || 0}`).join("|");

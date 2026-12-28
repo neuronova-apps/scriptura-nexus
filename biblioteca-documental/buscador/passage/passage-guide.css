@@ -1,0 +1,199 @@
+/* SN-INV-03.05 · Estilos de la Guía integral por pasaje (paridad de temas claro/oscuro y A+/A−). */
+.passage-main {
+  font-size: calc(1rem * var(--sn-font-scale, 1));
+}
+
+.pg-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.65rem;
+}
+
+.pg-selector-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+.pg-selector-grid select,
+.pg-selector-grid input {
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.95em;
+}
+
+.pg-raw-row {
+  margin-bottom: 0.5rem;
+}
+
+.pg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.82em;
+  color: var(--muted);
+}
+
+.pg-badge {
+  display: inline-block;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.pg-direct {
+  background: var(--sn-ok-bg);
+  color: var(--sn-ok-ink);
+}
+
+.pg-indirect {
+  background: var(--sn-info-bg);
+  color: var(--sn-info-ink);
+}
+
+.pg-thematic {
+  background: var(--sn-warn-bg);
+  color: var(--sn-warn-ink);
+}
+
+.pg-vers-banner {
+  margin: 0.85rem 0;
+  padding: 0.75rem 0.95rem;
+  border-left: 4px solid var(--sn-warn-border);
+  border-radius: 8px;
+  background: var(--sn-warn-bg);
+  color: var(--sn-warn-ink);
+  font-size: 0.9em;
+}
+
+.pg-status {
+  margin: 0.6rem 0;
+  font-size: 0.9em;
+  color: var(--muted);
+}
+
+.pg-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.pg-section {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.pg-section > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.78rem 1rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pg-section > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pg-section-title {
+  flex: 1 1 auto;
+}
+
+.pg-section-count {
+  font-size: 0.84em;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.pg-section-body {
+  border-top: 1px solid var(--line);
+  padding: 0.7rem 1rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.pg-section-note {
+  margin: 0;
+  font-size: 0.84em;
+  color: var(--muted);
+}
+
+.pg-item {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+  background: var(--bg);
+}
+
+.pg-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.pg-item-title {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.pg-item-meta {
+  font-size: 0.78em;
+  color: var(--muted);
+}
+
+.pg-item-snippet {
+  margin: 0.2rem 0 0.4rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.pg-item-snippet[dir="rtl"] {
+  font-size: 1.15em;
+  text-align: right;
+  font-family: "Ezra SIL", "SBL Hebrew", "Noto Serif Hebrew", serif;
+}
+
+.pg-item-snippet[dir="ltr"][lang="grc"] {
+  font-family: "Gentium Plus", "SBL Greek", "Noto Serif", serif;
+}
+
+.pg-item-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.8rem;
+  font-size: 0.8em;
+}
+
+.pg-item-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.pg-more-btn {
+  align-self: flex-start;
+  margin-top: 0.2rem;
+}

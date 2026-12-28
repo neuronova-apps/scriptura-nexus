@@ -5,10 +5,10 @@
 // - Nunca mezcla `Voz`/`Tiempo`/`Modo`/`Caso` (griego) con `Patrón verbal`/`Estado` (hebreo/arameo).
 // - Cada filtro combinado (`lemma`, `form`, `root`, `strong`, `morphAxes`) se evalúa sobre el MISMO token.
 
-import { SearchLang } from "./contracts.js?v=0209-1";
-import { matchesFacetFilter, MorphSystem } from "./linguistic-model.js?v=0209-1";
-import { canonicalizeStrongCode, detectLanguage, normalize } from "./normalizer.js?v=0209-1";
-import { extractTokenStrongCodes } from "./strong-occ-index.js?v=0209-1";
+import { SearchLang } from "./contracts.js?v=0306-1";
+import { matchesFacetFilter, MorphSystem } from "./linguistic-model.js?v=0306-1";
+import { canonicalizeStrongCode, detectLanguage, normalize } from "./normalizer.js?v=0306-1";
+import { extractTokenStrongCodes } from "./strong-occ-index.js?v=0306-1";
 
 const WS_SPLIT_RE = /\s+/;
 const PURE_NUM_OR_PUNCT_RE = /^[\d\p{P}]+$/u;

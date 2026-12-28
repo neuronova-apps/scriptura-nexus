@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Guía integral por pasaje | Scriptura Nexus</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../navegacion.css?v=1">
+  <link rel="stylesheet" href="../navegacion-lateral.css?v=1">
+  <link rel="stylesheet" href="buscador.css?v=0306-1">
+  <link rel="stylesheet" href="passage/passage-guide.css?v=0306-1">
+  <script src="../navegacion-lateral.js?v=1" defer></script>
+</head>
+<body class="study-page buscador-page passage-guide-page">
+  <header>
+    <button type="button" class="library-nav-toggle" aria-controls="libraryGeneralNav" aria-expanded="true" hidden>Menú</button>
+    <nav class="module-nav" id="libraryGeneralNav" data-library-nav="general" aria-label="Módulos de la biblioteca">
+      <a href="../">Biblia</a>
+      <a href="../libros/">Documentos bíblicos</a>
+      <a href="../strong/">Strong</a>
+      <a href="../diccionario/">Diccionario bíblico</a>
+      <a href="../estudio/">Biblia de estudio</a>
+      <a href="../interlineal/consulta-0943.html?v=ui9-opt2">Interlineal LBLA</a>
+      <a href="../historia/">Historia de la fe cristiana</a>
+    </nav>
+    <div class="library-header-meta">
+      <p class="brand">Scriptura Nexus · Guía por pasaje</p>
+      <nav class="library-utility-nav" aria-label="Gestión y navegación">
+        <a href="./">Buscador</a>
+        <a href="pasaje.html" aria-current="page">Guía por pasaje</a>
+        <a href="../dispositivos/central/?destino=buscador">Acceso privado</a>
+        <a href="../../">Inicio de SN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="buscador-main passage-main">
+    <section class="buscador-hero-panel" aria-labelledby="pgTitle">
+      <div class="buscador-top-row">
+        <div>
+          <h1 id="pgTitle">Guía integral de investigación por pasaje</h1>
+          <p class="buscador-lead">Reúne textos bíblicos, originales, LXX, Interlineal, Strong, diccionarios, comentarios, documentos, historia e investigaciones SN diferenciando la naturaleza de cada vínculo.</p>
+        </div>
+        <div class="buscador-visual-tools" aria-label="Preferencias visuales">
+          <button type="button" id="pgFontDown" title="Reducir tamaño de letra">A−</button>
+          <button type="button" id="pgFontUp" title="Aumentar tamaño de letra">A+</button>
+          <button type="button" id="pgThemeToggle" title="Cambiar tema visual">Tema: Auto</button>
+        </div>
+      </div>
+
+      <div class="session-banner" role="status" aria-live="polite">
+        <div class="session-summary">
+          <span class="status-pill status-ready">Fuentes públicas activas</span>
+          <span id="pgPrivatePill" class="status-pill status-locked">Biblioteca privada: comprobando…</span>
+        </div>
+        <div class="session-actions">
+          <a id="pgUnlockLink" class="primary-action btn-compact" href="../dispositivos/central/?destino=buscador" hidden>Desbloquear privada</a>
+          <button type="button" id="pgLockBtn" class="btn-compact" hidden>Cerrar sesión privada</button>
+          <a id="pgReturnReader" class="btn-compact" href="../">Volver a Biblia</a>
+        </div>
+      </div>
+
+      <form id="pgForm" class="pg-form" novalidate>
+        <div class="pg-selector-grid">
+          <label>Libro bíblico
+            <select id="pgBook"></select>
+          </label>
+          <label>Alcance
+            <select id="pgScope">
+              <option value="SINGLE_VERSE">Versículo único</option>
+              <option value="VERSE_RANGE">Rango de versículos</option>
+              <option value="CROSS_CHAPTER_RANGE">Rango intercapítulo</option>
+              <option value="FULL_CHAPTER">Capítulo completo</option>
+            </select>
+          </label>
+          <label>Capítulo
+            <input id="pgCh1" type="number" min="1" max="150" value="1">
+          </label>
+          <label id="pgV1Wrap">Versículo inicial
+            <input id="pgV1" type="number" min="1" max="176" value="1">
+          </label>
+          <label id="pgCh2Wrap" hidden>Cap. final
+            <input id="pgCh2" type="number" min="1" max="150" value="1">
+          </label>
+          <label id="pgV2Wrap" hidden>Versículo final
+            <input id="pgV2" type="number" min="1" max="176" value="3">
+          </label>
+        </div>
+
+        <div class="search-input-row pg-raw-row">
+          <input id="pgRawInput" type="search" placeholder="O escribe una referencia: Génesis 1:1-3, Isaías 7:14, ref.ly/Ro8.28, 1 Co 12:4–11, Salmos 119…" autocomplete="off" spellcheck="false">
+          <button type="submit" id="pgRunBtn" class="primary-action">Investigar pasaje</button>
+          <button type="button" id="pgCancelBtn" hidden>Cancelar</button>
+        </div>
+
+        <div class="operator-chips">
+          <span class="chip-label">Ejemplos:</span>
+          <button type="button" class="chip-btn pg-example" data-ref="Génesis 1:1-3">Génesis 1:1–3</button>
+          <button type="button" class="chip-btn pg-example" data-ref="Isaías 7:14">Isaías 7:14</button>
+          <button type="button" class="chip-btn pg-example" data-ref="Romanos 8:28">Romanos 8:28</button>
+          <button type="button" class="chip-btn pg-example" data-ref="1 Corintios 12:4-11">1 Cor. 12:4–11</button>
+          <button type="button" class="chip-btn pg-example" data-ref="Apocalipsis 22:18-19">Apoc. 22:18–19</button>
+          <button type="button" class="chip-btn pg-example" data-ref="Salmos 119">Salmos 119</button>
+          <button type="button" class="chip-btn pg-example" data-ref="Mateo 9:35-10:5">Mt. 9:35–10:5</button>
+        </div>
+      </form>
+
+      <div class="pg-legend" aria-label="Tipos de relación documental">
+        <span class="pg-badge pg-direct">Directa</span> Texto o comentario con coordenada o rango exacto.
+        <span class="pg-badge pg-indirect">Indirecta</span> Capítulo agrupado (Guzik), Strong/morfología extraídos de tokens o diccionario por <code>ref.ly</code>.
+        <span class="pg-badge pg-thematic">Temática documentada</span> Menciones en documentos, historia, estudios SN y mapa bíblico.
+      </div>
+    </section>
+
+    <section id="pgVersificationBanner" class="pg-vers-banner" hidden aria-live="polite"></section>
+    <p id="pgStatus" class="pg-status" role="status" aria-live="polite">Selecciona o escribe un pasaje para iniciar la investigación.</p>
+    <section id="pgSections" class="pg-sections" aria-label="Secciones de la guía por pasaje"></section>
+  </main>
+
+  <footer>Scriptura Nexus · Guía integral por pasaje (local y sin rastreo)</footer>
+  <script src="../step-coordinates-data.js?v=083" defer></script>
+  <script src="../step-coordinates.js?v=083" defer></script>
+  <script type="module" src="passage/passage-guide-ui.js?v=0306-1"></script>
+</body>
+</html>

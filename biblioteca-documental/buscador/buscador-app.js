@@ -8,17 +8,17 @@ import {
   DOMAIN_META,
   ExclusiveIndexBuilder,
   ResultCompleteness,
-} from "./core/contracts.js?v=0209-1";
-import { FederatedSearchCoordinator } from "./core/coordinator.js?v=0209-1";
-import { CANON_BOOKS } from "./core/query-parser.js?v=0209-1";
+} from "./core/contracts.js?v=0306-1";
+import { FederatedSearchCoordinator } from "./core/coordinator.js?v=0306-1";
+import { CANON_BOOKS } from "./core/query-parser.js?v=0306-1";
 import {
   createHechosProvider,
   createResearchProvider,
   createStrongPublicProvider,
-} from "./providers/public-providers.js?v=0209-1";
-import { PrivateSessionBridge, createPrivateProviders } from "./providers/private-providers.js?v=0209-1";
-import { clearEncryptedIndexes, getEncryptedIndexMeta } from "./core/encrypted-index.js?v=0209-1";
-import { FACET_OPTIONS, groupLemmaInflectedForms, hasActiveLinguisticFilters } from "./core/linguistic-research.js?v=0209-1";
+} from "./providers/public-providers.js?v=0306-1";
+import { PrivateSessionBridge, createPrivateProviders } from "./providers/private-providers.js?v=0306-1";
+import { clearEncryptedIndexes, getEncryptedIndexMeta } from "./core/encrypted-index.js?v=0306-1";
+import { FACET_OPTIONS, groupLemmaInflectedForms, hasActiveLinguisticFilters } from "./core/linguistic-research.js?v=0306-1";
 
 const PAGE_SIZE = 25;
 const ANCHOR_KEY = "sn-inv-buscador-anchor-v1";

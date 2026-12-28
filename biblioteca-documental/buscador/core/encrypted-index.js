@@ -187,6 +187,26 @@ export async function getEncryptedIndexMeta(name) {
   }
 }
 
+export async function deleteEncryptedIndex(name) {
+  if (!name) return false;
+  const db = await openDb(false);
+  if (!db) return false;
+  try {
+    return await new Promise((resolve) => {
+      try {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).delete(name);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch {
+        resolve(false);
+      }
+    });
+  } finally {
+    try { db.close(); } catch {}
+  }
+}
+
 export async function clearEncryptedIndexes() {
   const db = await openDb(false);
   if (!db) return false;
