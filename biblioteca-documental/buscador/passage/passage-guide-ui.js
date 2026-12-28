@@ -5,17 +5,20 @@ import {
   createHechosProvider,
   createResearchProvider,
   createStrongPublicProvider,
-} from "../providers/public-providers.js?v=0306-1";
+} from "../providers/public-providers.js?v=0502-1";
 import { PrivateSessionBridge, createPrivateProviders } from "../providers/private-providers.js?v=0306-5";
 import { BibleBookRegistry, LinkRelationType, PassageScope, parsePassageReference } from "./passage-contracts.js?v=0306-1";
-import { PassageGuideCoordinator, formatPassageRangeLabel } from "./passage-guide-coordinator.js?v=0306-4";
+import { PassageGuideCoordinator, formatPassageRangeLabel } from "./passage-guide-coordinator.js?v=0502-1";
+import { CROSS_REF_LAYERS, CROSS_REF_SECTION_IDS } from "./cross-refs-layers.js?v=0502-1";
+import { createEditorialRefsLoader } from "./jfb-refs-loader.js?v=0502-1";
 
 const ANCHOR_KEY = "sn-inv-passage-anchor-v1";
 const THEME_KEY = "sn-buscador-theme";
 const FONT_KEY = "sn-buscador-font";
 const FONT_MIN = 0.85;
 const FONT_MAX = 1.4;
-const DEFAULT_OPEN_SECTIONS = new Set(["bibles", "originals", "comments_exact", "strong_lexicon"]);
+const DEFAULT_OPEN_SECTIONS = new Set(["bibles", "originals", "comments_exact", "strong_lexicon", "editorial_refs", "research_sn"]);
+let crossRefsMode = false;
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -172,11 +175,22 @@ function renderSnapshot(snap) {
   }
 
   const totalItems = snap.sections.reduce((a, s) => a + s.totalCount, 0);
-  els.status.textContent = `${formatPassageRangeLabel(snap.query)} · ${snap.isComplete ? "Completado" : "Cargando…"} · ${totalItems} elementos (${snap.sections.length}/11 secciones · ${snap.elapsedMs} ms)`;
+  const expectedCount = crossRefsMode ? CROSS_REF_SECTION_IDS.length : 12;
+  const layerSuffix = crossRefsMode ? " · 4 capas · Paralelos sinópticos/AT→NT: sin corpus estructurado autorizado" : "";
+  els.status.textContent = `${formatPassageRangeLabel(snap.query)} · ${snap.isComplete ? "Completado" : "Cargando…"} · ${totalItems} elementos (${snap.sections.length}/${expectedCount} secciones · ${snap.elapsedMs} ms)${layerSuffix}`;
   els.cancelBtn.hidden = Boolean(snap.isComplete);
 
   els.sections.innerHTML = "";
-  for (const sec of snap.sections) {
+  if (crossRefsMode) {
+    const reserve = document.createElement("p");
+    reserve.className = "pg-section-note";
+    reserve.textContent = "Capas activas: (1) Referencias editoriales explícitas · (2) Conexiones SN-research · (3) Vínculos indirectos y contexto · (4) Paralelos textuales documentales (LXX ↔ TM). Paralelos sinópticos, armonías Samuel–Reyes–Crónicas y tabla explícita AT→NT: sin corpus estructurado autorizado.";
+    els.sections.appendChild(reserve);
+  }
+  const visibleSections = crossRefsMode
+    ? CROSS_REF_LAYERS.flatMap((l) => l.sectionIds.map((id) => snap.sections.find((s) => s.sectionId === id)).filter(Boolean))
+    : snap.sections;
+  for (const sec of visibleSections) {
     const details = document.createElement("details");
     details.className = "pg-section";
     details.dataset.sectionId = sec.sectionId;
@@ -291,6 +305,24 @@ function renderSnapshot(snap) {
         wLink.addEventListener("click", () => saveAnchor());
         foot.appendChild(wLink);
       }
+      if ((sec.sectionId === "editorial_refs" || sec.sectionId === "research_sn") && item.target?.toBookId && item.target?.toChapter) {
+        const toRef = `${item.target.toBookId}.${item.target.toChapter}${item.target.toVerseStart ? "." + item.target.toVerseStart : ""}`;
+        const toLink = document.createElement("a");
+        toLink.className = "pg-item-link";
+        toLink.href = `pasaje.html?ref=${encodeURIComponent(toRef)}&vista=referencias`;
+        toLink.textContent = `Explorar destino (${item.target.toLabel || toRef})`;
+        toLink.addEventListener("click", () => saveAnchor());
+        foot.appendChild(toLink);
+      }
+      if (sec.sectionId === "editorial_refs" && item.target?.bookId && item.target?.chapter && item.domain === "STUDY_COMMENTS") {
+        const backRef = `${item.target.bookId}.${item.target.chapter}${item.target.verseStart ? "." + item.target.verseStart : ""}`;
+        const bLink = document.createElement("a");
+        bLink.className = "pg-item-link";
+        bLink.href = `pasaje.html?ref=${encodeURIComponent(backRef)}&vista=referencias`;
+        bLink.textContent = `Explorar pasaje origen`;
+        bLink.addEventListener("click", () => saveAnchor());
+        foot.appendChild(bLink);
+      }
       const refTag = document.createElement("span");
       refTag.className = "pg-item-meta";
       refTag.textContent = item.matchedRangeLabel;
@@ -336,11 +368,14 @@ function updatePrivateBanner() {
 }
 
 async function runGuide(rawOrQuery) {
-  const q = typeof rawOrQuery === "string" ? parsePassageReference(rawOrQuery) : rawOrQuery;
-  if (!q) {
+  const baseQ = typeof rawOrQuery === "string" ? parsePassageReference(rawOrQuery) : rawOrQuery;
+  if (!baseQ) {
     els.status.textContent = "No se reconoció la referencia bíblica. Usa p. ej. «Génesis 1:1-3», «Isaías 7:14» o «Salmos 119».";
     return;
   }
+  const q = crossRefsMode && !(baseQ.includeSections?.length)
+    ? { ...baseQ, includeSections: [...CROSS_REF_SECTION_IDS] }
+    : baseQ;
   syncControlsFromQuery(q);
   els.cancelBtn.hidden = false;
   els.status.textContent = `Consultando ${formatPassageRangeLabel(q)}…`;
@@ -373,9 +408,11 @@ async function init() {
   }
   updatePrivateBanner();
 
+  const editorialLoader = createEditorialRefsLoader(bridge);
   coordinator = new PassageGuideCoordinator({
     providers: provMap,
     stepData: globalThis.SNBDAStepCoordinates || null,
+    editorialRefsLoader: editorialLoader.loadEditorialRefs,
     // Reutiliza los códigos Strong ya recuperados en Textos originales / LXX / Interlineal (cero descifrados extra)
     lexicalTokenLoader: async () => {
       const tokens = [];
@@ -427,10 +464,34 @@ async function init() {
     if (lastSnap) renderSnapshot({ ...lastSnap });
   });
 
-  // Restaurar desde parámetro URL (?ref=...) o ancla de retorno
-  const urlRef = new URLSearchParams(window.location.search).get("ref") || new URLSearchParams(window.location.hash.replace(/^#/, "")).get("ref");
+  const modeFullBtn = $("pgModeFull");
+  const modeRefsBtn = $("pgModeRefs");
+  const syncModeUi = () => {
+    modeFullBtn?.setAttribute("aria-pressed", String(!crossRefsMode));
+    modeRefsBtn?.setAttribute("aria-pressed", String(crossRefsMode));
+    if (crossRefsMode) {
+      els.status.textContent = "Vista Referencias cruzadas (4 capas) · Paralelos sinópticos / AT→NT: sin corpus estructurado autorizado.";
+    }
+  };
+  modeFullBtn?.addEventListener("click", () => {
+    crossRefsMode = false;
+    syncModeUi();
+    if (lastSnap?.query) runGuide({ ...lastSnap.query, includeSections: [] });
+  });
+  modeRefsBtn?.addEventListener("click", () => {
+    crossRefsMode = true;
+    syncModeUi();
+    if (lastSnap?.query) runGuide({ ...lastSnap.query, includeSections: [...CROSS_REF_SECTION_IDS] });
+  });
+
+  // Restaurar desde parámetro URL (?ref=...&vista=referencias) o ancla de retorno
+  const params = new URLSearchParams(window.location.search);
+  crossRefsMode = params.get("vista") === "referencias";
+  syncModeUi();
+  const urlRef = params.get("ref") || new URLSearchParams(window.location.hash.replace(/^#/, "")).get("ref");
   if (urlRef) {
-    await runGuide(urlRef);
+    const pq = parsePassageReference(urlRef);
+    await runGuide(pq && crossRefsMode ? { ...pq, includeSections: [...CROSS_REF_SECTION_IDS] } : urlRef);
     return;
   }
   try {

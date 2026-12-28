@@ -27,6 +27,7 @@ export const PASSAGE_SECTION_SPECS = Object.freeze([
   { sectionId: "dictionary", title: "Diccionario bíblico (enlaces ref.ly)", domain: "DICTIONARY", relationType: LinkRelationType.INDIRECT, order: 9, priority: 2 },
   { sectionId: "documents_history", title: "Documentos bíblicos e Historia de la fe", domain: "DOCUMENTS", relationType: LinkRelationType.THEMATIC_DOCUMENTED, order: 10, priority: 2 },
   { sectionId: "research_sn", title: "Investigaciones SN y mapa bíblico", domain: "RESEARCH", relationType: LinkRelationType.THEMATIC_DOCUMENTED, order: 11, priority: 2 },
+  { sectionId: "editorial_refs", title: "Referencias editoriales explícitas (JFB, Guzik, Expositor)", domain: "STUDY_COMMENTS", relationType: LinkRelationType.DIRECT, order: 12, priority: 2 },
 ]);
 
 export function formatPassageRangeLabel(q) {
@@ -91,10 +92,11 @@ export function composePassageLexicon(tokens, morphRegistry = null) {
 }
 
 export class PassageGuideCoordinator {
-  constructor({ providers = {}, lexicalTokenLoader = null, dictionaryRefLoader = null, stepData = null } = {}) {
+  constructor({ providers = {}, lexicalTokenLoader = null, dictionaryRefLoader = null, editorialRefsLoader = null, stepData = null } = {}) {
     this.providers = providers;
     this.lexicalTokenLoader = lexicalTokenLoader;
     this.dictionaryRefLoader = dictionaryRefLoader;
+    this.editorialRefsLoader = editorialRefsLoader;
     this.stepData = stepData;
     this._seq = 0;
     this._abort = null;
@@ -177,7 +179,11 @@ export class PassageGuideCoordinator {
     this._fullItems.clear();
     const t0 = performance.now();
     const rangeLabel = formatPassageRangeLabel(q);
-    const specs = PASSAGE_SECTION_SPECS.filter((s) => !q.includeSections?.length || q.includeSections.includes(s.sectionId));
+    const specs = PASSAGE_SECTION_SPECS.filter((s) => {
+      if (q.includeSections?.length) return q.includeSections.includes(s.sectionId);
+      if (s.sectionId === "editorial_refs" && !this.editorialRefsLoader) return false;
+      return true;
+    });
 
     const versNotes = [];
     const stepD = this.stepData || globalThis.SNBDAStepCoordinates;
@@ -231,6 +237,48 @@ export class PassageGuideCoordinator {
         this._fullItems.set(spec.sectionId, items);
         const page = items.slice(0, DEFAULT_PAGE_SIZE);
         this._sections.set(spec.sectionId, createPassageSection({ ...spec, items: page, totalCount: items.length, loadedCount: page.length, elapsedMs: Math.round(performance.now() - st0) }));
+        emit(false);
+        return;
+      }
+
+      if (spec.sectionId === "editorial_refs") {
+        if (!this.editorialRefsLoader) {
+          this._sections.set(spec.sectionId, createPassageSection({
+            ...spec,
+            items: [],
+            totalCount: 0,
+            completeness: "INDEX_MISSING",
+            availability: "INDEX_MISSING",
+            warning: "Desbloquea la biblioteca privada para consultar referencias editoriales (JFB, Guzik, Expositor).",
+            elapsedMs: Math.round(performance.now() - st0),
+          }));
+          emit(false);
+          return;
+        }
+        try {
+          const items = await this.editorialRefsLoader(q, ac.signal);
+          this._fullItems.set(spec.sectionId, items);
+          const page = items.slice(0, DEFAULT_PAGE_SIZE);
+          this._sections.set(spec.sectionId, createPassageSection({
+            ...spec,
+            items: page,
+            totalCount: items.length,
+            loadedCount: page.length,
+            completeness: "COMPLETE",
+            availability: "READY",
+            elapsedMs: Math.round(performance.now() - st0),
+          }));
+        } catch (err) {
+          this._sections.set(spec.sectionId, createPassageSection({
+            ...spec,
+            items: [],
+            totalCount: 0,
+            completeness: "ERROR",
+            availability: "READY",
+            warning: err?.message || "No se pudieron cargar las referencias editoriales.",
+            elapsedMs: Math.round(performance.now() - st0),
+          }));
+        }
         emit(false);
         return;
       }

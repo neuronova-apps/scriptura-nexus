@@ -95,6 +95,31 @@ function parseStudiesFromHtml(htmlText) {
   return out;
 }
 
+function epIntersects(ep, br) {
+  if (!ep?.bookId || !br?.bookId || ep.bookId !== br.bookId) return false;
+  const qC1 = Number(br.chapter);
+  if (!Number.isInteger(qC1) || qC1 < 1) return true;
+  const qC2 = Number(br.endChapter) || qC1;
+  const eC1 = ep.chapter || 1;
+  const eC2 = ep.endChapter || eC1;
+  if (eC2 < qC1 || eC1 > qC2) return false;
+  const qV1 = br.verseStart == null ? null : Number(br.verseStart);
+  if (qV1 == null) return true;
+  const qV2 = Number(br.verseEnd) || qV1;
+  const eV1 = ep.verse || 1;
+  const eV2 = ep.endVerse || eV1;
+  const overlapStart = Math.max(eC1, qC1);
+  const overlapEnd = Math.min(eC2, qC2);
+  for (let ch = overlapStart; ch <= overlapEnd; ch++) {
+    const minE = ch === eC1 ? eV1 : 1;
+    const maxE = ch === eC2 ? eV2 : 999;
+    const minQ = ch === qC1 ? qV1 : 1;
+    const maxQ = ch === qC2 ? qV2 : 999;
+    if (minE <= maxQ && maxE >= minQ) return true;
+  }
+  return false;
+}
+
 export function createResearchProvider(baseUrl, indexBuilder) {
   const rootPrefix = baseUrl; // Ej: "../../" desde biblioteca-documental/buscador/
 
@@ -123,6 +148,15 @@ export function createResearchProvider(baseUrl, indexBuilder) {
           if (abbr && osis) abbrevToOsis.set(abbr, osis);
         });
         const toOsis = (abbr) => abbrevToOsis.get(abbr) || abbr || "";
+        const parseEp = (ep) => {
+          const bookId = toOsis(ep?.book);
+          const chapter = Number(ep?.chapter) || null;
+          const verse = Number(ep?.verse) || null;
+          const endChapter = Number(ep?.endChapter) || chapter;
+          const endVerse = Number(ep?.endVerse) || verse;
+          const label = ep?.label || (chapter ? `${ep?.book || ""} ${chapter}${verse ? ":" + verse : ""}` : "");
+          return { bookId, chapter, verse, endChapter, endVerse, label };
+        };
         const booksByStudy = new Map();
         for (const ref of refMod.references || []) {
           if (!ref?.study) continue;
@@ -146,24 +180,30 @@ export function createResearchProvider(baseUrl, indexBuilder) {
           };
         });
         const refs = (refMod.references || []).map((r, i) => {
-          const fromOsis = toOsis(r.from?.book);
-          const toOsisCode = toOsis(r.to?.book);
+          const fromEp = parseEp(r.from);
+          const toEp = parseEp(r.to);
           return {
             idx: i,
             id: r.id || "",
             study: r.study || "",
             type: r.type || "direct",
+            status: r.status || "analyzed",
             reason: r.reason || "",
             limit: r.limit || "",
             nature: r.nature || "",
-            fromBook: fromOsis,
-            fromLabel: r.from?.label || `${r.from?.book || ""} ${r.from?.chapter || ""}:${r.from?.verse || ""}`,
-            toBook: toOsisCode,
-            toLabel: r.to?.label || `${r.to?.book || ""} ${r.to?.chapter || ""}:${r.to?.verse || ""}`,
-            fromCh: r.from?.chapter || null,
-            fromVs: r.from?.verse || null,
-            bookSet: new Set([fromOsis, toOsisCode].filter(Boolean)),
-            normHay: normalize(`${r.id || ""} ${r.study || ""} ${r.from?.label || ""} ${r.to?.label || ""} ${r.reason || ""} ${r.limit || ""} ${r.nature || ""}`, SearchLang.ES, false),
+            support: Number.isInteger(r.support) ? r.support : null,
+            supportReason: r.supportReason || "",
+            section: r.section || "biblical",
+            from: fromEp,
+            to: toEp,
+            fromBook: fromEp.bookId,
+            fromLabel: fromEp.label,
+            toBook: toEp.bookId,
+            toLabel: toEp.label,
+            fromCh: fromEp.chapter,
+            fromVs: fromEp.verse,
+            bookSet: new Set([fromEp.bookId, toEp.bookId].filter(Boolean)),
+            normHay: normalize(`${r.id || ""} ${r.study || ""} ${fromEp.label} ${toEp.label} ${r.reason || ""} ${r.limit || ""} ${r.nature || ""}`, SearchLang.ES, false),
           };
         });
         return { studies, refs };
@@ -214,24 +254,38 @@ export function createResearchProvider(baseUrl, indexBuilder) {
       for (const r of idx.refs) {
         if (signal?.aborted) throw Object.assign(new Error("Cancelado"), { name: "AbortError" });
         if (query.filters.bookIds?.length && !query.filters.bookIds.some((b) => r.bookSet.has(b))) continue;
-        const refMatch = query.bibleRefs.length > 0 && query.bibleRefs.some((br) => r.bookSet.has(br.bookId));
-        if (!refMatch && !matchEntryAst(r.normHay, query, "", r.bookSet)) continue;
+        // SN-INV-05.02 (D1): intersección exacta de capítulo, versículo y rango en AMBOS extremos (`from` y `to`).
+        const refMatch = query.bibleRefs.length > 0 && query.bibleRefs.some((br) => epIntersects(r.from, br) || epIntersects(r.to, br));
+        const textMatch = query.bibleRefs.length === 0 && matchEntryAst(r.normHay, query, "", r.bookSet);
+        if (!refMatch && !textMatch) continue;
+        const typeLabel = r.type === "direct" ? "Directa" : "Indirecta";
+        const supLabel = r.support != null ? `Respaldo ${r.support}/5` : "Respaldo no asignado";
         hits.push(createHit({
           hitId: `res-map:${r.study}:${r.idx}`,
           domain: SearchDomain.RESEARCH,
-          sourceLabel: `Mapa bíblico · ${r.study}`,
+          sourceLabel: `Mapa bíblico · ${r.study} · ${typeLabel}`,
           title: `${r.fromLabel} ↔ ${r.toLabel}`,
-          snippet: clipSnippet(`${r.reason} ${r.limit ? "· " + r.limit : ""}`),
+          snippet: clipSnippet(`${r.nature ? r.nature + " · " : ""}${r.reason} · ${supLabel}${r.limit ? " · Límite: " + r.limit : ""}`),
           canonicalRef: r.fromLabel,
           score: refMatch ? 0.86 : 0.7,
-          matchReasons: [refMatch ? "exact_ref" : "thematic"],
-          url: `${rootPrefix}estudios/${r.study.toLowerCase()}/?retorno=buscador`,
+          // Conexión documental/hermenéutica: jamás etiquetar como `exact_ref` textual.
+          matchReasons: [refMatch ? "thematic_ref" : "thematic"],
+          url: `${rootPrefix}estudios/${r.study.toLowerCase()}/#${r.section || "mapa-biblico"}`,
           target: {
             domain: SearchDomain.RESEARCH,
             resourceId: r.study,
             bookId: r.fromBook || null,
             chapter: r.fromCh,
             verseStart: r.fromVs,
+            toBookId: r.toBook || null,
+            toChapter: r.to?.chapter || null,
+            toVerseStart: r.to?.verse || null,
+            toLabel: r.toLabel || null,
+            sectionKey: `mapa:${r.section || "biblical"}`,
+            connectionType: r.type,
+            connectionStatus: r.status,
+            support: r.support,
+            limit: r.limit,
           },
           langTag: "es",
           isPrivate: false,
