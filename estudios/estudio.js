@@ -31,8 +31,13 @@
  }
  function renderBlock(block,section){
   if(!block||typeof block!=="object")return null;
-  const wrap=node("section");wrap.className="editorial-block";
-  if(block.label)wrap.append(node("h3",block.label));
+  const folded=id==="SN-008"&&block.collapsed===true;
+  const wrap=node(folded?"details":"section");wrap.className="editorial-block";
+  if(folded){
+   const toggle=node("summary"),label=node("span",block.label||"Consultar contenido"),indicator=node("span","+");
+   indicator.setAttribute("aria-hidden","true");toggle.append(indicator,label);wrap.append(toggle);
+   wrap.addEventListener("toggle",()=>{indicator.textContent=wrap.open?"−":"+";});
+  }else if(block.label)wrap.append(node("h3",block.label));
   if(block.kind==="text"&&typeof block.text==="string"){wrap.append(node("p",block.text));}
   else if(block.kind==="table"&&Array.isArray(block.headers)&&Array.isArray(block.rows)){
    const sc=node("div");sc.className="editorial-table-scroll";sc.tabIndex=0;sc.setAttribute("aria-label",block.label||"Tabla de investigación");
