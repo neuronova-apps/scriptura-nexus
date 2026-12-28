@@ -11147,54 +11147,48 @@ window.SN_STUDIES = {
       "historical": [
         {
           "kind": "text",
-          "label": "Corinto y la presentación en el culto",
-          "text": "La ciudad era una colonia romana con población y prácticas diversas. Los retratos y testimonios antiguos deben situarse según su procedencia, época, género y función. No describen por igual a personas libres, esclavizadas, casadas, solteras ni a todos los grupos que participaban en el culto cristiano."
-        },
-        {
-          "kind": "table",
-          "label": "Evidencia histórica contrastada",
-          "headers": [
-            "Fuente",
-            "Aporte",
-            "Límite"
-          ],
-          "rows": [
-            [
-              "David W. J. Gill, Tyndale Bulletin 41 (1990)",
-              "Examina retratos romanos para entender las coberturas y el estatus en Corinto. Propone que la cabeza cubierta del varón puede relacionarse con convenciones romanas de honor.",
-              "La imagen de una toga o una mujer con cabeza descubierta no demuestra que todos los cristianos siguieran esa práctica."
-            ],
-            [
-              "Mark Finney, JSNT 33 (2010)",
-              "Interpreta la presentación de la cabeza dentro de las relaciones públicas de honra, estatus y reputación comunitaria.",
-              "Su propuesta reconstruye el contexto; no constituye una afirmación expresa del texto bíblico ni resuelve la longitud."
-            ],
-            [
-              "Philip B. Payne, CBE International",
-              "Defiende una lectura del problema en relación con la cabellera masculina y el cabello femenino suelto, frente a la lectura del velo.",
-              "Es una hipótesis interpretativa que debe explicar el contraste de 11:6 y la cobertura natural de 11:15."
-            ],
-            [
-              "Callie Callon, HTR 117 (2024)",
-              "Propone que el mandato se dirigía principalmente a esposas libres o libertas, considerando la esclavitud y la interpretación antigua de Génesis.",
-              "Es una hipótesis debatida, no consenso; no se extiende sin justificación a todas las mujeres."
-            ],
-            [
-              "Francis Watson, NTS 46 (2000)",
-              "Lee la interdependencia y la participación de las mujeres en oración y profecía como elementos centrales; considera probable la cobertura textil.",
-              "Una lectura teológica no convierte su reconstrucción del símbolo en la única histórica posible."
-            ]
-          ]
+          "label": "¿Qué aporta la historia al estudio del cabello y la cobertura?",
+          "text": "La pregunta histórica es por qué cubrirse o descubrirse la cabeza, llevar el cabello largo, cortarlo o disponerlo de cierta manera podía expresar honra o deshonra en el entorno de 1 Corintios 11:2-16. Corinto era una colonia romana con población diversa y diferencias de condición social. Los testimonios antiguos permiten reconocer posibles significados de la apariencia de varones y mujeres, pero no identifican por sí solos lo que hacía cada creyente. La historia ayuda a interpretar las instrucciones de Pablo; no sustituye al texto bíblico ni establece mandamientos para la iglesia."
         },
         {
           "kind": "text",
-          "label": "Límites de la evidencia cultural",
-          "text": "No se ha demostrado que toda mujer con cabello corto o cabeza descubierta en Corinto fuese prostituta ni que todo varón de pelo largo tuviera una misma motivación. La evidencia de retratos y fuentes antiguas muestra variación. El texto de Pablo no identifica la prostitución como explicación explícita de la instrucción; esas generalizaciones no deben usarse para juzgar personas."
+          "label": "¿Por qué un varón podía cubrirse la cabeza en Corinto?",
+          "text": "David W. J. Gill (1990) examina, entre otros testimonios, una estatua de Augusto hallada en Corinto que lo representa con la toga sobre la cabeza en un contexto ritual romano. La cobertura masculina podía expresar una función religiosa, cívica y de prestigio; no era necesariamente una señal de feminidad. Esto ayuda a comprender por qué Pablo, al hablar del varón que ora o profetiza con la cabeza cubierta (1 Corintios 11:3-4, 7), podía estar cuestionando una forma de presentarse asociada con el honor social. Gill propone esta conexión; la estatua no prueba que los cristianos imitaran ese rito ni que Pablo prohibiera cualquier prenda masculina en toda circunstancia. Éxodo 28:4, 36-40 muestra, además, otro contexto bíblico en el cual las coberturas sacerdotales tenían una función distinta."
         },
         {
           "kind": "text",
-          "label": "Antecedentes judíos y alcance histórico",
-          "text": "El velo de Rebeca y la actuación sacerdotal de Números 5 documentan contextos diferentes de la cobertura. El comentario medieval de Rashi a 5:18 interpreta la acción como desarreglo del cabello y la vincula a la deshonra de una mujer casada sin cubrir; es testimonio de recepción rabínica posterior, no prueba directa de la costumbre corintia del siglo I ni autoridad normativa para la iglesia. Las prohibiciones de Levítico se sitúan en la santidad de Israel, particularmente la regulación sacerdotal en el capítulo 21; no se generaliza que todo corte fuera cultual o pagano."
+          "label": "¿Qué significado podía tener la cobertura de la mujer?",
+          "text": "Gill describe representaciones femeninas con distintas formas de presentación, entre ellas coberturas vinculadas a ceremonias matrimoniales. Mark Finney (2010) propone que Pablo impide que varones de condición elevada exhiban distinciones de rango mediante el atuendo y que pide a las mujeres cubrirse para proteger la reputación de la comunidad reunida. Esta interpretación ilumina las referencias a honra y deshonra en 1 Corintios 11:4-7, 13. No demuestra que toda mujer descubierta fuera inmoral ni que el cabello corto tuviera siempre ese significado. Finney centra su estudio en las coberturas textiles, no en la longitud del cabello; por ello, no debe utilizarse como prueba de una prohibición de cortarlo."
+        },
+        {
+          "kind": "text",
+          "label": "¿Qué aportan las costumbres antiguas al debate sobre el cabello largo o corto?",
+          "text": "Gill relaciona los retratos de miembros de la sociedad corintia con las convenciones de cabello masculino corto y femenino largo. Philip B. Payne (2014) reúne testimonios literarios y representaciones antiguas para proponer que el problema de 1 Corintios 11:4-6, 13-15 era el cabello masculino considerado femenino y el cabello femenino suelto, en lugar de un velo. Su propuesta permite preguntar si el modo de llevar el cabello, además de su longitud, explicaba la deshonra mencionada por Pablo. Los testimonios de desaprobación de determinados peinados describen juicios culturales, no autorizan a inferir la orientación sexual, la moralidad o la fe de una persona por su apariencia. La hipótesis debe contrastarse con la distinción entre cubrirse y cortarse de 11:6 y con el argumento de 11:15. Ninguna de estas fuentes establece una medida bíblica de longitud ni demuestra que todo corte femenino estuviera prohibido."
+        },
+        {
+          "kind": "text",
+          "label": "¿Se dirigía Pablo a todas las mujeres o particularmente a las esposas?",
+          "text": "Callie Callon (2024) examina el significado social de las coberturas femeninas y las diferencias entre mujeres libres, libertas y esclavizadas. Propone que las instrucciones se dirigían específicamente a esposas libres o liberadas, atendiendo también a interpretaciones antiguas de Génesis como fundamento del matrimonio. Esta hipótesis es pertinente para 1 Corintios 11:3-10, 13-16, porque permite examinar a quién se dirigía la instrucción y qué podía comunicar la cobertura. La autora reconoce la falta de consenso académico. La situación social de las mujeres no basta para decidir el alcance del mandato: debe examinarse el sentido de varón y mujer en el conjunto del pasaje, incluida la interdependencia de 11:11-12."
+        },
+        {
+          "kind": "text",
+          "label": "¿Qué relación tenía la cobertura con la oración y la profecía?",
+          "text": "Francis Watson (2000) interpreta la cobertura femenina, probablemente un velo, como un símbolo que, en su lectura teológica, permite comprender la relación entre varones y mujeres sin reducirla a la atracción sexual. Vincula el símbolo con la participación de ambos en la oración y la profecía (1 Corintios 11:4-5, 11-12). Su aporte permite situar la discusión en la vida del culto y reconocer que Pablo regula la presentación de quienes participan en él. Se trata de una interpretación teológica del pasaje, no de una demostración arqueológica de lo que ocurría en cada reunión ni de una prueba de que el velo sea el único significado posible."
+        },
+        {
+          "kind": "text",
+          "label": "¿Qué aportan los antecedentes bíblicos de Israel y su interpretación judía?",
+          "text": "Génesis 24:65 muestra a Rebeca tomando un velo al encontrarse con Isaac. Números 5:18 describe una acción sobre la cabeza de una mujer en un procedimiento sacerdotal por sospecha de infidelidad; las traducciones reflejan las posibilidades de descubrir la cabeza o soltar el cabello. Ambos textos ayudan a distinguir un objeto de cobertura del modo de disponer el cabello, sin trasladar automáticamente esos contextos al culto cristiano. Rashi, comentarista medieval, interpreta Números 5:18 como el desarreglo de las trenzas asociado a la deshonra de una mujer casada descubierta. Su testimonio muestra una recepción judía posterior, no acredita directamente la costumbre de Corinto en el siglo I."
+        },
+        {
+          "kind": "text",
+          "label": "¿Permiten los antecedentes concluir que todo corte de cabello era pagano?",
+          "text": "No. Levítico 19:27 regula determinados cortes en el marco de la santidad de Israel; Levítico 21:5 se dirige especialmente a los sacerdotes y debe leerse junto con las disposiciones sobre duelo y santidad de 21:1-6. Números 6:1-5, 13-18 muestra que el crecimiento y el posterior corte del cabello podían formar parte de la consagración nazarea. Las prácticas tienen sentidos distintos según su contexto y no permiten identificar automáticamente el cabello largo masculino o el corte femenino con paganismo. Tampoco anulan las instrucciones específicas de 1 Corintios 11:14-15: obligan a interpretarlas en su propio argumento."
+        },
+        {
+          "kind": "text",
+          "label": "Conclusión histórica y su alcance bíblico",
+          "text": "Las evidencias explican por qué el cabello y la cobertura podían comunicar identidad, condición social, estado matrimonial, honra y significado religioso; esos sentidos no eran uniformes. No se ha demostrado que toda mujer con cabello corto o descubierta fuera prostituta ni que todos los varones de cabello largo compartieran una motivación. Pablo no atribuye explícitamente su instrucción a la prostitución. La historia permite comprender mejor sus palabras, pero no determina por sí sola si la cobertura requerida es textil o natural, si su forma es universal o qué longitud exacta debe llevar cada sexo. Esas cuestiones deben evaluarse mediante el análisis bíblico de 1 Corintios 11:2-16 en su conjunto, sin convertir costumbres o propuestas académicas en requisitos de salvación o criterios de dignidad."
         }
       ],
       "exegesis": [
@@ -11534,6 +11528,62 @@ window.SN_STUDIES = {
             {
               "title": "Philip B. Payne. Wild Hair and Gender Equality in 1 Corinthians 11:2-16",
               "url": "https://www.cbeinternational.org/resource/wild-hair-and-gender-equality-1-corinthians-112-16/"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Documentación histórica y alcance de la verificación",
+          "headers": [
+            "Fuente",
+            "Contenido cotejado y alcance"
+          ],
+          "rows": [
+            [
+              "David W. J. Gill, Tyndale Bulletin 41.2 (1990)",
+              "Texto del artículo en copia PDF accesible: secciones sobre cobertura masculina, representación femenina y longitud del cabello. El portal editorial presentó una barrera de acceso; se conserva el DOI y se facilita la copia consultada."
+            ],
+            [
+              "Mark Finney, Journal for the Study of the New Testament 33.1 (2010)",
+              "Resumen editorial y notas públicas, incluida la delimitación del estudio a las coberturas, no a estilos o longitud del cabello. Texto íntegro restringido."
+            ],
+            [
+              "Philip B. Payne, Priscilla Papers / CBE International, 21 octubre 2014 (fecha de publicación web)",
+              "Artículo accesible: argumentos sobre cabello masculino y femenino y el contraste con la interpretación del velo. Los testimonios antiguos se conocen aquí mediante la exposición del autor, no por cotejo independiente de cada edición clásica."
+            ],
+            [
+              "Callie Callon, Harvard Theological Review 117 (2024)",
+              "Artículo accesible en Cambridge Core: discusión sobre matrimonio, condición jurídica y mujeres esclavizadas; propuesta explícitamente debatible sobre las destinatarias de las instrucciones."
+            ],
+            [
+              "Francis Watson, New Testament Studies 46.4 (2000), pp. 520-536",
+              "Resumen editorial accesible: interdependencia, oración, profecía y función simbólica del probable velo. Texto íntegro no verificado."
+            ],
+            [
+              "Rashi, comentario a Números 5:18",
+              "Comentario y traducción accesibles en Sefaria, apartado sobre el desarreglo del cabello. Testimonio interpretativo medieval que remite a tradiciones rabínicas anteriores; no fuente directa sobre Corinto."
+            ]
+          ]
+        },
+        {
+          "kind": "links",
+          "label": "Accesos alternativos para el cotejo histórico",
+          "items": [
+            {
+              "title": "Gill · texto del artículo en copia PDF",
+              "url": "https://www.bedfordroad.org/wp-content/uploads/2023/07/importance-of-roman-portraiture.pdf"
+            },
+            {
+              "title": "Watson · ficha y resumen en Cambridge Core",
+              "url": "https://www.cambridge.org/core/journals/new-testament-studies/article/abs/authority-of-the-voice-a-theological-reading-of-1-cor-11216/FABA54ECB3573BAE1579923E51D409C1"
+            },
+            {
+              "title": "Callon · artículo en Cambridge Core",
+              "url": "https://www.cambridge.org/core/journals/harvard-theological-review/article/authority-over-whose-head-did-paul-instruct-wives-or-all-women-to-cover-their-heads-1-corinthians-11216/5D602D820F9CA0E6C55906BDF68466ED"
+            },
+            {
+              "title": "Rashi · comentario específico sobre el desarreglo del cabello",
+              "url": "https://www.sefaria.org/Rashi_on_Numbers.5.18.1?lang=en&with=Navigation"
             }
           ]
         },
