@@ -10,12 +10,25 @@
   align-items: center;
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
-  border: 1px solid var(--sn-border, #c8bda6);
-  background: var(--sn-surface, #fffdf9);
-  color: inherit;
+  border: 1px solid var(--border, #8f826b);
+  background: var(--surface, #f5f0e6);
+  color: var(--ink, #1c1917);
   font-size: 0.85em;
+  font-weight: 600;
   cursor: pointer;
   text-decoration: none;
+}
+:root[data-theme="dark"] .word-guide-page .wg-xref-chip {
+  background: #232a38;
+  color: #f4efe6;
+  border-color: #6b768c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .word-guide-page .wg-xref-chip {
+    background: #232a38;
+    color: #f4efe6;
+    border-color: #6b768c;
+  }
 }
 .word-guide-page .wg-xref-chip:hover {
   border-color: var(--sn-accent, #715422);

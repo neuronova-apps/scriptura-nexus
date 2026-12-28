@@ -144,7 +144,7 @@ export class WordGuideCoordinator {
       if (Array.isArray(d.crossRefs)) allCrossRefs.push(...d.crossRefs);
       if (Array.isArray(d.anomalies)) allAnomalies.push(...d.anomalies);
     }
-    const dedupCross = [...new Map(allCrossRefs.map((c) => [`${c.kind}:${c.targetCode}:${c.source}`, c])).values()];
+    const dedupCross = [...new Map(allCrossRefs.map((c) => [`${c.kind}:${c.targetCode}`, c])).values()];
     const defItems = defs.map((d, idx) => createWordItem({
       itemId: `def:${d.sourceId}:${d.code}:${idx}`,
       sectionId: "definitions",
