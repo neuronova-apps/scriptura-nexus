@@ -2,7 +2,7 @@ import { books, references, verseCoverage } from "./referencias.js?v=sn009-03";
 import { summarizeCoverage } from "./cobertura.js";
 const css=document.createElement("link");css.rel="stylesheet";css.href=new URL("./mapa.css",import.meta.url).href;document.head.append(css);
 const studyId=document.body.dataset.study||null;
-const readerMode=(studyId==="SN-003"&&!!window.SN003_READER_VIEW)||(["SN-005","SN-007","SN-008"].includes(studyId)&&window.SN_STUDIES?.[studyId]?.status==="published");
+const readerMode=(studyId==="SN-003"&&!!window.SN003_READER_VIEW)||(["SN-005","SN-007","SN-008","SN-009"].includes(studyId)&&window.SN_STUDIES?.[studyId]?.status==="published");
 const mount=document.querySelector(studyId?"main #study-status":"#filters");
 let textReader=null,textCorpus=null;
 if(mount&&["SN-001","SN-002","SN-003"].includes(studyId)){
