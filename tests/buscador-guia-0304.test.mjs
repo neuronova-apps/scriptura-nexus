@@ -338,3 +338,8 @@ test("SN-INV-03.06.2: PassageGuideCoordinator reanuda PENDING_SCAN y ejecuta STU
   assert.equal(snap.sections.find((s) => s.sectionId === "lxx").completeness, "NOT_APPLICABLE");
   assert.equal(snap.sections.find((s) => s.sectionId === "pilot_translations").completeness, "NOT_APPLICABLE");
 });
+
+test("SN-INV-03.06.2: getOrStartBibleRun permite reanudar (resume: true) con el mismo queryId", async () => {
+  const src = fs.readFileSync(path.join(process.cwd(), "biblioteca-documental/buscador/providers/private-providers.js"), "utf8");
+  assert.match(src, /if\s*\(!query\.resume\s*&&\s*query\.queryId\s*>\s*0\s*&&\s*sharedBibleQueryId\s*===\s*query\.queryId/);
+});

@@ -6,7 +6,7 @@ import {
   createResearchProvider,
   createStrongPublicProvider,
 } from "../providers/public-providers.js?v=0306-1";
-import { PrivateSessionBridge, createPrivateProviders } from "../providers/private-providers.js?v=0306-4";
+import { PrivateSessionBridge, createPrivateProviders } from "../providers/private-providers.js?v=0306-5";
 import { BibleBookRegistry, LinkRelationType, PassageScope, parsePassageReference } from "./passage-contracts.js?v=0306-1";
 import { PassageGuideCoordinator, formatPassageRangeLabel } from "./passage-guide-coordinator.js?v=0306-4";
 

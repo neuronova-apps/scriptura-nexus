@@ -462,7 +462,7 @@ export function createPrivateProviders(bridge, libraryBaseUrl, indexBuilder = ne
   }
 
   function getOrStartBibleRun(query, signal, onProgress) {
-    if (query.queryId > 0 && sharedBibleQueryId === query.queryId && sharedBiblePromise) {
+    if (!query.resume && query.queryId > 0 && sharedBibleQueryId === query.queryId && sharedBiblePromise) {
       return sharedBiblePromise;
     }
     const p = runBibleScan(query, signal, onProgress);
