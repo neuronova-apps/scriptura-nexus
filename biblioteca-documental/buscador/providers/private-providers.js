@@ -31,7 +31,7 @@ import {
   createStudyCommentsProvider,
   evaluateEntry,
   idbHasReadOnly,
-} from "./private-content-providers.js?v=0306-1";
+} from "./private-content-providers.js?v=0306-4";
 
 const BIBLE_CODES = ["LBLA", "NBLA", "RVR1960", "RVC", "RVA2015", "NVI", "NTV", "TLA", "DHH94I", "DHHS94"];
 

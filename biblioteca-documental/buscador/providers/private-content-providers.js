@@ -1917,7 +1917,9 @@ export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
     priority: 2,
     availability() {
       if (!bridge.isDocsUnlocked()) return ProviderAvailability.REQUIRES_UNLOCK;
-      return bridge.storePresence.lxx ? ProviderAvailability.READY : ProviderAvailability.INDEX_MISSING;
+      if (bridge.storePresence.lxx) return ProviderAvailability.READY;
+      if (bridge.storePresence.originals) return ProviderAvailability.READY;
+      return ProviderAvailability.INDEX_MISSING;
     },
     clearCaches() {
       lxxBookCache.clear();
@@ -1928,16 +1930,22 @@ export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
       const t0 = performance.now();
       checkAbort(signal);
       if (!bridge.isDocsUnlocked()) {
-        return createBatch({ queryId: query.queryId, domain: SearchDomain.LXX, completeness: ResultCompleteness.REQUIRES_UNLOCK, exhausted: false });
-      }
-      if (!bridge.storePresence.lxx) {
-        return createBatch({ queryId: query.queryId, domain: SearchDomain.LXX, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.LXX, completeness: ResultCompleteness.REQUIRES_UNLOCK, exhausted: false, warning: "Biblioteca privada bloqueada: desbloquea la sesión para consultar la Septuaginta LXX." });
       }
       const key = bridge.docsVault?.sessionKey?.();
-      const L = globalThis.SNTOCOR04LXX;
       const T = globalThis.SNTO04;
-      if (!key || !L?.openReader || !T) {
-        return createBatch({ queryId: query.queryId, domain: SearchDomain.LXX, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
+      const M = globalThis.SNTO05;
+      const L = globalThis.SNTOCOR04LXX;
+      const hasV3 = Boolean(bridge.storePresence.lxx && L?.openReader && T);
+      const hasBaseOrig = Boolean(bridge.storePresence.originals && T?.openReader && M?.load);
+      if (!key || (!hasV3 && !hasBaseOrig)) {
+        return createBatch({
+          queryId: query.queryId,
+          domain: SearchDomain.LXX,
+          completeness: ResultCompleteness.INDEX_MISSING,
+          exhausted: false,
+          warning: "Recurso no instalado en este navegador: ni el complemento LXX V3 ni Textos originales (GRK_OT_PLUS) están disponibles.",
+        });
       }
 
       cursor.prepare(query);
@@ -1960,6 +1968,21 @@ export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
           truncated: false,
         });
       }
+      // Si es una referencia estrictamente de NT, LXX no aplica.
+      if (query.bibleRefs.length > 0 && !posTerms.length && query.bibleRefs.every((r) => BibleBookRegistry.entry(r.bookId)?.testament === "NT")) {
+        return createBatch({
+          queryId: query.queryId,
+          domain: SearchDomain.LXX,
+          hits: [],
+          totalEstimated: 0,
+          elapsedMs: performance.now() - t0,
+          completeness: "NOT_APPLICABLE",
+          exhausted: true,
+          truncated: false,
+          warning: "La Septuaginta LXX solo cubre libros del Antiguo Testamento.",
+        });
+      }
+
       const morphReg = hasLing ? await loadSharedMorphRegistry(libraryBaseUrl) : null;
       const targetBooks = LXX_BOOKS.filter((b) => {
         if (!isPlainBookAllowed(b, query)) return false;
@@ -1972,10 +1995,161 @@ export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
       const budgetMs = query.sliceBudgetMs ?? 3500;
       let forcePartial = false;
       let pos = cursor.nextIdx;
+      const bookErrors = [];
+      const usingBaseFallback = !hasV3 && hasBaseOrig;
+      const baseNote = usingBaseFallback
+        ? "Texto base Septuaginta (GRK_OT_PLUS) activo desde Textos originales; el complemento LXX V3 (glosas y análisis OpenScriptorium) no está instalado en este navegador."
+        : null;
+
+      // Respaldo honesto al texto base GRK_OT_PLUS dentro de `sn-to-04-originales-v1` cuando el complemento LXX V3 no está instalado.
+      if (usingBaseFallback) {
+        const reader = await T.openReader(key);
+        if (!reader) {
+          return createBatch({
+            queryId: query.queryId,
+            domain: SearchDomain.LXX,
+            completeness: ResultCompleteness.INDEX_MISSING,
+            exhausted: false,
+            warning: "No se pudo abrir Textos originales (GRK_OT_PLUS) en este navegador.",
+          });
+        }
+        try {
+          const lxxRefOnly = query.bibleRefs.length > 0 && !posTerms.length && !query.requireCompleteForBoolean;
+          while (pos < targetBooks.length) {
+            if (signal?.aborted) { forcePartial = true; break; }
+            if (pos > cursor.nextIdx && (pos - cursor.nextIdx) % 2 === 0) await yieldMainThread();
+            const book = targetBooks[pos++];
+            try {
+              const bkKey = `base:${book}`;
+              let compact = lxxBookCache.get(bkKey);
+              if (!compact) {
+                const data = await M.load(reader, "GRK_OT_PLUS", book);
+                compact = [];
+                let approx = 0;
+                for (const [ch, rows] of data.chapters.entries()) {
+                  for (const row of rows) {
+                    if (row.omitted) continue;
+                    const sSet = new Set();
+                    const mSet = new Set();
+                    const gParts = [];
+                    for (const t of row.tokens || []) {
+                      if (!t) continue;
+                      for (const v of [
+                        ...flatStrList(t.strong_trad),
+                        ...flatStrList(t.dStrong),
+                        ...flatStrList(t.strong_original),
+                        ...flatStrList(t.strong),
+                        ...flatStrList(t.strong_orig),
+                      ]) sSet.add(v);
+                      for (const v of [...flatStrList(t.morph), ...flatStrList(t.morphology), ...flatStrList(t.morph_orig)]) mSet.add(v);
+                      for (const v of [
+                        ...flatStrList(t.gloss_es),
+                        ...flatStrList(t.gloss_en),
+                        ...flatStrList(t.gloss),
+                        ...flatStrList(t.transliteration),
+                        ...flatStrList(t.surface_nfc),
+                        ...flatStrList(t.surface_form),
+                        ...flatStrList(t.lemma),
+                      ]) gParts.push(v);
+                    }
+                    const strongs = [...sSet].join(" ");
+                    const morphs = [...mSet].join(" ");
+                    const forms = row.text || gParts.join(" ");
+                    const hay = normalize(`${forms} ${gParts.join(" ")} ${strongs} ${morphs}`, SearchLang.AUTO, false);
+                    approx += (forms.length + hay.length + strongs.length + morphs.length) * 2 + 64;
+                    compact.push({ coord: `${book}.${ch}.${row.verse}`, ch: Number(ch), chStr: String(ch), vs: row.verse, forms, strongs, morphs, hay, recs: row.tokens || [] });
+                  }
+                }
+                lxxBookCache.set(bkKey, compact, approx);
+              }
+              for (const row of compact) {
+                if (lxxRefOnly) {
+                  const vNum = parseInt(row.vs, 10);
+                  if (!query.bibleRefs.some((r) => refIntersectsPassage(r, book, row.ch, Number.isFinite(vNum) ? vNum : null, row.ch, Number.isFinite(vNum) ? vNum : null))) continue;
+                }
+                if (hasLing) {
+                  const tokHit = (row.recs || []).some((rec) =>
+                    tokenMatchesLinguisticFilters(rec, query.filters, {
+                      lang: SearchLang.GRC,
+                      morphRegistry: morphReg,
+                      hintSystem: MorphSystem.TEGMC,
+                      exactDiacritics: query.exactDiacritics,
+                      foldFinalLetters: query.foldFinalLetters,
+                    })
+                  );
+                  if (!tokHit) continue;
+                  if (posTerms.length) {
+                    const hay = query.exactDiacritics ? normalize(`${row.forms} ${row.strongs} ${row.morphs}`, SearchLang.AUTO, true) : row.hay;
+                    if (!evaluateEntry(hay, query, { strongField: row.strongs, morphField: row.morphs, bookId: book, chapter: row.ch, verse: row.vs })) continue;
+                  }
+                } else {
+                  const hay = query.exactDiacritics ? normalize(`${row.forms} ${row.strongs} ${row.morphs}`, SearchLang.AUTO, true) : row.hay;
+                  if (!evaluateEntry(hay, query, { strongField: row.strongs, morphField: row.morphs, bookId: book, chapter: row.ch, verse: row.vs })) continue;
+                }
+                const refLabel = `${bookName(book)} ${row.chStr}:${row.vs}`;
+                cursor.pushHit(createHit({
+                  hitId: `lxx-base:${row.coord}`,
+                  domain: SearchDomain.LXX,
+                  sourceLabel: "Septuaginta LXX · base GRK_OT_PLUS",
+                  title: `${refLabel} (LXX · base)`,
+                  snippet: clipSnippet(row.forms, 220),
+                  canonicalRef: refLabel,
+                  strongCodes: extractStrongCodes(row.strongs),
+                  score: query.bibleRefs.length ? 0.94 : 0.76,
+                  matchReasons: [query.bibleRefs.length ? "exact_ref" : "body", "base_fallback"],
+                  url: `${libraryBaseUrl}#idioma=gr&edicion=GRK_OT_PLUS&libro=${book}&capitulo=${row.chStr}&inicio=${encodeURIComponent(row.vs)}`,
+                  target: { domain: SearchDomain.LXX, resourceId: "GRK_OT_PLUS", bookId: book, chapter: row.ch, verseStart: parseInt(row.vs, 10) || null },
+                  langTag: "grc",
+                  isPrivate: true,
+                }));
+              }
+            } catch (err) {
+              bookErrors.push(`${book}: ${err?.message || "error de lectura"}`);
+            }
+            if (budgetMs > 0 && performance.now() - t0 > budgetMs && pos < targetBooks.length) {
+              forcePartial = true;
+              break;
+            }
+          }
+        } finally {
+          try { reader.close?.(); } catch {}
+        }
+        cursor.nextIdx = pos;
+        if (pos < targetBooks.length) forcePartial = true;
+        if (!cursor.hits.length && bookErrors.length) {
+          return createBatch({
+            queryId: query.queryId,
+            domain: SearchDomain.LXX,
+            completeness: ResultCompleteness.ERROR,
+            exhausted: false,
+            scannedUnits: pos,
+            totalUnits: targetBooks.length,
+            elapsedMs: performance.now() - t0,
+            warning: `Error al leer Septuaginta LXX (GRK_OT_PLUS): ${bookErrors[0]}`,
+          });
+        }
+        return finalizeBatch({
+          query,
+          domain: SearchDomain.LXX,
+          hits: [...cursor.hits],
+          elapsedMs: performance.now() - t0,
+          scannedUnits: pos,
+          totalUnits: targetBooks.length,
+          forcePartial,
+          warning: bookErrors.length ? `${baseNote} (Avisos de lectura: ${bookErrors.length})` : baseNote,
+        });
+      }
+
       // Abre el lector solo durante la pasada y lo cierra en `finally` (libera ~96 MB de RAM inmediatamente)
       const reader = await L.openReader(key, T);
       if (!reader) {
-        return createBatch({ queryId: query.queryId, domain: SearchDomain.LXX, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
+        return createBatch({
+          queryId: query.queryId,
+          domain: SearchDomain.LXX,
+          completeness: ResultCompleteness.INDEX_MISSING,
+          exhausted: false,
+          warning: "Complemento LXX V3 no disponible en este navegador.",
+        });
       }
       try {
         while (pos < targetBooks.length) {
@@ -2042,8 +2216,8 @@ export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
                 isPrivate: true,
               }));
             }
-          } catch {
-            // continúa al siguiente libro
+          } catch (err) {
+            bookErrors.push(`${book}: ${err?.message || "error de lectura"}`);
           }
           if (typeof onProgress === "function" && (pos - cursor.nextIdx) % 3 === 0 && cursor.hits.length) {
             onProgress(finalizeBatch({
@@ -2066,6 +2240,18 @@ export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
       }
       cursor.nextIdx = pos;
       if (pos < targetBooks.length) forcePartial = true;
+      if (!cursor.hits.length && bookErrors.length) {
+        return createBatch({
+          queryId: query.queryId,
+          domain: SearchDomain.LXX,
+          completeness: ResultCompleteness.ERROR,
+          exhausted: false,
+          scannedUnits: pos,
+          totalUnits: targetBooks.length,
+          elapsedMs: performance.now() - t0,
+          warning: `Error al leer complemento LXX V3: ${bookErrors[0]}`,
+        });
+      }
 
       return finalizeBatch({
         query,
@@ -2075,6 +2261,7 @@ export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
         scannedUnits: pos,
         totalUnits: targetBooks.length,
         forcePartial,
+        warning: bookErrors.length ? `Algunos libros LXX no pudieron leerse (${bookErrors.length}).` : null,
       });
     },
   };
@@ -2084,6 +2271,7 @@ export function createLxxProvider(bridge, libraryBaseUrl, indexBuilder) {
  * 8. Traducciones de textos originales (TAHOT, Hebrew OT+, Greek OT+) sobre `sn-to-08-pilot-private-v1`.
  */
 const PILOT_AAD = ENC.encode("SN-TO-08-PILOT-PRIVATE-1");
+const PILOT_COVERED_BOOKS = new Set(["GEN", "EXO", "LEV", "NUM", "DEU", "JOS"]);
 
 export function createPilotTranslationsProvider(bridge, libraryBaseUrl, indexBuilder) {
   const CACHE_KEY = "sn-priv-pilot:v1";
@@ -2174,10 +2362,30 @@ export function createPilotTranslationsProvider(bridge, libraryBaseUrl, indexBui
       const t0 = performance.now();
       checkAbort(signal);
       if (!bridge.isDocsUnlocked()) {
-        return createBatch({ queryId: query.queryId, domain: SearchDomain.PILOT_TRANSLATIONS, completeness: ResultCompleteness.REQUIRES_UNLOCK, exhausted: false });
+        return createBatch({ queryId: query.queryId, domain: SearchDomain.PILOT_TRANSLATIONS, completeness: ResultCompleteness.REQUIRES_UNLOCK, exhausted: false, warning: "Biblioteca privada bloqueada: desbloquea la sesión para consultar Traducciones originales." });
+      }
+      const posTerms = collectPositiveTerms(query);
+      if (query.bibleRefs.length > 0 && !posTerms.length && query.bibleRefs.every((r) => BibleBookRegistry.entry(r.bookId)?.testament === "NT")) {
+        return createBatch({
+          queryId: query.queryId,
+          domain: SearchDomain.PILOT_TRANSLATIONS,
+          hits: [],
+          totalEstimated: 0,
+          elapsedMs: performance.now() - t0,
+          completeness: "NOT_APPLICABLE",
+          exhausted: true,
+          truncated: false,
+          warning: "Recurso no aplicable al Nuevo Testamento: Traducciones originales (piloto) cubre únicamente 6 libros del Antiguo Testamento (Génesis–Josué).",
+        });
       }
       if (!bridge.storePresence.pilot) {
-        return createBatch({ queryId: query.queryId, domain: SearchDomain.PILOT_TRANSLATIONS, completeness: ResultCompleteness.INDEX_MISSING, exhausted: false });
+        return createBatch({
+          queryId: query.queryId,
+          domain: SearchDomain.PILOT_TRANSLATIONS,
+          completeness: ResultCompleteness.INDEX_MISSING,
+          exhausted: false,
+          warning: "Complemento no instalado en este navegador: Traducciones originales (piloto). Recupéralo desde Acceso privado.",
+        });
       }
       const rows = await ensureRows();
       if (!rows.length) {
@@ -2192,7 +2400,6 @@ export function createPilotTranslationsProvider(bridge, libraryBaseUrl, indexBui
         });
       }
       checkAbort(signal);
-      const posTerms = collectPositiveTerms(query);
       const hits = [];
       const facets = {};
       for (const r of rows) {
@@ -2218,6 +2425,10 @@ export function createPilotTranslationsProvider(bridge, libraryBaseUrl, indexBui
         }));
         facets[r.edition] = (facets[r.edition] || 0) + 1;
       }
+      let absenceNote = null;
+      if (!hits.length && query.bibleRefs.length > 0 && !posTerms.length && query.bibleRefs.every((r) => !PILOT_COVERED_BOOKS.has(r.bookId))) {
+        absenceNote = "Ausencia documental: este libro aún no forma parte del corpus piloto actual de Traducciones originales (Génesis–Josué).";
+      }
       return finalizeBatch({
         query,
         domain: SearchDomain.PILOT_TRANSLATIONS,
@@ -2226,6 +2437,7 @@ export function createPilotTranslationsProvider(bridge, libraryBaseUrl, indexBui
         elapsedMs: performance.now() - t0,
         scannedUnits: rows.length,
         totalUnits: rows.length,
+        warning: absenceNote,
       });
     },
   };

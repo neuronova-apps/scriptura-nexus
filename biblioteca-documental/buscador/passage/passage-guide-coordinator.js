@@ -245,7 +245,29 @@ export class PassageGuideCoordinator {
       }
 
       if (spec.sectionId === "lxx" && BibleBookRegistry.entry(q.bookId)?.testament === "NT") {
-        this._sections.set(spec.sectionId, createPassageSection({ ...spec, items: [], totalCount: 0, warning: "La Septuaginta LXX solo cubre libros del Antiguo Testamento.", elapsedMs: Math.round(performance.now() - st0) }));
+        this._sections.set(spec.sectionId, createPassageSection({
+          ...spec,
+          items: [],
+          totalCount: 0,
+          completeness: "NOT_APPLICABLE",
+          availability: "READY",
+          warning: "Recurso no aplicable al Nuevo Testamento: la Septuaginta LXX solo cubre libros del Antiguo Testamento.",
+          elapsedMs: Math.round(performance.now() - st0),
+        }));
+        emit(false);
+        return;
+      }
+
+      if (spec.sectionId === "pilot_translations" && BibleBookRegistry.entry(q.bookId)?.testament === "NT") {
+        this._sections.set(spec.sectionId, createPassageSection({
+          ...spec,
+          items: [],
+          totalCount: 0,
+          completeness: "NOT_APPLICABLE",
+          availability: "READY",
+          warning: "Recurso no aplicable al Nuevo Testamento: Traducciones originales (piloto) cubre únicamente 6 libros del Antiguo Testamento (Génesis–Josué).",
+          elapsedMs: Math.round(performance.now() - st0),
+        }));
         emit(false);
         return;
       }
@@ -262,7 +284,7 @@ export class PassageGuideCoordinator {
         emit(false);
         return;
       }
-      const sq = {
+      const baseSq = {
         queryId: qid,
         rawText: q.rawInput,
         normalizedText: q.rawInput.toLowerCase(),
@@ -275,34 +297,33 @@ export class PassageGuideCoordinator {
         limitPerProvider: 500,
         requireCompleteForBoolean: false,
       };
-      try {
-        const batch = await prov.execute(sq, ac.signal);
+      const buildSectionFromBatch = (targetSpec, batch, elapsed) => {
         const hits = (batch?.hits || []).filter((h) => {
-          if (spec.sectionId === "comments_exact") return !/guzik/i.test(h.sourceLabel || "");
-          if (spec.sectionId === "comments_chapter") return /guzik/i.test(h.sourceLabel || "");
+          if (targetSpec.sectionId === "comments_exact") return !/guzik/i.test(h.sourceLabel || "");
+          if (targetSpec.sectionId === "comments_chapter") return /guzik/i.test(h.sourceLabel || "");
           return true;
         });
         const items = hits.map((h) => createPassageItem({
-          itemId: `pg:${spec.sectionId}:${h.hitId}`,
-          sectionId: spec.sectionId,
+          itemId: `pg:${targetSpec.sectionId}:${h.hitId}`,
+          sectionId: targetSpec.sectionId,
           domain: h.domain,
-          relationType: spec.relationType,
-          anchorPrecision: spec.sectionId === "comments_chapter"
+          relationType: targetSpec.relationType,
+          anchorPrecision: targetSpec.sectionId === "comments_chapter"
             ? AnchorPrecision.CHAPTER_GROUPED
-            : spec.sectionId === "dictionary" || spec.sectionId === "documents_history"
+            : targetSpec.sectionId === "dictionary" || targetSpec.sectionId === "documents_history"
               ? AnchorPrecision.OUTGOING_LINK
-              : spec.sectionId === "research_sn"
+              : targetSpec.sectionId === "research_sn"
                 ? AnchorPrecision.THEMATIC_CONNECTION
                 : AnchorPrecision.EXACT_VERSE,
           sourceLabel: h.sourceLabel,
           title: h.title,
           snippet: h.snippet,
           matchedRangeLabel: h.canonicalRef || rangeLabel,
-          scopeNote: spec.sectionId === "comments_chapter"
+          scopeNote: targetSpec.sectionId === "comments_chapter"
             ? "Anclaje de capítulo completo"
-            : spec.sectionId === "documents_history"
+            : targetSpec.sectionId === "documents_history"
               ? "Mención documental"
-              : spec.sectionId === "research_sn"
+              : targetSpec.sectionId === "research_sn"
                 ? "Conexión temática documentada"
                 : null,
           provenance: (h.matchReasons || []).join(","),
@@ -312,35 +333,82 @@ export class PassageGuideCoordinator {
           isPrivate: Boolean(h.isPrivate),
           target: h.target || {},
         }));
-        this._fullItems.set(spec.sectionId, items);
+        this._fullItems.set(targetSpec.sectionId, items);
         const page = items.slice(0, DEFAULT_PAGE_SIZE);
-        this._sections.set(spec.sectionId, createPassageSection({
-          ...spec,
+        const completeness = batch?.completeness || "COMPLETE";
+        const defaultWarn =
+          completeness === "INDEX_MISSING"
+            ? `Recurso no instalado en este navegador: ${targetSpec.title}.`
+            : completeness === "REQUIRES_UNLOCK"
+              ? `Acceso privado cerrado: desbloquea la biblioteca para consultar ${targetSpec.title}.`
+              : completeness === "ERROR"
+                ? `Error de recuperación en ${targetSpec.title}.`
+                : null;
+        this._sections.set(targetSpec.sectionId, createPassageSection({
+          ...targetSpec,
           items: page,
           totalCount: items.length,
           loadedCount: page.length,
-          completeness: batch?.completeness || "COMPLETE",
-          availability: avail,
-          elapsedMs: Math.round(performance.now() - st0),
-          warning: batch?.warnings?.[0] || batch?.warning || null,
+          completeness,
+          availability: completeness === "INDEX_MISSING" ? "INDEX_MISSING" : avail,
+          elapsedMs: Math.round(elapsed),
+          warning: batch?.warnings?.[0] || batch?.warning || defaultWarn,
         }));
+      };
+      const execComplete = async (targetSpecs) => {
+        let batch = await prov.execute(baseSq, ac.signal);
+        let slices = 0;
+        while (
+          !ac.signal.aborted &&
+          batch?.completeness === "PENDING_SCAN" &&
+          (batch.pendingUnits || 0) > 0 &&
+          slices < 12
+        ) {
+          slices++;
+          const elapsedSoFar = performance.now() - st0;
+          for (const ts of targetSpecs) buildSectionFromBatch(ts, batch, elapsedSoFar);
+          emit(false);
+          batch = await prov.execute({ ...baseSq, resume: true }, ac.signal);
+        }
+        return batch;
+      };
+      try {
+        const groupedSpecs = Array.isArray(spec.groupedSpecs) ? spec.groupedSpecs : [spec];
+        const batch = await execComplete(groupedSpecs);
+        const elapsed = performance.now() - st0;
+        for (const ts of groupedSpecs) buildSectionFromBatch(ts, batch, elapsed);
       } catch (err) {
-        this._sections.set(spec.sectionId, createPassageSection({
-          ...spec,
-          items: [],
-          totalCount: 0,
-          completeness: "ERROR",
-          availability: avail,
-          elapsedMs: Math.round(performance.now() - st0),
-          warning: err?.message || `Error al consultar ${spec.title}.`,
-        }));
+        const groupedSpecs = Array.isArray(spec.groupedSpecs) ? spec.groupedSpecs : [spec];
+        for (const ts of groupedSpecs) {
+          this._sections.set(ts.sectionId, createPassageSection({
+            ...ts,
+            items: [],
+            totalCount: 0,
+            completeness: "ERROR",
+            availability: avail,
+            elapsedMs: Math.round(performance.now() - st0),
+            warning: err?.message || `Error al consultar ${ts.title}.`,
+          }));
+        }
       }
       emit(false);
     };
 
-    const p1 = specs.filter((s) => s.priority === 1);
+    const p1Raw = specs.filter((s) => s.priority === 1);
+    const p1Jobs = [];
+    const studyExact = p1Raw.find((s) => s.sectionId === "comments_exact");
+    const studyChapter = p1Raw.find((s) => s.sectionId === "comments_chapter");
+    for (const s of p1Raw) {
+      if (studyExact && studyChapter && s.sectionId === "comments_chapter") continue;
+      if (studyExact && studyChapter && s.sectionId === "comments_exact") {
+        // Evita carrera sobre el cursor compartido de STUDY_COMMENTS y duplica menos lecturas.
+        p1Jobs.push({ ...s, groupedSpecs: [studyExact, studyChapter] });
+      } else {
+        p1Jobs.push(s);
+      }
+    }
     const p2 = specs.filter((s) => s.priority !== 1);
-    await Promise.all(p1.map((s) => runSpec(s).catch(() => {})));
+    await Promise.all(p1Jobs.map((s) => runSpec(s).catch(() => {})));
     // P2 (incluye strong_lexicon) corre tras P1 para reutilizar sin descifrado extra los Strong/tokens ya recuperados
     await Promise.all(p2.map((s) => runSpec(s).catch(() => {})));
     emit(true);

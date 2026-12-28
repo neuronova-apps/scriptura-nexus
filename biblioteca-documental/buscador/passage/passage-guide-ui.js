@@ -6,9 +6,9 @@ import {
   createResearchProvider,
   createStrongPublicProvider,
 } from "../providers/public-providers.js?v=0306-1";
-import { PrivateSessionBridge, createPrivateProviders } from "../providers/private-providers.js?v=0306-1";
+import { PrivateSessionBridge, createPrivateProviders } from "../providers/private-providers.js?v=0306-4";
 import { BibleBookRegistry, LinkRelationType, PassageScope, parsePassageReference } from "./passage-contracts.js?v=0306-1";
-import { PassageGuideCoordinator, formatPassageRangeLabel } from "./passage-guide-coordinator.js?v=0306-3";
+import { PassageGuideCoordinator, formatPassageRangeLabel } from "./passage-guide-coordinator.js?v=0306-4";
 
 const ANCHOR_KEY = "sn-inv-passage-anchor-v1";
 const THEME_KEY = "sn-buscador-theme";
@@ -136,6 +136,13 @@ function resolveTargetUrl(item) {
   if (item.domain === "BIBLE" || item.domain === "CONCORDANCE") {
     return `../#libro=${encodeURIComponent(t.bookId || "")}&capitulo=${encodeURIComponent(t.chapter || "")}`;
   }
+  if (item.domain === "ORIGINAL_TEXTS" || item.domain === "LXX" || item.domain === "PILOT_TRANSLATIONS") {
+    const lang = item.langTag === "grc" || t.resourceId === "GRK_OT_PLUS" || t.resourceId === "TAGNT" || t.resourceId === "GRK_NT_WH_PLUS" ? "gr" : "he";
+    const ed = t.resourceId || (item.domain === "LXX" ? "GRK_OT_PLUS" : "TAHOT");
+    const params = new URLSearchParams({ idioma: lang, edicion: ed, libro: t.bookId || "", capitulo: String(t.chapter || 1) });
+    if (t.verseStart != null) params.set("inicio", String(t.verseStart));
+    return `../#${params.toString()}`;
+  }
   if (item.domain === "STRONG") return `../strong/#${encodeURIComponent(t.resourceId || "")}`;
   if (item.domain === "DICTIONARY") return `../diccionario/#buscar=${encodeURIComponent(item.title || "")}`;
   if (item.domain === "STUDY_COMMENTS") {
@@ -190,9 +197,21 @@ function renderSnapshot(snap) {
     title.textContent = sec.title;
     const count = document.createElement("span");
     count.className = "pg-section-count";
-    count.textContent = sec.completeness === "PENDING_SCAN" && sec.loadedCount === 0
-      ? "Buscando…"
-      : `${sec.loadedCount}/${sec.totalCount}${sec.completeness === "PENDING_SCAN" ? " (parcial)" : ""} · ${sec.elapsedMs} ms`;
+    if (sec.completeness === "NOT_APPLICABLE") {
+      count.textContent = `No aplicable · ${sec.elapsedMs} ms`;
+    } else if (sec.completeness === "INDEX_MISSING") {
+      count.textContent = `No instalado · ${sec.elapsedMs} ms`;
+    } else if (sec.completeness === "REQUIRES_UNLOCK") {
+      count.textContent = `Requiere desbloqueo`;
+    } else if (sec.completeness === "ERROR") {
+      count.textContent = `Error de lectura · ${sec.elapsedMs} ms`;
+    } else if (sec.completeness === "PENDING_SCAN" && sec.loadedCount === 0) {
+      count.textContent = "Buscando…";
+    } else if (sec.completeness === "COMPLETE" && sec.totalCount === 0) {
+      count.textContent = `0/0 · ausencia documental · ${sec.elapsedMs} ms`;
+    } else {
+      count.textContent = `${sec.loadedCount}/${sec.totalCount}${sec.completeness === "PENDING_SCAN" ? " (parcial)" : ""} · ${sec.elapsedMs} ms`;
+    }
     summary.append(badge, title, count);
     details.appendChild(summary);
 
@@ -202,12 +221,33 @@ function renderSnapshot(snap) {
       const note = document.createElement("p");
       note.className = "pg-section-note";
       note.textContent = sec.warning;
+      if (sec.completeness === "INDEX_MISSING" && sec.sectionId === "pilot_translations") {
+        note.appendChild(document.createTextNode(" "));
+        const recover = document.createElement("a");
+        recover.className = "pg-item-link";
+        recover.href = "../dispositivos/central/?destino=biblia&v=sync2#pilotPanel";
+        recover.textContent = "Recuperar traducciones";
+        note.appendChild(recover);
+      } else if (sec.completeness === "INDEX_MISSING" && sec.sectionId === "lxx") {
+        note.appendChild(document.createTextNode(" "));
+        const recover = document.createElement("a");
+        recover.className = "pg-item-link";
+        recover.href = "../dispositivos/central/?destino=buscador";
+        recover.textContent = "Abrir gestión privada";
+        note.appendChild(recover);
+      }
       body.appendChild(note);
     }
     if (!sec.items.length && !sec.warning) {
       const empty = document.createElement("p");
       empty.className = "pg-section-note";
-      empty.textContent = "Sin registros relacionados en esta sección para el pasaje seleccionado.";
+      empty.textContent = sec.completeness === "NOT_APPLICABLE"
+        ? "Este recurso no aplica al testamento o alcance del pasaje seleccionado."
+        : sec.completeness === "INDEX_MISSING"
+          ? "Este recurso no está instalado en este navegador."
+          : sec.completeness === "ERROR"
+            ? "Ocurrió un error al recuperar los datos de esta sección."
+            : "Ausencia documental: no existen registros para este pasaje en la colección activa.";
       body.appendChild(empty);
     }
 

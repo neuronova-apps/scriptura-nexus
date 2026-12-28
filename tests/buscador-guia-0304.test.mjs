@@ -160,3 +160,181 @@ test("SN-INV-03.05: pasaje.html preserva CSP estricta, temas claro/oscuro, A+/A�
   assert.match(idxHtml, /href="pasaje\.html"/);
   assert.match(bibHtml, /href="buscador\/pasaje\.html"/);
 });
+
+test("SN-INV-03.06.2: createLxxProvider usa respaldo base GRK_OT_PLUS y distingue estados", async () => {
+  const { createLxxProvider } = await import("../biblioteca-documental/buscador/providers/private-content-providers.js");
+  const { ExclusiveIndexBuilder } = await import("../biblioteca-documental/buscador/core/contracts.js");
+  const prevT = globalThis.SNTO04;
+  const prevM = globalThis.SNTO05;
+  try {
+    let closed = false;
+    globalThis.SNTO04 = {
+      openReader: async () => ({ close: () => { closed = true; } }),
+    };
+    globalThis.SNTO05 = {
+      load: async (_r, ed, book) => {
+        assert.equal(ed, "GRK_OT_PLUS");
+        if (book === "GEN") {
+          return {
+            chapters: new Map([["1", [
+              { verse: "1", text: "εν αρχη εποιησεν ο θεος", tokens: [{ strong_trad: ["G1722"], lemma: "ἐν" }, { strong_trad: ["G2316"], lemma: "θεός" }] },
+              { verse: "2", text: "η δε γη ην αορατος", tokens: [{ strong_trad: ["G1093"], lemma: "γῆ" }] },
+              { verse: "3", text: "γενηθητω φως", tokens: [{ strong_trad: ["G5457"], lemma: "φῶς" }] },
+            ]]]),
+          };
+        }
+        throw new Error("fallo simulado de libro");
+      },
+    };
+    const mkBridge = (storePresence) => ({
+      isDocsUnlocked: () => true,
+      docsVault: { sessionKey: () => ({ mock: true }) },
+      storePresence,
+    });
+    const prov = createLxxProvider(mkBridge({ lxx: false, originals: true }), "../", new ExclusiveIndexBuilder());
+    assert.equal(prov.availability(), "READY");
+
+    const genBatch = await prov.execute({
+      queryId: 1, rawText: "Génesis 1:1-3", normalizedText: "génesis 1:1-3", modes: ["BIBLE_REF"],
+      bibleRefs: [{ bookId: "GEN", chapter: 1, verseStart: 1, verseEnd: 3 }], strongCodes: [], morphTerms: [], filters: {}, limitPerProvider: 50,
+    });
+    assert.equal(genBatch.completeness, "COMPLETE");
+    assert.equal(genBatch.hits.length, 3);
+    assert.ok(genBatch.hits[0].strongCodes.includes("G1722"));
+    assert.match(genBatch.warning || "", /LXX V3.*no está instalado/i);
+    assert.equal(closed, true);
+
+    const ntBatch = await prov.execute({
+      queryId: 2, rawText: "Romanos 8:28", normalizedText: "romanos 8:28", modes: ["BIBLE_REF"],
+      bibleRefs: [{ bookId: "ROM", chapter: 8, verseStart: 28, verseEnd: 28 }], strongCodes: [], morphTerms: [], filters: {}, limitPerProvider: 50,
+    });
+    assert.equal(ntBatch.completeness, "NOT_APPLICABLE");
+    assert.equal(ntBatch.hits.length, 0);
+
+    const errBatch = await prov.execute({
+      queryId: 3, rawText: "Isaías 7:14", normalizedText: "isaías 7:14", modes: ["BIBLE_REF"],
+      bibleRefs: [{ bookId: "ISA", chapter: 7, verseStart: 14, verseEnd: 14 }], strongCodes: [], morphTerms: [], filters: {}, limitPerProvider: 50,
+    });
+    assert.equal(errBatch.completeness, "ERROR");
+    assert.match(errBatch.warning || "", /fallo simulado/i);
+
+    const missProv = createLxxProvider(mkBridge({ lxx: false, originals: false }), "../", new ExclusiveIndexBuilder());
+    assert.equal(missProv.availability(), "INDEX_MISSING");
+    const missBatch = await missProv.execute({
+      queryId: 4, rawText: "Génesis 1:1", normalizedText: "génesis 1:1", modes: ["BIBLE_REF"],
+      bibleRefs: [{ bookId: "GEN", chapter: 1, verseStart: 1, verseEnd: 1 }], strongCodes: [], morphTerms: [], filters: {}, limitPerProvider: 50,
+    });
+    assert.equal(missBatch.completeness, "INDEX_MISSING");
+    assert.match(missBatch.warning || "", /no instalado/i);
+  } finally {
+    globalThis.SNTO04 = prevT;
+    globalThis.SNTO05 = prevM;
+  }
+});
+
+test("SN-INV-03.06.2: createPilotTranslationsProvider distingue no instalado, NT, ausencia OT y aciertos", async () => {
+  const { createPilotTranslationsProvider } = await import("../biblioteca-documental/buscador/providers/private-content-providers.js");
+  const { ExclusiveIndexBuilder } = await import("../biblioteca-documental/buscador/core/contracts.js");
+  const prevPilot = globalThis.SNTO08Pilot;
+  try {
+    globalThis.SNTO08Pilot = {
+      local: async () => ({
+        package: {
+          rows: [
+            { edition: "TAHOT", book: "GEN", chapter: "1", verse: "1", literal: "En el principio creó Dios" },
+            { edition: "GRK_OT_PLUS", book: "GEN", chapter: "1", verse: "1", literal: "En principio hizo Dios" },
+          ],
+          contrasts: [],
+        },
+      }),
+    };
+    const mkBridge = (pilot) => ({
+      isDocsUnlocked: () => true,
+      docsVault: { sessionKey: () => ({ mock: true }) },
+      storePresence: { pilot },
+    });
+
+    const missingProv = createPilotTranslationsProvider(mkBridge(false), "../", new ExclusiveIndexBuilder());
+    const missGen = await missingProv.execute({
+      queryId: 1, rawText: "Génesis 1:1", normalizedText: "génesis 1:1", modes: ["BIBLE_REF"],
+      bibleRefs: [{ bookId: "GEN", chapter: 1, verseStart: 1, verseEnd: 1 }], strongCodes: [], morphTerms: [], filters: {}, limitPerProvider: 50,
+    });
+    assert.equal(missGen.completeness, "INDEX_MISSING");
+    assert.match(missGen.warning || "", /no instalado/i);
+
+    const ntMiss = await missingProv.execute({
+      queryId: 2, rawText: "Romanos 8:28", normalizedText: "romanos 8:28", modes: ["BIBLE_REF"],
+      bibleRefs: [{ bookId: "ROM", chapter: 8, verseStart: 28, verseEnd: 28 }], strongCodes: [], morphTerms: [], filters: {}, limitPerProvider: 50,
+    });
+    assert.equal(ntMiss.completeness, "NOT_APPLICABLE");
+
+    const readyProv = createPilotTranslationsProvider(mkBridge(true), "../", new ExclusiveIndexBuilder());
+    const genOk = await readyProv.execute({
+      queryId: 3, rawText: "Génesis 1:1", normalizedText: "génesis 1:1", modes: ["BIBLE_REF"],
+      bibleRefs: [{ bookId: "GEN", chapter: 1, verseStart: 1, verseEnd: 1 }], strongCodes: [], morphTerms: [], filters: {}, limitPerProvider: 50,
+    });
+    assert.equal(genOk.completeness, "COMPLETE");
+    assert.equal(genOk.hits.length, 2);
+
+    const isaAbs = await readyProv.execute({
+      queryId: 4, rawText: "Isaías 7:14", normalizedText: "isaías 7:14", modes: ["BIBLE_REF"],
+      bibleRefs: [{ bookId: "ISA", chapter: 7, verseStart: 14, verseEnd: 14 }], strongCodes: [], morphTerms: [], filters: {}, limitPerProvider: 50,
+    });
+    assert.equal(isaAbs.completeness, "COMPLETE");
+    assert.equal(isaAbs.hits.length, 0);
+    assert.match(isaAbs.warning || "", /Ausencia documental/i);
+  } finally {
+    globalThis.SNTO08Pilot = prevPilot;
+  }
+});
+
+test("SN-INV-03.06.2: PassageGuideCoordinator reanuda PENDING_SCAN y ejecuta STUDY_COMMENTS una sola vez", async () => {
+  let bibleCalls = 0;
+  let studyCalls = 0;
+  const coord = new PassageGuideCoordinator({
+    providers: {
+      BIBLE: {
+        availability: () => "READY",
+        execute: async (q) => {
+          bibleCalls++;
+          if (!q.resume) {
+            return {
+              queryId: q.queryId, domain: "BIBLE", completeness: "PENDING_SCAN", pendingUnits: 1, exhausted: false,
+              hits: [{ hitId: "b:1", domain: "BIBLE", sourceLabel: "LBLA", title: "GEN 1:1", snippet: "s1", isPrivate: true }],
+            };
+          }
+          return {
+            queryId: q.queryId, domain: "BIBLE", completeness: "COMPLETE", pendingUnits: 0, exhausted: true,
+            hits: [
+              { hitId: "b:1", domain: "BIBLE", sourceLabel: "LBLA", title: "GEN 1:1", snippet: "s1", isPrivate: true },
+              { hitId: "b:2", domain: "BIBLE", sourceLabel: "NBLA", title: "GEN 1:1", snippet: "s2", isPrivate: true },
+            ],
+          };
+        },
+      },
+      STUDY_COMMENTS: {
+        availability: () => "READY",
+        execute: async (q) => {
+          studyCalls++;
+          return {
+            queryId: q.queryId, domain: "STUDY_COMMENTS", completeness: "COMPLETE", exhausted: true,
+            hits: [
+              { hitId: "c:jfb", domain: "STUDY_COMMENTS", sourceLabel: "JFB", title: "JFB GEN 1:1", snippet: "exacto", isPrivate: true },
+              { hitId: "c:guz", domain: "STUDY_COMMENTS", sourceLabel: "David Guzik", title: "Guzik GEN 1", snippet: "cap", isPrivate: true },
+            ],
+          };
+        },
+      },
+    },
+  });
+  let snap = null;
+  await coord.openGuide(coord.resolveReference("ROM 8:28"), (s) => { snap = s; });
+  assert.equal(bibleCalls, 2);
+  assert.equal(studyCalls, 1);
+  assert.equal(snap.sections.find((s) => s.sectionId === "bibles").totalCount, 2);
+  assert.equal(snap.sections.find((s) => s.sectionId === "bibles").completeness, "COMPLETE");
+  assert.equal(snap.sections.find((s) => s.sectionId === "comments_exact").totalCount, 1);
+  assert.equal(snap.sections.find((s) => s.sectionId === "comments_chapter").totalCount, 1);
+  assert.equal(snap.sections.find((s) => s.sectionId === "lxx").completeness, "NOT_APPLICABLE");
+  assert.equal(snap.sections.find((s) => s.sectionId === "pilot_translations").completeness, "NOT_APPLICABLE");
+});
