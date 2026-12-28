@@ -161,6 +161,19 @@ export class WordGuideCoordinator {
     this._putSection(WORD_SECTION_SPECS[0], defItems, pageSize, performance.now() - st1,
       !privateOk && !defs.length ? "REQUIRES_UNLOCK" : "COMPLETE",
       !privateOk && !defs.length ? "Acceso privado cerrado; se omiten definiciones privadas." : null);
+    // SN-INV-10.01: emisión progresiva inmediata tras definiciones y remisiones
+    if (!ac.signal.aborted) {
+      onUpdate({
+        query: q,
+        sections: WORD_SECTION_SPECS.map((s) => this._sections.get(s.sectionId)).filter(Boolean),
+        definitions: defs,
+        usageSummary: null,
+        crossRefs: dedupCross,
+        anomalies: [...new Map(allAnomalies.map((a) => [`${a.code}:${a.source}:${a.originalExcerpt || ""}`, a])).values()],
+        isComplete: false,
+        elapsedMs: Math.round(performance.now() - t0),
+      });
+    }
 
     // 2–5. Tokens -> subcódigos, ediciones, raíces, formas, morfología, glosas y ocurrencias
     const st2 = performance.now();

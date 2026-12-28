@@ -23,6 +23,9 @@ function shardForCode(code) {
 
 export async function createWebWordGuideSources({ bridge, providers, baseUrl }) {
   const shardCache = new Map();
+  // SN-INV-10.01: caché LRU en memoria acotada (solo durante sesión desbloqueada; se purga al bloquear)
+  const bookTokenCache = new Map();
+  const MAX_BOOK_CACHE = 30;
   let strongEsEntries = null;
   let morphReg = null;
 
@@ -96,7 +99,7 @@ export async function createWebWordGuideSources({ bridge, providers, baseUrl }) 
 
   const sources = {
     hasPrivateAccess: () => Boolean(bridge?.isDocsUnlocked?.() || bridge?.isBibleUnlocked?.()),
-    clearPrivateCaches: () => { strongEsEntries = null; },
+    clearPrivateCaches: () => { strongEsEntries = null; bookTokenCache.clear(); },
 
     async loadDefinitions(query, signal) {
       const code = await resolveBaseStrong(query);
@@ -165,45 +168,66 @@ export async function createWebWordGuideSources({ bridge, providers, baseUrl }) 
       try {
         for (const book of ed?.books || []) {
           if (signal?.aborted) break;
-          const data = await M.load(reader, edId, book).catch(() => null);
-          if (!data?.chapters) continue;
-          for (const [ch, rows] of data.chapters.entries()) {
-            for (const row of rows) {
-              if (row.omitted) continue;
-              const coord = `${book}.${ch}.${row.verse}`;
-              for (const tok of row.tokens || []) {
-                const rawFields = [tok?.strong_trad, tok?.dStrong].filter((x) => typeof x === "string").join(" ");
-                if (!rawFields || !rawFields.toUpperCase().includes(baseCode)) continue;
-                let hitSub = null;
-                CODE_RE.lastIndex = 0;
-                let m;
-                while ((m = CODE_RE.exec(rawFields))) {
-                  const b = `${m[1].toUpperCase()}${m[2]}`;
-                  if (b === baseCode) {
+          const bKey = `${edId}:${book}`;
+          let indexedBook = bookTokenCache.get(bKey);
+          if (!indexedBook) {
+            const data = await M.load(reader, edId, book).catch(() => null);
+            if (!data?.chapters) continue;
+            // Indexa una sola vez por libro los tokens por código Strong base (evita re-descifrar 39/27 libros por consulta)
+            indexedBook = new Map();
+            for (const [ch, rows] of data.chapters.entries()) {
+              for (const row of rows) {
+                if (row.omitted) continue;
+                const coord = `${book}.${ch}.${row.verse}`;
+                for (const tok of row.tokens || []) {
+                  const rawFields = [tok?.strong_trad, tok?.dStrong].filter((x) => typeof x === "string").join(" ");
+                  if (!rawFields) continue;
+                  const seenInTok = new Map();
+                  CODE_RE.lastIndex = 0;
+                  let m;
+                  while ((m = CODE_RE.exec(rawFields))) {
+                    const b = `${m[1].toUpperCase()}${m[2]}`;
                     const sub = m[3].toLowerCase();
-                    if (!hitSub || sub) hitSub = `${b}${sub}`;
+                    const prev = seenInTok.get(b);
+                    if (!prev || sub) seenInTok.set(b, `${b}${sub}`);
+                  }
+                  for (const [b, hitSub] of seenInTok.entries()) {
+                    const mp = tok.morph || null;
+                    const isArc = isHeb && typeof mp === "string" && mp.startsWith("A");
+                    let bucket = indexedBook.get(b);
+                    if (!bucket) { bucket = []; indexedBook.set(b, bucket); }
+                    bucket.push({
+                      editionId: edId,
+                      coordinate: coord,
+                      lang: isArc ? "ARC" : isHeb ? "HE" : "GRC",
+                      surfaceForm: tok.surface_nfc || tok.surface_form || "",
+                      baseStrong: b,
+                      rawStrongCode: hitSub,
+                      morphCode: mp,
+                      morphSystem: isHeb ? "ETCBC_OSHB" : "TAGNT_Tauber_Robinson",
+                      glossEs: tok.gloss_es || null,
+                      glossEn: tok.gloss_en || null,
+                      rootCodeOrText: tok.root_dStrong || null,
+                      rootSource: tok.root_dStrong ? edId : null,
+                      isAramaic: isArc,
+                    });
                   }
                 }
-                if (!hitSub) continue;
-                const mp = tok.morph || null;
-                const isArc = isHeb && typeof mp === "string" && mp.startsWith("A");
-                out.push({
-                  editionId: edId,
-                  coordinate: coord,
-                  lang: isArc ? "ARC" : isHeb ? "HE" : "GRC",
-                  surfaceForm: tok.surface_nfc || tok.surface_form || "",
-                  baseStrong: baseCode,
-                  rawStrongCode: hitSub,
-                  morphCode: mp,
-                  morphSystem: isHeb ? "ETCBC_OSHB" : "TAGNT_Tauber_Robinson",
-                  glossEs: tok.gloss_es || null,
-                  glossEn: tok.gloss_en || null,
-                  rootCodeOrText: tok.root_dStrong || null,
-                  rootSource: tok.root_dStrong ? edId : null,
-                  isAramaic: isArc,
-                });
               }
             }
+            if (bookTokenCache.size >= MAX_BOOK_CACHE) {
+              const oldest = bookTokenCache.keys().next().value;
+              bookTokenCache.delete(oldest);
+            }
+            bookTokenCache.set(bKey, indexedBook);
+          } else {
+            // Refrescar orden LRU
+            bookTokenCache.delete(bKey);
+            bookTokenCache.set(bKey, indexedBook);
+          }
+          const matches = indexedBook.get(baseCode);
+          if (matches) {
+            for (const item of matches) out.push(item);
           }
         }
       } finally {

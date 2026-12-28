@@ -4,8 +4,8 @@ import { ExclusiveIndexBuilder } from "../core/contracts.js?v=0306-1";
 import { createResearchProvider } from "../providers/public-providers.js?v=0306-1";
 import { PrivateSessionBridge, createPrivateProviders } from "../providers/private-providers.js?v=0306-5";
 import { WordCrossRefKind, WordRelationLayer } from "./word-contracts.js?v=0404-1";
-import { WordGuideCoordinator } from "./word-guide-coordinator.js?v=0405-2";
-import { createWebWordGuideSources } from "./word-guide-sources.js?v=0405-1";
+import { WordGuideCoordinator } from "./word-guide-coordinator.js?v=1001-1";
+import { createWebWordGuideSources } from "./word-guide-sources.js?v=1001-1";
 
 const ANCHOR_KEY = "sn-inv-word-anchor-v1";
 const THEME_KEY = "sn-buscador-theme";
