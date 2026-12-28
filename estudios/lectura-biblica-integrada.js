@@ -97,7 +97,11 @@
       const label=node("p");label.className="sn-bible-version";label.setAttribute("role","status");
       const content=node("div");content.className="sn-bible-literal";content.hidden=true;
       block.insertBefore(label,fallback);block.insertBefore(content,fallback);
-      const entry={block,fallback,label,content,rendered:null};
+      const anchors=[...fallback.querySelectorAll("p[id]")].flatMap(p=>{
+        const n=Number(p.querySelector("strong")?.textContent.trim());
+        return Number.isInteger(n)&&n>0?[{n,id:p.id,node:p}]:[];
+      });
+      const entry={block,fallback,label,content,rendered:null,anchors,moved:[]};
       entries.push(entry);reset(entry);
     }
     function syncEntries(){
@@ -107,7 +111,9 @@
     }
     blocks.forEach(register);
     function reset(entry,message=""){
-      entry.rendered=null;entry.content.replaceChildren();entry.content.hidden=true;entry.fallback.hidden=false;
+      entry.rendered=null;entry.content.replaceChildren();
+      for(const a of entry.moved)a.node.id=a.id;
+      entry.moved=[];entry.content.hidden=true;entry.fallback.hidden=false;
       entry.label.textContent=names[PUBLIC]+(message?" · "+message:"");
     }
     function resetAll(message){revision++;entries.forEach(e=>reset(e,message))}
@@ -144,6 +150,7 @@
             const fragment=doc.createDocumentFragment();
             const highlight=requested(d.highlightVerses||"");
             const context=requested(d.contextVerses||"");
+            const remaining=new Map(e.anchors.map(a=>[a.n,a]));
             for(const group of groups){
               if(groups.length>1)fragment.append(node("p",group.selector));
               for(const row of group.rows){
@@ -152,9 +159,16 @@
                 const covered=row.labels.flatMap(numbers);
                 if(highlight&&covered.some(n=>highlight.has(n)))p.classList.add("sn-scripture-selected");
                 if(context&&covered.every(n=>context.has(n)))p.dataset.context="true";
+                for(const n of covered){
+                  const a=remaining.get(n);if(!a)continue;
+                  const marker=node("span");marker.id=a.id;marker.className="sn-bible-anchor";marker.setAttribute("aria-hidden","true");
+                  p.append(marker);remaining.delete(n);e.moved.push(a);
+                }
                 p.append(label,doc.createTextNode(row.text));fragment.append(p);
               }
             }
+            if(remaining.size)throw Error("Coordenada no disponible");
+            for(const a of e.moved)a.node.removeAttribute("id");
             e.content.replaceChildren(fragment);e.label.textContent=names[code]+" ("+code+")";
             e.fallback.hidden=true;e.content.hidden=false;e.rendered=code;
           }catch{reset(e,code+" no contiene íntegramente este pasaje")}
