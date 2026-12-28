@@ -8484,2188 +8484,2185 @@ window.SN_STUDIES = {
     "publishedAt": "2026-12-17"
   },
   "SN-004": {
-    "status": "published",
-    "revisedAt": "2026-12-17",
-    "blocks": {
-      "answer": [
-        {
-          "kind": "text",
-          "label": "Respuesta final: ¿es pecado utilizar maquillaje?",
-          "text": "No se demuestra bíblicamente que maquillarse sea pecado por el solo hecho de aplicar un cosmético, tanto en varones como en mujeres. Los relatos sobre pintura ocular y las imágenes proféticas censuran conductas concretas; no establecen una prohibición autónoma de los pigmentos. El Nuevo Testamento exige modestia, decoro, dominio propio y buenas obras, y restringe determinadas formas de adorno exterior. Deuteronomio 22:5 y 1 Corintios 11:2-16 plantean cuestiones de diferenciación y presentación, pero no mencionan cosméticos. Por tanto, el maquillaje puede ser compatible con la conducta cristiana cuando su uso no contradice un mandato bíblico y se realiza con una finalidad y una presentación responsables. Esta es una aplicación condicionada de los principios bíblicos, no una autorización textual e ilimitada de todos los productos, estilos o contextos. La idolatría, la soberbia, el engaño y otras conductas contrarias a las Escrituras siguen siendo censurables. La apariencia por sí sola no acredita la intención, la orientación sexual, la identidad, la fidelidad a Dios ni la salvación de una persona."
-        },
-        {
-          "kind": "text",
-          "label": "Respuesta diferenciada para varones y mujeres",
-          "text": "Para las mujeres, el uso estético o funcional debe examinarse a la luz de 1 Timoteo 2:9-10 y 1 Pedro 3:3-4, sin reducir la modestia al aspecto interior. Para los varones, no se ha demostrado una prohibición universal de cosméticos por el sexo del usuario; la aplicación de los textos sobre diferenciación exige justificar el referente cultural y el alcance normativo. Los principios de dominio propio, veracidad, honra y responsabilidad se aplican a ambos sexos. No se establece que todos los casos sean equivalentes ni que toda convención cultural sea irrelevante."
-        }
-      ],
-      "concepts": [
-        {
-          "kind": "table",
-          "label": "Delimitación de las prácticas",
-          "headers": [
-            "Concepto",
-            "Alcance"
-          ],
-          "rows": [
-            [
-              "Maquillaje",
-              "Aplicación de pigmentos u otros productos para modificar la apariencia, especialmente facial; no equivale a toda higiene, unción o perfumería."
-            ],
-            [
-              "Adorno",
-              "Elementos o acciones que embellecen la presentación personal, como peinado, joyas o prendas."
-            ],
-            [
-              "Modestia y ostentación",
-              "La modestia se examinará en relación con decoro, dominio propio y conducta; la ostentación no se presume por la sola apariencia."
-            ]
-          ]
-        },
-        {
-          "kind": "table",
-          "label": "Distinción entre productos, técnicas y finalidades",
-          "headers": [
-            "Concepto",
-            "Alcance"
-          ],
-          "rows": [
-            [
-              "Maquillaje decorativo",
-              "Pigmentos y productos aplicados para modificar o resaltar rasgos. Se distingue de la categoría amplia de cosméticos."
-            ],
-            [
-              "Camuflaje cutáneo",
-              "Preparaciones para reducir la visibilidad de diferencias de pigmentación, cicatrices u otras características cutáneas; no equivale a tratamiento de la causa."
-            ],
-            [
-              "Maquillaje profesional o escénico",
-              "Técnicas utilizadas en fotografía, teatro, televisión y producción audiovisual; pueden modificar rasgos para iluminación o representación."
-            ],
-            [
-              "Convención cultural",
-              "Expectativas variables sobre qué apariencia se considera masculina, femenina, compartida, formal o apropiada. No poseen por sí mismas autoridad bíblica."
-            ]
-          ]
-        }
-      ],
-      "biblical": [
-        {
-          "kind": "table",
-          "label": "Textos bíblicos estudiados · Reina-Valera 1909",
-          "headers": [
-            "Pasaje",
-            "Texto íntegro",
-            "Observación y límite"
-          ],
-          "rows": [
-            [
-              "2 Reyes 9:30",
-              "30. Vino después Jehú á Jezreel: y como Jezabel lo oyó, adornó sus ojos con alcohol, y atavió su cabeza, y asomóse á una ventana.",
-              "Pintura de ojos y arreglo de la cabeza de Jezabel antes de recibir a Jehú. El relato no establece una prohibición de los cosméticos ni identifica con certeza su intención."
-            ],
-            [
-              "Jeremías 4:30",
-              "30. Y tú, destruída, ¿qué harás? Bien que te vistas de grana, aunque te adornes con atavíos de oro, aunque pintes con antimonio tus ojos, en vano te engalanas; menospreciáronte los amadores, buscarán tu alma.",
-              "La imagen de la ciudad devastada presenta el arreglo de ojos y la joyería como esfuerzos inútiles ante quienes la rechazan. No convierte todo cuidado exterior en pecado."
-            ],
-            [
-              "Ezequiel 23:40",
-              "40. Y cuanto más, que enviaron por hombres que vienen de lejos, á los cuales había sido enviado mensajero: y he aquí vinieron; y por amor de ellos te lavaste, y alcoholaste tus ojos, y te ataviaste con adornos:",
-              "En la alegoría de las dos hermanas, el lavado, la pintura de ojos y los adornos acompañan la búsqueda de amantes. La denuncia se dirige a la infidelidad representada."
-            ],
-            [
-              "Ester 2:3,9,12",
-              "3. Y ponga el rey personas en todas las provincias de su reino, que junten todas las mozas vírgenes de buen parecer en Susán residencia regia, en la casa de las mujeres, al cuidado de Hegai, eunuco del rey, guarda de las mujeres, dándoles sus atavíos;\n9. Y la moza agradó en sus ojos, y halló gracia delante de él; por lo que hizo darle prestamente sus atavíos y sus raciones, dándole también siete convenientes doncellas de la casa del rey; y pasóla con sus doncellas á lo mejor de la casa de las mujeres.\n12. Y como llegaba el tiempo de cada una de las mozas para venir al rey Assuero, al cabo de haber estado ya doce meses conforme á la ley acerca de las mujeres (porque así se cumplía el tiempo de sus atavíos, esto es, seis meses con óleo de mirra, y seis meses con cosas aromáticas y afeites de mujeres),",
-              "Preparaciones corporales y tratamientos de belleza bajo el régimen de la corte persa. El relato describe esa institución; no prescribe sus prácticas ni menciona necesariamente pintura ocular."
-            ],
-            [
-              "Rut 3:3",
-              "3. Te lavarás pues, y te ungirás, y vistiéndote tus vestidos, pasarás á la era; mas no te darás á conocer al varón hasta que él haya acabado de comer y de beber.",
-              "Noemí indica a Rut lavarse, ungirse y vestirse antes de acudir a la era. La unción no equivale necesariamente al maquillaje pigmentario."
-            ],
-            [
-              "Job 42:14",
-              "14. Y llamó el nombre de la una, Jemimah, y el nombre de la segunda, Cesiah, y el nombre de la tercera, Keren-happuch.",
-              "El nombre de la tercera hija, Queren-hapuc, remite léxicamente a un recipiente o cuerno de cosmético. El nombre no prueba que ella se maquillara."
-            ]
-          ]
-        },
-        {
-          "kind": "links",
-          "label": "Lectura de los capítulos completos",
-          "items": [
-            {
-              "title": "2 Reyes 9",
-              "url": "https://ebible.org/spaRV1909/2KI09.htm"
-            },
-            {
-              "title": "Jeremías 4",
-              "url": "https://ebible.org/spaRV1909/JER04.htm"
-            },
-            {
-              "title": "Ezequiel 23",
-              "url": "https://ebible.org/spaRV1909/EZK23.htm"
-            },
-            {
-              "title": "Ester 2",
-              "url": "https://ebible.org/spaRV1909/EST02.htm"
-            },
-            {
-              "title": "Rut 3",
-              "url": "https://ebible.org/spaRV1909/RUT03.htm"
-            },
-            {
-              "title": "Job 42",
-              "url": "https://ebible.org/spaRV1909/JOB42.htm"
-            },
-            {
-              "title": "1 Reyes 16",
-              "url": "https://ebible.org/spaRV1909/1KI16.htm"
-            },
-            {
-              "title": "1 Reyes 18",
-              "url": "https://ebible.org/spaRV1909/1KI18.htm"
-            },
-            {
-              "title": "1 Reyes 21",
-              "url": "https://ebible.org/spaRV1909/1KI21.htm"
-            }
-          ]
-        },
-        {
-          "kind": "table",
-          "label": "Contexto del juicio de Jezabel y de las imágenes proféticas · Reina-Valera 1909",
-          "headers": [
-            "Pasaje",
-            "Texto íntegro",
-            "Relación y límite"
-          ],
-          "rows": [
-            [
-              "1 Reyes 16:31-33",
-              "31. Porque le fué ligera cosa andar en los pecados de Jeroboam hijo de Nabat, y tomó por mujer á Jezabel hija de Ethbaal rey de los Sidonios, y fué y sirvió á Baal, y lo adoró.\n32. E hizo altar á Baal, en el templo de Baal que él edificó en Samaria.\n33. Hizo también Achâb un bosque; y añadió Achâb haciendo provocar á ira á Jehová Dios de Israel, más que todos los reyes de Israel que antes de él habían sido.",
-              "Acab toma a Jezabel por esposa y sirve a Baal; el relato censura la idolatría de Acab sin atribuirla a cosméticos."
-            ],
-            [
-              "1 Reyes 18:4",
-              "4. Porque cuando Jezabel destruía á los profetas de Jehová, Abdías tomó cien profetas, los cuales escondió de cincuenta en cincuenta por cuevas, y sustentólos á pan y agua.",
-              "La persecución de los profetas de Jehová por Jezabel constituye un antecedente explícito del juicio."
-            ],
-            [
-              "1 Reyes 21:7-16",
-              "7. Y su mujer Jezabel le dijo: ¿Eres tú ahora rey sobre Israel? Levántate, y come pan, y alégrate: yo te daré la viña de Naboth de Jezreel.\n8. Entonces ella escribió cartas en nombre de Achâb, y sellólas con su anillo y enviólas á los ancianos y á los principales que moraban en su ciudad con Naboth.\n9. Y las cartas que escribió decían así: Proclamad ayuno, y poned á Naboth á la cabecera del pueblo;\n10. Y poned dos hombres perversos delante de él, que atestigüen contra él, y digan: Tú has blasfemado á Dios y al rey. Y entonces sacadlo, y apedreadlo, y muera.\n11. Y los de su ciudad, los ancianos y los principales que moraban en su ciudad, lo hicieron como Jezabel les mandó, conforme á lo escrito en las cartas que ella les había enviado.\n12. Y promulgaron ayuno, y asentaron á Naboth á la cabecera del pueblo.\n13. Vinieron entonces dos hombres perversos, y sentáronse delante de él: y aquellos hombres de Belial atestiguaron contra Naboth delante del pueblo, diciendo: Naboth ha blasfemado á Dios y al rey. Y sacáronlo fuera de la ciudad, y apedreáronlo con piedras, y murió.\n14. Después enviaron á decir á Jezabel: Naboth ha sido apedreado y muerto.\n15. Y como Jezabel oyó que Naboth había sido apedreado y muerto, dijo á Achâb: Levántate y posee la viña de Naboth de Jezreel, que no te la quiso dar por dinero; porque Naboth no vive, sino que es muerto.\n16. Y oyendo Achâb que Naboth era muerto, levantóse para descender á la viña de Naboth de Jezreel, para tomar posesión de ella.",
-              "Jezabel organiza una acusación falsa contra Nabot que desemboca en su muerte y en la apropiación de la viña por Acab."
-            ],
-            [
-              "1 Reyes 21:23-25",
-              "23. De Jezabel también ha hablado Jehová, diciendo: Los perros comerán á Jezabel en la barbacana de Jezreel.\n24. El que de Achâb fuere muerto en la ciudad, perros le comerán: y el que fuere muerto en el campo, comerlo han las aves del cielo.\n25. (A la verdad ninguno fué como Achâb, que se vendiese á hacer lo malo á los ojos de Jehová; porque Jezabel su mujer lo incitaba.",
-              "El anuncio del juicio contra Jezabel y la casa de Acab se relaciona con la maldad narrada; el maquillaje no figura como causa."
-            ],
-            [
-              "2 Reyes 9:7-10",
-              "7. Y herirás la casa de Achâb tu señor, para que yo vengue la sangre de mis siervos los profetas, y la sangre de todos los siervos de Jehová, de la mano de Jezabel.\n8. Y perecerá toda la casa de Achâb, y talaré de Achâb todo meante á la pared, así al guardado como al desamparado en Israel.\n9. Y yo pondré la casa de Achâb como la casa de Jeroboam hijo de Nabat, y como la casa de Baasa hijo de Ahía.\n10. Y á Jezabel comerán perros en el campo de Jezreel, y no habrá quien la sepulte. En seguida abrió la puerta, y echó á huir.",
-              "La comisión de Jehú vincula el juicio con la sangre de los profetas y siervos de Jehová, y anuncia el destino de Jezabel."
-            ],
-            [
-              "2 Reyes 9:22",
-              "22. Y en viendo Joram á Jehú, dijo: ¿Hay paz, Jehú? Y él respondió: ¿Qué paz, con las fornicaciones de Jezabel tu madre, y sus muchas hechicerías?",
-              "Jehú acusa a Jezabel de prostituciones y hechicerías; la acusación antecede al arreglo ocular y no lo menciona."
-            ],
-            [
-              "2 Reyes 9:31-37",
-              "31. Y como entraba Jehú por la puerta, ella dijo: ¿Sucedió bien á Zimri, que mató á su señor?\n32. Alzando él entonces su rostro hacia la ventana, dijo: ¿Quién es conmigo? ¿quién? Y miraron hacia él dos ó tres eunucos.\n33. Y él les dijo: Echadla abajo. Y ellos la echaron: y parte de su sangre fué salpicada en la pared, y en los caballos; y él la atropelló.\n34. Entró luego, y después que comió y bebió, dijo: Id ahora á ver aquella maldita, y sepultadla; que es hija de rey.\n35. Empero cuando fueron para sepultarla, no hallaron de ella más que la calavera, y los pies, y las palmas de las manos.\n36. Y volvieron, y dijéronselo. Y él dijo: La palabra de Dios es ésta, la cual él habló por mano de su siervo Elías Thisbita, diciendo: En la heredad de Jezreel comerán los perros las carnes de Jezabel.\n37. Y el cuerpo de Jezabel fué cual estiércol sobre la faz de la tierra en la heredad de Jezreel; de manera que nadie pueda decir: Esta es Jezabel.",
-              "El desafío verbal y el desenlace se presentan como cumplimiento de la palabra profética. No se declara que la pintura ocular motive el juicio."
-            ],
-            [
-              "Jeremías 4:14",
-              "14. Lava de la malicia tu corazón, oh Jerusalem, para que seas salva. ¿Hasta cuándo dejarás estar en medio de ti los pensamientos de iniquidad?",
-              "La exhortación a Jerusalén exige limpiar su corazón de la maldad y abandonar pensamientos perversos."
-            ],
-            [
-              "Jeremías 4:27-29",
-              "27. Porque así dijo Jehová: Toda la tierra será asolada; mas no haré consumación.\n28. Por esto se enlutará la tierra, y los cielos arriba se oscurecerán, porque hablé, pensé, y no me arrepentí, ni me tornaré de ello.\n29. Del estruendo de la gente de á caballo y de los flecheros huyó toda la ciudad; entráronse en las espesuras de los bosques, y subiéronse en peñascos; todas las ciudades fueron desamparadas, y no quedó en ellas morador alguno.",
-              "El anuncio de devastación y la huida de los habitantes sitúan el arreglo de la ciudad personificada dentro de una crisis de juicio."
-            ],
-            [
-              "Jeremías 4:31",
-              "31. Porque voz oí como de mujer que está de parto, angustia como de primeriza; voz de la hija de Sión que lamenta y extiende sus manos, diciendo: ¡Ay ahora de mí! que mi alma desmaya á causa de los matadores.",
-              "La imagen de la hija de Sion angustiada por los homicidas continúa la personificación de la ciudad amenazada."
-            ],
-            [
-              "Ezequiel 23:1-4",
-              "1. Y FUÉ á mí palabra de Jehová, diciendo:\n2. Hijo del hombre, hubo dos mujeres, hijas de una madre,\n3. Las cuales fornicaron en Egipto; en sus mocedades fornicaron. Allí fueron apretados sus pechos, y allí fueron estrujados los pechos de su virginidad.\n4. Y llamábanse, la mayor, Aholah, y su hermana, Aholibah; las cuales fueron mías, y parieron hijos é hijas. Y llamáronse, Samaria, Aholah; y Jerusalem, Aholibah.",
-              "El oráculo identifica a las dos mujeres como Samaria y Jerusalén; su conducta figura la infidelidad colectiva."
-            ],
-            [
-              "Ezequiel 23:36-39",
-              "36. Y díjome Jehová: Hijo del hombre, ¿no juzgarás tú á Aholah, y á Aholibah, y les denunciarás sus abominaciones?\n37. Porque han adulterado, y hay sangre en sus manos, y han fornicado con sus ídolos; y aun sus hijos que me habían engendrado, hicieron pasar por el fuego, quemándolos.\n38. Aun esto más me hicieron: contaminaron mi santuario en aquel día, y profanaron mis sábados;\n39. Pues habiendo sacrificado sus hijos á sus ídolos, entrábanse en mi santuario el mismo día para contaminarlo: y he aquí, así hicieron en medio de mi casa.",
-              "La acusación enumera adulterio, sangre, idolatría, sacrificio de hijos y profanación del santuario y del sábado."
-            ],
-            [
-              "Ezequiel 23:41-44",
-              "41. Y te sentaste sobre suntuoso estrado, y fué adornada mesa delante de él, y sobre ella pusiste mi perfume y mi óleo.\n42. Y oyóse en ella voz de compañía en holganza: y con los varones fueron traídos de la gente común los Sabeos del desierto; y pusieron manillas sobre sus manos, y coronas de gloria sobre sus cabezas.\n43. Y dije á la envejecida en adulterios: Sus prostituciones cumplirán ellos ahora, y ella con ellos:\n44. Porque han venido á ella como quien viene á mujer ramera: así vinieron á Aholah y á Aholibah, mujeres depravadas.",
-              "La preparación para los visitantes se integra en la escena alegórica de infidelidad y uso de los bienes de Dios."
-            ],
-            [
-              "Ezequiel 23:48-49",
-              "48. Y haré cesar la depravación de la tierra, y escarmentarán todas las mujeres, y no harán según vuestra torpeza.\n49. Y sobre vosotras pondrán vuestra obscenidad, y llevaréis los pecados de vuestros ídolos; y sabréis que yo soy el Señor Jehová.",
-              "El cierre del oráculo anuncia el juicio por la lascivia y los pecados de idolatría, sin formular un precepto independiente contra el maquillaje."
-            ]
-          ]
-        },
-        {
-          "kind": "table",
-          "label": "Enseñanzas del Nuevo Testamento · Reina-Valera 1909",
-          "headers": [
-            "Pasaje",
-            "Texto íntegro",
-            "Relación y límite"
-          ],
-          "rows": [
-            [
-              "1 Timoteo 2:8",
-              "8. Quiero, pues, que los hombres oren en todo lugar, levantando manos limpias, sin ira ni contienda.",
-              "La oración de los varones debe corresponder a una conducta santa, sin ira ni disputas. El contexto de la comunidad no establece un código cosmético masculino."
-            ],
-            [
-              "1 Timoteo 2:9-10",
-              "9. Asimismo también las mujeres, ataviándose en hábito honesto, con vergüenza y modestia; no con cabellos encrespados, ú oro, ó perlas, ó vestidos costosos,\n10. Sino de buenas obras, como conviene á mujeres que profesan piedad.",
-              "La exhortación pide presentación decorosa, pudor y dominio propio, restringe las formas de adorno enumeradas y contrapone las buenas obras. No menciona pigmentos cosméticos."
-            ],
-            [
-              "1 Pedro 3:1-2",
-              "1. ASIMISMO vosotras, mujeres, sed sujetas á vuestros maridos; para que también los que no creen á la palabra, sean ganados sin palabra por la conversación de sus mujeres,\n2. Considerando vuestra casta conversación, que es en temor.",
-              "El testimonio de la conducta de las esposas en su relación matrimonial introduce el contraste entre adorno exterior e interior."
-            ],
-            [
-              "1 Pedro 3:3-4",
-              "3. El adorno de las cuales no sea exterior con encrespamiento del cabello, y atavío de oro, ni en compostura de ropas;\n4. Sino el hombre del corazón que está encubierto, en incorruptible ornato de espíritu agradable y pacífico, lo cual es de grande estima delante de Dios.",
-              "El adorno no debe definirse por el peinado, el oro o la vestimenta, sino por la persona interior de corazón. La negación es real y no equivale a prohibir toda vestimenta."
-            ],
-            [
-              "1 Pedro 3:5-6",
-              "5. Porque así también se ataviaban en el tiempo antiguo aquellas santas mujeres que esperaban en Dios, siendo sujetas á sus maridos:\n6. Como Sara obedecía á Abraham, llamándole señor; de la cual vosotras sois hechas hijas, haciendo bien, y no sois espantadas de ningún pavor.",
-              "El ejemplo de las mujeres santas y de Sara relaciona el adorno con esperanza en Dios y conducta, no con una lista exhaustiva de productos prohibidos."
-            ],
-            [
-              "1 Pedro 3:7",
-              "7. Vosotros maridos, semejantemente, habitad con ellas según ciencia, dando honor á la mujer como á vaso más frágil, y como á herederas juntamente de la gracia de la vida; para que vuestras oraciones no sean impedidas.",
-              "La instrucción a los esposos exige comprensión y honra. No autoriza el control coercitivo de la presentación de la esposa."
-            ],
-            [
-              "Santiago 2:1-4",
-              "1. HERMANOS míos, no tengáis la fe de nuestro Señor Jesucristo glorioso en acepción de personas.\n2. Porque si en vuestra congregación entra un hombre con anillo de oro, y de preciosa ropa, y también entra un pobre con vestidura vil,\n3. Y tuviereis respeto al que trae la vestidura preciosa, y le dijereis: Siéntate tú aquí en buen lugar: y dijereis al pobre: Estáte tú allí en pie; ó siéntate aquí debajo de mi estrado:\n4. ¿No juzgáis en vosotros mismos, y venís á ser jueces de pensamientos malos?",
-              "El trato desigual al rico con anillo de oro y al pobre de ropa humilde es el objeto de la reprensión. La presencia del anillo no determina por sí sola la valoración moral del portador."
-            ],
-            [
-              "Santiago 2:8-9",
-              "8. Si en verdad cumplís vosotros la ley real, conforme á la Escritura: Amarás á tu prójimo como á ti mismo, bien hacéis:\n9. Mas si hacéis acepción de personas, cometéis pecado, y sois reconvenidos de la ley como transgresores.",
-              "El amor al prójimo y la condena expresa de la parcialidad fundamentan la evaluación del ejemplo anterior."
-            ],
-            [
-              "1 Timoteo 6:6-10",
-              "6. Empero grande granjería es la piedad con contentamiento.\n7. Porque nada hemos traído á este mundo, y sin duda nada podremos sacar.\n8. Así que, teniendo sustento y con qué cubrirnos, seamos contentos con esto.\n9. Porque los que quieren enriquecerse, caen en tentación y lazo, y en muchas codicias locas y dañosas, que hunden á los hombres en perdición y muerte.\n10. Porque el amor del dinero es la raíz de todos los males: el cual codiciando algunos, se descaminaron de la fe, y fueron traspasados de muchos dolores.",
-              "El contentamiento y la advertencia contra el deseo de enriquecerse permiten evaluar el consumo y el lujo, sin convertir toda compra estética en avaricia."
-            ],
-            [
-              "Romanos 12:1-2",
-              "1. ASÍ que, hermanos, os ruego por las misericordias de Dios, que presentéis vuestros cuerpos en sacrificio vivo, santo, agradable á Dios, que es vuestro racional culto.\n2. Y no os conforméis á este siglo; mas reformaos por la renovación de vuestro entendimiento, para que experimentéis cuál sea la buena voluntad de Dios, agradable y perfecta.",
-              "La entrega del cuerpo y la renovación de la mente orientan el discernimiento. No identifican una moda específica como conformidad con el mundo."
-            ],
-            [
-              "1 Corintios 10:23-24",
-              "23. Todo me es lícito, mas no todo conviene: todo me es lícito, mas no todo edifica.\n24. Ninguno busque su propio bien, sino el del otro.",
-              "En el contexto de libertad cristiana y alimentos, Pablo distingue lo lícito de lo que conviene y edifica; la aplicación al arreglo personal es analógica."
-            ],
-            [
-              "1 Corintios 10:31-33",
-              "31. Si pues coméis, ó bebéis, ó hacéis otra cosa, hacedlo todo á gloria de Dios.\n32. Sed sin ofensa á Judíos, y á Gentiles, y á la iglesia de Dios:\n33. Como también yo en todas las cosas complazco á todos, no procurando mi propio beneficio, sino el de muchos, para que sean salvos.",
-              "El bien ajeno y la gloria de Dios orientan la conducta en el contexto de alimentos; no se deduce un veto cosmético particular."
-            ],
-            [
-              "Tito 2:11-14",
-              "11. Porque la gracia de Dios que trae salvación á todos los hombres, se manifestó,\n12. Enseñándonos que, renunciando á la impiedad y á los deseos mundanos, vivamos en este siglo templada, y justa, y píamente,\n13. Esperando aquella esperanza bienaventurada, y la manifestación gloriosa del gran Dios y Salvador nuestro Jesucristo,\n14. Que se dió á sí mismo por nosotros para redimirnos de toda iniquidad, y limpiar para sí un pueblo propio, celoso de buenas obras.",
-              "La gracia educa a los creyentes para renunciar a la impiedad y vivir con sensatez, justicia y piedad, con celo por buenas obras."
-            ],
-            [
-              "Gálatas 5:22-23",
-              "22. Mas el fruto del Espíritu es: caridad, gozo, paz, tolerancia, benignidad, bondad, fe,\n23. Mansedumbre, templanza: contra tales cosas no hay ley.",
-              "El fruto del Espíritu incluye mansedumbre y dominio propio. Su aplicación a decisiones estéticas no equivale a un mandato sobre productos."
-            ]
-          ]
-        },
-        {
-          "kind": "links",
-          "label": "Capítulos completos de las enseñanzas apostólicas",
-          "items": [
-            {
-              "title": "Leer 1 Timoteo 2",
-              "url": "#texto-biblico-54-2"
-            },
-            {
-              "title": "Leer 1 Pedro 3",
-              "url": "#texto-biblico-60-3"
-            },
-            {
-              "title": "Leer Santiago 2",
-              "url": "#texto-biblico-59-2"
-            },
-            {
-              "title": "Leer 1 Timoteo 6",
-              "url": "#texto-biblico-54-6"
-            },
-            {
-              "title": "Leer Romanos 12",
-              "url": "#texto-biblico-45-12"
-            },
-            {
-              "title": "Leer 1 Corintios 10",
-              "url": "#texto-biblico-46-10"
-            },
-            {
-              "title": "Leer Tito 2",
-              "url": "#texto-biblico-56-2"
-            },
-            {
-              "title": "Leer Gálatas 5",
-              "url": "#texto-biblico-48-5"
-            }
-          ]
-        },
-        {
-          "kind": "table",
-          "label": "Fundamentos para la aplicación contemporánea · Reina-Valera 1909",
-          "headers": [
-            "Pasaje",
-            "Texto íntegro",
-            "Relación y límite"
-          ],
-          "rows": [
-            [
-              "Deuteronomio 22:5",
-              "5. No vestirá la mujer hábito de hombre, ni el hombre vestirá ropa de mujer; porque abominación es á Jehová tu Dios cualquiera que esto hace.",
-              "Precepto mosaico que distingue objetos o equipo de varón y vestimenta de mujer; no nombra cosméticos. Su aplicación requiere establecer el referente y la continuidad normativa."
-            ],
-            [
-              "Números 31:50",
-              "50. Por lo cual hemos ofrecido á Jehová ofrenda, cada uno de lo que ha hallado, vasos de oro, brazaletes, manillas, anillos, zarcillos, y cadenas, para hacer expiación por nuestras almas delante de Jehová.",
-              "Kelí puede designar objetos de oro, incluidos adornos enumerados. Su amplitud semántica no convierte todos los cosméticos en artículos de un sexo."
-            ],
-            [
-              "Éxodo 35:22",
-              "22. Y vinieron así hombres como mujeres, todo voluntario de corazón, y trajeron cadenas y zarcillos, sortijas y brazaletes, y toda joya de oro; y cualquiera ofrecía ofrenda de oro á Jehová.",
-              "Hombres y mujeres aportan joyas y objetos de oro para el tabernáculo; no se identifica el portador de cada objeto."
-            ],
-            [
-              "Ezequiel 16:17",
-              "17. Tomaste asimismo los vasos de tu hermosura de mi oro y de mi plata, que yo te había dado, é hicístete imágenes de hombre, y fornicaste con ellas.",
-              "Kelí designa objetos preciosos en una metáfora de infidelidad; la valoración de su uso no determina el referente de Deuteronomio 22:5."
-            ],
-            [
-              "Mateo 5:17-20",
-              "17. No penséis que he venido para abrogar la ley ó los profetas: no he venido para abrogar, sino á cumplir.\n18. Porque de cierto os digo, que hasta que perezca el cielo y la tierra, ni una jota ni un tilde perecerá de la ley, hasta que todas las cosas sean hechas.\n19. De manera que cualquiera que infringiere uno de estos mandamientos muy pequeños, y así enseñare á los hombres, muy pequeño será llamado en el reino de los cielos: mas cualquiera que hiciere y enseñare, éste será llamado grande en el reino de los cielos.\n20. Porque os digo, que si vuestra justicia no fuere mayor que la de los escribas y de los Fariseos, no entraréis en el reino de los cielos.",
-              "Jesús afirma el cumplimiento de la Ley y los Profetas y la exigencia de justicia; la continuidad de cada precepto debe interpretarse en el marco de Cristo."
-            ],
-            [
-              "Hechos 15:19-21",
-              "19. Por lo cual yo juzgo, que los que de los Gentiles se convierten á Dios, no han de ser inquietados;\n20. Sino escribirles que se aparten de las contaminaciones de los ídolos, y de fornicación, y de ahogado, y de sangre.\n21. Porque Moisés desde los tiempos antiguos tiene en cada ciudad quien le predique en las sinagogas, donde es leído cada sábado.",
-              "La decisión apostólica sobre los gentiles no impone íntegramente la Ley mosaica como requisito de incorporación; no es un catálogo exhaustivo de obligaciones cristianas."
-            ],
-            [
-              "Hechos 15:28-29",
-              "28. Que ha parecido bien al Espíritu Santo, y á nosotros, no imponeros ninguna carga más que estas cosas necesarias:\n29. Que os abstengáis de cosas sacrificadas á ídolos, y de sangre, y de ahogado, y de fornicación; de las cuales cosas si os guardareis, bien haréis. Pasadlo bien.",
-              "La carta apostólica identifica las abstenciones requeridas en aquel conflicto; su silencio sobre cosméticos no es permiso universal ni derogación expresa de Deuteronomio 22:5."
-            ],
-            [
-              "1 Corintios 11:2-6",
-              "2. Y os alabo, hermanos, que en todo os acordáis de mí, y retenéis las instrucciones mías, de la manera que os enseñé.\n3. Mas quiero que sepáis, que Cristo es la cabeza de todo varón; y el varón es la cabeza de la mujer; y Dios la cabeza de Cristo.\n4. Todo varón que ora ó profetiza cubierta la cabeza, afrenta su cabeza.\n5. Mas toda mujer que ora ó profetiza no cubierta su cabeza, afrenta su cabeza; porque lo mismo es que si se rayese.\n6. Porque si la mujer no se cubre, trasquílese también: y si es deshonesto á la mujer trasquilarse ó raerse, cúbrase.",
-              "La oración y profecía en la comunidad se regulan mediante diferencias en la presentación de la cabeza. El pasaje no enumera cosméticos."
-            ],
-            [
-              "1 Corintios 11:7-12",
-              "7. Porque el varón no ha de cubrir la cabeza, porque es imagen y gloria de Dios: mas la mujer es gloria del varón.\n8. Porque el varón no es de la mujer, sino la mujer del varón.\n9. Porque tampoco el varón fué criado por causa de la mujer, sino la mujer por causa del varón.\n10. Por lo cual, la mujer debe tener señal de potestad sobre su cabeza, por causa de los ángeles.\n11. Mas ni el varón sin la mujer, ni la mujer sin el varón, en el Señor.\n12. Porque como la mujer es del varón, así también el varón es por la mujer: empero todo de Dios.",
-              "Pablo apela a la creación y afirma la interdependencia del varón y la mujer en el Señor; no reduce toda diferenciación a mera moda."
-            ],
-            [
-              "1 Corintios 11:13-16",
-              "13. Juzgad vosotros mismos: ¿es honesto orar la mujer á Dios no cubierta?\n14. La misma naturaleza ¿no os enseña que al hombre sea deshonesto criar cabello?\n15. Por el contrario, á la mujer criar el cabello le es honroso; porque en lugar de velo le es dado el cabello.\n16. Con todo eso, si alguno parece ser contencioso, nosotros no tenemos tal costumbre, ni las iglesias de Dios.",
-              "El argumento sobre cabello, honra, naturaleza y costumbre debe interpretarse en su unidad; no establece colores o productos cosméticos exclusivos."
-            ],
-            [
-              "Romanos 14:1-4",
-              "1. RECIBID al flaco en la fe, pero no para contiendas de disputas.\n2. Porque uno cree que se ha de comer de todas cosas: otro que es débil, come legumbres.\n3. El que come, no menosprecie al que no come: y el que no come, no juzgue al que come; porque Dios le ha levantado.\n4. ¿Tú quién eres que juzgas al siervo ajeno? para su señor está en pie, ó cae: mas se afirmará; que poderoso es el Señor para afirmarle.",
-              "En disputas sobre alimentos, Pablo pide recibir al hermano sin menosprecio ni juicio. La analogía con cosméticos presupone que no se infringe una norma expresa."
-            ],
-            [
-              "Romanos 14:13",
-              "13. Así que, no juzguemos más los unos de los otros: antes bien juzgad de no poner tropiezo ó escándalo al hermano.",
-              "Evitar tropiezo al hermano; no equivale a convertir toda incomodidad cultural en prohibición universal."
-            ],
-            [
-              "Romanos 14:19",
-              "19. Así que, sigamos lo que hace á la paz, y á la edificación de los unos á los otros.",
-              "Procurar paz y edificación mutua; orientación analógica para la convivencia."
-            ],
-            [
-              "Romanos 14:22-23",
-              "22. ¿Tienes tú fe? Tenla para contigo delante de Dios. Bienaventurado el que no se condena á sí mismo con lo que aprueba.\n23. Mas el que hace diferencia, si comiere, es condenado, porque no comió por fe: y todo lo que no es de fe, es pecado.",
-              "Responsabilidad de la fe y la conciencia; no autoriza desobedecer una obligación bíblica."
-            ],
-            [
-              "Efesios 4:25",
-              "25. Por lo cual, dejada la mentira, hablad verdad cada uno con su prójimo; porque somos miembros los unos de los otros.",
-              "Mandato de abandonar la mentira y decir verdad al prójimo; el arreglo estético no constituye automáticamente falsedad, pero un engaño deliberado debe evaluarse."
-            ]
-          ]
-        },
-        {
-          "kind": "links",
-          "label": "Capítulos completos de los fundamentos de aplicación",
-          "items": [
-            {
-              "title": "Leer Deuteronomio 22",
-              "url": "#texto-biblico-5-22"
-            },
-            {
-              "title": "Leer Números 31",
-              "url": "#texto-biblico-4-31"
-            },
-            {
-              "title": "Leer Éxodo 35",
-              "url": "#texto-biblico-2-35"
-            },
-            {
-              "title": "Leer Ezequiel 16",
-              "url": "#texto-biblico-26-16"
-            },
-            {
-              "title": "Leer Mateo 5",
-              "url": "#texto-biblico-40-5"
-            },
-            {
-              "title": "Leer Hechos 15",
-              "url": "#texto-biblico-44-15"
-            },
-            {
-              "title": "Leer 1 Corintios 11",
-              "url": "#texto-biblico-46-11"
-            },
-            {
-              "title": "Leer Romanos 14",
-              "url": "#texto-biblico-45-14"
-            },
-            {
-              "title": "Leer Efesios 4",
-              "url": "#texto-biblico-49-4"
-            }
-          ]
-        },
-        {
-          "kind": "table",
-          "label": "Fundamentos para contrastar las interpretaciones confesionales · Reina-Valera 1909",
-          "headers": [
-            "Pasaje",
-            "Texto íntegro",
-            "Relación y límite"
-          ],
-          "rows": [
-            [
-              "Marcos 7:6-9",
-              "6. Y respondiendo él, les dijo: Hipócritas, bien profetizó de vosotros Isaías, como está escrito: Este pueblo con los labios me honra, mas su corazón lejos está de mí.\n7. Y en vano me honran, enseñando como doctrinas mandamientos de hombres.\n8. Porque dejando el mandamiento de Dios, tenéis la tradición de los hombres; las lavaduras de los jarros y de los vasos de beber: y hacéis otras muchas cosas semejantes.\n9. Les decía también: Bien invalidáis el mandamiento de Dios para guardar vuestra tradición.",
-              "Jesús reprueba el reemplazo de mandamientos divinos por tradiciones humanas en el conflicto sobre pureza ritual. No condena toda disciplina comunitaria."
-            ],
-            [
-              "Marcos 7:20-23",
-              "20. Mas decía, que lo que del hombre sale, aquello contamina al hombre.\n21. Porque de dentro, del corazón de los hombres, salen los malos pensamientos, los adulterios, las fornicaciones, los homicidios,\n22. Los hurtos, las avaricias, las maldades, el engaño, las desvergüenzas, el ojo maligno, las injurias, la soberbia, la insensatez.\n23. Todas estas maldades de dentro salen, y contaminan al hombre.",
-              "La contaminación moral procede del corazón y se manifiesta en conductas como maldad, engaño y soberbia. El contexto de pureza no constituye permiso irrestricto de adornos."
-            ],
-            [
-              "Colosenses 2:20-23",
-              "20. Pues si sois muertos con Cristo cuanto á los rudimentos del mundo, ¿por qué como si vivieseis al mundo, os sometéis á ordenanzas,\n21. Tales como, No manejes, ni gustes, ni aun toques,\n22. (Las cuales cosas son todas para destrucción en el uso mismo), en conformidad á mandamientos y doctrinas de hombres?\n23. Tales cosas tienen á la verdad cierta reputación de sabiduría en culto voluntario, y humildad, y en duro trato del cuerpo; no en alguna honra para el saciar de la carne.",
-              "Pablo cuestiona ordenanzas humanas y la apariencia de sabiduría de prácticas ascéticas; no invalida los mandatos apostólicos de modestia ni toda abstención voluntaria."
-            ],
-            [
-              "2 Timoteo 3:16-17",
-              "16. Toda Escritura es inspirada divinamente y útil para enseñar, para redargüir, para corregir, para instituir en justicia,\n17. Para que el hombre de Dios sea perfecto, enteramente instruído para toda buena obra.",
-              "La inspiración y utilidad formativa de las Escrituras fundamentan su autoridad para la enseñanza y corrección."
-            ],
-            [
-              "Hechos 17:11",
-              "11. Y fueron éstos más nobles que los que estaban en Tesalónica, pues recibieron la palabra con toda solicitud, escudriñando cada día las Escrituras, si estas cosas eran así.",
-              "Los bereanos examinan las Escrituras para contrastar el mensaje recibido; ejemplo de examen, no fórmula que por sí sola resuelva una controversia."
-            ],
-            [
-              "Isaías 3:16-17",
-              "16. Asimismo dice Jehová: Por cuanto las hijas de Sión se ensoberbecen, y andan cuellierguidas y los ojos descompuestos; cuando andan van danzando, y haciendo son con los pies:\n17. Por tanto, pelará el Señor la mollera de las hijas de Sión, y Jehová descubrirá sus vergüenzas.",
-              "El oráculo acusa a las hijas de Sion de altivez y describe su presentación como parte de esa conducta."
-            ],
-            [
-              "Isaías 3:18-23",
-              "18. Aquel día quitará el Señor el atavío de los calzados, y las redecillas, y las lunetas;\n19. Los collares, y los joyeles, y los brazaletes;\n20. Las escofietas, y los atavíos de las piernas, los partidores del pelo, los pomitos de olor, y los zarcillos;\n21. Los anillos, y los joyeles de las narices;\n22. Las ropas de remuda, los mantoncillos, los velos, y los alfileres;\n23. Los espejos, los pañizuelos, las gasas, y los tocados.",
-              "La retirada de adornos y prendas forma parte del juicio anunciado. La enumeración no es una prohibición universal de cada objeto."
-            ],
-            [
-              "Isaías 3:24-26",
-              "24. Y será que en lugar de los perfumes aromáticos vendrá hediondez; y desgarrón en lugar de cinta; y calvez en lugar de la compostura del cabello; y en lugar de faja ceñimiento de saco; y quemadura en vez de hermosura.\n25. Tus varones caerán á cuchillo, y tu fuerza en la guerra.\n26. Sus puertas se entristecerán y enlutarán, y ella, desamparada, sentaráse en tierra.",
-              "El contraste entre belleza y calamidad culmina en pérdida, duelo y devastación de Sion; no prescribe una lista cosmética permanente."
-            ],
-            [
-              "Apocalipsis 2:20",
-              "20. Mas tengo unas pocas cosas contra ti: porque permites aquella mujer Jezabel (que se dice profetisa) enseñar, y engañar á mis siervos, á fornicar, y á comer cosas ofrecidas á los ídolos.",
-              "El nombre Jezabel caracteriza una figura que induce a inmoralidad e idolatría. El texto no menciona pintura ocular."
-            ],
-            [
-              "Apocalipsis 17:4-6",
-              "4. Y la mujer estaba vestida de púrpura y de escarlata, y dorada con oro, y adornada de piedras preciosas y de perlas, teniendo un cáliz de oro en su mano lleno de abominaciones, y de la suciedad de su fornicación;\n5. Y en su frente un nombre escrito: MISTERIO, BABILONIA LA GRANDE, LA MADRE DE LAS FORNICACIONES Y DE LAS ABOMINACIONES DE LA TIERRA.\n6. Y vi la mujer embriagada de la sangre de los santos, y de la sangre de los mártires de Jesús: y cuando la vi, quedé maravillado de grande admiración.",
-              "La mujer de Babilonia lleva materiales preciosos en una representación de corrupción, idolatría y violencia. No se atribuye maldad intrínseca al oro, perlas o pigmentos."
-            ],
-            [
-              "Apocalipsis 19:7-8",
-              "7. Gocémonos y alegrémonos y démosle gloria; porque son venidas las bodas del Cordero, y su esposa se ha aparejado.\n8. Y le fué dado que se vista de lino fino, limpio y brillante: porque el lino fino son las justificaciones de los santos.",
-              "El lino fino de la esposa del Cordero representa las acciones justas de los santos. La imagen no es una orden de excluir todo adorno."
-            ],
-            [
-              "Apocalipsis 21:2",
-              "2. Y yo Juan vi la santa ciudad, Jerusalem nueva, que descendía del cielo, de Dios, dispuesta como una esposa ataviada para su marido.",
-              "La nueva Jerusalén se presenta como esposa preparada y adornada; el sentido figurado es favorable, sin autorización de todo uso material."
-            ],
-            [
-              "Apocalipsis 21:18-21",
-              "18. Y el material de su muro era de jaspe: mas la ciudad era de oro puro, semejante al vidrio limpio.\n19. Y los fundamentos del muro de la ciudad estaban adornados de toda piedra preciosa. El primer fundamento era jaspe; el segundo, zafiro; el tercero, calcedonia; el cuarto, esmeralda;\n20. El quinto, sardónica; el sexto, sardio; el séptimo, crisólito; el octavo, berilo; el nono, topacio; el décimo, crisopraso; el undécimo, jacinto; el duodécimo, amatista.\n21. Y las doce puertas eran doce perlas, en cada una, una; cada puerta era de una perla. Y la plaza de la ciudad era de oro puro como vidrio trasparente.",
-              "La ciudad se describe con oro, piedras preciosas y perlas. La reutilización positiva de estos materiales cuestiona una condena intrínseca derivada de Apocalipsis 17."
-            ],
-            [
-              "1 Juan 2:15-17",
-              "15. No améis al mundo, ni las cosas que están en el mundo. Si alguno ama al mundo, el amor del Padre no está en él.\n16. Porque todo lo que hay en el mundo, la concupiscencia de la carne, y la concupiscencia de los ojos, y la soberbia de la vida, no es del Padre, mas es del mundo.\n17. Y el mundo se pasa, y su concupiscencia; mas el que hace la voluntad de Dios, permanece para siempre.",
-              "La exhortación contra los deseos desordenados y la soberbia del mundo es normativa; no identifica cada moda o cosmético como mundanalidad por definición."
-            ]
-          ]
-        },
-        {
-          "kind": "links",
-          "label": "Capítulos completos de la contrastación confesional",
-          "items": [
-            {
-              "title": "Leer Marcos 7",
-              "url": "#texto-biblico-41-7"
-            },
-            {
-              "title": "Leer Colosenses 2",
-              "url": "#texto-biblico-51-2"
-            },
-            {
-              "title": "Leer 2 Timoteo 3",
-              "url": "#texto-biblico-55-3"
-            },
-            {
-              "title": "Leer Hechos 17",
-              "url": "#texto-biblico-44-17"
-            },
-            {
-              "title": "Leer Isaías 3",
-              "url": "#texto-biblico-23-3"
-            },
-            {
-              "title": "Leer Apocalipsis 2",
-              "url": "#texto-biblico-66-2"
-            },
-            {
-              "title": "Leer Apocalipsis 17",
-              "url": "#texto-biblico-66-17"
-            },
-            {
-              "title": "Leer Apocalipsis 19",
-              "url": "#texto-biblico-66-19"
-            },
-            {
-              "title": "Leer Apocalipsis 21",
-              "url": "#texto-biblico-66-21"
-            },
-            {
-              "title": "Leer 1 Juan 2",
-              "url": "#texto-biblico-62-2"
-            }
-          ]
-        }
-      ],
-      "linguistic": [
-        {
-          "kind": "table",
-          "label": "Vocabulario hebreo inicial",
-          "headers": [
-            "Término",
-            "Sentido y pasajes",
-            "Límite"
-          ],
-          "rows": [
-            [
-              "פּוּךְ · pûḵ · H6320",
-              "Pigmento ocular en 2 Reyes 9:30 y Jeremías 4:30.",
-              "No identifica con certeza la composición química ni equivale a todos los cosméticos modernos."
-            ],
-            [
-              "כָּחַל · kāḥal · H3583",
-              "Pintar los ojos, Ezequiel 23:40.",
-              "La acción verbal no contiene por sí sola una valoración moral."
-            ],
-            [
-              "תַּמְרוּק · tamrûq · H8562",
-              "Tratamientos de belleza o purificación, Ester 2:3,9,12.",
-              "Incluye preparaciones corporales; no necesariamente pigmentos faciales."
-            ],
-            [
-              "קֶרֶן הַפּוּךְ · qeren happûḵ · H7163",
-              "Nombre propio de una hija de Job (42:14), cuerno de cosmético.",
-              "El sentido del nombre no demuestra una práctica personal."
-            ]
-          ]
-        },
-        {
-          "kind": "table",
-          "label": "Expresiones hebreas en su contexto",
-          "headers": [
-            "Expresión",
-            "Función",
-            "Límite"
-          ],
-          "rows": [
-            [
-              "2 Reyes 9:30 · וַתָּשֶׂם בַּפּוּךְ עֵינֶיהָ",
-              "Poner los ojos en el pigmento: שׂים (H7760) y פּוּךְ (H6320), acción descriptiva.",
-              "No expresa una motivación ni un mandato. El término alcohol en RV1909 designa el cosmético ocular en este contexto, no una bebida."
-            ],
-            [
-              "Jeremías 4:30 · כִּי־תִקְרְעִי בַפּוּךְ עֵינַיִךְ",
-              "La raíz קרע (H7167) expresa rasgar o abrir; la expresión figurada se refiere a agrandar la apariencia de los ojos mediante pigmento.",
-              "La valoración de inutilidad está en la oración que sigue, no en el nombre del pigmento."
-            ],
-            [
-              "Ezequiel 23:40 · רָחַצְתְּ כָּחַלְתְּ עֵינַיִךְ וְעָדִית עֶדִי",
-              "Lavar, pintar los ojos (כחל, H3583) y adornarse (עדה, H5710; עדי, H5716), formas dirigidas en femenino singular.",
-              "La serie de acciones se inserta en la preparación para los visitantes; no son tres prohibiciones independientes."
-            ]
-          ]
-        },
-        {
-          "kind": "table",
-          "label": "Vocabulario griego del adorno y la conducta",
-          "headers": [
-            "Término y Strong",
-            "Sentido contextual",
-            "Pasaje y límite"
-          ],
-          "rows": [
-            [
-              "καταστολή · katastolḗ · G2689",
-              "Atuendo o vestimenta.",
-              "1 Timoteo 2:9; no designa cosméticos."
-            ],
-            [
-              "κόσμιος · kósmios · G2887",
-              "Decoroso, respetable.",
-              "1 Timoteo 2:9; no fija una longitud, color o medida universal."
-            ],
-            [
-              "αἰδώς · aidṓs · G127",
-              "Pudor, modestia, sentido de respeto.",
-              "1 Timoteo 2:9; no equivale a vergüenza de la propia apariencia."
-            ],
-            [
-              "σωφροσύνη · sōphrosýnē · G4997",
-              "Sensatez, dominio propio.",
-              "1 Timoteo 2:9; regula la conducta, no una fórmula cosmética."
-            ],
-            [
-              "κοσμέω · kosméō · G2885",
-              "Adornar, poner en orden.",
-              "1 Timoteo 2:9; verbo positivo regulado por la exhortación."
-            ],
-            [
-              "πλέγμα · plégma · G4117",
-              "Trenzado o tejido del cabello.",
-              "1 Timoteo 2:9; se incluye en la restricción expresa."
-            ],
-            [
-              "χρυσίον · chrysíon · G5553 / χρυσός · chrysós · G5557",
-              "Oro u objetos de oro.",
-              "1 Timoteo 2:9 presenta formas distintas según edición griega (χρυσίῳ o χρυσῷ); ambas conservan la referencia al oro. 1 Pedro 3:3 usa χρυσίων."
-            ],
-            [
-              "μαργαρίτης · margarítēs · G3135",
-              "Perla.",
-              "1 Timoteo 2:9; no pigmento."
-            ],
-            [
-              "ἱματισμός · himatismós · G2441",
-              "Vestimenta.",
-              "1 Timoteo 2:9; calificada de costosa."
-            ],
-            [
-              "πολυτελής · polytelḗs · G4185",
-              "Costoso, precioso.",
-              "1 Timoteo 2:9 (ropa costosa); 1 Pedro 3:4 (carácter precioso ante Dios)."
-            ],
-            [
-              "κόσμος · kósmos · G2889",
-              "Adorno en este contexto.",
-              "1 Pedro 3:3; el significado local no es el mismo que mundo en otros textos."
-            ],
-            [
-              "ἔξωθεν · éxōthen · G1855",
-              "Exterior, desde fuera.",
-              "1 Pedro 3:3; contrasta con la persona interior."
-            ],
-            [
-              "ἐμπλοκή · emplokḗ · G1708",
-              "Trenzado del cabello.",
-              "1 Pedro 3:3; forma explícita de adorno exterior."
-            ],
-            [
-              "περίθεσις · períthesis · G4025",
-              "Colocación alrededor, puesta.",
-              "1 Pedro 3:3; en relación con el oro."
-            ],
-            [
-              "ἔνδυσις · éndysis · G1745",
-              "Acción de vestirse.",
-              "1 Pedro 3:3; no contiene por sí misma el calificativo costoso."
-            ],
-            [
-              "ἱμάτιον · himátion · G2440",
-              "Prenda, vestido.",
-              "1 Pedro 3:3; el griego no añade finas a las prendas."
-            ],
-            [
-              "ἄφθαρτος · áphthartos · G862",
-              "Incorruptible.",
-              "1 Pedro 3:4; cualidad duradera del adorno interior."
-            ],
-            [
-              "πραΰς · praýs · G4239",
-              "Manso, afable.",
-              "1 Pedro 3:4; carácter, no pasividad ante el abuso."
-            ],
-            [
-              "ἡσύχιος · hēsýchios · G2272",
-              "Tranquilo, sosegado.",
-              "1 Pedro 3:4; no imposición de silencio absoluto."
-            ],
-            [
-              "χρυσοδακτύλιος · chrysodaktýlios · G5554",
-              "Que lleva anillo de oro.",
-              "Santiago 2:2; descripción de un varón en un ejemplo hipotético."
-            ],
-            [
-              "σωφρόνως · sōphrónōs · G4996",
-              "Con sensatez, moderación.",
-              "Tito 2:12; se aplica a la vida de los creyentes."
-            ],
-            [
-              "ἐγκράτεια · enkráteia · G1466",
-              "Dominio propio.",
-              "Gálatas 5:23; fruto del Espíritu, no una regla cosmética."
-            ]
-          ]
-        },
-        {
-          "kind": "text",
-          "label": "Construcciones negativas y contraste",
-          "text": "En 1 Timoteo 2:9-10, μὴ ... ἀλλ’ contrapone las formas de adorno enumeradas a las buenas obras. En 1 Pedro 3:3-4, οὐχ ... ἀλλά contrapone el adorno exterior a la persona interior. No se introducen de manera silenciosa las palabras solamente o meramente como si fueran léxico expreso del griego. El contexto y la sintaxis permiten debatir el alcance de la restricción, pero no eliminarla."
-        },
-        {
-          "kind": "table",
-          "label": "Alcance de Deuteronomio 22:5 y diferenciación",
-          "headers": [
-            "Expresión",
-            "Sentido",
-            "Reserva"
-          ],
-          "rows": [
-            [
-              "כְלִי־גֶבֶר · kelî geber · H3627/H1397",
-              "Objeto, equipo o artículo de varón.",
-              "Kelí tiene un campo semántico más amplio que ropa (Números 31:50; Éxodo 35:22; Ezequiel 16:17). No nombra cosméticos concretos."
-            ],
-            [
-              "שִׂמְלַת אִשָּׁה · simlat ʾiššâ · H8071/H802",
-              "Vestimenta de mujer.",
-              "El sustantivo designa una prenda; la cláusula no enumera pigmentos ni técnicas faciales."
-            ],
-            [
-              "לָבַשׁ · lābaš · H3847",
-              "Vestir o ponerse una prenda.",
-              "La segunda cláusula menciona vestir; extenderla a todo adorno exige argumentación adicional."
-            ]
-          ]
-        }
-      ],
-      "exegesis": [
-        {
-          "kind": "text",
-          "label": "Jezabel y su arreglo exterior",
-          "text": "2 Reyes 9:30 presenta la pintura ocular antes del encuentro con Jehú. Los versículos siguientes sitúan la escena en un enfrentamiento político y el juicio narrado en el capítulo. El texto no dice que el cosmético sea la causa del juicio. Una lectura que atribuya al maquillaje una intención seductora exclusiva excede lo que el versículo afirma directamente."
-        },
-        {
-          "kind": "text",
-          "label": "Jeremías y Ezequiel: imágenes proféticas",
-          "text": "Jeremías 4:30 representa el intento vano de atraer a antiguos amantes en una situación de juicio. Ezequiel 23:40 integra el arreglo exterior en la alegoría de infidelidad de Samaria y Jerusalén. El sentido condenatorio de la imagen debe respetarse sin transformar automáticamente cada elemento de la metáfora en una prohibición aislada."
-        },
-        {
-          "kind": "text",
-          "label": "Ester, Rut y Job",
-          "text": "Ester 2:3,9,12 describe preparaciones corporales en una institución regida por la corte; Rut 3:3 contiene instrucciones de higiene, unción y vestimenta; Job 42:14 aporta un nombre con referencia léxica a un cosmético. Son testimonios de distinta naturaleza. Ninguno establece por sí solo una regla universal sobre el maquillaje."
-        },
-        {
-          "kind": "text",
-          "label": "El juicio contra Jezabel: antecedentes y desenlace",
-          "text": "1 Reyes 16:31-33 describe el culto de Acab a Baal; 18:4 atribuye a Jezabel la persecución de los profetas; 21:7-16 narra el abuso de autoridad y la muerte de Nabot; 21:23-25 anuncia el juicio y caracteriza la maldad de Acab, instigado por Jezabel. En 2 Reyes 9:7-10 el encargo a Jehú menciona expresamente la sangre derramada; 9:22 denuncia prostituciones y hechicerías; 9:31-37 relaciona el desenlace con la palabra profética. La pintura ocular de 9:30 aparece después del anuncio del juicio. No se identifica como causa de este."
-        },
-        {
-          "kind": "text",
-          "label": "La intención de Jezabel: interpretaciones y límites",
-          "text": "La nota de NET a 2 Reyes 9:30 propone una caracterización narrativa relacionada con prostitución espiritual, conectada con Jeremías 4:30 y 2 Reyes 9:22. El comentario de Guzik recoge la lectura del arreglo como manifestación regia frente a la muerte. La alusión a Zimri en 9:31 es compatible con un desafío verbal. El relato no declara de modo inequívoco seducción, vanidad ni dignidad real como motivo. Aun si el narrador utiliza el arreglo para caracterizar a Jezabel negativamente, no se sigue que todo empleo del pigmento tenga el mismo significado moral."
-        },
-        {
-          "kind": "text",
-          "label": "Jeremías: la apariencia no evita el juicio",
-          "text": "Jeremías 4:14 exige una transformación del corazón de Jerusalén. Los versículos 27-29 describen la devastación y la huida; 30 personifica a la ciudad que intenta embellecerse ante amantes que la rechazan y buscan su vida; 31 continúa con la angustia de la hija de Sion. La expresión en vano cuestiona la eficacia del arreglo para impedir el desastre. Los amantes pueden entenderse en el marco de las relaciones infieles y las alianzas de la ciudad, sin convertir cada detalle del lenguaje figurado en una identificación política exclusiva. La acusación no es un mandato sobre cosméticos."
-        },
-        {
-          "kind": "text",
-          "label": "Ezequiel: el arreglo al servicio de la infidelidad",
-          "text": "Ezequiel 23:1-4 identifica a las hermanas como Samaria y Jerusalén. Los versículos 36-39 especifican la infidelidad, la sangre, los ídolos, el sacrificio de hijos y la profanación. El arreglo de 40-44 prepara la llegada de visitantes en esa alegoría; el cierre de 48-49 atribuye el juicio a la lascivia y a la idolatría. Lavarse, pintarse los ojos y adornarse adquieren significación dentro de esa acción conjunta. La condena de la conducta no convierte cada acción de cuidado personal en pecado universal."
-        },
-        {
-          "kind": "text",
-          "label": "1 Timoteo 2:8-10: decoro y buenas obras",
-          "text": "El contexto de las instrucciones a la comunidad comienza con la oración y la conducta de los varones. Para las mujeres, la disposición decorosa, el pudor y la sensatez se oponen al adorno enumerado de trenzas, oro, perlas y vestimenta costosa; las buenas obras corresponden a la profesión de piedad. La negación es efectiva. El valor y el honor asociados a ciertos adornos en la sociedad grecorromana ayudan a entender la preocupación por el despliegue de riqueza, pero no convierten la exhortación en una norma exclusivamente económica ni autorizan una apariencia ostentosa. No se menciona pintura ocular ni se fija un umbral de precio, cantidad o intensidad de maquillaje."
-        },
-        {
-          "kind": "text",
-          "label": "1 Pedro 3:1-7: el adorno de la persona interior",
-          "text": "El destinatario inmediato es la esposa y el contexto es su conducta en el matrimonio; el versículo 7 exige honra y comprensión a los esposos. La expresión ἔστω οὐχ ... ἀλλά contrasta el adorno externo con la persona interior. La enumeración incluye el acto de ponerse prendas sin adjetivo que las califique de lujosas; leerla como veto absoluto de toda acción enumerada llevaría a prohibir también vestirse. Esto favorece una interpretación de contraste y prioridad, sin hacer desaparecer la restricción sobre la presentación exterior. Existen lecturas más restrictivas de las joyas y peinados; su aplicación al maquillaje requiere un argumento adicional porque el cosmético no está nombrado. El carácter precioso ante Dios, descrito con πολυτελές, contrasta significativamente con el alto valor económico de los adornos en 1 Timoteo 2:9. El mandato no legitima sometimiento a violencia ni atribuye a la esposa responsabilidad por la conducta abusiva de otra persona."
-        },
-        {
-          "kind": "text",
-          "label": "Santiago 2:1-4,8-9: apariencia, riqueza y parcialidad",
-          "text": "El caso hipotético describe un hombre con anillo de oro y ropa distinguida frente a otro de ropa pobre. El texto censura el trato discriminatorio y califica la acepción de personas como pecado. No autoriza todo anillo, pero tampoco identifica su sola presencia como pecado. En consecuencia, la aplicación al maquillaje no permite juzgar el carácter o la salvación por la apariencia aislada."
-        },
-        {
-          "kind": "text",
-          "label": "1 Timoteo 6:6-10: contentamiento y deseo de enriquecerse",
-          "text": "La advertencia identifica el deseo de enriquecerse y el amor al dinero, no el mero hecho de poseer recursos. Los gastos en presentación personal pueden evaluarse conforme al contentamiento, las responsabilidades y el daño causado por la codicia. No se deriva una cifra universal ni se atribuye avaricia por la mera posesión de un cosmético."
-        },
-        {
-          "kind": "text",
-          "label": "Romanos 12:1-2 y 1 Corintios 10:23-24,31-33: discernimiento y responsabilidad",
-          "text": "La entrega corporal y la renovación de la mente orientan el discernimiento de la voluntad de Dios. En 1 Corintios 10 el contexto inmediato es la relación entre alimentos, idolatría y conciencia. La edificación, el bien ajeno y la gloria de Dios son principios pertinentes por analogía, no una declaración de que el maquillaje sea automáticamente lícito o ilícito. Una convención cultural no se identifica sin más con el mundo moralmente censurado por Pablo."
-        },
-        {
-          "kind": "text",
-          "label": "Tito 2:11-14 y Gálatas 5:22-23: dominio propio para todos",
-          "text": "La gracia educa en una vida sensata y piadosa; el fruto del Espíritu incluye dominio propio y mansedumbre. Aunque 1 Timoteo y 1 Pedro se dirigen específicamente a mujeres en sus contextos inmediatos, estos textos ofrecen fundamentos generales de conducta para varones y mujeres. No establecen una clasificación por sexo de cada producto cosmético."
-        },
-        {
-          "kind": "text",
-          "label": "Deuteronomio 22:5 y el maquillaje",
-          "text": "El precepto prohíbe expresamente dos acciones diferenciadas en el marco de la Ley mosaica. La primera cláusula habla de kelí de varón; la segunda, de vestir una simlá de mujer. La amplitud de kelí incluye objetos de oro según otros textos, pero no demuestra que el pigmento facial sea en todo lugar un artículo reservado a mujeres. El motivo histórico único del precepto no está declarado; no es riguroso reducirlo exclusivamente a engaño, culto pagano o una costumbre arbitraria. Tampoco se infiere que toda distinción sea irrelevante. La aplicación cristiana requiere considerar Mateo 5:17-20 y Hechos 15:19-21,28-29: el cumplimiento de la Ley y la recepción de gentiles no permiten ni transferir automáticamente cada disposición ni declararla derogada por silencio. Se retoma el marco desarrollado en el estudio de la vestimenta y los aretes."
-        },
-        {
-          "kind": "text",
-          "label": "1 Corintios 11:2-16 y diferenciación en la comunidad",
-          "text": "Pablo distingue la presentación de la cabeza de varones y mujeres al orar y profetizar. Apela a honra, creación, interdependencia, naturaleza y costumbre. Se reconocen interpretaciones sobre cubierta textil o cabello, y sobre esposas o todas las mujeres, sin resolver aquí la controversia. El texto no menciona maquillaje ni fija una equivalencia entre colores, productos y sexo. Sus principios de honra y conducta comunitaria son pertinentes, pero no permiten derivar una prohibición universal del maquillaje masculino o femenino sin justificar el paso hermenéutico."
-        },
-        {
-          "kind": "text",
-          "label": "Romanos 14 y Efesios 4:25: conciencia y veracidad",
-          "text": "Romanos 14 aborda disputas sobre alimentos y días. Su aplicación al maquillaje es analógica y depende de que la práctica no contradiga un mandato. Se puede abstener por conciencia y respetar a quien llega a otra convicción sin imponer la preferencia como norma universal. El tropiezo debe distinguirse del simple desacuerdo. Efesios 4:25 exige verdad; una base facial o el camuflaje de una cicatriz no es automáticamente una mentira. La representación escénica conocida y el engaño intencional con perjuicio no son equivalentes. La finalidad no justifica medios contrarios a la ética bíblica."
-        },
-        {
-          "kind": "text",
-          "label": "Autoridad bíblica, tradiciones y abstenciones",
-          "text": "2 Timoteo 3:16-17 afirma la inspiración y suficiencia formativa de las Escrituras para las buenas obras; Hechos 17:11 presenta la recepción examinada del mensaje. Marcos 7:6-9 critica tradiciones que desplazan mandatos divinos en un conflicto sobre pureza, y 7:20-23 localiza la contaminación moral en el corazón. Colosenses 2:20-23 cuestiona ordenanzas humanas y prácticas ascéticas que ofrecen apariencia de sabiduría sin resolver el problema de la carne. No se concluye que toda tradición o abstención sea ilegítima. Se exige distinguir mandatos de Dios, inferencias justificadas y compromisos comunitarios."
-        },
-        {
-          "kind": "text",
-          "label": "Isaías 3:16-26: altivez y juicio de Sion",
-          "text": "La acusación de altivez en 16-17 enmarca el catálogo de objetos y prendas de 18-23. La pérdida de belleza y seguridad en 24-26 forma parte del juicio colectivo. No se minimiza la crítica a la exhibición de riqueza y soberbia; tampoco se convierte automáticamente cada prenda enumerada en un objeto prohibido a perpetuidad. El pasaje no menciona inequívocamente la pintura ocular como una categoría normativa autónoma."
-        },
-        {
-          "kind": "text",
-          "label": "Apocalipsis y las imágenes de adorno",
-          "text": "Apocalipsis 2:20 emplea el nombre Jezabel para caracterizar a una figura que induce a inmoralidad e idolatría, no para censurar el maquillaje. Apocalipsis 17:4-6 relaciona el lujo de Babilonia con corrupción y violencia; 19:7-8 identifica el lino de la esposa con acciones justas; 21:2 presenta la ciudad como esposa adornada y 21:18-21 describe oro, piedras y perlas. El contraste impide atribuir una única carga moral intrínseca a los materiales. Las imágenes no prueban una autorización literal de todo adorno ni una prohibición cosmética. 1 Juan 2:15-17 permite identificar la mundanalidad moral por los deseos y la soberbia, no por una definición automática de cada moda."
-        }
-      ],
-      "evidence": [
-        {
-          "kind": "table",
-          "label": "Balance inicial",
-          "headers": [
-            "Afirmación",
-            "Naturaleza de la evidencia",
-            "Límite"
-          ],
-          "rows": [
-            [
-              "La Biblia menciona pintura ocular.",
-              "Constatación textual sólida.",
-              "2 Reyes 9:30; Jeremías 4:30; Ezequiel 23:40."
-            ],
-            [
-              "El maquillaje es la causa del juicio contra Jezabel.",
-              "Inferencia no demostrada por el pasaje.",
-              "El relato no establece esa causalidad."
-            ],
-            [
-              "Toda preparación de belleza equivale a maquillaje facial.",
-              "Generalización no sustentada.",
-              "Ester 2 y Rut 3 describen prácticas más amplias."
-            ],
-            [
-              "Existe una prohibición universal del maquillaje.",
-              "Cuestión abierta a contrastación normativa.",
-              "Los testimonios descriptivos no resuelven por sí solos la aplicación cristiana."
-            ]
-          ]
-        },
-        {
-          "kind": "table",
-          "label": "Evaluación del análisis contextual",
-          "headers": [
-            "Proposición",
-            "Respaldo",
-            "Alcance"
-          ],
-          "rows": [
-            [
-              "La pintura ocular aparece en tres contextos negativos.",
-              "Muy sólido: constatación textual.",
-              "2 Reyes 9:30; Jeremías 4:30; Ezequiel 23:40."
-            ],
-            [
-              "La condena de Jezabel se vincula expresamente con la idolatría, la violencia y la maldad narradas.",
-              "Muy sólido: convergencia contextual.",
-              "1 Reyes 16:31-33; 18:4; 21:7-16,23-25; 2 Reyes 9:7-10,22,31-37."
-            ],
-            [
-              "Jezabel se maquilló necesariamente para seducir a Jehú.",
-              "Insuficiente: interpretación no inequívoca.",
-              "La intención permanece abierta; las lecturas propuestas no son declaraciones del texto."
-            ],
-            [
-              "El maquillaje puede integrarse en una conducta moralmente censurable.",
-              "Sólido: inferencia contextual.",
-              "Las imágenes de Jeremías y Ezequiel no convierten el pigmento en causa universal de pecado."
-            ],
-            [
-              "Los tres pasajes establecen una prohibición universal de cosméticos.",
-              "Insuficiente: inferencia no demostrada.",
-              "No contienen un mandato general de abstención."
-            ]
-          ]
-        },
-        {
-          "kind": "table",
-          "label": "Evaluación de las evidencias históricas",
-          "headers": [
-            "Proposición",
-            "Respaldo",
-            "Límite"
-          ],
-          "rows": [
-            [
-              "Los cosméticos tuvieron funciones estéticas, sociales, medicinales y religiosas diferenciables.",
-              "Muy sólido: convergencia de testimonios materiales y literarios.",
-              "No se asignan todas las funciones a cada objeto."
-            ],
-            [
-              "El maquillaje ocular fue exclusivamente femenino en todas las culturas antiguas.",
-              "Insuficiente: contradicho por la documentación egipcia; indicios asirios complementarios.",
-              "No equivale a demostrar identidad de usos entre sexos o sociedades."
-            ],
-            [
-              "Todo recipiente de cosméticos encontrado en una tumba o templo implica un uso ritual.",
-              "Insuficiente: la procedencia no determina la finalidad de cada aplicación.",
-              "Debe distinguirse contexto arqueológico, iconografía y uso."
-            ],
-            [
-              "La existencia histórica del maquillaje determina su licitud cristiana.",
-              "Insuficiente: descripción histórica no equivale a norma bíblica.",
-              "Se mantiene la evaluación exegética y normativa."
-            ]
-          ]
-        },
-        {
-          "kind": "table",
-          "label": "Evaluación de las evidencias apostólicas",
-          "headers": [
-            "Proposición",
-            "Respaldo",
-            "Límite"
-          ],
-          "rows": [
-            [
-              "La modestia, el decoro y el dominio propio son exigencias cristianas.",
-              "Muy sólido · mandato expreso.",
-              "No se circunscriben al aspecto físico."
-            ],
-            [
-              "El Nuevo Testamento contiene restricciones reales sobre adornos exteriores.",
-              "Muy sólido · negación explícita.",
-              "Su alcance universal literal respecto de todos los elementos exige interpretación."
-            ],
-            [
-              "1 Timoteo 2:9 o 1 Pedro 3:3 menciona expresamente maquillaje.",
-              "Insuficiente · no aparece en la enumeración.",
-              "La aplicación es inferida, no prohibición léxica directa."
-            ],
-            [
-              "Toda apariencia exterior es irrelevante porque solo importa el corazón.",
-              "Insuficiente · contradice las exhortaciones sobre presentación y conducta.",
-              "La prioridad interior no elimina la responsabilidad exterior."
-            ],
-            [
-              "Todo maquillaje es permitido o todo maquillaje es pecado.",
-              "Insuficiente · no se demuestra ninguna generalización.",
-              "La aplicación debe considerar los mandatos, restricciones y principios pertinentes."
-            ],
-            [
-              "Los criterios de dominio propio y conducta se aplican a ambos sexos.",
-              "Muy sólido · convergencia normativa.",
-              "No autoriza inferir la intención, identidad o condición espiritual a partir del aspecto."
-            ]
-          ]
-        },
-        {
-          "kind": "table",
-          "label": "Evaluación de las aplicaciones contemporáneas",
-          "headers": [
-            "Proposición",
-            "Respaldo",
-            "Reserva"
-          ],
-          "rows": [
-            [
-              "Los cosméticos tienen usos estéticos y funcionales distintos.",
-              "Muy sólido: documentación técnica y dermatológica.",
-              "No demuestra licitud cristiana por sí sola."
-            ],
-            [
-              "El maquillaje es universalmente exclusivo de mujeres.",
-              "Insuficiente: evidencia histórica y contemporánea contraria.",
-              "No implica que toda convención sea idéntica ni que toda práctica sea permitida."
-            ],
-            [
-              "Deuteronomio 22:5 o 1 Corintios 11 prohíben expresamente los cosméticos masculinos.",
-              "Insuficiente: no mencionan cosméticos.",
-              "Una aplicación inferida exige fundamentar el referente y la continuidad normativa."
-            ],
-            [
-              "Decoro, dominio propio, veracidad y rechazo de idolatría orientan el uso.",
-              "Muy sólido para los mandatos; sólido para aplicación condicionada.",
-              "No constituyen un catálogo de colores, técnicas o cantidades."
-            ],
-            [
-              "Toda persona maquillada es vanidosa, inmoral o engañosa.",
-              "Insuficiente: generalización no sustentada.",
-              "No se atribuyen motivaciones o condición espiritual por apariencia."
-            ]
-          ]
-        },
-        {
-          "kind": "table",
-          "label": "Evaluación de las posiciones doctrinales",
-          "headers": [
-            "Proposición",
-            "Respaldo",
-            "Límite"
-          ],
-          "rows": [
-            [
-              "Los mandatos bíblicos de modestia y dominio propio obligan a los cristianos.",
-              "Muy sólido · mandato expreso.",
-              "No se identifican con una sola lista denominacional de cosméticos."
-            ],
-            [
-              "La abstención de maquillaje está documentada como norma ministerial en UPCI.",
-              "Muy sólido · constatación documental.",
-              "No equivale a una prohibición bíblica expresa ni representa a todos los pentecostales."
-            ],
-            [
-              "El Manual adventista de 2025 prohíbe todos los cosméticos.",
-              "Insuficiente · contradice la calificación del texto.",
-              "El manual exige evitar los incompatibles con modestia y buen gusto."
-            ],
-            [
-              "Los relatos y las imágenes apocalípticas prueban una prohibición universal del maquillaje.",
-              "Insuficiente · extensión no demostrada.",
-              "Los contextos identifican conductas y símbolos; no todos sus elementos son mandatos."
-            ],
-            [
-              "El maquillaje masculino es universalmente pecado por la sola diferencia cultural.",
-              "Insuficiente · aplicación no demostrada.",
-              "Se mantiene la obligación de examinar diferenciación, conducta y contexto."
-            ],
-            [
-              "La libertad de conciencia autoriza cualquier uso.",
-              "Insuficiente · desconoce límites normativos.",
-              "La conciencia no neutraliza la idolatría, mentira ni conductas contrarias a los mandatos."
-            ],
-            [
-              "La aplicación condicionada permite discernir sin imponer mandatos no demostrados.",
-              "Sólido · convergencia hermenéutica.",
-              "No es permiso explícito universal; la integración definitiva queda pendiente."
-            ]
-          ]
-        },
-        {
-          "kind": "table",
-          "label": "Valoración final de las proposiciones",
-          "headers": [
-            "Proposición",
-            "Naturaleza de la evidencia",
-            "Respaldo y alcance"
-          ],
-          "rows": [
-            [
-              "El decoro, la modestia, el dominio propio y la conducta piadosa son exigencias cristianas.",
-              "Mandatos expresos",
-              "Muy sólido (5/5). No equivalen a un catálogo cosmético."
-            ],
-            [
-              "La idolatría, la mentira, la soberbia y la parcialidad son censuradas.",
-              "Prohibiciones expresas",
-              "Muy sólido (5/5). Debe acreditarse la conducta, no presumirla por la apariencia."
-            ],
-            [
-              "El Nuevo Testamento restringe formas enumeradas de adorno exterior.",
-              "Restricción expresa",
-              "Muy sólido (5/5) para la existencia de la restricción; su extensión a cosméticos requiere interpretación."
-            ],
-            [
-              "Todo maquillaje constituye pecado por el solo hecho de aplicarlo.",
-              "Prohibición inferida no demostrada",
-              "Insuficiente (1/5). Los relatos negativos no establecen una norma universal."
-            ],
-            [
-              "Todo maquillaje masculino constituye pecado por el sexo del usuario.",
-              "Prohibición inferida no demostrada",
-              "Insuficiente (1/5). No se identifica un cosmético específico en Deuteronomio 22:5 o 1 Corintios 11."
-            ],
-            [
-              "El maquillaje está expresamente permitido sin condiciones.",
-              "Permiso expreso no demostrado",
-              "Insuficiente (1/5). La ausencia de mención no equivale a autorización absoluta."
-            ],
-            [
-              "El uso de maquillaje puede ser compatible con la conducta cristiana bajo los mandatos pertinentes.",
-              "Aplicación condicionada e inferencia de libertad",
-              "Sólido (4/5). No es un permiso textual y absoluto; depende del caso."
-            ],
-            [
-              "El uso o la abstención permiten determinar la salvación de una persona.",
-              "Inferencia no sustentada",
-              "Insuficiente (1/5). No se establece tal criterio en los pasajes examinados."
-            ]
-          ]
-        }
-      ],
-      "conclusions": [
-        {
-          "kind": "text",
-          "label": "Hallazgo inicial",
-          "text": "Los primeros ocho versículos distinguen pigmentación ocular, tratamiento de belleza, unción y un nombre propio. No contienen un mandato universal acerca del maquillaje. Este hallazgo se integra con el análisis contextual y apostólico."
-        },
-        {
-          "kind": "text",
-          "label": "Hallazgo del análisis contextual",
-          "text": "Los relatos de Jezabel y las imágenes proféticas no fundamentan una prohibición universal de la pintura ocular. Su función narrativa o simbólica puede ser negativa cuando acompaña una conducta censurada. La intención concreta de Jezabel sigue discutida."
-        },
-        {
-          "kind": "text",
-          "label": "Hallazgo histórico y cultural",
-          "text": "La evidencia revisada distingue funciones estéticas, sociales, medicinales y religiosas, y documenta convenciones variables. No se atribuye a todo maquillaje una motivación religiosa, seductora o exclusivamente femenina. La evidencia histórica contextualiza, pero no determina por sí sola la norma cristiana."
-        },
-        {
-          "kind": "text",
-          "label": "Hallazgo de las enseñanzas apostólicas",
-          "text": "La prioridad del carácter no elimina las exigencias exteriores. 1 Timoteo y 1 Pedro contienen restricciones reales que no mencionan cosméticos expresamente. Santiago rechaza la parcialidad, y dominio propio, contentamiento, edificación y discernimiento orientan a ambos sexos. No se deduce un permiso ni una prohibición universal de todos los cosméticos."
-        },
-        {
-          "kind": "text",
-          "label": "Hallazgo de la aplicación contemporánea",
-          "text": "La documentación distingue finalidades estéticas, funcionales, profesionales y sociales. Deuteronomio 22:5 y 1 Corintios 11:2-16 requieren una aplicación hermenéutica a la presentación contemporánea. No se demuestra una prohibición universal por sexo ni un permiso incondicional; se preserva la evaluación de conducta, cultura y conciencia."
-        },
-        {
-          "kind": "text",
-          "label": "Hallazgo de la contrastación confesional",
-          "text": "Las interpretaciones confesionales se distinguen de los mandatos expresos y se someten al examen bíblico. La abstención puede ser una convicción legítima o un compromiso eclesial; no se ha demostrado que constituya condición universal de salvación. La libertad cristiana no autoriza cualquier conducta."
-        },
-        {
-          "kind": "table",
-          "label": "Integración de los fundamentos de la investigación",
-          "headers": [
-            "Fundamento",
-            "Hallazgo",
-            "Límite"
-          ],
-          "rows": [
-            [
-              "Lingüístico",
-              "La pintura ocular se distingue de unción, tratamientos corporales y adornos.",
-              "El significado de una palabra no determina por sí solo la moralidad de cada empleo."
-            ],
-            [
-              "Exegético",
-              "2 Reyes 9, Jeremías 4 y Ezequiel 23 sitúan el arreglo en contextos específicos de juicio o infidelidad.",
-              "No se establece que el cosmético sea causa autónoma del juicio ni se determina inequívocamente la intención de Jezabel."
-            ],
-            [
-              "Histórico",
-              "Los cosméticos tuvieron funciones diversas y usos masculinos y femeninos documentados.",
-              "No se infiere una norma bíblica a partir de su antigüedad o prevalencia."
-            ],
-            [
-              "Neotestamentario",
-              "1 Timoteo 2:9-10 y 1 Pedro 3:3-4 contienen restricciones del adorno y prioridad de buenas obras y carácter.",
-              "No se omiten las negaciones ni se añaden cosméticos a la lista como si estuvieran escritos."
-            ],
-            [
-              "Hermenéutico y contemporáneo",
-              "Deuteronomio 22:5 y 1 Corintios 11:2-16 requieren justificar su aplicación; Romanos 14 orienta por analogía en asuntos no expresamente prohibidos.",
-              "Ni la cultura ni la conciencia desplazan un mandato divino."
-            ],
-            [
-              "Confesional",
-              "Las normas eclesiales restrictivas y las posiciones condicionadas poseen diferente naturaleza y alcance.",
-              "La autoridad de una tradición no demuestra por sí sola una obligación universal."
-            ]
-          ]
-        },
-        {
-          "kind": "text",
-          "label": "Conclusión definitiva",
-          "text": "No se demuestra bíblicamente que maquillarse sea pecado por el solo hecho de aplicar un cosmético, tanto en varones como en mujeres. Los relatos sobre pintura ocular y las imágenes proféticas censuran conductas concretas; no establecen una prohibición autónoma de los pigmentos. El Nuevo Testamento exige modestia, decoro, dominio propio y buenas obras, y restringe determinadas formas de adorno exterior. Deuteronomio 22:5 y 1 Corintios 11:2-16 plantean cuestiones de diferenciación y presentación, pero no mencionan cosméticos. Por tanto, el maquillaje puede ser compatible con la conducta cristiana cuando su uso no contradice un mandato bíblico y se realiza con una finalidad y una presentación responsables. Esta es una aplicación condicionada de los principios bíblicos, no una autorización textual e ilimitada de todos los productos, estilos o contextos. La idolatría, la soberbia, el engaño y otras conductas contrarias a las Escrituras siguen siendo censurables. La apariencia por sí sola no acredita la intención, la orientación sexual, la identidad, la fidelidad a Dios ni la salvación de una persona."
-        },
-        {
-          "kind": "text",
-          "label": "Límites interpretativos que permanecen",
-          "text": "La investigación no establece una cantidad, color, técnica, precio o producto universalmente prohibidos o permitidos. Tampoco determina de modo inequívoco la motivación de Jezabel ni resuelve todas las controversias sobre la cubierta de la cabeza en 1 Corintios 11 o la continuidad de cada precepto mosaico. No corresponde juzgar la salvación por la sola presentación personal. Las reservas documentales se explicitan en las fuentes; el cierre editorial no equivale a haber agotado la discusión exegética."
-        }
-      ],
-      "sources": [
-        {
-          "kind": "links",
-          "label": "Fuentes textuales y léxicas",
-          "items": [
-            {
-              "title": "Reina-Valera 1909, edición pública",
-              "url": "https://github.com/BibleAquifer/ReinaValera1909"
-            },
-            {
-              "title": "Reina-Valera 1909, capítulos",
-              "url": "https://ebible.org/spaRV1909/"
-            },
-            {
-              "title": "BDB y Strong: pûḵ",
-              "url": "https://biblehub.com/strongs/hebrew/6320.htm"
-            },
-            {
-              "title": "Concordancia de pintura ocular",
-              "url": "https://www.biblehub.com/concordance/p/paint.htm"
-            },
-            {
-              "title": "BDB y Strong: tamrûq",
-              "url": "https://biblehub.com/strongs/hebrew/8562.htm"
-            },
-            {
-              "title": "BDB y Strong: Queren-hapuc",
-              "url": "https://biblehub.com/hebrew/7163.htm"
-            },
-            {
-              "title": "NET: 2 Reyes 9, contexto y notas",
-              "url": "https://study.bible.org/byverse/2%2BKings%2B9"
-            }
-          ]
-        },
-        {
-          "kind": "text",
-          "label": "Alcance de las fuentes",
-          "text": "La documentación incluye lectura pública selectiva y contraste léxico. No equivale a un cotejo exhaustivo de las ediciones originales, traducciones y recursos privados de la biblioteca."
-        },
-        {
-          "kind": "links",
-          "label": "Fuentes de contraste exegético y textual",
-          "items": [
-            {
-              "title": "Westminster Leningrad Codex: 2 Reyes 9:30",
-              "url": "https://www.openbible.com/text/2_kings/9-30.htm"
-            },
-            {
-              "title": "Análisis hebreo de Jeremías 4:30",
-              "url": "https://biblehub.com/text/jeremiah/4-30.htm"
-            },
-            {
-              "title": "Westminster Leningrad Codex: Ezequiel 23:40",
-              "url": "https://www.openbible.com/text/ezekiel/23-40.htm"
-            },
-            {
-              "title": "BDB: pintura ocular (H3583)",
-              "url": "https://www.studylight.org/lexicons/eng/hebrew/3583.html"
-            },
-            {
-              "title": "NET: nota de 2 Reyes 9:30",
-              "url": "https://classic.net.bible.org/verse.php?book=2ki&chapter=9&verse=30"
-            },
-            {
-              "title": "Guzik: comentario de 2 Reyes 9",
-              "url": "https://enduringword.com/bible-commentary/es/2-kings-9/"
-            },
-            {
-              "title": "NET: Jeremías 4:30",
-              "url": "https://classic.net.bible.org/verse.php?book=Jer&chapter=4&theme=wiki&verse=30"
-            },
-            {
-              "title": "Translation commentary on Jeremiah 4:30",
-              "url": "https://tips.translation.bible/es/story/translation-commentary-on-jeremiah-430/"
-            },
-            {
-              "title": "Utley: comentario de Ezequiel 23",
-              "url": "https://bible.org/seriespage/ezekiel-23"
-            }
-          ]
-        },
-        {
-          "kind": "links",
-          "label": "Fuentes históricas y arqueológicas",
-          "items": [
-            {
-              "title": "1. Met — Kohl Tube and Applicator, 30.8.150",
-              "url": "https://www.metmuseum.org/art/collection/search/554687"
-            },
-            {
-              "title": "2. Met — Cosmetic container decorated with a pair of Bes-images",
-              "url": "https://www.metmuseum.org/art/collection/search/543963"
-            },
-            {
-              "title": "3. Met — Kohl Jar of Sithathoryunet",
-              "url": "https://www.metmuseum.org/art/collection/search/543979"
-            },
-            {
-              "title": "4. Amicone et al. — Eye makeup in Northwestern Iran at the time of the Assyrian Empire, Archaeometry, doi:10.1111/arcm.13097",
-              "url": "https://onlinelibrary.wiley.com/doi/10.1111/arcm.13097"
-            },
-            {
-              "title": "5. Met — Shell engraved with winged female deity, 1999.81",
-              "url": "https://www.metmuseum.org/art/collection/search/327548"
-            },
-            {
-              "title": "6. Borowski — Three Cosmetic Palettes from Tell Halif",
-              "url": "https://www.academia.edu/128011183/Three_Cosmetic_Palettes_from_Tell_Halif"
-            },
-            {
-              "title": "7. ACOR — Cosmetic Adornment during the Iron Age in the Southern Levant (2020)",
-              "url": "https://publications.acorjordan.org/2020/04/30/cosmetic-adornment-during-the-iron-age-in-the-southern-levant/"
-            },
-            {
-              "title": "8. Israel Museum — Perfumes and Cosmetics of the Ancient World",
-              "url": "https://www.imj.org.il/en/exhibitions/perfumes-and-cosmetics-ancient-world"
-            },
-            {
-              "title": "9. Israel Museum — Adornment",
-              "url": "https://www.imj.org.il/en/exhibitions/adornment"
-            },
-            {
-              "title": "10. Oxford Classical Dictionary — Cosmetics (2015)",
-              "url": "https://doi.org/10.1093/acrefore/9780199381135.013.1898"
-            },
-            {
-              "title": "11. Open University — Health and wellbeing in the ancient world, 3.1",
-              "url": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=65952&section=3.1"
-            },
-            {
-              "title": "12. Ovidio — Medicamina faciei femineae, Perseus",
-              "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AlatinLit%3Aphi0959.phi003.perseus-lat2/"
-            },
-            {
-              "title": "13. Ursin, Borelli y Steger (2020) — Dermatology in Ancient Rome, doi:10.1111/jocd.13151",
-              "url": "https://pubmed.ncbi.nlm.nih.gov/31541566/"
-            },
-            {
-              "title": "14. Evershed et al. (2004) — Formulation of a Roman cosmetic, Nature 432, 35-36",
-              "url": "https://www.nature.com/articles/432035a"
-            },
-            {
-              "title": "15. London Museum — Tin alloy canister LLS02[12855]<3014>",
-              "url": "https://www.londonmuseum.org.uk/collections/v/object-727368/tin-tin-alloy-canister/"
-            },
-            {
-              "title": "16. Hanson (2021) — Cosmetics in Daily Life of the Ancient Mediterranean, pp. 123-138",
-              "url": "https://doi.org/10.1093/oso/9780190937638.003.0008"
-            }
-          ]
-        },
-        {
-          "kind": "text",
-          "label": "Límites de la documentación histórica",
-          "text": "Se consultaron registros museográficos, resultados publicados, extractos y resúmenes académicos. La consulta de Borowski se limita al extracto disponible; Hanson y Ursin et al. se consultan por sus resúmenes. Las fuentes literarias grecorromanas se contextualizan mediante el material de Open University y la referencia textual de Ovidio, no mediante una edición crítica exhaustiva. No se dispone de datos representativos sobre la prevalencia por sexo, región, periodo o grupo social. No se efectuó cotejo independiente de los recursos privados."
-        },
-        {
-          "kind": "links",
-          "label": "Fuentes del análisis neotestamentario",
-          "items": [
-            {
-              "title": "1 Timoteo 2:9 · texto griego comparado",
-              "url": "https://biblehub.com/text/1_timothy/2-9.htm"
-            },
-            {
-              "title": "1 Timoteo 2:9 · análisis léxico",
-              "url": "https://biblehub.com/lexicon/1_timothy/2-9.htm"
-            },
-            {
-              "title": "1 Timoteo 2 · interlineal público",
-              "url": "https://biblehub.com/interlinear/1_timothy/2.htm"
-            },
-            {
-              "title": "1 Pedro 3:3 · interlineal público",
-              "url": "https://biblehub.com/interlinear/1_peter/3-3.htm"
-            },
-            {
-              "title": "1 Pedro 3:4 · texto griego",
-              "url": "https://biblehub.com/text/1_peter/3-4.htm"
-            },
-            {
-              "title": "1 Pedro 3:3 · análisis léxico",
-              "url": "https://biblehub.com/lexicon/1_peter/3-3.htm"
-            },
-            {
-              "title": "1 Pedro 3:4 · análisis léxico",
-              "url": "https://biblehub.com/lexicon/1_peter/3-4.htm"
-            },
-            {
-              "title": "NET Bible · 1 Pedro 3:3 y notas de traducción",
-              "url": "https://classic.net.bible.org/verse.php?book=1Pe&chapter=3&verse=3"
-            },
-            {
-              "title": "Santiago 2:2 · texto griego",
-              "url": "https://biblehub.com/text/james/2-2.htm"
-            },
-            {
-              "title": "Santiago 2:2 · análisis léxico",
-              "url": "https://biblehub.com/lexicon/james/2-2.htm"
-            },
-            {
-              "title": "Tito 2:12 · texto griego",
-              "url": "https://biblehub.com/text/titus/2-12.htm"
-            },
-            {
-              "title": "Tito 2:12 · léxico",
-              "url": "https://biblehub.com/lexicon/titus/2-12.htm"
-            },
-            {
-              "title": "Alicia J. Batten (2009) · Neither Gold nor Braided Hair, New Testament Studies 55(4), 484-501 · resumen editorial",
-              "url": "https://doi.org/10.1017/S0028688509990075"
-            },
-            {
-              "title": "Alicia J. Batten (2010) · Clothing and Adornment · resumen editorial",
-              "url": "https://doi.org/10.1177/0146107910375547"
-            }
-          ]
-        },
-        {
-          "kind": "text",
-          "label": "Alcance del contraste textual",
-          "text": "Se transcribieron los pasajes completos desde la edición pública Reina-Valera 1909 de BibleAquifer. El cotejo griego y léxico fue selectivo, mediante interlineales y textos paralelos públicos. Los trabajos de Batten se utilizaron por sus resúmenes disponibles; no se afirma revisión exhaustiva de manuscritos ni cotejo de la biblioteca privada."
-        },
-        {
-          "kind": "links",
-          "label": "Fuentes de la aplicación contemporánea",
-          "items": [
-            {
-              "title": "FDA · Makeup",
-              "url": "https://www.fda.gov/cosmetics/cosmetic-products/makeup"
-            },
-            {
-              "title": "FDA · Cosmetics Labeling Guide",
-              "url": "https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide"
-            },
-            {
-              "title": "British Association of Dermatologists · Skin camouflage",
-              "url": "https://www.bad.org.uk/pils/skin-camouflage"
-            },
-            {
-              "title": "American Academy of Dermatology · Vitiligo: Diagnosis and treatment",
-              "url": "https://www.aad.org/public/diseases/a-z/vitiligo-treatment"
-            },
-            {
-              "title": "DermNet · Cosmetic camouflage",
-              "url": "https://dermnetnz.org/topics/cosmetic-camouflage"
-            },
-            {
-              "title": "Batres y Robinson (2022) · Makeup increases attractiveness in male faces, PLOS ONE 17(11), e0275662",
-              "url": "https://doi.org/10.1371/journal.pone.0275662"
-            },
-            {
-              "title": "Jung (2023) · Men Who Wear Make-up: Young Korean Men’s Masculinity Management in the Neoliberal Korea · resumen",
-              "url": "https://doi.org/10.1177/08969205231160295"
-            },
-            {
-              "title": "Women’s non-traditional gender role attitudes and acceptance of men’s color makeup in South Korea (2022) · resumen",
-              "url": "https://doi.org/10.1080/09589236.2022.2032624"
-            },
-            {
-              "title": "Routledge · Stage Makeup, 12th edition · descripción editorial",
-              "url": "https://www.routledge.com/Stage-Makeup/Corson-Jaen-Glavan-Norcross/p/book/9781032659138"
-            },
-            {
-              "title": "Deuteronomio 22:5 · análisis hebreo",
-              "url": "https://biblehub.com/text/deuteronomy/22-5.htm"
-            },
-            {
-              "title": "NET Bible · Deuteronomio 22:5, nota",
-              "url": "https://classic.net.bible.org/verse.php?book=Deu&chapter=22&theme=false&verse=5"
-            },
-            {
-              "title": "NET Bible · 1 Corintios 11, notas",
-              "url": "https://classic.net.bible.org/bible.php?book=1Co&chapter=11"
-            },
-            {
-              "title": "Massey (2007) · The Meaning of κατακαλυπτω and κατα κεϕαλης εχων in 1 Corinthians 11.2–16 · resumen",
-              "url": "https://doi.org/10.1017/S0028688507000252"
-            },
-            {
-              "title": "Callon (2024) · Authority Over Whose Head? · Harvard Theological Review",
-              "url": "https://www.cambridge.org/core/journals/harvard-theological-review/article/authority-over-whose-head-did-paul-instruct-wives-or-all-women-to-cover-their-heads-1-corinthians-11216/5D602D820F9CA0E6C55906BDF68466ED"
-            },
-            {
-              "title": "Reina-Valera 1909 · Romanos 14",
-              "url": "https://ebible.org/spaRV1909/ROM14.htm"
-            },
-            {
-              "title": "Estudio relacionado: vestimenta y pantalones en mujeres",
-              "url": "../sn-002/"
-            },
-            {
-              "title": "Estudio relacionado: aretes en varones y mujeres",
-              "url": "../sn-003/"
-            }
-          ]
-        },
-        {
-          "kind": "text",
-          "label": "Límites de la documentación contemporánea",
-          "text": "La FDA se utiliza únicamente para delimitar la categoría de productos en su contexto estadounidense, no como norma peruana. Las fuentes dermatológicas ilustran usos de camuflaje, no prescriben tratamientos ni justifican una norma moral. Se consultaron los resúmenes de Jung, el estudio de aceptación de maquillaje masculino y Massey, y la descripción editorial de Stage Makeup. No se dispone de datos representativos de Perú o Ucayali. No se efectuó cotejo independiente de los recursos privados."
-        },
-        {
-          "kind": "links",
-          "label": "Fuentes de contrastación doctrinal y confesional",
-          "items": [
-            {
-              "title": "1. UPCI · Holiness, Holiness and Make-Up, p. 3",
-              "url": "https://upci.org/wp-content/uploads/2022/10/Holiness.pdf#page=3"
-            },
-            {
-              "title": "2. UPCI · Ministerial Code of Ethics, pp. 9-10, documento de 2026",
-              "url": "https://upci.org/wp-content/uploads/2026/03/Ministerial-Code-of-Ethics.pdf#page=10"
-            },
-            {
-              "title": "3. General Conference of Seventh-day Adventists · Church Manual, edición 2025, p. 159",
-              "url": "https://gc.adventist.org/wp-content/uploads/2025/10/Seventh-day_Adventist_Church_Manual-2025-10-13.pdf#page=159"
-            },
-            {
-              "title": "4. Iglesia Adventista · creencia fundamental 22, conducta cristiana",
-              "url": "https://adventist.org/beliefs/official/christian-behavior"
-            },
-            {
-              "title": "5. United Church of God · Does the Bible teach it is wrong for women to wear makeup? (2010)",
-              "url": "https://www.ucg.org/learn/bible-questions-and-answers/does-bible-teach-it-wrong-women-wear-makeup"
-            },
-            {
-              "title": "6. Orthodox Presbyterian Church · Westminster Confession of Faith, capítulos 1 y 20",
-              "url": "https://www.opc.org/wcf.html"
-            },
-            {
-              "title": "7. Catecismo de la Iglesia Católica · 2521-2524",
-              "url": "https://www.vatican.va/archive/catechism_sp/p3s2c2a9_sp.html"
-            },
-            {
-              "title": "8. John Wesley · Notes on 1 Timothy, cap. 2",
-              "url": "https://wesley.nnu.edu/john-wesley/john-wesleys-notes-on-the-bible/notes-on-st-pauls-first-epistle-to-timothy/"
-            },
-            {
-              "title": "9. John Wesley · Notes on 1 Peter, cap. 3",
-              "url": "https://wesley.nnu.edu/john-wesley/john-wesleys-notes-on-the-bible/notes-on-the-first-epistle-general-of-st-peter/"
-            },
-            {
-              "title": "10. Samuele Bacchiocchi · What Shall I Wear?, Dialogue",
-              "url": "https://dialogue.adventist.org/129/what-shall-i-wear"
-            },
-            {
-              "title": "11. GotQuestions · ¿Pueden las mujeres cristianas usar maquillaje o joyería?",
-              "url": "https://www.gotquestions.org/espanol/maquillaje-joyeria.html"
-            }
-          ]
-        },
-        {
-          "kind": "text",
-          "label": "Límites de la documentación confesional",
-          "text": "Selección intencional de once documentos y comentarios, no censo de denominaciones ni de iglesias locales. Se contrastó el texto de la edición inglesa del Manual adventista de 2025 y la página de maquillaje del documento UPCI; el código ministerial se verificó por texto extraído y la imagen de la página 9, no por imagen de la página 10. No se presume que todas las congregaciones apliquen normas idénticas ni que una orientación dirigida a mujeres se extienda expresamente a varones. No se efectuó cotejo de la biblioteca privada."
-        },
-        {
-          "kind": "text",
-          "label": "Alcance del cierre",
-          "text": "La conclusión integra los testimonios bíblicos y las fuentes históricas, lingüísticas y confesionales consignadas. Las 74 referencias documentales son una selección, no un inventario exhaustivo de publicaciones o confesiones. Algunos estudios se consultaron mediante resúmenes, extractos o descripciones editoriales. No se dispone de información representativa para Perú o Ucayali ni se realizó cotejo independiente de los recursos privados. Estas limitaciones no deben confundirse con una demostración de que todo caso contemporáneo ha sido resuelto."
-        }
-      ],
-      "hermeneutics": [
-        {
-          "kind": "table",
-          "label": "Distinción entre descripción, símbolo y norma",
-          "headers": [
-            "Texto",
-            "Valoración explícita",
-            "Inferencia admisible y límite"
-          ],
-          "rows": [
-            [
-              "2 Reyes 9:30 en 9:7-10,22,31-37",
-              "El juicio se relaciona con la sangre derramada y la conducta imputada a Jezabel.",
-              "El arreglo puede contribuir a la caracterización literaria; no se establece una prohibición de la pintura ocular."
-            ],
-            [
-              "Jeremías 4:30 en 4:14,27-31",
-              "El embellecimiento de la ciudad es vano y sus amantes buscan su vida.",
-              "La apariencia no resuelve la infidelidad ni sustituye el arrepentimiento; no se prohíbe el pigmento por sí mismo."
-            ],
-            [
-              "Ezequiel 23:40 en 23:1-4,36-49",
-              "Se reprueba la infidelidad, la idolatría, la violencia y la profanación.",
-              "El arreglo participa en una escena reprochada; no se deriva una condena de toda higiene o adorno."
-            ]
-          ]
-        },
-        {
-          "kind": "text",
-          "label": "Alcance normativo",
-          "text": "Una prohibición universal requiere un mandato, una inferencia necesaria o una convergencia normativa suficiente. Los tres textos de pintura ocular permiten identificar contextos moralmente negativos, pero no atribuir a todo uso de cosméticos la misma intención. Tampoco autorizan por sí solos cualquier práctica. El examen apostólico y contemporáneo permite una aplicación condicionada, sin transformar una inferencia en un mandato textual."
-        },
-        {
-          "kind": "text",
-          "label": "La historia como apoyo contextual, no como norma",
-          "text": "La existencia de cosméticos en distintos pueblos no autoriza ni prohíbe su uso cristiano. Un recipiente con imágenes religiosas acredita una asociación iconográfica concreta, no la idolatría de cualquier práctica estética. La valoración normativa se fundamenta en las Escrituras, incluidos los pasajes apostólicos sobre modestia, carácter, lujo y dominio propio."
-        },
-        {
-          "kind": "table",
-          "label": "Aplicación hermenéutica al maquillaje",
-          "headers": [
-            "Naturaleza",
-            "Fundamento",
-            "Alcance y reserva"
-          ],
-          "rows": [
-            [
-              "Mandato expreso",
-              "1 Timoteo 2:9-10; Tito 2:11-14; Gálatas 5:22-23",
-              "Decoro, pudor, dominio propio, buenas obras y conducta piadosa. No son optativos."
-            ],
-            [
-              "Restricción expresa",
-              "1 Timoteo 2:9; 1 Pedro 3:3-4",
-              "Se restringen los adornos enumerados; el alcance concreto exige interpretar la sintaxis y los destinatarios. No aparece una prohibición textual de cosméticos."
-            ],
-            [
-              "Prohibición expresa de parcialidad",
-              "Santiago 2:1-4,8-9",
-              "No discriminar por la apariencia o por la riqueza. No equivale a autorizar toda forma de adorno."
-            ],
-            [
-              "Aplicación condicionada",
-              "Romanos 12:1-2; 1 Corintios 10:23-24,31-33; 1 Timoteo 6:6-10",
-              "Evaluar finalidad, moderación, responsabilidad y efecto en otros. El contexto de 1 Corintios es alimentario; el traslado es analógico."
-            ],
-            [
-              "Cuestión no resuelta explícitamente",
-              "Cosméticos contemporáneos",
-              "No se establece una cantidad, color, producto o técnica universalmente prohibidos o permitidos. Tampoco la ausencia de una mención equivale a permiso absoluto."
-            ]
-          ]
-        },
-        {
-          "kind": "table",
-          "label": "Discernimiento de situaciones contemporáneas",
-          "headers": [
-            "Situación",
-            "Valoración bíblica provisional",
-            "Límite"
-          ],
-          "rows": [
-            [
-              "Mujer que usa base, rubor o labial en su vida cotidiana",
-              "No se demuestra pecado por la sola aplicación; considerar decoro, dominio propio y motivación (1 Timoteo 2:9-10).",
-              "No se establece un color o cantidad universal ni se presume ostentación."
-            ],
-            [
-              "Varón que usa corrector, base o maquillaje de color",
-              "No se demuestra una prohibición universal por el sexo del usuario; examinar las circunstancias, el significado cultural y la pertinencia de Deuteronomio 22:5 y 1 Corintios 11:2-16.",
-              "No se infiere orientación sexual, identidad o carácter por la apariencia. No se elimina la cuestión de diferenciación bíblica."
-            ],
-            [
-              "Persona que usa camuflaje para cicatrices o vitíligo",
-              "Finalidad funcional compatible, en principio, con cuidado y presentación; no es una excepción expresamente legislada por la Biblia.",
-              "No hay deber de ocultar la piel ni de usar un producto. La persona conserva su dignidad."
-            ],
-            [
-              "Maquillaje profesional, teatral o audiovisual",
-              "Evaluar el contenido representado, la honestidad y la responsabilidad, sin equiparar actuación conocida a engaño.",
-              "El oficio por sí solo no autoriza toda conducta."
-            ],
-            [
-              "Consumo que perjudica obligaciones familiares o responde a afán de exhibir riqueza",
-              "Discernimiento a la luz de contentamiento y dominio propio (1 Timoteo 6:6-10; Gálatas 5:22-23).",
-              "No se impone un precio máximo bíblico ni se diagnostica codicia por una imagen."
-            ],
-            [
-              "Uso vinculado deliberadamente a idolatría, engaño perjudicial o conducta contraria a un mandato",
-              "La conducta censurada debe rechazarse; el producto no neutraliza el fin ilícito.",
-              "No se atribuye esa intención sin evidencia."
-            ],
-            [
-              "Abstención por convicción personal o acuerdo comunitario",
-              "Puede ser una decisión legítima; Romanos 14 orienta el respeto mutuo en asuntos discutibles.",
-              "La abstención no es por sí sola un criterio de salvación; una política comunitaria no equivale automáticamente a mandato universal."
-            ]
-          ]
-        },
-        {
-          "kind": "text",
-          "label": "Criterio de aplicación",
-          "text": "La valoración no depende únicamente de la visibilidad del maquillaje ni del sexo de la persona. Se examinan la práctica concreta, la finalidad, la responsabilidad, el dominio propio, el contexto, las restricciones bíblicas pertinentes y la conciencia. No se convierte toda diferencia cultural en pecado ni toda aceptación social en permiso. Esta aplicación integra el contraste confesional y permanece subordinada a los mandatos bíblicos."
-        },
-        {
-          "kind": "table",
-          "label": "Distinción de niveles normativos bajo Sola Scriptura",
-          "headers": [
-            "Nivel",
-            "Ejemplo",
-            "Aplicación"
-          ],
-          "rows": [
-            [
-              "Mandato y prohibición expresos",
-              "Modestia, dominio propio, rechazo de idolatría, soberbia, mentira y parcialidad.",
-              "Obligan en su alcance textual; no deben diluirse en preferencias culturales."
-            ],
-            [
-              "Restricción expresa del adorno",
-              "1 Timoteo 2:9; 1 Pedro 3:3-4.",
-              "Reconocer la negación y determinar su alcance antes de extenderla a cosméticos no enumerados."
-            ],
-            [
-              "Inferencia o aplicación condicionada",
-              "Evaluación de maquillaje en ambos sexos a la luz de la conducta y el contexto.",
-              "Debe explicitar su razonamiento y sus límites; no presentarse como prohibición o permiso textual."
-            ],
-            [
-              "Convicción de conciencia o disciplina de comunidad",
-              "Abstenerse o adoptar acuerdos de presentación ministerial.",
-              "Distinguir la obligación asumida de un mandato universal; respetar Romanos 14 sin relativizar el pecado expreso."
-            ]
-          ]
-        },
-        {
-          "kind": "table",
-          "label": "Criterios de discernimiento para ambos sexos",
-          "headers": [
-            "Criterio",
-            "Fundamento",
-            "Pregunta de aplicación"
-          ],
-          "rows": [
-            [
-              "Fidelidad a Dios",
-              "Ezequiel 23:36-49; 1 Juan 2:15-17",
-              "¿El uso participa deliberadamente en una conducta contraria a Dios?"
-            ],
-            [
-              "Modestia y decoro",
-              "1 Timoteo 2:9-10; 1 Pedro 3:3-4",
-              "¿La presentación corresponde a las exigencias bíblicas y no desplaza el carácter y las buenas obras?"
-            ],
-            [
-              "Dominio propio y contentamiento",
-              "Gálatas 5:22-23; 1 Timoteo 6:6-10",
-              "¿Existe moderación y responsabilidad, sin afán de exhibir riqueza ni descuidar obligaciones?"
-            ],
-            [
-              "Diferenciación y contexto",
-              "Deuteronomio 22:5; 1 Corintios 11:2-16",
-              "¿Qué significado tiene la presentación en su contexto y qué norma bíblica resulta aplicable?"
-            ],
-            [
-              "Veracidad",
-              "Efesios 4:25",
-              "¿Existe engaño deliberado o perjudicial? El arreglo facial no constituye por sí solo mentira."
-            ],
-            [
-              "Edificación y conciencia",
-              "Romanos 14:13,19,22-23; 1 Corintios 10:23-24,31-33",
-              "¿Se actúa responsablemente ante Dios y el prójimo sin convertir preferencias en mandatos?"
-            ]
-          ]
-        },
-        {
-          "kind": "text",
-          "label": "Libertad y abstención",
-          "text": "La decisión personal de usar o no usar maquillaje debe distinguirse de la autorización o condena universal. Se respeta la abstención por conciencia y los compromisos legítimos de una comunidad, sin atribuirles automáticamente carácter de mandato divino. Romanos 14 se aplica por analogía únicamente cuando no se contraviene una obligación bíblica."
-        }
-      ],
-      "historical": [
-        {
-          "kind": "text",
-          "label": "Alcance y método histórico",
-          "text": "Se contrastan objetos arqueológicos, registros museográficos, análisis de residuos y testimonios literarios. La identificación de un recipiente como cosmético no siempre acredita su contenido; los motivos decorativos no demuestran por sí solos la intención del usuario. Los textos literarios pueden expresar ideales o críticas de un autor, no la conducta de toda una población. No se utiliza la costumbre antigua como autoridad normativa."
-        },
-        {
-          "kind": "table",
-          "label": "Egipto y antiguo Cercano Oriente",
-          "headers": [
-            "Testimonio y procedencia",
-            "Evidencia histórica",
-            "Alcance y límite"
-          ],
-          "rows": [
-            [
-              "Metropolitan Museum of Art, 30.8.150 · Egipto, ca. 1550-1300 a. C. [1]",
-              "Recipiente de fayenza con monturas de oro y aplicador de hematita; inscripción de Djehutymose, asociado al título de sumo sacerdote de Thot en Hermópolis. El catálogo documenta cosméticos y joyas en ambos sexos.",
-              "La identificación del propietario y la calidad del objeto apoyan la relación con rango social. No prueban que todos los sacerdotes se pintaran los ojos ni que cada aplicación fuera ritual."
-            ],
-            [
-              "Metropolitan Museum of Art · recipiente con imágenes de Bes, Imperio Nuevo [2]",
-              "El catálogo relaciona la iconografía protectora con creencias sobre el origen sobrenatural de enfermedades oculares.",
-              "Una finalidad protectora o religiosa particular no define todos los usos de la pintura ocular."
-            ],
-            [
-              "Metropolitan Museum of Art · recipiente de Sithathoryunet, Imperio Medio [3]",
-              "Vaso de kohl asociado al embellecimiento y a expectativas de rejuvenecimiento funerario.",
-              "El contexto funerario no demuestra que todo cosmético fuera parte de un culto."
-            ],
-            [
-              "Amicone y colaboradores, Archaeometry, Kani Koter, noroeste de Irán, Edad del Hierro III [4]",
-              "Análisis de una muestra de pintura ocular con manganeso y grafito en un conjunto funerario de élite de la periferia del ámbito asirio. El artículo cita aplicadores de tumbas reales de Kalhu y pinturas de Til-Barsip que sugieren delineado ocular masculino.",
-              "La tumba fue saqueada y los restos humanos se perdieron: no es posible verificar el sexo del propietario ni descartar más de un individuo. La iconografía sugiere, pero no cuantifica, usos masculinos."
-            ],
-            [
-              "Metropolitan Museum of Art, 1999.81 · Levante, 700-600 a. C. [5]",
-              "Concha decorada con una figura divina alada, esfinges y motivos vegetales; pertenece a un tipo de recipiente cosmético distribuido entre el Cercano Oriente y el Mediterráneo.",
-              "La iconografía y la distribución permiten estudiar intercambio y creencias. No identifican la finalidad de cada aplicación ni la identidad religiosa de cada usuario."
-            ]
-          ]
-        },
-        {
-          "kind": "table",
-          "label": "Israel, Judá y Levante meridional",
-          "headers": [
-            "Testimonio",
-            "Aporte",
-            "Límite"
-          ],
-          "rows": [
-            [
-              "Oded Borowski, Three Cosmetic Palettes from Tell Halif [6]",
-              "Tres objetos de la Edad del Hierro; sus formas son compatibles con la preparación de pigmentos o ungüentos. Se relacionan con redes comerciales del Levante.",
-              "El posible uso medicinal alternativo impide afirmar que cada paleta sirviera exclusivamente para maquillaje."
-            ],
-            [
-              "ACOR, Cosmetic Adornment during the Iron Age in the Southern Levant (2020) [7]",
-              "Análisis preliminares en objetos de Tall al-‘Umayri y otros sitios jordanos documentan residuos minerales y orgánicos compatibles con preparaciones cosméticas.",
-              "Los resultados son preliminares y locales; los residuos no identifican el sexo ni la motivación de quienes los utilizaron."
-            ],
-            [
-              "Museo de Israel, Perfumes and Cosmetics of the Ancient World; Adornment [8, 9]",
-              "Exposiciones de recipientes, preparaciones y adornos como testimonios de belleza, identidad y prácticas sociales.",
-              "La clasificación museográfica no constituye una regla moral ni una encuesta de frecuencia de uso en Israel antiguo."
-            ],
-            [
-              "2 Reyes 9:30; Jeremías 4:30; Ezequiel 23:40",
-              "Los relatos y profecías examinados previamente atestiguan conocimiento de la pintura ocular en el mundo bíblico.",
-              "Son testimonios literarios concretos, no una descripción estadística ni una norma para todo Israel."
-            ]
-          ]
-        },
-        {
-          "kind": "table",
-          "label": "Mundo griego y romano",
-          "headers": [
-            "Testimonio",
-            "Aporte",
-            "Límite"
-          ],
-          "rows": [
-            [
-              "Oxford Classical Dictionary, cosmetics [10]",
-              "Documenta instrumentos de arreglo y productos cosméticos, y distingue prácticas de cuidado masculino y maquillaje femenino en las sociedades clásicas.",
-              "Las normas de presentación variaban; el cuidado masculino no prueba que todos los pigmentos faciales fueran comunes a ambos sexos."
-            ],
-            [
-              "Jenofonte, Económico 10, y Plinio, Historia natural 12.84, según OpenLearn [11]",
-              "Se presentan críticas antiguas a la apariencia artificial y al lujo de perfumes, en marcos de relaciones domésticas e ideales romanos de sencillez.",
-              "Son perspectivas culturales particulares; no poseen autoridad bíblica ni demuestran que todos los griegos y romanos rechazaran el maquillaje."
-            ],
-            [
-              "Ovidio, Medicamina faciei femineae; Ursin, Borelli y Steger (2020) [12, 13]",
-              "El texto latino y la investigación histórica muestran proximidad entre preparación estética y remedios cutáneos.",
-              "El artículo moderno se consulta por su resumen; las prácticas medicinales antiguas no constituyen recomendaciones sanitarias actuales."
-            ],
-            [
-              "Evershed y colaboradores, Nature 432 (2004), 35-36; London Museum [14, 15]",
-              "Un recipiente del siglo II d. C. hallado en un complejo de templo romano en Londres conservaba una crema blanquecina identificada como medicinal o cosmética.",
-              "El lugar de hallazgo no permite atribuir finalidad cultual a cada empleo. La evidencia es posterior al siglo I y no se proyecta automáticamente a los destinatarios del Nuevo Testamento."
-            ],
-            [
-              "Ann Ellis Hanson, Cosmetics in Daily Life of the Ancient Mediterranean (2021) [16]",
-              "El resumen documenta usos cosméticos y de cuidado corporal de hombres y mujeres en el Egipto romano, así como críticas a ciertas formas de modificación artificial.",
-              "Se consultó el resumen del capítulo, no su texto íntegro. No permite cuantificar prácticas ni extrapolarlas a toda la población grecorromana."
-            ]
-          ]
-        },
-        {
-          "kind": "table",
-          "label": "Funciones de cosméticos y adornos",
-          "headers": [
-            "Función",
-            "Ejemplos documentados",
-            "Límite interpretativo"
-          ],
-          "rows": [
-            [
-              "Estética",
-              "Pintura ocular, cuidado de la piel y arreglo del cabello.",
-              "El embellecimiento no identifica necesariamente una intención seductora."
-            ],
-            [
-              "Social",
-              "Recipientes de materiales valiosos, signos de posición e identidad y convenciones de presentación.",
-              "El valor de un objeto no demuestra ostentación de cada usuario."
-            ],
-            [
-              "Religiosa y funeraria",
-              "Iconografía protectora egipcia y objetos de cosmética en tumbas.",
-              "No toda aplicación cosmética constituía idolatría o rito."
-            ],
-            [
-              "Medicinal y de higiene",
-              "Preparaciones corporales y remedios oculares o cutáneos según la medicina antigua.",
-              "No certifica eficacia ni seguridad actuales; no se recomiendan ingredientes antiguos."
-            ],
-            [
-              "Cultural",
-              "Prácticas masculinas y femeninas atestiguadas en Egipto y convenciones variables en el mundo asirio y grecorromano.",
-              "No se establece que todas las prácticas fueran indistintas por sexo ni se extrapola automáticamente a las culturas actuales."
-            ]
-          ]
-        },
-        {
-          "kind": "text",
-          "label": "Balance histórico y pertinencia bíblica",
-          "text": "Los testimonios contradicen la identificación universal del maquillaje con prostitución, idolatría o exclusividad femenina. Determinadas formas de arreglo sí podían asociarse con lujo, seducción, rango, prácticas funerarias o creencias religiosas. La evidencia arqueológica contextualiza la pintura ocular de Jezabel y las metáforas proféticas sin determinar retrospectivamente su intención individual. La valoración cristiana debe fundamentarse en las Escrituras, no en la frecuencia ni en la antigüedad de una práctica."
-        },
-        {
-          "kind": "text",
-          "label": "Convenciones y usos contemporáneos",
-          "text": "La FDA distingue maquillaje de la categoría más amplia de cosméticos y enumera bases, polvos, rubor, labiales y productos oculares. La British Association of Dermatologists, la American Academy of Dermatology y DermNet describen camuflaje cosmético para condiciones como vitíligo y cicatrices curadas. Estos usos no convierten el maquillaje en tratamiento curativo ni obligan a ocultar características de la piel. El manual Stage Makeup de Routledge documenta técnicas escénicas y audiovisuales, incluidas las necesidades de iluminación. Los ejemplos describen finalidades posibles, no juicios bíblicos ni recomendaciones de productos."
-        },
-        {
-          "kind": "text",
-          "label": "Evidencia sobre maquillaje masculino y expectativas sociales",
-          "text": "Batres y Robinson (2022), en PLOS ONE, fotografiaron a 20 varones con y sin maquillaje sutil y 200 participantes valoraron las imágenes; la apariencia maquillada obtuvo mayores valoraciones de atractivo. El experimento no mide prevalencia, moralidad ni orientación sexual. Jung (2023), sobre jóvenes coreanos que usan maquillaje, examina cómo las prácticas de arreglo se relacionan con expectativas sociales y masculinidad; se consulta el resumen editorial. El estudio sobre aceptación del maquillaje de color en varones de Corea del Sur (2022) vincula actitudes sobre roles de género y aceptación; se consulta el resumen. Estos trabajos muestran variación y debate, no una norma general de Corea, Perú o la Iglesia. No se dispone de una muestra representativa peruana ni de Ucayali."
-        },
-        {
-          "kind": "table",
-          "label": "Finalidades contemporáneas",
-          "headers": [
-            "Finalidad",
-            "Ejemplo",
-            "Límite de la inferencia"
-          ],
-          "rows": [
-            [
-              "Estética",
-              "Realzar rasgos, uniformar visualmente el tono o decorar.",
-              "El deseo de verse bien no demuestra por sí solo vanidad o inmoralidad."
-            ],
-            [
-              "Funcional",
-              "Camuflaje de diferencias de pigmentación o cicatrices; reducir reflejos de luz ante cámaras.",
-              "No toda finalidad funcional es automáticamente moralmente irreprochable; no se exige ocultar una condición cutánea."
-            ],
-            [
-              "Profesional y artística",
-              "Caracterización teatral, audiovisual, maquillaje para fotografía.",
-              "La representación artística no equivale por sí sola a engaño; se evalúan contenido y circunstancias."
-            ],
-            [
-              "Social y cultural",
-              "Presentación formal, celebraciones, estilos asociados a diferentes comunidades.",
-              "La aceptación local no sustituye las Escrituras."
-            ],
-            [
-              "Expresión personal",
-              "Explorar colores, estilos o formas de presentación.",
-              "No se deduce identidad, orientación sexual ni condición espiritual a partir del maquillaje."
-            ]
-          ]
-        }
-      ],
-      "positions": [
-        {
-          "kind": "text",
-          "label": "Criterio de contrastación",
-          "text": "Se examinan fuentes identificables según su naturaleza: documento de posición, código ministerial, manual eclesiástico, confesión, catecismo o comentario de autor. Ninguno sustituye la autoridad normativa de los 66 libros del canon protestante adoptado por este estudio. Las interpretaciones se evalúan por el sentido textual, el contexto, la coherencia canónica y la justificación de los pasos inferenciales. No se mide la verdad por número de denominaciones ni se juzga la salvación de sus integrantes."
-        },
-        {
-          "kind": "table",
-          "label": "Posiciones confesionales y orientaciones pastorales",
-          "headers": [
-            "Fuente y naturaleza",
-            "Interpretación documentada",
-            "Fundamento y reserva"
-          ],
-          "rows": [
-            [
-              "Iglesia Pentecostal Unida Internacional (UPCI) · Holiness, apartado Holiness and Make-Up, p. 3 [1]",
-              "Sostiene una posición restrictiva respecto del maquillaje y lo relaciona con una presentación artificial y separación del mundo.",
-              "2 Reyes 9:30; Jeremías 4:30; Ezequiel 23:40; 1 Timoteo 2:8-9. El argumento atribuye vanidad y búsqueda de atención masculina a Jezabel; esa intención no es inequívoca en el relato."
-            ],
-            [
-              "UPCI · Ministerial Code of Ethics, pp. 9-10, documento de 2026 [2]",
-              "Establece para ministros acreditados el compromiso de evitar maquillaje y joyería ornamental y mantener las distinciones de presentación entre sexos.",
-              "La obligación ministerial está documentada; no se extrapola automáticamente a toda iglesia pentecostal ni se equipara con un mandamiento bíblico explícito."
-            ],
-            [
-              "Iglesia Adventista del Séptimo Día · Manual 2025, p. 159 y creencia fundamental 22 [3, 4]",
-              "Exige sencillez y modestia, y evitar los cosméticos incompatibles con el buen gusto y la modestia cristiana. Reconoce diferencias culturales.",
-              "1 Timoteo 2:9 y 1 Pedro 3:3-4. El texto del manual distingue el uso inadecuado; no enuncia una prohibición universal de todos los cosméticos."
-            ],
-            [
-              "United Church of God · respuesta institucional, 27 febrero 2010 [5]",
-              "Acepta el maquillaje femenino moderado en el contexto cultural occidental descrito y prioriza el carácter.",
-              "1 Timoteo 2:9-10; 1 Pedro 3:3-4; Isaías 3:16. No es una autorización específica del maquillaje masculino. Su inferencia de rebeldía por apartarse de convenciones exige evidencia adicional."
-            ],
-            [
-              "Confesión de Westminster · capítulos 1 y 20, edición de Orthodox Presbyterian Church [6]",
-              "La Escritura es autoridad final; la libertad de conciencia no ampara el pecado y no debe quedar sometida a mandatos humanos ajenos a la Palabra en materias de fe y culto.",
-              "Marco general, no pronunciamiento cosmético explícito. No implica que cualquier disciplina eclesial sea ilegítima."
-            ],
-            [
-              "Catecismo de la Iglesia Católica · 2521-2524 [7]",
-              "El pudor orienta la presentación y varía culturalmente en sus formas.",
-              "No formula allí una prohibición específica de maquillaje masculino o femenino. Se registra como contraste confesional, no como autoridad normativa ni como adhesión católica a Sola Scriptura."
-            ]
-          ]
-        },
-        {
-          "kind": "table",
-          "label": "Interpretaciones teológicas particulares",
-          "headers": [
-            "Autor o ministerio",
-            "Lectura",
-            "Evaluación y límite"
-          ],
-          "rows": [
-            [
-              "John Wesley · Notas a 1 Timoteo 2:9 y 1 Pedro 3:3 [8, 9]",
-              "Considera prohibidos los adornos enumerados, extiende las perlas a la joyería en general y entiende las prendas de Pedro como costosas o vistosas.",
-              "Es un testimonio histórico de lectura restrictiva de adornos. No contiene en esas notas una prohibición específica de todo cosmético. El calificativo relativo al lujo no está expresado en 1 Pedro 3:3; es interpretación contextual."
-            ],
-            [
-              "Samuele Bacchiocchi · What Shall I Wear?, publicado en Dialogue [10]",
-              "Propone una lectura restrictiva de cosméticos llamativos y adornos, basada en ejemplos narrativos, alegorías y exhortaciones apostólicas.",
-              "La asociación reiterada con conductas negativas merece consideración, pero el argumento no convierte automáticamente cada elemento en prohibición. Su interpretación es de autor y no reemplaza el texto diferenciado del Manual adventista de 2025."
-            ],
-            [
-              "GotQuestions · orientación evangélica en español [11]",
-              "Admite maquillaje y joyería con modestia, sin que sustituyan las buenas obras ni la humildad; presta especial atención a la adoración comunitaria.",
-              "Es un ministerio de divulgación, no una confesión oficial de todo el evangelicalismo. Su lectura de prioridad interior debe conservar la fuerza de las negaciones apostólicas."
-            ]
-          ]
-        },
-        {
-          "kind": "table",
-          "label": "Argumentos enfrentados y evaluación bíblica",
-          "headers": [
-            "Argumento",
-            "Aporte legítimo",
-            "Límite exegético"
-          ],
-          "rows": [
-            [
-              "Todas las menciones explícitas de pintura ocular están en contextos negativos.",
-              "2 Reyes 9:30, Jeremías 4:30 y Ezequiel 23:40 muestran que el arreglo puede integrar una conducta reprochable.",
-              "No se declara que el pigmento sea la causa del juicio. Ezequiel enumera también lavado y adornos; una prohibición autónoma requiere argumento adicional."
-            ],
-            [
-              "Los adornos enumerados por Pablo y Pedro están prohibidos.",
-              "1 Timoteo 2:9-10 y 1 Pedro 3:3-4 contienen negaciones reales, con restricciones normativas de presentación.",
-              "El cosmético no aparece en la enumeración. La inclusión de ponerse prendas en Pedro exige interpretar la contraposición, no eliminar las restricciones ni convertirlas todas en vetos absolutos."
-            ],
-            [
-              "Maquillaje significa mundanalidad o falsedad.",
-              "1 Juan 2:15-17 y Efesios 4:25 condenan deseos desordenados, soberbia y mentira.",
-              "Modificar la apariencia no constituye automáticamente engaño ni deseo pecaminoso. Debe acreditarse la conducta específica."
-            ],
-            [
-              "Los adornos de Babilonia evidencian maldad intrínseca de los materiales.",
-              "Apocalipsis 17:4-6 retrata lujo, corrupción y violencia.",
-              "Apocalipsis 19:7-8 y 21:2,18-21 emplean imágenes favorables de lino, adorno, oro y piedras. No se deriva del símbolo un código universal de productos."
-            ],
-            [
-              "El maquillaje masculino viola Deuteronomio 22:5 y 1 Corintios 11.",
-              "Ambos textos plantean diferencias de presentación relevantes para el discernimiento.",
-              "No nombran cosméticos. La extensión depende del referente, el contexto y la continuidad normativa; la apariencia no permite inferir orientación sexual, identidad o condición espiritual."
-            ],
-            [
-              "La libertad cristiana permite cualquier maquillaje.",
-              "Romanos 14:1-4,13,19,22-23 aporta criterios de conciencia y respeto.",
-              "Su contexto es alimentos y días; solo procede por analogía cuando no se infringe un mandato. Libertad no equivale a licencia para idolatría, engaño o exceso."
-            ]
-          ]
-        },
-        {
-          "kind": "text",
-          "label": "Convergencia y desacuerdo",
-          "text": "Las fuentes comparten una preocupación por la modestia, la vida piadosa y el carácter. Difieren en el alcance de las restricciones exteriores, el significado de los relatos de pintura ocular y la fuerza normativa de las convenciones culturales. El desacuerdo no se resuelve por mayoría. Una abstención puede ser una convicción personal legítima o un compromiso ministerial documentado; su transformación en condición universal de fidelidad o salvación requiere una base bíblica que no se ha demostrado en los textos analizados."
-        }
-      ]
-    },
-    "subquestions": {
-      "Q01": {
-        "passages": "1 Reyes 16:31-33; 18:4; 21:7-16,23-25; 2 Reyes 9:7-10,22,30-37; Jeremías 4:14,27-31; Ezequiel 23:1-4,36-44,48-49.; 1 Timoteo 2:8-10; 1 Pedro 3:1-7; Isaías 3:16-26; Apocalipsis 17:4-6; 21:2,18-21.",
-        "evidence": "Los contextos identifican causas y conductas censuradas: violencia, infidelidad, idolatría y profanación. La pintura ocular aparece como acción narrativa o simbólica. La documentación material y literaria muestra que el arreglo corporal tenía funciones diversas; el contexto de uso determina su significado histórico. Las exhortaciones apostólicas contienen negaciones expresas acerca del adorno exterior; la riqueza, el carácter y la parcialidad se valoran en sus contextos. La diferenciación de Deuteronomio 22:5 y 1 Corintios 11:2-16 no identifica cosméticos específicos. La comparación de Isaías 3 y Apocalipsis distingue el símbolo y la conducta de una prohibición autónoma de materiales.",
-        "answer": "Los relatos y profecías censuran la infidelidad, la violencia, la soberbia y otras conductas concretas. Las exhortaciones apostólicas también restringen formas de adorno. No se demuestra que todo cosmético sea intrínsecamente pecaminoso.",
-        "criteria": "Mandato y restricción expresos; aplicación condicionada",
-        "support": 5,
-        "supportReason": "Muy sólido para las conductas y restricciones expresas; no acredita una prohibición general de cosméticos."
+  "status": "published",
+  "revisedAt": "2026-12-28",
+  "blocks": {
+    "answer": [
+      {
+        "kind": "text",
+        "label": "Respuesta final: ¿es pecado utilizar maquillaje?",
+        "text": "No se demuestra bíblicamente que maquillarse sea pecado por el solo hecho de aplicar un cosmético, tanto en varones como en mujeres. Los relatos sobre pintura ocular y las imágenes proféticas censuran conductas concretas; no establecen una prohibición autónoma de los pigmentos. El Nuevo Testamento exige modestia, decoro, dominio propio y buenas obras, y restringe determinadas formas de adorno exterior. Deuteronomio 22:5 y 1 Corintios 11:2-16 plantean cuestiones de diferenciación y presentación, pero no mencionan cosméticos. Por tanto, el maquillaje puede ser compatible con la conducta cristiana cuando su uso no contradice un mandato bíblico y se realiza con una finalidad y una presentación responsables. Esta es una aplicación condicionada de los principios bíblicos, no una autorización textual e ilimitada de todos los productos, estilos o contextos. La idolatría, la soberbia, el engaño y otras conductas contrarias a las Escrituras siguen siendo censurables. La apariencia por sí sola no acredita la intención, la orientación sexual, la identidad, la fidelidad a Dios ni la salvación de una persona."
       },
-      "Q02": {
-        "passages": "Ester 2:3,9,12; Rut 3:3; Job 42:14. 1 Timoteo 2:8-10; 1 Pedro 3:1-7; Santiago 2:1-4,8-9. Deuteronomio 22:5; 1 Corintios 11:2-16; Mateo 5:17-20; Hechos 15:19-21,28-29. Marcos 7:6-9,20-23; Colosenses 2:20-23; 2 Timoteo 3:16-17; Hechos 17:11; Isaías 3:16-26; Apocalipsis 2:20; 17:4-6; 19:7-8; 21:2,18-21.",
-        "evidence": "Distinción entre tratamientos corporales, unción y referencia onomástica. Las negaciones de 1 Timoteo y 1 Pedro son reales, pero no enumeran cosméticos. Se priorizan las buenas obras y el carácter interior sin eliminar la regulación exterior. Se documentan posiciones restrictivas y condicionadas; el contraste de sus premisas no establece prohibición expresa de cosméticos.",
-        "answer": "No se demuestra una prohibición universal del maquillaje por sí mismo ni por el sexo de quien lo usa. El carácter interior tiene prioridad, sin anular las exigencias de presentación exterior. Su compatibilidad con la conducta cristiana es condicionada, no una licencia ilimitada.",
-        "criteria": "Aplicación condicionada; prohibición universal no demostrada",
-        "support": 4,
-        "supportReason": "Sólido para la aplicación condicionada y los límites de la inferencia; no constituye permiso textual expreso."
-      },
-      "Q03": {
-        "passages": "Jeremías 4:30; Ezequiel 23:40. 1 Timoteo 2:9-10; 6:6-10; Romanos 12:1-2; 1 Corintios 10:23-24,31-33; Tito 2:11-14; Gálatas 5:22-23. Romanos 14:1-4,13,19,22-23; Efesios 4:25. 1 Juan 2:15-17.",
-        "evidence": "Jeremías 4:14,27-31 y Ezequiel 23:36-44,48-49 vinculan el arreglo con una conducta y finalidad concretas; 2 Reyes 9:30 no explicita la motivación de Jezabel. Los testimonios de Egipto, Levante y mundo grecorromano distinguen cuidado, identidad, estatus y creencias; no permiten inferir la motivación de cada usuario. Decoro, dominio propio, contentamiento y responsabilidad ante Dios y el prójimo orientan la conducta. Las finalidades estéticas, funcionales y profesionales y las convenciones culturales no son equivalentes; la conciencia y veracidad se evalúan en su contexto. Las fuentes convergen en modestia y carácter, pero divergen sobre las reglas exteriores. La evaluación bíblica no se decide por mayoría.",
-        "answer": "Valorar finalidad, decoro, dominio propio, responsabilidad, diferenciación, veracidad, contexto y conciencia subordinados a las Escrituras. No inferir la condición espiritual ni la intención por la apariencia. Distinguir una convicción comunitaria de un mandato divino.",
-        "criteria": "Mandatos expresos y aplicación analógica condicionada",
-        "support": 4,
-        "supportReason": "Sólido para la aplicación de los principios a casos concretos; no se fija un código cosmético universal."
+      {
+        "kind": "text",
+        "label": "Respuesta diferenciada para varones y mujeres",
+        "text": "Para las mujeres, el uso estético o funcional debe examinarse a la luz de 1 Timoteo 2:9-10 y 1 Pedro 3:3-4, sin reducir la modestia al aspecto interior. Para los varones, no se ha demostrado una prohibición universal de cosméticos por el sexo del usuario; la aplicación de los textos sobre diferenciación exige justificar el referente cultural y el alcance normativo. Los principios de dominio propio, veracidad, honra y responsabilidad se aplican a ambos sexos. No se establece que todos los casos sean equivalentes ni que toda convención cultural sea irrelevante."
       }
-    },
-    "publishedAt": "2026-12-17"
+    ],
+    "concepts": [
+      {
+        "kind": "table",
+        "label": "Delimitación de las prácticas",
+        "headers": [
+          "Concepto",
+          "Alcance"
+        ],
+        "rows": [
+          [
+            "Maquillaje",
+            "Aplicación de pigmentos u otros productos para modificar la apariencia, especialmente facial; no equivale a toda higiene, unción o perfumería."
+          ],
+          [
+            "Adorno",
+            "Elementos o acciones que embellecen la presentación personal, como peinado, joyas o prendas."
+          ],
+          [
+            "Modestia y ostentación",
+            "La modestia se examinará en relación con decoro, dominio propio y conducta; la ostentación no se presume por la sola apariencia."
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "Distinción entre productos, técnicas y finalidades",
+        "headers": [
+          "Concepto",
+          "Alcance"
+        ],
+        "rows": [
+          [
+            "Maquillaje decorativo",
+            "Pigmentos y productos aplicados para modificar o resaltar rasgos. Se distingue de la categoría amplia de cosméticos."
+          ],
+          [
+            "Camuflaje cutáneo",
+            "Preparaciones para reducir la visibilidad de diferencias de pigmentación, cicatrices u otras características cutáneas; no equivale a tratamiento de la causa."
+          ],
+          [
+            "Maquillaje profesional o escénico",
+            "Técnicas utilizadas en fotografía, teatro, televisión y producción audiovisual; pueden modificar rasgos para iluminación o representación."
+          ],
+          [
+            "Convención cultural",
+            "Expectativas variables sobre qué apariencia se considera masculina, femenina, compartida, formal o apropiada. No poseen por sí mismas autoridad bíblica."
+          ]
+        ]
+      }
+    ],
+    "biblical": [
+      {
+        "kind": "table",
+        "label": "Textos bíblicos estudiados · Reina-Valera 1909",
+        "headers": [
+          "Pasaje",
+          "Texto íntegro",
+          "Observación y límite"
+        ],
+        "rows": [
+          [
+            "2 Reyes 9:30",
+            "30. Vino después Jehú á Jezreel: y como Jezabel lo oyó, adornó sus ojos con alcohol, y atavió su cabeza, y asomóse á una ventana.",
+            "Pintura de ojos y arreglo de la cabeza de Jezabel antes de recibir a Jehú. El relato no establece una prohibición de los cosméticos ni identifica con certeza su intención."
+          ],
+          [
+            "Jeremías 4:30",
+            "30. Y tú, destruída, ¿qué harás? Bien que te vistas de grana, aunque te adornes con atavíos de oro, aunque pintes con antimonio tus ojos, en vano te engalanas; menospreciáronte los amadores, buscarán tu alma.",
+            "La imagen de la ciudad devastada presenta el arreglo de ojos y la joyería como esfuerzos inútiles ante quienes la rechazan. No convierte todo cuidado exterior en pecado."
+          ],
+          [
+            "Ezequiel 23:40",
+            "40. Y cuanto más, que enviaron por hombres que vienen de lejos, á los cuales había sido enviado mensajero: y he aquí vinieron; y por amor de ellos te lavaste, y alcoholaste tus ojos, y te ataviaste con adornos:",
+            "En la alegoría de las dos hermanas, el lavado, la pintura de ojos y los adornos acompañan la búsqueda de amantes. La denuncia se dirige a la infidelidad representada."
+          ],
+          [
+            "Ester 2:3,9,12",
+            "3. Y ponga el rey personas en todas las provincias de su reino, que junten todas las mozas vírgenes de buen parecer en Susán residencia regia, en la casa de las mujeres, al cuidado de Hegai, eunuco del rey, guarda de las mujeres, dándoles sus atavíos;\n9. Y la moza agradó en sus ojos, y halló gracia delante de él; por lo que hizo darle prestamente sus atavíos y sus raciones, dándole también siete convenientes doncellas de la casa del rey; y pasóla con sus doncellas á lo mejor de la casa de las mujeres.\n12. Y como llegaba el tiempo de cada una de las mozas para venir al rey Assuero, al cabo de haber estado ya doce meses conforme á la ley acerca de las mujeres (porque así se cumplía el tiempo de sus atavíos, esto es, seis meses con óleo de mirra, y seis meses con cosas aromáticas y afeites de mujeres),",
+            "Preparaciones corporales y tratamientos de belleza bajo el régimen de la corte persa. El relato describe esa institución; no prescribe sus prácticas ni menciona necesariamente pintura ocular."
+          ],
+          [
+            "Rut 3:3",
+            "3. Te lavarás pues, y te ungirás, y vistiéndote tus vestidos, pasarás á la era; mas no te darás á conocer al varón hasta que él haya acabado de comer y de beber.",
+            "Noemí indica a Rut lavarse, ungirse y vestirse antes de acudir a la era. La unción no equivale necesariamente al maquillaje pigmentario."
+          ],
+          [
+            "Job 42:14",
+            "14. Y llamó el nombre de la una, Jemimah, y el nombre de la segunda, Cesiah, y el nombre de la tercera, Keren-happuch.",
+            "El nombre de la tercera hija, Queren-hapuc, remite léxicamente a un recipiente o cuerno de cosmético. El nombre no prueba que ella se maquillara."
+          ]
+        ]
+      },
+      {
+        "kind": "links",
+        "label": "Lectura de los capítulos completos",
+        "items": [
+          {
+            "title": "2 Reyes 9",
+            "url": "https://ebible.org/spaRV1909/2KI09.htm"
+          },
+          {
+            "title": "Jeremías 4",
+            "url": "https://ebible.org/spaRV1909/JER04.htm"
+          },
+          {
+            "title": "Ezequiel 23",
+            "url": "https://ebible.org/spaRV1909/EZK23.htm"
+          },
+          {
+            "title": "Ester 2",
+            "url": "https://ebible.org/spaRV1909/EST02.htm"
+          },
+          {
+            "title": "Rut 3",
+            "url": "https://ebible.org/spaRV1909/RUT03.htm"
+          },
+          {
+            "title": "Job 42",
+            "url": "https://ebible.org/spaRV1909/JOB42.htm"
+          },
+          {
+            "title": "1 Reyes 16",
+            "url": "https://ebible.org/spaRV1909/1KI16.htm"
+          },
+          {
+            "title": "1 Reyes 18",
+            "url": "https://ebible.org/spaRV1909/1KI18.htm"
+          },
+          {
+            "title": "1 Reyes 21",
+            "url": "https://ebible.org/spaRV1909/1KI21.htm"
+          }
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "Contexto del juicio de Jezabel y de las imágenes proféticas · Reina-Valera 1909",
+        "headers": [
+          "Pasaje",
+          "Texto íntegro",
+          "Relación y límite"
+        ],
+        "rows": [
+          [
+            "1 Reyes 16:31-33",
+            "31. Porque le fué ligera cosa andar en los pecados de Jeroboam hijo de Nabat, y tomó por mujer á Jezabel hija de Ethbaal rey de los Sidonios, y fué y sirvió á Baal, y lo adoró.\n32. E hizo altar á Baal, en el templo de Baal que él edificó en Samaria.\n33. Hizo también Achâb un bosque; y añadió Achâb haciendo provocar á ira á Jehová Dios de Israel, más que todos los reyes de Israel que antes de él habían sido.",
+            "Acab toma a Jezabel por esposa y sirve a Baal; el relato censura la idolatría de Acab sin atribuirla a cosméticos."
+          ],
+          [
+            "1 Reyes 18:4",
+            "4. Porque cuando Jezabel destruía á los profetas de Jehová, Abdías tomó cien profetas, los cuales escondió de cincuenta en cincuenta por cuevas, y sustentólos á pan y agua.",
+            "La persecución de los profetas de Jehová por Jezabel constituye un antecedente explícito del juicio."
+          ],
+          [
+            "1 Reyes 21:7-16",
+            "7. Y su mujer Jezabel le dijo: ¿Eres tú ahora rey sobre Israel? Levántate, y come pan, y alégrate: yo te daré la viña de Naboth de Jezreel.\n8. Entonces ella escribió cartas en nombre de Achâb, y sellólas con su anillo y enviólas á los ancianos y á los principales que moraban en su ciudad con Naboth.\n9. Y las cartas que escribió decían así: Proclamad ayuno, y poned á Naboth á la cabecera del pueblo;\n10. Y poned dos hombres perversos delante de él, que atestigüen contra él, y digan: Tú has blasfemado á Dios y al rey. Y entonces sacadlo, y apedreadlo, y muera.\n11. Y los de su ciudad, los ancianos y los principales que moraban en su ciudad, lo hicieron como Jezabel les mandó, conforme á lo escrito en las cartas que ella les había enviado.\n12. Y promulgaron ayuno, y asentaron á Naboth á la cabecera del pueblo.\n13. Vinieron entonces dos hombres perversos, y sentáronse delante de él: y aquellos hombres de Belial atestiguaron contra Naboth delante del pueblo, diciendo: Naboth ha blasfemado á Dios y al rey. Y sacáronlo fuera de la ciudad, y apedreáronlo con piedras, y murió.\n14. Después enviaron á decir á Jezabel: Naboth ha sido apedreado y muerto.\n15. Y como Jezabel oyó que Naboth había sido apedreado y muerto, dijo á Achâb: Levántate y posee la viña de Naboth de Jezreel, que no te la quiso dar por dinero; porque Naboth no vive, sino que es muerto.\n16. Y oyendo Achâb que Naboth era muerto, levantóse para descender á la viña de Naboth de Jezreel, para tomar posesión de ella.",
+            "Jezabel organiza una acusación falsa contra Nabot que desemboca en su muerte y en la apropiación de la viña por Acab."
+          ],
+          [
+            "1 Reyes 21:23-25",
+            "23. De Jezabel también ha hablado Jehová, diciendo: Los perros comerán á Jezabel en la barbacana de Jezreel.\n24. El que de Achâb fuere muerto en la ciudad, perros le comerán: y el que fuere muerto en el campo, comerlo han las aves del cielo.\n25. (A la verdad ninguno fué como Achâb, que se vendiese á hacer lo malo á los ojos de Jehová; porque Jezabel su mujer lo incitaba.",
+            "El anuncio del juicio contra Jezabel y la casa de Acab se relaciona con la maldad narrada; el maquillaje no figura como causa."
+          ],
+          [
+            "2 Reyes 9:7-10",
+            "7. Y herirás la casa de Achâb tu señor, para que yo vengue la sangre de mis siervos los profetas, y la sangre de todos los siervos de Jehová, de la mano de Jezabel.\n8. Y perecerá toda la casa de Achâb, y talaré de Achâb todo meante á la pared, así al guardado como al desamparado en Israel.\n9. Y yo pondré la casa de Achâb como la casa de Jeroboam hijo de Nabat, y como la casa de Baasa hijo de Ahía.\n10. Y á Jezabel comerán perros en el campo de Jezreel, y no habrá quien la sepulte. En seguida abrió la puerta, y echó á huir.",
+            "La comisión de Jehú vincula el juicio con la sangre de los profetas y siervos de Jehová, y anuncia el destino de Jezabel."
+          ],
+          [
+            "2 Reyes 9:22",
+            "22. Y en viendo Joram á Jehú, dijo: ¿Hay paz, Jehú? Y él respondió: ¿Qué paz, con las fornicaciones de Jezabel tu madre, y sus muchas hechicerías?",
+            "Jehú acusa a Jezabel de prostituciones y hechicerías; la acusación antecede al arreglo ocular y no lo menciona."
+          ],
+          [
+            "2 Reyes 9:31-37",
+            "31. Y como entraba Jehú por la puerta, ella dijo: ¿Sucedió bien á Zimri, que mató á su señor?\n32. Alzando él entonces su rostro hacia la ventana, dijo: ¿Quién es conmigo? ¿quién? Y miraron hacia él dos ó tres eunucos.\n33. Y él les dijo: Echadla abajo. Y ellos la echaron: y parte de su sangre fué salpicada en la pared, y en los caballos; y él la atropelló.\n34. Entró luego, y después que comió y bebió, dijo: Id ahora á ver aquella maldita, y sepultadla; que es hija de rey.\n35. Empero cuando fueron para sepultarla, no hallaron de ella más que la calavera, y los pies, y las palmas de las manos.\n36. Y volvieron, y dijéronselo. Y él dijo: La palabra de Dios es ésta, la cual él habló por mano de su siervo Elías Thisbita, diciendo: En la heredad de Jezreel comerán los perros las carnes de Jezabel.\n37. Y el cuerpo de Jezabel fué cual estiércol sobre la faz de la tierra en la heredad de Jezreel; de manera que nadie pueda decir: Esta es Jezabel.",
+            "El desafío verbal y el desenlace se presentan como cumplimiento de la palabra profética. No se declara que la pintura ocular motive el juicio."
+          ],
+          [
+            "Jeremías 4:14",
+            "14. Lava de la malicia tu corazón, oh Jerusalem, para que seas salva. ¿Hasta cuándo dejarás estar en medio de ti los pensamientos de iniquidad?",
+            "La exhortación a Jerusalén exige limpiar su corazón de la maldad y abandonar pensamientos perversos."
+          ],
+          [
+            "Jeremías 4:27-29",
+            "27. Porque así dijo Jehová: Toda la tierra será asolada; mas no haré consumación.\n28. Por esto se enlutará la tierra, y los cielos arriba se oscurecerán, porque hablé, pensé, y no me arrepentí, ni me tornaré de ello.\n29. Del estruendo de la gente de á caballo y de los flecheros huyó toda la ciudad; entráronse en las espesuras de los bosques, y subiéronse en peñascos; todas las ciudades fueron desamparadas, y no quedó en ellas morador alguno.",
+            "El anuncio de devastación y la huida de los habitantes sitúan el arreglo de la ciudad personificada dentro de una crisis de juicio."
+          ],
+          [
+            "Jeremías 4:31",
+            "31. Porque voz oí como de mujer que está de parto, angustia como de primeriza; voz de la hija de Sión que lamenta y extiende sus manos, diciendo: ¡Ay ahora de mí! que mi alma desmaya á causa de los matadores.",
+            "La imagen de la hija de Sion angustiada por los homicidas continúa la personificación de la ciudad amenazada."
+          ],
+          [
+            "Ezequiel 23:1-4",
+            "1. Y FUÉ á mí palabra de Jehová, diciendo:\n2. Hijo del hombre, hubo dos mujeres, hijas de una madre,\n3. Las cuales fornicaron en Egipto; en sus mocedades fornicaron. Allí fueron apretados sus pechos, y allí fueron estrujados los pechos de su virginidad.\n4. Y llamábanse, la mayor, Aholah, y su hermana, Aholibah; las cuales fueron mías, y parieron hijos é hijas. Y llamáronse, Samaria, Aholah; y Jerusalem, Aholibah.",
+            "El oráculo identifica a las dos mujeres como Samaria y Jerusalén; su conducta figura la infidelidad colectiva."
+          ],
+          [
+            "Ezequiel 23:36-39",
+            "36. Y díjome Jehová: Hijo del hombre, ¿no juzgarás tú á Aholah, y á Aholibah, y les denunciarás sus abominaciones?\n37. Porque han adulterado, y hay sangre en sus manos, y han fornicado con sus ídolos; y aun sus hijos que me habían engendrado, hicieron pasar por el fuego, quemándolos.\n38. Aun esto más me hicieron: contaminaron mi santuario en aquel día, y profanaron mis sábados;\n39. Pues habiendo sacrificado sus hijos á sus ídolos, entrábanse en mi santuario el mismo día para contaminarlo: y he aquí, así hicieron en medio de mi casa.",
+            "La acusación enumera adulterio, sangre, idolatría, sacrificio de hijos y profanación del santuario y del sábado."
+          ],
+          [
+            "Ezequiel 23:41-44",
+            "41. Y te sentaste sobre suntuoso estrado, y fué adornada mesa delante de él, y sobre ella pusiste mi perfume y mi óleo.\n42. Y oyóse en ella voz de compañía en holganza: y con los varones fueron traídos de la gente común los Sabeos del desierto; y pusieron manillas sobre sus manos, y coronas de gloria sobre sus cabezas.\n43. Y dije á la envejecida en adulterios: Sus prostituciones cumplirán ellos ahora, y ella con ellos:\n44. Porque han venido á ella como quien viene á mujer ramera: así vinieron á Aholah y á Aholibah, mujeres depravadas.",
+            "La preparación para los visitantes se integra en la escena alegórica de infidelidad y uso de los bienes de Dios."
+          ],
+          [
+            "Ezequiel 23:48-49",
+            "48. Y haré cesar la depravación de la tierra, y escarmentarán todas las mujeres, y no harán según vuestra torpeza.\n49. Y sobre vosotras pondrán vuestra obscenidad, y llevaréis los pecados de vuestros ídolos; y sabréis que yo soy el Señor Jehová.",
+            "El cierre del oráculo anuncia el juicio por la lascivia y los pecados de idolatría, sin formular un precepto independiente contra el maquillaje."
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "Enseñanzas del Nuevo Testamento · Reina-Valera 1909",
+        "headers": [
+          "Pasaje",
+          "Texto íntegro",
+          "Relación y límite"
+        ],
+        "rows": [
+          [
+            "1 Timoteo 2:8",
+            "8. Quiero, pues, que los hombres oren en todo lugar, levantando manos limpias, sin ira ni contienda.",
+            "La oración de los varones debe corresponder a una conducta santa, sin ira ni disputas. El contexto de la comunidad no establece un código cosmético masculino."
+          ],
+          [
+            "1 Timoteo 2:9-10",
+            "9. Asimismo también las mujeres, ataviándose en hábito honesto, con vergüenza y modestia; no con cabellos encrespados, ú oro, ó perlas, ó vestidos costosos,\n10. Sino de buenas obras, como conviene á mujeres que profesan piedad.",
+            "La exhortación pide presentación decorosa, pudor y dominio propio, restringe las formas de adorno enumeradas y contrapone las buenas obras. No menciona pigmentos cosméticos."
+          ],
+          [
+            "1 Pedro 3:1-2",
+            "1. ASIMISMO vosotras, mujeres, sed sujetas á vuestros maridos; para que también los que no creen á la palabra, sean ganados sin palabra por la conversación de sus mujeres,\n2. Considerando vuestra casta conversación, que es en temor.",
+            "El testimonio de la conducta de las esposas en su relación matrimonial introduce el contraste entre adorno exterior e interior."
+          ],
+          [
+            "1 Pedro 3:3-4",
+            "3. El adorno de las cuales no sea exterior con encrespamiento del cabello, y atavío de oro, ni en compostura de ropas;\n4. Sino el hombre del corazón que está encubierto, en incorruptible ornato de espíritu agradable y pacífico, lo cual es de grande estima delante de Dios.",
+            "El adorno no debe definirse por el peinado, el oro o la vestimenta, sino por la persona interior de corazón. La negación es real y no equivale a prohibir toda vestimenta."
+          ],
+          [
+            "1 Pedro 3:5-6",
+            "5. Porque así también se ataviaban en el tiempo antiguo aquellas santas mujeres que esperaban en Dios, siendo sujetas á sus maridos:\n6. Como Sara obedecía á Abraham, llamándole señor; de la cual vosotras sois hechas hijas, haciendo bien, y no sois espantadas de ningún pavor.",
+            "El ejemplo de las mujeres santas y de Sara relaciona el adorno con esperanza en Dios y conducta, no con una lista exhaustiva de productos prohibidos."
+          ],
+          [
+            "1 Pedro 3:7",
+            "7. Vosotros maridos, semejantemente, habitad con ellas según ciencia, dando honor á la mujer como á vaso más frágil, y como á herederas juntamente de la gracia de la vida; para que vuestras oraciones no sean impedidas.",
+            "La instrucción a los esposos exige comprensión y honra. No autoriza el control coercitivo de la presentación de la esposa."
+          ],
+          [
+            "Santiago 2:1-4",
+            "1. HERMANOS míos, no tengáis la fe de nuestro Señor Jesucristo glorioso en acepción de personas.\n2. Porque si en vuestra congregación entra un hombre con anillo de oro, y de preciosa ropa, y también entra un pobre con vestidura vil,\n3. Y tuviereis respeto al que trae la vestidura preciosa, y le dijereis: Siéntate tú aquí en buen lugar: y dijereis al pobre: Estáte tú allí en pie; ó siéntate aquí debajo de mi estrado:\n4. ¿No juzgáis en vosotros mismos, y venís á ser jueces de pensamientos malos?",
+            "El trato desigual al rico con anillo de oro y al pobre de ropa humilde es el objeto de la reprensión. La presencia del anillo no determina por sí sola la valoración moral del portador."
+          ],
+          [
+            "Santiago 2:8-9",
+            "8. Si en verdad cumplís vosotros la ley real, conforme á la Escritura: Amarás á tu prójimo como á ti mismo, bien hacéis:\n9. Mas si hacéis acepción de personas, cometéis pecado, y sois reconvenidos de la ley como transgresores.",
+            "El amor al prójimo y la condena expresa de la parcialidad fundamentan la evaluación del ejemplo anterior."
+          ],
+          [
+            "1 Timoteo 6:6-10",
+            "6. Empero grande granjería es la piedad con contentamiento.\n7. Porque nada hemos traído á este mundo, y sin duda nada podremos sacar.\n8. Así que, teniendo sustento y con qué cubrirnos, seamos contentos con esto.\n9. Porque los que quieren enriquecerse, caen en tentación y lazo, y en muchas codicias locas y dañosas, que hunden á los hombres en perdición y muerte.\n10. Porque el amor del dinero es la raíz de todos los males: el cual codiciando algunos, se descaminaron de la fe, y fueron traspasados de muchos dolores.",
+            "El contentamiento y la advertencia contra el deseo de enriquecerse permiten evaluar el consumo y el lujo, sin convertir toda compra estética en avaricia."
+          ],
+          [
+            "Romanos 12:1-2",
+            "1. ASÍ que, hermanos, os ruego por las misericordias de Dios, que presentéis vuestros cuerpos en sacrificio vivo, santo, agradable á Dios, que es vuestro racional culto.\n2. Y no os conforméis á este siglo; mas reformaos por la renovación de vuestro entendimiento, para que experimentéis cuál sea la buena voluntad de Dios, agradable y perfecta.",
+            "La entrega del cuerpo y la renovación de la mente orientan el discernimiento. No identifican una moda específica como conformidad con el mundo."
+          ],
+          [
+            "1 Corintios 10:23-24",
+            "23. Todo me es lícito, mas no todo conviene: todo me es lícito, mas no todo edifica.\n24. Ninguno busque su propio bien, sino el del otro.",
+            "En el contexto de libertad cristiana y alimentos, Pablo distingue lo lícito de lo que conviene y edifica; la aplicación al arreglo personal es analógica."
+          ],
+          [
+            "1 Corintios 10:31-33",
+            "31. Si pues coméis, ó bebéis, ó hacéis otra cosa, hacedlo todo á gloria de Dios.\n32. Sed sin ofensa á Judíos, y á Gentiles, y á la iglesia de Dios:\n33. Como también yo en todas las cosas complazco á todos, no procurando mi propio beneficio, sino el de muchos, para que sean salvos.",
+            "El bien ajeno y la gloria de Dios orientan la conducta en el contexto de alimentos; no se deduce un veto cosmético particular."
+          ],
+          [
+            "Tito 2:11-14",
+            "11. Porque la gracia de Dios que trae salvación á todos los hombres, se manifestó,\n12. Enseñándonos que, renunciando á la impiedad y á los deseos mundanos, vivamos en este siglo templada, y justa, y píamente,\n13. Esperando aquella esperanza bienaventurada, y la manifestación gloriosa del gran Dios y Salvador nuestro Jesucristo,\n14. Que se dió á sí mismo por nosotros para redimirnos de toda iniquidad, y limpiar para sí un pueblo propio, celoso de buenas obras.",
+            "La gracia educa a los creyentes para renunciar a la impiedad y vivir con sensatez, justicia y piedad, con celo por buenas obras."
+          ],
+          [
+            "Gálatas 5:22-23",
+            "22. Mas el fruto del Espíritu es: caridad, gozo, paz, tolerancia, benignidad, bondad, fe,\n23. Mansedumbre, templanza: contra tales cosas no hay ley.",
+            "El fruto del Espíritu incluye mansedumbre y dominio propio. Su aplicación a decisiones estéticas no equivale a un mandato sobre productos."
+          ]
+        ]
+      },
+      {
+        "kind": "links",
+        "label": "Capítulos completos de las enseñanzas apostólicas",
+        "items": [
+          {
+            "title": "Leer 1 Timoteo 2",
+            "url": "#texto-biblico-54-2"
+          },
+          {
+            "title": "Leer 1 Pedro 3",
+            "url": "#texto-biblico-60-3"
+          },
+          {
+            "title": "Leer Santiago 2",
+            "url": "#texto-biblico-59-2"
+          },
+          {
+            "title": "Leer 1 Timoteo 6",
+            "url": "#texto-biblico-54-6"
+          },
+          {
+            "title": "Leer Romanos 12",
+            "url": "#texto-biblico-45-12"
+          },
+          {
+            "title": "Leer 1 Corintios 10",
+            "url": "#texto-biblico-46-10"
+          },
+          {
+            "title": "Leer Tito 2",
+            "url": "#texto-biblico-56-2"
+          },
+          {
+            "title": "Leer Gálatas 5",
+            "url": "#texto-biblico-48-5"
+          }
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "Fundamentos para la aplicación contemporánea · Reina-Valera 1909",
+        "headers": [
+          "Pasaje",
+          "Texto íntegro",
+          "Relación y límite"
+        ],
+        "rows": [
+          [
+            "Deuteronomio 22:5",
+            "5. No vestirá la mujer hábito de hombre, ni el hombre vestirá ropa de mujer; porque abominación es á Jehová tu Dios cualquiera que esto hace.",
+            "Precepto mosaico que distingue objetos o equipo de varón y vestimenta de mujer; no nombra cosméticos. Su aplicación requiere establecer el referente y la continuidad normativa."
+          ],
+          [
+            "Números 31:50",
+            "50. Por lo cual hemos ofrecido á Jehová ofrenda, cada uno de lo que ha hallado, vasos de oro, brazaletes, manillas, anillos, zarcillos, y cadenas, para hacer expiación por nuestras almas delante de Jehová.",
+            "Kelí puede designar objetos de oro, incluidos adornos enumerados. Su amplitud semántica no convierte todos los cosméticos en artículos de un sexo."
+          ],
+          [
+            "Éxodo 35:22",
+            "22. Y vinieron así hombres como mujeres, todo voluntario de corazón, y trajeron cadenas y zarcillos, sortijas y brazaletes, y toda joya de oro; y cualquiera ofrecía ofrenda de oro á Jehová.",
+            "Hombres y mujeres aportan joyas y objetos de oro para el tabernáculo; no se identifica el portador de cada objeto."
+          ],
+          [
+            "Ezequiel 16:17",
+            "17. Tomaste asimismo los vasos de tu hermosura de mi oro y de mi plata, que yo te había dado, é hicístete imágenes de hombre, y fornicaste con ellas.",
+            "Kelí designa objetos preciosos en una metáfora de infidelidad; la valoración de su uso no determina el referente de Deuteronomio 22:5."
+          ],
+          [
+            "Mateo 5:17-20",
+            "17. No penséis que he venido para abrogar la ley ó los profetas: no he venido para abrogar, sino á cumplir.\n18. Porque de cierto os digo, que hasta que perezca el cielo y la tierra, ni una jota ni un tilde perecerá de la ley, hasta que todas las cosas sean hechas.\n19. De manera que cualquiera que infringiere uno de estos mandamientos muy pequeños, y así enseñare á los hombres, muy pequeño será llamado en el reino de los cielos: mas cualquiera que hiciere y enseñare, éste será llamado grande en el reino de los cielos.\n20. Porque os digo, que si vuestra justicia no fuere mayor que la de los escribas y de los Fariseos, no entraréis en el reino de los cielos.",
+            "Jesús afirma el cumplimiento de la Ley y los Profetas y la exigencia de justicia; la continuidad de cada precepto debe interpretarse en el marco de Cristo."
+          ],
+          [
+            "Hechos 15:19-21",
+            "19. Por lo cual yo juzgo, que los que de los Gentiles se convierten á Dios, no han de ser inquietados;\n20. Sino escribirles que se aparten de las contaminaciones de los ídolos, y de fornicación, y de ahogado, y de sangre.\n21. Porque Moisés desde los tiempos antiguos tiene en cada ciudad quien le predique en las sinagogas, donde es leído cada sábado.",
+            "La decisión apostólica sobre los gentiles no impone íntegramente la Ley mosaica como requisito de incorporación; no es un catálogo exhaustivo de obligaciones cristianas."
+          ],
+          [
+            "Hechos 15:28-29",
+            "28. Que ha parecido bien al Espíritu Santo, y á nosotros, no imponeros ninguna carga más que estas cosas necesarias:\n29. Que os abstengáis de cosas sacrificadas á ídolos, y de sangre, y de ahogado, y de fornicación; de las cuales cosas si os guardareis, bien haréis. Pasadlo bien.",
+            "La carta apostólica identifica las abstenciones requeridas en aquel conflicto; su silencio sobre cosméticos no es permiso universal ni derogación expresa de Deuteronomio 22:5."
+          ],
+          [
+            "1 Corintios 11:2-6",
+            "2. Y os alabo, hermanos, que en todo os acordáis de mí, y retenéis las instrucciones mías, de la manera que os enseñé.\n3. Mas quiero que sepáis, que Cristo es la cabeza de todo varón; y el varón es la cabeza de la mujer; y Dios la cabeza de Cristo.\n4. Todo varón que ora ó profetiza cubierta la cabeza, afrenta su cabeza.\n5. Mas toda mujer que ora ó profetiza no cubierta su cabeza, afrenta su cabeza; porque lo mismo es que si se rayese.\n6. Porque si la mujer no se cubre, trasquílese también: y si es deshonesto á la mujer trasquilarse ó raerse, cúbrase.",
+            "La oración y profecía en la comunidad se regulan mediante diferencias en la presentación de la cabeza. El pasaje no enumera cosméticos."
+          ],
+          [
+            "1 Corintios 11:7-12",
+            "7. Porque el varón no ha de cubrir la cabeza, porque es imagen y gloria de Dios: mas la mujer es gloria del varón.\n8. Porque el varón no es de la mujer, sino la mujer del varón.\n9. Porque tampoco el varón fué criado por causa de la mujer, sino la mujer por causa del varón.\n10. Por lo cual, la mujer debe tener señal de potestad sobre su cabeza, por causa de los ángeles.\n11. Mas ni el varón sin la mujer, ni la mujer sin el varón, en el Señor.\n12. Porque como la mujer es del varón, así también el varón es por la mujer: empero todo de Dios.",
+            "Pablo apela a la creación y afirma la interdependencia del varón y la mujer en el Señor; no reduce toda diferenciación a mera moda."
+          ],
+          [
+            "1 Corintios 11:13-16",
+            "13. Juzgad vosotros mismos: ¿es honesto orar la mujer á Dios no cubierta?\n14. La misma naturaleza ¿no os enseña que al hombre sea deshonesto criar cabello?\n15. Por el contrario, á la mujer criar el cabello le es honroso; porque en lugar de velo le es dado el cabello.\n16. Con todo eso, si alguno parece ser contencioso, nosotros no tenemos tal costumbre, ni las iglesias de Dios.",
+            "El argumento sobre cabello, honra, naturaleza y costumbre debe interpretarse en su unidad; no establece colores o productos cosméticos exclusivos."
+          ],
+          [
+            "Romanos 14:1-4",
+            "1. RECIBID al flaco en la fe, pero no para contiendas de disputas.\n2. Porque uno cree que se ha de comer de todas cosas: otro que es débil, come legumbres.\n3. El que come, no menosprecie al que no come: y el que no come, no juzgue al que come; porque Dios le ha levantado.\n4. ¿Tú quién eres que juzgas al siervo ajeno? para su señor está en pie, ó cae: mas se afirmará; que poderoso es el Señor para afirmarle.",
+            "En disputas sobre alimentos, Pablo pide recibir al hermano sin menosprecio ni juicio. La analogía con cosméticos presupone que no se infringe una norma expresa."
+          ],
+          [
+            "Romanos 14:13",
+            "13. Así que, no juzguemos más los unos de los otros: antes bien juzgad de no poner tropiezo ó escándalo al hermano.",
+            "Evitar tropiezo al hermano; no equivale a convertir toda incomodidad cultural en prohibición universal."
+          ],
+          [
+            "Romanos 14:19",
+            "19. Así que, sigamos lo que hace á la paz, y á la edificación de los unos á los otros.",
+            "Procurar paz y edificación mutua; orientación analógica para la convivencia."
+          ],
+          [
+            "Romanos 14:22-23",
+            "22. ¿Tienes tú fe? Tenla para contigo delante de Dios. Bienaventurado el que no se condena á sí mismo con lo que aprueba.\n23. Mas el que hace diferencia, si comiere, es condenado, porque no comió por fe: y todo lo que no es de fe, es pecado.",
+            "Responsabilidad de la fe y la conciencia; no autoriza desobedecer una obligación bíblica."
+          ],
+          [
+            "Efesios 4:25",
+            "25. Por lo cual, dejada la mentira, hablad verdad cada uno con su prójimo; porque somos miembros los unos de los otros.",
+            "Mandato de abandonar la mentira y decir verdad al prójimo; el arreglo estético no constituye automáticamente falsedad, pero un engaño deliberado debe evaluarse."
+          ]
+        ]
+      },
+      {
+        "kind": "links",
+        "label": "Capítulos completos de los fundamentos de aplicación",
+        "items": [
+          {
+            "title": "Leer Deuteronomio 22",
+            "url": "#texto-biblico-5-22"
+          },
+          {
+            "title": "Leer Números 31",
+            "url": "#texto-biblico-4-31"
+          },
+          {
+            "title": "Leer Éxodo 35",
+            "url": "#texto-biblico-2-35"
+          },
+          {
+            "title": "Leer Ezequiel 16",
+            "url": "#texto-biblico-26-16"
+          },
+          {
+            "title": "Leer Mateo 5",
+            "url": "#texto-biblico-40-5"
+          },
+          {
+            "title": "Leer Hechos 15",
+            "url": "#texto-biblico-44-15"
+          },
+          {
+            "title": "Leer 1 Corintios 11",
+            "url": "#texto-biblico-46-11"
+          },
+          {
+            "title": "Leer Romanos 14",
+            "url": "#texto-biblico-45-14"
+          },
+          {
+            "title": "Leer Efesios 4",
+            "url": "#texto-biblico-49-4"
+          }
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "Fundamentos para contrastar las interpretaciones confesionales · Reina-Valera 1909",
+        "headers": [
+          "Pasaje",
+          "Texto íntegro",
+          "Relación y límite"
+        ],
+        "rows": [
+          [
+            "Marcos 7:6-9",
+            "6. Y respondiendo él, les dijo: Hipócritas, bien profetizó de vosotros Isaías, como está escrito: Este pueblo con los labios me honra, mas su corazón lejos está de mí.\n7. Y en vano me honran, enseñando como doctrinas mandamientos de hombres.\n8. Porque dejando el mandamiento de Dios, tenéis la tradición de los hombres; las lavaduras de los jarros y de los vasos de beber: y hacéis otras muchas cosas semejantes.\n9. Les decía también: Bien invalidáis el mandamiento de Dios para guardar vuestra tradición.",
+            "Jesús reprueba el reemplazo de mandamientos divinos por tradiciones humanas en el conflicto sobre pureza ritual. No condena toda disciplina comunitaria."
+          ],
+          [
+            "Marcos 7:20-23",
+            "20. Mas decía, que lo que del hombre sale, aquello contamina al hombre.\n21. Porque de dentro, del corazón de los hombres, salen los malos pensamientos, los adulterios, las fornicaciones, los homicidios,\n22. Los hurtos, las avaricias, las maldades, el engaño, las desvergüenzas, el ojo maligno, las injurias, la soberbia, la insensatez.\n23. Todas estas maldades de dentro salen, y contaminan al hombre.",
+            "La contaminación moral procede del corazón y se manifiesta en conductas como maldad, engaño y soberbia. El contexto de pureza no constituye permiso irrestricto de adornos."
+          ],
+          [
+            "Colosenses 2:20-23",
+            "20. Pues si sois muertos con Cristo cuanto á los rudimentos del mundo, ¿por qué como si vivieseis al mundo, os sometéis á ordenanzas,\n21. Tales como, No manejes, ni gustes, ni aun toques,\n22. (Las cuales cosas son todas para destrucción en el uso mismo), en conformidad á mandamientos y doctrinas de hombres?\n23. Tales cosas tienen á la verdad cierta reputación de sabiduría en culto voluntario, y humildad, y en duro trato del cuerpo; no en alguna honra para el saciar de la carne.",
+            "Pablo cuestiona ordenanzas humanas y la apariencia de sabiduría de prácticas ascéticas; no invalida los mandatos apostólicos de modestia ni toda abstención voluntaria."
+          ],
+          [
+            "2 Timoteo 3:16-17",
+            "16. Toda Escritura es inspirada divinamente y útil para enseñar, para redargüir, para corregir, para instituir en justicia,\n17. Para que el hombre de Dios sea perfecto, enteramente instruído para toda buena obra.",
+            "La inspiración y utilidad formativa de las Escrituras fundamentan su autoridad para la enseñanza y corrección."
+          ],
+          [
+            "Hechos 17:11",
+            "11. Y fueron éstos más nobles que los que estaban en Tesalónica, pues recibieron la palabra con toda solicitud, escudriñando cada día las Escrituras, si estas cosas eran así.",
+            "Los bereanos examinan las Escrituras para contrastar el mensaje recibido; ejemplo de examen, no fórmula que por sí sola resuelva una controversia."
+          ],
+          [
+            "Isaías 3:16-17",
+            "16. Asimismo dice Jehová: Por cuanto las hijas de Sión se ensoberbecen, y andan cuellierguidas y los ojos descompuestos; cuando andan van danzando, y haciendo son con los pies:\n17. Por tanto, pelará el Señor la mollera de las hijas de Sión, y Jehová descubrirá sus vergüenzas.",
+            "El oráculo acusa a las hijas de Sion de altivez y describe su presentación como parte de esa conducta."
+          ],
+          [
+            "Isaías 3:18-23",
+            "18. Aquel día quitará el Señor el atavío de los calzados, y las redecillas, y las lunetas;\n19. Los collares, y los joyeles, y los brazaletes;\n20. Las escofietas, y los atavíos de las piernas, los partidores del pelo, los pomitos de olor, y los zarcillos;\n21. Los anillos, y los joyeles de las narices;\n22. Las ropas de remuda, los mantoncillos, los velos, y los alfileres;\n23. Los espejos, los pañizuelos, las gasas, y los tocados.",
+            "La retirada de adornos y prendas forma parte del juicio anunciado. La enumeración no es una prohibición universal de cada objeto."
+          ],
+          [
+            "Isaías 3:24-26",
+            "24. Y será que en lugar de los perfumes aromáticos vendrá hediondez; y desgarrón en lugar de cinta; y calvez en lugar de la compostura del cabello; y en lugar de faja ceñimiento de saco; y quemadura en vez de hermosura.\n25. Tus varones caerán á cuchillo, y tu fuerza en la guerra.\n26. Sus puertas se entristecerán y enlutarán, y ella, desamparada, sentaráse en tierra.",
+            "El contraste entre belleza y calamidad culmina en pérdida, duelo y devastación de Sion; no prescribe una lista cosmética permanente."
+          ],
+          [
+            "Apocalipsis 2:20",
+            "20. Mas tengo unas pocas cosas contra ti: porque permites aquella mujer Jezabel (que se dice profetisa) enseñar, y engañar á mis siervos, á fornicar, y á comer cosas ofrecidas á los ídolos.",
+            "El nombre Jezabel caracteriza una figura que induce a inmoralidad e idolatría. El texto no menciona pintura ocular."
+          ],
+          [
+            "Apocalipsis 17:4-6",
+            "4. Y la mujer estaba vestida de púrpura y de escarlata, y dorada con oro, y adornada de piedras preciosas y de perlas, teniendo un cáliz de oro en su mano lleno de abominaciones, y de la suciedad de su fornicación;\n5. Y en su frente un nombre escrito: MISTERIO, BABILONIA LA GRANDE, LA MADRE DE LAS FORNICACIONES Y DE LAS ABOMINACIONES DE LA TIERRA.\n6. Y vi la mujer embriagada de la sangre de los santos, y de la sangre de los mártires de Jesús: y cuando la vi, quedé maravillado de grande admiración.",
+            "La mujer de Babilonia lleva materiales preciosos en una representación de corrupción, idolatría y violencia. No se atribuye maldad intrínseca al oro, perlas o pigmentos."
+          ],
+          [
+            "Apocalipsis 19:7-8",
+            "7. Gocémonos y alegrémonos y démosle gloria; porque son venidas las bodas del Cordero, y su esposa se ha aparejado.\n8. Y le fué dado que se vista de lino fino, limpio y brillante: porque el lino fino son las justificaciones de los santos.",
+            "El lino fino de la esposa del Cordero representa las acciones justas de los santos. La imagen no es una orden de excluir todo adorno."
+          ],
+          [
+            "Apocalipsis 21:2",
+            "2. Y yo Juan vi la santa ciudad, Jerusalem nueva, que descendía del cielo, de Dios, dispuesta como una esposa ataviada para su marido.",
+            "La nueva Jerusalén se presenta como esposa preparada y adornada; el sentido figurado es favorable, sin autorización de todo uso material."
+          ],
+          [
+            "Apocalipsis 21:18-21",
+            "18. Y el material de su muro era de jaspe: mas la ciudad era de oro puro, semejante al vidrio limpio.\n19. Y los fundamentos del muro de la ciudad estaban adornados de toda piedra preciosa. El primer fundamento era jaspe; el segundo, zafiro; el tercero, calcedonia; el cuarto, esmeralda;\n20. El quinto, sardónica; el sexto, sardio; el séptimo, crisólito; el octavo, berilo; el nono, topacio; el décimo, crisopraso; el undécimo, jacinto; el duodécimo, amatista.\n21. Y las doce puertas eran doce perlas, en cada una, una; cada puerta era de una perla. Y la plaza de la ciudad era de oro puro como vidrio trasparente.",
+            "La ciudad se describe con oro, piedras preciosas y perlas. La reutilización positiva de estos materiales cuestiona una condena intrínseca derivada de Apocalipsis 17."
+          ],
+          [
+            "1 Juan 2:15-17",
+            "15. No améis al mundo, ni las cosas que están en el mundo. Si alguno ama al mundo, el amor del Padre no está en él.\n16. Porque todo lo que hay en el mundo, la concupiscencia de la carne, y la concupiscencia de los ojos, y la soberbia de la vida, no es del Padre, mas es del mundo.\n17. Y el mundo se pasa, y su concupiscencia; mas el que hace la voluntad de Dios, permanece para siempre.",
+            "La exhortación contra los deseos desordenados y la soberbia del mundo es normativa; no identifica cada moda o cosmético como mundanalidad por definición."
+          ]
+        ]
+      },
+      {
+        "kind": "links",
+        "label": "Capítulos completos de la contrastación confesional",
+        "items": [
+          {
+            "title": "Leer Marcos 7",
+            "url": "#texto-biblico-41-7"
+          },
+          {
+            "title": "Leer Colosenses 2",
+            "url": "#texto-biblico-51-2"
+          },
+          {
+            "title": "Leer 2 Timoteo 3",
+            "url": "#texto-biblico-55-3"
+          },
+          {
+            "title": "Leer Hechos 17",
+            "url": "#texto-biblico-44-17"
+          },
+          {
+            "title": "Leer Isaías 3",
+            "url": "#texto-biblico-23-3"
+          },
+          {
+            "title": "Leer Apocalipsis 2",
+            "url": "#texto-biblico-66-2"
+          },
+          {
+            "title": "Leer Apocalipsis 17",
+            "url": "#texto-biblico-66-17"
+          },
+          {
+            "title": "Leer Apocalipsis 19",
+            "url": "#texto-biblico-66-19"
+          },
+          {
+            "title": "Leer Apocalipsis 21",
+            "url": "#texto-biblico-66-21"
+          },
+          {
+            "title": "Leer 1 Juan 2",
+            "url": "#texto-biblico-62-2"
+          }
+        ]
+      }
+    ],
+    "linguistic": [
+      {
+        "kind": "table",
+        "label": "Vocabulario hebreo inicial",
+        "headers": [
+          "Término",
+          "Sentido y pasajes",
+          "Límite"
+        ],
+        "rows": [
+          [
+            "פּוּךְ · pûḵ · H6320",
+            "Pigmento ocular en 2 Reyes 9:30 y Jeremías 4:30.",
+            "No identifica con certeza la composición química ni equivale a todos los cosméticos modernos."
+          ],
+          [
+            "כָּחַל · kāḥal · H3583",
+            "Pintar los ojos, Ezequiel 23:40.",
+            "La acción verbal no contiene por sí sola una valoración moral."
+          ],
+          [
+            "תַּמְרוּק · tamrûq · H8562",
+            "Tratamientos de belleza o purificación, Ester 2:3,9,12.",
+            "Incluye preparaciones corporales; no necesariamente pigmentos faciales."
+          ],
+          [
+            "קֶרֶן הַפּוּךְ · qeren happûḵ · H7163",
+            "Nombre propio de una hija de Job (42:14), cuerno de cosmético.",
+            "El sentido del nombre no demuestra una práctica personal."
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "Expresiones hebreas en su contexto",
+        "headers": [
+          "Expresión",
+          "Función",
+          "Límite"
+        ],
+        "rows": [
+          [
+            "2 Reyes 9:30 · וַתָּשֶׂם בַּפּוּךְ עֵינֶיהָ",
+            "Poner los ojos en el pigmento: שׂים (H7760) y פּוּךְ (H6320), acción descriptiva.",
+            "No expresa una motivación ni un mandato. El término alcohol en RV1909 designa el cosmético ocular en este contexto, no una bebida."
+          ],
+          [
+            "Jeremías 4:30 · כִּי־תִקְרְעִי בַפּוּךְ עֵינַיִךְ",
+            "La raíz קרע (H7167) expresa rasgar o abrir; la expresión figurada se refiere a agrandar la apariencia de los ojos mediante pigmento.",
+            "La valoración de inutilidad está en la oración que sigue, no en el nombre del pigmento."
+          ],
+          [
+            "Ezequiel 23:40 · רָחַצְתְּ כָּחַלְתְּ עֵינַיִךְ וְעָדִית עֶדִי",
+            "Lavar, pintar los ojos (כחל, H3583) y adornarse (עדה, H5710; עדי, H5716), formas dirigidas en femenino singular.",
+            "La serie de acciones se inserta en la preparación para los visitantes; no son tres prohibiciones independientes."
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "Vocabulario griego del adorno y la conducta",
+        "headers": [
+          "Término y Strong",
+          "Sentido contextual",
+          "Pasaje y límite"
+        ],
+        "rows": [
+          [
+            "καταστολή · katastolḗ · G2689",
+            "Atuendo o vestimenta.",
+            "1 Timoteo 2:9; no designa cosméticos."
+          ],
+          [
+            "κόσμιος · kósmios · G2887",
+            "Decoroso, respetable.",
+            "1 Timoteo 2:9; no fija una longitud, color o medida universal."
+          ],
+          [
+            "αἰδώς · aidṓs · G127",
+            "Pudor, modestia, sentido de respeto.",
+            "1 Timoteo 2:9; no equivale a vergüenza de la propia apariencia."
+          ],
+          [
+            "σωφροσύνη · sōphrosýnē · G4997",
+            "Sensatez, dominio propio.",
+            "1 Timoteo 2:9; regula la conducta, no una fórmula cosmética."
+          ],
+          [
+            "κοσμέω · kosméō · G2885",
+            "Adornar, poner en orden.",
+            "1 Timoteo 2:9; verbo positivo regulado por la exhortación."
+          ],
+          [
+            "πλέγμα · plégma · G4117",
+            "Trenzado o tejido del cabello.",
+            "1 Timoteo 2:9; se incluye en la restricción expresa."
+          ],
+          [
+            "χρυσίον · chrysíon · G5553 / χρυσός · chrysós · G5557",
+            "Oro u objetos de oro.",
+            "1 Timoteo 2:9 presenta formas distintas según edición griega (χρυσίῳ o χρυσῷ); ambas conservan la referencia al oro. 1 Pedro 3:3 usa χρυσίων."
+          ],
+          [
+            "μαργαρίτης · margarítēs · G3135",
+            "Perla.",
+            "1 Timoteo 2:9; no pigmento."
+          ],
+          [
+            "ἱματισμός · himatismós · G2441",
+            "Vestimenta.",
+            "1 Timoteo 2:9; calificada de costosa."
+          ],
+          [
+            "πολυτελής · polytelḗs · G4185",
+            "Costoso, precioso.",
+            "1 Timoteo 2:9 (ropa costosa); 1 Pedro 3:4 (carácter precioso ante Dios)."
+          ],
+          [
+            "κόσμος · kósmos · G2889",
+            "Adorno en este contexto.",
+            "1 Pedro 3:3; el significado local no es el mismo que mundo en otros textos."
+          ],
+          [
+            "ἔξωθεν · éxōthen · G1855",
+            "Exterior, desde fuera.",
+            "1 Pedro 3:3; contrasta con la persona interior."
+          ],
+          [
+            "ἐμπλοκή · emplokḗ · G1708",
+            "Trenzado del cabello.",
+            "1 Pedro 3:3; forma explícita de adorno exterior."
+          ],
+          [
+            "περίθεσις · períthesis · G4025",
+            "Colocación alrededor, puesta.",
+            "1 Pedro 3:3; en relación con el oro."
+          ],
+          [
+            "ἔνδυσις · éndysis · G1745",
+            "Acción de vestirse.",
+            "1 Pedro 3:3; no contiene por sí misma el calificativo costoso."
+          ],
+          [
+            "ἱμάτιον · himátion · G2440",
+            "Prenda, vestido.",
+            "1 Pedro 3:3; el griego no añade finas a las prendas."
+          ],
+          [
+            "ἄφθαρτος · áphthartos · G862",
+            "Incorruptible.",
+            "1 Pedro 3:4; cualidad duradera del adorno interior."
+          ],
+          [
+            "πραΰς · praýs · G4239",
+            "Manso, afable.",
+            "1 Pedro 3:4; carácter, no pasividad ante el abuso."
+          ],
+          [
+            "ἡσύχιος · hēsýchios · G2272",
+            "Tranquilo, sosegado.",
+            "1 Pedro 3:4; no imposición de silencio absoluto."
+          ],
+          [
+            "χρυσοδακτύλιος · chrysodaktýlios · G5554",
+            "Que lleva anillo de oro.",
+            "Santiago 2:2; descripción de un varón en un ejemplo hipotético."
+          ],
+          [
+            "σωφρόνως · sōphrónōs · G4996",
+            "Con sensatez, moderación.",
+            "Tito 2:12; se aplica a la vida de los creyentes."
+          ],
+          [
+            "ἐγκράτεια · enkráteia · G1466",
+            "Dominio propio.",
+            "Gálatas 5:23; fruto del Espíritu, no una regla cosmética."
+          ]
+        ]
+      },
+      {
+        "kind": "text",
+        "label": "Construcciones negativas y contraste",
+        "text": "En 1 Timoteo 2:9-10, μὴ ... ἀλλ’ contrapone las formas de adorno enumeradas a las buenas obras. En 1 Pedro 3:3-4, οὐχ ... ἀλλά contrapone el adorno exterior a la persona interior. No se introducen de manera silenciosa las palabras solamente o meramente como si fueran léxico expreso del griego. El contexto y la sintaxis permiten debatir el alcance de la restricción, pero no eliminarla."
+      },
+      {
+        "kind": "table",
+        "label": "Alcance de Deuteronomio 22:5 y diferenciación",
+        "headers": [
+          "Expresión",
+          "Sentido",
+          "Reserva"
+        ],
+        "rows": [
+          [
+            "כְלִי־גֶבֶר · kelî geber · H3627/H1397",
+            "Objeto, equipo o artículo de varón.",
+            "Kelí tiene un campo semántico más amplio que ropa (Números 31:50; Éxodo 35:22; Ezequiel 16:17). No nombra cosméticos concretos."
+          ],
+          [
+            "שִׂמְלַת אִשָּׁה · simlat ʾiššâ · H8071/H802",
+            "Vestimenta de mujer.",
+            "El sustantivo designa una prenda; la cláusula no enumera pigmentos ni técnicas faciales."
+          ],
+          [
+            "לָבַשׁ · lābaš · H3847",
+            "Vestir o ponerse una prenda.",
+            "La segunda cláusula menciona vestir; extenderla a todo adorno exige argumentación adicional."
+          ]
+        ]
+      }
+    ],
+    "exegesis": [
+      {
+        "kind": "text",
+        "label": "Jezabel y su arreglo exterior",
+        "text": "2 Reyes 9:30 presenta la pintura ocular antes del encuentro con Jehú. Los versículos siguientes sitúan la escena en un enfrentamiento político y el juicio narrado en el capítulo. El texto no dice que el cosmético sea la causa del juicio. Una lectura que atribuya al maquillaje una intención seductora exclusiva excede lo que el versículo afirma directamente."
+      },
+      {
+        "kind": "text",
+        "label": "Jeremías y Ezequiel: imágenes proféticas",
+        "text": "Jeremías 4:30 representa el intento vano de atraer a antiguos amantes en una situación de juicio. Ezequiel 23:40 integra el arreglo exterior en la alegoría de infidelidad de Samaria y Jerusalén. El sentido condenatorio de la imagen debe respetarse sin transformar automáticamente cada elemento de la metáfora en una prohibición aislada."
+      },
+      {
+        "kind": "text",
+        "label": "Ester, Rut y Job",
+        "text": "Ester 2:3,9,12 describe preparaciones corporales en una institución regida por la corte; Rut 3:3 contiene instrucciones de higiene, unción y vestimenta; Job 42:14 aporta un nombre con referencia léxica a un cosmético. Son testimonios de distinta naturaleza. Ninguno establece por sí solo una regla universal sobre el maquillaje."
+      },
+      {
+        "kind": "text",
+        "label": "El juicio contra Jezabel: antecedentes y desenlace",
+        "text": "1 Reyes 16:31-33 describe el culto de Acab a Baal; 18:4 atribuye a Jezabel la persecución de los profetas; 21:7-16 narra el abuso de autoridad y la muerte de Nabot; 21:23-25 anuncia el juicio y caracteriza la maldad de Acab, instigado por Jezabel. En 2 Reyes 9:7-10 el encargo a Jehú menciona expresamente la sangre derramada; 9:22 denuncia prostituciones y hechicerías; 9:31-37 relaciona el desenlace con la palabra profética. La pintura ocular de 9:30 aparece después del anuncio del juicio. No se identifica como causa de este."
+      },
+      {
+        "kind": "text",
+        "label": "La intención de Jezabel: interpretaciones y límites",
+        "text": "La nota de NET a 2 Reyes 9:30 propone una caracterización narrativa relacionada con prostitución espiritual, conectada con Jeremías 4:30 y 2 Reyes 9:22. El comentario de Guzik recoge la lectura del arreglo como manifestación regia frente a la muerte. La alusión a Zimri en 9:31 es compatible con un desafío verbal. El relato no declara de modo inequívoco seducción, vanidad ni dignidad real como motivo. Aun si el narrador utiliza el arreglo para caracterizar a Jezabel negativamente, no se sigue que todo empleo del pigmento tenga el mismo significado moral."
+      },
+      {
+        "kind": "text",
+        "label": "Jeremías: la apariencia no evita el juicio",
+        "text": "Jeremías 4:14 exige una transformación del corazón de Jerusalén. Los versículos 27-29 describen la devastación y la huida; 30 personifica a la ciudad que intenta embellecerse ante amantes que la rechazan y buscan su vida; 31 continúa con la angustia de la hija de Sion. La expresión en vano cuestiona la eficacia del arreglo para impedir el desastre. Los amantes pueden entenderse en el marco de las relaciones infieles y las alianzas de la ciudad, sin convertir cada detalle del lenguaje figurado en una identificación política exclusiva. La acusación no es un mandato sobre cosméticos."
+      },
+      {
+        "kind": "text",
+        "label": "Ezequiel: el arreglo al servicio de la infidelidad",
+        "text": "Ezequiel 23:1-4 identifica a las hermanas como Samaria y Jerusalén. Los versículos 36-39 especifican la infidelidad, la sangre, los ídolos, el sacrificio de hijos y la profanación. El arreglo de 40-44 prepara la llegada de visitantes en esa alegoría; el cierre de 48-49 atribuye el juicio a la lascivia y a la idolatría. Lavarse, pintarse los ojos y adornarse adquieren significación dentro de esa acción conjunta. La condena de la conducta no convierte cada acción de cuidado personal en pecado universal."
+      },
+      {
+        "kind": "text",
+        "label": "1 Timoteo 2:8-10: decoro y buenas obras",
+        "text": "El contexto de las instrucciones a la comunidad comienza con la oración y la conducta de los varones. Para las mujeres, la disposición decorosa, el pudor y la sensatez se oponen al adorno enumerado de trenzas, oro, perlas y vestimenta costosa; las buenas obras corresponden a la profesión de piedad. La negación es efectiva. El valor y el honor asociados a ciertos adornos en la sociedad grecorromana ayudan a entender la preocupación por el despliegue de riqueza, pero no convierten la exhortación en una norma exclusivamente económica ni autorizan una apariencia ostentosa. No se menciona pintura ocular ni se fija un umbral de precio, cantidad o intensidad de maquillaje."
+      },
+      {
+        "kind": "text",
+        "label": "1 Pedro 3:1-7: el adorno de la persona interior",
+        "text": "El destinatario inmediato es la esposa y el contexto es su conducta en el matrimonio; el versículo 7 exige honra y comprensión a los esposos. La expresión ἔστω οὐχ ... ἀλλά contrasta el adorno externo con la persona interior. La enumeración incluye el acto de ponerse prendas sin adjetivo que las califique de lujosas; leerla como veto absoluto de toda acción enumerada llevaría a prohibir también vestirse. Esto favorece una interpretación de contraste y prioridad, sin hacer desaparecer la restricción sobre la presentación exterior. Existen lecturas más restrictivas de las joyas y peinados; su aplicación al maquillaje requiere un argumento adicional porque el cosmético no está nombrado. El carácter precioso ante Dios, descrito con πολυτελές, contrasta significativamente con el alto valor económico de los adornos en 1 Timoteo 2:9. El mandato no legitima sometimiento a violencia ni atribuye a la esposa responsabilidad por la conducta abusiva de otra persona."
+      },
+      {
+        "kind": "text",
+        "label": "Santiago 2:1-4,8-9: apariencia, riqueza y parcialidad",
+        "text": "El caso hipotético describe un hombre con anillo de oro y ropa distinguida frente a otro de ropa pobre. El texto censura el trato discriminatorio y califica la acepción de personas como pecado. No autoriza todo anillo, pero tampoco identifica su sola presencia como pecado. En consecuencia, la aplicación al maquillaje no permite juzgar el carácter o la salvación por la apariencia aislada."
+      },
+      {
+        "kind": "text",
+        "label": "1 Timoteo 6:6-10: contentamiento y deseo de enriquecerse",
+        "text": "La advertencia identifica el deseo de enriquecerse y el amor al dinero, no el mero hecho de poseer recursos. Los gastos en presentación personal pueden evaluarse conforme al contentamiento, las responsabilidades y el daño causado por la codicia. No se deriva una cifra universal ni se atribuye avaricia por la mera posesión de un cosmético."
+      },
+      {
+        "kind": "text",
+        "label": "Romanos 12:1-2 y 1 Corintios 10:23-24,31-33: discernimiento y responsabilidad",
+        "text": "La entrega corporal y la renovación de la mente orientan el discernimiento de la voluntad de Dios. En 1 Corintios 10 el contexto inmediato es la relación entre alimentos, idolatría y conciencia. La edificación, el bien ajeno y la gloria de Dios son principios pertinentes por analogía, no una declaración de que el maquillaje sea automáticamente lícito o ilícito. Una convención cultural no se identifica sin más con el mundo moralmente censurado por Pablo."
+      },
+      {
+        "kind": "text",
+        "label": "Tito 2:11-14 y Gálatas 5:22-23: dominio propio para todos",
+        "text": "La gracia educa en una vida sensata y piadosa; el fruto del Espíritu incluye dominio propio y mansedumbre. Aunque 1 Timoteo y 1 Pedro se dirigen específicamente a mujeres en sus contextos inmediatos, estos textos ofrecen fundamentos generales de conducta para varones y mujeres. No establecen una clasificación por sexo de cada producto cosmético."
+      },
+      {
+        "kind": "text",
+        "label": "Deuteronomio 22:5 y el maquillaje",
+        "text": "El precepto prohíbe expresamente dos acciones diferenciadas en el marco de la Ley mosaica. La primera cláusula habla de kelí de varón; la segunda, de vestir una simlá de mujer. La amplitud de kelí incluye objetos de oro según otros textos, pero no demuestra que el pigmento facial sea en todo lugar un artículo reservado a mujeres. El motivo histórico único del precepto no está declarado; no es riguroso reducirlo exclusivamente a engaño, culto pagano o una costumbre arbitraria. Tampoco se infiere que toda distinción sea irrelevante. La aplicación cristiana requiere considerar Mateo 5:17-20 y Hechos 15:19-21,28-29: el cumplimiento de la Ley y la recepción de gentiles no permiten ni transferir automáticamente cada disposición ni declararla derogada por silencio. Se retoma el marco desarrollado en el estudio de la vestimenta y los aretes."
+      },
+      {
+        "kind": "text",
+        "label": "1 Corintios 11:2-16 y diferenciación en la comunidad",
+        "text": "Pablo distingue la presentación de la cabeza de varones y mujeres al orar y profetizar. Apela a honra, creación, interdependencia, naturaleza y costumbre. Se reconocen interpretaciones sobre cubierta textil o cabello, y sobre esposas o todas las mujeres, sin resolver aquí la controversia. El texto no menciona maquillaje ni fija una equivalencia entre colores, productos y sexo. Sus principios de honra y conducta comunitaria son pertinentes, pero no permiten derivar una prohibición universal del maquillaje masculino o femenino sin justificar el paso hermenéutico."
+      },
+      {
+        "kind": "text",
+        "label": "Romanos 14 y Efesios 4:25: conciencia y veracidad",
+        "text": "Romanos 14 aborda disputas sobre alimentos y días. Su aplicación al maquillaje es analógica y depende de que la práctica no contradiga un mandato. Se puede abstener por conciencia y respetar a quien llega a otra convicción sin imponer la preferencia como norma universal. El tropiezo debe distinguirse del simple desacuerdo. Efesios 4:25 exige verdad; una base facial o el camuflaje de una cicatriz no es automáticamente una mentira. La representación escénica conocida y el engaño intencional con perjuicio no son equivalentes. La finalidad no justifica medios contrarios a la ética bíblica."
+      },
+      {
+        "kind": "text",
+        "label": "Autoridad bíblica, tradiciones y abstenciones",
+        "text": "2 Timoteo 3:16-17 afirma la inspiración y suficiencia formativa de las Escrituras para las buenas obras; Hechos 17:11 presenta la recepción examinada del mensaje. Marcos 7:6-9 critica tradiciones que desplazan mandatos divinos en un conflicto sobre pureza, y 7:20-23 localiza la contaminación moral en el corazón. Colosenses 2:20-23 cuestiona ordenanzas humanas y prácticas ascéticas que ofrecen apariencia de sabiduría sin resolver el problema de la carne. No se concluye que toda tradición o abstención sea ilegítima. Se exige distinguir mandatos de Dios, inferencias justificadas y compromisos comunitarios."
+      },
+      {
+        "kind": "text",
+        "label": "Isaías 3:16-26: altivez y juicio de Sion",
+        "text": "La acusación de altivez en 16-17 enmarca el catálogo de objetos y prendas de 18-23. La pérdida de belleza y seguridad en 24-26 forma parte del juicio colectivo. No se minimiza la crítica a la exhibición de riqueza y soberbia; tampoco se convierte automáticamente cada prenda enumerada en un objeto prohibido a perpetuidad. El pasaje no menciona inequívocamente la pintura ocular como una categoría normativa autónoma."
+      },
+      {
+        "kind": "text",
+        "label": "Apocalipsis y las imágenes de adorno",
+        "text": "Apocalipsis 2:20 emplea el nombre Jezabel para caracterizar a una figura que induce a inmoralidad e idolatría, no para censurar el maquillaje. Apocalipsis 17:4-6 relaciona el lujo de Babilonia con corrupción y violencia; 19:7-8 identifica el lino de la esposa con acciones justas; 21:2 presenta la ciudad como esposa adornada y 21:18-21 describe oro, piedras y perlas. El contraste impide atribuir una única carga moral intrínseca a los materiales. Las imágenes no prueban una autorización literal de todo adorno ni una prohibición cosmética. 1 Juan 2:15-17 permite identificar la mundanalidad moral por los deseos y la soberbia, no por una definición automática de cada moda."
+      }
+    ],
+    "evidence": [
+      {
+        "kind": "table",
+        "label": "Balance inicial",
+        "headers": [
+          "Afirmación",
+          "Naturaleza de la evidencia",
+          "Límite"
+        ],
+        "rows": [
+          [
+            "La Biblia menciona pintura ocular.",
+            "Constatación textual sólida.",
+            "2 Reyes 9:30; Jeremías 4:30; Ezequiel 23:40."
+          ],
+          [
+            "El maquillaje es la causa del juicio contra Jezabel.",
+            "Inferencia no demostrada por el pasaje.",
+            "El relato no establece esa causalidad."
+          ],
+          [
+            "Toda preparación de belleza equivale a maquillaje facial.",
+            "Generalización no sustentada.",
+            "Ester 2 y Rut 3 describen prácticas más amplias."
+          ],
+          [
+            "Existe una prohibición universal del maquillaje.",
+            "Cuestión abierta a contrastación normativa.",
+            "Los testimonios descriptivos no resuelven por sí solos la aplicación cristiana."
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "Evaluación del análisis contextual",
+        "headers": [
+          "Proposición",
+          "Respaldo",
+          "Alcance"
+        ],
+        "rows": [
+          [
+            "La pintura ocular aparece en tres contextos negativos.",
+            "Muy sólido: constatación textual.",
+            "2 Reyes 9:30; Jeremías 4:30; Ezequiel 23:40."
+          ],
+          [
+            "La condena de Jezabel se vincula expresamente con la idolatría, la violencia y la maldad narradas.",
+            "Muy sólido: convergencia contextual.",
+            "1 Reyes 16:31-33; 18:4; 21:7-16,23-25; 2 Reyes 9:7-10,22,31-37."
+          ],
+          [
+            "Jezabel se maquilló necesariamente para seducir a Jehú.",
+            "Insuficiente: interpretación no inequívoca.",
+            "La intención permanece abierta; las lecturas propuestas no son declaraciones del texto."
+          ],
+          [
+            "El maquillaje puede integrarse en una conducta moralmente censurable.",
+            "Sólido: inferencia contextual.",
+            "Las imágenes de Jeremías y Ezequiel no convierten el pigmento en causa universal de pecado."
+          ],
+          [
+            "Los tres pasajes establecen una prohibición universal de cosméticos.",
+            "Insuficiente: inferencia no demostrada.",
+            "No contienen un mandato general de abstención."
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "Evaluación de las evidencias históricas",
+        "headers": [
+          "Proposición",
+          "Respaldo",
+          "Límite"
+        ],
+        "rows": [
+          [
+            "Los cosméticos tuvieron funciones estéticas, sociales, medicinales y religiosas diferenciables.",
+            "Muy sólido: convergencia de testimonios materiales y literarios.",
+            "No se asignan todas las funciones a cada objeto."
+          ],
+          [
+            "El maquillaje ocular fue exclusivamente femenino en todas las culturas antiguas.",
+            "Insuficiente: contradicho por la documentación egipcia; indicios asirios complementarios.",
+            "No equivale a demostrar identidad de usos entre sexos o sociedades."
+          ],
+          [
+            "Todo recipiente de cosméticos encontrado en una tumba o templo implica un uso ritual.",
+            "Insuficiente: la procedencia no determina la finalidad de cada aplicación.",
+            "Debe distinguirse contexto arqueológico, iconografía y uso."
+          ],
+          [
+            "La existencia histórica del maquillaje determina su licitud cristiana.",
+            "Insuficiente: descripción histórica no equivale a norma bíblica.",
+            "Se mantiene la evaluación exegética y normativa."
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "Evaluación de las evidencias apostólicas",
+        "headers": [
+          "Proposición",
+          "Respaldo",
+          "Límite"
+        ],
+        "rows": [
+          [
+            "La modestia, el decoro y el dominio propio son exigencias cristianas.",
+            "Muy sólido · mandato expreso.",
+            "No se circunscriben al aspecto físico."
+          ],
+          [
+            "El Nuevo Testamento contiene restricciones reales sobre adornos exteriores.",
+            "Muy sólido · negación explícita.",
+            "Su alcance universal literal respecto de todos los elementos exige interpretación."
+          ],
+          [
+            "1 Timoteo 2:9 o 1 Pedro 3:3 menciona expresamente maquillaje.",
+            "Insuficiente · no aparece en la enumeración.",
+            "La aplicación es inferida, no prohibición léxica directa."
+          ],
+          [
+            "Toda apariencia exterior es irrelevante porque solo importa el corazón.",
+            "Insuficiente · contradice las exhortaciones sobre presentación y conducta.",
+            "La prioridad interior no elimina la responsabilidad exterior."
+          ],
+          [
+            "Todo maquillaje es permitido o todo maquillaje es pecado.",
+            "Insuficiente · no se demuestra ninguna generalización.",
+            "La aplicación debe considerar los mandatos, restricciones y principios pertinentes."
+          ],
+          [
+            "Los criterios de dominio propio y conducta se aplican a ambos sexos.",
+            "Muy sólido · convergencia normativa.",
+            "No autoriza inferir la intención, identidad o condición espiritual a partir del aspecto."
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "Evaluación de las aplicaciones contemporáneas",
+        "headers": [
+          "Proposición",
+          "Respaldo",
+          "Reserva"
+        ],
+        "rows": [
+          [
+            "Los cosméticos tienen usos estéticos y funcionales distintos.",
+            "Muy sólido: documentación técnica y dermatológica.",
+            "No demuestra licitud cristiana por sí sola."
+          ],
+          [
+            "El maquillaje es universalmente exclusivo de mujeres.",
+            "Insuficiente: evidencia histórica y contemporánea contraria.",
+            "No implica que toda convención sea idéntica ni que toda práctica sea permitida."
+          ],
+          [
+            "Deuteronomio 22:5 o 1 Corintios 11 prohíben expresamente los cosméticos masculinos.",
+            "Insuficiente: no mencionan cosméticos.",
+            "Una aplicación inferida exige fundamentar el referente y la continuidad normativa."
+          ],
+          [
+            "Decoro, dominio propio, veracidad y rechazo de idolatría orientan el uso.",
+            "Muy sólido para los mandatos; sólido para aplicación condicionada.",
+            "No constituyen un catálogo de colores, técnicas o cantidades."
+          ],
+          [
+            "Toda persona maquillada es vanidosa, inmoral o engañosa.",
+            "Insuficiente: generalización no sustentada.",
+            "No se atribuyen motivaciones o condición espiritual por apariencia."
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "Evaluación de las posiciones doctrinales",
+        "headers": [
+          "Proposición",
+          "Respaldo",
+          "Límite"
+        ],
+        "rows": [
+          [
+            "Los mandatos bíblicos de modestia y dominio propio obligan a los cristianos.",
+            "Muy sólido · mandato expreso.",
+            "No se identifican con una sola lista denominacional de cosméticos."
+          ],
+          [
+            "La abstención de maquillaje está documentada como norma ministerial en UPCI.",
+            "Muy sólido · constatación documental.",
+            "No equivale a una prohibición bíblica expresa ni representa a todos los pentecostales."
+          ],
+          [
+            "El Manual adventista de 2025 prohíbe todos los cosméticos.",
+            "Insuficiente · contradice la calificación del texto.",
+            "El manual exige evitar los incompatibles con modestia y buen gusto."
+          ],
+          [
+            "Los relatos y las imágenes apocalípticas prueban una prohibición universal del maquillaje.",
+            "Insuficiente · extensión no demostrada.",
+            "Los contextos identifican conductas y símbolos; no todos sus elementos son mandatos."
+          ],
+          [
+            "El maquillaje masculino es universalmente pecado por la sola diferencia cultural.",
+            "Insuficiente · aplicación no demostrada.",
+            "Se mantiene la obligación de examinar diferenciación, conducta y contexto."
+          ],
+          [
+            "La libertad de conciencia autoriza cualquier uso.",
+            "Insuficiente · desconoce límites normativos.",
+            "La conciencia no neutraliza la idolatría, mentira ni conductas contrarias a los mandatos."
+          ],
+          [
+            "La aplicación condicionada permite discernir sin imponer mandatos no demostrados.",
+            "Sólido · convergencia hermenéutica.",
+            "No es permiso explícito universal; la integración definitiva queda pendiente."
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "Valoración final de las proposiciones",
+        "headers": [
+          "Proposición",
+          "Naturaleza de la evidencia",
+          "Respaldo y alcance"
+        ],
+        "rows": [
+          [
+            "El decoro, la modestia, el dominio propio y la conducta piadosa son exigencias cristianas.",
+            "Mandatos expresos",
+            "Muy sólido (5/5). No equivalen a un catálogo cosmético."
+          ],
+          [
+            "La idolatría, la mentira, la soberbia y la parcialidad son censuradas.",
+            "Prohibiciones expresas",
+            "Muy sólido (5/5). Debe acreditarse la conducta, no presumirla por la apariencia."
+          ],
+          [
+            "El Nuevo Testamento restringe formas enumeradas de adorno exterior.",
+            "Restricción expresa",
+            "Muy sólido (5/5) para la existencia de la restricción; su extensión a cosméticos requiere interpretación."
+          ],
+          [
+            "Todo maquillaje constituye pecado por el solo hecho de aplicarlo.",
+            "Prohibición inferida no demostrada",
+            "Insuficiente (1/5). Los relatos negativos no establecen una norma universal."
+          ],
+          [
+            "Todo maquillaje masculino constituye pecado por el sexo del usuario.",
+            "Prohibición inferida no demostrada",
+            "Insuficiente (1/5). No se identifica un cosmético específico en Deuteronomio 22:5 o 1 Corintios 11."
+          ],
+          [
+            "El maquillaje está expresamente permitido sin condiciones.",
+            "Permiso expreso no demostrado",
+            "Insuficiente (1/5). La ausencia de mención no equivale a autorización absoluta."
+          ],
+          [
+            "El uso de maquillaje puede ser compatible con la conducta cristiana bajo los mandatos pertinentes.",
+            "Aplicación condicionada e inferencia de libertad",
+            "Sólido (4/5). No es un permiso textual y absoluto; depende del caso."
+          ],
+          [
+            "El uso o la abstención permiten determinar la salvación de una persona.",
+            "Inferencia no sustentada",
+            "Insuficiente (1/5). No se establece tal criterio en los pasajes examinados."
+          ]
+        ]
+      }
+    ],
+    "conclusions": [
+      {
+        "kind": "text",
+        "label": "Hallazgo inicial",
+        "text": "Los primeros ocho versículos distinguen pigmentación ocular, tratamiento de belleza, unción y un nombre propio. No contienen un mandato universal acerca del maquillaje. Este hallazgo se integra con el análisis contextual y apostólico."
+      },
+      {
+        "kind": "text",
+        "label": "Hallazgo del análisis contextual",
+        "text": "Los relatos de Jezabel y las imágenes proféticas no fundamentan una prohibición universal de la pintura ocular. Su función narrativa o simbólica puede ser negativa cuando acompaña una conducta censurada. La intención concreta de Jezabel sigue discutida."
+      },
+      {
+        "kind": "text",
+        "label": "Hallazgo histórico y cultural",
+        "text": "La evidencia revisada distingue funciones estéticas, sociales, medicinales y religiosas, y documenta convenciones variables. No se atribuye a todo maquillaje una motivación religiosa, seductora o exclusivamente femenina. La evidencia histórica contextualiza, pero no determina por sí sola la norma cristiana."
+      },
+      {
+        "kind": "text",
+        "label": "Hallazgo de las enseñanzas apostólicas",
+        "text": "La prioridad del carácter no elimina las exigencias exteriores. 1 Timoteo y 1 Pedro contienen restricciones reales que no mencionan cosméticos expresamente. Santiago rechaza la parcialidad, y dominio propio, contentamiento, edificación y discernimiento orientan a ambos sexos. No se deduce un permiso ni una prohibición universal de todos los cosméticos."
+      },
+      {
+        "kind": "text",
+        "label": "Hallazgo de la aplicación contemporánea",
+        "text": "La documentación distingue finalidades estéticas, funcionales, profesionales y sociales. Deuteronomio 22:5 y 1 Corintios 11:2-16 requieren una aplicación hermenéutica a la presentación contemporánea. No se demuestra una prohibición universal por sexo ni un permiso incondicional; se preserva la evaluación de conducta, cultura y conciencia."
+      },
+      {
+        "kind": "text",
+        "label": "Hallazgo de la contrastación confesional",
+        "text": "Las interpretaciones confesionales se distinguen de los mandatos expresos y se someten al examen bíblico. La abstención puede ser una convicción legítima o un compromiso eclesial; no se ha demostrado que constituya condición universal de salvación. La libertad cristiana no autoriza cualquier conducta."
+      },
+      {
+        "kind": "table",
+        "label": "Integración de los fundamentos de la investigación",
+        "headers": [
+          "Fundamento",
+          "Hallazgo",
+          "Límite"
+        ],
+        "rows": [
+          [
+            "Lingüístico",
+            "La pintura ocular se distingue de unción, tratamientos corporales y adornos.",
+            "El significado de una palabra no determina por sí solo la moralidad de cada empleo."
+          ],
+          [
+            "Exegético",
+            "2 Reyes 9, Jeremías 4 y Ezequiel 23 sitúan el arreglo en contextos específicos de juicio o infidelidad.",
+            "No se establece que el cosmético sea causa autónoma del juicio ni se determina inequívocamente la intención de Jezabel."
+          ],
+          [
+            "Histórico",
+            "Los cosméticos tuvieron funciones diversas y usos masculinos y femeninos documentados.",
+            "No se infiere una norma bíblica a partir de su antigüedad o prevalencia."
+          ],
+          [
+            "Neotestamentario",
+            "1 Timoteo 2:9-10 y 1 Pedro 3:3-4 contienen restricciones del adorno y prioridad de buenas obras y carácter.",
+            "No se omiten las negaciones ni se añaden cosméticos a la lista como si estuvieran escritos."
+          ],
+          [
+            "Hermenéutico y contemporáneo",
+            "Deuteronomio 22:5 y 1 Corintios 11:2-16 requieren justificar su aplicación; Romanos 14 orienta por analogía en asuntos no expresamente prohibidos.",
+            "Ni la cultura ni la conciencia desplazan un mandato divino."
+          ],
+          [
+            "Confesional",
+            "Las normas eclesiales restrictivas y las posiciones condicionadas poseen diferente naturaleza y alcance.",
+            "La autoridad de una tradición no demuestra por sí sola una obligación universal."
+          ]
+        ]
+      },
+      {
+        "kind": "text",
+        "label": "Conclusión definitiva",
+        "text": "No se demuestra bíblicamente que maquillarse sea pecado por el solo hecho de aplicar un cosmético, tanto en varones como en mujeres. Los relatos sobre pintura ocular y las imágenes proféticas censuran conductas concretas; no establecen una prohibición autónoma de los pigmentos. El Nuevo Testamento exige modestia, decoro, dominio propio y buenas obras, y restringe determinadas formas de adorno exterior. Deuteronomio 22:5 y 1 Corintios 11:2-16 plantean cuestiones de diferenciación y presentación, pero no mencionan cosméticos. Por tanto, el maquillaje puede ser compatible con la conducta cristiana cuando su uso no contradice un mandato bíblico y se realiza con una finalidad y una presentación responsables. Esta es una aplicación condicionada de los principios bíblicos, no una autorización textual e ilimitada de todos los productos, estilos o contextos. La idolatría, la soberbia, el engaño y otras conductas contrarias a las Escrituras siguen siendo censurables. La apariencia por sí sola no acredita la intención, la orientación sexual, la identidad, la fidelidad a Dios ni la salvación de una persona."
+      },
+      {
+        "kind": "text",
+        "label": "Límites interpretativos que permanecen",
+        "text": "La investigación no establece una cantidad, color, técnica, precio o producto universalmente prohibidos o permitidos. Tampoco determina de modo inequívoco la motivación de Jezabel ni resuelve todas las controversias sobre la cubierta de la cabeza en 1 Corintios 11 o la continuidad de cada precepto mosaico. No corresponde juzgar la salvación por la sola presentación personal. Las reservas documentales se explicitan en las fuentes; el cierre editorial no equivale a haber agotado la discusión exegética."
+      }
+    ],
+    "sources": [
+      {
+        "kind": "links",
+        "label": "Fuentes textuales y léxicas",
+        "items": [
+          {
+            "title": "Reina-Valera 1909, edición pública",
+            "url": "https://github.com/BibleAquifer/ReinaValera1909"
+          },
+          {
+            "title": "Reina-Valera 1909, capítulos",
+            "url": "https://ebible.org/spaRV1909/"
+          },
+          {
+            "title": "BDB y Strong: pûḵ",
+            "url": "https://biblehub.com/strongs/hebrew/6320.htm"
+          },
+          {
+            "title": "Concordancia de pintura ocular",
+            "url": "https://www.biblehub.com/concordance/p/paint.htm"
+          },
+          {
+            "title": "BDB y Strong: tamrûq",
+            "url": "https://biblehub.com/strongs/hebrew/8562.htm"
+          },
+          {
+            "title": "BDB y Strong: Queren-hapuc",
+            "url": "https://biblehub.com/hebrew/7163.htm"
+          },
+          {
+            "title": "NET: 2 Reyes 9, contexto y notas",
+            "url": "https://study.bible.org/byverse/2%2BKings%2B9"
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "label": "Alcance de las fuentes",
+        "text": "La documentación incluye lectura pública selectiva y contraste léxico. No equivale a un cotejo exhaustivo de las ediciones originales, traducciones y recursos privados de la biblioteca."
+      },
+      {
+        "kind": "links",
+        "label": "Fuentes de contraste exegético y textual",
+        "items": [
+          {
+            "title": "Westminster Leningrad Codex: 2 Reyes 9:30",
+            "url": "https://www.openbible.com/text/2_kings/9-30.htm"
+          },
+          {
+            "title": "Análisis hebreo de Jeremías 4:30",
+            "url": "https://biblehub.com/text/jeremiah/4-30.htm"
+          },
+          {
+            "title": "Westminster Leningrad Codex: Ezequiel 23:40",
+            "url": "https://www.openbible.com/text/ezekiel/23-40.htm"
+          },
+          {
+            "title": "BDB: pintura ocular (H3583)",
+            "url": "https://www.studylight.org/lexicons/eng/hebrew/3583.html"
+          },
+          {
+            "title": "NET: nota de 2 Reyes 9:30",
+            "url": "https://classic.net.bible.org/verse.php?book=2ki&chapter=9&verse=30"
+          },
+          {
+            "title": "Guzik: comentario de 2 Reyes 9",
+            "url": "https://enduringword.com/bible-commentary/es/2-kings-9/"
+          },
+          {
+            "title": "NET: Jeremías 4:30",
+            "url": "https://classic.net.bible.org/verse.php?book=Jer&chapter=4&theme=wiki&verse=30"
+          },
+          {
+            "title": "Translation commentary on Jeremiah 4:30",
+            "url": "https://tips.translation.bible/es/story/translation-commentary-on-jeremiah-430/"
+          },
+          {
+            "title": "Utley: comentario de Ezequiel 23",
+            "url": "https://bible.org/seriespage/ezekiel-23"
+          }
+        ]
+      },
+      {
+        "kind": "links",
+        "label": "Fuentes históricas y arqueológicas",
+        "items": [
+          {
+            "title": "1. Met — Kohl Tube and Applicator, 30.8.150",
+            "url": "https://www.metmuseum.org/art/collection/search/554687"
+          },
+          {
+            "title": "2. Met — Cosmetic container decorated with a pair of Bes-images",
+            "url": "https://www.metmuseum.org/art/collection/search/543963"
+          },
+          {
+            "title": "3. Met — Kohl Jar of Sithathoryunet",
+            "url": "https://www.metmuseum.org/art/collection/search/543979"
+          },
+          {
+            "title": "4. Amicone et al. — Eye makeup in Northwestern Iran at the time of the Assyrian Empire, Archaeometry, doi:10.1111/arcm.13097",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1111/arcm.13097"
+          },
+          {
+            "title": "5. Met — Shell engraved with winged female deity, 1999.81",
+            "url": "https://www.metmuseum.org/art/collection/search/327548"
+          },
+          {
+            "title": "6. Borowski — Three Cosmetic Palettes from Tell Halif",
+            "url": "https://www.academia.edu/128011183/Three_Cosmetic_Palettes_from_Tell_Halif"
+          },
+          {
+            "title": "7. ACOR — Cosmetic Adornment during the Iron Age in the Southern Levant (2020)",
+            "url": "https://publications.acorjordan.org/2020/04/30/cosmetic-adornment-during-the-iron-age-in-the-southern-levant/"
+          },
+          {
+            "title": "8. Israel Museum — Perfumes and Cosmetics of the Ancient World",
+            "url": "https://www.imj.org.il/en/exhibitions/perfumes-and-cosmetics-ancient-world"
+          },
+          {
+            "title": "9. Israel Museum — Adornment",
+            "url": "https://www.imj.org.il/en/exhibitions/adornment"
+          },
+          {
+            "title": "10. Oxford Classical Dictionary — Cosmetics (2015)",
+            "url": "https://doi.org/10.1093/acrefore/9780199381135.013.1898"
+          },
+          {
+            "title": "11. Open University — Health and wellbeing in the ancient world, 3.1",
+            "url": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=65952&section=3.1"
+          },
+          {
+            "title": "12. Ovidio — Medicamina faciei femineae, Perseus",
+            "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AlatinLit%3Aphi0959.phi003.perseus-lat2/"
+          },
+          {
+            "title": "13. Ursin, Borelli y Steger (2020) — Dermatology in Ancient Rome, doi:10.1111/jocd.13151",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31541566/"
+          },
+          {
+            "title": "14. Evershed et al. (2004) — Formulation of a Roman cosmetic, Nature 432, 35-36",
+            "url": "https://www.nature.com/articles/432035a"
+          },
+          {
+            "title": "15. London Museum — Tin alloy canister LLS02[12855]<3014>",
+            "url": "https://www.londonmuseum.org.uk/collections/v/object-727368/tin-tin-alloy-canister/"
+          },
+          {
+            "title": "16. Hanson (2021) — Cosmetics in Daily Life of the Ancient Mediterranean, pp. 123-138",
+            "url": "https://doi.org/10.1093/oso/9780190937638.003.0008"
+          }
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "Documentación histórica y alcance de la verificación",
+        "headers": [
+          "Referencia",
+          "Datos documentales",
+          "Lectura y límites"
+        ],
+        "rows": [
+          [
+            "1. Met, 30.8.150",
+            "Egipto, ca. 1550–1300 a. C.; tubo de fayenza, monturas de oro y aplicador de hematita. Inscripción de Djehutymose con título sacerdotal de Hermópolis.",
+            "Ficha comprobada; pertenencia y rango no acreditan uso personal."
+          ],
+          [
+            "2. Met, recipiente con imágenes de Bes",
+            "Imperio Nuevo, ca. 1550–1400 a. C.; iconografía asociada a creencias protectoras contra enfermedades de los ojos.",
+            "Ficha comprobada. No se usa para aconsejar ingredientes o atribuir propiedades sanitarias actuales."
+          ],
+          [
+            "3. Met, Sithathoryunet",
+            "Imperio Medio, ca. 1887–1813 a. C.; recipiente de kohl de obsidiana con borde de oro, asociado a realeza y expectativas funerarias.",
+            "Ficha comprobada; no prueba finalidad de cada aplicación."
+          ],
+          [
+            "4. Amicone et al., Archaeometry",
+            "Kani Koter, Edad del Hierro III, noroeste de Irán. Análisis de kohl con óxidos de manganeso y grafito; referencias a aplicadores de Kalhu e imágenes de Til-Barsip.",
+            "Artículo y pasajes pertinentes comprobados. Saqueo y pérdida de restos humanos impiden confirmar sexo o número de individuos."
+          ],
+          [
+            "5. Met, 1999.81",
+            "Concha decorada del Levante, 700–600 a. C., con figura divina alada, esfinges y motivos vegetales; tipo distribuido por el Cercano Oriente y el Mediterráneo.",
+            "Ficha comprobada. Distribución e iconografía no identifican usuario, religión ni finalidad individual."
+          ],
+          [
+            "6. Borowski, Tell Halif",
+            "Tres paletas del Hierro IIB, posiblemente de un mismo taller; Eretz Israel 35.",
+            "Resumen y ficha comprobados. No se verificó aquí la atribución específica a usos medicinales o redes comerciales; se excluyen del argumento principal."
+          ],
+          [
+            "7. Betty Adams, ACOR, 2020",
+            "Residuos de objetos de Tall al-‘Umayri; análisis preliminares de componentes minerales y orgánicos, y comparación de paletas jordanas.",
+            "Publicación comprobada; no identifica sexo de usuarios, frecuencia ni finalidad individual."
+          ],
+          [
+            "8. Museo de Israel, Perfumes and Cosmetics of the Ancient World",
+            "Exposición de 1990 de recipientes y preparaciones de belleza de colecciones israelíes y extranjeras.",
+            "Descripción comprobada; no equivale a inventario de prácticas del Israel bíblico."
+          ],
+          [
+            "9. Museo de Israel, Adornment",
+            "Exposición de 2022–2023 sobre joyas y decoración corporal prehistórica, identidad y creencias.",
+            "Descripción comprobada. Se conserva como antecedente documental de adorno; fuera del argumento sobre maquillaje en los tiempos bíblicos."
+          ],
+          [
+            "10. Oxford Classical Dictionary, cosmetics, 2015",
+            "Extracto de Wright y Vickers: instrumentos estéticos, cuidado corporal masculino y arreglo femenino en Grecia y Roma.",
+            "Extracto comprobado; no demuestra uso indistinto de maquillaje pigmentario."
+          ],
+          [
+            "11. Open University, Health and wellbeing in the ancient world, 3.1",
+            "Comentarios y citas de Jenofonte, Económico 10, y Plinio, Historia natural 12.84, sobre apariencia y lujo.",
+            "Material educativo comprobado; no constituye cotejo crítico íntegro de las obras."
+          ],
+          [
+            "12. Ovidio, Medicamina faciei femineae",
+            "Texto latino conservado en Perseus; cuidado del rostro y belleza femenina.",
+            "Texto accesible comprobado; testimonio literario, no registro de frecuencia de uso."
+          ],
+          [
+            "13. Ursin, Borelli y Steger, 2020",
+            "Dermatology in Ancient Rome, Journal of Cosmetic Dermatology 19(6), 1388–1394. DOI 10.1111/jocd.13151.",
+            "Resumen bibliográfico comprobado por búsqueda; no acceso al texto íntegro ni inferencia de seguridad contemporánea."
+          ],
+          [
+            "14. Evershed et al., Nature 432, 35–36",
+            "Análisis de crema blanquecina del recinto de un templo romano londinense, mediados del siglo II d. C.",
+            "Resumen bibliográfico comprobado por vía alternativa (PMID 15525972); publicación editorial no accesible directamente."
+          ],
+          [
+            "15. London Museum, LLS02[12855]<3014>",
+            "Recipiente de aleación de estaño con crema; hallazgo en Tabard Square, Southwark, 2003; fecha aproximada 150 d. C. El museo registra depósito como ofrenda.",
+            "Ficha comprobada; contexto ritual de este objeto concreto, sin generalizar a cada uso cosmético."
+          ],
+          [
+            "16. Hanson, Cosmetics in Daily Life of the Ancient Mediterranean, 2021",
+            "Capítulo, pp. 123–138; fuentes sobre cosmética en varones y mujeres del Egipto romano, y críticas antiguas a modificaciones artificiales.",
+            "Resumen editorial comprobado; capítulo completo restringido."
+          ]
+        ]
+      },
+      {
+        "kind": "text",
+        "label": "Límites de la documentación histórica",
+        "text": "Se comprobó la identidad y el contenido pertinente de las 16 referencias históricas mediante fichas institucionales, texto o extractos disponibles y resúmenes académicos; para las referencias 13 y 14 se utilizaron registros bibliográficos alternativos. No se afirma acceso íntegro cuando solo se dispone de un resumen o extracto. Los hallazgos arqueológicos no aportan estadísticas representativas sobre sexo, frecuencia, región o grupo social. No se cotejaron recursos privados."
+      },
+      {
+        "kind": "links",
+        "label": "Fuentes del análisis neotestamentario",
+        "items": [
+          {
+            "title": "1 Timoteo 2:9 · texto griego comparado",
+            "url": "https://biblehub.com/text/1_timothy/2-9.htm"
+          },
+          {
+            "title": "1 Timoteo 2:9 · análisis léxico",
+            "url": "https://biblehub.com/lexicon/1_timothy/2-9.htm"
+          },
+          {
+            "title": "1 Timoteo 2 · interlineal público",
+            "url": "https://biblehub.com/interlinear/1_timothy/2.htm"
+          },
+          {
+            "title": "1 Pedro 3:3 · interlineal público",
+            "url": "https://biblehub.com/interlinear/1_peter/3-3.htm"
+          },
+          {
+            "title": "1 Pedro 3:4 · texto griego",
+            "url": "https://biblehub.com/text/1_peter/3-4.htm"
+          },
+          {
+            "title": "1 Pedro 3:3 · análisis léxico",
+            "url": "https://biblehub.com/lexicon/1_peter/3-3.htm"
+          },
+          {
+            "title": "1 Pedro 3:4 · análisis léxico",
+            "url": "https://biblehub.com/lexicon/1_peter/3-4.htm"
+          },
+          {
+            "title": "NET Bible · 1 Pedro 3:3 y notas de traducción",
+            "url": "https://classic.net.bible.org/verse.php?book=1Pe&chapter=3&verse=3"
+          },
+          {
+            "title": "Santiago 2:2 · texto griego",
+            "url": "https://biblehub.com/text/james/2-2.htm"
+          },
+          {
+            "title": "Santiago 2:2 · análisis léxico",
+            "url": "https://biblehub.com/lexicon/james/2-2.htm"
+          },
+          {
+            "title": "Tito 2:12 · texto griego",
+            "url": "https://biblehub.com/text/titus/2-12.htm"
+          },
+          {
+            "title": "Tito 2:12 · léxico",
+            "url": "https://biblehub.com/lexicon/titus/2-12.htm"
+          },
+          {
+            "title": "Alicia J. Batten (2009) · Neither Gold nor Braided Hair, New Testament Studies 55(4), 484-501 · resumen editorial",
+            "url": "https://doi.org/10.1017/S0028688509990075"
+          },
+          {
+            "title": "Alicia J. Batten (2010) · Clothing and Adornment · resumen editorial",
+            "url": "https://doi.org/10.1177/0146107910375547"
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "label": "Alcance del contraste textual",
+        "text": "Se transcribieron los pasajes completos desde la edición pública Reina-Valera 1909 de BibleAquifer. El cotejo griego y léxico fue selectivo, mediante interlineales y textos paralelos públicos. Los trabajos de Batten se utilizaron por sus resúmenes disponibles; no se afirma revisión exhaustiva de manuscritos ni cotejo de la biblioteca privada."
+      },
+      {
+        "kind": "links",
+        "label": "Fuentes de la aplicación contemporánea",
+        "items": [
+          {
+            "title": "FDA · Makeup",
+            "url": "https://www.fda.gov/cosmetics/cosmetic-products/makeup"
+          },
+          {
+            "title": "FDA · Cosmetics Labeling Guide",
+            "url": "https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide"
+          },
+          {
+            "title": "British Association of Dermatologists · Skin camouflage",
+            "url": "https://www.bad.org.uk/pils/skin-camouflage"
+          },
+          {
+            "title": "American Academy of Dermatology · Vitiligo: Diagnosis and treatment",
+            "url": "https://www.aad.org/public/diseases/a-z/vitiligo-treatment"
+          },
+          {
+            "title": "DermNet · Cosmetic camouflage",
+            "url": "https://dermnetnz.org/topics/cosmetic-camouflage"
+          },
+          {
+            "title": "Batres y Robinson (2022) · Makeup increases attractiveness in male faces, PLOS ONE 17(11), e0275662",
+            "url": "https://doi.org/10.1371/journal.pone.0275662"
+          },
+          {
+            "title": "Jung (2023) · Men Who Wear Make-up: Young Korean Men’s Masculinity Management in the Neoliberal Korea · resumen",
+            "url": "https://doi.org/10.1177/08969205231160295"
+          },
+          {
+            "title": "Women’s non-traditional gender role attitudes and acceptance of men’s color makeup in South Korea (2022) · resumen",
+            "url": "https://doi.org/10.1080/09589236.2022.2032624"
+          },
+          {
+            "title": "Routledge · Stage Makeup, 12th edition · descripción editorial",
+            "url": "https://www.routledge.com/Stage-Makeup/Corson-Jaen-Glavan-Norcross/p/book/9781032659138"
+          },
+          {
+            "title": "Deuteronomio 22:5 · análisis hebreo",
+            "url": "https://biblehub.com/text/deuteronomy/22-5.htm"
+          },
+          {
+            "title": "NET Bible · Deuteronomio 22:5, nota",
+            "url": "https://classic.net.bible.org/verse.php?book=Deu&chapter=22&theme=false&verse=5"
+          },
+          {
+            "title": "NET Bible · 1 Corintios 11, notas",
+            "url": "https://classic.net.bible.org/bible.php?book=1Co&chapter=11"
+          },
+          {
+            "title": "Massey (2007) · The Meaning of κατακαλυπτω and κατα κεϕαλης εχων in 1 Corinthians 11.2–16 · resumen",
+            "url": "https://doi.org/10.1017/S0028688507000252"
+          },
+          {
+            "title": "Callon (2024) · Authority Over Whose Head? · Harvard Theological Review",
+            "url": "https://www.cambridge.org/core/journals/harvard-theological-review/article/authority-over-whose-head-did-paul-instruct-wives-or-all-women-to-cover-their-heads-1-corinthians-11216/5D602D820F9CA0E6C55906BDF68466ED"
+          },
+          {
+            "title": "Reina-Valera 1909 · Romanos 14",
+            "url": "https://ebible.org/spaRV1909/ROM14.htm"
+          },
+          {
+            "title": "Estudio relacionado: vestimenta y pantalones en mujeres",
+            "url": "../sn-002/"
+          },
+          {
+            "title": "Estudio relacionado: aretes en varones y mujeres",
+            "url": "../sn-003/"
+          }
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "Documentación contemporánea y alcance de la verificación",
+        "headers": [
+          "Fuente",
+          "Datos pertinentes y alcance"
+        ],
+        "rows": [
+          [
+            "FDA · Makeup y Cosmetics Labeling Guide",
+            "Ambas páginas institucionales comprobadas. Clasificación del maquillaje en el contexto regulatorio estadounidense; guía de etiquetado como apoyo, no legislación peruana ni evidencia moral."
+          ],
+          [
+            "British Association of Dermatologists · Skin camouflage; American Academy of Dermatology · Vitiligo; DermNet · Cosmetic camouflage",
+            "Tres páginas institucionales comprobadas: camuflaje de variaciones de piel y cicatrices curadas, sin igualarlo a una cura ni prescribirlo a todas las personas."
+          ],
+          [
+            "Batres y Robinson, PLOS ONE 17(11), e0275662 (2022)",
+            "Artículo y resumen accesibles por ruta alternativa. 20 varones fotografiados con y sin maquillaje sutil; 200 participantes valoraron 40 imágenes. No mide prevalencia, moralidad u orientación sexual."
+          ],
+          [
+            "Jung, 2023",
+            "Resumen comprobado; estudio sobre narrativas de arreglo y maquillaje en jóvenes varones coreanos. No generalizable a todo país."
+          ],
+          [
+            "Han y Choi, publicación en línea 2022; Journal of Gender Studies 32(6), 575–587 (2023)",
+            "Resumen comprobado por vía alternativa. Encuesta de 1044 mujeres surcoreanas mayores de 17 años; relación entre actitudes sobre roles de género y aceptación del maquillaje masculino de color. No prueba causalidad ni permite extrapolar a Perú."
+          ],
+          [
+            "Routledge · Stage Makeup, 12.ª edición",
+            "Descripción editorial comprobada por búsqueda; manual de técnicas teatrales y audiovisuales, con atención a la iluminación. No se consultó íntegramente."
+          ]
+        ]
+      },
+      {
+        "kind": "text",
+        "label": "Límites de la documentación contemporánea",
+        "text": "Se comprobaron las nueve referencias específicas de maquillaje contemporáneo mediante páginas institucionales, resúmenes y descripciones editoriales, incluidas rutas alternativas para los DOI o páginas que no abrieron directamente. No se han revisado nuevamente las fuentes exegéticas y de investigación relacionadas, que se mantienen. Los ejemplos dermatológicos son descriptivos, no prescripciones. No se dispone de datos representativos de Perú o Ucayali; tampoco se cotejaron recursos privados."
+      },
+      {
+        "kind": "links",
+        "label": "Fuentes de contrastación doctrinal y confesional",
+        "items": [
+          {
+            "title": "1. UPCI · Holiness, Holiness and Make-Up, p. 3",
+            "url": "https://upci.org/wp-content/uploads/2022/10/Holiness.pdf#page=3"
+          },
+          {
+            "title": "2. UPCI · Ministerial Code of Ethics, pp. 9-10, documento de 2026",
+            "url": "https://upci.org/wp-content/uploads/2026/03/Ministerial-Code-of-Ethics.pdf#page=10"
+          },
+          {
+            "title": "3. General Conference of Seventh-day Adventists · Church Manual, edición 2025, p. 159",
+            "url": "https://gc.adventist.org/wp-content/uploads/2025/10/Seventh-day_Adventist_Church_Manual-2025-10-13.pdf#page=159"
+          },
+          {
+            "title": "4. Iglesia Adventista · creencia fundamental 22, conducta cristiana",
+            "url": "https://adventist.org/beliefs/official/christian-behavior"
+          },
+          {
+            "title": "5. United Church of God · Does the Bible teach it is wrong for women to wear makeup? (2010)",
+            "url": "https://www.ucg.org/learn/bible-questions-and-answers/does-bible-teach-it-wrong-women-wear-makeup"
+          },
+          {
+            "title": "6. Orthodox Presbyterian Church · Westminster Confession of Faith, capítulos 1 y 20",
+            "url": "https://www.opc.org/wcf.html"
+          },
+          {
+            "title": "7. Catecismo de la Iglesia Católica · 2521-2524",
+            "url": "https://www.vatican.va/archive/catechism_sp/p3s2c2a9_sp.html"
+          },
+          {
+            "title": "8. John Wesley · Notes on 1 Timothy, cap. 2",
+            "url": "https://wesley.nnu.edu/john-wesley/john-wesleys-notes-on-the-bible/notes-on-st-pauls-first-epistle-to-timothy/"
+          },
+          {
+            "title": "9. John Wesley · Notes on 1 Peter, cap. 3",
+            "url": "https://wesley.nnu.edu/john-wesley/john-wesleys-notes-on-the-bible/notes-on-the-first-epistle-general-of-st-peter/"
+          },
+          {
+            "title": "10. Samuele Bacchiocchi · What Shall I Wear?, Dialogue",
+            "url": "https://dialogue.adventist.org/129/what-shall-i-wear"
+          },
+          {
+            "title": "11. GotQuestions · ¿Pueden las mujeres cristianas usar maquillaje o joyería?",
+            "url": "https://www.gotquestions.org/espanol/maquillaje-joyeria.html"
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "label": "Límites de la documentación confesional",
+        "text": "Selección intencional de once documentos y comentarios, no censo de denominaciones ni de iglesias locales. Se contrastó el texto de la edición inglesa del Manual adventista de 2025 y la página de maquillaje del documento UPCI; el código ministerial se verificó por texto extraído y la imagen de la página 9, no por imagen de la página 10. No se presume que todas las congregaciones apliquen normas idénticas ni que una orientación dirigida a mujeres se extienda expresamente a varones. No se efectuó cotejo de la biblioteca privada."
+      },
+      {
+        "kind": "text",
+        "label": "Alcance del cierre",
+        "text": "La conclusión integra los testimonios bíblicos y las fuentes históricas, lingüísticas y confesionales consignadas. Las 74 referencias documentales son una selección, no un inventario exhaustivo de publicaciones o confesiones. Algunos estudios se consultaron mediante resúmenes, extractos o descripciones editoriales. No se dispone de información representativa para Perú o Ucayali ni se realizó cotejo independiente de los recursos privados. Estas limitaciones no deben confundirse con una demostración de que todo caso contemporáneo ha sido resuelto."
+      },
+      {
+        "kind": "links",
+        "label": "Accesos alternativos para verificar las fuentes",
+        "items": [
+          {
+            "title": "Amicone et al. · texto completo de acceso abierto",
+            "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/arcm.13097"
+          },
+          {
+            "title": "Evershed et al. · registro bibliográfico PubMed (PMID 15525972)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15525972/"
+          },
+          {
+            "title": "Batres y Robinson · artículo PLOS ONE",
+            "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0275662"
+          },
+          {
+            "title": "Han y Choi · resumen editorial",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/09589236.2022.2032624"
+          }
+        ]
+      }
+    ],
+    "hermeneutics": [
+      {
+        "kind": "table",
+        "label": "Distinción entre descripción, símbolo y norma",
+        "headers": [
+          "Texto",
+          "Valoración explícita",
+          "Inferencia admisible y límite"
+        ],
+        "rows": [
+          [
+            "2 Reyes 9:30 en 9:7-10,22,31-37",
+            "El juicio se relaciona con la sangre derramada y la conducta imputada a Jezabel.",
+            "El arreglo puede contribuir a la caracterización literaria; no se establece una prohibición de la pintura ocular."
+          ],
+          [
+            "Jeremías 4:30 en 4:14,27-31",
+            "El embellecimiento de la ciudad es vano y sus amantes buscan su vida.",
+            "La apariencia no resuelve la infidelidad ni sustituye el arrepentimiento; no se prohíbe el pigmento por sí mismo."
+          ],
+          [
+            "Ezequiel 23:40 en 23:1-4,36-49",
+            "Se reprueba la infidelidad, la idolatría, la violencia y la profanación.",
+            "El arreglo participa en una escena reprochada; no se deriva una condena de toda higiene o adorno."
+          ]
+        ]
+      },
+      {
+        "kind": "text",
+        "label": "Alcance normativo",
+        "text": "Una prohibición universal requiere un mandato, una inferencia necesaria o una convergencia normativa suficiente. Los tres textos de pintura ocular permiten identificar contextos moralmente negativos, pero no atribuir a todo uso de cosméticos la misma intención. Tampoco autorizan por sí solos cualquier práctica. El examen apostólico y contemporáneo permite una aplicación condicionada, sin transformar una inferencia en un mandato textual."
+      },
+      {
+        "kind": "text",
+        "label": "La historia como apoyo contextual, no como norma",
+        "text": "La existencia de cosméticos en distintos pueblos no autoriza ni prohíbe su uso cristiano. Un recipiente con imágenes religiosas acredita una asociación iconográfica concreta, no la idolatría de cualquier práctica estética. La valoración normativa se fundamenta en las Escrituras, incluidos los pasajes apostólicos sobre modestia, carácter, lujo y dominio propio."
+      },
+      {
+        "kind": "table",
+        "label": "Aplicación hermenéutica al maquillaje",
+        "headers": [
+          "Naturaleza",
+          "Fundamento",
+          "Alcance y reserva"
+        ],
+        "rows": [
+          [
+            "Mandato expreso",
+            "1 Timoteo 2:9-10; Tito 2:11-14; Gálatas 5:22-23",
+            "Decoro, pudor, dominio propio, buenas obras y conducta piadosa. No son optativos."
+          ],
+          [
+            "Restricción expresa",
+            "1 Timoteo 2:9; 1 Pedro 3:3-4",
+            "Se restringen los adornos enumerados; el alcance concreto exige interpretar la sintaxis y los destinatarios. No aparece una prohibición textual de cosméticos."
+          ],
+          [
+            "Prohibición expresa de parcialidad",
+            "Santiago 2:1-4,8-9",
+            "No discriminar por la apariencia o por la riqueza. No equivale a autorizar toda forma de adorno."
+          ],
+          [
+            "Aplicación condicionada",
+            "Romanos 12:1-2; 1 Corintios 10:23-24,31-33; 1 Timoteo 6:6-10",
+            "Evaluar finalidad, moderación, responsabilidad y efecto en otros. El contexto de 1 Corintios es alimentario; el traslado es analógico."
+          ],
+          [
+            "Cuestión no resuelta explícitamente",
+            "Cosméticos contemporáneos",
+            "No se establece una cantidad, color, producto o técnica universalmente prohibidos o permitidos. Tampoco la ausencia de una mención equivale a permiso absoluto."
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "Discernimiento de situaciones contemporáneas",
+        "headers": [
+          "Situación",
+          "Valoración bíblica provisional",
+          "Límite"
+        ],
+        "rows": [
+          [
+            "Mujer que usa base, rubor o labial en su vida cotidiana",
+            "No se demuestra pecado por la sola aplicación; considerar decoro, dominio propio y motivación (1 Timoteo 2:9-10).",
+            "No se establece un color o cantidad universal ni se presume ostentación."
+          ],
+          [
+            "Varón que usa corrector, base o maquillaje de color",
+            "No se demuestra una prohibición universal por el sexo del usuario; examinar las circunstancias, el significado cultural y la pertinencia de Deuteronomio 22:5 y 1 Corintios 11:2-16.",
+            "No se infiere orientación sexual, identidad o carácter por la apariencia. No se elimina la cuestión de diferenciación bíblica."
+          ],
+          [
+            "Persona que usa camuflaje para cicatrices o vitíligo",
+            "Finalidad funcional compatible, en principio, con cuidado y presentación; no es una excepción expresamente legislada por la Biblia.",
+            "No hay deber de ocultar la piel ni de usar un producto. La persona conserva su dignidad."
+          ],
+          [
+            "Maquillaje profesional, teatral o audiovisual",
+            "Evaluar el contenido representado, la honestidad y la responsabilidad, sin equiparar actuación conocida a engaño.",
+            "El oficio por sí solo no autoriza toda conducta."
+          ],
+          [
+            "Consumo que perjudica obligaciones familiares o responde a afán de exhibir riqueza",
+            "Discernimiento a la luz de contentamiento y dominio propio (1 Timoteo 6:6-10; Gálatas 5:22-23).",
+            "No se impone un precio máximo bíblico ni se diagnostica codicia por una imagen."
+          ],
+          [
+            "Uso vinculado deliberadamente a idolatría, engaño perjudicial o conducta contraria a un mandato",
+            "La conducta censurada debe rechazarse; el producto no neutraliza el fin ilícito.",
+            "No se atribuye esa intención sin evidencia."
+          ],
+          [
+            "Abstención por convicción personal o acuerdo comunitario",
+            "Puede ser una decisión legítima; Romanos 14 orienta el respeto mutuo en asuntos discutibles.",
+            "La abstención no es por sí sola un criterio de salvación; una política comunitaria no equivale automáticamente a mandato universal."
+          ]
+        ]
+      },
+      {
+        "kind": "text",
+        "label": "Criterio de aplicación",
+        "text": "La valoración no depende únicamente de la visibilidad del maquillaje ni del sexo de la persona. Se examinan la práctica concreta, la finalidad, la responsabilidad, el dominio propio, el contexto, las restricciones bíblicas pertinentes y la conciencia. No se convierte toda diferencia cultural en pecado ni toda aceptación social en permiso. Esta aplicación integra el contraste confesional y permanece subordinada a los mandatos bíblicos."
+      },
+      {
+        "kind": "table",
+        "label": "Distinción de niveles normativos bajo Sola Scriptura",
+        "headers": [
+          "Nivel",
+          "Ejemplo",
+          "Aplicación"
+        ],
+        "rows": [
+          [
+            "Mandato y prohibición expresos",
+            "Modestia, dominio propio, rechazo de idolatría, soberbia, mentira y parcialidad.",
+            "Obligan en su alcance textual; no deben diluirse en preferencias culturales."
+          ],
+          [
+            "Restricción expresa del adorno",
+            "1 Timoteo 2:9; 1 Pedro 3:3-4.",
+            "Reconocer la negación y determinar su alcance antes de extenderla a cosméticos no enumerados."
+          ],
+          [
+            "Inferencia o aplicación condicionada",
+            "Evaluación de maquillaje en ambos sexos a la luz de la conducta y el contexto.",
+            "Debe explicitar su razonamiento y sus límites; no presentarse como prohibición o permiso textual."
+          ],
+          [
+            "Convicción de conciencia o disciplina de comunidad",
+            "Abstenerse o adoptar acuerdos de presentación ministerial.",
+            "Distinguir la obligación asumida de un mandato universal; respetar Romanos 14 sin relativizar el pecado expreso."
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "Criterios de discernimiento para ambos sexos",
+        "headers": [
+          "Criterio",
+          "Fundamento",
+          "Pregunta de aplicación"
+        ],
+        "rows": [
+          [
+            "Fidelidad a Dios",
+            "Ezequiel 23:36-49; 1 Juan 2:15-17",
+            "¿El uso participa deliberadamente en una conducta contraria a Dios?"
+          ],
+          [
+            "Modestia y decoro",
+            "1 Timoteo 2:9-10; 1 Pedro 3:3-4",
+            "¿La presentación corresponde a las exigencias bíblicas y no desplaza el carácter y las buenas obras?"
+          ],
+          [
+            "Dominio propio y contentamiento",
+            "Gálatas 5:22-23; 1 Timoteo 6:6-10",
+            "¿Existe moderación y responsabilidad, sin afán de exhibir riqueza ni descuidar obligaciones?"
+          ],
+          [
+            "Diferenciación y contexto",
+            "Deuteronomio 22:5; 1 Corintios 11:2-16",
+            "¿Qué significado tiene la presentación en su contexto y qué norma bíblica resulta aplicable?"
+          ],
+          [
+            "Veracidad",
+            "Efesios 4:25",
+            "¿Existe engaño deliberado o perjudicial? El arreglo facial no constituye por sí solo mentira."
+          ],
+          [
+            "Edificación y conciencia",
+            "Romanos 14:13,19,22-23; 1 Corintios 10:23-24,31-33",
+            "¿Se actúa responsablemente ante Dios y el prójimo sin convertir preferencias en mandatos?"
+          ]
+        ]
+      },
+      {
+        "kind": "text",
+        "label": "Libertad y abstención",
+        "text": "La decisión personal de usar o no usar maquillaje debe distinguirse de la autorización o condena universal. Se respeta la abstención por conciencia y los compromisos legítimos de una comunidad, sin atribuirles automáticamente carácter de mandato divino. Romanos 14 se aplica por analogía únicamente cuando no se contraviene una obligación bíblica."
+      }
+    ],
+    "historical": [
+      {
+        "kind": "text",
+        "label": "¿Qué aporta la historia al estudio del maquillaje?",
+        "text": "Permite responder quiénes usaban cosméticos, para qué los utilizaban y qué significaban en su cultura. Así se distingue el acto de maquillarse de la idolatría, el engaño, la ostentación o la infidelidad que las Escrituras censuran en ciertos contextos. Las costumbres antiguas ayudan a comprender los relatos, pero no establecen por sí mismas lo permitido o prohibido para el cristiano."
+      },
+      {
+        "kind": "text",
+        "label": "¿Era el maquillaje exclusivamente femenino en el mundo antiguo?",
+        "text": "No en todas las culturas. El Metropolitan Museum of Art documenta cosméticos usados por hombres y mujeres en Egipto. Un recipiente asociado a Djehutymose, sumo sacerdote de Thot, indica que un cosmético podía pertenecer a un varón de rango elevado; otro, asociado a Sithathoryunet, muestra su presencia en el entorno femenino de la realeza (fuentes 1 y 3). No puede reconstruirse la aplicación concreta de cada propietario. En el ámbito asirio, las imágenes de varones con ojos delineados estudiadas por Amicone y colaboradores aportan indicios de uso masculino; su análisis de pintura ocular de Kani Koter confirma la existencia del producto, no el sexo de la persona enterrada (fuente 4). Esto impide considerar la exclusividad femenina una característica universal de la cosmética antigua. No permite afirmar que Israel adoptara las mismas convenciones ni resuelve por sí solo Deuteronomio 22:5."
+      },
+      {
+        "kind": "text",
+        "label": "¿Maquillarse era necesariamente una práctica religiosa?",
+        "text": "Algunas prácticas estaban relacionadas con creencias: un recipiente egipcio decorado con Bes refleja la protección sobrenatural que se atribuía al cuidado de los ojos; el vaso de Sithathoryunet se relaciona también con expectativas funerarias (fuentes 2 y 3). Una concha cosmética del Levante decorada con motivos divinos, de un tipo distribuido por distintas regiones, muestra que tales objetos participaban en intercambios culturales y podían contener símbolos religiosos (fuente 5). Ninguno de estos testimonios demuestra que cada aplicación de pintura ocular fuera un acto de culto. En Ezequiel 23:36-40 la pintura de ojos aparece dentro de una alegoría de infidelidad e idolatría; el contexto bíblico, no una iconografía egipcia o levantina, identifica la conducta censurada."
+      },
+      {
+        "kind": "text",
+        "label": "¿Qué sabemos del maquillaje en el entorno de Israel y Judá?",
+        "text": "En Tell Halif, Borowski describe tres paletas identificadas como cosméticas de la Edad del Hierro, posiblemente de un mismo taller (fuente 6). En Jordania, Betty Adams examinó residuos de paletas y utensilios compatibles con preparaciones de color y cuidado personal; los resultados publicados por ACOR son preliminares (fuente 7). La exposición de perfumes y cosméticos del Museo de Israel documenta objetos destinados al embellecimiento en la antigüedad (fuente 8), sin constituir un estudio representativo de Israel. Este contexto hace comprensible la pintura ocular de 2 Reyes 9:30 y las imágenes de Jeremías 4:30 y Ezequiel 23:40: sus lectores podían reconocer una práctica estética existente. Los hallazgos no identifican la intención de Jezabel, no demuestran quién se maquillaba en cada comunidad ni introducen una norma bíblica."
+      },
+      {
+        "kind": "text",
+        "label": "¿Qué aportan las costumbres griegas y romanas al Nuevo Testamento?",
+        "text": "El Oxford Classical Dictionary distingue cuidados corporales practicados por varones de los cosméticos asociados con el arreglo femenino; no prueba que los pigmentos faciales se usaran del mismo modo por ambos sexos (fuente 10). Jenofonte critica la alteración artificial de la apariencia en una relación matrimonial y Plinio critica el lujo relacionado con perfumes, según el análisis de Open University (fuente 11). Esas opiniones muestran debates culturales: no son mandamientos cristianos. El poema de Ovidio sobre el cuidado facial femenino y el análisis histórico de Ursin y colaboradores muestran que algunas preparaciones tenían usos estéticos y dermatológicos (fuentes 12 y 13). El resumen de Hanson documenta cuidados cosméticos de hombres y mujeres del Egipto romano, junto con críticas a ciertas modificaciones de la apariencia (fuente 16). El hallazgo londinense estudiado por Evershed y registrado por London Museum confirma una crema cosmética o medicinal del siglo II depositada como ofrenda en un contexto ritual (fuentes 14 y 15); es posterior al Nuevo Testamento y no acredita el uso cultual de toda crema. Este panorama ayuda a distinguir los debates de apariencia, riqueza y ostentación de la enseñanza de 1 Timoteo 2:9-10 y 1 Pedro 3:3-4. Los apóstoles mencionan adorno y vestimenta, no pigmentos cosméticos específicos."
+      },
+      {
+        "kind": "text",
+        "label": "¿Qué finalidades puede tener el maquillaje?",
+        "text": "La evidencia permite distinguir el embellecimiento, el cuidado personal, la presentación social, las prácticas protectoras o religiosas y ciertos usos asociados a la medicina antigua. Que un objeto aparezca en una tumba o en un templo no significa que su utilización cotidiana fuera ritual; que un recipiente sea valioso tampoco demuestra vanidad personal. Ester 2:3,9,12 y Rut 3:3 muestran cuidados estéticos y preparación corporal, mientras Isaías 3:16-26 denuncia altivez en un contexto de adorno. Debe distinguirse el producto, su propósito y la conducta que lo acompaña. Ningún ingrediente antiguo se recomienda como producto seguro o tratamiento actual."
+      },
+      {
+        "kind": "text",
+        "label": "¿Qué relación tiene el maquillaje contemporáneo con estos principios?",
+        "text": "El maquillaje modifica visiblemente la apariencia; la FDA lo distingue de la categoría más amplia de cosméticos. Fuentes dermatológicas describen el camuflaje cosmético de diferencias de pigmentación, vitíligo o cicatrices curadas, sin convertirlo en cura ni imponer a nadie que oculte su piel. El manual Stage Makeup describe su uso artístico, profesional y ante condiciones de iluminación. Otros usos tienen finalidades decorativas, de presentación social o expresión personal. Estos ejemplos muestran por qué es necesario evaluar la intención y las circunstancias, sin identificar todo maquillaje con ostentación o engaño. 1 Timoteo 2:9-10 aporta el principio de decoro y 1 Pedro 3:3-4 el de prioridad del carácter; Efesios 4:25 censura la mentira, no el cosmético como tal. Estos textos no establecen excepciones o prohibiciones cosméticas expresas."
+      },
+      {
+        "kind": "text",
+        "label": "¿Qué se sabe del maquillaje masculino actual?",
+        "text": "Batres y Robinson (2022) observaron que un maquillaje sutil podía modificar las valoraciones de atractivo de rostros masculinos en condiciones experimentales. Jung (2023) estudió las razones sociales que jóvenes varones coreanos atribuyen a su arreglo, y Han y Choi (publicación en línea 2022) analizaron la relación entre las actitudes sobre roles de género y la aceptación femenina del maquillaje de color en Corea del Sur. Estos estudios muestran que el significado social del maquillaje masculino depende del contexto; no permiten medir su prevalencia en Perú ni deducir la orientación sexual, identidad o condición espiritual de quien lo usa. Deuteronomio 22:5 y 1 Corintios 11:2-16 se examinan por la cuestión de diferenciación entre varones y mujeres, pero no nombran cosméticos. Su aplicación exige exégesis, no la simple transferencia de una costumbre antigua o moderna."
+      },
+      {
+        "kind": "text",
+        "label": "Conclusión histórica y su alcance bíblico",
+        "text": "La documentación acredita usos cosméticos diversos en distintas culturas y muestra que no siempre fueron exclusivos de las mujeres ni estuvieron necesariamente ligados al culto o la seducción. Eso aclara los pasajes, pero no convierte las prácticas paganas o contemporáneas en criterios morales. La respuesta cristiana se funda en lo que las Escrituras enseñan sobre la conducta, el decoro, las motivaciones y el adorno. Los antecedentes técnicos, fuentes y límites de verificación se conservan en Fuentes verificables e investigaciones relacionadas."
+      }
+    ],
+    "positions": [
+      {
+        "kind": "text",
+        "label": "Criterio de contrastación",
+        "text": "Se examinan fuentes identificables según su naturaleza: documento de posición, código ministerial, manual eclesiástico, confesión, catecismo o comentario de autor. Ninguno sustituye la autoridad normativa de los 66 libros del canon protestante adoptado por este estudio. Las interpretaciones se evalúan por el sentido textual, el contexto, la coherencia canónica y la justificación de los pasos inferenciales. No se mide la verdad por número de denominaciones ni se juzga la salvación de sus integrantes."
+      },
+      {
+        "kind": "table",
+        "label": "Posiciones confesionales y orientaciones pastorales",
+        "headers": [
+          "Fuente y naturaleza",
+          "Interpretación documentada",
+          "Fundamento y reserva"
+        ],
+        "rows": [
+          [
+            "Iglesia Pentecostal Unida Internacional (UPCI) · Holiness, apartado Holiness and Make-Up, p. 3 [1]",
+            "Sostiene una posición restrictiva respecto del maquillaje y lo relaciona con una presentación artificial y separación del mundo.",
+            "2 Reyes 9:30; Jeremías 4:30; Ezequiel 23:40; 1 Timoteo 2:8-9. El argumento atribuye vanidad y búsqueda de atención masculina a Jezabel; esa intención no es inequívoca en el relato."
+          ],
+          [
+            "UPCI · Ministerial Code of Ethics, pp. 9-10, documento de 2026 [2]",
+            "Establece para ministros acreditados el compromiso de evitar maquillaje y joyería ornamental y mantener las distinciones de presentación entre sexos.",
+            "La obligación ministerial está documentada; no se extrapola automáticamente a toda iglesia pentecostal ni se equipara con un mandamiento bíblico explícito."
+          ],
+          [
+            "Iglesia Adventista del Séptimo Día · Manual 2025, p. 159 y creencia fundamental 22 [3, 4]",
+            "Exige sencillez y modestia, y evitar los cosméticos incompatibles con el buen gusto y la modestia cristiana. Reconoce diferencias culturales.",
+            "1 Timoteo 2:9 y 1 Pedro 3:3-4. El texto del manual distingue el uso inadecuado; no enuncia una prohibición universal de todos los cosméticos."
+          ],
+          [
+            "United Church of God · respuesta institucional, 27 febrero 2010 [5]",
+            "Acepta el maquillaje femenino moderado en el contexto cultural occidental descrito y prioriza el carácter.",
+            "1 Timoteo 2:9-10; 1 Pedro 3:3-4; Isaías 3:16. No es una autorización específica del maquillaje masculino. Su inferencia de rebeldía por apartarse de convenciones exige evidencia adicional."
+          ],
+          [
+            "Confesión de Westminster · capítulos 1 y 20, edición de Orthodox Presbyterian Church [6]",
+            "La Escritura es autoridad final; la libertad de conciencia no ampara el pecado y no debe quedar sometida a mandatos humanos ajenos a la Palabra en materias de fe y culto.",
+            "Marco general, no pronunciamiento cosmético explícito. No implica que cualquier disciplina eclesial sea ilegítima."
+          ],
+          [
+            "Catecismo de la Iglesia Católica · 2521-2524 [7]",
+            "El pudor orienta la presentación y varía culturalmente en sus formas.",
+            "No formula allí una prohibición específica de maquillaje masculino o femenino. Se registra como contraste confesional, no como autoridad normativa ni como adhesión católica a Sola Scriptura."
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "Interpretaciones teológicas particulares",
+        "headers": [
+          "Autor o ministerio",
+          "Lectura",
+          "Evaluación y límite"
+        ],
+        "rows": [
+          [
+            "John Wesley · Notas a 1 Timoteo 2:9 y 1 Pedro 3:3 [8, 9]",
+            "Considera prohibidos los adornos enumerados, extiende las perlas a la joyería en general y entiende las prendas de Pedro como costosas o vistosas.",
+            "Es un testimonio histórico de lectura restrictiva de adornos. No contiene en esas notas una prohibición específica de todo cosmético. El calificativo relativo al lujo no está expresado en 1 Pedro 3:3; es interpretación contextual."
+          ],
+          [
+            "Samuele Bacchiocchi · What Shall I Wear?, publicado en Dialogue [10]",
+            "Propone una lectura restrictiva de cosméticos llamativos y adornos, basada en ejemplos narrativos, alegorías y exhortaciones apostólicas.",
+            "La asociación reiterada con conductas negativas merece consideración, pero el argumento no convierte automáticamente cada elemento en prohibición. Su interpretación es de autor y no reemplaza el texto diferenciado del Manual adventista de 2025."
+          ],
+          [
+            "GotQuestions · orientación evangélica en español [11]",
+            "Admite maquillaje y joyería con modestia, sin que sustituyan las buenas obras ni la humildad; presta especial atención a la adoración comunitaria.",
+            "Es un ministerio de divulgación, no una confesión oficial de todo el evangelicalismo. Su lectura de prioridad interior debe conservar la fuerza de las negaciones apostólicas."
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "label": "Argumentos enfrentados y evaluación bíblica",
+        "headers": [
+          "Argumento",
+          "Aporte legítimo",
+          "Límite exegético"
+        ],
+        "rows": [
+          [
+            "Todas las menciones explícitas de pintura ocular están en contextos negativos.",
+            "2 Reyes 9:30, Jeremías 4:30 y Ezequiel 23:40 muestran que el arreglo puede integrar una conducta reprochable.",
+            "No se declara que el pigmento sea la causa del juicio. Ezequiel enumera también lavado y adornos; una prohibición autónoma requiere argumento adicional."
+          ],
+          [
+            "Los adornos enumerados por Pablo y Pedro están prohibidos.",
+            "1 Timoteo 2:9-10 y 1 Pedro 3:3-4 contienen negaciones reales, con restricciones normativas de presentación.",
+            "El cosmético no aparece en la enumeración. La inclusión de ponerse prendas en Pedro exige interpretar la contraposición, no eliminar las restricciones ni convertirlas todas en vetos absolutos."
+          ],
+          [
+            "Maquillaje significa mundanalidad o falsedad.",
+            "1 Juan 2:15-17 y Efesios 4:25 condenan deseos desordenados, soberbia y mentira.",
+            "Modificar la apariencia no constituye automáticamente engaño ni deseo pecaminoso. Debe acreditarse la conducta específica."
+          ],
+          [
+            "Los adornos de Babilonia evidencian maldad intrínseca de los materiales.",
+            "Apocalipsis 17:4-6 retrata lujo, corrupción y violencia.",
+            "Apocalipsis 19:7-8 y 21:2,18-21 emplean imágenes favorables de lino, adorno, oro y piedras. No se deriva del símbolo un código universal de productos."
+          ],
+          [
+            "El maquillaje masculino viola Deuteronomio 22:5 y 1 Corintios 11.",
+            "Ambos textos plantean diferencias de presentación relevantes para el discernimiento.",
+            "No nombran cosméticos. La extensión depende del referente, el contexto y la continuidad normativa; la apariencia no permite inferir orientación sexual, identidad o condición espiritual."
+          ],
+          [
+            "La libertad cristiana permite cualquier maquillaje.",
+            "Romanos 14:1-4,13,19,22-23 aporta criterios de conciencia y respeto.",
+            "Su contexto es alimentos y días; solo procede por analogía cuando no se infringe un mandato. Libertad no equivale a licencia para idolatría, engaño o exceso."
+          ]
+        ]
+      },
+      {
+        "kind": "text",
+        "label": "Convergencia y desacuerdo",
+        "text": "Las fuentes comparten una preocupación por la modestia, la vida piadosa y el carácter. Difieren en el alcance de las restricciones exteriores, el significado de los relatos de pintura ocular y la fuerza normativa de las convenciones culturales. El desacuerdo no se resuelve por mayoría. Una abstención puede ser una convicción personal legítima o un compromiso ministerial documentado; su transformación en condición universal de fidelidad o salvación requiere una base bíblica que no se ha demostrado en los textos analizados."
+      }
+    ]
   },
+  "subquestions": {
+    "Q01": {
+      "passages": "1 Reyes 16:31-33; 18:4; 21:7-16,23-25; 2 Reyes 9:7-10,22,30-37; Jeremías 4:14,27-31; Ezequiel 23:1-4,36-44,48-49.; 1 Timoteo 2:8-10; 1 Pedro 3:1-7; Isaías 3:16-26; Apocalipsis 17:4-6; 21:2,18-21.",
+      "evidence": "Los contextos identifican causas y conductas censuradas: violencia, infidelidad, idolatría y profanación. La pintura ocular aparece como acción narrativa o simbólica. La documentación material y literaria muestra que el arreglo corporal tenía funciones diversas; el contexto de uso determina su significado histórico. Las exhortaciones apostólicas contienen negaciones expresas acerca del adorno exterior; la riqueza, el carácter y la parcialidad se valoran en sus contextos. La diferenciación de Deuteronomio 22:5 y 1 Corintios 11:2-16 no identifica cosméticos específicos. La comparación de Isaías 3 y Apocalipsis distingue el símbolo y la conducta de una prohibición autónoma de materiales.",
+      "answer": "Los relatos y profecías censuran la infidelidad, la violencia, la soberbia y otras conductas concretas. Las exhortaciones apostólicas también restringen formas de adorno. No se demuestra que todo cosmético sea intrínsecamente pecaminoso.",
+      "criteria": "Mandato y restricción expresos; aplicación condicionada",
+      "support": 5,
+      "supportReason": "Muy sólido para las conductas y restricciones expresas; no acredita una prohibición general de cosméticos."
+    },
+    "Q02": {
+      "passages": "Ester 2:3,9,12; Rut 3:3; Job 42:14. 1 Timoteo 2:8-10; 1 Pedro 3:1-7; Santiago 2:1-4,8-9. Deuteronomio 22:5; 1 Corintios 11:2-16; Mateo 5:17-20; Hechos 15:19-21,28-29. Marcos 7:6-9,20-23; Colosenses 2:20-23; 2 Timoteo 3:16-17; Hechos 17:11; Isaías 3:16-26; Apocalipsis 2:20; 17:4-6; 19:7-8; 21:2,18-21.",
+      "evidence": "Distinción entre tratamientos corporales, unción y referencia onomástica. Las negaciones de 1 Timoteo y 1 Pedro son reales, pero no enumeran cosméticos. Se priorizan las buenas obras y el carácter interior sin eliminar la regulación exterior. Se documentan posiciones restrictivas y condicionadas; el contraste de sus premisas no establece prohibición expresa de cosméticos.",
+      "answer": "No se demuestra una prohibición universal del maquillaje por sí mismo ni por el sexo de quien lo usa. El carácter interior tiene prioridad, sin anular las exigencias de presentación exterior. Su compatibilidad con la conducta cristiana es condicionada, no una licencia ilimitada.",
+      "criteria": "Aplicación condicionada; prohibición universal no demostrada",
+      "support": 4,
+      "supportReason": "Sólido para la aplicación condicionada y los límites de la inferencia; no constituye permiso textual expreso."
+    },
+    "Q03": {
+      "passages": "Jeremías 4:30; Ezequiel 23:40. 1 Timoteo 2:9-10; 6:6-10; Romanos 12:1-2; 1 Corintios 10:23-24,31-33; Tito 2:11-14; Gálatas 5:22-23. Romanos 14:1-4,13,19,22-23; Efesios 4:25. 1 Juan 2:15-17.",
+      "evidence": "Jeremías 4:14,27-31 y Ezequiel 23:36-44,48-49 vinculan el arreglo con una conducta y finalidad concretas; 2 Reyes 9:30 no explicita la motivación de Jezabel. Los testimonios de Egipto, Levante y mundo grecorromano distinguen cuidado, identidad, estatus y creencias; no permiten inferir la motivación de cada usuario. Decoro, dominio propio, contentamiento y responsabilidad ante Dios y el prójimo orientan la conducta. Las finalidades estéticas, funcionales y profesionales y las convenciones culturales no son equivalentes; la conciencia y veracidad se evalúan en su contexto. Las fuentes convergen en modestia y carácter, pero divergen sobre las reglas exteriores. La evaluación bíblica no se decide por mayoría.",
+      "answer": "Valorar finalidad, decoro, dominio propio, responsabilidad, diferenciación, veracidad, contexto y conciencia subordinados a las Escrituras. No inferir la condición espiritual ni la intención por la apariencia. Distinguir una convicción comunitaria de un mandato divino.",
+      "criteria": "Mandatos expresos y aplicación analógica condicionada",
+      "support": 4,
+      "supportReason": "Sólido para la aplicación de los principios a casos concretos; no se fija un código cosmético universal."
+    }
+  },
+  "publishedAt": "2026-12-17"
+},
   "SN-005": {
     "status": "published",
     "publishedAt": "2026-12-26",
