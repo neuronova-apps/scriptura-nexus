@@ -21,3 +21,12 @@ test('auditoría distingue uniones, omisiones y texto privado no exportado',()=>
  const x=globalThis.SNResearchAudit.coverage(reader,{},source);
  assert.equal(x.totals.covered,2);assert.equal(x.totals.contextCovered,1);assert.deepEqual(x.studies[0].missing[0].analyzed,[39]);assert.ok(!JSON.stringify(x).includes('PRIVADO'));
 });
+test('respaldo de coordenadas auditadas conserva la edición solicitada y rechaza otras omisiones',()=>{
+ require('../estudios/lectura-biblica-integrada.js');
+ const rows=[{labels:['15'],text:'A'},{labels:['17'],text:'B'}];
+ const reader={passage:(d,b,c,s)=>[{rows:s?rows.filter(x=>s.split(',').includes(x.labels[0])):rows}]};
+ const result=globalThis.SNResearchBible.resolveAuditedPassage(reader,{},'NVI','MRK',7,'15,16,17','',[15,16,17]);
+ assert.deepEqual(result.missing,[16]);assert.deepEqual(result.groups[0].rows,rows);
+ assert.deepEqual(globalThis.SNResearchBible.resolveAuditedPassage(reader,{},'NVI','MRK',7,'16','',[16]),{groups:[],missing:[16]});
+ assert.throws(()=>globalThis.SNResearchBible.resolveAuditedPassage(reader,{},'NVI','MRK',7,'15,16,18','',[15,16,18]));
+});

@@ -1,0 +1,858 @@
+{
+  "sourceRevision": "d24e5500922b2c8069eb1ad9ffbfa7641f3a5afa",
+  "scope": "Biblioteca privada instalada; coordenadas nativas, sin texto",
+  "editions": [
+    {
+      "chapterDiff": [],
+      "edition": "NBLA",
+      "missing": [],
+      "totals": {
+        "analyzed": 2442,
+        "chapterCoordinates": 11248,
+        "chapterCovered": 11248,
+        "chapters": 373,
+        "chaptersRead": 373,
+        "contextCovered": 18,
+        "contextual": 18,
+        "covered": 2442
+      }
+    },
+    {
+      "chapterDiff": [],
+      "edition": "LBLA",
+      "missing": [],
+      "totals": {
+        "analyzed": 2442,
+        "chapterCoordinates": 11248,
+        "chapterCovered": 11248,
+        "chapters": 373,
+        "chaptersRead": 373,
+        "contextCovered": 18,
+        "contextual": 18,
+        "covered": 2442
+      }
+    },
+    {
+      "chapterDiff": [],
+      "edition": "RVR1960",
+      "missing": [],
+      "totals": {
+        "analyzed": 2442,
+        "chapterCoordinates": 11248,
+        "chapterCovered": 11248,
+        "chapters": 373,
+        "chaptersRead": 373,
+        "contextCovered": 18,
+        "contextual": 18,
+        "covered": 2442
+      }
+    },
+    {
+      "chapterDiff": [],
+      "edition": "RVC",
+      "missing": [],
+      "totals": {
+        "analyzed": 2442,
+        "chapterCoordinates": 11248,
+        "chapterCovered": 11248,
+        "chapters": 373,
+        "chaptersRead": 373,
+        "contextCovered": 18,
+        "contextual": 18,
+        "covered": 2442
+      }
+    },
+    {
+      "chapterDiff": [
+        {
+          "absent": [
+            16
+          ],
+          "additional": [],
+          "book": "MRK",
+          "chapter": 7,
+          "readable": true,
+          "study": "SN-004"
+        },
+        {
+          "absent": [
+            16
+          ],
+          "additional": [],
+          "book": "MRK",
+          "chapter": 7,
+          "readable": true,
+          "study": "SN-006"
+        },
+        {
+          "absent": [
+            11
+          ],
+          "additional": [],
+          "book": "MAT",
+          "chapter": 18,
+          "readable": true,
+          "study": "SN-007"
+        }
+      ],
+      "edition": "RVA2015",
+      "missing": [
+        {
+          "analyzed": [
+            16
+          ],
+          "book": "MRK",
+          "chapter": 7,
+          "contextual": [],
+          "study": "SN-006"
+        }
+      ],
+      "totals": {
+        "analyzed": 2442,
+        "chapterCoordinates": 11248,
+        "chapterCovered": 11245,
+        "chapters": 373,
+        "chaptersRead": 373,
+        "contextCovered": 18,
+        "contextual": 18,
+        "covered": 2441
+      }
+    },
+    {
+      "chapterDiff": [
+        {
+          "absent": [
+            14
+          ],
+          "additional": [],
+          "book": "MAT",
+          "chapter": 23,
+          "readable": true,
+          "study": "SN-001"
+        },
+        {
+          "absent": [
+            34
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-001"
+        },
+        {
+          "absent": [
+            34
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-002"
+        },
+        {
+          "absent": [
+            16
+          ],
+          "additional": [],
+          "book": "MRK",
+          "chapter": 7,
+          "readable": true,
+          "study": "SN-004"
+        },
+        {
+          "absent": [
+            34
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-004"
+        },
+        {
+          "absent": [
+            16
+          ],
+          "additional": [],
+          "book": "MRK",
+          "chapter": 7,
+          "readable": true,
+          "study": "SN-006"
+        },
+        {
+          "absent": [
+            34
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-006"
+        },
+        {
+          "absent": [
+            11
+          ],
+          "additional": [],
+          "book": "MAT",
+          "chapter": 18,
+          "readable": true,
+          "study": "SN-007"
+        },
+        {
+          "absent": [
+            28
+          ],
+          "additional": [],
+          "book": "MRK",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-007"
+        },
+        {
+          "absent": [
+            7
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 24,
+          "readable": true,
+          "study": "SN-007"
+        },
+        {
+          "absent": [
+            37
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 8,
+          "readable": true,
+          "study": "SN-008"
+        },
+        {
+          "absent": [
+            34
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-008"
+        },
+        {
+          "absent": [
+            37
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 8,
+          "readable": true,
+          "study": "SN-009"
+        }
+      ],
+      "edition": "NVI",
+      "missing": [
+        {
+          "analyzed": [
+            16
+          ],
+          "book": "MRK",
+          "chapter": 7,
+          "contextual": [],
+          "study": "SN-006"
+        },
+        {
+          "analyzed": [
+            34
+          ],
+          "book": "ACT",
+          "chapter": 15,
+          "contextual": [],
+          "study": "SN-006"
+        }
+      ],
+      "totals": {
+        "analyzed": 2442,
+        "chapterCoordinates": 11248,
+        "chapterCovered": 11235,
+        "chapters": 373,
+        "chaptersRead": 373,
+        "contextCovered": 18,
+        "contextual": 18,
+        "covered": 2440
+      }
+    },
+    {
+      "chapterDiff": [
+        {
+          "absent": [
+            14
+          ],
+          "additional": [],
+          "book": "MAT",
+          "chapter": 23,
+          "readable": true,
+          "study": "SN-001"
+        },
+        {
+          "absent": [
+            34
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-001"
+        },
+        {
+          "absent": [
+            34
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-002"
+        },
+        {
+          "absent": [
+            16
+          ],
+          "additional": [],
+          "book": "MRK",
+          "chapter": 7,
+          "readable": true,
+          "study": "SN-004"
+        },
+        {
+          "absent": [
+            34
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-004"
+        },
+        {
+          "absent": [
+            16
+          ],
+          "additional": [],
+          "book": "MRK",
+          "chapter": 7,
+          "readable": true,
+          "study": "SN-006"
+        },
+        {
+          "absent": [
+            34
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-006"
+        },
+        {
+          "absent": [
+            11
+          ],
+          "additional": [],
+          "book": "MAT",
+          "chapter": 18,
+          "readable": true,
+          "study": "SN-007"
+        },
+        {
+          "absent": [
+            28
+          ],
+          "additional": [],
+          "book": "MRK",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-007"
+        },
+        {
+          "absent": [
+            7
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 24,
+          "readable": true,
+          "study": "SN-007"
+        },
+        {
+          "absent": [
+            37
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 8,
+          "readable": true,
+          "study": "SN-008"
+        },
+        {
+          "absent": [
+            34
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-008"
+        },
+        {
+          "absent": [
+            37
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 8,
+          "readable": true,
+          "study": "SN-009"
+        }
+      ],
+      "edition": "NTV",
+      "missing": [
+        {
+          "analyzed": [
+            16
+          ],
+          "book": "MRK",
+          "chapter": 7,
+          "contextual": [],
+          "study": "SN-006"
+        },
+        {
+          "analyzed": [
+            34
+          ],
+          "book": "ACT",
+          "chapter": 15,
+          "contextual": [],
+          "study": "SN-006"
+        }
+      ],
+      "totals": {
+        "analyzed": 2442,
+        "chapterCoordinates": 11248,
+        "chapterCovered": 11235,
+        "chapters": 373,
+        "chaptersRead": 373,
+        "contextCovered": 18,
+        "contextual": 18,
+        "covered": 2440
+      }
+    },
+    {
+      "chapterDiff": [
+        {
+          "absent": [
+            41
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 19,
+          "readable": true,
+          "study": "SN-008"
+        },
+        {
+          "absent": [
+            41
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 19,
+          "readable": true,
+          "study": "SN-009"
+        }
+      ],
+      "edition": "TLA",
+      "missing": [],
+      "totals": {
+        "analyzed": 2442,
+        "chapterCoordinates": 11248,
+        "chapterCovered": 11246,
+        "chapters": 373,
+        "chaptersRead": 373,
+        "contextCovered": 18,
+        "contextual": 18,
+        "covered": 2442
+      }
+    },
+    {
+      "chapterDiff": [
+        {
+          "absent": [
+            14
+          ],
+          "additional": [],
+          "book": "MAT",
+          "chapter": 23,
+          "readable": true,
+          "study": "SN-001"
+        },
+        {
+          "absent": [
+            34
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-001"
+        },
+        {
+          "absent": [
+            34
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-002"
+        },
+        {
+          "absent": [
+            16
+          ],
+          "additional": [],
+          "book": "MRK",
+          "chapter": 7,
+          "readable": true,
+          "study": "SN-004"
+        },
+        {
+          "absent": [
+            34
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-004"
+        },
+        {
+          "absent": [
+            16
+          ],
+          "additional": [],
+          "book": "MRK",
+          "chapter": 7,
+          "readable": true,
+          "study": "SN-006"
+        },
+        {
+          "absent": [
+            34
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-006"
+        },
+        {
+          "absent": [
+            11
+          ],
+          "additional": [],
+          "book": "MAT",
+          "chapter": 18,
+          "readable": true,
+          "study": "SN-007"
+        },
+        {
+          "absent": [
+            28
+          ],
+          "additional": [],
+          "book": "MRK",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-007"
+        },
+        {
+          "absent": [
+            7
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 24,
+          "readable": true,
+          "study": "SN-007"
+        },
+        {
+          "absent": [
+            37
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 8,
+          "readable": true,
+          "study": "SN-008"
+        },
+        {
+          "absent": [
+            41
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 19,
+          "readable": true,
+          "study": "SN-008"
+        },
+        {
+          "absent": [
+            34
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-008"
+        },
+        {
+          "absent": [
+            37
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 8,
+          "readable": true,
+          "study": "SN-009"
+        },
+        {
+          "absent": [
+            41
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 19,
+          "readable": true,
+          "study": "SN-009"
+        }
+      ],
+      "edition": "DHH94I",
+      "missing": [
+        {
+          "analyzed": [
+            16
+          ],
+          "book": "MRK",
+          "chapter": 7,
+          "contextual": [],
+          "study": "SN-006"
+        },
+        {
+          "analyzed": [
+            34
+          ],
+          "book": "ACT",
+          "chapter": 15,
+          "contextual": [],
+          "study": "SN-006"
+        }
+      ],
+      "totals": {
+        "analyzed": 2442,
+        "chapterCoordinates": 11248,
+        "chapterCovered": 11233,
+        "chapters": 373,
+        "chaptersRead": 373,
+        "contextCovered": 18,
+        "contextual": 18,
+        "covered": 2440
+      }
+    },
+    {
+      "chapterDiff": [
+        {
+          "absent": [
+            14
+          ],
+          "additional": [],
+          "book": "MAT",
+          "chapter": 23,
+          "readable": true,
+          "study": "SN-001"
+        },
+        {
+          "absent": [
+            34
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-001"
+        },
+        {
+          "absent": [
+            34
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-002"
+        },
+        {
+          "absent": [
+            16
+          ],
+          "additional": [],
+          "book": "MRK",
+          "chapter": 7,
+          "readable": true,
+          "study": "SN-004"
+        },
+        {
+          "absent": [
+            34
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-004"
+        },
+        {
+          "absent": [
+            16
+          ],
+          "additional": [],
+          "book": "MRK",
+          "chapter": 7,
+          "readable": true,
+          "study": "SN-006"
+        },
+        {
+          "absent": [
+            34
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-006"
+        },
+        {
+          "absent": [
+            11
+          ],
+          "additional": [],
+          "book": "MAT",
+          "chapter": 18,
+          "readable": true,
+          "study": "SN-007"
+        },
+        {
+          "absent": [
+            28
+          ],
+          "additional": [],
+          "book": "MRK",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-007"
+        },
+        {
+          "absent": [
+            7
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 24,
+          "readable": true,
+          "study": "SN-007"
+        },
+        {
+          "absent": [
+            37
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 8,
+          "readable": true,
+          "study": "SN-008"
+        },
+        {
+          "absent": [
+            41
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 19,
+          "readable": true,
+          "study": "SN-008"
+        },
+        {
+          "absent": [
+            34
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 15,
+          "readable": true,
+          "study": "SN-008"
+        },
+        {
+          "absent": [
+            37
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 8,
+          "readable": true,
+          "study": "SN-009"
+        },
+        {
+          "absent": [
+            41
+          ],
+          "additional": [],
+          "book": "ACT",
+          "chapter": 19,
+          "readable": true,
+          "study": "SN-009"
+        }
+      ],
+      "edition": "DHHS94",
+      "missing": [
+        {
+          "analyzed": [
+            16
+          ],
+          "book": "MRK",
+          "chapter": 7,
+          "contextual": [],
+          "study": "SN-006"
+        },
+        {
+          "analyzed": [
+            34
+          ],
+          "book": "ACT",
+          "chapter": 15,
+          "contextual": [],
+          "study": "SN-006"
+        }
+      ],
+      "totals": {
+        "analyzed": 2442,
+        "chapterCoordinates": 11248,
+        "chapterCovered": 11233,
+        "chapters": 373,
+        "chaptersRead": 373,
+        "contextCovered": 18,
+        "contextual": 18,
+        "covered": 2440
+      }
+    }
+  ]
+}

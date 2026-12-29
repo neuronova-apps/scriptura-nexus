@@ -40,6 +40,32 @@
     if(!result.length||wanted&&[...wanted].some(n=>!seen.has(n)))throw Error("Pasaje no disponible íntegramente");
     return result;
   }
+  // Coordinates actually absent in the ten installed editions audited on 2026-12-28.
+  // Never substitute a verse silently or attribute RV1909 wording to the selected edition.
+  const omissions={
+    RVA2015:{"MRK:7":[16],"MAT:18":[11]},
+    NVI:{"MAT:23":[14],"ACT:15":[34],"MRK:7":[16],"MAT:18":[11],"MRK:15":[28],"ACT:24":[7],"ACT:8":[37]},
+    NTV:{"MAT:23":[14],"ACT:15":[34],"MRK:7":[16],"MAT:18":[11],"MRK:15":[28],"ACT:24":[7],"ACT:8":[37]},
+    TLA:{"ACT:19":[41]},
+    DHH94I:{"MAT:23":[14],"ACT:15":[34],"MRK:7":[16],"MAT:18":[11],"MRK:15":[28],"ACT:24":[7],"ACT:8":[37],"ACT:19":[41]},
+    DHHS94:{"MAT:23":[14],"ACT:15":[34],"MRK:7":[16],"MAT:18":[11],"MRK:15":[28],"ACT:24":[7],"ACT:8":[37],"ACT:19":[41]}
+  };
+  function resolveAuditedPassage(reader,data,code,book,chapter,spec,occ,publicCoordinates){
+    const wanted=requested(spec)||new Set(publicCoordinates);
+    let groups;
+    // Inspect native chapter first when a known omission could affect the passage.
+    const allowed=omissions[code]?.[book+":"+chapter]||[];
+    if(!allowed.some(n=>wanted.has(n)))return {groups:reader.passage(data,book,chapter,spec,occ),missing:[]};
+    const full=reader.passage(data,book,chapter,"",occ),found=new Set(full.flatMap(g=>g.rows.flatMap(r=>r.labels.flatMap(numbers))));
+    const missing=[...wanted].filter(n=>!found.has(n)).sort((a,b)=>a-b);
+    if(missing.some(n=>!allowed.includes(n)))throw Error("Coordenada no disponible fuera del cotejo");
+    if(!spec)groups=full;
+    else {
+      const available=[...wanted].filter(n=>found.has(n)).sort((a,b)=>a-b);
+      groups=available.length?reader.passage(data,book,chapter,available.join(","),occ):[];
+    }
+    return {groups,missing};
+  }
   // One instance per research page; the saved device authorization is never changed.
   function createReader({vault,session,model,core,onLock=()=>{}}){
     let cached=null,pending=null,generation=0,ready=false,auth=null,authEpoch=0;
@@ -152,17 +178,36 @@
         for(const e of active){
           const d=e.block.dataset;
           try{
-            const groups=reader.passage(data,d.book,d.chapter,d.verses||"",d.occurrence||"");
+            const fallbackRows=[...e.fallback.querySelectorAll("p")].flatMap(p=>{
+              const label=p.querySelector("strong")?.textContent.trim().replace(/\.$/,"");
+              const coords=numbers(label);return coords.length?[{p,coords}]:[];
+            });
+            const {groups,missing}=resolveAuditedPassage(reader,data,code,d.book,d.chapter,d.verses||"",d.occurrence||"",fallbackRows.flatMap(r=>r.coords));
+            const backups=fallbackRows.filter(r=>r.coords.some(n=>missing.includes(n))).map(r=>({...r,order:Math.min(...r.coords.filter(n=>missing.includes(n)))})).sort((a,b)=>a.order-b.order);
+            if(missing.some(n=>!backups.some(r=>r.coords.includes(n))))throw Error("Falta texto público de respaldo");
             const fragment=doc.createDocumentFragment();
             const highlight=requested(d.highlightVerses||"");
             const context=requested(d.contextVerses||"");
             const remaining=new Map(e.anchors.map(a=>[a.n,a]));
+            function appendBackups(before=Infinity){
+              while(backups.length&&backups[0].order<before){
+                const {p,coords}=backups.shift(),copy=p.cloneNode(true);
+                copy.removeAttribute("id");copy.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));
+                copy.className="sn-scripture-verse sn-bible-fallback-verse";
+                if(highlight&&coords.some(n=>highlight.has(n)))copy.classList.add("sn-scripture-selected");
+                const tag=node("span"," [RV1909: "+coords.filter(n=>missing.includes(n)).join(", ")+" sin coordenada nativa en "+code+"] ");
+                tag.className="sn-bible-fallback-label";copy.querySelector("strong")?.after(tag);
+                for(const n of coords.filter(n=>missing.includes(n))){const a=remaining.get(n);if(!a)continue;const marker=node("span");marker.id=a.id;marker.className="sn-bible-anchor";marker.setAttribute("aria-hidden","true");copy.prepend(marker);remaining.delete(n);e.moved.push(a);}
+                fragment.append(copy);
+              }
+            }
             for(const group of groups){
               if(groups.length>1)fragment.append(node("p",group.selector));
               for(const row of group.rows){
                 const p=node("p"),label=node("strong",row.labels.join(", ")+" ");
                 p.className="sn-scripture-verse";
                 const covered=row.labels.flatMap(numbers);
+                appendBackups(Math.min(...covered));
                 if(highlight&&covered.some(n=>highlight.has(n)))p.classList.add("sn-scripture-selected");
                 if(context&&covered.every(n=>context.has(n)))p.dataset.context="true";
                 for(const n of covered){
@@ -173,9 +218,10 @@
                 p.append(label,doc.createTextNode(row.text));fragment.append(p);
               }
             }
+            appendBackups();
             if(remaining.size)throw Error("Coordenada no disponible");
             for(const a of e.moved)a.node.removeAttribute("id");
-            e.content.replaceChildren(fragment);e.label.textContent=names[code]+" ("+code+")";
+            e.content.replaceChildren(fragment);e.label.textContent=names[code]+" ("+code+")"+(missing.length?" · Respaldo RV1909 identificado por versículo":"");
             e.fallback.hidden=true;e.content.hidden=false;e.rendered=code;
           }catch{reset(e,code+" no contiene íntegramente este pasaje")}
         }
@@ -192,5 +238,5 @@
     render();
     return {refresh:render};
   }
-  root.SNResearchBible={mount,extract,createReader,codes:[...CODES,PUBLIC]};
+  root.SNResearchBible={mount,extract,createReader,resolveAuditedPassage,codes:[...CODES,PUBLIC]};
 })(typeof window!=="undefined"?window:globalThis);
