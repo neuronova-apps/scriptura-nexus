@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "kind": "handoff-manifest-not-importable-package",
+  "source": "neuronova-apps/scriptura-nexus",
+  "revision": "1df2cb05571c14cf5caebd3bd17a5103d808bc84",
+  "scope": [
+    "SN-001",
+    "SN-002",
+    "SN-003",
+    "SN-004",
+    "SN-005",
+    "SN-006",
+    "SN-007",
+    "SN-008",
+    "SN-009"
+  ],
+  "preserveOtherStudies": true,
+  "counts": {
+    "analyzed": 2442,
+    "contextual": 18,
+    "chapters": 373,
+    "chapterCoordinates": 11248,
+    "connections": 591,
+    "nativeChecks": 24420,
+    "nativeCovered": 24411,
+    "explicitFallback": 9,
+    "chapterNativeChecks": 112480,
+    "chapterNativeCovered": 112419,
+    "chapterFallback": 61
+  },
+  "files": [
+    {
+      "path": "estudios/sn-001/index.html",
+      "bytes": 353984,
+      "sha256": "397322f82c3d15e13d4d6465774b52b28883d45a556069410072abf7ec5eed4c"
+    },
+    {
+      "path": "estudios/sn-002/index.html",
+      "bytes": 213871,
+      "sha256": "7dabb83dacc60b565c53c42e582ea4d044f751dc005911bfd9706b74c2e69e87"
+    },
+    {
+      "path": "estudios/sn-003/index.html",
+      "bytes": 223257,
+      "sha256": "a1d93f495189232be3b974ae379ebec7cd6de4c9d9a597729727c0be9fea996c"
+    },
+    {
+      "path": "estudios/sn-004/index.html",
+      "bytes": 302928,
+      "sha256": "2eee3b9d0808e7914dcabb7172a8db04c579193378080920496b1fd67e87c6bd"
+    },
+    {
+      "path": "estudios/sn-005/index.html",
+      "bytes": 223876,
+      "sha256": "79882b865f177c506854ebdd849201e9fee915c8f49b8b205408388743c971a1"
+    },
+    {
+      "path": "estudios/sn-006/index.html",
+      "bytes": 536147,
+      "sha256": "02f7046b5e60974ef1bd30ef9839c90152e8ab69b99975768fe2ab8d9208e447"
+    },
+    {
+      "path": "estudios/sn-007/index.html",
+      "bytes": 234490,
+      "sha256": "4c6498f4110efacb5864f7f2982a20ffb9ee774a4c22bff873cde7aa06c61d69"
+    },
+    {
+      "path": "estudios/sn-008/index.html",
+      "bytes": 176763,
+      "sha256": "346eed3a07e3f17ff57d8ceba17d49d0c2f7f792de4f89da60a9cac0432802d4"
+    },
+    {
+      "path": "estudios/sn-009/index.html",
+      "bytes": 348202,
+      "sha256": "f386c5d9cf6f11521d7e80610fc0cef0fff0ff572513dbda7e20c16612a188f8"
+    },
+    {
+      "path": "estudios/sn-007/capitulos.html",
+      "bytes": 483191,
+      "sha256": "121ce695548891b1be047e0bca65f5fb6e5f1ff7aadf6778bc6ab9f62ef7eff9"
+    },
+    {
+      "path": "estudios/sn-008/capitulos.html",
+      "bytes": 233162,
+      "sha256": "e681d098a9fc1fb790fff72b0e1d43e8f9caa0b3c1c212d316702730e999e3d6"
+    },
+    {
+      "path": "estudios/sn-009/capitulos.html",
+      "bytes": 245278,
+      "sha256": "b2211944012ab732c7354df21e49eae277b5c6c1ac35b70c8d3c0f5d02c84e52"
+    },
+    {
+      "path": "estudios/lectura-biblica-integrada.js",
+      "bytes": 14170,
+      "sha256": "c2a4f351497e4040e2a8164fc00fd9c75d6e40f2c12b4cf50318a85e4da2ebc1"
+    },
+    {
+      "path": "estudios/lectura-biblica-001-003.js",
+      "bytes": 4563,
+      "sha256": "d0f4d85109ab55362f0270ce7c4219a1238a9a54ccc41cd71bc649fb1263d2cb"
+    },
+    {
+      "path": "estudios/lectura-biblica-004-006.js",
+      "bytes": 5247,
+      "sha256": "ddd7eeda28b17e33c70faaed32c66de523245cbbb7359e14bffa2cb36d63695c"
+    },
+    {
+      "path": "estudios/lectura-biblica-007-009.js",
+      "bytes": 4108,
+      "sha256": "dd3f8c45b65dec59e5fd6d418adc7aafb6f32826bdb789d777ea89a108ce28b8"
+    },
+    {
+      "path": "estudios/referencias.js",
+      "bytes": 1686700,
+      "sha256": "8cddf5a34108a81f018000984d8e4544280f79236106545137067e0e24e619f0"
+    },
+    {
+      "path": "estudios/auditoria-biblica-coordenadas.json",
+      "bytes": 13749,
+      "sha256": "d017e65e41bb9aa689b9db4a01d1327396541ded4dc81ec585855a2884c37855"
+    },
+    {
+      "path": "estudios/auditoria-biblica-resultado.json",
+      "bytes": 17723,
+      "sha256": "a8dff68cc84d4635c291223961052176a25f769c771b4e93360373941f7f2bf6"
+    }
+  ]
+}
