@@ -50,12 +50,12 @@
     DHH94I:{"MAT:23":[14],"ACT:15":[34],"MRK:7":[16],"MAT:18":[11],"MRK:15":[28],"ACT:24":[7],"ACT:8":[37],"ACT:19":[41]},
     DHHS94:{"MAT:23":[14],"ACT:15":[34],"MRK:7":[16],"MAT:18":[11],"MRK:15":[28],"ACT:24":[7],"ACT:8":[37],"ACT:19":[41]}
   };
-  function resolveAuditedPassage(reader,data,code,book,chapter,spec,occ,publicCoordinates){
+  function resolveAuditedPassage(reader,data,code,book,chapter,spec,occ,publicCoordinates,strictChapter=false){
     const wanted=requested(spec)||new Set(publicCoordinates);
     let groups;
     // Inspect native chapter first when a known omission could affect the passage.
     const allowed=omissions[code]?.[book+":"+chapter]||[];
-    if(!allowed.some(n=>wanted.has(n)))return {groups:reader.passage(data,book,chapter,spec,occ),missing:[]};
+    if(!allowed.some(n=>wanted.has(n))&&!(strictChapter&&!spec))return {groups:reader.passage(data,book,chapter,spec,occ),missing:[]};
     const full=reader.passage(data,book,chapter,"",occ),found=new Set(full.flatMap(g=>g.rows.flatMap(r=>r.labels.flatMap(numbers))));
     const missing=[...wanted].filter(n=>!found.has(n)).sort((a,b)=>a-b);
     if(missing.some(n=>!allowed.includes(n)))throw Error("Coordenada no disponible fuera del cotejo");
@@ -182,7 +182,7 @@
               const label=p.querySelector("strong")?.textContent.trim().replace(/\.$/,"");
               const coords=numbers(label);return coords.length?[{p,coords}]:[];
             });
-            const {groups,missing}=resolveAuditedPassage(reader,data,code,d.book,d.chapter,d.verses||"",d.occurrence||"",fallbackRows.flatMap(r=>r.coords));
+            const {groups,missing}=resolveAuditedPassage(reader,data,code,d.book,d.chapter,d.verses||"",d.occurrence||"",fallbackRows.flatMap(r=>r.coords),container.dataset.snBibleStrictChapters==="true");
             const backups=fallbackRows.filter(r=>r.coords.some(n=>missing.includes(n))).map(r=>({...r,order:Math.min(...r.coords.filter(n=>missing.includes(n)))})).sort((a,b)=>a.order-b.order);
             if(missing.some(n=>!backups.some(r=>r.coords.includes(n))))throw Error("Falta texto público de respaldo");
             const fragment=doc.createDocumentFragment();

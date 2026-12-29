@@ -1,0 +1,292 @@
+{
+  "schema": "SN-010-OPT-03-prior-overlap-v1",
+  "scope": "Proyección de evidencia histórica SN-001 a SN-009 sobre coordenadas comunes; no es una nueva ejecución privada de SN-010.",
+  "sourceRevision": "d24e5500922b2c8069eb1ad9ffbfa7641f3a5afa",
+  "publicRV1909": {
+    "analyzed": 412,
+    "chapters": 46,
+    "chapterCoordinates": 1494
+  },
+  "priorShared": {
+    "chapters": 32,
+    "analyzed": 344,
+    "chapterCoordinates": 1033
+  },
+  "pendingPrivateAudit": {
+    "chapters": [
+      {
+        "book": "ISA",
+        "chapter": 32,
+        "analyzed": 4,
+        "chapterCoordinates": 20
+      },
+      {
+        "book": "EZK",
+        "chapter": 36,
+        "analyzed": 3,
+        "chapterCoordinates": 38
+      },
+      {
+        "book": "MAT",
+        "chapter": 3,
+        "analyzed": 6,
+        "chapterCoordinates": 17
+      },
+      {
+        "book": "MRK",
+        "chapter": 1,
+        "analyzed": 5,
+        "chapterCoordinates": 45
+      },
+      {
+        "book": "LUK",
+        "chapter": 3,
+        "analyzed": 3,
+        "chapterCoordinates": 38
+      },
+      {
+        "book": "JHN",
+        "chapter": 1,
+        "analyzed": 6,
+        "chapterCoordinates": 51
+      },
+      {
+        "book": "JHN",
+        "chapter": 3,
+        "analyzed": 6,
+        "chapterCoordinates": 36
+      },
+      {
+        "book": "JHN",
+        "chapter": 14,
+        "analyzed": 3,
+        "chapterCoordinates": 31
+      },
+      {
+        "book": "JHN",
+        "chapter": 16,
+        "analyzed": 9,
+        "chapterCoordinates": 33
+      },
+      {
+        "book": "JHN",
+        "chapter": 20,
+        "analyzed": 5,
+        "chapterCoordinates": 31
+      },
+      {
+        "book": "TIT",
+        "chapter": 3,
+        "analyzed": 5,
+        "chapterCoordinates": 15
+      },
+      {
+        "book": "LUK",
+        "chapter": 11,
+        "analyzed": 5,
+        "chapterCoordinates": 54
+      },
+      {
+        "book": "2CO",
+        "chapter": 1,
+        "analyzed": 2,
+        "chapterCoordinates": 24
+      },
+      {
+        "book": "EZK",
+        "chapter": 37,
+        "analyzed": 6,
+        "chapterCoordinates": 28
+      }
+    ],
+    "analyzed": 68,
+    "chapterCoordinates": 461
+  },
+  "editions": [
+    {
+      "edition": "NBLA",
+      "previouslyAuditedAnalyzed": 344,
+      "previouslyAuditedChapterCoordinates": 1033,
+      "previousOmissions": [],
+      "liveReaudit": false
+    },
+    {
+      "edition": "LBLA",
+      "previouslyAuditedAnalyzed": 344,
+      "previouslyAuditedChapterCoordinates": 1033,
+      "previousOmissions": [],
+      "liveReaudit": false
+    },
+    {
+      "edition": "RVR1960",
+      "previouslyAuditedAnalyzed": 344,
+      "previouslyAuditedChapterCoordinates": 1033,
+      "previousOmissions": [],
+      "liveReaudit": false
+    },
+    {
+      "edition": "RVC",
+      "previouslyAuditedAnalyzed": 344,
+      "previouslyAuditedChapterCoordinates": 1033,
+      "previousOmissions": [],
+      "liveReaudit": false
+    },
+    {
+      "edition": "RVA2015",
+      "previouslyAuditedAnalyzed": 344,
+      "previouslyAuditedChapterCoordinates": 1033,
+      "previousOmissions": [],
+      "liveReaudit": false
+    },
+    {
+      "edition": "NVI",
+      "previouslyAuditedAnalyzed": 344,
+      "previouslyAuditedChapterCoordinates": 1031,
+      "previousOmissions": [
+        {
+          "book": "ACT",
+          "chapter": 8,
+          "missing": [
+            37
+          ],
+          "analyzed": [],
+          "additional": [],
+          "readable": true
+        },
+        {
+          "book": "ACT",
+          "chapter": 15,
+          "missing": [
+            34
+          ],
+          "analyzed": [],
+          "additional": [],
+          "readable": true
+        }
+      ],
+      "liveReaudit": false
+    },
+    {
+      "edition": "NTV",
+      "previouslyAuditedAnalyzed": 344,
+      "previouslyAuditedChapterCoordinates": 1031,
+      "previousOmissions": [
+        {
+          "book": "ACT",
+          "chapter": 8,
+          "missing": [
+            37
+          ],
+          "analyzed": [],
+          "additional": [],
+          "readable": true
+        },
+        {
+          "book": "ACT",
+          "chapter": 15,
+          "missing": [
+            34
+          ],
+          "analyzed": [],
+          "additional": [],
+          "readable": true
+        }
+      ],
+      "liveReaudit": false
+    },
+    {
+      "edition": "TLA",
+      "previouslyAuditedAnalyzed": 344,
+      "previouslyAuditedChapterCoordinates": 1032,
+      "previousOmissions": [
+        {
+          "book": "ACT",
+          "chapter": 19,
+          "missing": [
+            41
+          ],
+          "analyzed": [],
+          "additional": [],
+          "readable": true
+        }
+      ],
+      "liveReaudit": false
+    },
+    {
+      "edition": "DHH94I",
+      "previouslyAuditedAnalyzed": 344,
+      "previouslyAuditedChapterCoordinates": 1030,
+      "previousOmissions": [
+        {
+          "book": "ACT",
+          "chapter": 8,
+          "missing": [
+            37
+          ],
+          "analyzed": [],
+          "additional": [],
+          "readable": true
+        },
+        {
+          "book": "ACT",
+          "chapter": 15,
+          "missing": [
+            34
+          ],
+          "analyzed": [],
+          "additional": [],
+          "readable": true
+        },
+        {
+          "book": "ACT",
+          "chapter": 19,
+          "missing": [
+            41
+          ],
+          "analyzed": [],
+          "additional": [],
+          "readable": true
+        }
+      ],
+      "liveReaudit": false
+    },
+    {
+      "edition": "DHHS94",
+      "previouslyAuditedAnalyzed": 344,
+      "previouslyAuditedChapterCoordinates": 1030,
+      "previousOmissions": [
+        {
+          "book": "ACT",
+          "chapter": 8,
+          "missing": [
+            37
+          ],
+          "analyzed": [],
+          "additional": [],
+          "readable": true
+        },
+        {
+          "book": "ACT",
+          "chapter": 15,
+          "missing": [
+            34
+          ],
+          "analyzed": [],
+          "additional": [],
+          "readable": true
+        },
+        {
+          "book": "ACT",
+          "chapter": 19,
+          "missing": [
+            41
+          ],
+          "analyzed": [],
+          "additional": [],
+          "readable": true
+        }
+      ],
+      "liveReaudit": false
+    }
+  ]
+}

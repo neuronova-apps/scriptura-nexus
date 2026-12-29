@@ -13,5 +13,5 @@ test('SN-010 OPT-02: pertinencia histórica y límites documentales',()=>{
  const sources=study.blocks.sources.find(x=>x.label==='Contexto histórico y recepción cristiana antigua');
  assert.equal(sources.items.length,19);assert.ok(sources.items.every(x=>x.url.startsWith('https://')));
  assert.ok(sources.items.some(x=>x.title.includes('PDF completo no disponible')));
- assert.match(read('sn-010/index.html'),/contenido\.js\?v=sn010-opt02/);
+ assert.match(read('sn-010/index.html'),/contenido\.js\?v=sn010-opt0[23]/);
 });
