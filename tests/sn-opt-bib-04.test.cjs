@@ -41,6 +41,6 @@ for(const [i,count,units,chapterCount,coordinates,rowsCount,connections] of [[7,
  }
  const refs=references.filter(r=>r.study===id);assert.equal(refs.length,connections);
  for(const p of refs.flatMap(r=>[r.from,r.to]))for(let n=p.verse;n<=(p.endVerse??p.verse);n++)assert.ok(seen.has(p.book+"|"+p.chapter+"|"+n),p.label);
- for(const page of [h,c]){assert.ok(page.includes("data-sn-bible-edition")&&page.includes('data-sn-bible-preference="sn00'+i+'-reading-edition"'));assert.ok(!page.includes("data-sn00"+i+"-reader-link"));assert.ok(page.includes("lectura-biblica-007-009.js"))}
+ for(const page of [h,c]){assert.ok(page.includes("data-sn-bible-edition")&&page.includes('data-sn-bible-preference="sn-research-reading-edition"'));assert.ok(!page.includes("data-sn00"+i+"-reader-link"));assert.ok(page.includes("lectura-biblica-007-009.js"))}
  assert.ok(!h.includes('class="sn-scripture-public"'));
 });
