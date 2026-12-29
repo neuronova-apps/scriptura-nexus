@@ -1,0 +1,595 @@
+{
+  "schema": "SN-010-OPT-03-VF",
+  "study": "SN-010",
+  "date": "2026-12-29",
+  "sourceRevision": "a9c1198fc04873b8ec24a9f44d9988f01b46da65",
+  "source": "Auditoría real ejecutada en la biblioteca privada instalada en Brave mediante la página web publicada de SN-010; solo metadatos numéricos, sin texto bíblico privado.",
+  "privateTotals": {
+    "editions": 10,
+    "analyzed": 4120,
+    "covered": 4120,
+    "chapters": 460,
+    "chapterCoordinates": 14940,
+    "chapterCovered": 14929
+  },
+  "editions": [
+    {
+      "edition": "NBLA",
+      "totals": {
+        "analyzed": 412,
+        "covered": 412,
+        "contextual": 0,
+        "contextCovered": 0,
+        "chapters": 46,
+        "chaptersRead": 46,
+        "chapterCoordinates": 1494,
+        "chapterCovered": 1494
+      },
+      "studies": [
+        {
+          "id": "SN-010",
+          "analyzed": 412,
+          "covered": 412,
+          "contextual": 0,
+          "contextCovered": 0,
+          "chapters": 46,
+          "chaptersRead": 46,
+          "chapterCoordinates": 1494,
+          "chapterCovered": 1494,
+          "missing": [],
+          "chapterDifferences": []
+        }
+      ]
+    },
+    {
+      "edition": "LBLA",
+      "totals": {
+        "analyzed": 412,
+        "covered": 412,
+        "contextual": 0,
+        "contextCovered": 0,
+        "chapters": 46,
+        "chaptersRead": 46,
+        "chapterCoordinates": 1494,
+        "chapterCovered": 1494
+      },
+      "studies": [
+        {
+          "id": "SN-010",
+          "analyzed": 412,
+          "covered": 412,
+          "contextual": 0,
+          "contextCovered": 0,
+          "chapters": 46,
+          "chaptersRead": 46,
+          "chapterCoordinates": 1494,
+          "chapterCovered": 1494,
+          "missing": [],
+          "chapterDifferences": []
+        }
+      ]
+    },
+    {
+      "edition": "RVR1960",
+      "totals": {
+        "analyzed": 412,
+        "covered": 412,
+        "contextual": 0,
+        "contextCovered": 0,
+        "chapters": 46,
+        "chaptersRead": 46,
+        "chapterCoordinates": 1494,
+        "chapterCovered": 1494
+      },
+      "studies": [
+        {
+          "id": "SN-010",
+          "analyzed": 412,
+          "covered": 412,
+          "contextual": 0,
+          "contextCovered": 0,
+          "chapters": 46,
+          "chaptersRead": 46,
+          "chapterCoordinates": 1494,
+          "chapterCovered": 1494,
+          "missing": [],
+          "chapterDifferences": []
+        }
+      ]
+    },
+    {
+      "edition": "RVC",
+      "totals": {
+        "analyzed": 412,
+        "covered": 412,
+        "contextual": 0,
+        "contextCovered": 0,
+        "chapters": 46,
+        "chaptersRead": 46,
+        "chapterCoordinates": 1494,
+        "chapterCovered": 1494
+      },
+      "studies": [
+        {
+          "id": "SN-010",
+          "analyzed": 412,
+          "covered": 412,
+          "contextual": 0,
+          "contextCovered": 0,
+          "chapters": 46,
+          "chaptersRead": 46,
+          "chapterCoordinates": 1494,
+          "chapterCovered": 1494,
+          "missing": [],
+          "chapterDifferences": []
+        }
+      ]
+    },
+    {
+      "edition": "RVA2015",
+      "totals": {
+        "analyzed": 412,
+        "covered": 412,
+        "contextual": 0,
+        "contextCovered": 0,
+        "chapters": 46,
+        "chaptersRead": 46,
+        "chapterCoordinates": 1494,
+        "chapterCovered": 1494
+      },
+      "studies": [
+        {
+          "id": "SN-010",
+          "analyzed": 412,
+          "covered": 412,
+          "contextual": 0,
+          "contextCovered": 0,
+          "chapters": 46,
+          "chaptersRead": 46,
+          "chapterCoordinates": 1494,
+          "chapterCovered": 1494,
+          "missing": [],
+          "chapterDifferences": []
+        }
+      ]
+    },
+    {
+      "edition": "NVI",
+      "totals": {
+        "analyzed": 412,
+        "covered": 412,
+        "contextual": 0,
+        "contextCovered": 0,
+        "chapters": 46,
+        "chaptersRead": 46,
+        "chapterCoordinates": 1494,
+        "chapterCovered": 1492
+      },
+      "studies": [
+        {
+          "id": "SN-010",
+          "analyzed": 412,
+          "covered": 412,
+          "contextual": 0,
+          "contextCovered": 0,
+          "chapters": 46,
+          "chaptersRead": 46,
+          "chapterCoordinates": 1494,
+          "chapterCovered": 1492,
+          "missing": [],
+          "chapterDifferences": [
+            {
+              "book": "ACT",
+              "chapter": 8,
+              "absent": [
+                37
+              ],
+              "additional": [],
+              "readable": true
+            },
+            {
+              "book": "ACT",
+              "chapter": 15,
+              "absent": [
+                34
+              ],
+              "additional": [],
+              "readable": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "edition": "NTV",
+      "totals": {
+        "analyzed": 412,
+        "covered": 412,
+        "contextual": 0,
+        "contextCovered": 0,
+        "chapters": 46,
+        "chaptersRead": 46,
+        "chapterCoordinates": 1494,
+        "chapterCovered": 1492
+      },
+      "studies": [
+        {
+          "id": "SN-010",
+          "analyzed": 412,
+          "covered": 412,
+          "contextual": 0,
+          "contextCovered": 0,
+          "chapters": 46,
+          "chaptersRead": 46,
+          "chapterCoordinates": 1494,
+          "chapterCovered": 1492,
+          "missing": [],
+          "chapterDifferences": [
+            {
+              "book": "ACT",
+              "chapter": 8,
+              "absent": [
+                37
+              ],
+              "additional": [],
+              "readable": true
+            },
+            {
+              "book": "ACT",
+              "chapter": 15,
+              "absent": [
+                34
+              ],
+              "additional": [],
+              "readable": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "edition": "TLA",
+      "totals": {
+        "analyzed": 412,
+        "covered": 412,
+        "contextual": 0,
+        "contextCovered": 0,
+        "chapters": 46,
+        "chaptersRead": 46,
+        "chapterCoordinates": 1494,
+        "chapterCovered": 1493
+      },
+      "studies": [
+        {
+          "id": "SN-010",
+          "analyzed": 412,
+          "covered": 412,
+          "contextual": 0,
+          "contextCovered": 0,
+          "chapters": 46,
+          "chaptersRead": 46,
+          "chapterCoordinates": 1494,
+          "chapterCovered": 1493,
+          "missing": [],
+          "chapterDifferences": [
+            {
+              "book": "ACT",
+              "chapter": 19,
+              "absent": [
+                41
+              ],
+              "additional": [],
+              "readable": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "edition": "DHH94I",
+      "totals": {
+        "analyzed": 412,
+        "covered": 412,
+        "contextual": 0,
+        "contextCovered": 0,
+        "chapters": 46,
+        "chaptersRead": 46,
+        "chapterCoordinates": 1494,
+        "chapterCovered": 1491
+      },
+      "studies": [
+        {
+          "id": "SN-010",
+          "analyzed": 412,
+          "covered": 412,
+          "contextual": 0,
+          "contextCovered": 0,
+          "chapters": 46,
+          "chaptersRead": 46,
+          "chapterCoordinates": 1494,
+          "chapterCovered": 1491,
+          "missing": [],
+          "chapterDifferences": [
+            {
+              "book": "ACT",
+              "chapter": 8,
+              "absent": [
+                37
+              ],
+              "additional": [],
+              "readable": true
+            },
+            {
+              "book": "ACT",
+              "chapter": 15,
+              "absent": [
+                34
+              ],
+              "additional": [],
+              "readable": true
+            },
+            {
+              "book": "ACT",
+              "chapter": 19,
+              "absent": [
+                41
+              ],
+              "additional": [],
+              "readable": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "edition": "DHHS94",
+      "totals": {
+        "analyzed": 412,
+        "covered": 412,
+        "contextual": 0,
+        "contextCovered": 0,
+        "chapters": 46,
+        "chaptersRead": 46,
+        "chapterCoordinates": 1494,
+        "chapterCovered": 1491
+      },
+      "studies": [
+        {
+          "id": "SN-010",
+          "analyzed": 412,
+          "covered": 412,
+          "contextual": 0,
+          "contextCovered": 0,
+          "chapters": 46,
+          "chaptersRead": 46,
+          "chapterCoordinates": 1494,
+          "chapterCovered": 1491,
+          "missing": [],
+          "chapterDifferences": [
+            {
+              "book": "ACT",
+              "chapter": 8,
+              "absent": [
+                37
+              ],
+              "additional": [],
+              "readable": true
+            },
+            {
+              "book": "ACT",
+              "chapter": 15,
+              "absent": [
+                34
+              ],
+              "additional": [],
+              "readable": true
+            },
+            {
+              "book": "ACT",
+              "chapter": 19,
+              "absent": [
+                41
+              ],
+              "additional": [],
+              "readable": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "publicRV1909": {
+    "analyzed": 412,
+    "covered": 412,
+    "chapters": 46,
+    "chapterCoordinates": 1494
+  },
+  "webChecks": {
+    "publishedVersion": "sn010-opt03",
+    "groups": [
+      7,
+      17,
+      31,
+      6
+    ],
+    "passages": 61,
+    "chapters": 46,
+    "connections": 66,
+    "links": [
+      {
+        "href": "#bautismo-directos-principales",
+        "target": true,
+        "text": "Relación directa principal (7 pasajes)"
+      },
+      {
+        "href": "#bautismo-directos-complementarios",
+        "target": true,
+        "text": "Relación directa complementaria (17 pasajes)"
+      },
+      {
+        "href": "#bautismo-indirectos",
+        "target": true,
+        "text": "Relación indirecta (31 pasajes)"
+      },
+      {
+        "href": "#bautismo-contextuales",
+        "target": true,
+        "text": "Relación contextual (6 pasajes)"
+      },
+      {
+        "href": "#textos-biblicos-estudiados",
+        "target": true,
+        "text": "Todos los textos y versiones de lectura (412 versículos)"
+      },
+      {
+        "href": "#bautismo-capitulos",
+        "target": true,
+        "text": "Capítulos completos (46)"
+      },
+      {
+        "href": "#exegesis",
+        "target": true,
+        "text": "Análisis exegético de los pasajes"
+      },
+      {
+        "href": "#mapa-biblico",
+        "target": true,
+        "text": "Mapa de 66 conexiones bíblicas"
+      }
+    ],
+    "versionSample": {
+      "reference": "Mateo 3:7-12",
+      "results": [
+        {
+          "label": "Nueva Biblia de las Américas (NBLA)",
+          "nonempty": true,
+          "rows": 6,
+          "selected": "NBLA"
+        },
+        {
+          "label": "La Biblia de las Américas (LBLA)",
+          "nonempty": true,
+          "rows": 6,
+          "selected": "LBLA"
+        },
+        {
+          "label": "Reina-Valera 1960 (RVR1960)",
+          "nonempty": true,
+          "rows": 6,
+          "selected": "RVR1960"
+        },
+        {
+          "label": "Reina Valera Contemporánea (RVC)",
+          "nonempty": true,
+          "rows": 6,
+          "selected": "RVC"
+        },
+        {
+          "label": "Reina Valera Actualizada 2015 (RVA2015)",
+          "nonempty": true,
+          "rows": 6,
+          "selected": "RVA2015"
+        },
+        {
+          "label": "Nueva Versión Internacional (NVI)",
+          "nonempty": true,
+          "rows": 6,
+          "selected": "NVI"
+        },
+        {
+          "label": "Nueva Traducción Viviente (NTV)",
+          "nonempty": true,
+          "rows": 6,
+          "selected": "NTV"
+        },
+        {
+          "label": "Traducción en Lenguaje Actual (TLA)",
+          "nonempty": true,
+          "rows": 6,
+          "selected": "TLA"
+        },
+        {
+          "label": "Dios Habla Hoy 1994 (interconfesional) (DHH94I)",
+          "nonempty": true,
+          "rows": 6,
+          "selected": "DHH94I"
+        },
+        {
+          "label": "Dios Habla Hoy 1994 (DHHS94)",
+          "nonempty": true,
+          "rows": 6,
+          "selected": "DHHS94"
+        },
+        {
+          "label": "Reina-Valera 1909",
+          "nonempty": true,
+          "rows": 6,
+          "selected": "RV1909"
+        }
+      ]
+    },
+    "chapterFallbackSamples": [
+      {
+        "backup": [
+          "[RV1909: 37 sin coordenada nativa en DHH94I]"
+        ],
+        "edition": "Dios Habla Hoy 1994 (interconfesional) (DHH94I) · Respaldo RV1909 identificado por versículo",
+        "id": "capitulo-ACT08",
+        "selectedRows": 21,
+        "visibleRows": 41
+      },
+      {
+        "backup": [
+          "[RV1909: 34 sin coordenada nativa en DHH94I]"
+        ],
+        "edition": "Dios Habla Hoy 1994 (interconfesional) (DHH94I) · Respaldo RV1909 identificado por versículo",
+        "id": "capitulo-ACT15",
+        "selectedRows": 5,
+        "visibleRows": 41
+      },
+      {
+        "backup": [
+          "[RV1909: 41 sin coordenada nativa en DHH94I]"
+        ],
+        "edition": "Dios Habla Hoy 1994 (interconfesional) (DHH94I) · Respaldo RV1909 identificado por versículo",
+        "id": "capitulo-ACT19",
+        "selectedRows": 7,
+        "visibleRows": 41
+      }
+    ],
+    "mapSample": {
+      "passages": [
+        {
+          "chapterLink": true,
+          "rows": 6,
+          "title": "Mateo 3:7-12",
+          "version": "Nueva Biblia de las Américas (NBLA)"
+        },
+        {
+          "chapterLink": true,
+          "rows": 5,
+          "title": "Marcos 1:7-11",
+          "version": "Nueva Biblia de las Américas (NBLA)"
+        }
+      ],
+      "selection": "Mateo 3:7-12 ↔ Marcos 1:7-11 · directa"
+    },
+    "standaloneChapterIndex": {
+      "chapters": 46,
+      "edition": "NBLA",
+      "indexLink": "#capitulo-ACT02",
+      "title": "Textos bíblicos · Bautismo del Espíritu Santo | Scriptura Nexus"
+    },
+    "standaloneChapterSample": {
+      "chapter": "Hechos 2",
+      "highlighted": 41,
+      "rows": 47,
+      "version": "Nueva Biblia de las Américas (NBLA)"
+    }
+  },
+  "notes": [
+    "Las 11 diferencias nativas de numeración corresponden a Hechos 8:37, 15:34 y 19:41, exclusivamente en el contexto de los capítulos, fuera del corpus de 412 versículos. Se comprobó el rótulo de respaldo RV1909 para las tres coordenadas en DHH94I.",
+    "No se realizó un cotejo manual de cada lectura privada contra una edición impresa externa; la prueba real certifica recuperación de texto no vacío de la biblioteca instalada y su cobertura de coordenadas.",
+    "Sin cambios en Android, Windows, bibliotecas privadas o investigaciones ajenas."
+  ]
+}
