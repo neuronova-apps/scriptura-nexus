@@ -11686,6 +11686,166 @@ window.SN_STUDIES = {
       ],
       "hermeneutics": [
         {
+          "kind": "text",
+          "label": "Criterio de integración bíblica",
+          "text": "La pregunta sobre si una persona puede volver a casarse requiere distinguir cuatro situaciones: la licitud de interrumpir la convivencia, la existencia de una razón bíblicamente justificable de divorcio, el efecto de la ruptura sobre el vínculo y la libertad para contraer otra unión. Una autorización en el primer plano no implica necesariamente una autorización en el último. Se consideran afirmaciones explícitas, inferencias apoyadas por el contexto, interpretaciones discutidas y cuestiones que no tienen una respuesta textual individualizada. Se compara la función de la ley mosaica, las narraciones, la enseñanza de Jesús y las instrucciones apostólicas, sin equiparar automáticamente todos sus géneros y destinatarios."
+        },
+        {
+          "kind": "table",
+          "label": "Conexiones principales entre los Testamentos",
+          "headers": [
+            "Textos relacionados",
+            "Relación bíblica",
+            "Resultado integrador"
+          ],
+          "rows": [
+            [
+              "Génesis 1:26-28; 2:18-25 — Mateo 19:4-6; Marcos 10:6-9 — Efesios 5:21-33",
+              "Fundamento creacional, recuperación de la unidad por Jesús y responsabilidad conyugal apostólica.",
+              "La permanencia, fidelidad y cuidado son el propósito ordinario de la unión. El principio orienta el examen de las rupturas sin sustituir los textos que tratan circunstancias especiales."
+            ],
+            [
+              "Deuteronomio 24:1-4 — Mateo 5:31-32; 19:7-9; Marcos 10:3-5",
+              "Jesús remite a la disposición mosaica de repudio y explica su concesión por dureza de corazón.",
+              "La existencia de un certificado o de una ruptura reconocida civilmente no demuestra por sí sola legitimidad moral de nuevas nupcias. No se traslada la casuística mosaica sin considerar la enseñanza de Jesús."
+            ],
+            [
+              "Éxodo 20:14; Levítico 18:6-23 — Mateo 5:27-32; 19:9; 15:19 — 1 Corintios 6:9-20; Hebreos 13:4",
+              "Adulterio, inmoralidad sexual, fidelidad y responsabilidad personal.",
+              "El adulterio es contrario al pacto matrimonial; el alcance contextual de porneía y los efectos de la transgresión sobre las nuevas nupcias deben demostrarse. La prohibición de una conducta no equivale a una norma de disolución."
+            ],
+            [
+              "Mateo 5:31-32; 19:9 — Marcos 10:11-12; Lucas 16:18 — 1 Corintios 7:10-11",
+              "Condena del repudio seguido de una unión adúltera; permanencia sin casarse o reconciliación en la separación considerada por Pablo.",
+              "La mera separación no constituye libertad matrimonial. La excepción de Mateo se examina junto a formulaciones generales que no la expresan; ninguna lectura debe anular uno de estos testimonios."
+            ],
+            [
+              "Éxodo 21:7-11 — 1 Corintios 7:12-16 — 1 Timoteo 5:8; Colosenses 3:19",
+              "Protección ante incumplimiento de deberes, partida del no creyente y responsabilidad familiar.",
+              "Los pasajes reconocen la importancia del cuidado y contemplan rupturas en supuestos distintos. Su convergencia no prueba automáticamente una nueva excepción para toda negligencia o violencia; la protección de quien sufre daño es una cuestión inmediata y diferenciada."
+            ],
+            [
+              "Deuteronomio 7:1-4; Esdras 9–10; Nehemías 13:23-30 — 1 Corintios 7:12-24; 2 Corintios 6:14-18",
+              "Fidelidad al pacto de Israel, santidad cristiana y matrimonios mixtos existentes.",
+              "La instrucción específica de Pablo de no dejar al no creyente que consiente en convivir impide deducir una orden general de divorcio al convertirse."
+            ],
+            [
+              "Deuteronomio 25:5-10; Rut 1:1-18; 4:1-17 — Mateo 22:23-33 — Romanos 7:1-4; 1 Corintios 7:39-40; 1 Timoteo 5:9-16",
+              "Viudez, matrimonio posterior y diferencia entre vida presente y resurrección.",
+              "La muerte del cónyuge constituye una situación distinta del divorcio con el cónyuge anterior vivo. La autorización de casarse después de la muerte es explícita en la enseñanza apostólica."
+            ],
+            [
+              "Deuteronomio 24:1-4; Jeremías 3:1-14; Oseas 1–3 — Mateo 18:15-35; Lucas 17:3-4; 1 Corintios 7:10-11",
+              "Retorno tras un matrimonio intermedio, restauración del pacto en metáforas y reconciliación conyugal.",
+              "Distinguir retorno al primer cónyuge tras otra unión de reconciliación sin matrimonio intermedio; no convertir la restauración de Israel en norma matrimonial ni el perdón en obligación de reanudar una convivencia insegura."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Matriz intertextual de las doce circunstancias",
+          "headers": [
+            "Circunstancia",
+            "Fundamentos principales",
+            "Resultado hermenéutico provisional",
+            "Naturaleza del respaldo y límites"
+          ],
+          "rows": [
+            [
+              "1. Nuevo matrimonio después del fallecimiento del cónyuge",
+              "Romanos 7:1-4; 1 Corintios 7:39-40; 1 Timoteo 5:9-16; Rut 4:1-17.",
+              "La muerte extingue el vínculo contemplado y existe libertad de contraer matrimonio en el Señor. Permanecer sin casarse es una opción, no una obligación universal.",
+              "Autorización explícita para la viuda; aplicación recíproca al viudo sólidamente inferida del principio matrimonial. No se equipara muerte con divorcio."
+            ],
+            [
+              "2. Divorcio por adulterio o inmoralidad sexual",
+              "Éxodo 20:14; Malaquías 2:14-16; Mateo 5:31-32; 19:3-9; Marcos 10:2-12.",
+              "Mateo contiene una excepción vinculada a porneía frente al repudio condenado. La lectura que reconoce una causa legítima de divorcio posee fundamento textual; la ruptura no es obligatoria ni toda conducta sexual impropia se identifica automáticamente con esa causa.",
+              "Excepción expresa, alcance discutido. Se distingue reconocimiento de una causa, autorización de separarse, disolución del vínculo y nuevas nupcias. Una víctima de violencia sexual no es culpable por la agresión sufrida."
+            ],
+            [
+              "3. Nuevo matrimonio de la parte afectada por adulterio",
+              "Mateo 5:32; 19:9; Marcos 10:11-12; Lucas 16:18; 1 Corintios 7:10-11, 27-28, 39.",
+              "La lectura de Mateo 19:9 que excluye de la condena el repudio por inmoralidad sexual junto con una unión posterior ofrece un argumento significativo para que la parte afectada pueda casarse nuevamente. Debe armonizarse con las instrucciones generales sobre separación y vínculo.",
+              "Inferencia contextual defendible y de especial pertinencia; no equivale a un imperativo o permiso positivo formulado por separado. Se mantienen las objeciones a la lectura hasta contrastar las posturas."
+            ],
+            [
+              "4. Nuevo matrimonio de quien cometió adulterio",
+              "Mateo 5:32; 19:9; Marcos 10:11-12; Lucas 16:18; 1 Corintios 6:9-20; 7:10-11.",
+              "La responsabilidad de quien quebranta la fidelidad no queda neutralizada por obtener después un divorcio. El perdón y el arrepentimiento no establecen automáticamente libertad matrimonial. La hipótesis de que una disolución legítima libere a ambas partes debe demostrar su alcance, no presuponerse.",
+              "No hay autorización específica para la parte responsable en la excepción de Mateo. Tampoco se justifica afirmar una prohibición vitalicia que ignore sucesos posteriores como la muerte del excónyuge."
+            ],
+            [
+              "5. Abandono por un cónyuge creyente o no creyente",
+              "1 Corintios 7:10-16, 27-28, 39; Mateo 18:15-17; 1 Timoteo 5:8.",
+              "Cuando el no creyente se marcha, el creyente puede aceptar la ruptura sin estar bajo servidumbre; su libertad para nuevas nupcias permanece discutida. Para el abandono por un creyente se aplica el examen de la instrucción de 7:10-11 y de la responsabilidad de quien abandona.",
+              "Partida del no creyente: permiso explícito de no impedirla; nuevas nupcias: inferencia disputada. La extensión al abandono del creyente no está formulada expresamente. No se redefine automáticamente al creyente como no creyente por su conducta para activar 7:15."
+            ],
+            [
+              "6. Violencia física, psicológica o sexual dentro del matrimonio",
+              "Éxodo 21:7-11; Proverbios 22:3; Salmo 82:3-4; Efesios 5:25-29; Colosenses 3:19; 1 Corintios 7:10-16.",
+              "La integridad y protección de la persona afectada y de sus hijos no se negocian; el cese de convivencia por seguridad se distingue del debate sobre el vínculo. El maltrato viola las responsabilidades conyugales; algunas lecturas lo relacionan con incumplimiento o abandono grave.",
+              "Protección respaldada por principios bíblicos; divorcio y nuevo matrimonio por violencia requieren un argumento intertextual específico. No existe una cláusula evangélica o apostólica que los autorice expresamente por toda forma de violencia. La seguridad inmediata no espera ese dictamen."
+            ],
+            [
+              "7. Divorcio por incompatibilidad o mutuo acuerdo",
+              "Génesis 2:24; Mateo 19:3-8; Marcos 10:2-9; 1 Corintios 7:1-7, 10-11.",
+              "El acuerdo temporal sobre la abstinencia no constituye consentimiento bíblico para disolver la unión. El mutuo deseo de divorciarse o la incompatibilidad por sí solos no aportan una justificación textual de nuevas nupcias.",
+              "No se identifica autorización expresa por mera incompatibilidad; no equiparar estos motivos con adulterio, abandono o violencia. La valoración requiere establecer las circunstancias reales."
+            ],
+            [
+              "8. Divorcio ocurrido antes de la conversión",
+              "1 Corintios 6:9-11; 7:12-24; Romanos 7:1-4; 2 Corintios 5:17-21.",
+              "La conversión trae perdón y cambio de vida, pero no es por sí misma causa de disolución o autorización de casarse nuevamente. Debe examinarse la ruptura previa, sus circunstancias y la situación matrimonial presente.",
+              "No existe una excepción expresa basada exclusivamente en la fecha de conversión. Tampoco procede prejuzgar condenación espiritual por una historia matrimonial."
+            ],
+            [
+              "9. Nuevo matrimonio contraído antes de la conversión",
+              "1 Corintios 5:1-13; 6:9-20; 7:12-24; 2 Corintios 5:17-21; Mateo 19:9.",
+              "El arrepentimiento exige examinar la conducta y las obligaciones actuales. La enseñanza sobre no abandonar al cónyuge no creyente impide una orden indiscriminada de ruptura por conversión; una unión específicamente prohibida plantea una cuestión distinta.",
+              "La conversión no legitima automáticamente toda unión ni exige automáticamente disolverla. Se requiere discernir su naturaleza, antecedentes y responsabilidades; no existe una regla única explícita para todos esos casos."
+            ],
+            [
+              "10. Arrepentimiento, perdón y reconciliación matrimonial",
+              "Malaquías 2:14-16; Mateo 18:15-35; Lucas 17:3-4; 1 Corintios 7:10-11; Efesios 4:25-32.",
+              "El perdón, el cambio de conducta y una eventual reconciliación son cuestiones relacionadas pero diferenciadas. Pablo contempla reconciliación como alternativa a permanecer sin casarse en el supuesto descrito. La restauración debe distinguirse de la imposición de confianza inmediata.",
+              "La reconciliación tiene respaldo explícito como alternativa; no hay obligación de reanudar una convivencia peligrosa por haber perdonado. No constituye una licencia de nuevas nupcias ni un mecanismo automático de restauración del vínculo anterior."
+            ],
+            [
+              "11. Regresar al primer cónyuge después de otro matrimonio",
+              "Deuteronomio 24:1-4; Jeremías 3:1-14; Mateo 19:3-9; 1 Corintios 7:10-11.",
+              "La ley mosaica prohíbe que el primer esposo vuelva a tomar a la mujer tras el matrimonio intermedio que terminó por repudio o muerte. La instrucción apostólica de reconciliarse no especifica un matrimonio intermedio, por lo que no puede emplearse para ignorar esa diferencia.",
+              "Prohibición expresa en el supuesto mosaico; su aplicación cristiana requiere considerar la recepción de la ley por Jesús. No se afirma que toda reconciliación sea prohibida ni que el perdón exija abandonar otra familia para retornar al primer cónyuge."
+            ],
+            [
+              "12. Permanencia o disolución de una segunda unión considerada ilegítima",
+              "Mateo 19:9; Marcos 10:11-12; Lucas 16:18; Deuteronomio 24:1-4; 1 Corintios 5:1-13; 7:10-24; Efesios 5:21-33; 1 Timoteo 5:8.",
+              "Los evangelios califican el nuevo matrimonio tras un repudio injustificado como adulterio; no formulan un mandato explícito que abarque todas las situaciones posteriores, incluidas las obligaciones de cuidado. Las uniones sexualmente prohibidas de forma específica no se identifican sin argumentación con todos los segundos matrimonios. No basta el tiempo verbal de adulterar para resolver la conducta posterior.",
+              "La condena del acto en el supuesto evangélico es explícita; la permanencia o disolución posterior requiere inferencia y evaluación de cada caso. No se prescribe deshacer indiscriminadamente segundas familias ni se declara válida toda segunda unión."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Condiciones de una inferencia legítima sobre nuevas nupcias",
+          "text": "Para sostener que una persona divorciada puede casarse de nuevo mientras vive su excónyuge, se requiere identificar una base bíblica pertinente para la ruptura y justificar que dicha base efectivamente produce libertad matrimonial en ese supuesto. Mateo 19:9 ofrece una excepción textual relevante y 1 Corintios 7:15 aborda una situación específica de abandono. La fuerza de una posible autorización no es idéntica en ambos pasajes. Una norma general sobre permanencia no debe utilizarse para borrar una excepción expresamente formulada, ni una excepción para universalizar permisos que el texto no identifica."
+        },
+        {
+          "kind": "text",
+          "label": "El estado de libertad y el alcance de 1 Corintios 7:27-28",
+          "text": "Pablo no declara pecaminoso casarse en el estado libre considerado en 7:27-28. Esta instrucción complementa el análisis de Mateo y de 7:15 únicamente si se demuestra que la persona se encuentra efectivamente libre según los fundamentos pertinentes. Identificar ausencia de convivencia, divorcio civil o arrepentimiento como equivalentes automáticos de la condición descrita introduciría una premisa no establecida. La viudez sí presenta el nexo inequívoco entre muerte y libertad en 7:39."
+        },
+        {
+          "kind": "text",
+          "label": "El divorcio injustificado y la diferencia entre acto y situación posterior",
+          "text": "Mateo 19:9, Marcos 10:11-12 y Lucas 16:18 califican el nuevo matrimonio asociado a un repudio injustificado. Esto excluye presentarlo como indiferente moralmente. Pero para establecer qué debe hacer una persona que ya se encuentra en una segunda unión se necesitan textos pertinentes al estado posterior, además de la calificación del acto que la originó. El análisis no transforma 1 Corintios 5, relativo a una relación prohibida específica, en una instrucción universal para cada nuevo matrimonio, ni presupone que la existencia de responsabilidades familiares legitime automáticamente su origen."
+        },
+        {
+          "kind": "text",
+          "label": "Conclusión intertextual provisional",
+          "text": "El conjunto del canon reconoce el carácter permanente y fiel de la unión matrimonial, la diferencia entre separación y libertad matrimonial, y la autorización de nuevas nupcias tras la muerte. Mateo proporciona una excepción relacionada con inmoralidad sexual que ofrece un fundamento relevante, aunque discutido en su alcance, para el nuevo matrimonio de la parte afectada. Pablo permite aceptar la partida del no creyente sin formular de manera expresa un permiso de nuevas nupcias. La violencia requiere protección sin aguardar una solución del debate doctrinal. En las restantes circunstancias se distinguen los principios válidos de las inferencias no concluyentes. La contrastación de las posturas interpretativas será necesaria antes de formular la respuesta definitiva, y no se asignan todavía dictámenes finales a personas o casos individuales."
+        },
+        {
           "kind": "table",
           "label": "Lecturas de 1 Corintios 7:15 y su relación con las nuevas nupcias",
           "headers": [
