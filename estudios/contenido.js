@@ -11021,6 +11021,427 @@ window.SN_STUDIES = {
     "status": "draft",
     "revisedAt": "2026-12-30",
     "blocks": {
+      "biblical": [
+        {
+          "kind": "text",
+          "label": "Clasificación y alcance de los pasajes",
+          "text": "Se distinguen tres grupos según la función de cada pasaje en esta investigación. Directos: establecen o examinan de manera expresa el matrimonio, el divorcio, la separación, el vínculo o las nuevas nupcias, aunque el alcance normativo puede ser particular. Indirectos: aportan principios morales, familiares y comunitarios necesarios para evaluar las circunstancias, sin determinar por sí mismos cuándo puede contraerse otro matrimonio. Contextuales: describen prácticas, casos históricos, imágenes proféticas o contextos literarios para interpretar los textos centrales. La clasificación identifica pertinencia, no constituye aún un dictamen exegético ni una valoración definitiva del respaldo."
+        },
+        {
+          "kind": "table",
+          "label": "Textos bíblicos directos",
+          "headers": [
+            "Pasaje bíblico",
+            "Contenido pertinente",
+            "Alcance y aspecto por examinar"
+          ],
+          "rows": [
+            [
+              "Génesis 1:26-28",
+              "Creación del hombre y la mujer; bendición y fecundidad.",
+              "Fundamento de creación retomado por Jesús; no formula causas de divorcio."
+            ],
+            [
+              "Génesis 2:18-25",
+              "Formación de la pareja, unión y una sola carne.",
+              "Fundamento del matrimonio; no resuelve por sí solo todas las rupturas."
+            ],
+            [
+              "Éxodo 21:7-11",
+              "Protecciones y salida de una mujer en el régimen de servidumbre de Israel.",
+              "Examinar incumplimiento de obligaciones, condición jurídica y alcance de la norma; no generalizarla como autorización explícita de nuevas nupcias."
+            ],
+            [
+              "Levítico 21:7-8, 13-15",
+              "Restricciones matrimoniales de sacerdotes y sumo sacerdote, incluida la mujer divorciada.",
+              "Disposiciones dirigidas a oficios específicos; no prohibición general de casarse con una persona divorciada."
+            ],
+            [
+              "Deuteronomio 22:13-21",
+              "Acusación contra la esposa y prohibición de despedirla cuando se demuestra la falsedad de la acusación.",
+              "Regulación de Israel; separar prueba, sanción y restricción de divorcio."
+            ],
+            [
+              "Deuteronomio 22:28-29",
+              "Regulación matrimonial posterior a una relación sexual y prohibición de divorcio en el caso descrito.",
+              "Examinar el hebreo y su contexto legal; no constituye autorización contemporánea de matrimonio forzado."
+            ],
+            [
+              "Deuteronomio 24:1-4",
+              "Carta de divorcio, segundo matrimonio y prohibición de retornar al primer marido tras la segunda unión.",
+              "Distinguir situación regulada, prohibición específica y concesión mosaica."
+            ],
+            [
+              "Deuteronomio 25:5-10",
+              "Matrimonio levirático ante la muerte de un hermano sin hijo.",
+              "Supuesto particular de viudez en Israel; no regla matrimonial universal."
+            ],
+            [
+              "Malaquías 2:10-16",
+              "Infidelidad contra la esposa del pacto; denuncia profética de la deslealtad.",
+              "Cotejar las traducciones y la sintaxis de 2:16; no aislarlo de 2:14-15."
+            ],
+            [
+              "Mateo 5:27-32",
+              "Adulterio, deseo y repudio, con cláusula de excepción en 5:32.",
+              "Distinguir conducta sexual, causa de repudio y situación de quien se casa con la repudiada."
+            ],
+            [
+              "Mateo 19:3-12",
+              "Debate sobre divorcio por cualquier causa, creación, dureza de corazón y matrimonio posterior.",
+              "Examinar 19:9 en relación con 5:32, Marcos y Lucas; alcance de πορνεία y de la excepción."
+            ],
+            [
+              "Marcos 10:2-12",
+              "Enseñanza sobre divorcio y adulterio en el nuevo matrimonio; responsabilidad de marido y mujer.",
+              "Contrastar con Mateo sin añadir ni suprimir cláusulas."
+            ],
+            [
+              "Lucas 16:18",
+              "Repudio, nuevo matrimonio y adulterio; unión con una mujer repudiada.",
+              "Examinar su relación con los paralelos y el contexto de Lucas 16."
+            ],
+            [
+              "Romanos 7:1-4",
+              "Analogía matrimonial: vínculo durante la vida del esposo y libertad tras su muerte.",
+              "La afirmación sobre el matrimonio es explícita, aunque su finalidad argumentativa se refiere a la relación con la ley."
+            ],
+            [
+              "1 Corintios 7:1-7",
+              "Responsabilidades conyugales recíprocas y abstinencia temporal de común acuerdo.",
+              "No confundir abstinencia acordada con divorcio o abandono; no autoriza coacción sexual."
+            ],
+            [
+              "1 Corintios 7:8-9",
+              "Orientación a personas no casadas y viudas sobre continencia y matrimonio.",
+              "Determinar el alcance de los grupos mencionados; no incluir automáticamente a toda persona divorciada."
+            ],
+            [
+              "1 Corintios 7:10-11",
+              "Separación, permanencia sin casarse y reconciliación.",
+              "Texto central para distinguir separación y autorización de nuevas nupcias."
+            ],
+            [
+              "1 Corintios 7:12-16",
+              "Matrimonio mixto, consentimiento de convivencia, partida del no creyente y llamado a la paz.",
+              "Estudiar si la ausencia de servidumbre incluye libertad para volver a casarse; no presuponer la respuesta."
+            ],
+            [
+              "1 Corintios 7:25-28",
+              "Orientación ante la necesidad presente, estado matrimonial y posibilidad de casarse.",
+              "Examinar a quién corresponde la condición de estar desligado y su relación con 7:10-16."
+            ],
+            [
+              "1 Corintios 7:39-40",
+              "Libertad matrimonial de la viuda y condición de casarse en el Señor.",
+              "Distinguir la autorización explícita por muerte de otras causas propuestas."
+            ],
+            [
+              "1 Timoteo 5:9-16",
+              "Condiciones de atención a viudas y orientación a las más jóvenes para casarse.",
+              "Reconoce nuevas nupcias por viudez; no constituye disposición sobre divorcio."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Textos bíblicos indirectos o complementarios",
+          "headers": [
+            "Pasaje bíblico",
+            "Contenido pertinente",
+            "Alcance y aspecto por examinar"
+          ],
+          "rows": [
+            [
+              "Éxodo 20:14, 17",
+              "Prohibición del adulterio y de codiciar al cónyuge ajeno.",
+              "Fidelidad sexual y respeto al matrimonio ajeno; no prescribe remedio matrimonial."
+            ],
+            [
+              "Levítico 18:6-23",
+              "Uniones y prácticas sexuales prohibidas.",
+              "Contrastar el alcance de inmoralidad sexual y uniones ilícitas sin convertir el catálogo completo en causas automáticas de divorcio."
+            ],
+            [
+              "Levítico 20:10-21",
+              "Normas y sanciones sexuales en Israel.",
+              "Diferenciar pecado, sanción histórica y posible consecuencia matrimonial."
+            ],
+            [
+              "Deuteronomio 7:1-4",
+              "Prohibición de alianzas matrimoniales con determinados pueblos en Israel.",
+              "Contexto de fidelidad religiosa; contrastar con matrimonios mixtos en 1 Corintios 7."
+            ],
+            [
+              "Proverbios 2:16-19",
+              "Infidelidad y olvido del pacto.",
+              "Responsabilidad moral; no determina la libertad del cónyuge afectado."
+            ],
+            [
+              "Proverbios 5:15-23",
+              "Fidelidad y deleite en el propio matrimonio.",
+              "Principio positivo de fidelidad; no contiene procedimiento de divorcio."
+            ],
+            [
+              "Proverbios 6:20-35",
+              "Consecuencias del adulterio.",
+              "Valoración moral sin autorización explícita de nuevas nupcias."
+            ],
+            [
+              "Proverbios 22:3",
+              "Prudencia frente al peligro.",
+              "Principio general pertinente para la protección; no legislación matrimonial."
+            ],
+            [
+              "Salmo 82:3-4",
+              "Defensa de personas vulnerables.",
+              "Principio de protección; no condiciona la ayuda a resolver primero la situación matrimonial."
+            ],
+            [
+              "Mateo 18:15-35",
+              "Corrección del pecado, responsabilidad comunitaria y perdón.",
+              "Distinguir perdón, restitución, confianza y convivencia; no impone retorno a una situación de peligro."
+            ],
+            [
+              "Lucas 3:8-14",
+              "Frutos del arrepentimiento y prohibición de abusar de la autoridad.",
+              "Criterios de conducta y reparación; no norma de nuevas nupcias."
+            ],
+            [
+              "Lucas 17:3-4",
+              "Reprensión, arrepentimiento y perdón.",
+              "Aplicación relacional que no equivale por sí misma a restaurar la convivencia."
+            ],
+            [
+              "Romanos 12:17-21",
+              "Paz en cuanto dependa de la persona; rechazo de la venganza.",
+              "Responsabilidad personal sin identificar paz con tolerar violencia."
+            ],
+            [
+              "Romanos 13:1-4",
+              "Función de las autoridades civiles en relación con el mal.",
+              "Principio para considerar protección y responsabilidad; no resuelve el estado matrimonial ante Dios."
+            ],
+            [
+              "1 Corintios 5:1-13",
+              "Respuesta comunitaria ante inmoralidad sexual, incluida una unión con la mujer del padre.",
+              "Caso disciplinario de una relación prohibida; no regla universal para todo segundo matrimonio."
+            ],
+            [
+              "1 Corintios 6:9-20",
+              "Transformación de vida, santidad sexual y unión corporal.",
+              "Arrepentimiento, identidad y responsabilidad; no declara automáticamente disuelto un matrimonio anterior."
+            ],
+            [
+              "1 Corintios 7:17-24",
+              "Situación de vida al ser llamado por Dios.",
+              "Examinar la relación entre conversión y estado previo sin tratar la conversión como divorcio."
+            ],
+            [
+              "2 Corintios 5:17-21",
+              "Nueva creación y reconciliación con Dios.",
+              "Fundamento de transformación espiritual; no regla explícita sobre validez matrimonial."
+            ],
+            [
+              "2 Corintios 6:14-18",
+              "Advertencia respecto de vínculos incompatibles con la fidelidad a Dios.",
+              "Contrastar con la enseñanza expresa de 1 Corintios 7:12-16; no emplearlo aisladamente como mandato de divorcio."
+            ],
+            [
+              "Gálatas 6:1-2",
+              "Restauración con mansedumbre y apoyo mutuo.",
+              "Orientación pastoral; no elimina responsabilidad ni determina el estado civil."
+            ],
+            [
+              "Efesios 4:25-32",
+              "Veracidad, manejo de ira, rechazo de malicia y perdón.",
+              "Responsabilidad moral y relacional; no causa explícita de divorcio."
+            ],
+            [
+              "Efesios 5:21-33",
+              "Relación conyugal, amor sacrificial y referencia a Génesis 2:24.",
+              "Examina obligaciones y dignidad de los cónyuges; no impone tolerar abuso."
+            ],
+            [
+              "Colosenses 3:18-19",
+              "Responsabilidades conyugales y rechazo de trato áspero.",
+              "Principio contra el maltrato; no autorización explícita de nuevas nupcias."
+            ],
+            [
+              "1 Timoteo 3:2, 12; Tito 1:6",
+              "Requisitos familiares para responsables de la comunidad.",
+              "Examinar la expresión referida a un solo cónyuge; no equiparar requisitos ministeriales con prohibiciones matrimoniales universales."
+            ],
+            [
+              "1 Timoteo 5:8",
+              "Responsabilidad de cuidar a los propios familiares.",
+              "Pertinente para incumplimiento de deberes; no define abandono matrimonial por sí solo."
+            ],
+            [
+              "Hebreos 13:4",
+              "Honra del matrimonio y rechazo de inmoralidad sexual.",
+              "Fundamento moral para evaluar adulterio y fidelidad."
+            ],
+            [
+              "1 Pedro 3:1-7",
+              "Conducta conyugal, trato respetuoso y honor.",
+              "No interpretarlo como obligación de tolerar violencia ni convertirlo en permiso expreso de divorcio."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Textos bíblicos contextuales",
+          "headers": [
+            "Pasaje bíblico",
+            "Contenido pertinente",
+            "Alcance y aspecto por examinar"
+          ],
+          "rows": [
+            [
+              "Génesis 16:1-6; 21:8-21",
+              "Sara, Abraham y Agar: incorporación de Agar y posterior expulsión.",
+              "Narrativa patriarcal; distinguir condición de Agar, intervención divina y ausencia de una norma general de divorcio."
+            ],
+            [
+              "Génesis 29:15-30:24",
+              "Jacob, Lea y Raquel; conflictos en un hogar poligínico.",
+              "Describe prácticas históricas, no autoriza por sí misma pluralidad de esposas."
+            ],
+            [
+              "Génesis 38:6-26",
+              "Tamar, viudez y obligación familiar en el relato patriarcal.",
+              "Contexto anterior a la ley mosaica, pertinente al levirato y trato de viudas."
+            ],
+            [
+              "Éxodo 22:16-17",
+              "Regulación de seducción y matrimonio con joven no comprometida.",
+              "Contrastar con Deuteronomio 22:28-29; atender diferencias textuales y contexto jurídico."
+            ],
+            [
+              "Deuteronomio 22:22-27",
+              "Casos legales de adulterio y agresión sexual; diferenciación de responsabilidades.",
+              "Contexto de la ley de Israel; no trasladar sanciones antiguas a la iglesia ni culpar a una víctima."
+            ],
+            [
+              "Rut 1:1-18; 4:1-17",
+              "Viudez, retorno familiar y matrimonio de Rut con Booz.",
+              "Caso narrativo de nuevas nupcias y redención familiar; no asimilar sin matices al levirato estricto."
+            ],
+            [
+              "1 Samuel 25:39-44; 2 Samuel 3:13-16",
+              "Matrimonio tras viudez; entrega y retorno de Mical a David.",
+              "Distinguir los casos, la autoridad real y lo narrado de una prescripción."
+            ],
+            [
+              "2 Samuel 11:1-27; 12:1-25",
+              "Adulterio de David, muerte de Urías, confrontación profética y matrimonio con Betsabé.",
+              "Responsabilidad y arrepentimiento; no deducir aprobación de la conducta ni una norma de nuevas nupcias."
+            ],
+            [
+              "1 Reyes 11:1-13",
+              "Matrimonios de Salomón y desvío religioso.",
+              "Contexto de poliginia y alianzas; no constituye regla para disolver matrimonios mixtos."
+            ],
+            [
+              "Esdras 9:1-15; 10:1-17, 44",
+              "Crisis comunitaria y separación de esposas extranjeras tras el exilio.",
+              "Contexto de restauración de Israel; contrastar con 1 Corintios 7 sin deducir una regla general posconversión."
+            ],
+            [
+              "Nehemías 13:23-30",
+              "Conflicto por matrimonios extranjeros y reforma comunitaria.",
+              "Contexto del pacto y la identidad de Israel; no equivale a la autorización de divorcio por incredulidad del cónyuge."
+            ],
+            [
+              "Isaías 50:1",
+              "Imagen profética de carta de divorcio dirigida a la comunidad.",
+              "Uso metafórico que presupone una práctica social; no legisla el matrimonio humano."
+            ],
+            [
+              "Jeremías 3:1-14",
+              "Infidelidad de Israel y Judá, imagen de divorcio y llamado al retorno.",
+              "Metáfora de la relación de Dios con su pueblo; no anula Deuteronomio 24:4 mediante analogía directa."
+            ],
+            [
+              "Oseas 1:2-9; 2:2-23; 3:1-5",
+              "Matrimonio profético, infidelidad y restauración.",
+              "Símbolo de la relación del Señor con Israel; no obligación universal de reconciliación conyugal."
+            ],
+            [
+              "Mateo 1:18-25",
+              "José considera repudiar en secreto a María durante el compromiso.",
+              "Contexto del desposorio; investigar si ayuda a delimitar la excepción de Mateo sin anticiparlo."
+            ],
+            [
+              "Mateo 14:3-4; Marcos 6:17-20; Lucas 3:19-20",
+              "Confrontación de Juan el Bautista por la unión de Herodes con Herodías.",
+              "Caso de unión censurada; identificar la relación con Levítico 18:16 sin extenderla a toda segunda unión."
+            ],
+            [
+              "Mateo 22:23-33; Marcos 12:18-27; Lucas 20:27-40",
+              "Pregunta de los saduceos sobre siete matrimonios por viudez y la resurrección.",
+              "El asunto central es la resurrección; aporta contexto sobre levirato y muerte."
+            ],
+            [
+              "Juan 4:16-19",
+              "Jesús identifica los matrimonios anteriores y la relación presente de la mujer samaritana.",
+              "El texto no informa las causas de las rupturas; no atribuirle un divorcio, adulterio o abandono concreto sin evidencia."
+            ],
+            [
+              "Juan 7:53-8:11",
+              "Relato de la mujer acusada de adulterio.",
+              "Examinar la transmisión textual y su contenido sobre juicio y misericordia; no usarlo como fundamento único para resolver el matrimonio posterior."
+            ],
+            [
+              "1 Corintios 7:29-38",
+              "Urgencia de la situación presente, dedicación al Señor y decisiones sobre matrimonio.",
+              "Contexto inmediato de 7:25-28 y 7:39-40; distingue consejo pastoral y mandamiento."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Cotejo prioritario entre los cuatro núcleos de enseñanza",
+          "text": "Primero se examinará la relación entre Génesis 1:26-28; 2:18-25 y Mateo 19:4-6; Marcos 10:6-9. Segundo, Deuteronomio 24:1-4 se contrastará con Mateo 5:31-32; 19:7-9 y Marcos 10:3-5. Tercero, se estudiarán en paralelo Mateo 5:32; 19:9, Marcos 10:11-12 y Lucas 16:18. Cuarto, se confrontarán 1 Corintios 7:10-16, 25-28, 39-40 y Romanos 7:1-4. Esto permitirá determinar qué textos afirman explícitamente una norma, qué textos presentan una excepción, qué textos describen un caso y qué respuestas requieren inferencia."
+        },
+        {
+          "kind": "text",
+          "label": "Cobertura de las circunstancias planteadas",
+          "text": "La viudez se examinará principalmente en Romanos 7:1-4, 1 Corintios 7:39-40 y 1 Timoteo 5:9-16; el adulterio y la posición de cada cónyuge, en Mateo 5:27-32; 19:3-12, Marcos 10:2-12 y Lucas 16:18. El abandono y la convivencia mixta se examinarán en 1 Corintios 7:10-16, mientras que el incumplimiento de responsabilidades tendrá como apoyo Éxodo 21:7-11 y 1 Timoteo 5:8, sin equiparar sus contextos. El maltrato se abordará con los principios de protección y respeto, separando la seguridad inmediata del debate sobre nuevas nupcias. Para incompatibilidad o mutuo acuerdo se contrastará Mateo 19:3-9 con 1 Corintios 7:1-7, 10-11. Los matrimonios o divorcios anteriores a la conversión se cotejarán con 1 Corintios 6:9-20; 7:12-24 y 2 Corintios 5:17-21. La reconciliación y el perdón serán examinados en 1 Corintios 7:10-11, Mateo 18:15-35 y Lucas 17:3-4. El retorno al primer cónyuge y la valoración de una segunda unión requerirán Deuteronomio 24:1-4, los paralelos evangélicos sobre divorcio y 1 Corintios 7:10-16. En ningún caso la sola identificación de una referencia equivale a resolver la circunstancia."
+        },
+        {
+          "kind": "text",
+          "label": "Lecturas y límites de la identificación",
+          "text": "Las referencias constituyen un inventario temático inicial que podrá ampliarse si el análisis descubre conexiones pertinentes. Los pasajes se examinarán como unidades literarias, prestando atención a las variantes relevantes, destinatarios y finalidad. No se contabilizan aquí como versículos exegéticamente analizados ni se anuncian conexiones como validadas. Las lecturas multiversionales y el acceso a los capítulos completos se integrarán durante la preparación del lector definitivo."
+        },
+        {
+          "kind": "links",
+          "label": "Consultas textuales de referencia",
+          "items": [
+            {
+              "title": "Deuteronomio 24 · La ley del divorcio",
+              "url": "https://www.bible.com/es/bible/89/DEU.24"
+            },
+            {
+              "title": "Mateo 5 y 19, Marcos 10 y Lucas 16 · enseñanzas sobre el divorcio",
+              "url": "https://www.biblegateway.com/passage/?search=Mateo+19%3A1-12%2CMateo+5%3A31-32%2CMarcos+10%3A1-12%2CLucas+16%3A18&version=RVR1960%3BNVI"
+            },
+            {
+              "title": "1 Corintios 7 · contexto completo",
+              "url": "https://www.biblegateway.com/passage/?search=1+Corintios+7&version=RVR1960"
+            },
+            {
+              "title": "Romanos 7:1-4 · analogía matrimonial",
+              "url": "https://www.biblegateway.com/passage/?search=Romanos+7%3A1-4&version=RVR1960"
+            },
+            {
+              "title": "Esdras 10 · contexto de la reforma",
+              "url": "https://www.bible.com/es/bible/753/EZR.10.NBV"
+            }
+          ]
+        }
+      ],
       "concepts": [
         {
           "kind": "text",
