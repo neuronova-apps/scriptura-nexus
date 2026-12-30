@@ -11933,6 +11933,156 @@ window.SN_STUDIES = {
           "text": "Se contrastará la enseñanza evangélica con 1 Corintios 7:8-16, 25-28, 39-40 y Romanos 7:1-4, evaluando separación, abandono por el no creyente, libertad ante la muerte y situación de quien ya estaba casado al convertirse. La posición del cónyuge responsable de una infidelidad, el retorno al primero tras otro matrimonio y la eventual permanencia en una segunda unión exigen una evaluación intertextual posterior. No se emitirá una conclusión definitiva sobre casos individuales a partir de los evangelios aisladamente."
         }
       ],
+      "positions": [
+        {
+          "kind": "text",
+          "label": "Criterio de contraste bajo Sola Scriptura",
+          "text": "Las posturas se presentan según sus argumentos bíblicos reales y, cuando se trata de confesiones, conforme a documentos institucionales identificables. La investigación toma los 66 libros del canon protestante como fundamento normativo: las confesiones, autoridades eclesiásticas, exégetas y documentos históricos se consultan como testimonios interpretativos, no como fuentes infalibles. Una postura no se considera verdadera por su antigüedad, popularidad, carácter restrictivo o amplitud pastoral. Se examinan el enunciado original, su contexto, los destinatarios, la relación entre los textos y la suficiencia de las inferencias. Las clasificaciones aquí empleadas son descriptivas y no pretenden atribuir una doctrina uniforme a todas las congregaciones de una tradición."
+        },
+        {
+          "kind": "table",
+          "label": "Posturas exegéticas principales sobre el divorcio y las nuevas nupcias",
+          "headers": [
+            "Postura interpretativa",
+            "Fundamentos y argumento",
+            "Evidencia en tensión y valoración provisional"
+          ],
+          "rows": [
+            [
+              "Indisolubilidad del matrimonio válido mientras viven los cónyuges",
+              "Génesis 2:24; Mateo 19:4-6; Marcos 10:11-12; Lucas 16:18; Romanos 7:2-3; 1 Corintios 7:10-11, 39. Se entiende que la separación, aun justificada, no libera para una nueva unión mientras vive el cónyuge anterior.",
+              "Tiene respaldo en las formulaciones generales sobre permanencia y adulterio. Debe explicar el alcance real de las excepciones de Mateo 5:32 y 19:9 y la situación especial de 1 Corintios 7:15, sin tratarlas como inexistentes."
+            ],
+            [
+              "Porneía limitada al desposorio o a una unión ilícita",
+              "La primera explicación relaciona Mateo 1:18-25 con la excepción de Mateo 5 y 19; la segunda considera uniones prohibidas como las de Levítico 18 y 1 Corintios 5:1. Ambas pueden coexistir con una doctrina de permanencia del matrimonio considerado válido, pero son hipótesis diferentes.",
+              "Mateo 1 presenta repudio durante un compromiso; no emplea porneía en ese relato. Mateo 19 discute el matrimonio y no restringe explícitamente la excepción al desposorio ni a uniones inválidas de origen. Los paralelos apoyan el estudio, no una definición léxica exclusiva."
+            ],
+            [
+              "Divorcio permitido por inmoralidad sexual, sin permiso de nuevas nupcias",
+              "Mateo 5:32 relaciona la excepción con el repudio; se sostiene que 1 Corintios 7:10-11, Marcos 10 y Lucas 16 mantienen la restricción matrimonial posterior.",
+              "Reconoce el problema de separar e iniciar otra unión. Debe explicar la coordinación entre repudio y matrimonio posterior en Mateo 19:9 y por qué la excepción no afecta el juicio sobre esa combinación."
+            ],
+            [
+              "Divorcio y nuevo matrimonio de la parte afectada por inmoralidad sexual",
+              "Mateo 19:9 excluye el repudio por porneía del supuesto condenado en conexión con una nueva unión; Mateo 5:32 distingue causas y responsabilidad. Se interpreta que esa excepción permite casarse a la parte afectada si el vínculo fue legítimamente disuelto.",
+              "Cuenta con fundamento lingüístico y contextual en Mateo; no es un permiso positivo independiente de cualquier condición. Ha de justificar la armonización con Marcos 10:11-12, Lucas 16:18 y 1 Corintios 7:10-11, 39. No se extiende automáticamente al responsable de la infidelidad."
+            ],
+            [
+              "Divorcio y nuevas nupcias ante abandono definitivo del no creyente",
+              "1 Corintios 7:15 afirma ausencia de servidumbre ante la partida del no creyente; 7:27-28 es invocado como apoyo al matrimonio de quien está realmente libre. Se entiende que la ruptura puede terminar el vínculo.",
+              "La autorización de dejar partir al no creyente es explícita; la autorización de contraer otro matrimonio no se formula directamente. La lectura debe justificar el alcance de δουλόω y la relación con δέω, 7:10-11 y 7:39."
+            ],
+            [
+              "Ruptura del pacto por violencia o incumplimiento grave, con posible libertad matrimonial",
+              "Éxodo 21:7-11, 1 Corintios 7:15, Efesios 5:25-29, Colosenses 3:19 y 1 Timoteo 5:8 se integran desde el deber de protección y la responsabilidad del cónyuge causante. Se considera que ciertos abusos constituyen abandono práctico o ruptura sustancial del pacto.",
+              "La exigencia de seguridad y la condena del maltrato son sólidas. La equivalencia jurídica o teológica entre cada forma de abuso y el supuesto de 1 Corintios 7:15 no es explícita. La libertad matrimonial es una inferencia de mayor alcance y no debe confundirse con el respaldo a la separación protectora."
+            ],
+            [
+              "Disolución por ruptura irreversible y discernimiento pastoral",
+              "Se da prioridad al compromiso matrimonial, el tratamiento misericordioso, la paz, la dignidad y la reparación; se admite reconocer nuevas uniones cuando la convivencia es irreparable (Mateo 18:15-35; 1 Corintios 7:15; Gálatas 6:1-2).",
+              "El cuidado pastoral y el rechazo de estigmatización son pertinentes. Si se admite un nuevo matrimonio por el mero fracaso de la relación, debe demostrarse su correspondencia con las restricciones explícitas de Mateo 19:3-9 y 1 Corintios 7:10-11, sin convertir la valoración pastoral en autorización bíblica autónoma."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Contraste de estudios y argumentaciones individuales",
+          "text": "John Piper, en Divorce & Remarriage: A Position Paper (1986), argumenta que la excepción de Mateo se refiere a infidelidad durante el desposorio y no habilita nuevas nupcias tras un matrimonio válido mientras vive el primer cónyuge. Su propuesta favorece una lectura estricta de los paralelos; el límite textual está en que Mateo 19 no identifica expresamente esa restricción al desposorio. David Janzen (2001) propone, según el resumen de su artículo, interpretar porneía desde contextos jurídicos antiguos de divorcio justificado por infidelidad sexual durante el compromiso o el matrimonio. Esta perspectiva aporta contexto semántico, pero las consecuencias normativas de cada ruptura deben deducirse del enunciado y del canon, no de la práctica histórica. El estudio sintáctico de Tyndale Bulletin 53.1 (2002) distingue la excepción de Mateo 5:32 de una posible exclusión del asunto de porneía en Mateo 19:9; esta propuesta constituye una objeción gramatical que debe ponderarse, sin transformar la exclusión lógica de un caso en un permiso o una prohibición concluyentes. El trabajo de David Instone-Brewer sobre papiros grecorromanos aporta contexto a la separación en Corinto, no autoridad normativa para inferir nuevas nupcias. Estas propuestas se examinan como contribuciones individuales; no constituyen la doctrina de todas las comunidades evangélicas."
+        },
+        {
+          "kind": "table",
+          "label": "Contrastación de documentos confesionales",
+          "headers": [
+            "Tradición y documento específico",
+            "Posición documentada",
+            "Evaluación desde los textos bíblicos"
+          ],
+          "rows": [
+            [
+              "Iglesia católica romana — Catecismo 1629, 2382-2386; Código de Derecho Canónico 1141-1146",
+              "Considera que el matrimonio sacramental rato y consumado no se disuelve por autoridad humana durante la vida de los cónyuges. Admite separación y tolera divorcio civil para proteger derechos en determinados casos, sin declarar disuelto aquel vínculo. La nulidad reconoce que un matrimonio válido no se constituyó. El derecho canónico contempla además supuestos específicos de disolución, como el matrimonio no consumado y el privilegio paulino cuando una unión de dos no bautizados cumple sus condiciones.",
+              "La permanencia tiene apoyo en Mateo 19:6, Marcos 10 y Romanos 7. La nulidad y las categorías técnicas de consunción, bautismo y procedimiento requieren distinguir el fundamento bíblico del desarrollo sacramental y canónico. 1 Corintios 7:15 da base al debate del privilegio paulino, pero no establece expresamente todos sus requisitos institucionales. No se caracteriza a la Iglesia católica como si negara absolutamente toda disolución en cualquier tipo de vínculo."
+            ],
+            [
+              "Iglesia Ortodoxa en América — Divorce and Remarriage, respuesta institucional",
+              "Afirma el carácter vitalicio del matrimonio y rechaza el divorcio como ideal. En determinadas circunstancias admite una segunda o tercera unión mediante economía pastoral, con carácter penitencial en su celebración.",
+              "La misericordia, el arrepentimiento y la restauración tienen fundamento bíblico. La decisión de permitir nuevas uniones requiere justificar cada circunstancia a la luz de Mateo 19 y 1 Corintios 7; el número máximo o la forma litúrgica no se derivan directamente de esos textos. Se documenta esta jurisdicción ortodoxa concreta, no un procedimiento idéntico para todas las iglesias orientales."
+            ],
+            [
+              "Tradición presbiteriana reformada — Confesión de Westminster, 24.5-6 (texto publicado por la Orthodox Presbyterian Church)",
+              "Afirma que ante adulterio la parte inocente puede divorciarse y contraer otro matrimonio. Reconoce también como causa suficiente de disolución la deserción voluntaria que no pueda remediarse mediante la iglesia o la autoridad civil, con un procedimiento ordenado.",
+              "Mateo 19:9 apoya la excepción por inmoralidad; 1 Corintios 7:15 constituye el referente principal de la deserción. La extensión a abandono de un creyente y la autorización de nuevas nupcias por toda deserción requieren inferencia adicional, pues 7:15 identifica al no creyente y no menciona otro matrimonio. La cláusula 24.5 explicita las nuevas nupcias por adulterio; 24.6 trata la disolución por deserción."
+            ],
+            [
+              "Asambleas de Dios de Estados Unidos — Position Paper on Divorce and Remarriage (5-6 de agosto de 2024)",
+              "Reconoce libertad de divorcio y nuevas nupcias ante adulterio, abandono del creyente por el no creyente, violencia doméstica y anulación eclesiástica. El divorcio anterior a la conversión no constituye en su documento impedimento para considerar nuevas nupcias. Distingue también el trato pastoral y los requisitos ministeriales.",
+              "Mateo 19:9 y 1 Corintios 7:15 son textos pertinentes. La ampliación a violencia, nulidad institucional y divorcio preconversión utiliza argumentos de pacto, protección y renovación espiritual. La protección frente al abuso es imprescindible; ni la fecha de conversión ni la categoría de anulación aparecen como cláusulas explícitas de autorización matrimonial en esos textos. Se examina esta declaración nacional, no se atribuye automáticamente a todas las iglesias pentecostales ni a Asambleas de Dios de otros países."
+            ],
+            [
+              "Iglesia Adventista del Séptimo Día — Manual de iglesia, 21.ª edición revisada de 2025, capítulo Marriage, Divorce, and Remarriage, pp. 169-172",
+              "Reconoce infidelidad sexual y abandono del no creyente como causas de divorcio; afirma el derecho a otro matrimonio de quien permaneció fiel ante la infidelidad del cónyuge. Restringe la nueva unión de la parte infiel mientras la otra viva, permanezca sin casar y fiel. La separación protectora por violencia sin infidelidad no otorga por sí misma nuevas nupcias; contempla circunstancias posteriores como infidelidad, matrimonio posterior o muerte de la otra parte.",
+              "Distingue el permiso de separación o divorcio de la libertad matrimonial. Mateo 19:9 ofrece apoyo relevante para la parte afectada; 1 Corintios 7 no define expresamente todos los efectos de la nueva unión del otro excónyuge ni la cesación de las restricciones para el responsable. Las condiciones disciplinares son normas eclesiásticas diferenciadas de la autorización bíblica y no determinan la salvación personal."
+            ],
+            [
+              "Iglesia de Inglaterra — Marriage in church after divorce, orientación institucional",
+              "Enseña que el matrimonio es vitalicio; contempla que en circunstancias excepcionales una persona divorciada pueda casarse en la iglesia mientras vive su anterior cónyuge, tras discernimiento pastoral sobre la historia y las responsabilidades familiares.",
+              "El discernimiento puede evitar decisiones apresuradas y atender las consecuencias familiares; no reemplaza una justificación de la excepción a partir de Mateo 19:9 y 1 Corintios 7. El documento de orientación no ofrece un catálogo de causas bíblicas exhaustivo; no se identifica su procedimiento con el de todo el anglicanismo."
+            ],
+            [
+              "Iglesia Metodista Unida — Social Principles: The Social Community, Book of Discipline 2020/2024, apartado Divorce",
+              "Reconoce el divorcio como alternativa lamentable que puede resultar necesaria ante relaciones destructivas, deterioradas sin reparación o distanciamiento irreversible; rechaza exigir que los cónyuges soporten maltrato y afirma que el divorcio no impide por sí mismo otro matrimonio.",
+              "La protección, el acompañamiento y la responsabilidad familiar tienen apoyo bíblico. La amplitud de las circunstancias descritas requiere confrontación con el fundamento restrictivo de Mateo 19:3-9 y 1 Corintios 7:10-11. Un documento pastoral no demuestra por sí solo que cualquier ruptura irreparable confiera libertad bíblica de nuevas nupcias."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Diferencias doctrinales en las cuestiones decisivas",
+          "headers": [
+            "Cuestión",
+            "Coincidencias",
+            "Punto que exige prueba bíblica"
+          ],
+          "rows": [
+            [
+              "Viudez y permanencia del vínculo",
+              "Las fuentes examinadas reconocen la vocación a la fidelidad matrimonial; 1 Corintios 7:39 constituye fundamento explícito de nuevas nupcias por muerte.",
+              "Distinguir consejo de permanecer sin casarse y libertad expresa; no trasladar automáticamente el efecto de la muerte a todo divorcio."
+            ],
+            [
+              "Excepción por inmoralidad sexual",
+              "Los textos de Mateo son centrales en las posiciones restrictivas y en las que admiten divorcio y nuevo matrimonio.",
+              "La disputa se centra en el significado de porneía y el efecto de la excepción sobre la unión posterior, no en la necesidad de fidelidad."
+            ],
+            [
+              "Abandono matrimonial",
+              "Se reconoce relevancia de 1 Corintios 7:15 y del caso especial de la partida del no creyente.",
+              "La libertad para nuevas nupcias, la extensión al abandono del creyente y las condiciones de aplicación requieren argumentos diferenciados."
+            ],
+            [
+              "Violencia y protección",
+              "La protección de la persona afectada es independiente de la discusión sobre autorización matrimonial. Varios documentos distinguen separación protectora y nuevas nupcias, mientras otros reconocen una ruptura del pacto.",
+              "El paso de protección a disolución y nuevo matrimonio no puede basarse en el mismo respaldo sin justificación adicional. No se emplea ninguna de estas posturas para exigir que la víctima permanezca expuesta a peligro."
+            ],
+            [
+              "Nulidad, conversión y segundo matrimonio ya existente",
+              "Varias instituciones establecen procedimientos o tratamientos específicos; todas las personas deben ser tratadas con dignidad.",
+              "Diferenciar ausencia de vínculo válido, ruptura de uno existente, restitución de responsabilidades y perdón. Las normas institucionales no son permisos explícitos del canon por el solo hecho de estar promulgadas."
+            ],
+            [
+              "Oficio ministerial, disciplina y salvación",
+              "Los requisitos ministeriales y los procedimientos de admisión o restauración pertenecen a planos diferentes del discernimiento matrimonial.",
+              "1 Timoteo 3:2, 12 y Tito 1:6 no establecen por sí solos la licitud o ilicitud universal de una unión. No se identifica un estado civil o una sanción eclesiástica con condenación espiritual."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Valoración provisional de la evidencia",
+          "text": "La indisolubilidad como finalidad creacional y la prohibición de repudio arbitrario poseen respaldo textual directo. Las propuestas de indisolubilidad absoluta deben dar cuenta de las cláusulas reales de Mateo, mientras las interpretaciones permisivas deben demostrar que los casos propuestos constituyen libertad bíblica y no equiparar cualquier divorcio con disolución del vínculo. La excepción por porneía ofrece una argumentación relevante para el nuevo matrimonio de la parte afectada; su alcance positivo todavía exige comparación de los paralelos. La ausencia de servidumbre en 1 Corintios 7:15 admite el examen de una disolución por abandono, pero no contiene una autorización expresa de otra unión. Las extensiones por maltrato, abandono de un creyente y conversión previa tienen una carga argumentativa adicional. La viudez presenta una autorización explícita y diferenciada. La investigación no deduce que la interpretación más severa sea necesariamente más bíblica ni que la más comprensiva pastoralmente sea necesariamente correcta. Las conclusiones específicas se integrarán y formularán en la siguiente intervención con sus evidencias, límites y grado de respaldo."
+        }
+      ],
       "biblical": [
         {
           "kind": "table",
@@ -12469,6 +12619,64 @@ window.SN_STUDIES = {
         }
       ],
       "sources": [
+        {
+          "kind": "links",
+          "label": "Documentos confesionales y propuestas interpretativas consultados",
+          "items": [
+            {
+              "title": "Catecismo de la Iglesia Católica · nn. 2382-2386",
+              "url": "https://www.vatican.va/archive/catechism_sp/p3s2c2a6_sp.html"
+            },
+            {
+              "title": "Catecismo de la Iglesia Católica · nn. 1628-1629",
+              "url": "https://press.vatican.va/archive/catechism_sp/p2s2c3a7_sp.html"
+            },
+            {
+              "title": "Código de Derecho Canónico · cánones 1141-1150",
+              "url": "https://press.vatican.va/archive/cod-iuris-canonici/esp/documents/cic_libro4_cann1141-1150_sp.html"
+            },
+            {
+              "title": "Orthodox Church in America · Divorce and Remarriage",
+              "url": "https://www.oca.org/questions/sacramentmarriage/divorce-and-remarriage"
+            },
+            {
+              "title": "Orthodox Presbyterian Church · Confesión de Westminster, capítulo XXIV",
+              "url": "https://www.opc.org/WCF-WIP.html"
+            },
+            {
+              "title": "Assemblies of God (USA) · Position Paper on Divorce and Remarriage, 2024",
+              "url": "https://ag.org/beliefs/position-papers/divorce-and-remarriage"
+            },
+            {
+              "title": "Seventh-day Adventist Church · Church Manual, 21.ª edición revisada de 2025, capítulo sobre matrimonio, divorcio y nuevas nupcias",
+              "url": "https://ted.adventist.org/wp-content/uploads/2026/01/Seventh-day-Adventist-Church-Manual-2025.pdf"
+            },
+            {
+              "title": "Church of England · Marriage in church after divorce",
+              "url": "https://www.churchofengland.org/sites/default/files/2026-07/MarriageAFTERdivorceFORM.pdf"
+            },
+            {
+              "title": "United Methodist Church · Social Principles, The Social Community (2020/2024), Divorce",
+              "url": "https://www.umc.org/en/content/social-principles-the-social-community"
+            },
+            {
+              "title": "John Piper (1986) · Divorce & Remarriage: A Position Paper, propuesta individual",
+              "url": "https://www.desiringgod.org/articles/divorce-and-remarriage-a-position-paper"
+            },
+            {
+              "title": "David Janzen (2001) · The Meaning of Porneia in Matthew 5.32 and 19.9 (resumen)",
+              "url": "https://journals.sagepub.com/doi/10.1177/0142064X0102308004"
+            },
+            {
+              "title": "Tyndale Bulletin 53.1 (2002) · The Exception Phrases: estudio gramatical",
+              "url": "https://www.tyndalebulletin.org/api/v1/articles/30243-the-exception-phrases-except-including-or-excluding-matthew-5-32-19-9.pdf"
+            },
+            {
+              "title": "David Instone-Brewer · 1 Corinthians 7 in the Light of the Graeco-Roman Marriage and Divorce Papyri",
+              "url": "https://doi.org/10.53751/001c.30262"
+            }
+          ]
+        },
         {
           "kind": "links",
           "label": "Cotejo de las cartas apostólicas",
