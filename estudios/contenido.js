@@ -11024,6 +11024,21 @@ window.SN_STUDIES = {
       "historical": [
         {
           "kind": "text",
+          "label": "El debate sobre el repudio en el contexto de Jesús",
+          "text": "Mateo 19:3 formula una pregunta acerca de la licitud de despedir a la esposa por cualquier causa. Marcos 10:2 presenta la pregunta sin esa expresión. La Mishná, Gittin 9:10, conserva tradiciones que atribuyen a la escuela de Shamai una lectura restrictiva de Deuteronomio 24:1 y a la de Hilel una lectura amplia; también registra una opinión posterior atribuida a Rabí Aquiba. La compilación rabínica es posterior a los evangelios y proporciona un testimonio comparativo de la diversidad interpretativa, no una transcripción contemporánea del diálogo. Jesús remite a la creación y distingue la concesión mosaica del propósito matrimonial original. No debe reducirse toda su enseñanza a una adhesión automática a una escuela."
+        },
+        {
+          "kind": "text",
+          "label": "Desposorio y matrimonio en el relato de José y María",
+          "text": "Mateo 1:18-25 describe un compromiso que precede a la convivencia; José es llamado esposo y considera despedir a María. El relato demuestra que el vocabulario matrimonial y de repudio podía utilizarse durante el desposorio. Sin embargo, Mateo 19:3-9 discute una unión conyugal y cita Génesis 2:24; no menciona expresamente el desposorio. La primera narración es un elemento de contexto, no una prueba concluyente de que la excepción de Mateo solo se refiera a compromisos anteriores a la convivencia."
+        },
+        {
+          "kind": "text",
+          "label": "Responsabilidad de ambos cónyuges y función del relato evangélico",
+          "text": "Marcos 10:11-12 incluye expresamente tanto al marido como a la mujer que se divorcian y contraen otra unión. Mateo 5:32 y Lucas 16:18 también consideran la responsabilidad del tercero que se casa con una persona repudiada. La formulación de cada evangelio debe interpretarse en su contexto propio, sin convertir la redacción centrada en un cónyuge en una exención moral para el otro ni conjeturar procedimientos jurídicos no descritos."
+        },
+        {
+          "kind": "text",
           "label": "El matrimonio en el relato de la creación",
           "text": "Génesis 1:26-28 y 2:18-25 presentan a varón y mujer en relación con la creación, la compañía y la unión conyugal. En Génesis 2:24 la unión supone una nueva unidad familiar. El relato ofrece un fundamento teológico que antecede a las leyes de Israel. No presenta un procedimiento de divorcio ni una casuística sobre matrimonios posteriores."
         },
@@ -11049,6 +11064,87 @@ window.SN_STUDIES = {
         }
       ],
       "linguistic": [
+        {
+          "kind": "table",
+          "label": "Términos y construcciones griegas de los evangelios",
+          "headers": [
+            "Pasaje",
+            "Vocabulario y morfología",
+            "Aporte y límite"
+          ],
+          "rows": [
+            [
+              "Mateo 19:5-6; Marcos 10:7-9",
+              "κολλάω / προσκολλάω (unir, adherir; según la forma y edición); σὰρξ μία / σάρκα μίαν (una sola carne); συζεύγνυμι (unir bajo un mismo yugo); χωρίζω (separar).",
+              "La enseñanza remite a la unidad matrimonial querida por Dios. No se deduce de un verbo aislado el efecto de cada ruptura posible."
+            ],
+            [
+              "Mateo 19:3; Marcos 10:2",
+              "ἔξεστιν (es lícito); ἀπολύω (despedir, liberar o repudiar); κατὰ πᾶσαν αἰτίαν (por cualquier causa, Mateo).",
+              "El sentido de divorcio procede del contexto matrimonial, no de toda ocurrencia del verbo."
+            ],
+            [
+              "Mateo 5:31; 19:7; Marcos 10:4",
+              "ἀποστάσιον (documento de repudio o divorcio).",
+              "Alusión a Deuteronomio 24:1-4; la existencia del documento no resuelve por sí sola la legitimidad del repudio."
+            ],
+            [
+              "Mateo 19:8; Marcos 10:5",
+              "σκληροκαρδία (dureza de corazón); ἐπιτρέπω (permitir, Mateo 19:8); ἐντέλλομαι (mandar, Mateo 19:7).",
+              "Mateo distingue la pregunta sobre un mandato mosaico de la respuesta sobre una concesión; no equiparar permitir con ordenar."
+            ],
+            [
+              "Mateo 5:27-28, 32; 19:9",
+              "μοιχεύω / μοιχάομαι (adulterar); ἐπιθυμέω (desear).",
+              "Mateo 5:27-28 examina el deseo dirigido al adulterio, pero no lo convierte automáticamente en una causa jurídica de divorcio."
+            ],
+            [
+              "Mateo 5:32; 19:9; 15:19; Marcos 7:21-23",
+              "πορνεία (inmoralidad sexual); μοιχεία (adulterio).",
+              "Los catálogos de Mateo 15 y Marcos 7 nombran dos categorías relacionadas. Su distinción no exige que sean mutuamente excluyentes ni determina por sí sola el alcance exacto de la excepción."
+            ],
+            [
+              "Mateo 5:32",
+              "παρεκτὸς λόγου πορνείας (excepto por causa de inmoralidad sexual); ποιεῖ + infinitivo (hace que); μοιχευθῆναι (infinitivo aoristo pasivo, lectura crítica frecuente).",
+              "La excepción modifica la primera proposición. La construcción vincula el repudio con las consecuencias de adulterio; las traducciones difieren en cómo expresar la forma pasiva. No responsabilizar automáticamente a la persona repudiada."
+            ],
+            [
+              "Mateo 19:9",
+              "μὴ ἐπὶ πορνείᾳ (no por inmoralidad sexual); ἀπολύσῃ y γαμήσῃ (subjuntivos aoristos coordinados); μοιχᾶται (presente de indicativo).",
+              "La condición reúne divorcio por causa distinta y matrimonio posterior, seguidos del juicio de adulterio. La excepción puede excluir el supuesto de la afirmación; el alcance positivo de esa exclusión necesita análisis."
+            ],
+            [
+              "Mateo 5:32; Lucas 16:18",
+              "ἀπολελυμένην (participio perfecto pasivo de ἀπολύω, mujer repudiada); γαμέω (casarse).",
+              "Identifica a la persona que ha sido repudiada; la expresión no especifica por sí sola la causa, la culpabilidad ni toda circunstancia de su divorcio."
+            ],
+            [
+              "Marcos 10:11-12",
+              "ἐπ’ αὐτήν (contra ella, 10:11); γαμέω y μοιχάομαι; formulación recíproca de 10:12.",
+              "Se reconoce el perjuicio contra la esposa y la responsabilidad de ambos cónyuges."
+            ],
+            [
+              "Lucas 16:18",
+              "πᾶς ὁ ἀπολύων (todo el que repudia); ἀπὸ ἀνδρός (del marido); μοιχεύει (comete adulterio).",
+              "El dicho tiene formulación general; no contiene excepción expresa ni enumera los supuestos de disolución por muerte."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Variantes textuales de Mateo 5:32",
+          "text": "En las ediciones contrastadas, Mateo 5:32 presenta una variación entre el infinitivo pasivo μοιχευθῆναι y el infinitivo medio μοιχᾶσθαι, además de una diferencia en la formulación del sujeto que repudia. El SBLGNT registra ambas lecturas en su aparato de ediciones. La variación influye en la manera de representar la consecuencia del repudio, pero no elimina la cláusula de inmoralidad sexual ni el pronunciamiento sobre la unión con la repudiada. No se introduce una modificación en ninguna edición bíblica."
+        },
+        {
+          "kind": "text",
+          "label": "Variante textual de Mateo 19:9",
+          "text": "La primera proposición, que reúne el repudio no motivado por porneía y la nueva unión, aparece en las ediciones comparadas. Una cláusula adicional sobre casarse con una mujer repudiada figura en determinadas tradiciones y ediciones, mientras otras la omiten. El aparato del SBLGNT distingue las lecturas representadas por Tregelles y la tradición bizantina frente a Westcott-Hort y la edición griega comparada de NIV. La decisión textual no debe confundirse con el alcance de la excepción. El principio sobre casarse con la repudiada permanece atestiguado independientemente en Mateo 5:32 y Lucas 16:18."
+        },
+        {
+          "kind": "text",
+          "label": "Límites de la inferencia a partir de los tiempos verbales",
+          "text": "Los aoristos de acciones en las construcciones condicionales y el presente de los verbos de adulterio no permiten, por sí solos, decidir si todo segundo matrimonio es un pecado continuado que exige disolverse o un acto cuya responsabilidad debe tratarse de otra manera. El aspecto verbal y la función discursiva se examinan dentro del enunciado completo. No cabe establecer una obligación de abandonar una segunda familia únicamente por el tiempo gramatical de un verbo."
+        },
         {
           "kind": "table",
           "label": "Vocabulario hebreo relevante",
@@ -11127,6 +11223,97 @@ window.SN_STUDIES = {
         }
       ],
       "exegesis": [
+        {
+          "kind": "text",
+          "label": "Mateo 5:27-30: fidelidad y deseo",
+          "text": "El Sermón del Monte va más allá de la prohibición externa del adulterio y examina la disposición interior que procura la infidelidad. La enseñanza expresa responsabilidad moral aun antes de la consumación del acto. Sin embargo, no afirma que cada deseo ilícito disuelva el vínculo o autorice nuevas nupcias; distinguir gravedad moral de efectos matrimoniales resulta indispensable al leer la cláusula siguiente."
+        },
+        {
+          "kind": "text",
+          "label": "Mateo 5:31-32: repudio y responsabilidad",
+          "text": "Jesús contrapone a la referencia al certificado una afirmación que responsabiliza al varón por el repudio que expone a su esposa a una situación de adulterio, con una excepción expresamente asociada a porneía. La segunda proposición califica como adulterio la unión con una repudiada. El texto no dice que la mujer repudiada sea necesariamente culpable de la ruptura ni describe todos los casos de viudez, separación protectora o divorcio previo. La interpretación debe determinar si la excepción afecta solo a la responsabilidad del que repudia o también al juicio sobre una nueva unión. Esta cuestión se examina junto con Mateo 19:9."
+        },
+        {
+          "kind": "text",
+          "label": "Mateo 19:3-8: el propósito original frente a la concesión",
+          "text": "La pregunta sobre divorcio por cualquier causa recibe una respuesta fundada en Génesis 1:27 y 2:24. La unión es presentada como acción de Dios y Jesús exhorta a no separarla. Cuando los interlocutores invocan el documento de divorcio, él atribuye la concesión mosaica a la dureza de corazón y distingue el origen de la institución matrimonial de las situaciones de ruptura reguladas por la ley. El pasaje no legitima el repudio por preferencia personal, conveniencia o simple incompatibilidad; no identifica tampoco un deber de exponerse a violencia."
+        },
+        {
+          "kind": "text",
+          "label": "Mateo 19:9: la excepción y el nuevo matrimonio",
+          "text": "El enunciado vincula la acción de repudiar por una razón distinta de porneía y casarse con otra persona con el adulterio. Una lectura ordinaria de la cláusula exceptiva entiende que el caso de inmoralidad sexual se excluye del supuesto condenado; la coordinación con la acción de casarse aporta fundamento para interpretar que la excepción puede afectar al nuevo matrimonio del cónyuge que repudia justificadamente. No obstante, el enunciado no contiene un mandato positivo e independiente de casarse nuevamente, por lo que debe examinarse si excluye solo la situación discutida o si implica una autorización efectiva. El texto no concede expresamente el mismo efecto al cónyuge causante de la infidelidad. Ninguna de estas posibilidades debe confundirse con autorización de divorcio obligatorio."
+        },
+        {
+          "kind": "text",
+          "label": "Mateo 19:10-12: reacción y continencia",
+          "text": "Los discípulos reaccionan ante la exigencia de la enseñanza y consideran la conveniencia de no casarse. Jesús reconoce que la capacidad de aceptar la vida sin matrimonio no es universal, menciona distintas circunstancias de eunucos y la renuncia voluntaria por el reino. No se infiere que toda persona divorciada deba asumir un celibato obligatorio a partir de este pasaje aislado, ni que la dificultad de permanecer sin casarse constituya automáticamente autorización de un nuevo matrimonio."
+        },
+        {
+          "kind": "text",
+          "label": "Marcos 10:2-12: fundamento y reciprocidad",
+          "text": "Marcos reproduce el debate sobre la ley de Moisés, la dureza de corazón y la unidad fundada en la creación. En privado, Jesús describe el adulterio contra la esposa al divorciarse y tomar otra, y presenta el caso inverso con responsabilidad de la mujer. La ausencia de una excepción explícita debe reconocerse, sin añadirla al texto de Marcos. La relación con las cláusulas de Mateo exige distinguir una formulación general de su posible especificación en otro evangelio, y comprobar que la lectura propuesta no vacíe la enseñanza de ninguno."
+        },
+        {
+          "kind": "text",
+          "label": "Lucas 16:18: repudio y nuevo matrimonio en el contexto de la ley",
+          "text": "El dicho se sitúa junto a afirmaciones sobre la ley y el reino (16:16-17) y en un contexto de reproche a los fariseos (16:14-15). Presenta el juicio de adulterio en la unión posterior a un repudio y en el matrimonio con una repudiada. No contiene una excepción explícita ni analiza la muerte de un cónyuge. Su brevedad no autoriza a inferir que carezca de relación con los paralelos de Mateo y Marcos, ni que la excepción de Mateo desaparezca por el solo silencio de Lucas."
+        },
+        {
+          "kind": "text",
+          "label": "Mateo 15:19 y Marcos 7:21-23: relación de porneía y adulterio",
+          "text": "Se incorporan estos dos pasajes al cotejo léxico porque Jesús enumera inmoralidades sexuales y adulterios como conductas relacionadas con la impureza interior. La enumeración demuestra que el vocabulario no es uniformemente intercambiable, pero no excluye que porneía abarque infidelidad sexual conyugal según contexto. Tampoco establece que se limite a adulterio, que abarque toda conducta sexual impropia sin distinción o que signifique exclusivamente uniones ilícitas. El uso en Mateo 5 y 19 se evalúa según sus respectivos argumentos."
+        },
+        {
+          "kind": "table",
+          "label": "Casos y enseñanzas evangélicas complementarias",
+          "headers": [
+            "Pasaje",
+            "Resultado del examen",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Mateo 1:18-25",
+              "José contempla el repudio durante el desposorio, que finalmente no realiza.",
+              "No identifica expresamente porneía ni define el alcance exclusivo de Mateo 19:9."
+            ],
+            [
+              "Mateo 14:3-4; Marcos 6:17-20; Lucas 3:19-20",
+              "Juan el Bautista cuestiona la unión de Herodes con la mujer de su hermano; Levítico 18:16 aporta un antecedente pertinente.",
+              "La censura se refiere a una relación específica prohibida. No autoriza deducir la invalidez de toda segunda unión."
+            ],
+            [
+              "Mateo 22:23-33; Marcos 12:18-27; Lucas 20:27-40",
+              "La pregunta sobre sucesivos matrimonios por viudez se formula con referencia al levirato y a la resurrección. Jesús responde acerca de las condiciones de la vida resucitada.",
+              "El pasaje no censura los matrimonios sucesivos por fallecimiento; su finalidad principal no es determinar causas de divorcio."
+            ],
+            [
+              "Juan 4:16-19",
+              "Jesús distingue los cinco maridos anteriores de la relación presente de la mujer samaritana.",
+              "No se conocen las causas o circunstancias de las uniones previas. No se califica a todos los matrimonios anteriores como adulterio ni se deduce una orden de retorno."
+            ],
+            [
+              "Juan 7:53-8:11",
+              "El relato transmitido sobre la mujer acusada de adulterio contrasta condenación, misericordia y llamado a no pecar.",
+              "Su ausencia en varios testimonios tempranos y su ubicación variable aconsejan no basar una doctrina matrimonial exclusiva en esta unidad; tampoco regula nuevas nupcias."
+            ],
+            [
+              "Mateo 18:15-35; Lucas 17:3-4",
+              "Corrección, arrepentimiento, perdón y responsabilidad ante el daño.",
+              "El perdón no equivale a cancelar todas las consecuencias ni a restablecer convivencia y confianza sin seguridad."
+            ],
+            [
+              "Lucas 3:8-14",
+              "Juan el Bautista pide frutos de arrepentimiento y condena abusos en el ejercicio de poder.",
+              "Aporta criterios de conducta, no una fórmula de validez matrimonial ni una orden de divorciarse tras la conversión."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Resultado parcial de las enseñanzas de Jesús",
+          "text": "La unión matrimonial tiene un fundamento creacional, el repudio arbitrario es contrario a su propósito y el nuevo matrimonio tras un repudio ilegítimo se relaciona explícitamente con adulterio. Mateo contiene cláusulas sobre porneía que no se encuentran explícitamente en Marcos y Lucas. Su alcance permite plantear una excepción real, incluida una lectura que afecta a las nuevas nupcias, pero requiere contrastar la sintaxis, los paralelos y la enseñanza apostólica. No se ha establecido que infidelidad obligue al divorcio, que ambos excónyuges tengan automáticamente derecho a casarse, que cualquier conducta sexual sea causa suficiente ni que toda segunda unión deba ser disuelta."
+        },
         {
           "kind": "text",
           "label": "Génesis 1:26-28 y 2:18-25: fundamento de la unión",
@@ -11270,7 +11457,76 @@ window.SN_STUDIES = {
           "text": "Los textos examinados fundamentan la unión matrimonial y condenan el adulterio, la deslealtad y el trato injusto. La legislación de Israel reconoce situaciones de divorcio, restringe determinados repudios y contempla nuevas uniones; prohíbe expresamente retornar al primer esposo tras un matrimonio intermedio en Deuteronomio 24:1-4. Éxodo 21:7-11 aporta una disposición de protección y salida en un régimen particular, pero no formula expresamente el derecho universal a nuevas nupcias por negligencia. La viudez presenta una situación diferenciada. Las narraciones y metáforas aportan contexto, no normas universales por sí mismas. Con este resultado no se establece todavía una lista definitiva de causas de divorcio cristiano ni se declara que una persona divorciada pueda o no casarse en toda circunstancia. La siguiente etapa examinará la enseñanza de Cristo y posteriormente la apostólica."
         }
       ],
+      "hermeneutics": [
+        {
+          "kind": "text",
+          "label": "Principio de lectura conjunta de los evangelios",
+          "text": "Los paralelos se interpretan como testimonios relacionados pero no idénticos. Mateo 5:31-32 forma parte del Sermón del Monte; Mateo 19:3-12 y Marcos 10:2-12 responden a controversias sobre el divorcio; Lucas 16:18 formula un dicho breve en su contexto propio. Una formulación más breve no niega necesariamente una precisión presente en otro testimonio, pero la precisión debe ser demostrada y no insertada dentro del texto que no la contiene."
+        },
+        {
+          "kind": "table",
+          "label": "Principales lecturas del alcance de la excepción",
+          "headers": [
+            "Lectura",
+            "Fundamento textual",
+            "Objeción o límite pendiente"
+          ],
+          "rows": [
+            [
+              "Excepción por inmoralidad sexual que permite divorcio y nuevas nupcias",
+              "Mateo 19:9 coordina repudio y nueva unión; la cláusula delimita el caso juzgado como adulterio. El contraste con Mateo 5:32 favorece reconocer una distinción moral en el repudio por inmoralidad.",
+              "El enunciado formula una condena condicionada, no un permiso positivo separado. Debe contrastarse con Marcos, Lucas y 1 Corintios 7:10-16, 39."
+            ],
+            [
+              "Excepción que permite la separación o el divorcio, pero no las nuevas nupcias mientras vive el cónyuge",
+              "La excepción aparece junto al repudio; Marcos y Lucas no registran una excepción y Mateo 5:32 separa la segunda proposición sobre casarse con una repudiada.",
+              "La coordinación de acciones de Mateo 19:9 exige explicar por qué la excepción no tiene efecto sobre el juicio acerca de una nueva unión."
+            ],
+            [
+              "Exclusión del caso de porneía sin pronunciarse positivamente sobre él",
+              "La construcción μὴ ἐπὶ admite discusión acerca de si excluye la materia de inmoralidad sexual del dicho; un estudio gramatical ha defendido esa posibilidad en contraste con la excepción explícita de 5:32.",
+              "Excluir un supuesto del juicio no demuestra por sí mismo ni su autorización ni su prohibición. La lectura debe justificarse por uso sintáctico y contexto."
+            ],
+            [
+              "Porneía referida a una unión ilícita o infidelidad en el desposorio",
+              "Mateo 1:18-25 y la relación entre inmoralidad sexual y uniones prohibidas (Levítico 18; cf. 1 Corintios 5:1) proporcionan contextos posibles.",
+              "Mateo 19 trata el matrimonio y no restringe explícitamente el término a estas situaciones. El desposorio y la unión prohibida son hipótesis distintas; ninguna se presupone como definición única."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Adulterio, culpa y la protección de la persona afectada",
+          "text": "Los pronunciamientos de Jesús no autorizan identificar a la parte repudiada con quien cometió la infidelidad. Una ruptura injusta puede causar perjuicio a esa persona. El perdón no determina por sí solo cuáles son las consecuencias matrimoniales de una transgresión y no justifica obligar a convivir en un entorno violento. Los evangelios no contienen una norma explícita que declare el maltrato una causa de nuevas nupcias ni una que obligue a exponerse a peligro para conservar la convivencia; la discusión doctrinal sobre el vínculo es distinta de la necesidad de protección."
+        },
+        {
+          "kind": "text",
+          "label": "Cuestiones reservadas para el análisis apostólico",
+          "text": "Se contrastará la enseñanza evangélica con 1 Corintios 7:8-16, 25-28, 39-40 y Romanos 7:1-4, evaluando separación, abandono por el no creyente, libertad ante la muerte y situación de quien ya estaba casado al convertirse. La posición del cónyuge responsable de una infidelidad, el retorno al primero tras otro matrimonio y la eventual permanencia en una segunda unión exigen una evaluación intertextual posterior. No se emitirá una conclusión definitiva sobre casos individuales a partir de los evangelios aisladamente."
+        }
+      ],
       "biblical": [
+        {
+          "kind": "table",
+          "label": "Pasajes complementarios para el cotejo del vocabulario sexual",
+          "headers": [
+            "Pasaje bíblico",
+            "Contenido pertinente",
+            "Alcance y aspecto por examinar"
+          ],
+          "rows": [
+            [
+              "Mateo 15:19",
+              "Mención diferenciada de adulterios e inmoralidad sexual.",
+              "Texto indirecto para determinar la relación semántica entre moicheía y porneía; no constituye una nueva causa de divorcio."
+            ],
+            [
+              "Marcos 7:21-23",
+              "Catálogo de conductas que proceden del interior de la persona.",
+              "Texto indirecto para el cotejo de términos; no define un procedimiento de ruptura matrimonial."
+            ]
+          ]
+        },
         {
           "kind": "text",
           "label": "Clasificación y alcance de los pasajes",
@@ -11785,6 +12041,48 @@ window.SN_STUDIES = {
         }
       ],
       "sources": [
+        {
+          "kind": "links",
+          "label": "Cotejo griego, variantes y contexto evangélico",
+          "items": [
+            {
+              "title": "Mateo 5:32 · SBLGNT y aparato de ediciones",
+              "url": "https://www.biblegateway.com/passage/?search=Matthew+5%3A32%2C%CE%9A%CE%91%CE%A4%CE%91+%CE%9C%CE%91%CE%A4%CE%98%CE%91%CE%99%CE%9F%CE%9D+5%3A32&version=NIV%3BSBLGNT%3BNKJV"
+            },
+            {
+              "title": "Mateo 19:9 · SBLGNT y variantes",
+              "url": "https://www.biblegateway.com/passage/?search=Matthew+19%3A9&version=SBLGNT"
+            },
+            {
+              "title": "Mateo 5:32 · léxico griego",
+              "url": "https://biblehub.com/lexicon/matthew/5-32.htm"
+            },
+            {
+              "title": "Mateo 19:9 · léxico griego",
+              "url": "https://biblehub.com/lexicon/matthew/19-9.htm"
+            },
+            {
+              "title": "Mateo 19:7-9 · notas de traducción de la NET",
+              "url": "https://classic.net.bible.org/passage.php?mode=print&passage=Mat+19%3A7-9"
+            },
+            {
+              "title": "Mishná Gittin 9:10 · tradición de interpretación de Deuteronomio 24:1",
+              "url": "https://www.sefaria.org/Mishnah_Gittin.9.10?lang2=en&with=all"
+            },
+            {
+              "title": "David Janzen (2001) · estudio de porneía y contextos jurídicos antiguos (resumen)",
+              "url": "https://journals.sagepub.com/doi/10.1177/0142064X0102308004"
+            },
+            {
+              "title": "Tyndale Bulletin 53.1 (2002) · estudio sintáctico de las cláusulas de excepción",
+              "url": "https://www.tyndalebulletin.org/api/v1/articles/30243-the-exception-phrases-except-including-or-excluding-matthew-5-32-19-9.pdf"
+            },
+            {
+              "title": "Marcos 10:11-12 y Lucas 16:18 · comparación textual",
+              "url": "https://www.biblegateway.com/passage/?search=Mark+10%3A11-12%2CLuke+16%3A18&version=NIV"
+            }
+          ]
+        },
         {
           "kind": "links",
           "label": "Cotejo documental del Antiguo Testamento",
