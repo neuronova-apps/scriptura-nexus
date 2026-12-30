@@ -11021,6 +11021,255 @@ window.SN_STUDIES = {
     "status": "draft",
     "revisedAt": "2026-12-30",
     "blocks": {
+      "historical": [
+        {
+          "kind": "text",
+          "label": "El matrimonio en el relato de la creación",
+          "text": "Génesis 1:26-28 y 2:18-25 presentan a varón y mujer en relación con la creación, la compañía y la unión conyugal. En Génesis 2:24 la unión supone una nueva unidad familiar. El relato ofrece un fundamento teológico que antecede a las leyes de Israel. No presenta un procedimiento de divorcio ni una casuística sobre matrimonios posteriores."
+        },
+        {
+          "kind": "text",
+          "label": "Contexto familiar y jurídico en Israel",
+          "text": "Las narraciones patriarcales reflejan realidades familiares que incluyen poliginia, servidumbre doméstica, viudez y conflictos de herencia (Génesis 16; 21; 29–30; 38). La ley mosaica regula situaciones ya existentes y establece límites a determinadas decisiones del varón, como la obligación de mantener a la mujer en Éxodo 21:7-11 y la prohibición de divorciarla en los supuestos de Deuteronomio 22:19, 29. El carácter jurídico y social de estas disposiciones no equivale a aprobación moral de toda práctica descrita ni permite reproducir instituciones coercitivas en el presente."
+        },
+        {
+          "kind": "text",
+          "label": "El documento de divorcio y su función",
+          "text": "Deuteronomio 24:1-4 describe una secuencia de repudio, documento escrito entregado a la mujer, salida de la casa y una unión posterior. La entrega del documento da constancia formal de la ruptura; el texto no especifica todos los efectos civiles de esa constancia ni prescribe un contenido exhaustivo para el certificado. Esta legislación, vinculada a Israel y su tierra, debe distinguirse de las regulaciones actuales. La prohibición de regresar al primer esposo después de un matrimonio intermedio constituye el mandato inequívoco de la unidad."
+        },
+        {
+          "kind": "text",
+          "label": "Viudez y continuidad familiar",
+          "text": "Génesis 38 y Deuteronomio 25:5-10 muestran la responsabilidad familiar relacionada con la descendencia del varón fallecido. Rut 1 y 4 ofrecen un caso de viudez y nueva unión relacionado con redención familiar y tierras. No se debe identificar sin matices el matrimonio de Rut con el supuesto estricto de hermanos que viven juntos en Deuteronomio 25. Estas fuentes evidencian que la muerte de un esposo y la existencia de un esposo repudiado todavía vivo constituyen situaciones diferentes."
+        },
+        {
+          "kind": "text",
+          "label": "Matrimonio, fidelidad colectiva y restauración postexílica",
+          "text": "Deuteronomio 7:1-4 advierte contra matrimonios vinculados a la adopción de otros dioses; 1 Reyes 11:1-13 describe ese peligro en el caso de Salomón. Esdras 9–10 y Nehemías 13:23-30 pertenecen a la restauración de la comunidad de Israel después del exilio y abordan transgresiones relacionadas con matrimonios extranjeros. Malaquías 2:10-16 denuncia simultáneamente la deslealtad dentro del pueblo y contra la esposa del pacto. No se presupone que las tres intervenciones respondan a circunstancias idénticas ni que deban trasladarse como un mandato universal para romper matrimonios mixtos."
+        }
+      ],
+      "linguistic": [
+        {
+          "kind": "table",
+          "label": "Vocabulario hebreo relevante",
+          "headers": [
+            "Pasaje",
+            "Término y sentido contextual",
+            "Alcance interpretativo"
+          ],
+          "rows": [
+            [
+              "Génesis 2:24",
+              "דָּבַק (dābaq): adherirse, unirse; בָּשָׂר אֶחָד (bāśār ʾeḥād): una sola carne.",
+              "Expresa la unión matrimonial; el significado léxico no decide por sí mismo la disolubilidad en cada caso."
+            ],
+            [
+              "Malaquías 2:14; Proverbios 2:17",
+              "בְּרִית (berît): pacto; בָּגַד (bāgad): obrar deslealmente, en Malaquías.",
+              "Describe el compromiso y la transgresión de fidelidad. No equivale a una declaración de que el pacto se disuelva automáticamente ante cualquier transgresión."
+            ],
+            [
+              "Éxodo 20:14; Levítico 20:10",
+              "נָאַף (nāʾaf): cometer adulterio.",
+              "Prohíbe la infidelidad sexual conyugal; no formula una autorización de nuevo matrimonio."
+            ],
+            [
+              "Levítico 18:6-23; Deuteronomio 24:1",
+              "עֶרְוָה (ʿerwâ): desnudez, exposición o indecencia según contexto; עֶרְוַת דָּבָר (ʿerwat dābār): algo indecente.",
+              "Debe interpretarse como expresión contextual; no es idéntica por definición a nāʾaf."
+            ],
+            [
+              "Éxodo 21:10-11",
+              "שְׁאֵרָהּ (šeʾērāh): su sustento; כְּסוּתָהּ (kesûtāh): su vestido; עֹנָתָהּ (ʿōnātāh): término tradicionalmente asociado al derecho conyugal; יָצְאָה (yāṣeʾâ): salir.",
+              "La salida libre se relaciona con incumplimiento de deberes en el supuesto específico. La tercera expresión es de uso muy limitado; no se deduce autorización de coacción ni una regla genérica de divorcio."
+            ],
+            [
+              "Deuteronomio 22:28-29; Éxodo 22:16-17",
+              "תָּפַשׂ (tāpaś): apoderarse, sujetar; פָּתָה (pātâ): persuadir o seducir.",
+              "Los verbos no son intercambiables. Deben examinarse las diferencias entre los casos y la relación con 22:25-27; ninguna lectura justifica violencia ni matrimonio forzado actual."
+            ],
+            [
+              "Deuteronomio 24:1, 3; Jeremías 3:8; Isaías 50:1",
+              "סֵפֶר כְּרִיתֻת (sēfer kerîtut): certificado de divorcio; שָׁלַח (šālaḥ): enviar o despedir.",
+              "La expresión documental especifica el sentido matrimonial del verbo, cuyo significado general no se reduce a divorciar."
+            ],
+            [
+              "Deuteronomio 24:4",
+              "לֹא יוּכַל (lōʾ yûkal): no podrá/no le será permitido; לָשׁוּב לְקַחְתָּהּ (lāšûb leqaḥtāh): volver a tomarla.",
+              "La prohibición recae en el primer esposo en el supuesto del matrimonio intermedio. No afirma que todo segundo matrimonio deba disolverse."
+            ],
+            [
+              "Deuteronomio 24:4",
+              "הֻטַּמָּאָה (huṭṭammāʾâ): ha sido contaminada o declarada impura en la expresión contextual; תּוֹעֵבָה (tôʿēbâ): abominación.",
+              "No extrapolar la calificación a todas las personas divorciadas ni deducir de ella que el segundo matrimonio sea necesariamente adulterio."
+            ],
+            [
+              "Esdras 10:3",
+              "לְהוֹצִיא (lehôṣîʾ), de יצא: hacer salir, sacar.",
+              "El texto presenta separación de mujeres y descendencia; no describe el procedimiento documental de Deuteronomio 24."
+            ],
+            [
+              "Malaquías 2:16",
+              "שָׂנֵא (śānēʾ): odiar; שַׁלַּח (šallaḥ), de שלח: despedir; חָמָס (ḥāmās): violencia/injusticia.",
+              "La construcción presenta dificultad de sujeto y relación sintáctica. El contexto denuncia traición conyugal; no conviene fundar una prohibición absoluta o una excepción exclusiva en una traducción aislada."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Deuteronomio 24:1-4: estructura jurídica de la frase",
+          "text": "Los versículos 1-3 presentan el supuesto mediante una cadena de situaciones: primer matrimonio, indecencia encontrada por el marido, certificado y salida, segundo matrimonio, nuevo repudio o muerte del segundo esposo. La prohibición formulada en 24:4 constituye el resultado jurídico de esa secuencia. Algunas traducciones convierten el primer certificado en una autorización más explícita; otras mantienen la estructura condicional. Ambas requieren trasladar el análisis a la relación con Mateo 19:7-9. El texto no define inequívocamente todas las causas justificadas de divorcio. En Deuteronomio 23:14 (23:15 en la numeración hebrea) la expresión ʿerwat dābār también se usa en relación con lo indecoroso en el campamento; esa comparación impide reducir el significado por etimología a una categoría única."
+        },
+        {
+          "kind": "text",
+          "label": "Malaquías 2:16: lectura y traducción",
+          "text": "El hebreo presenta una forma śānēʾ que admite discusión morfológica y sintáctica. Una familia de traducciones interpreta el enunciado como rechazo divino del divorcio; otra lo refiere al hombre que odia y despide a su esposa, cubriéndose de violencia. Las propuestas pueden depender de suplir un sujeto o reconsiderar la relación verbal. No se adopta una reconstrucción textual como certeza. El contexto inmediato, 2:14-15 y 16, condena la traición contra la esposa y la injusticia, y exige guardar la fidelidad. Esta convergencia no resuelve por sí misma si toda ruptura formal está prohibida, ni determina las condiciones de nuevas nupcias."
+        }
+      ],
+      "exegesis": [
+        {
+          "kind": "text",
+          "label": "Génesis 1:26-28 y 2:18-25: fundamento de la unión",
+          "text": "El relato de la creación atribuye dignidad al hombre y a la mujer como imagen de Dios y presenta la relación conyugal como comunidad íntima. Génesis 2:24 describe el desplazamiento de la lealtad familiar anterior y la formación de una nueva unidad, sin equiparar a una persona con propiedad de otra. Su horizonte es el fundamento de la unión, no un código de disolución. El uso de estos textos por Jesús será analizado en la siguiente etapa."
+        },
+        {
+          "kind": "text",
+          "label": "Éxodo 21:7-11: incumplimiento de obligaciones",
+          "text": "El caso se refiere a una mujer entregada bajo una condición de dependencia vinculada al matrimonio o desposorio. Los versículos 8-9 estipulan protecciones frente a su rechazo o asignación al hijo; 10 prohíbe reducir sustento, vestido y derechos conyugales si se incorpora otra mujer; 11 prevé su salida sin pago ante el incumplimiento descrito. Está expresamente reconocido que la vulneración de estas obligaciones tiene consecuencias para esa relación. La posible generalización de la norma a toda relación matrimonial y la autorización de casarse nuevamente constituyen inferencias que deben contrastarse con otras Escrituras. La protección prevista no puede emplearse para normalizar servidumbre, coerción sexual o exposición a maltrato."
+        },
+        {
+          "kind": "text",
+          "label": "Éxodo 20:14, 17; Levítico 18:6-23 y 20:10-21",
+          "text": "La ley prohíbe el adulterio, la codicia del cónyuge ajeno y varias relaciones sexuales incompatibles con las normas de Israel. Levítico 20:10 vincula el adulterio con una sanción en el orden jurídico de Israel. Debe diferenciarse la valoración moral de una conducta, su sanción en aquella sociedad y la posibilidad de disolver un vínculo. La presencia de una pena antigua no constituye instrucción para imponerla hoy ni demuestra que toda inmoralidad sexual equivalga automáticamente a una causa de nuevas nupcias. Levítico 18:16 resulta pertinente para el caso neotestamentario de Herodías, cuya evaluación queda para la etapa siguiente."
+        },
+        {
+          "kind": "text",
+          "label": "Levítico 21:7-8, 13-15: restricciones sacerdotales",
+          "text": "La ley establece requisitos particulares sobre el estado de las mujeres con quienes pueden casarse los sacerdotes; las condiciones del sumo sacerdote son aún más específicas. Distinguir el ámbito sacerdotal evita convertir esas restricciones en una prohibición universal de contraer matrimonio con una persona divorciada o viuda. El propio carácter diferenciado de la regulación demuestra que se debe identificar al destinatario de cada mandato."
+        },
+        {
+          "kind": "text",
+          "label": "Deuteronomio 22:13-21 y 22:22-29; Éxodo 22:16-17",
+          "text": "El caso de acusación falsa termina con una restricción expresa a la facultad del esposo de repudiar. Deuteronomio 22:22-27 contiene casos jurídicos de adulterio y relaciones sexuales, incluidos supuestos de agresión; 22:25-27 distingue a la víctima de la responsabilidad del agresor. Los versículos 28-29 describen otra situación, con compensación y restricción de divorcio al varón. Su relación con Éxodo 22:16-17, donde el padre puede rechazar el matrimonio derivado de una seducción, requiere distinguir los verbos y las circunstancias legales. Estos textos no autorizan imponer matrimonio a una víctima ni obligarla a convivir con el agresor. Tampoco suministran un catálogo universal de libertad de nuevas nupcias."
+        },
+        {
+          "kind": "text",
+          "label": "Deuteronomio 24:1-4: divorcio, segundo matrimonio y retorno al primero",
+          "text": "El pasaje presupone un repudio formal que posibilita en la secuencia narrativa que la mujer llegue a ser esposa de un segundo hombre. Si el segundo esposo también la despide o fallece, el primero no puede volver a tomarla por esposa. Esta prohibición es explícita y está fundada en la condición descrita y la responsabilidad sobre la tierra. No se ordena divorciarse, no se prescribe que toda persona divorciada pueda casarse de nuevo y no se dispone que un segundo matrimonio deba ser deshecho. Tampoco cubre el supuesto de reconciliación con el primer esposo cuando no existió un matrimonio intermedio. Se distingue lo narrado o supuesto de aquello que el mandato ordena. Su aplicación en el nuevo pacto deberá examinarse con la enseñanza de Jesús."
+        },
+        {
+          "kind": "text",
+          "label": "Deuteronomio 25:5-10 y Rut 1:1-18; 4:1-17: viudez",
+          "text": "Deuteronomio 25 regula la continuidad del linaje del hermano fallecido sin hijo y prevé un procedimiento cuando el hermano vivo no acepta esa responsabilidad. Rut, viuda de Mahlón, llega a formar una unión con Booz después de las gestiones de redención. Los textos reconocen una nueva unión tras un fallecimiento, aunque dentro de escenarios particulares de parentesco y herencia. No establecen una equiparación entre muerte y divorcio cuando el cónyuge anterior permanece vivo."
+        },
+        {
+          "kind": "text",
+          "label": "Deuteronomio 7:1-4; 1 Reyes 11:1-13: matrimonio y fidelidad religiosa",
+          "text": "La prohibición de alianzas matrimoniales con pueblos concretos se explica en Deuteronomio por el peligro de abandonar al Señor y servir a otros dioses. El caso de Salomón ilustra esa desviación. Estos textos aportan el principio de fidelidad a Dios y el contexto de la reforma postexílica. No incluyen una orden general de abandonar a un cónyuge ya casado por diferencia de creencias ni resuelven si una persona separada puede volver a casarse."
+        },
+        {
+          "kind": "text",
+          "label": "Esdras 9:1-15; 10:1-17, 44 y Nehemías 13:23-30: separación por infidelidad al pacto comunitario",
+          "text": "Esdras 9 presenta la crisis religiosa; 10:2-3 registra la confesión y propuesta de despedir esposas extranjeras y sus hijos, seguida de investigación particular de los casos. Nehemías denuncia matrimonios extranjeros y consecuencias para la fidelidad comunitaria, incluido el recuerdo de Salomón. El relato de Esdras menciona una separación efectiva como respuesta propuesta y tramitada, pero no detalla todos sus efectos ni regula expresamente las futuras nupcias de las partes. El uso de Nehemías no debe atribuirle una orden idéntica allí donde el texto no la formula. La comparación con 1 Corintios 7:12-16 es necesaria y no se resolverá convirtiendo la identidad étnica o religiosa en causa indiscriminada de divorcio."
+        },
+        {
+          "kind": "text",
+          "label": "Malaquías 2:10-16: la esposa del pacto y la deslealtad",
+          "text": "El profeta denuncia la infidelidad comunitaria y la traición contra la esposa de la juventud. En 2:14 el Señor actúa como testigo de la relación y llama a la mujer esposa del pacto. Los versículos 15-16 exhortan a guardar el espíritu y no tratar deslealmente. El rechazo de la ruptura injusta y de la violencia es coherente con el contexto, con independencia de la dificultad de traducción de 2:16. No se debe utilizar el pasaje para responsabilizar a la víctima de una ruptura que busca protección ni para imponer convivencia insegura. Quedan por examinar las circunstancias en que una separación o divorcio pudiera estar permitido, así como sus consecuencias para un eventual nuevo matrimonio."
+        },
+        {
+          "kind": "table",
+          "label": "Casos narrativos y metáforas proféticas",
+          "headers": [
+            "Pasaje",
+            "Observación exegética",
+            "Límite de aplicación"
+          ],
+          "rows": [
+            [
+              "Génesis 16:1-6; 21:8-21",
+              "Hagar es incorporada a la relación de Abraham y después expulsada con su hijo. El relato incluye protección divina frente a la vulnerabilidad.",
+              "No prescribe poliginia ni una autorización universal de despedir a una esposa; la situación de servidumbre exige atención específica."
+            ],
+            [
+              "Génesis 29:15-30:24",
+              "Los matrimonios de Jacob y la incorporación de las siervas se acompañan de rivalidad y sufrimiento familiar.",
+              "Descripción de un hogar patriarcal; no demuestra un modelo de nuevas nupcias."
+            ],
+            [
+              "Génesis 38:6-26",
+              "La viudez de Tamar y la responsabilidad de la familia de Judá desembocan en conflicto y reconocimiento de una injusticia.",
+              "Antecedente narrativo para el levirato; no legisla el divorcio."
+            ],
+            [
+              "1 Samuel 25:39-44; 2 Samuel 3:13-16",
+              "David toma a Abigail después de la muerte de Nabal; el relato también menciona la entrega de Mical a otro varón y su posterior devolución a David.",
+              "Abigail ilustra viudez; el caso de Mical no documenta una carta de divorcio ni una aplicación inequívoca de Deuteronomio 24:4."
+            ],
+            [
+              "2 Samuel 11:1-27; 12:1-25",
+              "David vulnera el matrimonio de Urías, ordena su muerte y luego toma a Betsabé; Natán reprende la conducta y David reconoce su pecado.",
+              "La continuidad del relato no transforma el adulterio y la muerte en causas legítimas para obtener otra unión; tampoco formula una regla universal para matrimonios posteriores al arrepentimiento."
+            ],
+            [
+              "Isaías 50:1",
+              "La carta de divorcio aparece en una pregunta retórica en el contexto de la relación del Señor con su pueblo.",
+              "Imagen profética; no legislación de divorcio humano."
+            ],
+            [
+              "Jeremías 3:1-14",
+              "Se alude a una mujer repudiada que contrae otra unión y a la infidelidad de Israel y Judá. El versículo 8 contiene la metáfora del certificado de divorcio; el llamado al retorno se dirige al pueblo.",
+              "El paralelismo con Deuteronomio 24 evidencia el uso de la imagen marital; la restauración divina no elimina automáticamente una prohibición matrimonial humana específica."
+            ],
+            [
+              "Oseas 1:2-9; 2:2-23; 3:1-5",
+              "El matrimonio profético y las imágenes de ruptura y restauración representan la infidelidad de Israel y la fidelidad del Señor.",
+              "No constituye una orden de reconciliarse con todo cónyuge infiel ni de retornar a una convivencia violenta. La identidad y detalles de la mujer de Oseas 3 se interpretarán con cautela."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Fidelidad y protección en los textos complementarios",
+          "headers": [
+            "Pasaje",
+            "Aporte",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Proverbios 2:16-19",
+              "La infidelidad contradice el compromiso conyugal.",
+              "No establece procedimiento de divorcio ni autorización de casarse nuevamente."
+            ],
+            [
+              "Proverbios 5:15-23",
+              "Valora la fidelidad y el deleite dentro de la relación marital.",
+              "No prescribe consecuencias civiles específicas para la infidelidad."
+            ],
+            [
+              "Proverbios 6:20-35",
+              "Advierte sobre las consecuencias morales y relacionales del adulterio.",
+              "No convierte el daño producido en autorización automática de nuevas nupcias."
+            ],
+            [
+              "Proverbios 22:3",
+              "La prudencia consiste en reconocer el peligro y protegerse.",
+              "Principio general; no define las causas de divorcio."
+            ],
+            [
+              "Salmo 82:3-4",
+              "Reclama defensa y rescate de personas vulnerables.",
+              "La protección es pertinente frente a violencia; no equivale a un pronunciamiento sobre el vínculo matrimonial."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Resultado parcial del Antiguo Testamento",
+          "text": "Los textos examinados fundamentan la unión matrimonial y condenan el adulterio, la deslealtad y el trato injusto. La legislación de Israel reconoce situaciones de divorcio, restringe determinados repudios y contempla nuevas uniones; prohíbe expresamente retornar al primer esposo tras un matrimonio intermedio en Deuteronomio 24:1-4. Éxodo 21:7-11 aporta una disposición de protección y salida en un régimen particular, pero no formula expresamente el derecho universal a nuevas nupcias por negligencia. La viudez presenta una situación diferenciada. Las narraciones y metáforas aportan contexto, no normas universales por sí mismas. Con este resultado no se establece todavía una lista definitiva de causas de divorcio cristiano ni se declara que una persona divorciada pueda o no casarse en toda circunstancia. La siguiente etapa examinará la enseñanza de Cristo y posteriormente la apostólica."
+        }
+      ],
       "biblical": [
         {
           "kind": "text",
@@ -11536,6 +11785,52 @@ window.SN_STUDIES = {
         }
       ],
       "sources": [
+        {
+          "kind": "links",
+          "label": "Cotejo documental del Antiguo Testamento",
+          "items": [
+            {
+              "title": "Deuteronomio 24:1-4 · texto y notas de la NET",
+              "url": "https://www.biblegateway.com/passage/?search=Deuteronomy+24%3A1-4&version=NET"
+            },
+            {
+              "title": "Deuteronomio 24:1 · expresión hebrea ʿerwat dābār",
+              "url": "https://classic.net.bible.org/passage.php?passage=Deu+24%3A1"
+            },
+            {
+              "title": "Deuteronomio 24:4 · léxico y alcance de la prohibición",
+              "url": "https://biblehub.com/lexicon/deuteronomy/24-4.htm"
+            },
+            {
+              "title": "Éxodo 21:9-11 · texto y notas",
+              "url": "https://www.biblegateway.com/passage/?search=Exodus+21%3A9-11&version=NET"
+            },
+            {
+              "title": "Éxodo 21:10 · léxico hebreo",
+              "url": "https://biblehub.com/lexicon/exodus/21-10.htm"
+            },
+            {
+              "title": "Deuteronomio 22:28-30 · texto y notas",
+              "url": "https://www.biblegateway.com/passage/?search=Deuteronomy+22%3A28-30&version=NET"
+            },
+            {
+              "title": "Malaquías 2:16 · léxico hebreo",
+              "url": "https://biblehub.com/lexicon/malachi/2-16.htm"
+            },
+            {
+              "title": "Malaquías 2 · notas de traducción de la NET",
+              "url": "https://bible.sabda.org/bible.php?book=Mal&chapter=2"
+            },
+            {
+              "title": "Esdras 10:3 · léxico hebreo",
+              "url": "https://biblehub.com/lexicon/ezra/10-3.htm"
+            },
+            {
+              "title": "Jeremías 3:8 · léxico hebreo",
+              "url": "https://biblehub.com/lexicon/jeremiah/3-8.htm"
+            }
+          ]
+        },
         {
           "kind": "text",
           "label": "Fuentes primarias y criterio de lectura",
