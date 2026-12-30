@@ -11024,6 +11024,16 @@ window.SN_STUDIES = {
       "historical": [
         {
           "kind": "text",
+          "label": "La situación matrimonial en la comunidad de Corinto",
+          "text": "1 Corintios 7 responde a asuntos planteados por los destinatarios (7:1). Su orden distingue relaciones conyugales, personas no casadas, matrimonios, uniones entre creyentes y no creyentes, circunstancias de vocación y decisiones ante una necesidad presente. No es un código exhaustivo de todas las causas de divorcio. La documentación matrimonial grecorromana estudiada por David Instone-Brewer ilustra que una ruptura de convivencia podía producir efectos de divorcio en aquel entorno; esto ayuda a evitar identificar automáticamente los términos griegos con categorías civiles actuales. La reconstrucción histórica es auxiliar y no determina la doctrina canónica."
+        },
+        {
+          "kind": "text",
+          "label": "Enseñanza del Señor y orientación apostólica",
+          "text": "En 7:10 Pablo remite al mandamiento del Señor sobre el matrimonio; en 7:12 aborda una circunstancia adicional, el matrimonio con un no creyente. La distinción indica si apela a una enseñanza del Señor ya transmitida o trata apostólicamente una cuestión no formulada allí de manera específica. No convierte la segunda instrucción en una opinión prescindible. En 7:25 y 7:40 distingue consejo, juicio y mandamiento, atendiendo a las condiciones de los destinatarios. El estudio no asigna arbitrariamente fechas ni causas precisas a la necesidad presente de 7:26."
+        },
+        {
+          "kind": "text",
           "label": "El debate sobre el repudio en el contexto de Jesús",
           "text": "Mateo 19:3 formula una pregunta acerca de la licitud de despedir a la esposa por cualquier causa. Marcos 10:2 presenta la pregunta sin esa expresión. La Mishná, Gittin 9:10, conserva tradiciones que atribuyen a la escuela de Shamai una lectura restrictiva de Deuteronomio 24:1 y a la de Hilel una lectura amplia; también registra una opinión posterior atribuida a Rabí Aquiba. La compilación rabínica es posterior a los evangelios y proporciona un testimonio comparativo de la diversidad interpretativa, no una transcripción contemporánea del diálogo. Jesús remite a la creación y distingue la concesión mosaica del propósito matrimonial original. No debe reducirse toda su enseñanza a una adhesión automática a una escuela."
         },
@@ -11064,6 +11074,92 @@ window.SN_STUDIES = {
         }
       ],
       "linguistic": [
+        {
+          "kind": "table",
+          "label": "Vocabulario griego del matrimonio en las cartas apostólicas",
+          "headers": [
+            "Pasaje",
+            "Término y función",
+            "Consecuencia y límite"
+          ],
+          "rows": [
+            [
+              "1 Corintios 7:2-5",
+              "πορνεία, inmoralidad sexual; ὀφειλή, deber; ἀποστερέω, privar; ἐκ συμφώνου, de común acuerdo.",
+              "Las expresiones son recíprocas. No conceden derecho a coerción sexual ni equiparan abstinencia acordada a divorcio."
+            ],
+            [
+              "1 Corintios 7:8-9, 11",
+              "ἄγαμος, no casado/a; χήρα, viuda; ἐγκρατεύομαι, ejercer dominio propio.",
+              "7:11 demuestra que ἄγαμος puede describir a una persona separada; ello no convierte la instrucción general de 7:8-9 en permiso indiscriminado para todos los separados."
+            ],
+            [
+              "1 Corintios 7:10-11, 15",
+              "χωρίζω, separar; χωρισθῆναι, infinitivo aoristo pasivo; χωρισθῇ, subjuntivo aoristo pasivo; χωρίζεται, presente; χωριζέσθω, imperativo presente.",
+              "El mismo verbo aparece en 7:10-11 y 15; puede referirse a la ruptura conyugal. Su significado por sí solo no establece si el vínculo autoriza otras nupcias."
+            ],
+            [
+              "1 Corintios 7:11-13",
+              "ἀφίημι, dejar, enviar o despedir; ἀφιέναι, infinitivo; ἀφιέτω, imperativo.",
+              "En contexto matrimonial describe dejar o repudiar al cónyuge. Pablo lo aplica de forma recíproca en 7:12-13."
+            ],
+            [
+              "1 Corintios 7:11",
+              "μενέτω ἄγαμος, permanezca sin casarse; καταλλαγήτω, imperativo aoristo pasivo de καταλλάσσω, reconciliar.",
+              "La condición de separación recibe dos alternativas explícitas en el caso descrito. No se debe sustituir la instrucción por una licencia general."
+            ],
+            [
+              "1 Corintios 7:12-16",
+              "ἄπιστος, no creyente; συνευδοκέω, consentir o estar de acuerdo; οἰκέω, habitar; εἰρήνη, paz.",
+              "El supuesto contempla la voluntad de convivencia y su ruptura por el no creyente. El llamado a la paz no constituye, aislado, una lista de causas de divorcio."
+            ],
+            [
+              "1 Corintios 7:14",
+              "ἡγίασται, perfecto pasivo de ἁγιάζω, santificar; ἅγια, santos.",
+              "La relación familiar no se presenta como contaminante por la incredulidad de un cónyuge. No demuestra la salvación automática de este o de los hijos; 7:16 conserva la pregunta sobre la salvación."
+            ],
+            [
+              "1 Corintios 7:15",
+              "οὐ δεδούλωται, perfecto medio/pasivo de δουλόω en sentido pasivo, no está sometido a servidumbre; ἐν τοῖς τοιούτοις, en circunstancias semejantes.",
+              "Reconoce libertad frente a la partida descrita; no emplea γαμέω ni formula explícitamente una autorización de matrimonio posterior. Su alcance necesita contraste contextual."
+            ],
+            [
+              "1 Corintios 7:25-28",
+              "ἐνεστῶσα ἀνάγκη, necesidad presente; δέδεσαι, perfecto medio/pasivo de δέω; λύσις, liberación; λέλυσαι, perfecto medio/pasivo de λύω; γήμῃς y γήμῃ, subjuntivos de γαμέω.",
+              "La contraposición entre estar vinculado y liberado merece atención. El origen de la situación libre no se especifica de forma inequívoca; la ausencia de pecado al casarse debe interpretarse según destinatario y contexto."
+            ],
+            [
+              "1 Corintios 7:36-38",
+              "παρθένος, virgen; γαμέω, casarse; γαμίζω, dar en matrimonio (con variantes de edición).",
+              "La identidad de la persona mencionada puede entenderse como prometida, hija o pupila. La cuestión no resuelve directamente el matrimonio posterior al divorcio."
+            ],
+            [
+              "1 Corintios 7:39-40",
+              "δέδεται, está vinculada; κοιμηθῇ, fallezca; ἐλευθέρα, libre; γαμηθῆναι, casarse; μόνον ἐν κυρίῳ, solamente en el Señor.",
+              "La muerte del esposo y la libertad para casarse están expresamente relacionadas. El consejo de 7:40 no revoca esa autorización."
+            ],
+            [
+              "Romanos 7:2-3",
+              "ὕπανδρος, mujer casada; δέδεται, vinculada; νόμος, ley; κατήργηται, liberada de la ley pertinente; μοιχαλίς, adúltera.",
+              "La analogía sobre la relación con la ley utiliza el matrimonio como ilustración y reconoce la muerte como término del vínculo descrito."
+            ],
+            [
+              "1 Timoteo 3:2, 12; 5:9; Tito 1:6",
+              "μιᾶς γυναικὸς ἄνδρα (según la flexión del pasaje, marido de una sola mujer); ἑνὸς ἀνδρὸς γυνή, mujer de un solo marido.",
+              "Las expresiones pertenecen a requisitos ministeriales o de asistencia a viudas. No trasladarlas sin exégesis a una prohibición universal de nuevas nupcias."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Diferencia entre δουλόω y δέω en 1 Corintios 7",
+          "text": "Pablo utiliza δουλόω en 7:15 para describir la ausencia de servidumbre ante la partida del no creyente, mientras emplea δέω en 7:27 y 39 para hablar de estar vinculado. El perfecto expresa un estado resultante, no un permiso matrimonial implícito por su sola morfología. La diferencia permite distinguir el vocabulario, pero no demuestra que necesariamente se trate de dos efectos jurídicos diferentes ni que sean equivalentes. La interpretación que reconoce disolución del vínculo debe mostrarlo mediante contexto; la que limita la libertad a no impedir la partida debe explicar la función de la excepción y del llamado a la paz."
+        },
+        {
+          "kind": "text",
+          "label": "Variantes del texto de 1 Corintios 7",
+          "text": "La tradición representada por el Textus Receptus incluye νόμῳ en 7:39; en SBLGNT no figura esa palabra. La afirmación sobre la vinculación mientras el esposo vive y la libertad de casarse tras su muerte permanece en ambas lecturas. En 7:5 algunas ediciones incluyen la referencia al ayuno y otras solo a la oración, sin alterar el requisito de acuerdo mutuo; en 7:15 existen diferencias en el pronombre de la afirmación sobre el llamado a la paz, sin cambiar la identificación del no creyente ni la ausencia de servidumbre. Las variantes se describen sin uniformar o modificar los textos de las ediciones."
+        },
         {
           "kind": "table",
           "label": "Términos y construcciones griegas de los evangelios",
@@ -11223,6 +11319,137 @@ window.SN_STUDIES = {
         }
       ],
       "exegesis": [
+        {
+          "kind": "text",
+          "label": "1 Corintios 7:1-7: responsabilidad conyugal recíproca",
+          "text": "Pablo responde a cuestiones de la comunidad sobre la sexualidad matrimonial. La orientación es bilateral: ambos cónyuges tienen responsabilidades y la abstinencia temporal se contempla por acuerdo común, con una finalidad determinada. En 7:6 distingue concesión de mandamiento y en 7:7 reconoce diversidad de dones. El texto no autoriza forzar actos sexuales ni presentar el matrimonio como renuncia al consentimiento. Tampoco afirma que toda privación o incumplimiento disuelva automáticamente la unión. Éxodo 21:7-11 aporta un antecedente de protección, pero no puede sustituir la argumentación apostólica."
+        },
+        {
+          "kind": "text",
+          "label": "1 Corintios 7:8-9: personas no casadas y viudas",
+          "text": "Pablo considera conveniente permanecer sin casarse en la circunstancia tratada, pero reconoce el matrimonio cuando no existe continencia. El sentido de ἄγαμος incluye la situación de no estar casado, incluso después de una separación en 7:11; no se deduce que todos quienes se encuentran sin convivencia tengan libertad para casarse. La instrucción general debe interpretarse junto con la restricción específica de 7:10-11 y la autorización expresa de 7:39. No es legítimo emplear la dificultad de continencia como autorización para contravenir una restricción matrimonial aplicable."
+        },
+        {
+          "kind": "text",
+          "label": "1 Corintios 7:10-11: separación y reconciliación",
+          "text": "La instrucción dirigida a quienes están unidos en matrimonio remite a la enseñanza del Señor. Pablo exhorta a no separarse y contempla el supuesto de una mujer que se separa: señala como alternativas permanecer sin casarse o reconciliarse con el marido. También manda que el marido no deje a su mujer. Esta es evidencia expresa de que la separación no implica automáticamente autorización de nuevas nupcias. El contexto no enumera todas las circunstancias de Mateo 19:9 ni el caso que Pablo trata en 7:15. La reconciliación matrimonial no debe imponerse bajo coerción, ni identificarse con retornar a una convivencia insegura."
+        },
+        {
+          "kind": "text",
+          "label": "1 Corintios 7:12-14: matrimonio con una persona no creyente",
+          "text": "Si el cónyuge no creyente consiente en convivir, el creyente recibe la instrucción de no dejarlo. Pablo contempla ambos sexos y no trata la incredulidad o una conversión posterior como causa suficiente de ruptura. La santificación de la relación familiar en 7:14 se distingue de la salvación personal, respecto de la cual 7:16 expresa incertidumbre. La lectura de Deuteronomio 7, Esdras 9–10 o 2 Corintios 6:14 como orden indiscriminada de disolver un matrimonio mixto contradiría la instrucción específica de este pasaje."
+        },
+        {
+          "kind": "text",
+          "label": "1 Corintios 7:15-16: abandono del cónyuge no creyente",
+          "text": "El supuesto cambia cuando la persona no creyente decide marcharse. Pablo permite que se separe y declara que el hermano o la hermana no está sometido a servidumbre en tales circunstancias; fundamenta su orientación en el llamado de Dios a la paz. En 7:16 pregunta por la eventual salvación del cónyuge, sin hacer de ella una certeza ni una obligación de retenerlo contra su voluntad. La libertad de no impedir la ruptura está expresamente respaldada. El texto no añade una oración que autorice volver a casarse. Una interpretación considera que una ruptura definitiva y la ausencia de servidumbre implican libertad matrimonial; otra admite la separación, pero entiende que el vínculo permanece. Deben evaluarse ambas a la luz de 7:10-11, 27-28, 39 y los evangelios. No se aplica automáticamente el supuesto a toda ausencia transitoria, disputa, enfermedad, abandono por un creyente o maltrato."
+        },
+        {
+          "kind": "text",
+          "label": "1 Corintios 7:17-24: conversión y situación anterior",
+          "text": "El principio de vivir conforme al llamamiento se desarrolla mediante los ejemplos de circuncisión y servidumbre. En el contexto matrimonial se vincula con la instrucción de 7:12-16 de no disolver un matrimonio por el solo hecho de que un cónyuge sea no creyente. La unidad no declara que la conversión borre obligaciones previas ni legitime automáticamente todo matrimonio precedente; tampoco ordena deshacer toda unión contraída antes de creer. Se debe examinar cada situación junto con las normas específicas, sin identificar el perdón de pecados con una modificación automática del estado matrimonial."
+        },
+        {
+          "kind": "text",
+          "label": "1 Corintios 7:25-28: vínculo, libertad y nueva unión",
+          "text": "Pablo ofrece juicio en relación con una necesidad presente. A quien está vinculado a una mujer le aconseja no buscar disolución, y a quien está libre de mujer le aconseja no buscar esposa; inmediatamente reconoce que casarse no es pecado en el caso contemplado. La secuencia y el uso de λύσις y λύω dan relevancia real a la discusión de una situación de vínculo disuelto. Sin embargo, Pablo no identifica de modo concluyente si la persona libre es viuda, divorciada legítimamente, soltera u otra situación de desvinculación en el contexto de los destinatarios. No se convierte 7:28 en autorización de cualquier divorciado ni se descarta sin examen su pertinencia para quien pudiera estar efectivamente libre conforme a otros pasajes."
+        },
+        {
+          "kind": "text",
+          "label": "1 Corintios 7:29-38: finalidad del consejo de permanecer sin casarse",
+          "text": "Pablo considera la brevedad del tiempo, las preocupaciones de la vida presente y la posibilidad de dedicación al Señor. En 7:35 declara que su propósito no es imponer una restricción indebida; en 7:36-38 reconoce el matrimonio como opción no pecaminosa en el supuesto descrito. La relación exacta entre el varón y la virgen es discutida por las traducciones y notas gramaticales. La unidad permite distinguir consejo circunstancial y mandamiento; no establece un celibato universal para todos los divorciados ni decide el sentido de 7:15 por sí sola."
+        },
+        {
+          "kind": "text",
+          "label": "1 Corintios 7:39-40: nuevas nupcias por viudez",
+          "text": "La conexión entre la muerte del esposo y la libertad de casarse es explícita. Pablo permite a la viuda elegir con quién casarse bajo la condición de hacerlo en el Señor; esta expresión delimita la nueva unión en relación con la fidelidad cristiana y suele entenderse como matrimonio con una persona creyente. El consejo de permanecer viuda en 7:40 es distinguible de la autorización de 7:39. El texto no obliga a casarse, ni exige una confesión de pecado por buscar un matrimonio permitido después del fallecimiento. La aplicación recíproca al viudo se apoya en el principio de terminación por muerte y la reciprocidad del capítulo; debe distinguirse esa inferencia del destinatario femenino explícito del versículo."
+        },
+        {
+          "kind": "text",
+          "label": "Romanos 7:1-4: la muerte y el vínculo como analogía",
+          "text": "Pablo emplea el caso de una mujer casada y la muerte del marido para ilustrar la relación con la ley y la unión con Cristo. En la situación descrita, una unión con otro varón mientras subsiste el vínculo se califica como adulterio, y la muerte del marido extingue la sujeción matrimonial contemplada en la analogía. El pasaje refuerza lo expresado en 1 Corintios 7:39. Su función argumentativa no es elaborar un catálogo de excepciones al divorcio; por ello se debe contrastar con las circunstancias específicas de Mateo 19:9 y 1 Corintios 7:15 sin ignorar la fuerza de su afirmación general."
+        },
+        {
+          "kind": "text",
+          "label": "1 Timoteo 5:9-16: viudez y matrimonio",
+          "text": "Las condiciones de inclusión de las viudas en la lista de atención se refieren a edad, conducta y antecedentes. Para las más jóvenes se expresa una orientación favorable al matrimonio y al cuidado familiar (5:14). La referencia a una mujer de un solo marido en 5:9 pertenece al contexto de esa selección; sus matices pueden incluir fidelidad conyugal o una condición relativa a la historia matrimonial. No puede convertirse sin más en prohibición de nuevas nupcias, pues el mismo contexto las contempla y 1 Corintios 7:39 las autoriza expresamente en la viudez."
+        },
+        {
+          "kind": "table",
+          "label": "Textos apostólicos complementarios y su aplicación",
+          "headers": [
+            "Pasaje",
+            "Resultado del examen",
+            "Límite"
+          ],
+          "rows": [
+            [
+              "Romanos 12:17-21; 13:1-4",
+              "La responsabilidad por la paz tiene límites de actuación personal; se reconoce la función de la autoridad ante el mal.",
+              "No obliga a tolerar peligro, ni convierte una disposición civil en prueba teológica de libertad de nuevas nupcias."
+            ],
+            [
+              "1 Corintios 5:1-13",
+              "Una relación con la mujer del padre recibe censura y disciplina comunitaria.",
+              "Se trata de una unión específica prohibida, pertinente a Levítico 18:8; no define la validez de todo matrimonio posterior."
+            ],
+            [
+              "1 Corintios 6:9-20",
+              "Se distingue la conducta anterior de la nueva vida cristiana, con llamados a la santidad y responsabilidad corporal.",
+              "No establece que toda obligación familiar previa desaparezca con la conversión ni que todo vínculo posterior deba disolverse."
+            ],
+            [
+              "2 Corintios 5:17-21",
+              "La reconciliación con Dios y la nueva creación fundamentan el cambio de vida.",
+              "No constituyen por sí solas una declaración de nulidad matrimonial."
+            ],
+            [
+              "2 Corintios 6:14-18",
+              "El llamado a evitar vínculos contrarios a la fidelidad a Dios debe leerse según su finalidad de santidad.",
+              "No contradice el mandato específico de conservar un matrimonio mixto cuando existe consentimiento de convivencia (1 Corintios 7:12-14)."
+            ],
+            [
+              "Gálatas 6:1-2",
+              "La restauración exige mansedumbre y ayuda mutua.",
+              "No anula la responsabilidad ni obliga a restablecer una relación conyugal insegura."
+            ],
+            [
+              "Efesios 4:25-32; 5:21-33",
+              "Rechaza malicia y engaño; presenta la conducta conyugal en términos de amor, cuidado y responsabilidad, aludiendo a Génesis 2:24.",
+              "No legitima el control coercitivo ni establece una autorización explícita de nuevas nupcias por maltrato."
+            ],
+            [
+              "Colosenses 3:18-19",
+              "La relación conyugal incluye el rechazo expreso del trato áspero del marido.",
+              "El llamado al respeto no resuelve por sí solo la disolución matrimonial."
+            ],
+            [
+              "1 Timoteo 3:2, 12; Tito 1:6",
+              "Las expresiones sobre un solo cónyuge forman parte de requisitos de responsables de la comunidad.",
+              "Deben distinguirse fidelidad, situación matrimonial e idoneidad ministerial; no suministran una regla universal de divorcio."
+            ],
+            [
+              "1 Timoteo 5:8",
+              "Afirma responsabilidad de sostener a los propios familiares.",
+              "No equipara automáticamente toda falta de sustento con el abandono de 1 Corintios 7:15."
+            ],
+            [
+              "Hebreos 13:4",
+              "Ordena honrar el matrimonio y rechaza inmoralidad sexual y adulterio.",
+              "No dispone una consecuencia matrimonial específica de cada transgresión."
+            ],
+            [
+              "1 Pedro 3:1-7",
+              "Destaca conducta, respeto y honor en la relación conyugal, incluida la situación de diferencias de fe.",
+              "No debe utilizarse para imponer convivencia con quien ejerce abuso ni para atribuir a la víctima la responsabilidad de cambiar al agresor."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Resultado parcial de las cartas apostólicas",
+          "text": "La muerte del cónyuge y la libertad de contraer otra unión reciben respaldo explícito; la separación ordinaria conlleva la instrucción de permanecer sin casarse o reconciliarse en el supuesto de 1 Corintios 7:10-11. Cuando un no creyente decide separarse, Pablo permite su partida y declara que el creyente no está bajo servidumbre. El derecho a un nuevo matrimonio en este último caso no se formula de manera expresa y requiere inferencia y contraste con el resto del canon. 1 Corintios 7:27-28 reconoce que casarse no es pecado en una situación de libertad, sin definir inequívocamente todas las causas de dicha libertad. La conversión y el perdón no eliminan automáticamente obligaciones matrimoniales. La investigación no emite aún una respuesta final sobre el cónyuge responsable de adulterio, el abandono por un creyente, la violencia, ni el estado de una segunda unión contraída antes de la conversión."
+        },
         {
           "kind": "text",
           "label": "Mateo 5:27-30: fidelidad y deseo",
@@ -11458,6 +11685,47 @@ window.SN_STUDIES = {
         }
       ],
       "hermeneutics": [
+        {
+          "kind": "table",
+          "label": "Lecturas de 1 Corintios 7:15 y su relación con las nuevas nupcias",
+          "headers": [
+            "Lectura",
+            "Evidencia que la favorece",
+            "Límite u objeción"
+          ],
+          "rows": [
+            [
+              "Libertad para aceptar la separación sin autorización de nuevas nupcias",
+              "1 Corintios 7:10-11 establece permanencia sin casarse o reconciliación; 7:15 no utiliza el verbo casarse y emplea un término de servidumbre distinto de δέω.",
+              "Debe explicar el alcance de la condición especial de 7:15 y por qué la ausencia de servidumbre no implica también libertad conyugal."
+            ],
+            [
+              "Libertad matrimonial por abandono definitivo del no creyente",
+              "El contraste de 7:12-15 distingue consentimiento de convivencia y partida; la ausencia de servidumbre podría significar que el creyente no queda sujeto a una unión abandonada. 7:27-28 permite casarse a quien se encuentre verdaderamente libre, según una lectura de su destinatario.",
+              "El texto no afirma expresamente nuevas nupcias en 7:15; la aplicación de 7:27-28 a divorciados debe demostrarse sin dar por sentada la causa de desvinculación."
+            ],
+            [
+              "Extensión a otras formas de abandono o abuso grave",
+              "La protección de la persona, el cumplimiento de responsabilidades y la paz son principios bíblicos; Éxodo 21:7-11 constituye un antecedente que algunas interpretaciones relacionan con negligencia.",
+              "1 Corintios 7:15 describe específicamente la partida de un no creyente. La extensión a otras situaciones es una inferencia y no una excepción formulada literalmente en el versículo. La protección no se condiciona a aceptar esta extensión."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Lectura conjunta de Jesús y Pablo",
+          "text": "La enseñanza apostólica no debe utilizarse para invalidar los evangelios ni la formulación de los evangelios para descartar el supuesto adicional abordado por Pablo. Se distinguirán el repudio arbitrario, la excepción de Mateo 19:9, la separación de 1 Corintios 7:10-11, la partida del no creyente en 7:15, el estado libre mencionado en 7:27-28 y la muerte de 7:39. Una respuesta que trate estos casos como equivalentes perdería sus diferencias semánticas y argumentativas."
+        },
+        {
+          "kind": "text",
+          "label": "Separación protectora y decisión sobre el vínculo",
+          "text": "La necesidad de protegerse ante violencia, abuso o coerción no depende de que exista una conclusión teológica sobre las nuevas nupcias. Las instrucciones de permanencia y reconciliación no deben usarse para exigir que alguien permanezca en peligro. El juicio sobre la disolución y una futura unión exige evidencia diferenciada. No se equipara el conflicto ordinario a la violencia, ni la protección inmediata al permiso automático de casarse."
+        },
+        {
+          "kind": "text",
+          "label": "Diferencia entre perdón espiritual, estado matrimonial y elegibilidad ministerial",
+          "text": "El arrepentimiento modifica la responsabilidad moral y puede orientar reparación y cambios de conducta. No hace que las obligaciones conyugales, familiares o de cuidado desaparezcan por simple declaración, ni resuelve por sí mismo qué relación debe continuar. Los requisitos de liderazgo y de atención a viudas tienen ámbitos determinados y no se emplean como prueba única de licitud o ilicitud de un matrimonio. El siguiente análisis intertextual separará explícitamente estos tres planos."
+        },
         {
           "kind": "text",
           "label": "Principio de lectura conjunta de los evangelios",
@@ -12041,6 +12309,52 @@ window.SN_STUDIES = {
         }
       ],
       "sources": [
+        {
+          "kind": "links",
+          "label": "Cotejo de las cartas apostólicas",
+          "items": [
+            {
+              "title": "1 Corintios 7 · texto griego SBLGNT y variantes de edición",
+              "url": "https://www.biblegateway.com/passage/?search=1+Corinthians+7&version=SBLGNT"
+            },
+            {
+              "title": "1 Corintios 7:11 · léxico de separación y reconciliación",
+              "url": "https://biblehub.com/lexicon/1_corinthians/7-11.htm"
+            },
+            {
+              "title": "1 Corintios 7:15 · léxico de abandono y servidumbre",
+              "url": "https://biblehub.com/lexicon/1_corinthians/7-15.htm"
+            },
+            {
+              "title": "1 Corintios 7:27 · léxico de vínculo y liberación",
+              "url": "https://biblehub.com/lexicon/1_corinthians/7-27.htm"
+            },
+            {
+              "title": "1 Corintios 7:39 · léxico griego",
+              "url": "https://biblehub.com/lexicon/1_corinthians/7-39.htm"
+            },
+            {
+              "title": "Romanos 7:2 · léxico griego",
+              "url": "https://biblehub.com/lexicon/romans/7-2.htm"
+            },
+            {
+              "title": "1 Corintios 7:36-38 · notas de la NET sobre los destinatarios",
+              "url": "https://classic.net.bible.org/passage.php/passage.php?passage=1Co+7%3A36-38"
+            },
+            {
+              "title": "1 Timoteo 5:9-16 · lectura comparativa",
+              "url": "https://www.biblegateway.com/passage/?search=1+Timothy+5%3A9-16&version=NIV"
+            },
+            {
+              "title": "David Instone-Brewer · estudio de 1 Corintios 7 y los papiros matrimoniales grecorromanos",
+              "url": "https://doi.org/10.53751/001c.30262"
+            },
+            {
+              "title": "1 Corintios 7:39 · comparación textual de ediciones griegas antiguas y modernas",
+              "url": "https://textus-receptus.com/wiki/1_Corinthians_7%3A39"
+            }
+          ]
+        },
         {
           "kind": "links",
           "label": "Cotejo griego, variantes y contexto evangélico",
