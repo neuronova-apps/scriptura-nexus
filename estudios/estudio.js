@@ -4,7 +4,7 @@
  const projectedReader=id==="SN-003"&&!!window.SN003_READER_VIEW;
  const research=projectedReader?window.SN003_READER_VIEW:window.SN_STUDIES?.[id];
  const published=research?.status==="published";
- const readerMode=projectedReader||(["SN-004","SN-005","SN-006","SN-007","SN-008","SN-009","SN-010"].includes(id)&&published);
+ const readerMode=projectedReader||(["SN-004","SN-005","SN-006","SN-007","SN-008","SN-009","SN-010","SN-048"].includes(id)&&published);
  const cards=Array.from(document.querySelectorAll(".analysis-card"));
  const plan=window.SN_RESEARCH_PLAN?.[id];
  const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);return n;};
@@ -97,5 +97,5 @@
 })();
 
 // Componente compartido por los 118 subaccesos, sin duplicar las páginas.
-import(document.body.dataset.study==="SN-010"?"./mapa.js?v=sn010-07":document.body.dataset.study==="SN-009"?"./mapa.js?v=sn009-07":document.body.dataset.study==="SN-008"?"./mapa.js?v=sn008-07":document.body.dataset.study==="SN-007"?"./mapa.js?v=sn007-07":document.body.dataset.study==="SN-006"?"./mapa.js?v=sn006-07":document.body.dataset.study==="SN-005"?"./mapa.js?v=sn005-opt01":"./mapa.js").catch(error=>console.error("No se pudo cargar el mapa bíblico",error));
+import(document.body.dataset.study==="SN-048"?"./mapa.js?v=sn048-09":document.body.dataset.study==="SN-010"?"./mapa.js?v=sn010-07":document.body.dataset.study==="SN-009"?"./mapa.js?v=sn009-07":document.body.dataset.study==="SN-008"?"./mapa.js?v=sn008-07":document.body.dataset.study==="SN-007"?"./mapa.js?v=sn007-07":document.body.dataset.study==="SN-006"?"./mapa.js?v=sn006-07":document.body.dataset.study==="SN-005"?"./mapa.js?v=sn005-opt01":"./mapa.js").catch(error=>console.error("No se pudo cargar el mapa bíblico",error));
 
