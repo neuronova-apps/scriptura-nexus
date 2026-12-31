@@ -1,0 +1,9 @@
+/* Presentación exclusiva de las lecturas vinculadas en SN-048. */
+body[data-study="SN-048"] .sn048-literal-panel{margin:.65rem 0;padding:.5rem .75rem;border:1px solid var(--line,#b9b9b9);border-radius:.5rem;background:var(--paper,transparent);min-width:0;overflow-wrap:anywhere}
+body[data-study="SN-048"] .sn048-literal-panel>summary{cursor:pointer;font-weight:650;color:var(--accent,currentColor)}
+body[data-study="SN-048"] .sn048-literal-index{margin:.4rem 0;font-size:.9rem}
+body[data-study="SN-048"] .sn048-literal-part{margin:.7rem 0;padding:.3rem 0;border-top:1px solid var(--line,#b9b9b9)}
+body[data-study="SN-048"] .sn048-literal-part h4{margin:.4rem 0}
+body[data-study="SN-048"] .sn048-literal-links{font-size:.9rem}
+body[data-study="SN-048"] .sn048-literal-row>td{padding:.35rem .6rem;white-space:normal;overflow-wrap:anywhere}
+body[data-study="SN-048"] .sn048-literal-row .sn048-literal-panel{max-width:100%}
