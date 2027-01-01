@@ -11366,6 +11366,244 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Límite de aplicación",
           "text": "Los fundamentos veterotestamentarios permiten establecer distinciones y criterios de contraste, pero no resuelven aisladamente la continuidad del don, la legitimidad del título actual ni la autoridad de las profecías en la Iglesia. Las sanciones del orden jurídico de Israel no se convierten en instrucciones disciplinarias contemporáneas. La conclusión deberá integrar las enseñanzas de Jesucristo y de los apóstoles."
+        },
+        {
+          "kind": "text",
+          "label": "Fundamentos de los Evangelios y Hechos de los Apóstoles",
+          "text": "Se distinguen las enseñanzas expresas de Jesucristo, las profecías y profetas identificados por los narradores y las experiencias de dirección espiritual que no reciben explícitamente esa denominación. Se incluyen los relatos posteriores a Pentecostés sin convertir cada acontecimiento en una norma universal para la Iglesia."
+        },
+        {
+          "kind": "table",
+          "label": "Relación directa · Evangelios y Hechos",
+          "headers": [
+            "Pasaje",
+            "Aspecto",
+            "Aporte y límites"
+          ],
+          "rows": [
+            [
+              "Mateo 7:15-23",
+              "Discernimiento",
+              "Jesús advierte acerca de falsos profetas y propone reconocerlos por sus frutos. La afirmación de haber profetizado y realizado obras poderosas en su nombre no sustituye la obediencia ni el reconocimiento de Cristo. No convierte un éxito extraordinario en aval divino."
+            ],
+            [
+              "Mateo 10:40-42",
+              "Autoridad y recepción",
+              "En el discurso de envío, recibir al enviado se relaciona con recibir a Jesús y al que lo envió; se menciona recibir a un profeta en calidad de tal. La promesa debe leerse en el contexto de la misión y no acredita automáticamente a quien se atribuye el título."
+            ],
+            [
+              "Mateo 11:7-15",
+              "Identidad y transición",
+              "Jesús reconoce la identidad profética y singular misión de Juan el Bautista y sitúa la Ley y los Profetas en relación con Juan. La afirmación señala una transición en la historia de la salvación; no puede leerse aisladamente como prohibición de toda profecía posterior, dado el testimonio de Hechos."
+            ],
+            [
+              "Mateo 23:29-36",
+              "Responsabilidad y rechazo",
+              "Jesús denuncia la hipocresía de quienes honran las tumbas de los profetas pero participan del patrón de rechazo de los enviados. Anuncia el envío de profetas, sabios y escribas en ese marco de juicio. No especifica en este pasaje la duración de todos los ministerios."
+            ],
+            [
+              "Mateo 24:4-14",
+              "Engaño y horizonte futuro",
+              "En el discurso del monte de los Olivos, Jesús previene contra el engaño y la aparición de falsos profetas, y llama a perseverar. El marco escatológico exige no deducir de la sola presencia de falsos profetas una duración normativa de los verdaderos."
+            ],
+            [
+              "Mateo 24:23-28",
+              "Discernimiento",
+              "Jesús advierte contra falsos cristos y falsos profetas capaces de presentar señales y prodigios engañosos, dentro de su enseñanza sobre la venida del Hijo del Hombre. La espectacularidad no determina veracidad."
+            ],
+            [
+              "Marcos 13:21-23",
+              "Discernimiento",
+              "Marcos conserva una advertencia paralela sobre falsos cristos y profetas, señales y engaño; Jesús exige vigilancia. Es convergencia sinóptica, no una evidencia independiente adicional sobre la continuidad."
+            ],
+            [
+              "Lucas 1:67-79",
+              "Finalidad profética",
+              "Zacarías es lleno del Espíritu Santo y profetiza acerca de la visita de Dios, salvación, pacto y misión de Juan. Su contenido se orienta al cumplimiento de las promesas y a la preparación del camino del Señor, no a la autopromoción."
+            ],
+            [
+              "Lucas 2:25-38",
+              "Diversidad de manifestaciones",
+              "Simeón recibe revelación del Espíritu y bendice a Dios; Ana es identificada expresamente como profetisa y habla de Jesús a quienes esperan redención. El texto no denomina profeta a Simeón en este episodio ni establece un sistema de cargos eclesiales."
+            ],
+            [
+              "Lucas 4:16-30",
+              "Cristo y cumplimiento",
+              "Jesús lee Isaías, declara cumplida la Escritura y alude al rechazo de profetas y a Elías y Eliseo. El relato sitúa su misión en el cumplimiento mesiánico y muestra la oposición a la palabra; su autoridad singular no se transfiere a cualquier portavoz."
+            ],
+            [
+              "Lucas 16:14-17",
+              "Identidad y transición",
+              "Jesús contrapone la etapa de la Ley y los Profetas hasta Juan a la proclamación del reino, reafirmando de inmediato la firmeza de la Ley. El cambio de etapa no equivale automáticamente al fin de toda manifestación profética, y debe leerse junto a Mateo 11 y Hechos."
+            ],
+            [
+              "Juan 1:19-23",
+              "Identidad y comisión",
+              "Juan niega ser el Cristo, Elías o el Profeta en la forma de las preguntas de los enviados y se identifica por su misión de preparar el camino según Isaías. Su respuesta aconseja distinguir identidad, expectativas y misión sin resolver aquí la relación tipológica con Elías."
+            ],
+            [
+              "Hechos 2:14-21",
+              "Pentecostés y promesa",
+              "Pedro interpreta el acontecimiento de Pentecostés mediante Joel, vinculando el derramamiento del Espíritu con profecía, sueños y visiones, en el horizonte de los últimos días. El texto demuestra la recepción cristiana de la promesa; no determina por sí solo toda su duración ni que todos los creyentes profeticen."
+            ],
+            [
+              "Hechos 2:32-39",
+              "Pentecostés y promesa",
+              "Pedro relaciona la manifestación recibida con la exaltación de Jesús, el arrepentimiento, el bautismo y la promesa para los llamados por Dios. La amplitud de la promesa del Espíritu no equivale automáticamente a una promesa de cada don a cada persona."
+            ],
+            [
+              "Hechos 3:18-26",
+              "Cristo y cumplimiento",
+              "Pedro relaciona los padecimientos y la restauración anunciados por los profetas con Jesús, citando al profeta semejante a Moisés y la promesa a Abraham. Reconoce el cumplimiento cristológico de Deuteronomio 18; no equipara a los profetas posteriores con el Mesías."
+            ],
+            [
+              "Hechos 11:27-30",
+              "Profecía en la comunidad",
+              "Agabo, entre profetas llegados de Jerusalén a Antioquía, anuncia por el Espíritu una gran hambre; el narrador sitúa su cumplimiento bajo Claudio. La comunidad responde con ayuda concreta. El episodio acredita esa manifestación narrada, no una regla universal sobre predicciones."
+            ],
+            [
+              "Hechos 13:1-3",
+              "Profecía y misión",
+              "En Antioquía se nombran profetas y maestros; durante el servicio y ayuno el Espíritu aparta a Bernabé y Saulo para la obra. El texto no indica qué persona transmitió la comunicación ni impone idéntico procedimiento para toda decisión misionera."
+            ],
+            [
+              "Hechos 15:22-35",
+              "Profecía y edificación",
+              "En el contexto de la resolución del concilio, Judas y Silas, identificados como profetas, exhortan y fortalecen a los hermanos. La decisión se comunica mediante carta y enviados; el relato no atribuye a cada profeta una autoridad equivalente al cuerpo apostólico."
+            ],
+            [
+              "Hechos 16:16-18",
+              "Discernimiento",
+              "Una esclava con espíritu de adivinación proclama una identificación favorable de los misioneros, pero Pablo rechaza su fuente espiritual y la libera. No se la presenta como profetisa cristiana; el relato muestra que una afirmación aparentemente acertada no autentica su procedencia."
+            ],
+            [
+              "Hechos 19:1-7",
+              "Manifestación del Espíritu",
+              "Los discípulos de Éfeso reciben el Espíritu tras el encuentro con Pablo y hablan en lenguas y profetizan. El texto registra una manifestación concreta vinculada a su incorporación a la fe en Jesús; no declara universal la secuencia ni identifica automáticamente un oficio."
+            ],
+            [
+              "Hechos 20:22-24",
+              "Advertencia y responsabilidad",
+              "Pablo afirma que el Espíritu Santo le da testimonio en las ciudades de prisiones y tribulaciones y se dispone a completar su ministerio. El texto distingue la advertencia recibida de su decisión de continuar; no describe quién comunicó cada advertencia."
+            ],
+            [
+              "Hechos 21:1-6",
+              "Advertencia y responsabilidad",
+              "Los discípulos de Tiro dicen a Pablo por el Espíritu que no suba a Jerusalén. Debe conservarse la fuerza de esa formulación y contrastarse con Hechos 20:22-24 y 21:8-14; si el consejo expresa la revelación misma o una aplicación humana es materia de interpretación, no un resultado demostrado por el relato."
+            ],
+            [
+              "Hechos 21:8-14",
+              "Advertencia y responsabilidad",
+              "Las cuatro hijas de Felipe profetizan, aunque no se registran sus mensajes. Agabo anuncia simbólicamente que los judíos atarán al dueño del cinto y lo entregarán a los gentiles; los presentes suplican a Pablo que no vaya, y él mantiene su decisión. La distinción entre anuncio, reacción e interpretación es decisiva; su precisión se contrastará con el desenlace narrado."
+            ],
+            [
+              "Hechos 21:27-36",
+              "Cumplimiento y tensión interpretativa",
+              "En Jerusalén los judíos agarran a Pablo y se produce la alarma; el tribuno romano interviene y manda atarlo con dos cadenas. El relato permite comparar el anuncio de Agabo y el desenlace: se cumple el horizonte de entrega y prisión, pero existe una cuestión sobre los agentes inmediatos de la atadura. No se resuelve por anticipado si constituye descripción representativa, diferencia de precisión o error."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Relación indirecta · Evangelios y Hechos",
+          "headers": [
+            "Pasaje",
+            "Aspecto",
+            "Aporte y límites"
+          ],
+          "rows": [
+            [
+              "Mateo 5:17-20",
+              "Autoridad de las Escrituras",
+              "Jesús declara que no vino a abolir la Ley y los Profetas sino a cumplirlos. El respeto a la revelación recibida no define, por sí solo, si el don profético continúa ni equipara un mensaje contemporáneo con la Escritura."
+            ],
+            [
+              "Mateo 13:53-58",
+              "Reconocimiento y rechazo",
+              "Jesús se refiere a la falta de honra del profeta en su patria después del rechazo local. Su identificación y recepción no hacen de la oposición o de la aceptación popular una prueba suficiente de autenticidad profética."
+            ],
+            [
+              "Lucas 1:39-45",
+              "Manifestación del Espíritu",
+              "Elisabet, llena del Espíritu Santo, pronuncia bendición y reconoce a María como madre de su Señor. El narrador no la denomina profetisa ni llama explícitamente profecía a su discurso; aporta un caso afín sin borrar esas distinciones."
+            ],
+            [
+              "Lucas 13:31-35",
+              "Rechazo de los enviados",
+              "Jesús sitúa su marcha hacia Jerusalén en la historia del rechazo de profetas y lamenta la resistencia de la ciudad. El pasaje ilumina el contexto de la oposición, no proporciona un criterio de legitimidad basado en el sufrimiento."
+            ],
+            [
+              "Lucas 24:44-49",
+              "Autoridad y promesa",
+              "Jesús vincula su padecimiento y resurrección con las Escrituras y promete poder de lo alto para los testigos. La promesa se relacionará con Pentecostés; el texto no prescribe por sí solo un oficio profético contemporáneo."
+            ],
+            [
+              "Juan 4:19-26",
+              "Cristo y autoridad",
+              "La mujer samaritana reconoce a Jesús como profeta en el diálogo sobre la adoración, y Jesús se identifica como el Mesías. La escena diferencia el reconocimiento profético de la identidad mesiánica; no regula por sí sola la práctica profética actual."
+            ],
+            [
+              "Juan 14:25-26",
+              "Autoridad y promesa",
+              "Jesús promete al Consolador que enseñará y recordará a sus discípulos lo que les dijo. El contexto del discurso de despedida exige distinguir el testimonio apostólico de las posibles aplicaciones a otros creyentes; no autoriza una revelación que contradiga a Cristo."
+            ],
+            [
+              "Juan 16:12-15",
+              "Autoridad y promesa",
+              "El Espíritu de verdad guiará a los discípulos, hablará lo que oiga y glorificará a Jesús al comunicar lo que recibe de él. El pasaje sitúa la comunicación en relación con Cristo, pero su alcance apostólico y su aplicación posterior requieren examinarse sin igualar toda impresión contemporánea a esa promesa."
+            ],
+            [
+              "Hechos 9:10-19",
+              "Dirección y confirmación",
+              "Ananías recibe una visión, expresa su objeción y cumple el encargo de acudir a Saulo. El narrador no lo llama profeta; se registra como ejemplo de dirección extraordinaria y no como fundamento independiente para un título o cargo profético."
+            ],
+            [
+              "Hechos 16:6-10",
+              "Dirección y confirmación",
+              "La narración atribuye al Espíritu la restricción de itinerarios y relata la visión de Pablo, que el grupo interpreta como un llamado a Macedonia. Se distingue la revelación narrada de la inferencia comunitaria; no se describe aquí un ministerio profético formal."
+            ],
+            [
+              "Hechos 27:21-26",
+              "Dirección y confirmación",
+              "Pablo comunica que un ángel de Dios le aseguró que comparecerá ante César y que sobrevivirán quienes navegan con él. Se trata de comunicación atribuida a una intervención angélica, no de una denominación explícita de Pablo como profeta en este pasaje."
+            ],
+            [
+              "Hechos 27:39-44",
+              "Cumplimiento narrativo",
+              "El naufragio culmina con la llegada a tierra de todos los ocupantes, lo que corresponde a la promesa de supervivencia en Hechos 27:21-26. Es una confirmación narrativa específica y no un modelo de toda profecía contemporánea."
+            ],
+            [
+              "Hechos 28:23-28",
+              "Autoridad de las Escrituras",
+              "Pablo expone a Jesús a partir de la Ley y los Profetas y atribuye al Espíritu Santo las palabras de Isaías. El texto confirma el uso normativo de la Escritura en el testimonio apostólico; no determina por sí solo la autoridad de todo mensaje profético no escrito."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Lecturas contextuales · Hechos",
+          "headers": [
+            "Pasaje",
+            "Aspecto",
+            "Aporte y límites"
+          ],
+          "rows": [
+            [
+              "Hechos 27:33-38",
+              "Contexto narrativo",
+              "Pablo anima a los viajeros a comer y la narración continúa la crisis del naufragio. El bloque contextual permite seguir el relato sin convertir cada detalle en evidencia sobre el oficio profético."
+            ],
+            [
+              "Hechos 2:1-13",
+              "Contexto de Pentecostés",
+              "La venida del Espíritu, las lenguas y las reacciones de los presentes anteceden la interpretación de Pedro. El episodio se consulta como marco inmediato de la cita de Joel; no se clasifica automáticamente cada lengua como profecía."
+            ],
+            [
+              "Hechos 15:6-21",
+              "Contexto del concilio",
+              "El debate sobre los gentiles, el testimonio de Pedro y la argumentación de Santiago preceden a la carta y a la exhortación de los profetas. Sitúa su intervención en una deliberación apostólica sin atribuirles independientemente toda la decisión."
+            ]
+          ]
         }
       ],
       "sources": [
@@ -11387,6 +11625,84 @@ window.SN_STUDIES = {
           "kind": "text",
           "label": "Ediciones y fuentes complementarias",
           "text": "Los textos literales y capítulos de esta etapa proceden de la edición pública Reina-Valera 1909. Las ediciones privadas se consultan por medio de la biblioteca local, sin exponer sus archivos ni atribuirles el contenido del respaldo. El análisis lingüístico y el cotejo selectivo de Biblias de estudio se desarrollarán en las próximas etapas."
+        },
+        {
+          "kind": "text",
+          "label": "Evangelios y Hechos · fuentes textuales",
+          "text": "Los pasajes y capítulos completos de Mateo, Marcos, Lucas, Juan y Hechos se han incorporado a partir de Reina-Valera 1909, edición pública CC0 de BibleAquifer. El lector conserva el acceso a las ediciones actuales de la biblioteca privada cuando están disponibles. El examen de los términos griegos y el contraste selectivo de fuentes de estudio se desarrollarán en el análisis lingüístico y apostólico."
+        }
+      ],
+      "exegesis": [
+        {
+          "kind": "text",
+          "label": "Jesucristo, los profetas y las Escrituras",
+          "text": "Mateo 5:17-20 y Lucas 24:44-49 relacionan las Escrituras con el cumplimiento de la misión de Jesús. Mateo 11:7-15 y Lucas 16:14-17 sitúan a Juan el Bautista en una transición decisiva de la historia de la salvación; la mención de profetas posteriores en Hechos impide identificar sin más esa transición con la desaparición de toda profecía. Juan 1:19-23 distingue la identidad de Juan de las expectativas mesiánicas de sus interlocutores. Hechos 3:18-26 aplica a Jesús el anuncio del profeta semejante a Moisés, conservando su singularidad."
+        },
+        {
+          "kind": "text",
+          "label": "Discernimiento según Jesús",
+          "text": "Mateo 7:15-23 establece el contraste entre apariencia, frutos y obediencia: la alegación de profecías y maravillas no basta para autenticar a quien las invoca. Mateo 24:4-14, 23-28 y Marcos 13:21-23 confirman la posibilidad de señales engañosas. Estas advertencias convergen con Deuteronomio 13:1-5: el contenido, la fidelidad a Dios y el discernimiento tienen prioridad sobre el poder aparente. No justifican considerar verdadero todo profeta popular ni falso todo profeta rechazado."
+        },
+        {
+          "kind": "text",
+          "label": "Profecía y cumplimiento en los Evangelios",
+          "text": "Lucas identifica expresamente la profecía de Zacarías (1:67-79) y a Ana como profetisa (2:36-38). Elisabet habla llena del Espíritu (1:39-45) y Simeón recibe revelación (2:25-35), pero en esos episodios no se les atribuye expresamente el título de profeta. La distinción impide clasificar automáticamente como oficio profético toda experiencia de revelación. Sus testimonios se relacionan con Jesús y las promesas de salvación."
+        },
+        {
+          "kind": "text",
+          "label": "Pentecostés y el lugar de la profecía en Hechos",
+          "text": "La cita de Joel por Pedro en Hechos 2:14-21 identifica Pentecostés con el horizonte del derramamiento del Espíritu; Hechos 2:32-39 atribuye la manifestación a Jesús exaltado y anuncia la promesa a los llamados por Dios. Esto permite afirmar que la profecía se documenta en la etapa de la Iglesia apostólica. La amplitud de la promesa del Espíritu no demuestra por sí sola que cada don se conceda a todos ni fija explícitamente su duración después de los apóstoles."
+        },
+        {
+          "kind": "table",
+          "label": "Manifestaciones y funciones en la Iglesia apostólica",
+          "headers": [
+            "Pasaje",
+            "Manifestación o función",
+            "Distinción necesaria"
+          ],
+          "rows": [
+            [
+              "Hechos 11:27-30",
+              "Profetas llegan a Antioquía; Agabo anuncia hambre y la comunidad organiza ayuda.",
+              "Predicción concreta y respuesta comunitaria; el narrador registra su cumplimiento bajo Claudio."
+            ],
+            [
+              "Hechos 13:1-3",
+              "Profetas y maestros participan en la comunidad; el Espíritu aparta a Bernabé y Saulo.",
+              "No identifica al portavoz de esa comunicación ni instituye un procedimiento universal."
+            ],
+            [
+              "Hechos 15:22-35",
+              "Judas y Silas, profetas, exhortan y fortalecen.",
+              "Su servicio se ejerce en relación con la decisión comunicada por apóstoles, ancianos e Iglesia; el texto no iguala ambas funciones."
+            ],
+            [
+              "Hechos 19:1-7",
+              "Los discípulos de Éfeso hablan en lenguas y profetizan.",
+              "El acontecimiento no establece por sí mismo un orden obligatorio para todos los creyentes."
+            ],
+            [
+              "Hechos 21:8-14",
+              "Cuatro hijas de Felipe profetizan; Agabo comunica una advertencia.",
+              "El texto no registra los mensajes de las hijas ni las denomina expresamente titulares de un oficio; el anuncio de Agabo y la reacción de los presentes se diferencian."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Advertencia profética, respuesta humana y cumplimiento: el caso de Pablo",
+          "text": "Hechos 20:22-24 presenta a Pablo encaminado a Jerusalén y consciente del testimonio del Espíritu acerca de prisiones y tribulaciones. En Hechos 21:1-6, los discípulos de Tiro le dicen por el Espíritu que no suba. En Hechos 21:8-14, Agabo anuncia una atadura y entrega, mientras los presentes le suplican que no vaya; Pablo mantiene su decisión y ellos se someten a la voluntad del Señor. El relato de Hechos 21:27-36 distingue la captura por los judíos de la orden del tribuno romano de atarlo. El horizonte de la prisión se cumple, pero el reparto de los agentes inmediatos exige examen. No se debe silenciar la tensión de Tiro ni afirmar sin demostración que Agabo se equivocó o que toda aplicación humana de una profecía es infalible. Se contrastarán las lecturas que entienden una descripción representativa, una diferencia de precisión o una posible participación interpretativa humana."
+        },
+        {
+          "kind": "text",
+          "label": "Dirección espiritual y discernimiento",
+          "text": "Hechos 9:10-19, 16:6-10 y 27:21-26 muestran visión, dirección del Espíritu y comunicación angélica sin que el relato denomine necesariamente profeta a quien las recibe. Hechos 27:39-44 confirma en su propio marco la supervivencia anunciada. Hechos 16:16-18 advierte, por contraste, que un discurso aparentemente correcto puede proceder de una fuente incompatible con el evangelio. No toda dirección, predicción o experiencia extraordinaria debe clasificarse como don profético."
+        },
+        {
+          "kind": "text",
+          "label": "Alcance provisional de la investigación",
+          "text": "La documentación de profetas y de personas que profetizaron después de la resurrección y Pentecostés es explícita. Esto refuta únicamente una lectura que afirma que toda profecía terminó antes de la Iglesia apostólica. La continuidad posapostólica, los alcances de la autoridad de las profecías, el título contemporáneo y el tratamiento de posibles errores requieren el examen de las enseñanzas apostólicas, de la naturaleza de la revelación y de las posturas interpretativas. Las promesas de Juan 14:25-26 y 16:12-15 deben atender al contexto del discurso de despedida y al testimonio de los discípulos."
         }
       ]
     }
@@ -13426,7 +13742,7 @@ window.SN_STUDIES = {
 window.SN_RESEARCH_PLAN = {
   "SN-011": {
     "scopeNote": "El estudio distingue la identidad del profeta, el don y el ministerio de profecía, su eventual continuidad, la legitimidad del título, la autoridad de los mensajes, su relación con las Escrituras y los criterios de discernimiento. No presupone continuidad ni cesación; se responderá según el análisis contextual, exegético e intertextual.",
-    "initialPassages": "Números 12:6-8; Deuteronomio 13:1-5; 18:15-22; Jeremías 23; Ezequiel 13; Joel 2:28-29; Mateo 7:15-23; 24:11, 24; Hechos 2:16-21; 11:27-30; 13:1-3; 15:32; 21:9-11; Romanos 12:6; 1 Corintios 12:10, 28-29; 13:8-13; 14; Efesios 2:20; 4:11-16; 1 Tesalonicenses 5:19-22; 2 Timoteo 3:16-17; 2 Pedro 1:19-21; 1 Juan 4:1-3."
+    "initialPassages": "Romanos 12:6; 1 Corintios 12:10, 28-29; 13:8-13; 14; Efesios 2:20; 4:11-16; 1 Tesalonicenses 5:19-22; 2 Timoteo 3:16-17; 2 Pedro 1:19-21; 1 Juan 4:1-3."
   },
   "SN-015": {
     "initialPassages": "1 Corintios 6:18-20; 7:2; Hebreos 13:4"
