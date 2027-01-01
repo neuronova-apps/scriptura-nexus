@@ -11177,6 +11177,217 @@ window.SN_STUDIES = {
           "label": "Estado de las respuestas",
           "text": "Los criterios y grados se asignarán únicamente después de examinar la evidencia de cada pregunta. En esta etapa no se establece una conclusión doctrinal ni se asigna un grado de respaldo."
         }
+      ],
+      "biblical": [
+        {
+          "kind": "text",
+          "label": "Fundamentos del Antiguo Testamento",
+          "text": "Los pasajes se presentan por su contribución a la pregunta. Las relaciones directas contienen enseñanzas o relatos inmediatamente pertinentes sobre el profeta, el origen del mensaje, la manifestación del Espíritu o los criterios de discernimiento. Las indirectas aportan antecedentes y distinciones; las contextuales aclaran el marco del pasaje principal. Estas categorías no gradúan la autoridad de la Escritura."
+        },
+        {
+          "kind": "table",
+          "label": "Fundamentos directos",
+          "headers": [
+            "Pasaje",
+            "Aspecto",
+            "Aporte y límites"
+          ],
+          "rows": [
+            [
+              "Éxodo 4:10-16",
+              "Llamamiento y comunicación",
+              "Dios encomienda a Moisés una misión y dispone que Aarón actúe como su portavoz; el texto diferencia al emisor del mensaje y al intermediario. No define el cargo eclesial actual."
+            ],
+            [
+              "Éxodo 7:1-2",
+              "Llamamiento y comunicación",
+              "Aarón es llamado profeta de Moisés en la misión ante Faraón; ilustra la función de portavoz, sin equiparar a Moisés con Dios en sentido ontológico."
+            ],
+            [
+              "Números 11:24-30",
+              "Manifestación del Espíritu",
+              "El Espíritu reposa sobre los ancianos y Eldad y Medad profetizan; Moisés expresa un deseo de extensión de la manifestación. El relato no fija duración universal ni garantiza que cada creyente profetice."
+            ],
+            [
+              "Números 12:1-8",
+              "Llamamiento y comunicación",
+              "En la controversia con María y Aarón, Dios distingue sueños y visiones proféticas del trato singular con Moisés. La diferencia de comunicación no autoriza por sí misma jerarquías contemporáneas."
+            ],
+            [
+              "Deuteronomio 13:1-5",
+              "Discernimiento y falsedad",
+              "Incluso si se cumple una señal, la invitación a servir a otros dioses invalida al portavoz. La fidelidad al Dios del pacto prevalece sobre lo extraordinario; la sanción judicial pertenece al orden antiguo de Israel y no se traslada automáticamente a la Iglesia."
+            ],
+            [
+              "Deuteronomio 18:9-22",
+              "Discernimiento y falsedad",
+              "Se contraponen prácticas adivinatorias y la palabra del profeta suscitado por Dios. La palabra presuntuosa o el anuncio no cumplido se rechazan; el alcance de la promesa del profeta semejante a Moisés requiere examinar su recepción neotestamentaria y los anuncios condicionados."
+            ],
+            [
+              "1 Samuel 3:19-21",
+              "Llamamiento y comunicación",
+              "Samuel es reconocido como profeta porque Dios está con él, no deja caer sus palabras y se revela por su palabra. Es reconocimiento narrativo, no una regla uniforme de designación ministerial."
+            ],
+            [
+              "1 Reyes 22:5-38",
+              "Discernimiento y falsedad",
+              "Micaías confronta el consenso favorable a Acab y declara lo que Dios le dice; la muerte de Acab confirma el desenlace denunciado en la escena. El relato enfrenta mensaje agradable, presión colectiva y verdad. La visión del espíritu de mentira pertenece al contexto de juicio y no legitima la invención profética."
+            ],
+            [
+              "2 Reyes 22:14-20",
+              "Diversidad de funciones",
+              "Hulda transmite oráculos de juicio y una respuesta específica a la humillación de Josías tras el hallazgo del libro de la Ley. Su reconocimiento no confiere autoridad a quien adopte un título actual ni convierte todo mensaje en Escritura."
+            ],
+            [
+              "Isaías 6:1-13",
+              "Llamamiento y comunicación",
+              "Isaías relata visión, purificación, envío y encargo de un mensaje difícil; el contenido de juicio no responde a las expectativas populares. Su vocación singular no fija un procedimiento obligatorio de acreditación."
+            ],
+            [
+              "Jeremías 1:4-10",
+              "Llamamiento y comunicación",
+              "La palabra divina presenta el llamamiento de Jeremías, su misión, las palabras puestas en su boca y la autoridad del encargo sobre naciones. Es una comisión específica, no un permiso general para autoproclamarse profeta."
+            ],
+            [
+              "Jeremías 18:7-10",
+              "Discernimiento y falsedad",
+              "El anuncio de juicio o bien a una nación puede condicionarse a su respuesta moral. Esto obliga a distinguir una predicción incondicional fallida de una advertencia cuyo desenlace cambia conforme a condiciones expresadas; no justifica cualquier error."
+            ],
+            [
+              "Jeremías 23:9-32",
+              "Discernimiento y falsedad",
+              "El contexto denuncia conducta corrupta, mensajes de paz engañosos, visiones propias, falta de envío y apropiación de palabras. La oposición entre palabra divina y sueño inventado exige examinar origen, contenido y fidelidad; no basta afirmar que Dios habló."
+            ],
+            [
+              "Jeremías 28:1-17",
+              "Discernimiento y falsedad",
+              "Hananías contradice a Jeremías con un anuncio favorable; Jeremías recuerda el criterio del cumplimiento para la profecía de paz, y la narración expone la falsa comisión. El caso no elimina el carácter condicional de otras advertencias."
+            ],
+            [
+              "Ezequiel 13:1-16",
+              "Discernimiento y falsedad",
+              "Se denuncian profetas que siguen su propio espíritu, anuncian falsedad sin haber sido enviados y ofrecen seguridad cuando no corresponde. La denuncia se dirige a Israel y no convierte impresiones personales en oráculos infalibles."
+            ],
+            [
+              "Joel 2:28-32",
+              "Manifestación del Espíritu",
+              "Joel anuncia derramamiento del Espíritu sobre hijos e hijas, ancianos y jóvenes, siervos y siervas, con profecía, sueños y visiones dentro del horizonte del día del Señor. Su relación con Pentecostés y la continuidad ulterior se examinará en el Nuevo Testamento."
+            ],
+            [
+              "Amós 7:10-17",
+              "Llamamiento y comunicación",
+              "Amós responde a la orden de abandonar Betel distinguiendo su actividad anterior y la comisión recibida de Dios. La oposición al control institucional no significa que toda pretensión de llamado sea auténtica."
+            ],
+            [
+              "Miqueas 3:5-12",
+              "Discernimiento y falsedad",
+              "Miqueas distingue a profetas que adaptan su mensaje al beneficio recibido de su denuncia hecha con poder, justicia y valentía. La ganancia y la complacencia son señales de corrupción en este contexto, no pruebas automáticas basadas solo en una remuneración."
+            ],
+            [
+              "Zacarías 13:1-6",
+              "Discernimiento y falsedad",
+              "En el horizonte de purificación de Jerusalén se anuncia eliminación de ídolos, profetas y espíritu de impureza, con rechazo de la mentira en nombre de Dios. Su alcance temporal, escatológico y la identidad de los profetas deben interpretarse antes de utilizarlo como prueba de cesación universal."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Fundamentos indirectos",
+          "headers": [
+            "Pasaje",
+            "Aspecto",
+            "Aporte y límites"
+          ],
+          "rows": [
+            [
+              "Éxodo 15:20-21",
+              "Diversidad de funciones",
+              "María recibe el título de profetisa y dirige una respuesta de alabanza tras la liberación. No establece que todo canto sea profecía ni un modelo universal de oficio."
+            ],
+            [
+              "Deuteronomio 34:10-12",
+              "Diversidad de funciones",
+              "La valoración retrospectiva singulariza a Moisés por su relación con Dios y sus señales. No afirma que no hubiera otros profetas ni resuelve por sí sola la continuidad después de los apóstoles."
+            ],
+            [
+              "Jueces 4:4-5",
+              "Diversidad de funciones",
+              "Débora es presentada como profetisa y jueza, con una responsabilidad pública en Israel. La descripción distingue roles sin establecer por sí sola un modelo de gobierno eclesial."
+            ],
+            [
+              "1 Samuel 10:9-13",
+              "Manifestación del Espíritu",
+              "Saúl profetiza entre profetas cuando el Espíritu viene sobre él; la reacción de los presentes subraya lo extraordinario. Una manifestación no equivale automáticamente a un oficio estable ni acredita toda conducta posterior."
+            ],
+            [
+              "2 Crónicas 36:15-16",
+              "Llamamiento y comunicación",
+              "La recapitulación atribuye el envío persistente de mensajeros a la compasión divina y explica el rechazo de sus palabras antes del juicio. El marco es la historia del pacto y el exilio, no una descripción del ministerio posapostólico."
+            ],
+            [
+              "Jonás 3:1-10",
+              "Discernimiento y falsedad",
+              "El relato de Nínive muestra el anuncio de juicio, la respuesta de arrepentimiento y el cambio de desenlace. Al compararlo con Jeremías 18, ejemplifica por qué el carácter de un anuncio debe evaluarse en contexto; no exonera oráculos fabricados."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Lecturas contextuales",
+          "headers": [
+            "Pasaje",
+            "Aspecto",
+            "Aporte y límites"
+          ],
+          "rows": [
+            [
+              "Deuteronomio 18:1-8",
+              "Contexto del pacto",
+              "Las disposiciones sobre sacerdotes y levitas preceden al contraste entre adivinación y profecía. Sitúan la instrucción en Israel sin aportar una prueba independiente de continuidad."
+            ],
+            [
+              "Joel 2:12-27",
+              "Contexto de la promesa",
+              "El llamado al arrepentimiento y la restauración preceden al anuncio del Espíritu. Ayudan a entender su horizonte literario; no se cuentan como versículos analizados independientes."
+            ],
+            [
+              "Jeremías 23:1-8",
+              "Contexto del pacto",
+              "El juicio a los pastores y el anuncio de restauración preceden al oráculo contra profetas. Aporta el marco de liderazgo y esperanza sin constituir un argumento independiente sobre profecía contemporánea."
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Resultados preliminares del Antiguo Testamento",
+          "text": "El origen de la comisión y del contenido profético se atribuye a Dios en los textos examinados; los relatos muestran portavoces, profetisas y manifestaciones que no se reducen a anunciar el futuro. La falsedad no se identifica únicamente mediante señales: Deuteronomio 13 exige fidelidad al Dios del pacto incluso frente a una señal realizada. Deuteronomio 18 distingue la palabra enviada de la presuntuosa y el anuncio que no se cumple; Jeremías 18 y Jonás 3 muestran la necesidad de valorar el carácter condicional de las advertencias. Jeremías 23, Ezequiel 13 y Miqueas 3 denuncian comisión inexistente, engaño, complacencia e interés personal. Joel 2 anticipa un derramamiento del Espíritu cuya recepción neotestamentaria requiere análisis posterior."
+        },
+        {
+          "kind": "text",
+          "label": "Límite de aplicación",
+          "text": "Los fundamentos veterotestamentarios permiten establecer distinciones y criterios de contraste, pero no resuelven aisladamente la continuidad del don, la legitimidad del título actual ni la autoridad de las profecías en la Iglesia. Las sanciones del orden jurídico de Israel no se convierten en instrucciones disciplinarias contemporáneas. La conclusión deberá integrar las enseñanzas de Jesucristo y de los apóstoles."
+        }
+      ],
+      "sources": [
+        {
+          "kind": "links",
+          "label": "Edición bíblica pública consultada",
+          "items": [
+            {
+              "title": "Reina-Valera 1909 · BibleAquifer (dominio público CC0)",
+              "url": "https://github.com/BibleAquifer/ReinaValera1909"
+            },
+            {
+              "title": "Reina-Valera 1909 · lectura por libros y capítulos",
+              "url": "https://ebible.org/spaRV1909/"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Ediciones y fuentes complementarias",
+          "text": "Los textos literales y capítulos de esta etapa proceden de la edición pública Reina-Valera 1909. Las ediciones privadas se consultan por medio de la biblioteca local, sin exponer sus archivos ni atribuirles el contenido del respaldo. El análisis lingüístico y el cotejo selectivo de Biblias de estudio se desarrollarán en las próximas etapas."
+        }
       ]
     }
   },
